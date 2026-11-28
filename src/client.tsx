@@ -1,3 +1,4 @@
+import '#/lib/api'
 import '#/lib/sentry'
 import { captureException } from '@sentry/react'
 import { QueryClientProvider } from '@tanstack/react-query'
