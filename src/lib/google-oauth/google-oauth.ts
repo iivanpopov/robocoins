@@ -15,7 +15,7 @@ async function requestGoogleOAuth(
   const result = await client({
     url: `/auth/google/${path}`,
     ...options,
-    credentials: 'same-origin',
+    credentials: 'include',
     options: {
       cache: 'no-store',
       redirect: 'error',
