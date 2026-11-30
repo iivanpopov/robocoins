@@ -44,7 +44,7 @@ function RewardEditContent() {
           title={t('admin.catalog.edit.back')}
           aria-label={t('admin.catalog.edit.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.catalog.edit.title')}</PageLayout.Title>
@@ -81,14 +81,14 @@ function RewardEditContent() {
               <Button type="submit" disabled={!state.canSubmit}>
                 {t('admin.catalog.edit.submit')}
               </Button>
-              <button
+              <Button
                 type="button"
-                className={styles.reset}
+                data-variant="light"
                 disabled={!state.canSubmit}
                 onClick={functions.handleReset}
               >
                 {t('admin.catalog.edit.reset')}
-              </button>
+              </Button>
             </div>
           </form>
         </>

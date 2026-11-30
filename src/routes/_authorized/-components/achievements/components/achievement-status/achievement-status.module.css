@@ -24,7 +24,7 @@
 .label[data-earned='true'] {
   grid-column: 2;
   align-self: center;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .label[data-earned='false'] {
@@ -54,7 +54,7 @@
   margin-top: var(--spacing-sm);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .threshold {

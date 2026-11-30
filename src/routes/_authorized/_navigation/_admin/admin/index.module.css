@@ -16,7 +16,7 @@
 }
 
 .search-row > [aria-pressed='true'] {
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .filters {

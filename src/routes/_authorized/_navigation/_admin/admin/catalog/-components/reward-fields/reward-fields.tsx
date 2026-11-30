@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import type { ChangeEvent } from 'react'
 
-import { Field, FieldError, FieldGroup, FieldLabel, Input } from '#/components/ui'
+import { Field, FieldError, FieldGroup, FieldLabel, Input, InputGroup } from '#/components/ui'
 import { ThemedChip } from '#/routes/-components'
 
 import { REWARD_FORM_CATEGORY_OPTIONS, REWARD_TYPE_OPTIONS } from '../../-constants'
@@ -68,7 +68,7 @@ export function RewardFields({ draft, errors, disabled = false, onChange }: Rewa
 
       <Field>
         <FieldLabel htmlFor="reward-description">{t('field.description.label')}</FieldLabel>
-        <textarea
+        <InputGroup.Textarea
           id="reward-description"
           name="reward-description"
           className={styles.textarea}

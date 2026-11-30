@@ -31,7 +31,7 @@ export function RecentTransactions(props: RecentTransactionsProps) {
           aria-label={t('history.title')}
         >
           {t('award.history.all')}
-          <span aria-hidden="true" className="i-ph:caret-right" />
+          <span aria-hidden="true" className="i-ph:caret-right-bold" />
         </button>
       </div>
       {queries.transactionsQuery.isPending && <Loader className={styles.loader} />}

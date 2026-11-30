@@ -52,6 +52,7 @@ export function CancelTransactionDialog(props: CancelTransactionDialogProps) {
         <AlertDialogFooter>
           <AlertDialogCancel disabled={props.isPending}>{t('action.cancel')}</AlertDialogCancel>
           <AlertDialogAction
+            data-variant="danger"
             onClick={props.onConfirm}
             disabled={props.isPending}
             aria-busy={props.isPending}

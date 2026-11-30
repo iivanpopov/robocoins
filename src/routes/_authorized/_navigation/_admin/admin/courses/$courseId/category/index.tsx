@@ -55,7 +55,7 @@ function CourseCategoryPage() {
       render={<Link to="/admin/courses/$courseId" params={{ courseId: state.courseId }} />}
       title={t('admin.courses.back-to-course')}
     >
-      <span aria-hidden="true" className="i-ph:arrow-left" />
+      <span aria-hidden="true" className="i-ph:arrow-left-bold" />
     </IconButton>
   )
 
@@ -66,7 +66,7 @@ function CourseCategoryPage() {
         render={<Link to="/admin/courses/categories" />}
         title={t('admin.courses.categories.back')}
       >
-        <span aria-hidden="true" className="i-ph:arrow-left" />
+        <span aria-hidden="true" className="i-ph:arrow-left-bold" />
       </IconButton>
     )
   }
@@ -95,7 +95,7 @@ function CourseCategoryPage() {
       )}
       {state.isNotFound && (
         <CourseEmptyState
-          icon="i-ph:books"
+          icon="i-ph:books-bold"
           title={t('admin.courses.not-found.title')}
           description={t('admin.courses.not-found.description')}
         >

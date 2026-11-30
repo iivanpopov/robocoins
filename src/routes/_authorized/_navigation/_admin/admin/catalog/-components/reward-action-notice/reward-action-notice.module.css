@@ -14,7 +14,7 @@
   flex: 0 0 auto;
   margin-top: 0.125rem;
   font-size: 1.125rem;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .content {
@@ -27,7 +27,6 @@
 
 .title {
   font-size: 0.875rem;
-  font-weight: 700;
 }
 
 .description {
@@ -54,5 +53,6 @@
 }
 
 .close:focus-visible {
-  outline: 2px solid var(--brand);
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }

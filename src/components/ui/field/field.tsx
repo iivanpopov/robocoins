@@ -8,14 +8,17 @@ export interface FieldProps extends ComponentProps<'div'> {
   orientation?: 'vertical' | 'horizontal'
 }
 
-export function Field({ orientation = 'vertical', className, ...props }: FieldProps) {
+function FieldRoot(props: FieldProps) {
+  const orientation = props.orientation ?? 'vertical'
+  const elementProps = { ...props, orientation: undefined }
+
   return (
     <div
-      {...props}
+      {...elementProps}
       role="group"
       data-slot="field"
       data-orientation={orientation}
-      className={cn(styles.field, styles[orientation], className)}
+      className={cn(styles.root, props.className)}
     />
   )
 }
@@ -38,7 +41,7 @@ export function FieldLegend({ variant = 'legend', className, ...props }: FieldLe
       {...props}
       data-slot="field-legend"
       data-variant={variant}
-      className={cn(styles.legend, styles[variant], className)}
+      className={cn(styles.legend, className)}
     />
   )
 }
@@ -88,3 +91,14 @@ export function FieldError({ className, children, errors, ...props }: FieldError
     </div>
   )
 }
+
+export const Field = Object.assign(FieldRoot, {
+  Root: FieldRoot,
+  Group: FieldGroup,
+  Set: FieldSet,
+  Legend: FieldLegend,
+  Label: FieldLabel,
+  Title: FieldTitle,
+  Description: FieldDescription,
+  Error: FieldError,
+})

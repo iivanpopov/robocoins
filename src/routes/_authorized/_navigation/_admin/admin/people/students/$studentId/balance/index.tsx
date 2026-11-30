@@ -99,7 +99,7 @@ function StudentBalanceContent(props: StudentBalanceContentProps) {
     <PageLayout.Root>
       <PageLayout.Header centered>
         <IconButton onClick={functions.handleBack} title={t('admin.balance.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading className={styles.heading}>
           <PageLayout.Title>{t('admin.balance.title')}</PageLayout.Title>
@@ -114,7 +114,7 @@ function StudentBalanceContent(props: StudentBalanceContentProps) {
       {!!state.unknownResult && (
         <section className={styles.unknown} role="alert">
           <span aria-hidden="true" className={styles['unknown-icon']}>
-            <span className="i-ph:warning-circle" />
+            <span className="i-ph:warning-circle-bold" />
           </span>
           <div className={styles['unknown-details']}>
             <h2 className={styles['unknown-title']}>{t('admin.balance.unknown.title')}</h2>
@@ -155,7 +155,7 @@ function StudentBalanceContent(props: StudentBalanceContentProps) {
       {state.readRefreshError && !state.unknownResult && (
         <section className={styles.unknown} role="alert">
           <span aria-hidden="true" className={styles['unknown-icon']}>
-            <span className="i-ph:arrows-clockwise" />
+            <span className="i-ph:arrows-clockwise-bold" />
           </span>
           <div className={styles['unknown-details']}>
             <h2 className={styles['unknown-title']}>{t('admin.balance.refresh.title')}</h2>
@@ -443,6 +443,7 @@ function StudentBalanceContent(props: StudentBalanceContentProps) {
               {t('action.cancel')}
             </AlertDialogCancel>
             <AlertDialogAction
+              data-variant="danger"
               onClick={functions.handleConfirmDeduction}
               disabled={mutations.changeBalance.isPending}
               aria-busy={mutations.changeBalance.isPending}

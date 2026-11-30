@@ -93,7 +93,7 @@ export function ProfileEditor(props: ProfileEditorProps) {
 
       <section className={styles.personalization} aria-label={t('profile.edit.personalization')}>
         <div className={styles.tabs} role="group" aria-label={t('profile.edit.personalization')}>
-          <button
+          <Button
             type="button"
             className={cn(styles.tab, hasAvatarError && styles['tab-error'])}
             data-error={hasAvatarError || undefined}
@@ -103,11 +103,14 @@ export function ProfileEditor(props: ProfileEditorProps) {
             disabled={props.isSaving}
           >
             {hasAvatarError && (
-              <span aria-hidden="true" className={cn('i-ph:warning-circle', styles['tab-icon'])} />
+              <span
+                aria-hidden="true"
+                className={cn('i-ph:warning-circle-bold', styles['tab-icon'])}
+              />
             )}
             {t('profile.edit.tab.avatar')}
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
             className={cn(styles.tab, hasRingError && styles['tab-error'])}
             data-error={hasRingError || undefined}
@@ -117,10 +120,13 @@ export function ProfileEditor(props: ProfileEditorProps) {
             disabled={props.isSaving}
           >
             {hasRingError && (
-              <span aria-hidden="true" className={cn('i-ph:warning-circle', styles['tab-icon'])} />
+              <span
+                aria-hidden="true"
+                className={cn('i-ph:warning-circle-bold', styles['tab-icon'])}
+              />
             )}
             {t('profile.edit.tab.ring')}
-          </button>
+          </Button>
         </div>
 
         {props.activeTab === 'avatar' && (

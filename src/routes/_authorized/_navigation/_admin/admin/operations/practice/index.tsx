@@ -13,8 +13,6 @@ import {
   Button,
   IconButton,
   InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
   Loader,
   Select,
 } from '#/components/ui'
@@ -59,7 +57,7 @@ function PracticeContent() {
           render={<Link to="/admin/operations" />}
           title={t('admin.operations.back-to-list')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading className={styles.heading}>
           <PageLayout.Title>{t('group.practice.title')}</PageLayout.Title>
@@ -91,11 +89,11 @@ function PracticeContent() {
         {!state.coursesIsPending && !state.coursesIsError && (
           <>
             <div className={styles.controls}>
-              <InputGroup>
-                <InputGroupAddon aria-hidden="true">
-                  <span className="i-ph:magnifying-glass" />
-                </InputGroupAddon>
-                <InputGroupInput
+              <InputGroup.Root>
+                <InputGroup.Addon aria-hidden="true">
+                  <span className="i-ph:magnifying-glass-bold" />
+                </InputGroup.Addon>
+                <InputGroup.Input
                   type="search"
                   value={state.query}
                   onChange={(event) => functions.handleQueryChange(event.target.value)}
@@ -103,7 +101,7 @@ function PracticeContent() {
                   aria-label={t('groups.search.label')}
                   autoComplete="off"
                 />
-              </InputGroup>
+              </InputGroup.Root>
               <Select.Root
                 value={state.courseFilter}
                 onValueChange={(value) => functions.handleCourseFilterChange(value ?? '')}
@@ -137,7 +135,7 @@ function PracticeContent() {
               <>
                 {!state.totalGroupCount && (
                   <div className={styles.empty}>
-                    <span aria-hidden="true" className="i-ph:users-three" />
+                    <span aria-hidden="true" className="i-ph:users-three-bold" />
                     <p>{t('groups.empty')}</p>
                     <Button nativeButton={false} render={<Link to="/admin" />}>
                       {t('navigation.groups')}
@@ -167,7 +165,7 @@ function PracticeContent() {
                 {state.selectedGroupMissing && (
                   <div className={styles.warning} role="alert">
                     <p>{t('admin.operations.practice.group-missing')}</p>
-                    <Button variant="ghost" size="sm" onClick={functions.handleClearGroup}>
+                    <Button variant="ghost" onClick={functions.handleClearGroup}>
                       {t('admin.operations.practice.clear-selection')}
                     </Button>
                   </div>
@@ -222,7 +220,7 @@ function PracticeContent() {
         {state.unknownResult && (
           <section className={styles.unknown} role="alert">
             <span aria-hidden="true" className={styles['unknown-icon']}>
-              <span className="i-ph:warning-circle" />
+              <span className="i-ph:warning-circle-bold" />
             </span>
             <div className={styles['unknown-details']}>
               <h2 className={styles['unknown-title']}>{t('admin.balance.unknown.title')}</h2>

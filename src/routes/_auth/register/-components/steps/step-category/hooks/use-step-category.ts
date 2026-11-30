@@ -1,5 +1,5 @@
 import { useNavigate } from '@tanstack/react-router'
-import type { SyntheticEvent } from 'react'
+import { useState, type SyntheticEvent } from 'react'
 import * as v from 'valibot'
 
 import { useGetCoursesCourseGet } from '#/api/hooks'
@@ -11,34 +11,35 @@ import { useRegisterDraft } from '../../../register-provider'
 import { StepCategorySchema } from '../schemas'
 
 export function useStepCategory() {
-  const register = useRegisterDraft()
   const navigate = useNavigate({ from: '/register' })
+
+  const register = useRegisterDraft()
+  const [hasSelectionError, setHasSelectionError] = useState(false)
+
   const coursesQuery = useGetCoursesCourseGet()
 
-  function handleRetryCourses() {
-    void coursesQuery.refetch()
-  }
-
-  const categories = [...new Set(coursesQuery.data?.map((course) => course.category))].map(
+  const availableCourses = coursesQuery.data?.filter((course) => course.groups?.length) ?? []
+  const categories = [...new Set(availableCourses.map((course) => course.category))].map(
     (category) => ({
       category,
-      courses: coursesQuery.data
-        ?.filter((course) => course.category === category)
+      courses: availableCourses
+        .filter((course) => course.category === category)
         .slice(0, 5)
         .map((course) => course.name)
         .join(', '),
     }),
   )
-  const selectedCategories = register.state.categories ?? []
+  const savedCategories = register.state.categories ?? []
+  const selectedCategories = savedCategories.filter((category) =>
+    categories.some((item) => item.category === category),
+  )
 
-  const handleToggleCategory = (category: CourseCategoryKey) => {
-    if (!coursesQuery.isSuccess) return
-    let nextCategories = [...selectedCategories, category]
-    if (selectedCategories.includes(category)) {
-      nextCategories = selectedCategories.filter((value) => value !== category)
-    }
+  function handleRetryCourses() {
+    void coursesQuery.refetch()
+  }
 
-    const courses = coursesQuery.data.filter((course) => nextCategories.includes(course.category))
+  const saveCategories = (nextCategories: CourseCategoryKey[]) => {
+    const courses = availableCourses.filter((course) => nextCategories.includes(course.category))
     const courseIds = nextCategories.flatMap((category) => {
       const course = courses.find(
         (item) => item.category === category && register.state.courseIds?.includes(item.id),
@@ -46,7 +47,7 @@ export function useStepCategory() {
       if (!course) return []
       return [course.id]
     })
-    void register.setState({
+    return register.setState({
       categories: nextCategories,
       courseIds,
       groupIds: filterGroupIdsByCourses(
@@ -56,18 +57,34 @@ export function useStepCategory() {
     })
   }
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
+  const handleToggleCategory = (category: CourseCategoryKey) => {
+    if (!coursesQuery.isSuccess) return
+    setHasSelectionError(false)
+    let nextCategories = [...selectedCategories, category]
+    if (selectedCategories.includes(category)) {
+      nextCategories = selectedCategories.filter((value) => value !== category)
+    }
+    void saveCategories(nextCategories)
+  }
+
+  const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!v.safeParse(StepCategorySchema, selectedCategories).success || !coursesQuery.isSuccess)
+    if (!coursesQuery.isSuccess) return
+    if (!v.safeParse(StepCategorySchema, selectedCategories).success) {
+      setHasSelectionError(true)
       return
-    void navigate({
+    }
+    if (selectedCategories.length !== savedCategories.length) {
+      await saveCategories(selectedCategories)
+    }
+    await navigate({
       search: { step: RegisterStep.Course, category: selectedCategories[0] },
       viewTransition: { types: ['slide-forward'] },
     })
   }
 
   return {
-    state: { categories, selectedCategories },
+    state: { categories, selectedCategories, hasSelectionError },
     queries: { courses: coursesQuery },
     functions: { handleToggleCategory, handleSubmit, handleRetryCourses },
   }

@@ -1,8 +1,5 @@
 .form {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--spacing-2xl);
+  gap: var(--spacing-xl);
   min-height: 0;
 }
 
@@ -16,9 +13,8 @@
 }
 
 .description {
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1.4;
+  font-weight: 600;
+  text-wrap: wrap;
 }
 
 .groups {
@@ -26,9 +22,6 @@
   flex-direction: column;
   gap: var(--spacing-sm);
   min-width: 0;
-  min-height: 0;
-  padding: var(--spacing-sm);
-  overflow: hidden auto;
 }
 
 .footer {

@@ -1,11 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 
-import { Drawer, DrawerContent, HeroButton, Loader, Typography } from '#/components/ui'
-import { InlineError, LearningCard } from '#/routes/-components'
+import { Button, Drawer, DrawerContent, Loader, Typography } from '#/components/ui'
+import { LearningCard } from '#/routes/-components'
 import { parseGroupSchedule } from '#/routes/-utils'
 import { AuthLayout } from '#/routes/_auth/-components'
 
-import { RegisterBackCaption } from '../../register-back-caption'
+import { RegisterStepHeader } from '../../register-step-header'
 import { StepGroup } from '../step-group'
 import { useStepCourse } from './hooks'
 
@@ -20,8 +20,12 @@ export function StepCourse() {
   return (
     <AuthLayout.Root>
       <AuthLayout.Top>
-        <Typography variant="title">{t('step.course.title')}</Typography>
-        <Typography variant="caption">{t('step.course.description')}</Typography>
+        <RegisterStepHeader
+          step={3}
+          title={t('step.course.title')}
+          description={t('step.course.description')}
+          backSearch={state.previousSearch}
+        />
         {state.total > 1 && (
           <div className={styles.progress}>
             <Typography variant="subtitle">
@@ -32,17 +36,15 @@ export function StepCourse() {
             </Typography>
           </div>
         )}
-      </AuthLayout.Top>
-      <AuthLayout.Bottom>
         <div className={styles.courses}>
           {queries.courses.isPending && <Loader />}
           {queries.courses.isError && (
-            <InlineError
+            <AuthLayout.Error
               onRetry={functions.handleRetryCourses}
               isRetrying={queries.courses.isFetching}
             >
               {t('error.description')}
-            </InlineError>
+            </AuthLayout.Error>
           )}
           {queries.courses.isSuccess && !state.courses.length && (
             <Typography variant="caption">{t('step.selection.empty')}</Typography>
@@ -71,17 +73,25 @@ export function StepCourse() {
               </LearningCard.Row>
             </LearningCard.Root>
           ))}
+          {queries.courses.isSuccess && state.hasSelectionError && (
+            <AuthLayout.Error>
+              <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+              {state.courses.length > 0 && t('error.course-required')}
+              {!state.courses.length && t('error.course-unavailable')}
+            </AuthLayout.Error>
+          )}
         </div>
+      </AuthLayout.Top>
 
-        <HeroButton
+      <AuthLayout.Bottom>
+        <Button
+          size="lg"
           type="button"
-          className="mt-8"
-          disabled={!state.selectedCourseId || !queries.courses.isSuccess}
+          disabled={!queries.courses.isSuccess}
           onClick={functions.handleNext}
         >
           {t('action.next.title')}
-        </HeroButton>
-        <RegisterBackCaption search={state.previousSearch} />
+        </Button>
       </AuthLayout.Bottom>
       <Drawer
         open={state.isDrawerOpen}

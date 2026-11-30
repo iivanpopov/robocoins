@@ -23,7 +23,7 @@ function LeaderboardPage() {
     <PageLayout.Root variant="comfortable" render={<main />} className={styles.page}>
       <PageLayout.Header align="end" centered>
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('navigation.home')}>
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('leaderboard.title')}</PageLayout.Title>

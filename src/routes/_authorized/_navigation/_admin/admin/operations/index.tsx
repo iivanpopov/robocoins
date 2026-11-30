@@ -16,8 +16,6 @@ import {
   Chip,
   IconButton,
   InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
   Loader,
 } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
@@ -74,7 +72,7 @@ function OperationsPage() {
           render={<Link to="/admin" />}
           title={t('navigation.groups')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.operations.title')}</PageLayout.Title>
@@ -104,11 +102,11 @@ function OperationsPage() {
             {!state.totalCount && <p className={styles.empty}>{t('students.empty')}</p>}
             {!!state.totalCount && (
               <>
-                <InputGroup>
-                  <InputGroupAddon aria-hidden="true">
-                    <span className="i-ph:magnifying-glass" />
-                  </InputGroupAddon>
-                  <InputGroupInput
+                <InputGroup.Root>
+                  <InputGroup.Addon aria-hidden="true">
+                    <span className="i-ph:magnifying-glass-bold" />
+                  </InputGroup.Addon>
+                  <InputGroup.Input
                     type="search"
                     value={state.query}
                     onChange={(event) => functions.handleQueryChange(event.target.value)}
@@ -116,7 +114,7 @@ function OperationsPage() {
                     aria-label={t('admin.operations.students.search-label')}
                     autoComplete="off"
                   />
-                </InputGroup>
+                </InputGroup.Root>
 
                 <div className={styles.summary}>
                   <span>{t('admin.operations.students.found', { count: state.foundCount })}</span>
@@ -129,7 +127,6 @@ function OperationsPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="sm"
                     onClick={functions.handleSelectFiltered}
                     disabled={state.isRunning || !state.foundCount}
                   >
@@ -138,7 +135,6 @@ function OperationsPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="sm"
                     onClick={functions.handleClearSelection}
                     disabled={state.isRunning || !state.selectedCount}
                   >

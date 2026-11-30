@@ -199,12 +199,22 @@ declare module '@kanjou/react' {
       'auth.google.error': {}
       'auth.google.not-linked': {}
       'auth.google.session-expired': {}
+      'auth.login.or': {}
       'caption.has-account': {}
       'caption.has-no-account': {}
-      'caption.mistake': {}
+      'error.category-required': {}
+      'error.course-required': {}
+      'error.course-unavailable': {}
+      'error.first-name-required': {}
+      'error.group-required': {}
       'error.incorrect-password': {}
+      'error.last-name-required': {}
+      'error.password-length': {}
       'error.profile-entry-failed': {}
       'error.registration-failed': {}
+      'error.registration-incomplete': {}
+      'field.first-name.label': {}
+      'field.last-name.label': {}
       'step.avatar.description': {}
       'step.avatar.suggest': {}
       'step.category.description': {}
@@ -215,13 +225,18 @@ declare module '@kanjou/react' {
         current: { __fn: 'number' }
         total: { __fn: 'number' }
       }
-      'step.group.description': {}
+      'step.group.description': { course: DefaultMessageValue }
       'step.group.title': {}
       'step.name.description': {}
       'step.name.title': {}
+      'step.progress': {
+        current: { __fn: 'number' }
+        total: { __fn: 'number' }
+      }
+      'step.progress.label': {}
       'step.selection.empty': {}
       'step.success.description': {}
-      'step.success.subtitle': {}
+      'step.success.password-hint': {}
       'step.success.title': {}
       'step.view.description': {}
       'step.view.title': {}
@@ -256,7 +271,6 @@ declare module '@kanjou/react' {
       'daily-mission.answer.submit': {}
       'daily-mission.answer.submitting': {}
       'daily-mission.completed': {}
-      'daily-mission.completed.mascot': {}
       'daily-mission.constellation.circuit': {}
       'daily-mission.constellation.code': {}
       'daily-mission.constellation.gamepad': {}
@@ -368,7 +382,7 @@ declare module '@kanjou/react' {
       'profile.greeting.pair.5.greeting': {}
       'profile.history.all': {}
       'profile.history.day': { date: { __fn: 'date' } }
-      'profile.history.empty.mascot': {}
+      'profile.history.empty.caption': {}
       'profile.history.title': {}
       'profile.history.today': {}
       'profile.history.yesterday': {}
@@ -442,12 +456,12 @@ declare module '@kanjou/react' {
       'group.rewards.guide.colors': {}
       'group.rewards.guide.red': {}
       'group.rewards.guide.red-time': {}
-      'group.rewards.guide.orange': {}
-      'group.rewards.guide.orange-time': {}
+      'group.rewards.guide.yellow': {}
+      'group.rewards.guide.yellow-time': {}
       'group.rewards.guide.green': {}
       'group.rewards.guide.green-time': {}
-      'group.rewards.guide.brand': {}
-      'group.rewards.guide.brand-time': {}
+      'group.rewards.guide.blue': {}
+      'group.rewards.guide.blue-time': {}
       'group.rewards.guide.counts': {}
       'group.rewards.guide.close': {}
       'sort.balance-asc': {}

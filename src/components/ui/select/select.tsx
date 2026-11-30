@@ -13,11 +13,25 @@ function SelectValue(props: SelectPrimitive.Value.Props) {
   return <SelectPrimitive.Value {...props} className={cn(styles.value, props.className)} />
 }
 
-function SelectTrigger(props: SelectPrimitive.Trigger.Props) {
+interface SelectTriggerProps extends SelectPrimitive.Trigger.Props {
+  size?: 'sm' | 'md' | 'lg'
+}
+
+function SelectTrigger(props: SelectTriggerProps) {
+  const triggerProps = { ...props }
+  delete triggerProps.size
+
   return (
-    <SelectPrimitive.Trigger {...props} className={cn(styles.trigger, props.className)}>
+    <SelectPrimitive.Trigger
+      {...triggerProps}
+      data-ui-size={props.size ?? 'md'}
+      className={cn(styles.trigger, props.className)}
+    >
       {props.children}
-      <SelectPrimitive.Icon className={styles.icon} render={<span className="i-ph:caret-down" />} />
+      <SelectPrimitive.Icon
+        className={styles.icon}
+        render={<span className="i-ph:caret-down-bold" />}
+      />
     </SelectPrimitive.Trigger>
   )
 }
@@ -63,7 +77,7 @@ function SelectItem(props: SelectPrimitive.Item.Props) {
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
         className={styles.indicator}
-        render={<span className="i-ph:check" />}
+        render={<span className="i-ph:check-bold" />}
       />
     </SelectPrimitive.Item>
   )

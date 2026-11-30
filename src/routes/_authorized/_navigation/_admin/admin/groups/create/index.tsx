@@ -49,7 +49,7 @@ function CreateGroupPage() {
           render={<Link to="/admin" />}
           title={t('navigation.groups')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.groups.create.title')}</PageLayout.Title>
@@ -112,7 +112,7 @@ function CreateGroupPage() {
         !state.isCoursesError &&
         !state.hasCourses && (
           <GroupEmptyState
-            icon="i-ph:books"
+            icon="i-ph:books-bold"
             title={t('admin.groups.create.courses-empty-title')}
             description={t('admin.groups.create.courses-empty-description')}
           >

@@ -10,6 +10,7 @@ import {
   FieldLabel,
   IconButton,
   Input,
+  InputGroup,
   Loader,
   Select,
 } from '#/components/ui'
@@ -51,7 +52,7 @@ function LocalSettingsPage() {
           render={<Link to="/admin/operations" />}
           title={t('admin.operations.back-to-list')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading className={styles.heading}>
           <PageLayout.Title>{t('admin.operations.settings.title')}</PageLayout.Title>
@@ -164,7 +165,7 @@ function LocalSettingsPage() {
                   <FieldLabel htmlFor="operations-correction-explanation">
                     {t('admin.operations.settings.correction.explanation')}
                   </FieldLabel>
-                  <textarea
+                  <InputGroup.Textarea
                     id="operations-correction-explanation"
                     name={field.name}
                     className={styles.textarea}

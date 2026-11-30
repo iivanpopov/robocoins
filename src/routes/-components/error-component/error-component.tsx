@@ -18,7 +18,7 @@ export function ErrorComponent() {
         <Typography variant="caption" className={styles.description}>
           {t('error.description')}
         </Typography>
-        <Button size="lg" className={styles.retry} onClick={() => window.location.reload()}>
+        <Button className={styles.retry} onClick={() => window.location.reload()}>
           {t('error.retry')}
         </Button>
       </div>

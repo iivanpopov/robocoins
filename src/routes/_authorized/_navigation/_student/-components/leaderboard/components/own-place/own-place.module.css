@@ -24,7 +24,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .place {
@@ -44,7 +44,7 @@
   margin-inline: 0.125rem;
   font-size: 0.875rem;
   vertical-align: -0.125em;
-  color: var(--coin);
+  color: var(--foreground);
 }
 
 .gap {

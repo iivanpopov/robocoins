@@ -1,6 +1,5 @@
 import { useTranslate } from '@kanjou/react'
 
-import { GoogleIcon } from '#/components/google-icon'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,9 +15,12 @@ import {
 } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import type { GoogleSettingsNotice } from '#/routes/-utils'
+import { cn } from '#/utils/cn'
 
 import { MaskedReadOnlyField } from '../masked-read-only-field'
 import { useGoogleAccountSettings } from './hooks'
+
+import styles from './google-account-settings.module.css'
 
 export function GoogleAccountSettings(props: {
   userId: number
@@ -40,13 +42,13 @@ export function GoogleAccountSettings(props: {
         <InlineError>{t('settings.google.link-error')}</InlineError>
       )}
       {(settings.googleLink.isPending || (isStatusLoading && !settings.googleLink.isError)) && (
-        <div role="status" className="flex items-center gap-2">
+        <div role="status" className={styles.status}>
           <Loader />
           {t('settings.google.loading')}
         </div>
       )}
       {settings.googleLink.isError && (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className={styles['status-error']}>
           <InlineError>{t('settings.google.status-error')}</InlineError>
           <Button
             type="button"
@@ -63,12 +65,12 @@ export function GoogleAccountSettings(props: {
         <Button
           type="button"
           data-variant="light"
-          className="w-full"
+          className={styles.connect}
           disabled={settings.startLinkMutation.isPending}
           aria-busy={settings.startLinkMutation.isPending}
           onClick={settings.handleStartLink}
         >
-          <GoogleIcon />
+          <span aria-hidden="true" className={cn('i-logos:google-icon', styles['google-icon'])} />
           {t('settings.google.add')}
         </Button>
       )}
@@ -103,6 +105,7 @@ export function GoogleAccountSettings(props: {
                   {t('action.cancel')}
                 </AlertDialogCancel>
                 <AlertDialogAction
+                  data-variant="danger"
                   onClick={settings.handleUnlink}
                   disabled={settings.unlink.isPending}
                   aria-busy={settings.unlink.isPending}

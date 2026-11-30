@@ -38,7 +38,7 @@ export function PracticeResult({
     <div className={styles.result}>
       <header className={styles.header}>
         <span aria-hidden="true" className={styles.icon}>
-          <span className="i-ph:check-circle" />
+          <span className="i-ph:check-circle-bold" />
         </span>
         <div className={styles.heading}>
           <h2 className={styles.title}>{t('admin.operations.practice.result.title')}</h2>
@@ -91,7 +91,6 @@ export function PracticeResult({
           <p>{t('admin.operations.result.refresh-error')}</p>
           <Button
             variant="ghost"
-            size="sm"
             onClick={onRefreshData}
             disabled={isRefreshing}
             aria-busy={isRefreshing}

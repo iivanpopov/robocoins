@@ -9,8 +9,9 @@ import {
   Loader,
   Typography,
 } from '#/components/ui'
-import { InlineError, LearningCard } from '#/routes/-components'
+import { LearningCard } from '#/routes/-components'
 import { parseGroupSchedule } from '#/routes/-utils'
+import { AuthLayout } from '#/routes/_auth/-components'
 
 import { useStepGroup } from './hooks'
 
@@ -22,21 +23,24 @@ export function StepGroup() {
   const t = useTranslate()
 
   return (
-    <form className={styles.form} onSubmit={functions.handleSubmit}>
+    <AuthLayout.Form className={styles.form} onSubmit={functions.handleSubmit}>
       <DrawerHeader className={styles.header}>
         <DrawerTitle className={styles.title}>{t('step.group.title')}</DrawerTitle>
-        <DrawerDescription className={styles.description}>{state.course?.name}</DrawerDescription>
-        <Typography variant="caption">{t('step.group.description')}</Typography>
+        {state.course && (
+          <DrawerDescription className={styles.description}>
+            {t('step.group.description', { course: state.course.name })}
+          </DrawerDescription>
+        )}
       </DrawerHeader>
       <div className={styles.groups}>
         {queries.courses.isPending && <Loader />}
         {queries.courses.isError && (
-          <InlineError
+          <AuthLayout.Error
             onRetry={functions.handleRetryCourses}
             isRetrying={queries.courses.isFetching}
           >
             {t('error.description')}
-          </InlineError>
+          </AuthLayout.Error>
         )}
         {queries.courses.isSuccess && !state.course?.groups?.length && (
           <Typography variant="caption">{t('step.selection.empty')}</Typography>
@@ -65,14 +69,20 @@ export function StepGroup() {
             </LearningCard.Root>
           )
         })}
+        {queries.courses.isSuccess && state.hasSelectionError && (
+          <AuthLayout.Error>
+            <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+            {t('error.group-required')}
+          </AuthLayout.Error>
+        )}
       </div>
       {!!state.course?.groups?.length && (
         <DrawerFooter className={styles.footer}>
-          <Button type="submit" size="lg" disabled={!state.canSubmit}>
+          <Button size="lg" type="submit" disabled={!queries.courses.isSuccess}>
             {t('action.next.title')}
           </Button>
         </DrawerFooter>
       )}
-    </form>
+    </AuthLayout.Form>
   )
 }

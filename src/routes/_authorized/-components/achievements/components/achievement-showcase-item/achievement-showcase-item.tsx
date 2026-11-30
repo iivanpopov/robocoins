@@ -28,7 +28,7 @@ export function AchievementShowcaseItem(props: AchievementShowcaseItemProps) {
           <h3 className={styles.name}>{props.achievement.name}</h3>
           {props.achievement.earned && (
             <span className={styles.earned}>
-              <span aria-hidden="true" className="i-ph:check-circle-fill" />
+              <span aria-hidden="true" className="i-ph:check-circle-bold" />
               {t('achievements.earned')}
             </span>
           )}

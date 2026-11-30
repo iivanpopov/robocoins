@@ -28,7 +28,7 @@ export function ToastClose({ children, ...props }: ToastPrimitive.Close.Props) {
     <ToastPrimitive.Close
       aria-label="Close toast"
       className={styles.close}
-      render={<Button variant="ghost" size="sm" />}
+      render={<Button variant="ghost" />}
       {...props}
     >
       {children ?? '×'}

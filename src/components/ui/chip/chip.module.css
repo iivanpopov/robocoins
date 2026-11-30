@@ -11,19 +11,13 @@
   cursor: pointer;
   outline: none;
   background: var(--chip-background, var(--surface));
-  border: none;
-  border-radius: var(--rounded-full);
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    transform 0.15s ease;
+  border: var(--accent-border);
+  border-radius: var(--control-radius);
+  transition: background-color 0.15s ease;
 
   &:focus-visible {
-    box-shadow: 0 0 0 2px var(--brand);
-  }
-
-  &:active {
-    transform: scale(0.97);
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
   }
 
   &[data-disabled] {
@@ -33,13 +27,13 @@
 }
 
 .md {
-  height: 2.25rem;
+  height: var(--control-md);
   padding: 0 var(--spacing-md);
   font-size: 0.8125rem;
 }
 
 .lg {
-  height: 3.25rem;
+  height: var(--control-lg);
   padding: 0 1.25rem;
   font-size: 1rem;
 }
@@ -51,5 +45,5 @@
 
 .error[aria-pressed='true'] {
   color: var(--error-foreground);
-  background: var(--red-600);
+  background: var(--error);
 }

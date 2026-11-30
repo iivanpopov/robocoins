@@ -1,16 +1,19 @@
 .button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  --control-size: var(--control-md);
+
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  font-size: 1.125rem;
+  color: var(--foreground);
   cursor: pointer;
-  outline: none;
-  background: transparent;
-  border: none;
-  transition: color 0.15s ease;
 
   &:focus-visible {
-    outline: 2px solid var(--brand);
-    outline-offset: 2px;
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
   }
 
   &[data-disabled],
@@ -18,41 +21,36 @@
     cursor: not-allowed;
     opacity: 0.5;
   }
-}
 
-.sm {
-  width: 2.25rem;
-  height: 2.25rem;
-  font-size: 1rem;
-  border-radius: var(--rounded-md);
-}
+  &[data-ui-size='sm'] {
+    --control-size: var(--control-sm);
+  }
 
-.md {
-  width: 2.75rem;
-  height: 2.75rem;
-  font-size: 1.125rem;
-  border-radius: var(--rounded-md);
-}
+  &[data-ui-size='lg'] {
+    --control-size: var(--control-lg);
 
-.lg {
-  width: 3.25rem;
-  height: 3.25rem;
-  font-size: 1.25rem;
-  border-radius: var(--rounded-md);
-}
-
-.contain,
-.ghost {
-  color: var(--foreground);
-
-  &:hover,
-  &:active,
-  &:focus-visible,
-  &[data-popup-open] {
-    color: var(--brand);
+    font-size: 1.25rem;
   }
 }
 
 .contain {
   background: var(--surface);
+  border: var(--control-border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow);
+}
+
+.ghost {
+  background: transparent;
+  border: none;
+  border-radius: var(--control-radius);
+}
+
+.contain,
+.ghost {
+  &:hover:not(:disabled, [data-disabled]),
+  &[aria-pressed='true'],
+  &[data-popup-open] {
+    background: var(--brand);
+  }
 }

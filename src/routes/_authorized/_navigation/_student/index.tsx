@@ -15,7 +15,13 @@ import { LAST_LOG_ON_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-const
 import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
 import { readExpiringStorage, writeExpiringStorage } from '#/utils/storage'
 
-import { EarnWays, GoalCard, HistoryPreview, LeaderboardPreview, StudentHero } from './-components'
+import {
+  EarnWays,
+  GoalCard,
+  HistoryPreview,
+  LeaderboardPreview,
+  StudentHeader,
+} from './-components'
 import { DailyMission } from './-components/daily-mission'
 import {
   getWeeklyLeaderboardQueryOptions,
@@ -103,13 +109,8 @@ function StudentPage() {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root
-      variant="comfortable"
-      render={<main />}
-      className={styles.page}
-      data-gradient={state.gradientVariant}
-    >
-      <StudentHero
+    <PageLayout.Root variant="comfortable" render={<main />} className={styles.page}>
+      <StudentHeader
         name={state.profile.name}
         avatar={state.avatar}
         avatarRing={state.avatarRing}

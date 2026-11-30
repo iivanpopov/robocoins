@@ -97,7 +97,6 @@ export function StudentOperationResultRow({
           {result.historyCheck === 'idle' && (
             <Button
               variant="ghost"
-              size="sm"
               disabled={isRunning}
               onClick={() => onCheckHistory(result.studentId)}
             >
@@ -115,7 +114,6 @@ export function StudentOperationResultRow({
               <p className={styles.error}>{t('admin.balance.unknown.verify-error')}</p>
               <Button
                 variant="ghost"
-                size="sm"
                 disabled={isRunning}
                 onClick={() => onCheckHistory(result.studentId)}
               >

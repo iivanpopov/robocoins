@@ -4,6 +4,7 @@ import { type SyntheticEvent, useState } from 'react'
 
 import { useLoginAuthLoginPost } from '#/api/hooks/useLoginAuthLoginPost'
 import { useField } from '#/hooks/use-field'
+import { useKeyboardInset } from '#/hooks/use-keyboard-inset'
 import { startGoogleOAuth } from '#/lib/google-oauth'
 import { getHomePath } from '#/routes/-utils'
 
@@ -13,6 +14,8 @@ export function useLoginPage() {
   const search = useSearch({ from: '/_auth/login/' })
 
   const [showGoogleNotice, setShowGoogleNotice] = useState(true)
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false)
+  const keyboardInset = useKeyboardInset()
 
   const loginMutation = useLoginAuthLoginPost()
   const googleMutation = useMutation({ mutationFn: () => startGoogleOAuth('login') })
@@ -31,6 +34,8 @@ export function useLoginPage() {
   })
 
   const isSignInDisabled = loginMutation.isPending || googleMutation.isPending
+  const hasPasswordError = Boolean(passwordField.error || loginMutation.isError)
+  const passwordType = isPasswordVisible ? 'text' : 'password'
 
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -44,8 +49,19 @@ export function useLoginPage() {
     googleMutation.mutate()
   }
 
+  function handleTogglePassword() {
+    setIsPasswordVisible((isVisible) => !isVisible)
+  }
+
   return {
-    state: { isSignInDisabled, googleNotice: showGoogleNotice && search.google },
+    state: {
+      isSignInDisabled,
+      googleNotice: showGoogleNotice && search.google,
+      isPasswordVisible,
+      passwordType,
+      hasPasswordError,
+      keyboardInset,
+    },
     mutations: {
       login: loginMutation,
       google: googleMutation,
@@ -53,6 +69,7 @@ export function useLoginPage() {
     functions: {
       handleSubmit,
       handleGoogleLogin,
+      handleTogglePassword,
     },
     features: {
       passwordField,

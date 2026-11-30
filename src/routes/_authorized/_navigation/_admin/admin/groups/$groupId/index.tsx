@@ -35,7 +35,7 @@ function GroupDetailsPage() {
           render={<Link to="/admin" />}
           title={t('navigation.groups')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{groupName}</PageLayout.Title>
@@ -58,7 +58,7 @@ function GroupDetailsPage() {
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:users-three"
+          icon="i-ph:users-three-bold"
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >
@@ -79,7 +79,7 @@ function GroupDetailsPage() {
                 className={styles['manage-link']}
               >
                 <span>{t('admin.groups.teachers.entry')}</span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
             </div>
             {!state.teachers.length && (
@@ -107,7 +107,7 @@ function GroupDetailsPage() {
                 className={styles['manage-link']}
               >
                 <span>{t('admin.groups.detail.students-manage')}</span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
             </div>
             {!state.students.length && !state.studentsCount && (
@@ -134,7 +134,7 @@ function GroupDetailsPage() {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles['action-icon']} data-icon="practice">
-                  <span className="i-ph:check-circle" />
+                  <span className="i-ph:check-circle-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>{t('group.practice.title')}</span>
@@ -142,7 +142,7 @@ function GroupDetailsPage() {
                     {t('admin.groups.detail.practice-description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
               {/* No API integration: rename, course change, and deletion only update local state.
               <Link
@@ -151,7 +151,7 @@ function GroupDetailsPage() {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles['action-icon']} data-icon="rename">
-                  <span className="i-ph:pencil-simple" />
+                  <span className="i-ph:pencil-simple-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>{t('admin.groups.detail.rename')}</span>
@@ -159,7 +159,7 @@ function GroupDetailsPage() {
                     {t('admin.groups.detail.rename-description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
               <Link
                 to="/admin/groups/$groupId/course"
@@ -167,7 +167,7 @@ function GroupDetailsPage() {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles['action-icon']} data-icon="course">
-                  <span className="i-ph:books" />
+                  <span className="i-ph:books-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>
@@ -177,7 +177,7 @@ function GroupDetailsPage() {
                     {t('admin.groups.detail.change-course-description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
               <Link
                 to="/admin/groups/$groupId/delete"
@@ -186,7 +186,7 @@ function GroupDetailsPage() {
                 data-tone="error"
               >
                 <span aria-hidden="true" className={styles['action-icon']} data-icon="delete">
-                  <span className="i-ph:trash" />
+                  <span className="i-ph:trash-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>{t('admin.groups.delete.action')}</span>
@@ -194,7 +194,7 @@ function GroupDetailsPage() {
                     {t('admin.groups.detail.delete-description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
               */}
             </div>

@@ -33,8 +33,8 @@
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.45;
-  color: var(--amber-700);
-  background: color-mix(in srgb, var(--amber-400) 16%, var(--surface));
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
   border-radius: var(--rounded-md);
 }
 
@@ -52,7 +52,7 @@
   align-items: flex-start;
   padding: var(--spacing-sm);
   font-size: 0.8125rem;
-  color: var(--error);
+  color: var(--error-text);
   background: color-mix(in srgb, var(--error) 10%, var(--surface));
   border-radius: var(--rounded-md);
 }

@@ -1,0 +1,42 @@
+.form {
+  padding-block-end: var(--keyboard-inset, 0);
+  margin-block-start: calc(var(--auth-padding-block-end) - var(--auth-padding-block-start));
+}
+
+.layout {
+  justify-content: safe center;
+}
+
+.coin {
+  align-self: center;
+  font-size: 2.25rem;
+  transform: rotate(20deg);
+}
+
+.layout .title {
+  margin-bottom: var(--spacing-xl);
+  font-size: clamp(2.25rem, 5vw, 2.375rem);
+  text-align: center;
+  letter-spacing: var(--heading-letter-spacing);
+}
+
+.submit {
+  margin-top: var(--spacing-lg);
+}
+
+.google-error {
+  margin-top: var(--spacing-md);
+}
+
+.google-icon {
+  font-size: 1.25rem;
+}
+
+.separator {
+  margin-block: 18px 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #525252;
+  text-align: center;
+}

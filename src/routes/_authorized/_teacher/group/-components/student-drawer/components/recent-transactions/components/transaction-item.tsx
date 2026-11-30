@@ -70,7 +70,7 @@ export function TransactionItem(props: TransactionItemProps) {
         style={{ transform: confirmSurfaceTransform }}
       >
         <span aria-hidden="true" className={styles['confirm-indicator']}>
-          <span className="i-ph:arrow-counter-clockwise" />
+          <span className="i-ph:arrow-counter-clockwise-bold" />
         </span>
         <button
           type="button"
@@ -117,7 +117,7 @@ export function TransactionItem(props: TransactionItemProps) {
           <span
             aria-hidden="true"
             title={t('award.cancel.locked')}
-            className={cn('i-ph:lock', styles['lock-indicator'])}
+            className={cn('i-ph:lock-bold', styles['lock-indicator'])}
           />
         )}
       </button>

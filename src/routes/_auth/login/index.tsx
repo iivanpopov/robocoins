@@ -1,14 +1,15 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
+import type { CSSProperties } from 'react'
 
-import { GoogleIcon } from '#/components/google-icon'
-import { HeroButton, Loader, Typography } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import { Button, Field, InputGroup, Loader } from '#/components/ui'
 import { validateGoogleLoginSearch } from '#/routes/-utils'
+import { cn } from '#/utils/cn'
 
 import { AuthLayout } from '../-components'
-import { HeroPasswordInput } from './-components'
 import { useLoginPage } from './-hooks'
+
+import styles from './index.module.css'
 
 export const Route = createFileRoute('/_auth/login/')({
   validateSearch: validateGoogleLoginSearch,
@@ -21,57 +22,104 @@ function RouteComponent() {
   const t = useTranslate()
 
   return (
-    <form method="post" className="flex flex-1 flex-col" onSubmit={functions.handleSubmit}>
-      <AuthLayout.Root>
+    <AuthLayout.Form
+      method="post"
+      className={styles.form}
+      style={{ '--keyboard-inset': `${state.keyboardInset}px` } as CSSProperties}
+      onSubmit={functions.handleSubmit}
+    >
+      <AuthLayout.Root className={styles.layout}>
         <AuthLayout.Top>
-          <Typography variant="title">{t('action.login.title')}</Typography>
-          <Typography variant="caption">{t('action.login.description')}</Typography>
-          <HeroPasswordInput
-            id="password"
-            name="password"
-            value={features.passwordField.value}
-            onChange={(event) => features.passwordField.handleChange(event.target.value)}
-            onBlur={features.passwordField.handleBlur}
-            aria-invalid={!!features.passwordField.error || mutations.login.isError}
-            className="mt-4"
-          />
-          {mutations.login.isError && (
-            <InlineError id="password-error" className="mt-4">
-              {t('error.incorrect-password')}
-            </InlineError>
-          )}
-        </AuthLayout.Top>
-
-        <AuthLayout.Bottom>
-          <HeroButton type="submit" className="w-full" disabled={state.isSignInDisabled}>
+          <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.coin)} />
+          <AuthLayout.Title className={styles.title}>{t('action.login.title')}</AuthLayout.Title>
+          <Field.Root>
+            <Field.Label htmlFor="password">{t('field.password.caption')}</Field.Label>
+            <InputGroup.Root size="lg">
+              <InputGroup.Addon aria-hidden="true">
+                <span className="i-ph:lock-simple-bold" />
+              </InputGroup.Addon>
+              <InputGroup.Input
+                id="password"
+                name="password"
+                autoComplete="current-password"
+                type={state.passwordType}
+                value={features.passwordField.value}
+                onChange={(event) => features.passwordField.handleChange(event.target.value)}
+                onBlur={features.passwordField.handleBlur}
+                aria-invalid={state.hasPasswordError}
+                aria-describedby={
+                  (state.hasPasswordError && 'password-error password-hint') || 'password-hint'
+                }
+              />
+              <InputGroup.Addon align="inline-end">
+                <InputGroup.Button
+                  size="lg"
+                  onClick={functions.handleTogglePassword}
+                  aria-label={t('field.password.show')}
+                  aria-pressed={state.isPasswordVisible}
+                  aria-controls="password"
+                >
+                  {!state.isPasswordVisible && (
+                    <span className="i-ph:eye-bold" aria-hidden="true" />
+                  )}
+                  {state.isPasswordVisible && (
+                    <span className="i-ph:eye-slash-bold" aria-hidden="true" />
+                  )}
+                </InputGroup.Button>
+              </InputGroup.Addon>
+            </InputGroup.Root>
+            {state.hasPasswordError && (
+              <Field.Error id="password-error">
+                <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+                {mutations.login.isError && t('error.incorrect-password')}
+                {!mutations.login.isError && t('error.password-length')}
+              </Field.Error>
+            )}
+            <Field.Description id="password-hint">
+              {t('action.login.description')}
+            </Field.Description>
+          </Field.Root>
+          <Button
+            size="lg"
+            type="submit"
+            className={styles.submit}
+            disabled={state.isSignInDisabled}
+          >
             {features.passwordField.isSubmitting && <Loader />}
             {!features.passwordField.isSubmitting && t('action.enter.title')}
-          </HeroButton>
-          <HeroButton
+          </Button>
+          <p className={styles.separator}>{t('auth.login.or')}</p>
+          <Button
+            size="lg"
             type="button"
             data-variant="light"
-            className="mt-3 w-full gap-2"
             disabled={state.isSignInDisabled}
             onClick={functions.handleGoogleLogin}
             aria-busy={mutations.google.isPending}
           >
-            <GoogleIcon />
+            <span aria-hidden="true" className={cn('i-logos:google-icon', styles['google-icon'])} />
             {t('auth.google.button')}
-          </HeroButton>
+          </Button>
           {state.googleNotice === 'not_linked' && (
-            <InlineError className="mt-3">{t('auth.google.not-linked')}</InlineError>
+            <AuthLayout.Error className={styles['google-error']}>
+              {t('auth.google.not-linked')}
+            </AuthLayout.Error>
           )}
           {state.googleNotice === 'session_expired' && (
-            <InlineError className="mt-3">{t('auth.google.session-expired')}</InlineError>
+            <AuthLayout.Error className={styles['google-error']}>
+              {t('auth.google.session-expired')}
+            </AuthLayout.Error>
           )}
           {(state.googleNotice === 'error' || mutations.google.isError) && (
-            <InlineError className="mt-3">{t('auth.google.error')}</InlineError>
+            <AuthLayout.Error className={styles['google-error']}>
+              {t('auth.google.error')}
+            </AuthLayout.Error>
           )}
-          <Typography variant="caption" className="text-center mt-6">
+          <AuthLayout.Footer>
             {t.rich('caption.has-no-account', { to: '/register' })}
-          </Typography>
-        </AuthLayout.Bottom>
+          </AuthLayout.Footer>
+        </AuthLayout.Top>
       </AuthLayout.Root>
-    </form>
+    </AuthLayout.Form>
   )
 }

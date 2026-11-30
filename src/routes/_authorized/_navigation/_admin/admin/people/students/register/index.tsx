@@ -30,7 +30,7 @@ function RegisterStudentPage() {
     <PageLayout.Root className={styles.page}>
       <PageLayout.Header align="end" centered>
         <IconButton onClick={functions.handleBack} title={t('students.profile.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('students.register.title')}</PageLayout.Title>
@@ -39,7 +39,10 @@ function RegisterStudentPage() {
 
       {state.created && (
         <article className={styles.success}>
-          <span aria-hidden="true" className={cn('i-ph:check-circle', styles['success-icon'])} />
+          <span
+            aria-hidden="true"
+            className={cn('i-ph:check-circle-bold', styles['success-icon'])}
+          />
           <h2 className={styles['success-title']}>{t('students.register.success.title')}</h2>
           <p className={styles['success-description']}>
             {t('students.register.success.description', { name: state.created.name })}
@@ -56,10 +59,10 @@ function RegisterStudentPage() {
             onClick={features.clipboard.functions.handleCopy}
           >
             {features.clipboard.state.isCopied && (
-              <span aria-hidden="true" className="i-ph:check" />
+              <span aria-hidden="true" className="i-ph:check-bold" />
             )}
             {!features.clipboard.state.isCopied && (
-              <span aria-hidden="true" className="i-ph:copy" />
+              <span aria-hidden="true" className="i-ph:copy-bold" />
             )}
             {t('students.register.success.copy')}
           </Button>

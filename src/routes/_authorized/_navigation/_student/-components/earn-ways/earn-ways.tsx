@@ -1,7 +1,6 @@
 import { useTranslate } from '@kanjou/react'
 
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { Mascot } from '#/components/mascot'
 import { cn } from '#/utils/cn'
 
 import { ReasonIcon } from '../reason-icon'
@@ -39,7 +38,6 @@ export function EarnWays() {
 
   return (
     <section className={styles.section} aria-labelledby="earn-ways-title">
-      <Mascot mood="explaining" size={64} alt="" aria-hidden="true" className={styles.helper} />
       <h2 id="earn-ways-title" className={styles.title}>
         {t('profile.earn.title')}
       </h2>

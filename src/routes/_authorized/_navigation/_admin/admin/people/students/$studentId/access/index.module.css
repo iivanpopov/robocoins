@@ -44,12 +44,13 @@
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
   background: var(--surface);
-  border-radius: var(--rounded-lg);
+  border: var(--accent-border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow);
 }
 
 .section-title {
   font-size: 1.0625rem;
-  font-weight: 700;
   color: var(--foreground);
 }
 
@@ -85,9 +86,9 @@
   min-height: 1.25rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--green-700);
+  color: var(--success-text);
 }
 
 .copy-status-error {
-  color: var(--error);
+  color: var(--error-text);
 }

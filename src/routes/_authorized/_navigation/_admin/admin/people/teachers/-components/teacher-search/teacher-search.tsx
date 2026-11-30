@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { ChangeEvent } from 'react'
 
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '#/components/ui'
+import { InputGroup } from '#/components/ui'
 
 import styles from './teacher-search.module.css'
 
@@ -22,23 +22,23 @@ export function TeacherSearch({ searchQuery, onSearchChange }: TeacherSearchProp
   }
 
   return (
-    <InputGroup className={styles.search}>
-      <InputGroupAddon align="inline-start">
-        <span className="i-ph:magnifying-glass" />
-      </InputGroupAddon>
-      <InputGroupInput
+    <InputGroup.Root className={styles.search}>
+      <InputGroup.Addon align="inline-start">
+        <span className="i-ph:magnifying-glass-bold" />
+      </InputGroup.Addon>
+      <InputGroup.Input
         type="search"
         placeholder={t('admin.teachers.search.placeholder')}
         value={searchQuery}
         onChange={handleInputChange}
       />
       {!!searchQuery && (
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton onClick={handleClearSearch} title={t('action.clear-search.title')}>
-            <span className="i-ph:x" />
-          </InputGroupButton>
-        </InputGroupAddon>
+        <InputGroup.Addon align="inline-end">
+          <InputGroup.Button onClick={handleClearSearch} title={t('action.clear-search.title')}>
+            <span className="i-ph:x-bold" />
+          </InputGroup.Button>
+        </InputGroup.Addon>
       )}
-    </InputGroup>
+    </InputGroup.Root>
   )
 }

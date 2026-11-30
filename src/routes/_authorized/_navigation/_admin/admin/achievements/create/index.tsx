@@ -30,7 +30,7 @@ function CreateAchievementPage() {
               render={<Link to="/admin/achievements" />}
               title={t('admin.achievements.title')}
             >
-              <span aria-hidden="true" className="i-ph:arrow-left" />
+              <span aria-hidden="true" className="i-ph:arrow-left-bold" />
             </IconButton>
             <PageLayout.Heading>
               <PageLayout.Title>{t('admin.achievements.create.title')}</PageLayout.Title>

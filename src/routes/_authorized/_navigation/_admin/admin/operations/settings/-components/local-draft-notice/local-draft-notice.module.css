@@ -3,14 +3,14 @@
   gap: var(--spacing-sm);
   align-items: flex-start;
   padding: var(--spacing-md);
-  background: color-mix(in srgb, var(--amber-400) 14%, var(--surface));
+  background: color-mix(in srgb, var(--brand) 14%, var(--surface));
   border-radius: var(--rounded-md);
 }
 
 .icon {
   flex-shrink: 0;
   font-size: 1.25rem;
-  color: var(--amber-700);
+  color: var(--foreground);
 }
 
 .copy {
@@ -22,7 +22,6 @@
 
 .title {
   font-size: 0.9375rem;
-  font-weight: 700;
   color: var(--foreground);
 }
 

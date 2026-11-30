@@ -32,8 +32,6 @@
 .name {
   margin: 0;
   font-size: 1.0625rem;
-  font-weight: 700;
-  line-height: 1.25;
   color: var(--foreground);
 }
 
@@ -71,7 +69,7 @@
 
 .success-icon {
   font-size: 2.5rem;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .deleted-name {

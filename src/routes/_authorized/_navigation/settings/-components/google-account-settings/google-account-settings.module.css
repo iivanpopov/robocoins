@@ -1,0 +1,18 @@
+.status,
+.status-error {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.status-error {
+  flex-wrap: wrap;
+}
+
+.connect {
+  width: 100%;
+}
+
+.google-icon {
+  font-size: 1.25rem;
+}

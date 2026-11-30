@@ -22,6 +22,7 @@ import {
 } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useGetTeacherGroupsTeacherGroupsGet } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import type { StudentProfileResponse } from '#/api/types'
+import { useKeyboardInset } from '#/hooks/use-keyboard-inset'
 import {
   AVATARS,
   isAvatarRing,
@@ -41,7 +42,6 @@ import {
   type ProfileFieldSaveState,
   type ProfileSaveOutcome,
 } from '../-types'
-import { useKeyboardInset } from './use-keyboard-inset'
 
 const INITIAL_FIELD_SAVE_STATES: Record<ProfileField, ProfileFieldSaveState> = {
   nickname: 'idle',

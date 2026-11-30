@@ -15,31 +15,3 @@
   gap: var(--spacing-sm);
   align-items: center;
 }
-
-.reset {
-  min-height: 2.5rem;
-  padding: 0 var(--spacing-md);
-  font-family: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--foreground);
-  cursor: pointer;
-  outline: none;
-  background: var(--surface);
-  border: none;
-  border-radius: var(--rounded-lg);
-}
-
-.reset:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.reset:focus-visible {
-  outline: 3px solid var(--brand);
-  outline-offset: 2px;
-}
-
-.reset:hover:not(:disabled) {
-  background: var(--muted);
-}

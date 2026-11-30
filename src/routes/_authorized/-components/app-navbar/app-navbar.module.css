@@ -5,10 +5,3 @@
     box-shadow 240ms ease;
   view-transition-name: navbar;
 }
-
-.shop-navbar {
-  --active: var(--foreground);
-
-  color: var(--foreground);
-  background: var(--surface);
-}

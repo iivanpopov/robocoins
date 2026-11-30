@@ -55,7 +55,7 @@ function GroupCoursePage() {
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
           title={t('admin.groups.back-to-group')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.groups.change-course.title')}</PageLayout.Title>
@@ -76,7 +76,7 @@ function GroupCoursePage() {
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:users-three"
+          icon="i-ph:users-three-bold"
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >
@@ -88,7 +88,7 @@ function GroupCoursePage() {
 
       {state.group && !state.errorKey && !state.courses.length && (
         <GroupEmptyState
-          icon="i-ph:books"
+          icon="i-ph:books-bold"
           title={t('admin.groups.change-course.courses-empty-title')}
           description={t('admin.groups.change-course.courses-empty-description')}
         >

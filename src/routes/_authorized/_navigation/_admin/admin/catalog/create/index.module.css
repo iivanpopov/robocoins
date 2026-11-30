@@ -25,7 +25,7 @@
 
 .success-icon {
   font-size: 2.5rem;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .summary {
@@ -70,7 +70,6 @@
 
 .preview-title {
   font-size: 0.875rem;
-  font-weight: 700;
   color: var(--foreground);
 }
 
@@ -111,7 +110,7 @@
 .preview-error {
   font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--error);
+  color: var(--error-text);
 }
 
 .image-empty {
@@ -163,6 +162,6 @@
 
 .primary-action:focus-visible,
 .secondary-action:focus-visible {
-  outline: 3px solid var(--brand);
-  outline-offset: 2px;
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }

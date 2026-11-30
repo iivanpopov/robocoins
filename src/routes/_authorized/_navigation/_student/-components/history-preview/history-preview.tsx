@@ -1,6 +1,5 @@
 import { useTranslate } from '@kanjou/react'
 
-import { Mascot } from '#/components/mascot'
 import { Button, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { formatSignedAmount } from '#/routes/-utils'
@@ -55,7 +54,7 @@ export function HistoryPreview(props: HistoryPreviewProps) {
         {!!items.length && (
           <Button variant="link" className={styles.all} onClick={props.onViewAll}>
             {t('profile.history.all')}
-            <span aria-hidden="true" className="i-ph:caret-right" />
+            <span aria-hidden="true" className="i-ph:caret-right-bold" />
           </Button>
         )}
       </div>
@@ -71,8 +70,7 @@ export function HistoryPreview(props: HistoryPreviewProps) {
       )}
       {!props.isPending && !props.isError && !items.length && (
         <div className={styles.empty}>
-          <Mascot mood="support" size={120} className={styles['empty-mascot']} />
-          <p className={styles['empty-text']}>{t('profile.history.empty.mascot')}</p>
+          <p className={styles['empty-text']}>{t('profile.history.empty.caption')}</p>
         </div>
       )}
       {!!items.length && (
@@ -112,7 +110,7 @@ export function HistoryPreview(props: HistoryPreviewProps) {
                 )}
               >
                 {formatSignedAmount(item.transaction.signedAmount)}
-                <span aria-hidden="true" className={cn('i-ph:coin', styles['amount-coin'])} />
+                <span aria-hidden="true" className={cn('i-ph:coin-bold', styles['amount-coin'])} />
               </span>
             </li>
           ))}

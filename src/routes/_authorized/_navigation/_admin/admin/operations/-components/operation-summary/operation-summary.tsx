@@ -77,7 +77,6 @@ export function OperationSummary({
           <p>{t('admin.operations.result.refresh-error')}</p>
           <Button
             variant="ghost"
-            size="sm"
             onClick={onRefreshData}
             disabled={isRefreshing}
             aria-busy={isRefreshing}

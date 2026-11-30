@@ -45,7 +45,7 @@ export function Podium(props: PodiumProps) {
               />
             </Link>
             {entry.rank === 1 && (
-              <span aria-hidden="true" className={cn('i-ph:crown', styles.crown)} />
+              <span aria-hidden="true" className={cn('i-ph:crown-bold', styles.crown)} />
             )}
           </span>
           <span className={styles.meta}>

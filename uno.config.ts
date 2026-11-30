@@ -1,10 +1,12 @@
-import { defineConfig, presetIcons, presetMini } from 'unocss'
+import { defineConfig, presetIcons } from 'unocss'
 
 export default defineConfig({
   presets: [
-    presetIcons(),
-    presetMini({
-      preflight: false,
+    presetIcons({
+      extraProperties: {
+        display: 'inline-block',
+        'vertical-align': 'middle',
+      },
     }),
   ],
 })

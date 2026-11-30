@@ -15,6 +15,8 @@ import { NotFoundComponent } from '#/routes/-components/not-found-component'
 import { RequestErrorComponent } from '#/routes/-components/request-error-component'
 import { animationsDisabled } from '#/utils/motion'
 
+import styles from './__root.module.css'
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   beforeLoad: () => ({
     animationsDisabled: animationsDisabled(),
@@ -50,7 +52,7 @@ function RootShell(props: { children: ReactNode }) {
 
 function RootComponent() {
   return (
-    <div className="h-dvh">
+    <div className={styles.viewport}>
       <Outlet />
     </div>
   )

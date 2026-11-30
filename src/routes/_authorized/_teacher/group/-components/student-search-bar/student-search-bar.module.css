@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 2.375rem;
+  min-height: var(--control-md);
   padding: 0 0.625rem;
   font-family: inherit;
   font-size: 0.8125rem;
@@ -40,17 +40,16 @@
 }
 
 .popover-option:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: -2px;
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }
 
 .popover-option[data-active] {
   font-weight: 700;
-  color: var(--brand);
-  background: oklch(62.3% 0.214 259.815deg / 8%);
+  background: var(--brand);
 }
 
 .check-icon {
   font-size: 1rem;
-  color: var(--brand);
+  color: var(--foreground);
 }

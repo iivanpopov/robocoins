@@ -32,8 +32,8 @@ export function ResultPanel({
         aria-hidden="true"
         className={cn(
           styles.icon,
-          tone === 'success' && 'i-ph:check-circle',
-          tone === 'local' && 'i-ph:info',
+          tone === 'success' && 'i-ph:check-circle-bold',
+          tone === 'local' && 'i-ph:info-bold',
         )}
       />
       <h2 className={styles.title}>{title}</h2>

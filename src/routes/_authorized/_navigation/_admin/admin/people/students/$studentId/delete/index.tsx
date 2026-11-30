@@ -57,7 +57,7 @@ function StudentDeletePage() {
           }
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('students.delete.title')}</PageLayout.Title>
@@ -81,7 +81,7 @@ function StudentDeletePage() {
         <>
           <article className={styles.note}>
             <span aria-hidden="true" className={styles['note-icon']}>
-              <span className="i-ph:warning-circle" />
+              <span className="i-ph:warning-circle-bold" />
             </span>
             <div className={styles['note-copy']}>
               <div className={styles.identity}>
@@ -177,7 +177,7 @@ function StudentDeletePage() {
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-              <AlertDialogAction onClick={functions.handleConfirmDelete}>
+              <AlertDialogAction data-variant="danger" onClick={functions.handleConfirmDelete}>
                 {t('action.continue-locally')}
               </AlertDialogAction>
             </AlertDialogFooter>

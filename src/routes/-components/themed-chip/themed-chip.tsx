@@ -27,8 +27,8 @@ export function ThemedChip({
   return (
     <Chip {...props} type="button">
       {icon && !!resolvedCategory && <CategoryIcon category={resolvedCategory} />}
-      {icon && type === 'reward' && <span aria-hidden="true" className="i-ph:cube" />}
-      {icon && type === 'privilege' && <span aria-hidden="true" className="i-ph:star-four" />}
+      {icon && type === 'reward' && <span aria-hidden="true" className="i-ph:cube-bold" />}
+      {icon && type === 'privilege' && <span aria-hidden="true" className="i-ph:star-four-bold" />}
       {children}
     </Chip>
   )

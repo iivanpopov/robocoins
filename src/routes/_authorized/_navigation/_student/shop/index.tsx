@@ -5,7 +5,7 @@ import * as v from 'valibot'
 import { getShopRewardsShopGetQueryOptions } from '#/api/hooks/useGetShopRewardsShopGet'
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import type { StudentProfileResponse } from '#/api/types'
-import { Loader } from '#/components/ui'
+import { Button, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
 import { cn } from '#/utils/cn'
@@ -51,37 +51,33 @@ function ShopPage() {
   const t = useTranslate()
 
   return (
-    <main
-      className={cn('galaxy', styles.galaxy, state.isListView && styles['list-view'])}
-      data-galaxy=""
-      ref={refs.map}
-    >
+    <main className={styles.shop} data-galaxy="" ref={refs.map}>
       <header
         className={cn(styles['shop-header'], !state.isRewardActive && styles['shop-header-solid'])}
       >
         {!state.isRewardActive && (
           <div className={styles['view-switch']} role="group" aria-label={t('shop.view.label')}>
-            <button
+            <Button
               type="button"
               aria-pressed={!state.isListView}
               onClick={functions.handleShowGalaxy}
             >
-              <span aria-hidden="true" className="i-ph:planet" />
+              <span aria-hidden="true" className="i-ph:planet-bold" />
               {t('shop.view.galaxy')}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               aria-pressed={state.isListView}
               onClick={functions.handleShowList}
             >
-              <span aria-hidden="true" className="i-ph:list-dashes" />
+              <span aria-hidden="true" className="i-ph:list-dashes-bold" />
               {t('shop.view.list')}
-            </button>
+            </Button>
           </div>
         )}
         <div className={styles.balance} aria-label={t('shop.balance', { count: state.balance })}>
           <span>{t('coins.amount', { count: state.balance })}</span>
-          <span className="i-ph:coin" aria-hidden="true" />
+          <span className="i-ph:coin-bold" aria-hidden="true" />
         </div>
       </header>
       {state.isCatalogPending && (
@@ -96,12 +92,19 @@ function ShopPage() {
           </InlineError>
         </div>
       )}
-      <SpaceBackground className={styles['star-background']} ref={refs.background} variant="shop" />
+      <div className={styles['map-background']} hidden={state.isListView}>
+        <SpaceBackground
+          className={styles['star-background']}
+          ref={refs.background}
+          variant="shop"
+        />
+      </div>
       <div
         className={cn(
           styles['star-field'],
           (state.isRewardVisible || state.isListView) && styles['star-field-hidden'],
         )}
+        aria-hidden={state.isRewardActive || state.isListView}
         inert={state.isRewardActive || state.isListView}
         onPointerDown={functions.handlePointerDown}
         onPointerMove={functions.handlePointerMove}
@@ -127,10 +130,10 @@ function ShopPage() {
           >
             <span className={styles['star-visual']} aria-hidden="true">
               {star.reward.type === 'privilege' && (
-                <span className={cn('i-ph:star-four', styles['star-point'])} />
+                <span className={cn('i-ph:star-four-bold', styles['star-point'])} />
               )}
               {star.reward.type === 'reward' && (
-                <span className={cn('i-ph:cube', styles['star-point'])} />
+                <span className={cn('i-ph:cube-bold', styles['star-point'])} />
               )}
               <RewardSymbol reward={star.reward} className={styles['star-symbol']} />
             </span>
@@ -138,7 +141,7 @@ function ShopPage() {
               <span className={styles['star-name']}>{star.reward.name}</span>
               <span className={styles['star-price']}>
                 {t('coins.amount', { count: star.reward.price })}
-                <span className="i-ph:coin" />
+                <span className="i-ph:coin-bold" />
               </span>
             </span>
           </button>
@@ -168,7 +171,7 @@ function ShopPage() {
                     </span>
                     <span className={styles['card-price']}>
                       {t('coins.amount', { count: reward.price })}
-                      <span className="i-ph:coin" aria-hidden="true" />
+                      <span className="i-ph:coin-bold" aria-hidden="true" />
                     </span>
                   </span>
                 </button>
@@ -186,14 +189,15 @@ function ShopPage() {
           aria-label={state.selectedReward.name}
         >
           <div className={styles['detail-header']}>
-            <button
+            <Button
               className={styles.back}
+              variant="link"
               onClick={functions.handleCloseReward}
               ref={refs.rewardBack}
             >
-              <span className="i-ph:caret-left" aria-hidden="true" />
+              <span className="i-ph:caret-left-bold" aria-hidden="true" />
               {t('shop.reward.back')}
-            </button>
+            </Button>
           </div>
           <div className={styles['detail-scroll']}>
             <RewardArtwork reward={state.selectedReward} />
@@ -202,8 +206,8 @@ function ShopPage() {
                 <span className={styles['reward-type']}>
                   <span
                     className={cn(
-                      state.selectedReward.type === 'reward' && 'i-ph:cube',
-                      state.selectedReward.type === 'privilege' && 'i-ph:star-four',
+                      state.selectedReward.type === 'reward' && 'i-ph:cube-bold',
+                      state.selectedReward.type === 'privilege' && 'i-ph:star-four-bold',
                     )}
                     aria-hidden="true"
                   />
@@ -239,12 +243,11 @@ function ShopPage() {
           <div className={styles['detail-footer']}>
             <div className={styles.price}>
               {t('coins.amount', { count: state.selectedReward.price })}
-              <span className="i-ph:coin" aria-hidden="true" />
+              <span className="i-ph:coin-bold" aria-hidden="true" />
             </div>
             <div className={styles['detail-actions']}>
-              <button
+              <Button
                 type="button"
-                className={styles.goal}
                 onClick={functions.handleChangeGoal}
                 disabled={state.isGoalBusy || state.isCurrentGoal}
                 aria-busy={state.isGoalSaving}
@@ -253,7 +256,7 @@ function ShopPage() {
                 {state.goalAction === 'saving' && t('shop.reward.goal.saving')}
                 {state.goalAction === 'current' && t('shop.reward.goal.current')}
                 {state.goalAction === 'select' && t('shop.reward.goal.select')}
-              </button>
+              </Button>
             </div>
           </div>
         </section>

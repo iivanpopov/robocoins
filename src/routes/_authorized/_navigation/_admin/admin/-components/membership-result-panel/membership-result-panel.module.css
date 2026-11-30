@@ -17,7 +17,7 @@
   flex-shrink: 0;
   margin-top: 0.125rem;
   font-size: 1.5rem;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .heading {
@@ -29,7 +29,6 @@
 
 .title {
   font-size: 1.0625rem;
-  font-weight: 700;
   color: var(--foreground);
 }
 
@@ -91,12 +90,12 @@
 
 .stage[data-status='added'],
 .stage[data-status='removed'] {
-  background: var(--green-50);
+  background: var(--success-surface);
 }
 
 .stage[data-status='added'] .stage-value,
 .stage[data-status='removed'] .stage-value {
-  color: var(--green-700);
+  color: var(--success-text);
 }
 
 .stage[data-status='failed'] {
@@ -104,46 +103,46 @@
 }
 
 .stage[data-status='failed'] .stage-value {
-  color: var(--error);
+  color: var(--error-text);
 }
 
 .stage[data-status='pending'],
 .stage[data-status='waiting'] {
-  background: var(--amber-50);
+  background: color-mix(in srgb, var(--surface), var(--brand) 16%);
 }
 
 .stage[data-status='pending'] .stage-value,
 .stage[data-status='waiting'] .stage-value {
-  color: var(--amber-700);
+  color: var(--foreground);
 }
 
 .stage[data-status='unknown'] {
-  background: var(--amber-50);
+  background: color-mix(in srgb, var(--surface), var(--brand) 16%);
 }
 
 .stage[data-status='unknown'] .stage-value {
-  color: var(--amber-700);
+  color: var(--foreground);
 }
 
 .partial {
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.45;
-  color: var(--amber-700);
+  color: var(--foreground);
 }
 
 .unknown {
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.45;
-  color: var(--amber-700);
+  color: var(--foreground);
 }
 
 .failure {
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.45;
-  color: var(--error);
+  color: var(--error-text);
 }
 
 .actions {

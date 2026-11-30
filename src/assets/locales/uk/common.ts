@@ -71,7 +71,7 @@ export default {
   'field.description.label': 'Опис',
   'field.full-name.placeholder': 'Ім’я та прізвище',
   'field.group-search.placeholder': 'Пошук групи або курсу…',
-  'field.name.placeholder': "Твоє ім'я",
+  'field.name.placeholder': "Твоє ім'я та прізвище",
   'field.nickname.label': 'Нікнейм',
   'field.password.caption': 'Твій пароль',
   'field.password.hide': 'Приховати пароль',

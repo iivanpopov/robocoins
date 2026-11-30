@@ -24,8 +24,6 @@
 .name {
   margin: 0;
   font-size: 1.375rem;
-  font-weight: 700;
-  line-height: 1.25;
   color: var(--foreground);
 }
 
@@ -44,7 +42,7 @@
   align-items: center;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .threshold {

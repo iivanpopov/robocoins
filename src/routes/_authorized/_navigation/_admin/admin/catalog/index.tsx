@@ -1,14 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
-import {
-  Button,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  Loader,
-} from '#/components/ui'
+import { Button, InputGroup, Loader } from '#/components/ui'
 import { InlineError, ThemedChip } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 import { cn } from '#/utils/cn'
@@ -36,18 +29,18 @@ function CatalogPage() {
         </PageLayout.Heading>
         <PageLayout.Actions>
           <Button nativeButton={false} render={<Link to="/admin/catalog/create" />}>
-            <span className="i-ph:plus" aria-hidden="true" />
+            <span className="i-ph:plus-bold" aria-hidden="true" />
             {t('admin.catalog.add')}
           </Button>
         </PageLayout.Actions>
       </PageLayout.Header>
 
       <div className={styles.filters}>
-        <InputGroup>
-          <InputGroupAddon align="inline-start">
-            <span className="i-ph:magnifying-glass" aria-hidden="true" />
-          </InputGroupAddon>
-          <InputGroupInput
+        <InputGroup.Root>
+          <InputGroup.Addon align="inline-start">
+            <span className="i-ph:magnifying-glass-bold" aria-hidden="true" />
+          </InputGroup.Addon>
+          <InputGroup.Input
             type="search"
             autoComplete="off"
             value={state.searchQuery}
@@ -55,16 +48,16 @@ function CatalogPage() {
             onChange={(event) => functions.handleSearchChange(event.target.value)}
           />
           {!!state.searchQuery && (
-            <InputGroupAddon align="inline-end">
-              <InputGroupButton
+            <InputGroup.Addon align="inline-end">
+              <InputGroup.Button
                 onClick={functions.handleClearSearch}
                 title={t('action.clear-search.title')}
               >
-                <span className="i-ph:x" aria-hidden="true" />
-              </InputGroupButton>
-            </InputGroupAddon>
+                <span className="i-ph:x-bold" aria-hidden="true" />
+              </InputGroup.Button>
+            </InputGroup.Addon>
           )}
-        </InputGroup>
+        </InputGroup.Root>
 
         <div className={styles['filter-group']}>
           <span className={styles['filter-label']}>{t('admin.catalog.type.label')}</span>
@@ -125,7 +118,7 @@ function CatalogPage() {
 
       {!state.isPending && !state.isError && !state.rewards.length && (
         <div className={styles.empty}>
-          <span className="i-ph:storefront" aria-hidden="true" />
+          <span className="i-ph:storefront-bold" aria-hidden="true" />
           {!state.hasFilters && <p>{t('admin.catalog.empty')}</p>}
           {state.hasFilters && <p>{t('admin.catalog.empty.filtered')}</p>}
           {state.hasFilters && (

@@ -10,7 +10,7 @@
 
 .icon {
   font-size: 2rem;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .panel[data-tone='local'] .icon {
@@ -19,7 +19,6 @@
 
 .title {
   font-size: 1.125rem;
-  font-weight: 700;
   color: var(--foreground);
 }
 

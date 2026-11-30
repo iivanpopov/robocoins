@@ -16,7 +16,7 @@
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .stat-label {
@@ -39,13 +39,11 @@
 
 .section-title {
   font-size: 1.125rem;
-  font-weight: 800;
   color: var(--foreground);
 }
 
 .subtitle {
   font-size: 0.9375rem;
-  font-weight: 700;
   color: var(--foreground);
 }
 

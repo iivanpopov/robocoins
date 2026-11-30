@@ -101,12 +101,12 @@ function StudentProfilePage() {
     >
       {!state.isEditing && (
         <div aria-hidden="true" className={styles.watermark}>
-          <span className={cn('i-ph:coin', styles['watermark-icon'])} />
+          <span className={cn('i-ph:coin-bold', styles['watermark-icon'])} />
         </div>
       )}
       <PageLayout.Header centered>
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         {state.isTeacher && (
           <PageLayout.Actions>
@@ -115,7 +115,7 @@ function StudentProfilePage() {
               onClick={functions.handleEdit}
               className={styles['edit-button']}
             >
-              <span aria-hidden="true" className="i-ph:pencil-simple" />
+              <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
               {t('student.profile.edit')}
             </Button>
           </PageLayout.Actions>
@@ -128,7 +128,7 @@ function StudentProfilePage() {
               title={t('profile.edit.action')}
               aria-label={t('profile.edit.action')}
             >
-              <span aria-hidden="true" className="i-ph:pencil-simple" />
+              <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
             </IconButton>
           </PageLayout.Actions>
         )}
