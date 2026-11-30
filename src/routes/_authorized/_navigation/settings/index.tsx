@@ -44,27 +44,29 @@ function SettingsPage() {
         </PageLayout.Heading>
       </PageLayout.Header>
 
-      {state.isStudent && state.user && (
+      {state.user && (
         <section className={styles.section}>
           <h2 className={styles['section-title']}>{t('settings.section.sign-in')}</h2>
-          <MaskedReadOnlyField
-            key={`code-${state.user.user_id}`}
-            id="settings-password"
-            label={t('settings.password')}
-            value={state.password}
-            showLabel={t('field.password.show')}
-            hideLabel={t('field.password.hide')}
-            placeholder={t('field.password.caption')}
-          >
-            {queries.credentials.isError && (
-              <InlineError
-                onRetry={functions.handleRetryCredentials}
-                isRetrying={queries.credentials.isFetching}
-              >
-                {t('settings.credentials.error')}
-              </InlineError>
-            )}
-          </MaskedReadOnlyField>
+          {state.isStudent && (
+            <MaskedReadOnlyField
+              key={`code-${state.user.user_id}`}
+              id="settings-password"
+              label={t('settings.password')}
+              value={state.password}
+              showLabel={t('field.password.show')}
+              hideLabel={t('field.password.hide')}
+              placeholder={t('field.password.caption')}
+            >
+              {queries.credentials.isError && (
+                <InlineError
+                  onRetry={functions.handleRetryCredentials}
+                  isRetrying={queries.credentials.isFetching}
+                >
+                  {t('settings.credentials.error')}
+                </InlineError>
+              )}
+            </MaskedReadOnlyField>
+          )}
           <GoogleAccountSettings
             key={state.user.user_id}
             userId={state.user.user_id}
