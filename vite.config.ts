@@ -92,20 +92,13 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
-      proxy: env.API_URL
-        ? {
-            '^/api(?:/|\\?|$)': {
-              target: env.API_URL,
-              changeOrigin: true,
-              rewrite: (path) => path.replace(/^\/api(?=\/|\?|$)\/?/, '/'),
-              configure: (proxy) => {
-                proxy.on('proxyRes', (response) => {
-                  response.headers['cache-control'] = 'private, no-store'
-                })
-              },
-            },
-          }
-        : undefined,
+      proxy: {
+        '^/api(?:/|\\?|$)': {
+          target: env.VITE_API_URL,
+          changeOrigin: true,
+          rewrite: (path) => path.slice('/api'.length),
+        },
+      },
     },
   }
 })
