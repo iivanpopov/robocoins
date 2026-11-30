@@ -92,6 +92,7 @@ Example: `const { refs, state, functions } = useShopPage()`. Read nested values 
 - After each change, run `pnpm check`. This command does not rewrite files.
 - Run `pnpm lint:css` for CSS changes. If CSS warnings occur, try `pnpm lint:css --fix`, review its changes, and rerun both checks.
 - Do not create `.test` files inside the repository.
+- For Playwright in WSL, launch with `LD_LIBRARY_PATH=~/playground/wsl-browser` to load the local Chromium runtime libraries.
 
 ## UI design
 
