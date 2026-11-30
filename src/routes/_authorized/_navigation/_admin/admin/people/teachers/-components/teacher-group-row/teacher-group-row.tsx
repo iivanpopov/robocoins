@@ -11,7 +11,7 @@ export function TeacherGroupRow({ group, className }: TeacherGroupRowProps) {
     <LearningCard.Root className={className} render={<article />}>
       <LearningCard.Row>
         <LearningCard.Icon>
-          <span className="i-ph:users-three" />
+          <span className="i-ph:users-three-bold" />
         </LearningCard.Icon>
         <LearningCard.Content>
           <LearningCard.Title>{group.name}</LearningCard.Title>

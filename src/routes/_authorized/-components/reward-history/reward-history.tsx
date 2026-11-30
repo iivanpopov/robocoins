@@ -80,13 +80,12 @@ export function RewardHistory(props: RewardHistoryProps) {
             {props.onCancel && isTransactionCancellable(transaction, true) && (
               <Button
                 variant="ghost"
-                size="sm"
                 className={styles.cancel}
                 disabled={props.isCancelling}
                 aria-label={t('award.cancel.confirm.trigger', { amount: transaction.amount })}
                 onClick={() => props.onCancel?.(transaction.id)}
               >
-                <span aria-hidden="true" className="i-ph:arrow-counter-clockwise" />
+                <span aria-hidden="true" className="i-ph:arrow-counter-clockwise-bold" />
                 {t('action.cancel')}
               </Button>
             )}

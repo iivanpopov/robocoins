@@ -1,11 +1,60 @@
-:root:active-view-transition-type(register-avatar) .avatar {
-  view-transition-name: register-avatar;
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  background: #fff;
+  border: var(--accent-border);
+  border-radius: var(--control-radius);
+  box-shadow: 4px 4px 0 var(--foreground);
+}
+
+.profile {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.profile > .avatar {
+  --avatar-size: 3.25rem;
+
+  padding: var(--spacing-xs);
+}
+
+.image[data-loading],
+.image[data-error] {
+  display: none;
+}
+
+.avatar > .fallback {
+  color: var(--foreground);
+  background: transparent;
+}
+
+.name {
+  font-size: 1.375rem;
+  font-weight: var(--heading-weight);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .groups {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
-  margin-top: var(--spacing-xl);
-  margin-bottom: var(--spacing-xl);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.groups > .course {
+  padding: 0;
+}
+
+.card + .status {
+  margin-top: var(--spacing-lg);
+}
+
+:root:active-view-transition-type(register-avatar) .image {
+  view-transition-name: register-avatar;
 }

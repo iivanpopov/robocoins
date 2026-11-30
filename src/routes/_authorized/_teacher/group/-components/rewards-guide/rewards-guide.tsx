@@ -15,6 +15,7 @@ import {
 import { UserCard } from '#/routes/-components'
 import { cn } from '#/utils/cn'
 
+import recencyStyles from '../reward-recency.module.css'
 import styles from './rewards-guide.module.css'
 
 export function RewardsGuide() {
@@ -23,7 +24,7 @@ export function RewardsGuide() {
   return (
     <Drawer showSwipeHandle>
       <DrawerTrigger render={<IconButton title={t('group.rewards.guide.title')} />}>
-        <span aria-hidden="true" className="i-ph:question-mark" />
+        <span aria-hidden="true" className="i-ph:question-mark-bold" />
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
@@ -38,14 +39,14 @@ export function RewardsGuide() {
               <UserCard.Content>
                 <UserCard.Name>{t('group.rewards.guide.student')}</UserCard.Name>
                 <span className={styles.strip} aria-hidden="true">
-                  <span className={styles.mark}>
-                    <span className={cn('i-ph:book-open', styles.recent)} />3
+                  <span className={cn(styles.mark, recencyStyles.marker)} data-recency="recent">
+                    <span className="i-ph:book-open-bold" />3
                   </span>
-                  <span className={styles.mark}>
-                    <span className={cn('i-ph:wrench', styles.older)} />1
+                  <span className={cn(styles.mark, recencyStyles.marker)} data-recency="older">
+                    <span className="i-ph:wrench-bold" />1
                   </span>
-                  <span className={styles.mark}>
-                    <span className={cn('i-ph:lightning', styles.earlier)} />1
+                  <span className={cn(styles.mark, recencyStyles.marker)} data-recency="earlier">
+                    <span className="i-ph:lightning-bold" />1
                   </span>
                 </span>
               </UserCard.Content>
@@ -59,8 +60,12 @@ export function RewardsGuide() {
             <dl className={styles.list}>
               <div className={styles.entry}>
                 <dt className={styles.term}>
-                  <span aria-hidden="true" className={cn(styles.mark, styles.recent)}>
-                    <span className="i-ph:book-open" />3
+                  <span
+                    aria-hidden="true"
+                    className={cn(styles.mark, recencyStyles.marker)}
+                    data-recency="recent"
+                  >
+                    <span className="i-ph:book-open-bold" />3
                   </span>
                   {t('reason.theory')}
                 </dt>
@@ -68,8 +73,12 @@ export function RewardsGuide() {
               </div>
               <div className={styles.entry}>
                 <dt className={styles.term}>
-                  <span aria-hidden="true" className={cn(styles.mark, styles.older)}>
-                    <span className="i-ph:wrench" />1
+                  <span
+                    aria-hidden="true"
+                    className={cn(styles.mark, recencyStyles.marker)}
+                    data-recency="older"
+                  >
+                    <span className="i-ph:wrench-bold" />1
                   </span>
                   {t('reason.practice_completed')}
                 </dt>
@@ -77,8 +86,12 @@ export function RewardsGuide() {
               </div>
               <div className={styles.entry}>
                 <dt className={styles.term}>
-                  <span aria-hidden="true" className={cn(styles.mark, styles.earlier)}>
-                    <span className="i-ph:lightning" />1
+                  <span
+                    aria-hidden="true"
+                    className={cn(styles.mark, recencyStyles.marker)}
+                    data-recency="earlier"
+                  >
+                    <span className="i-ph:lightning-bold" />1
                   </span>
                   {t('reason.additional_task_completed')}
                 </dt>
@@ -90,20 +103,28 @@ export function RewardsGuide() {
             <h3 className={styles.heading}>{t('group.rewards.guide.colors')}</h3>
             <dl className={styles.timeline}>
               <div>
-                <dt className={styles.recent}>{t('group.rewards.guide.red')}</dt>
+                <dt className={recencyStyles.marker} data-recency="recent">
+                  {t('group.rewards.guide.red')}
+                </dt>
                 <dd>{t('group.rewards.guide.red-time')}</dd>
               </div>
               <div>
-                <dt className={styles.warm}>{t('group.rewards.guide.orange')}</dt>
-                <dd>{t('group.rewards.guide.orange-time')}</dd>
+                <dt className={recencyStyles.marker} data-recency="warm">
+                  {t('group.rewards.guide.yellow')}
+                </dt>
+                <dd>{t('group.rewards.guide.yellow-time')}</dd>
               </div>
               <div>
-                <dt className={styles.earlier}>{t('group.rewards.guide.green')}</dt>
+                <dt className={recencyStyles.marker} data-recency="earlier">
+                  {t('group.rewards.guide.green')}
+                </dt>
                 <dd>{t('group.rewards.guide.green-time')}</dd>
               </div>
               <div>
-                <dt className={styles.older}>{t('group.rewards.guide.brand')}</dt>
-                <dd>{t('group.rewards.guide.brand-time')}</dd>
+                <dt className={recencyStyles.marker} data-recency="older">
+                  {t('group.rewards.guide.blue')}
+                </dt>
+                <dd>{t('group.rewards.guide.blue-time')}</dd>
               </div>
             </dl>
           </section>

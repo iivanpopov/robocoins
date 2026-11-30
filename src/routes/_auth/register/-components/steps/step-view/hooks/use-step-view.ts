@@ -1,5 +1,6 @@
 import { useTranslate } from '@kanjou/react'
 import { useNavigate } from '@tanstack/react-router'
+import { useState } from 'react'
 
 import { useCreateStudentStudentRegisterPost, useGetCoursesCourseGet } from '#/api/hooks'
 import { toast } from '#/components/ui/toast'
@@ -7,33 +8,44 @@ import { DID_REGISTER_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-cons
 import { writeExpiringStorage } from '#/utils/storage'
 
 import { RegisterStep } from '../../../../-constants'
-import type { RegisterDraft } from '../../../../-schemas'
 import { registerDraft } from '../../../../-utils/register-draft'
 import { useRegisterDraft } from '../../../register-provider'
 
 export function useStepView() {
-  const register = useRegisterDraft()
-
   const navigate = useNavigate()
+
+  const register = useRegisterDraft()
+  const [hasAttemptedFinish, setHasAttemptedFinish] = useState(false)
   const t = useTranslate()
 
   const registerMutation = useCreateStudentStudentRegisterPost()
   const coursesQuery = useGetCoursesCourseGet()
 
+  const draft = register.state
+  const groups = (coursesQuery.data ?? []).flatMap((course) => {
+    if (!draft.courseIds?.includes(course.id)) return []
+    const group = course.groups?.find((item) => draft.groupIds?.includes(item.id))
+    if (!group) return []
+    return [{ ...group, courseName: course.name, category: course.category }]
+  })
+  const hasCompleteSchedule =
+    groups.length > 0 &&
+    groups.length === draft.groupIds?.length &&
+    (draft.categories?.every((category) => groups.some((group) => group.category === category)) ??
+      true)
+  const hasIncompleteDraftError =
+    hasAttemptedFinish && (!draft.name || !draft.avatar || !hasCompleteSchedule)
+
   function handleRetryCourses() {
     void coursesQuery.refetch()
   }
 
-  const draft = register.state as Required<RegisterDraft>
-  const groups = (coursesQuery.data ?? []).flatMap((course) => {
-    if (!draft.courseIds.includes(course.id)) return []
-    const group = course.groups?.find((item) => draft.groupIds.includes(item.id))
-    if (!group) return []
-    return [{ ...group, courseName: course.name, category: course.category }]
-  })
-
   const handleFinish = async () => {
     if (!coursesQuery.isSuccess || registerMutation.isPending) return
+    if (!draft.name || !draft.avatar || !draft.groupIds?.length || !hasCompleteSchedule) {
+      setHasAttemptedFinish(true)
+      return
+    }
 
     try {
       const response = await registerMutation.mutateAsync({
@@ -59,9 +71,10 @@ export function useStepView() {
 
   return {
     state: {
-      name: draft.name,
+      name: draft.name ?? '',
       avatar: draft.avatar,
       groups,
+      hasIncompleteDraftError,
     },
     queries: { courses: coursesQuery },
     mutations: {

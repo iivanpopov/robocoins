@@ -41,7 +41,7 @@ function TeacherRegistrationPage() {
           aria-label={t('admin.teachers.profile.back')}
           disabled={mutations.register.isPending}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.teachers.register.title')}</PageLayout.Title>

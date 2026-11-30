@@ -36,7 +36,6 @@ export function AchievementRow(props: AchievementRowProps) {
       </div>
       <Button
         variant="ghost"
-        size="sm"
         nativeButton={false}
         render={
           <Link

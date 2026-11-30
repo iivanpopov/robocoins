@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import { Button, InputGroup, InputGroupAddon, InputGroupInput, Loader } from '#/components/ui'
+import { Button, InputGroup, Loader } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { CourseCategoryChips, CourseEmptyState, CourseRequestError, CourseRow } from './-components'
@@ -26,17 +26,17 @@ function CoursesPage() {
         </PageLayout.Heading>
         <PageLayout.Actions>
           <Button nativeButton={false} render={<Link to="/admin/courses/create" />}>
-            <span aria-hidden="true" className="i-ph:plus" />
+            <span aria-hidden="true" className="i-ph:plus-bold" />
             {t('admin.learning.create')}
           </Button>
         </PageLayout.Actions>
       </PageLayout.Header>
       <div className={styles.controls}>
-        <InputGroup>
-          <InputGroupAddon aria-hidden="true">
-            <span className="i-ph:magnifying-glass" />
-          </InputGroupAddon>
-          <InputGroupInput
+        <InputGroup.Root>
+          <InputGroup.Addon aria-hidden="true">
+            <span className="i-ph:magnifying-glass-bold" />
+          </InputGroup.Addon>
+          <InputGroup.Input
             type="search"
             value={state.query}
             onChange={(event) => functions.handleQueryChange(event.target.value)}
@@ -44,7 +44,7 @@ function CoursesPage() {
             aria-label={t('admin.courses.search.label')}
             autoComplete="off"
           />
-        </InputGroup>
+        </InputGroup.Root>
         <CourseCategoryChips
           value={state.category}
           onSelect={functions.handleCategorySelect}
@@ -64,7 +64,7 @@ function CoursesPage() {
       )}
       {!state.isPending && !state.isError && !state.totalCount && (
         <CourseEmptyState
-          icon="i-ph:books"
+          icon="i-ph:books-bold"
           title={t('admin.courses.list.empty-all')}
           description={t('admin.courses.list.empty-all-description')}
         >
@@ -75,7 +75,7 @@ function CoursesPage() {
       )}
       {!state.isPending && !state.isError && !!state.totalCount && !state.courses.length && (
         <CourseEmptyState
-          icon="i-ph:magnifying-glass"
+          icon="i-ph:magnifying-glass-bold"
           title={t('admin.courses.list.empty')}
           description={t('admin.courses.list.empty-description')}
         />

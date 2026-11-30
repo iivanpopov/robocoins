@@ -70,7 +70,7 @@
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--brand);
+  color: var(--foreground);
   text-decoration: underline;
   cursor: pointer;
   outline: none;
@@ -79,6 +79,6 @@
 }
 
 .reset-button:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }

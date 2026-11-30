@@ -34,7 +34,7 @@ function AchievementsPage() {
     <PageLayout.Root variant="comfortable" render={<main />}>
       <PageLayout.Header align="end" centered>
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('achievements.back')}>
-          <span className="i-ph:arrow-left" aria-hidden="true" />
+          <span className="i-ph:arrow-left-bold" aria-hidden="true" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('achievements.title')}</PageLayout.Title>

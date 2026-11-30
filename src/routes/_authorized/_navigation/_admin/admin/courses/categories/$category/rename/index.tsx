@@ -39,7 +39,7 @@ function CategoryRenamePage() {
           render={<Link to="/admin/courses/categories" />}
           title={t('admin.courses.categories.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.courses.categories.rename.title')}</PageLayout.Title>

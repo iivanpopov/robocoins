@@ -19,16 +19,6 @@
   isolation: isolate;
 }
 
-.space {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
 .content {
   display: flex;
   flex: 1;
@@ -39,7 +29,6 @@
   max-width: 760px;
   padding: clamp(64px, 10dvh, 120px) clamp(24px, 6vw, 64px);
   margin-inline: auto;
-  color: #eef2fa;
 }
 
 .task {
@@ -52,12 +41,9 @@
 .question {
   margin-bottom: var(--spacing-lg);
   font-size: clamp(1.5rem, 4vw, 2.25rem);
-  font-weight: 550;
-  line-height: 1.35;
   text-align: center;
   text-wrap: balance;
   overflow-wrap: anywhere;
-  text-shadow: 0 2px 20px #050608;
 }
 
 .options {
@@ -73,20 +59,16 @@
   display: flex;
   gap: 16px;
   align-items: center;
-  min-height: 72px;
-  padding: 16px 20px 16px 28px;
+  min-height: var(--control-md);
+  padding: var(--spacing-md) var(--spacing-lg);
   overflow-wrap: anywhere;
   cursor: pointer;
-  background: rgb(0 0 0 / 48%);
-  border: 0;
-  border-radius: 0;
-  box-shadow: 0 0 18px 8px rgb(0 0 0 / 35%);
+  background: var(--surface);
+  border: var(--control-border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow);
   isolation: isolate;
-  backdrop-filter: blur(8px);
-  transition:
-    background-color 180ms,
-    box-shadow 180ms,
-    transform 180ms;
+  transition: background-color 180ms;
 }
 
 .option input {
@@ -99,18 +81,16 @@
 .signal {
   flex-shrink: 0;
   margin-left: auto;
-  color: #666;
+  color: var(--foreground);
 }
 
 .option:has(:focus-visible) {
-  outline: 2px solid #eee;
-  outline-offset: 4px;
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }
 
 .selected {
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
+  background: var(--brand);
 }
 
 .answer-portal {
@@ -123,10 +103,6 @@
   pointer-events: none;
 }
 
-.selected .signal {
-  color: #eee;
-}
-
 .options:disabled .option {
   cursor: wait;
 }
@@ -134,15 +110,6 @@
 .text {
   display: grid;
   gap: var(--spacing-sm);
-}
-
-.text input {
-  color: #eee;
-  background: rgb(0 0 0 / 48%);
-  border: 0;
-  border-radius: 0;
-  box-shadow: 0 0 18px 8px rgb(0 0 0 / 35%);
-  backdrop-filter: blur(8px);
 }
 
 .picture {
@@ -156,7 +123,7 @@
 .feedback {
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #d1dced;
+  color: var(--muted-foreground);
   text-align: center;
 }
 
@@ -167,21 +134,7 @@
 .task .check,
 .success button {
   width: 100%;
-  min-height: 56px;
   margin-top: var(--spacing-lg);
-  color: #f5f5f5;
-  background: rgb(255 255 255 / 8%);
-  border: 0;
-  border-radius: 0;
-  box-shadow: 0 0 24px 6px rgb(255 255 255 / 4%);
-  backdrop-filter: blur(8px);
-}
-
-.task .check:disabled {
-  color: #777;
-  background: rgb(0 0 0 / 35%);
-  box-shadow: 0 0 18px 8px rgb(0 0 0 / 25%);
-  opacity: 1;
 }
 
 .success {
@@ -192,40 +145,30 @@
   text-align: center;
 }
 
-.robot {
-  width: min(220px, 60vw);
-}
-
 .success h2 {
   font-size: 1.75rem;
-  font-weight: 600;
 }
 
 .reward {
   display: flex;
   gap: var(--spacing-sm);
   align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
   font-size: 2rem;
   font-weight: 600;
-  color: #c2d8ff;
+  background: var(--success);
+  border: var(--accent-border);
+  border-radius: var(--control-radius);
 }
 
 .unit {
   font-size: 0.875rem;
   font-weight: 400;
-  color: #adbbcf;
 }
 
 @media (hover: hover) {
-  .option:hover {
-    background: rgb(255 255 255 / 5%);
-    box-shadow: 0 0 24px 6px rgb(255 255 255 / 4%);
-    transform: translateX(3px);
-  }
-
-  .selected:hover {
-    background: transparent;
-    box-shadow: none;
+  .option:not(.selected):hover {
+    background: var(--muted);
   }
 }
 

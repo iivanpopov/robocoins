@@ -24,12 +24,12 @@ export function AnswerPortal({ index }: { index: number }) {
     >
       <defs>
         <linearGradient id={`${id}-left`}>
-          <stop stopColor="#62666d" stopOpacity="0" />
-          <stop offset="1" stopColor="#62666d" stopOpacity="0.18" />
+          <stop stopColor="var(--foreground)" stopOpacity="0" />
+          <stop offset="1" stopColor="var(--foreground)" stopOpacity="0.18" />
         </linearGradient>
         <linearGradient id={`${id}-right`}>
-          <stop stopColor="#62666d" stopOpacity="0.18" />
-          <stop offset="1" stopColor="#62666d" stopOpacity="0" />
+          <stop stopColor="var(--foreground)" stopOpacity="0.18" />
+          <stop offset="1" stopColor="var(--foreground)" stopOpacity="0" />
         </linearGradient>
       </defs>
       {strips.map((strip) => (
@@ -39,7 +39,7 @@ export function AnswerPortal({ index }: { index: number }) {
             y={strip.top}
             width={strip.right - strip.left}
             height={strip.height}
-            fill="#62666d"
+            fill="var(--foreground)"
             fillOpacity="0.07"
           />
           <rect

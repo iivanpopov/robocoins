@@ -1,7 +1,6 @@
 import { useTranslate } from '@kanjou/react'
 
 import { Button, Input } from '#/components/ui'
-import { cn } from '#/utils/cn'
 
 import type { RewardImagePickerModel } from '../../-hooks/use-reward-image-picker'
 
@@ -29,28 +28,28 @@ export function RewardImagePicker({ picker, disabled = false }: RewardImagePicke
         )}
       </div>
       <div className={styles.modes} role="tablist" aria-label={t('admin.catalog.image.title')}>
-        <button
+        <Button
           type="button"
           role="tab"
           aria-selected={picker.state.mode === 'link'}
-          className={cn(styles.mode, picker.state.mode === 'link' && styles['mode-active'])}
+          className={styles.mode}
           disabled={disabled}
           onClick={() => picker.functions.handleModeChange('link')}
         >
-          <span className="i-ph:link" aria-hidden="true" />
+          <span className="i-ph:link-bold" aria-hidden="true" />
           {t('admin.catalog.image.mode.link')}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
           role="tab"
           aria-selected={picker.state.mode === 'file'}
-          className={cn(styles.mode, picker.state.mode === 'file' && styles['mode-active'])}
+          className={styles.mode}
           disabled={disabled}
           onClick={handleFileModeClick}
         >
-          <span className="i-ph:upload-simple" aria-hidden="true" />
+          <span className="i-ph:upload-simple-bold" aria-hidden="true" />
           {t('admin.catalog.image.mode.file')}
-        </button>
+        </Button>
       </div>
 
       {picker.state.mode === 'link' && (
@@ -68,7 +67,6 @@ export function RewardImagePicker({ picker, disabled = false }: RewardImagePicke
             />
             <Button
               type="button"
-              size="sm"
               disabled={disabled || !picker.state.canApplyLink}
               onClick={picker.functions.handleApplyLink}
             >
@@ -114,7 +112,7 @@ export function RewardImagePicker({ picker, disabled = false }: RewardImagePicke
               />
             )}
             {picker.state.isPreviewBroken && (
-              <span className="i-ph:image-broken" aria-hidden="true" />
+              <span className="i-ph:image-broken-bold" aria-hidden="true" />
             )}
           </div>
           <div className={styles['preview-details']}>
@@ -127,33 +125,33 @@ export function RewardImagePicker({ picker, disabled = false }: RewardImagePicke
             )}
             <div className={styles.actions}>
               {picker.state.selection.kind === 'link' && (
-                <button
+                <Button
                   type="button"
-                  className={styles.action}
+                  variant="link"
                   disabled={disabled}
                   onClick={picker.functions.handleReplaceLink}
                 >
                   {t('admin.catalog.image.link.replace')}
-                </button>
+                </Button>
               )}
               {picker.state.selection.kind === 'file' && (
-                <button
+                <Button
                   type="button"
-                  className={styles.action}
+                  variant="link"
                   disabled={disabled}
                   onClick={picker.functions.handleChooseFile}
                 >
                   {t('admin.catalog.image.file.replace')}
-                </button>
+                </Button>
               )}
-              <button
+              <Button
                 type="button"
-                className={styles.action}
+                data-variant="danger"
                 disabled={disabled}
                 onClick={picker.functions.handleRemove}
               >
                 {t('action.delete')}
-              </button>
+              </Button>
             </div>
           </div>
         </div>

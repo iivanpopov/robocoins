@@ -19,7 +19,7 @@ export function NotFoundComponent() {
         <Typography variant="caption" className={styles.description}>
           {t('not-found.description')}
         </Typography>
-        <Button size="lg" className={styles.home} nativeButton={false} render={<Link to="/" />}>
+        <Button className={styles.home} nativeButton={false} render={<Link to="/" />}>
           {t('navigation.home')}
         </Button>
       </div>

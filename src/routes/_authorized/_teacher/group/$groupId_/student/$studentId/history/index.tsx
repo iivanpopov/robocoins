@@ -88,7 +88,7 @@ function StudentHistoryPage() {
             render={<Link to="/group/$groupId" params={{ groupId: String(state.groupId) }} />}
             title={t('history.back')}
           >
-            <span aria-hidden="true" className="i-ph:arrow-left" />
+            <span aria-hidden="true" className="i-ph:arrow-left-bold" />
           </IconButton>
         }
       />
@@ -107,6 +107,7 @@ function StudentHistoryPage() {
               {t('action.cancel')}
             </AlertDialogCancel>
             <AlertDialogAction
+              data-variant="danger"
               onClick={functions.handleConfirmCancel}
               disabled={mutations.cancelTransactionMutation.isPending}
               aria-busy={mutations.cancelTransactionMutation.isPending}

@@ -6,7 +6,6 @@ import { querySession } from '#/routes/-actions/get-session'
 import { RequestErrorComponent } from '#/routes/-components/request-error-component'
 import { getHomePath } from '#/routes/-utils'
 import { validateGoogleLoginSearch } from '#/routes/-utils/google-oauth-notice'
-import { AuthWatermark } from '#/routes/_auth/-components'
 
 import styles from './route.module.css'
 
@@ -27,8 +26,7 @@ export const Route = createFileRoute('/_auth')({
 function RouteComponent() {
   return (
     <TranslateProvider messages={messages}>
-      <div className={styles.wrapper}>
-        <AuthWatermark />
+      <div className={styles.wrapper} data-auth-scroll>
         <Outlet />
       </div>
     </TranslateProvider>

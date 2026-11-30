@@ -55,7 +55,7 @@ function StudentProfilePage() {
     <PageLayout.Root>
       <PageLayout.Header align="end">
         <IconButton onClick={functions.handleBack} title={t('students.profile.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title className={styles.title}>
@@ -86,7 +86,7 @@ function StudentProfilePage() {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:pencil-simple" />
+                  <span className="i-ph:pencil-simple-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>{t('students.edit.title')}</span>
@@ -94,7 +94,7 @@ function StudentProfilePage() {
                     {t('students.edit.description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
 
               <Link
@@ -103,7 +103,7 @@ function StudentProfilePage() {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:key" />
+                  <span className="i-ph:key-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>{t('students.access.title')}</span>
@@ -111,7 +111,7 @@ function StudentProfilePage() {
                     {t('students.access.description-empty')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
 
               <Link
@@ -120,7 +120,7 @@ function StudentProfilePage() {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:coin" />
+                  <span className="i-ph:coin-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>{t('admin.balance.profile.link')}</span>
@@ -128,7 +128,7 @@ function StudentProfilePage() {
                     {t('admin.balance.profile.description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
 
               <Link
@@ -145,7 +145,7 @@ function StudentProfilePage() {
                     {t('admin.streak.description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
 
               {/* No API integration: student deletion only updates local state.
@@ -156,7 +156,7 @@ function StudentProfilePage() {
                 data-tone="error"
               >
                 <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:user-minus" />
+                  <span className="i-ph:user-minus-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>{t('students.delete.title')}</span>
@@ -164,7 +164,7 @@ function StudentProfilePage() {
                     {t('students.profile.delete-description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
               */}
             </div>
@@ -179,7 +179,7 @@ function StudentProfilePage() {
                 className={styles['manage-link']}
               >
                 <span>{t('students.profile.memberships.manage')}</span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
             </div>
             {!!state.memberships.length && (

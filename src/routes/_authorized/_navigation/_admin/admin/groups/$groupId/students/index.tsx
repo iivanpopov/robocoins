@@ -13,8 +13,6 @@ import {
   Button,
   IconButton,
   InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
   Loader,
   Select,
 } from '#/components/ui'
@@ -65,7 +63,7 @@ function GroupStudentsPage() {
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
           title={t('admin.groups.back-to-group')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.groups.membership.title')}</PageLayout.Title>
@@ -85,7 +83,7 @@ function GroupStudentsPage() {
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:users-three"
+          icon="i-ph:users-three-bold"
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >
@@ -148,11 +146,11 @@ function GroupStudentsPage() {
             )}
             {state.hasStudentList && !state.isStudentsPending && !state.isStudentsError && (
               <>
-                <InputGroup>
-                  <InputGroupAddon aria-hidden="true">
-                    <span className="i-ph:magnifying-glass" />
-                  </InputGroupAddon>
-                  <InputGroupInput
+                <InputGroup.Root>
+                  <InputGroup.Addon aria-hidden="true">
+                    <span className="i-ph:magnifying-glass-bold" />
+                  </InputGroup.Addon>
+                  <InputGroup.Input
                     type="search"
                     value={state.search}
                     onChange={(event) => functions.handleSearchChange(event.target.value)}
@@ -160,7 +158,7 @@ function GroupStudentsPage() {
                     aria-label={t('admin.groups.membership.add.search-label')}
                     autoComplete="off"
                   />
-                </InputGroup>
+                </InputGroup.Root>
 
                 {!state.availableCount && (
                   <p className={styles.empty}>{t('admin.groups.membership.add.empty')}</p>
@@ -334,6 +332,7 @@ function GroupStudentsPage() {
                   {t('action.cancel')}
                 </AlertDialogCancel>
                 <AlertDialogAction
+                  data-variant="danger"
                   onClick={functions.handleConfirmRemove}
                   disabled={state.membership.isOperating}
                 >

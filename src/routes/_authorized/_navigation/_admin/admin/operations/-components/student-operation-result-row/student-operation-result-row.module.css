@@ -38,18 +38,18 @@
 }
 
 .success {
-  color: var(--green-700);
-  background: color-mix(in srgb, var(--green-400) 18%, var(--surface));
+  color: var(--success-text);
+  background: color-mix(in srgb, var(--success) 18%, var(--surface));
 }
 
 .failure {
-  color: var(--error);
+  color: var(--error-text);
   background: color-mix(in srgb, var(--error) 12%, var(--surface));
 }
 
 .unknown {
-  color: var(--amber-700);
-  background: color-mix(in srgb, var(--amber-400) 18%, var(--surface));
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--brand) 18%, var(--surface));
 }
 
 .pending {
@@ -72,14 +72,14 @@
 .amount {
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .error {
   font-size: 0.8125rem;
   font-weight: 450;
   line-height: 1.45;
-  color: var(--error);
+  color: var(--error-text);
 }
 
 .note {
@@ -91,7 +91,7 @@
 .success-text {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--green-700);
+  color: var(--success-text);
 }
 
 .progress {
@@ -105,6 +105,6 @@
 .link {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--brand);
+  color: var(--foreground);
   text-decoration: underline;
 }

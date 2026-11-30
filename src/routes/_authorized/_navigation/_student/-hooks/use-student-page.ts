@@ -143,7 +143,6 @@ export function useStudentPage() {
   const avatarRing = profile.avatar_ring ?? null
   const localDayIndex = Math.floor(Date.parse(currentDate) / 86_400_000)
   const greetingPair = GREETING_PAIRS[localDayIndex % GREETING_PAIRS.length] ?? GREETING_PAIRS[0]
-  const gradientVariant = (localDayIndex % 4) + 1
   const task = !taskQuery.isError ? taskQuery.data : undefined
   const streak = !streakQuery.isError ? streakQuery.data : undefined
   const streakDays = Math.max(getStreakDays(streak), task?.completed_at ? 1 : 0)
@@ -166,7 +165,6 @@ export function useStudentPage() {
       remainingBalance: Math.max(0, goalQuery.data?.coins_remaining ?? 0),
       greetingVariant: greetingPair.greeting,
       captionVariant: greetingPair.caption,
-      gradientVariant,
       streakDays,
       hasStreak,
       isStreakInactive,

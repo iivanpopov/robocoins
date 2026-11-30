@@ -52,7 +52,7 @@ function TeacherRenamePage() {
           render={<Link to="/admin/people/teachers/$userId" params={{ userId: state.teacherId }} />}
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.teachers.rename.title')}</PageLayout.Title>

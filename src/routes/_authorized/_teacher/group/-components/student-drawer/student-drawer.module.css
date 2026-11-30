@@ -32,8 +32,8 @@
 }
 
 .student-wrap:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 4px;
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }
 
 .student-details {
@@ -56,29 +56,7 @@
 
 .balance-icon {
   font-size: 0.875rem;
-  color: var(--brand);
-}
-
-.student-edit {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-xs);
-  cursor: pointer;
-  background: none;
-  border: none;
-  border-radius: var(--rounded-md);
-}
-
-.student-edit:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 4px;
-}
-
-.profile-arrow {
-  font-size: 1.25rem;
-  color: var(--muted-foreground);
+  color: var(--foreground);
 }
 
 .avatar {

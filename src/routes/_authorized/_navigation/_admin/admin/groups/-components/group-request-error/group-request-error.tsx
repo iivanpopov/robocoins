@@ -36,7 +36,7 @@ export function GroupRequestError({
           render={<Link to="/login" />}
           className={styles.login}
         >
-          <span aria-hidden="true" className="i-ph:sign-in" />
+          <span aria-hidden="true" className="i-ph:sign-in-bold" />
           {t('action.enter.title')}
         </Button>
       )}

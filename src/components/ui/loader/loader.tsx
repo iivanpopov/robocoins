@@ -11,7 +11,7 @@ export interface LoaderProps extends ComponentProps<'div'> {
 export function Loader({ grow, className, ...props }: LoaderProps) {
   return (
     <div {...props} className={cn(styles.loader, grow && styles.grow, className)}>
-      <div className={cn('i-ph:circle-notch', styles.icon)} />
+      <div className={cn('i-ph:circle-notch-bold', styles.icon)} />
     </div>
   )
 }

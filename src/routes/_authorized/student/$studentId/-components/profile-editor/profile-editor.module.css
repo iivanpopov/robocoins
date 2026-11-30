@@ -38,24 +38,10 @@
 }
 
 .tab {
-  display: inline-flex;
   flex: 1;
-  gap: var(--spacing-xs);
-  align-items: center;
-  justify-content: center;
-  min-height: 2.5rem;
-  padding: var(--spacing-sm) var(--spacing-xs);
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--muted-foreground);
-  cursor: pointer;
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  transition:
-    color 160ms ease,
-    border-color 160ms ease;
+  min-width: 0;
+  padding-inline: var(--spacing-xs);
+  font-size: 0.875rem;
 }
 
 .tab-icon {
@@ -63,24 +49,8 @@
   font-size: 1rem;
 }
 
-.tab[aria-pressed='true'] {
-  color: var(--brand);
-  border-bottom-color: var(--brand);
-}
-
-.tab.tab-error {
-  color: var(--error);
-  border-bottom-color: var(--error);
-}
-
-.tab:focus-visible {
-  outline: 3px solid var(--brand);
-  outline-offset: 2px;
-}
-
-.tab:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
+.tab-error .tab-icon {
+  color: var(--error-text);
 }
 
 .actions {

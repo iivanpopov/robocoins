@@ -56,10 +56,10 @@ export function UserAvatar(props: UserAvatarProps) {
           )}
           {ring === 'star' && (
             <>
-              <span className={cn('i-ph:star-four-fill', styles['star-top'])} />
-              <span className={cn('i-ph:star-four-fill', styles['star-right'])} />
-              <span className={cn('i-ph:star-four-fill', styles['star-bottom'])} />
-              <span className={cn('i-ph:star-four-fill', styles['star-left'])} />
+              <span className={cn('i-ph:star-four-bold', styles['star-top'])} />
+              <span className={cn('i-ph:star-four-bold', styles['star-right'])} />
+              <span className={cn('i-ph:star-four-bold', styles['star-bottom'])} />
+              <span className={cn('i-ph:star-four-bold', styles['star-left'])} />
             </>
           )}
         </span>

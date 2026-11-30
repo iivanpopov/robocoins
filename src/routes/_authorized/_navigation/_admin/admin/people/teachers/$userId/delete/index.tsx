@@ -60,7 +60,7 @@ function TeacherDeletePage() {
           render={<Link to="/admin/people/teachers/$userId" params={{ userId: state.teacherId }} />}
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.teachers.delete.title')}</PageLayout.Title>
@@ -142,7 +142,7 @@ function TeacherDeletePage() {
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-              <AlertDialogAction onClick={functions.handleConfirmDelete}>
+              <AlertDialogAction data-variant="danger" onClick={functions.handleConfirmDelete}>
                 {t('action.confirm')}
               </AlertDialogAction>
             </AlertDialogFooter>

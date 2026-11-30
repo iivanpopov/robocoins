@@ -11,5 +11,5 @@
 
 .coin {
   font-size: 0.875rem;
-  color: var(--coin);
+  color: var(--foreground);
 }

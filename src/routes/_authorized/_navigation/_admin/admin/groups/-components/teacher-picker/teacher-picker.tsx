@@ -8,8 +8,6 @@ import {
   FieldError,
   FieldLabel,
   InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
   Loader,
 } from '#/components/ui'
 import { InlineError, UserCard } from '#/routes/-components'
@@ -86,11 +84,11 @@ export function TeacherPicker({
       <label className={styles['search-label']} htmlFor={searchId}>
         {t('admin.groups.teachers.picker.search-label')}
       </label>
-      <InputGroup>
-        <InputGroupAddon align="inline-start">
-          <span aria-hidden="true" className="i-ph:magnifying-glass" />
-        </InputGroupAddon>
-        <InputGroupInput
+      <InputGroup.Root>
+        <InputGroup.Addon align="inline-start">
+          <span aria-hidden="true" className="i-ph:magnifying-glass-bold" />
+        </InputGroup.Addon>
+        <InputGroup.Input
           id={searchId}
           type="search"
           value={query}
@@ -99,7 +97,7 @@ export function TeacherPicker({
           autoComplete="off"
           disabled={disabled}
         />
-      </InputGroup>
+      </InputGroup.Root>
 
       {isPending && <Loader />}
       {isError && (

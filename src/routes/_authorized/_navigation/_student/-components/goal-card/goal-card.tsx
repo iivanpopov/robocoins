@@ -25,9 +25,9 @@ export function GoalCard(props: GoalCardProps) {
           <span className={styles.kicker}>{t('profile.goal.kicker')}</span>
           <h2 className={styles.title}>{t('profile.goal.none')}</h2>
           <p className={styles.remaining}>{t('profile.goal.shop')}</p>
-          <Button className={styles.action} size="md" onClick={props.onOpenShop}>
+          <Button className={styles.action} data-variant="info" onClick={props.onOpenShop}>
             {t('profile.goal.choose')}
-            <span aria-hidden="true" className="i-ph:arrow-right" />
+            <span aria-hidden="true" className="i-ph:arrow-right-bold" />
           </Button>
         </div>
       </article>
@@ -41,9 +41,9 @@ export function GoalCard(props: GoalCardProps) {
       <div className={styles.content}>
         <div className={styles.heading}>
           <span className={styles.kicker}>{t('profile.goal.kicker')}</span>
-          <Button className={styles.change} size="md" variant="ghost" onClick={props.onOpenShop}>
+          <Button className={styles.change} variant="link" onClick={props.onOpenShop}>
             {t('profile.goal.change')}
-            <span aria-hidden="true" className="i-ph:caret-right" />
+            <span aria-hidden="true" className="i-ph:caret-right-bold" />
           </Button>
         </div>
         <h2 className={styles.title}>{props.goal.name}</h2>
@@ -51,7 +51,7 @@ export function GoalCard(props: GoalCardProps) {
           <strong>
             {t('profile.goal.progress', { saved: props.balance, price: props.goal.price })}
           </strong>
-          <span aria-hidden="true" className={cn('i-ph:coin', styles.coin)} />
+          <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.coin)} />
         </p>
         <div
           className={styles.track}

@@ -3,9 +3,9 @@
   flex-direction: column;
   gap: var(--spacing-sm);
   padding: var(--spacing-lg);
-  background: var(--orange-50);
-  border: 1px solid var(--orange-200);
-  border-radius: var(--rounded-lg);
+  background: var(--info);
+  border: var(--accent-border);
+  border-radius: var(--control-radius);
 }
 
 .summary {
@@ -16,12 +16,11 @@
 
 .icon {
   font-size: 2rem;
-  color: var(--orange-700);
+  color: var(--foreground);
 }
 
 .title {
   font-size: 1.0625rem;
-  font-weight: 700;
   color: var(--foreground);
 }
 
@@ -29,7 +28,7 @@
   font-size: 0.875rem;
   font-weight: 450;
   line-height: 1.45;
-  color: var(--muted-foreground);
+  color: var(--foreground);
 }
 
 .details {
@@ -37,7 +36,7 @@
   flex-direction: column;
   gap: var(--spacing-sm);
   padding-top: var(--spacing-sm);
-  border-top: 1px solid var(--muted);
+  border-top: var(--accent-border);
 }
 
 .detail {
@@ -49,7 +48,7 @@
 .label {
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--muted-foreground);
+  color: var(--foreground);
 }
 
 .value {

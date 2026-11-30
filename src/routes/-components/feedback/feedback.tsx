@@ -15,6 +15,7 @@ import {
   Field,
   FieldError,
   FieldLabel,
+  InputGroup,
 } from '#/components/ui'
 import { cn } from '#/utils/cn'
 
@@ -31,10 +32,10 @@ import { useFeedback } from './hooks'
 import styles from './feedback.module.css'
 
 const TRIGGER_ICONS: Record<FeedbackSource, string> = {
-  student_home: 'i-ph:chat-circle-dots',
-  registration_avatar: 'i-ph:user-circle-plus',
-  profile_avatar: 'i-ph:user-circle-gear',
-  shop: 'i-ph:gift',
+  student_home: 'i-ph:chat-circle-dots-bold',
+  registration_avatar: 'i-ph:user-circle-plus-bold',
+  profile_avatar: 'i-ph:user-circle-gear-bold',
+  shop: 'i-ph:gift-bold',
 }
 
 export interface FeedbackProps {
@@ -121,7 +122,7 @@ function FeedbackContent(props: FeedbackProps) {
               {(field) => (
                 <Field>
                   <FieldLabel htmlFor={messageId}>{t('feedback.field.message')}</FieldLabel>
-                  <textarea
+                  <InputGroup.Textarea
                     id={messageId}
                     name={field.name}
                     className={styles.textarea}

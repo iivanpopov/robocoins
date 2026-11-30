@@ -18,7 +18,7 @@ export function RewardArtwork(props: { reward: RewardResponse; compact?: boolean
       <div className={styles.core}>
         <RewardSymbol reward={props.reward} />
       </div>
-      <span className={cn('i-ph:star-four', styles.spark)} />
+      <span className={cn('i-ph:star-four-bold', styles.spark)} />
       <span className={styles.satellite} />
     </div>
   )

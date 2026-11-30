@@ -45,7 +45,7 @@ function GroupRenamePage() {
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
           title={t('admin.groups.back-to-group')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.groups.rename.title')}</PageLayout.Title>
@@ -65,7 +65,7 @@ function GroupRenamePage() {
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:users-three"
+          icon="i-ph:users-three-bold"
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >

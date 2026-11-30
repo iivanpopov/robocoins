@@ -98,8 +98,8 @@ export function DrawerFooter({ className, ...props }: DrawerFooterProps) {
 
 export interface DrawerTitleProps extends DrawerPrimitive.Title.Props {}
 
-export function DrawerTitle({ className, ...props }: DrawerTitleProps) {
-  return <DrawerPrimitive.Title {...props} className={cn(styles.title, className)} />
+export function DrawerTitle(props: DrawerTitleProps) {
+  return <DrawerPrimitive.Title {...props} className={cn(styles.title, props.className)} />
 }
 
 export interface DrawerDescriptionProps extends DrawerPrimitive.Description.Props {}

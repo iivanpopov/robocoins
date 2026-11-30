@@ -10,7 +10,7 @@
   font-size: clamp(5rem, 13vw, 10rem);
   font-weight: 800;
   line-height: 1;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .title {

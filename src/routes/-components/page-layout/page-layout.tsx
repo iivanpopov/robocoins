@@ -56,8 +56,8 @@ function Heading({ className, ...props }: ComponentProps<'div'>) {
   return <div className={cn(styles.heading, className)} {...props} />
 }
 
-function Title({ className, ...props }: ComponentProps<'h1'>) {
-  return <h1 className={cn(styles.title, className)} {...props} />
+function Title(props: ComponentProps<'h1'>) {
+  return <h1 {...props} className={cn(styles.title, props.className)} />
 }
 
 function Description({ className, ...props }: ComponentProps<'p'>) {

@@ -37,22 +37,11 @@
   line-height: 1.5;
   color: var(--foreground);
   resize: vertical;
-  outline: none;
-  background: var(--background);
-  border: none;
-  border-radius: var(--rounded-md);
+  background: var(--surface);
 
   &::placeholder {
     color: var(--muted-foreground);
     transition: color 0.15s ease;
-  }
-
-  &:focus::placeholder {
-    color: var(--brand);
-  }
-
-  &[aria-invalid='true'] {
-    outline: 2px solid var(--error);
   }
 }
 
@@ -75,7 +64,7 @@
 
 .success-icon {
   font-size: 3rem;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .success-text {

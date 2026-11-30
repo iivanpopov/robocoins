@@ -1,38 +1,16 @@
 .root {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--spacing-xl);
-  text-align: left;
+  justify-content: safe center;
 }
 
-.content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--spacing-2xl);
-  align-items: flex-start;
-  justify-content: center;
-}
-
-.credentials {
+.header {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
-  align-items: flex-start;
-  max-width: 100%;
+  margin-block-end: var(--spacing-xl);
+  text-align: center;
 }
 
-.password {
-  display: flex;
-  gap: var(--spacing-sm);
-  align-items: center;
-  max-width: 100%;
-}
-
-.code {
-  min-width: 0;
-  font-size: 3rem;
-  font-weight: 500;
-  overflow-wrap: anywhere;
+.header .title {
+  letter-spacing: var(--heading-letter-spacing);
+  text-wrap: balance;
 }

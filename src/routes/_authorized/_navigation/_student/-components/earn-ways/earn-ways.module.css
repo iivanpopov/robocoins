@@ -5,21 +5,9 @@
   gap: var(--spacing-sm);
 }
 
-.helper {
-  position: absolute;
-  top: -1.25rem;
-  left: -2.75rem;
-  z-index: 1;
-  width: 4rem;
-  height: auto;
-  pointer-events: none;
-  transform: scaleX(-1);
-}
-
 .title {
   padding-left: 2.75rem;
   font-size: 1.125rem;
-  font-weight: 600;
 }
 
 .list {
@@ -45,19 +33,19 @@
   width: 2rem;
   height: 2rem;
   font-size: 1.75rem;
-  color: var(--violet-500);
+  color: var(--foreground);
 }
 
 .theory {
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .practice {
-  color: var(--violet-500);
+  color: var(--foreground);
 }
 
 .additional {
-  color: var(--coin);
+  color: var(--foreground);
 }
 
 .body {

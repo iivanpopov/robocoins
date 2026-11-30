@@ -32,7 +32,7 @@ function CreateRewardPage() {
               render={<Link to="/admin/catalog" />}
               title={t('navigation.catalog')}
             >
-              <span aria-hidden="true" className="i-ph:arrow-left" />
+              <span aria-hidden="true" className="i-ph:arrow-left-bold" />
             </IconButton>
             <PageLayout.Heading>
               <PageLayout.Title>{t('admin.catalog.create.title')}</PageLayout.Title>
@@ -69,7 +69,10 @@ function CreateRewardPage() {
 
       {state.createdReward && (
         <section className={styles.success} role="status">
-          <span className={cn('i-ph:check-circle', styles['success-icon'])} aria-hidden="true" />
+          <span
+            className={cn('i-ph:check-circle-bold', styles['success-icon'])}
+            aria-hidden="true"
+          />
           <PageLayout.Heading>
             <PageLayout.Title>{t('admin.catalog.create.success.title')}</PageLayout.Title>
             <PageLayout.Description>
@@ -86,7 +89,7 @@ function CreateRewardPage() {
               <dt>{t('admin.catalog.form.price')}</dt>
               <dd>
                 {t('coins.amount', { count: state.createdReward.price })}
-                <span className="i-ph:coin" aria-hidden="true" />
+                <span className="i-ph:coin-bold" aria-hidden="true" />
               </dd>
             </div>
             <div className={styles['summary-row']}>
@@ -115,7 +118,7 @@ function CreateRewardPage() {
                     />
                   )}
                   {features.imagePicker.state.isPreviewBroken && (
-                    <span className="i-ph:image-broken" aria-hidden="true" />
+                    <span className="i-ph:image-broken-bold" aria-hidden="true" />
                   )}
                 </div>
                 <p className={styles['preview-description']}>

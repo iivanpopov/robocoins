@@ -17,10 +17,10 @@ export default defineConfig(({ mode }) => {
       semi: false,
       singleQuote: true,
       sortImports: true,
-      ignorePatterns: ['generated/**'],
+      ignorePatterns: ['generated/**', '.agents/**'],
     },
     lint: {
-      ignorePatterns: ['generated/**'],
+      ignorePatterns: ['generated/**', '.agents/**'],
       options: {
         typeAware: true,
         typeCheck: true,

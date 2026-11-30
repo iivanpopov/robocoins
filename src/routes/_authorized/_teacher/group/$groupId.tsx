@@ -51,7 +51,7 @@ function GroupStudentsPage() {
       <PageLayout.Header align="end" centered size="compact">
         <PageLayout.Actions>
           <IconButton nativeButton={false} render={<Link to="/group" />} title={t('group.back')}>
-            <span aria-hidden="true" className="i-ph:arrow-left" />
+            <span aria-hidden="true" className="i-ph:arrow-left-bold" />
           </IconButton>
           <RewardsGuide />
         </PageLayout.Actions>
@@ -123,7 +123,7 @@ function GroupStudentsPage() {
             render={<Button className={styles['practice-award-btn']} />}
             disabled={!state.canAwardPractice || mutations.awardPractice.isPending}
           >
-            <span aria-hidden="true" className="i-ph:coin" />
+            <span aria-hidden="true" className="i-ph:coin-bold" />
             {t('group.practice.award')}
           </AlertDialogTrigger>
           <AlertDialogContent>

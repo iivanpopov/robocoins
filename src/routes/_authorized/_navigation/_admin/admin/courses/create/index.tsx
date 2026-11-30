@@ -27,7 +27,7 @@ function CreateCoursePage() {
           render={<Link to="/admin/courses" />}
           title={t('admin.courses.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.courses.create.title')}</PageLayout.Title>

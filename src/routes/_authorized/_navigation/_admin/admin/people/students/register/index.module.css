@@ -16,7 +16,6 @@
 
 .section-title {
   font-size: 1.125rem;
-  font-weight: 800;
   color: var(--foreground);
 }
 
@@ -64,7 +63,7 @@
 .validation {
   font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--error);
+  color: var(--error-text);
 }
 
 .empty {
@@ -92,12 +91,11 @@
 
 .success-icon {
   font-size: 3rem;
-  color: var(--green-600);
+  color: var(--success-text);
 }
 
 .success-title {
   font-size: 1.25rem;
-  font-weight: 800;
   color: var(--foreground);
 }
 
@@ -145,11 +143,11 @@
   min-height: 1.25rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--green-700);
+  color: var(--success-text);
 }
 
 .copy-status-error {
-  color: var(--error);
+  color: var(--error-text);
 }
 
 .success-actions {

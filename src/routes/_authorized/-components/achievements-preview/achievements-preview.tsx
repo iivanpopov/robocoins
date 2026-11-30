@@ -55,7 +55,7 @@ function AllLink() {
       render={<Link to="/achievements" />}
     >
       {t('achievements.preview.all')}
-      <span aria-hidden="true" className="i-ph:caret-right" />
+      <span aria-hidden="true" className="i-ph:caret-right-bold" />
     </Button>
   )
 }
@@ -117,7 +117,7 @@ function Content(props: AchievementsPreviewContentProps & { layout: 'preview' | 
                     size="md"
                   />
                   <span className={styles['badge-name']}>{achievement.name}</span>
-                  <span className="sr-only">
+                  <span className={styles['badge-status']}>
                     {achievement.earned && t('achievements.earned')}
                     {!achievement.earned && t('achievements.locked')}
                   </span>

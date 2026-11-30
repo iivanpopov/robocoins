@@ -85,7 +85,7 @@ function StudentStreakPage() {
           }
           title={t('admin.streak.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.streak.title')}</PageLayout.Title>
@@ -134,7 +134,10 @@ function StudentStreakPage() {
 
               <div className={styles.metric}>
                 <span className={styles['metric-heading']}>
-                  <span aria-hidden="true" className={cn('i-ph:trophy', styles['metric-icon'])} />
+                  <span
+                    aria-hidden="true"
+                    className={cn('i-ph:trophy-bold', styles['metric-icon'])}
+                  />
                   <span className={styles['metric-label']}>{t('admin.streak.longest.title')}</span>
                 </span>
                 <span className={styles['metric-value']}>
@@ -186,21 +189,23 @@ function StudentStreakPage() {
                 aria-busy={mutations.start.isPending}
               >
                 {mutations.start.isPending && <Loader />}
-                {!mutations.start.isPending && <span aria-hidden="true" className="i-ph:play" />}
+                {!mutations.start.isPending && (
+                  <span aria-hidden="true" className="i-ph:play-bold" />
+                )}
                 {t('admin.streak.actions.start')}
               </Button>
 
-              <button
+              <Button
                 type="button"
-                className={styles['end-button']}
+                data-variant="danger"
                 onClick={functions.handleOpenEnd}
                 disabled={!state.isActive || state.isBusy}
                 aria-busy={mutations.end.isPending}
               >
                 {mutations.end.isPending && <Loader />}
-                {!mutations.end.isPending && <span aria-hidden="true" className="i-ph:stop" />}
+                {!mutations.end.isPending && <span aria-hidden="true" className="i-ph:stop-bold" />}
                 {t('admin.streak.actions.end')}
-              </button>
+              </Button>
             </div>
 
             {state.isActive && (
@@ -284,6 +289,7 @@ function StudentStreakPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
             <AlertDialogAction
+              data-variant="danger"
               onClick={functions.handleConfirmEnd}
               disabled={!state.isActive || state.isBusy}
             >

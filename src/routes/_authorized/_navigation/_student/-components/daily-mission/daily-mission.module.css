@@ -30,8 +30,6 @@
 
 .title {
   font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -46,7 +44,7 @@
 
 .streak > [aria-hidden] {
   font-size: 1.5rem;
-  color: var(--coin);
+  color: var(--foreground);
 }
 
 .streak[data-inactive='true'] > [aria-hidden] {
@@ -76,7 +74,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
-  color: var(--coin);
+  color: var(--foreground);
 }
 
 .reward-unit {
@@ -105,7 +103,7 @@
   aspect-ratio: 5 / 4;
   overflow: hidden;
   pointer-events: none;
-  background: #050608;
+  background: color-mix(in srgb, var(--surface), var(--info) 15%);
   isolation: isolate;
 }
 
@@ -127,15 +125,8 @@
 }
 
 .portal-link:focus-visible {
-  outline: 2px solid var(--brand);
+  outline: var(--focus-outline);
   outline-offset: -1.25rem;
-}
-
-.space {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
 }
 
 .stars {
@@ -151,18 +142,17 @@
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.5;
-  color: #e5e9ef;
+  color: var(--foreground);
   transform: translateX(-50%);
 }
 
 .constellation-node {
-  --star-side: #1b1b1d;
-  --star-bevel: #2e2f31;
-  --star-glow: transparent;
+  --star-side: var(--foreground);
+  --star-bevel: var(--foreground);
 
   position: absolute;
   inset: 0;
-  color: #3a3b3d;
+  color: var(--surface);
   transition: color 400ms ease;
 }
 
@@ -170,7 +160,6 @@
   position: absolute;
   min-width: 24px;
   aspect-ratio: 1;
-  filter: drop-shadow(0 0 14px var(--star-glow)) drop-shadow(0 0 44px var(--star-glow));
   transform: translate(-50%, -50%) perspective(320px) rotateX(28deg) rotateY(-16deg) rotateZ(-8deg);
 }
 
@@ -178,7 +167,7 @@
   position: absolute;
   width: 6px;
   height: 6px;
-  color: #58595b;
+  color: var(--muted-foreground);
   opacity: 0.7;
   transform: translate(-50%, -50%);
   transition:
@@ -213,37 +202,19 @@
 }
 
 .constellation-node.past-unknown {
-  --star-side: #2a2a2c;
-  --star-bevel: #434446;
-  --star-glow: transparent;
-
-  color: #5d5e60;
+  color: var(--muted);
 }
 
 .constellation-node.today {
-  --star-side: #414d60;
-  --star-bevel: #7b8799;
-  --star-glow: rgb(235 242 255 / 45%);
-
-  color: #ffd679;
-}
-
-.portal:has(.portal-link:focus-visible) .today {
-  --star-glow: rgb(255 214 121 / 70%);
-
-  color: #ffe7ae;
+  color: var(--foreground);
 }
 
 .constellation-node.star-completed {
-  --star-side: #78879c;
-  --star-bevel: #b9c3d1;
-  --star-glow: rgb(255 255 255 / 50%);
-
-  color: #fff;
+  color: var(--success);
 }
 
 .star-completed .sub-star {
-  color: #fff;
+  color: var(--foreground);
   opacity: 0.9;
 }
 

@@ -28,9 +28,9 @@
   color: var(--foreground);
   pointer-events: auto;
   background: var(--surface);
-  border: 1px solid var(--muted);
-  border-radius: var(--rounded-lg);
-  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 12%);
+  border: var(--accent-border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow);
   transform: translateX(var(--toast-swipe-movement-x))
     translateY(
       calc(
@@ -89,9 +89,7 @@
   }
 
   &[data-type='error'] {
-    color: var(--red-950);
-    background: var(--red-400);
-    border-color: var(--red-400);
+    background: var(--error);
   }
 }
 
@@ -134,7 +132,7 @@
 
 .toast[data-type='error'] .description {
   font-size: 0.9375rem;
-  color: var(--red-900);
+  color: var(--foreground);
 }
 
 .close {
@@ -144,5 +142,5 @@
 }
 
 .toast[data-type='error'] .close {
-  color: var(--red-900);
+  color: var(--foreground);
 }

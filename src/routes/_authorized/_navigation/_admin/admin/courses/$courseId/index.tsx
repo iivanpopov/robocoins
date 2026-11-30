@@ -28,7 +28,7 @@ function CourseDetailsPage() {
           render={<Link to="/admin/courses" />}
           title={t('admin.courses.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>
@@ -52,7 +52,7 @@ function CourseDetailsPage() {
       )}
       {state.isNotFound && (
         <CourseEmptyState
-          icon="i-ph:books"
+          icon="i-ph:books-bold"
           title={t('admin.courses.not-found.title')}
           description={t('admin.courses.not-found.description')}
         >
@@ -96,7 +96,7 @@ function CourseDetailsPage() {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles['action-icon']} data-icon="rename">
-                  <span className="i-ph:pencil-simple" />
+                  <span className="i-ph:pencil-simple-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>{t('admin.courses.detail.rename')}</span>
@@ -104,7 +104,7 @@ function CourseDetailsPage() {
                     {t('admin.courses.detail.rename-description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
               <Link
                 to="/admin/courses/$courseId/category"
@@ -112,7 +112,7 @@ function CourseDetailsPage() {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles['action-icon']} data-icon="category">
-                  <span className="i-ph:shapes" />
+                  <span className="i-ph:shapes-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>
@@ -122,7 +122,7 @@ function CourseDetailsPage() {
                     {t('admin.courses.detail.change-category-description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
               <Link
                 to="/admin/courses/$courseId/delete"
@@ -131,7 +131,7 @@ function CourseDetailsPage() {
                 data-tone="error"
               >
                 <span aria-hidden="true" className={styles['action-icon']} data-icon="delete">
-                  <span className="i-ph:trash" />
+                  <span className="i-ph:trash-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>{t('admin.courses.delete.action')}</span>
@@ -139,7 +139,7 @@ function CourseDetailsPage() {
                     {t('admin.courses.detail.delete-description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
             </div>
           </section>

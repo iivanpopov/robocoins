@@ -42,8 +42,8 @@
 }
 
 .avatar-link:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 3px;
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }
 
 .figure .avatar[data-slot='avatar'] {
@@ -60,7 +60,7 @@
   left: 50%;
   font-size: 1.0625rem;
   line-height: 1;
-  color: #e6a51f;
+  color: var(--foreground);
   pointer-events: none;
   transform: translateX(-58%) rotate(12deg);
   transform-origin: 50% 100%;
@@ -88,44 +88,39 @@
 }
 
 .current .name {
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .step {
-  --step-face: #dbe4f1;
-  --step-ink: #44556f;
+  --step-face: var(--info);
 
   display: grid;
   place-items: center;
   width: 100%;
   height: 2.5rem;
   margin-top: 0.5rem;
-  color: var(--step-ink);
+  color: var(--foreground);
   background: var(--step-face);
-  border-radius: 0.5rem 0.5rem 0 0;
+  border: var(--accent-border);
+  border-radius: var(--control-radius) var(--control-radius) 0 0;
 }
 
 .place[data-place='1'] .step {
-  --step-face: #e9b648;
-  --step-ink: #5d3c05;
+  --step-face: var(--brand);
 
   height: 4.5rem;
 }
 
 .place[data-place='2'] .step {
-  --step-face: #dbe4f1;
-  --step-ink: #44556f;
-
   height: 3.25rem;
-  border-radius: 0.5rem 0 0;
+  border-radius: var(--control-radius) 0 0;
 }
 
 .place[data-place='3'] .step {
-  --step-face: #dfb78c;
-  --step-ink: #68421d;
+  --step-face: var(--accent);
 
   height: 2.5rem;
-  border-radius: 0 0.5rem 0 0;
+  border-radius: 0 var(--control-radius) 0 0;
 }
 
 .step-rank {

@@ -27,7 +27,7 @@
 }
 
 .price > [aria-hidden='true'] {
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .section {
@@ -38,7 +38,6 @@
 
 .section-title {
   font-size: 1.0625rem;
-  font-weight: 700;
   color: var(--foreground);
 }
 
@@ -81,8 +80,8 @@
 }
 
 .action:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }
 
 .action-icon {
@@ -99,7 +98,7 @@
 }
 
 .action[data-tone='error'] .action-icon {
-  color: var(--error);
+  color: var(--error-text);
   background: color-mix(in srgb, var(--error) 12%, transparent);
 }
 

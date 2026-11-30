@@ -24,8 +24,8 @@ export function AchievementStatus(props: AchievementStatusProps) {
         <span
           aria-hidden="true"
           className={cn(
-            props.earned && 'i-ph:check-circle-fill',
-            !props.earned && 'i-ph:lock-simple',
+            props.earned && 'i-ph:check-circle-bold',
+            !props.earned && 'i-ph:lock-simple-bold',
           )}
         />
         {props.earned && t('achievements.earned')}

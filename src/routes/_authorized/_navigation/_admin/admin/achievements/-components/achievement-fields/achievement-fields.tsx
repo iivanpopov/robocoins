@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import type { ChangeEvent } from 'react'
 
-import { Field, FieldError, FieldGroup, FieldLabel, Input } from '#/components/ui'
+import { Field, FieldError, FieldGroup, FieldLabel, Input, InputGroup } from '#/components/ui'
 import {
   AchievementArtwork,
   getAchievementArtworkTier,
@@ -66,7 +66,7 @@ export function AchievementFields(props: AchievementFieldsProps) {
         <FieldLabel htmlFor="achievement-description">
           {t('admin.achievements.form.description')}
         </FieldLabel>
-        <textarea
+        <InputGroup.Textarea
           id="achievement-description"
           name="achievement-description"
           className={styles.textarea}

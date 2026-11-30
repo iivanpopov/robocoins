@@ -16,7 +16,7 @@
   flex-direction: column;
   gap: var(--spacing-md);
   padding: var(--spacing-md);
-  background: color-mix(in srgb, var(--amber-400) 16%, var(--surface));
+  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
   border-radius: var(--rounded-lg);
 }
 
@@ -27,7 +27,7 @@
   width: 2rem;
   height: 2rem;
   font-size: 1.5rem;
-  color: var(--amber-700);
+  color: var(--foreground);
 }
 
 .unknown-details {
@@ -38,7 +38,6 @@
 
 .unknown-title {
   font-size: 1rem;
-  font-weight: 800;
   color: var(--foreground);
 }
 
@@ -53,14 +52,14 @@
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.45;
-  color: var(--green-700);
+  color: var(--success-text);
 }
 
 .unknown-error {
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.45;
-  color: var(--error);
+  color: var(--error-text);
 }
 
 .card {
@@ -69,7 +68,9 @@
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
   background: var(--surface);
-  border-radius: var(--rounded-lg);
+  border: var(--accent-border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow);
 }
 
 .card-header {
@@ -80,7 +81,6 @@
 
 .card-title {
   font-size: 1.125rem;
-  font-weight: 800;
   color: var(--foreground);
 }
 
@@ -118,7 +118,7 @@
   font-size: 2rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .balance-unit {
@@ -161,7 +161,7 @@
 .reward-ready {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--green-600);
+  color: var(--success-text);
 }
 
 .rank-value {

@@ -28,7 +28,7 @@ function HistoryPage() {
       variant="comfortable"
       backLink={
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('history.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
       }
     />

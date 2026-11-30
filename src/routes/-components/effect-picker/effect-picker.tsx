@@ -30,7 +30,7 @@ export function EffectPicker(props: EffectPickerProps) {
           status={
             item.statusLabel && (
               <>
-                {item.isLocked && <span aria-hidden="true" className="i-ph:lock-simple" />}
+                {item.isLocked && <span aria-hidden="true" className="i-ph:lock-simple-bold" />}
                 {item.statusLabel}
               </>
             )

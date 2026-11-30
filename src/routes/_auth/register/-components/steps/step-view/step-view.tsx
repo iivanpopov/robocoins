@@ -1,19 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-  HeroButton,
-  Loader,
-  Typography,
-} from '#/components/ui'
-import { InlineError, LearningCard } from '#/routes/-components'
+import { Avatar, AvatarFallback, AvatarImage, Button, Loader } from '#/components/ui'
+import { LearningCard } from '#/routes/-components'
 import { getAvatarUrl, getInitial, parseGroupSchedule } from '#/routes/-utils'
 import { AuthLayout } from '#/routes/_auth/-components'
 
 import { RegisterStep } from '../../../-constants'
-import { RegisterBackCaption } from '../../register-back-caption'
+import { RegisterStepHeader } from '../../register-step-header'
 import { useStepView } from './hooks'
 
 import styles from './step-view.module.css'
@@ -26,58 +19,83 @@ export function StepView() {
   return (
     <AuthLayout.Root>
       <AuthLayout.Top>
-        <Typography variant="title">{t('step.view.title')}</Typography>
-        <Typography variant="caption">{t('step.view.description')}</Typography>
-        <div className="flex items-center gap-3 mt-4">
-          <Avatar size="lg" className={styles.avatar}>
-            <AvatarImage src={getAvatarUrl(state.avatar)} alt={state.name} />
-            <AvatarFallback role="img" aria-label={state.name}>
-              {getInitial(state.name)}
-            </AvatarFallback>
-          </Avatar>
-          <Typography variant="accent">{state.name}</Typography>
-        </div>
-
-        <div className={styles.groups}>
-          {queries.courses.isPending && <Loader />}
-          {queries.courses.isError && (
-            <InlineError
-              onRetry={functions.handleRetryCourses}
-              isRetrying={queries.courses.isFetching}
-            >
-              {t('error.description')}
-            </InlineError>
-          )}
-          {state.groups.map((group) => {
-            const schedule = parseGroupSchedule(group.name)
-            return (
-              <LearningCard.Root key={group.id}>
-                <LearningCard.Row>
-                  <LearningCard.Icon category={group.category} />
-                  <LearningCard.Content>
-                    <LearningCard.Title>{group.courseName}</LearningCard.Title>
-                    <LearningCard.Description>
-                      {schedule.weekday && <>{t(`weekday.${schedule.weekday}`)}, </>}
-                      {schedule.time}
-                    </LearningCard.Description>
-                  </LearningCard.Content>
-                </LearningCard.Row>
-              </LearningCard.Root>
-            )
-          })}
-        </div>
-      </AuthLayout.Top>
-      <AuthLayout.Bottom style={{ marginTop: 0 }}>
-        <HeroButton
-          onClick={functions.handleFinish}
-          disabled={!queries.courses.isSuccess || mutations.register.isPending}
-        >
-          {t('action.finish.title')}
-        </HeroButton>
-        <RegisterBackCaption
-          search={{ step: RegisterStep.Avatar }}
+        <RegisterStepHeader
+          step={5}
+          title={t('step.view.title')}
+          description={t('step.view.description')}
+          backSearch={{ step: RegisterStep.Avatar }}
           viewTransition={{ types: ['slide-backward', 'register-avatar'] }}
         />
+        {(state.name || state.avatar || !!state.groups.length) && (
+          <div className={styles.card}>
+            {(state.name || state.avatar) && (
+              <div className={styles.profile}>
+                <Avatar className={styles.avatar} aria-hidden="true">
+                  {state.avatar && (
+                    <AvatarImage
+                      className={styles.image}
+                      src={getAvatarUrl(state.avatar)}
+                      alt=""
+                      keepMounted
+                    />
+                  )}
+                  {state.name && (
+                    <AvatarFallback className={styles.fallback}>
+                      {getInitial(state.name)}
+                    </AvatarFallback>
+                  )}
+                </Avatar>
+                {state.name && <p className={styles.name}>{state.name}</p>}
+              </div>
+            )}
+            {!!state.groups.length && (
+              <ul role="list" className={styles.groups}>
+                {state.groups.map((group) => {
+                  const schedule = parseGroupSchedule(group.name)
+                  return (
+                    <LearningCard.Row key={group.id} className={styles.course} render={<li />}>
+                      <LearningCard.Icon category={group.category} />
+                      <LearningCard.Content>
+                        <LearningCard.Title>{group.courseName}</LearningCard.Title>
+                        <LearningCard.Description>
+                          {schedule.weekday && <>{t(`weekday.${schedule.weekday}`)}, </>}
+                          {schedule.time}
+                        </LearningCard.Description>
+                      </LearningCard.Content>
+                    </LearningCard.Row>
+                  )
+                })}
+              </ul>
+            )}
+          </div>
+        )}
+        {queries.courses.isPending && <Loader className={styles.status} />}
+        {queries.courses.isError && (
+          <AuthLayout.Error
+            className={styles.status}
+            onRetry={functions.handleRetryCourses}
+            isRetrying={queries.courses.isFetching}
+          >
+            {t('error.description')}
+          </AuthLayout.Error>
+        )}
+        {queries.courses.isSuccess && state.hasIncompleteDraftError && (
+          <AuthLayout.Error className={styles.status}>
+            <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+            {t('error.registration-incomplete')}
+          </AuthLayout.Error>
+        )}
+      </AuthLayout.Top>
+      <AuthLayout.Bottom>
+        <Button
+          size="lg"
+          type="button"
+          onClick={functions.handleFinish}
+          disabled={!queries.courses.isSuccess || mutations.register.isPending}
+          aria-busy={mutations.register.isPending}
+        >
+          {t('action.finish.title')}
+        </Button>
       </AuthLayout.Bottom>
     </AuthLayout.Root>
   )

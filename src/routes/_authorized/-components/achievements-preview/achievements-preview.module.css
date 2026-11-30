@@ -59,6 +59,16 @@
   text-align: center;
 }
 
+.badge-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 .badge-name {
   display: -webkit-box;
   overflow: hidden;

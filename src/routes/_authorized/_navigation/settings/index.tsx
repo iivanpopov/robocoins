@@ -3,14 +3,14 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import {
   AlertDialog,
-  AlertDialogTrigger,
+  AlertDialogAction,
+  AlertDialogCancel,
   AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogTitle,
   AlertDialogDescription,
   AlertDialogFooter,
-  AlertDialogCancel,
-  AlertDialogAction,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
   Button,
   Checkbox,
   Field,
@@ -102,10 +102,10 @@ function SettingsPage() {
           onOpenChange={functions.handleLogoutDialogOpenChange}
         >
           <AlertDialogTrigger
-            render={<Button variant="contain" className={styles.logout} />}
+            render={<Button data-variant="danger" />}
             disabled={mutations.logout.isPending}
           >
-            <span aria-hidden="true" className="i-ph:sign-out" />
+            <span aria-hidden="true" className="i-ph:sign-out-bold" />
             {t('settings.logout')}
           </AlertDialogTrigger>
           <AlertDialogContent size="sm">
@@ -121,7 +121,7 @@ function SettingsPage() {
                 {t('action.cancel')}
               </AlertDialogCancel>
               <AlertDialogAction
-                className={styles.logout}
+                data-variant="danger"
                 onClick={functions.handleLogout}
                 disabled={mutations.logout.isPending}
                 aria-busy={mutations.logout.isPending}

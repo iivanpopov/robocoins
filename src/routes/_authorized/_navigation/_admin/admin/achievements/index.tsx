@@ -27,7 +27,7 @@ function AdminAchievementsPage() {
         </PageLayout.Heading>
         <PageLayout.Actions>
           <Button nativeButton={false} render={<Link to="/admin/achievements/create" />}>
-            <span className="i-ph:plus" aria-hidden="true" />
+            <span className="i-ph:plus-bold" aria-hidden="true" />
             {t('admin.achievements.add')}
           </Button>
         </PageLayout.Actions>
@@ -43,7 +43,7 @@ function AdminAchievementsPage() {
 
       {!state.isPending && !state.isError && !state.achievements.length && (
         <div className={styles.empty}>
-          <span className="i-ph:medal" aria-hidden="true" />
+          <span className="i-ph:medal-bold" aria-hidden="true" />
           <p>{t('admin.achievements.empty')}</p>
           <Button nativeButton={false} render={<Link to="/admin/achievements/create" />}>
             {t('admin.achievements.add')}

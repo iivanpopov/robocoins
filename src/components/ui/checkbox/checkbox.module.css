@@ -9,22 +9,21 @@
   color: var(--brand-foreground);
   cursor: pointer;
   background: var(--surface);
-  border: 1px solid var(--mist-500);
-  border-radius: var(--rounded-md);
+  border: var(--accent-border);
+  border-radius: var(--control-radius);
   transition:
     background-color 0.15s ease,
     color 0.15s ease;
 
   &:focus-visible {
-    outline: 2px solid var(--brand);
-    outline-offset: 2px;
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
   }
 
   &[data-checked],
   &[data-indeterminate] {
     color: var(--brand-foreground);
     background: var(--brand);
-    border-color: transparent;
   }
 
   &[data-variant='error'] {
@@ -36,10 +35,6 @@
   &[data-variant='error'][data-indeterminate] {
     color: var(--error-foreground);
     background: var(--error);
-  }
-
-  &[data-variant='error']:focus-visible {
-    outline-color: var(--error);
   }
 
   &[data-disabled] {

@@ -87,9 +87,9 @@ function Indicator({ kind, className, ...props }: LearningCardIndicatorProps) {
       aria-hidden="true"
       className={cn(
         styles.indicator,
-        kind === 'navigate' && 'i-ph:caret-right',
-        kind === 'expand' && cn('i-ph:caret-down', styles.expand),
-        kind === 'select' && cn('i-ph:check', styles.select),
+        kind === 'navigate' && 'i-ph:caret-right-bold',
+        kind === 'expand' && cn('i-ph:caret-down-bold', styles.expand),
+        kind === 'select' && cn('i-ph:check-bold', styles.select),
         className,
       )}
     />

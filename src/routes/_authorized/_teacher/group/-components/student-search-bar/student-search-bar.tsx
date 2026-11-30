@@ -4,9 +4,6 @@ import { ChangeEvent } from 'react'
 import {
   IconButton,
   InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
   Popover,
   PopoverClose,
   PopoverContent,
@@ -48,28 +45,28 @@ export function StudentSearchBar({
 
   return (
     <div className={styles.row}>
-      <InputGroup className={styles['search-wrapper']}>
-        <InputGroupAddon align="inline-start">
-          <span className="i-ph:magnifying-glass" />
-        </InputGroupAddon>
-        <InputGroupInput
+      <InputGroup.Root className={styles['search-wrapper']}>
+        <InputGroup.Addon align="inline-start">
+          <span className="i-ph:magnifying-glass-bold" />
+        </InputGroup.Addon>
+        <InputGroup.Input
           type="text"
           placeholder={t('field.student-search.placeholder')}
           value={searchQuery}
           onChange={handleInputChange}
         />
         {hasSearchValue && (
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton onClick={handleClearSearch} title={t('action.clear-search.title')}>
-              <span className="i-ph:x" />
-            </InputGroupButton>
-          </InputGroupAddon>
+          <InputGroup.Addon align="inline-end">
+            <InputGroup.Button onClick={handleClearSearch} title={t('action.clear-search.title')}>
+              <span className="i-ph:x-bold" />
+            </InputGroup.Button>
+          </InputGroup.Addon>
         )}
-      </InputGroup>
+      </InputGroup.Root>
 
       <Popover>
         <PopoverTrigger render={<IconButton title={t('sort.students')} />}>
-          <span className="i-ph:arrows-down-up" />
+          <span className="i-ph:arrows-down-up-bold" />
         </PopoverTrigger>
 
         <PopoverContent align="end">
@@ -85,7 +82,7 @@ export function StudentSearchBar({
                 onClick={() => onSortChange(order)}
               >
                 <span>{t(`sort.${order}`)}</span>
-                {isActive && <span className={cn('i-ph:check', styles['check-icon'])} />}
+                {isActive && <span className={cn('i-ph:check-bold', styles['check-icon'])} />}
               </PopoverClose>
             )
           })}
