@@ -22,10 +22,10 @@ import { useGoogleAccountSettings } from './hooks'
 
 import styles from './google-account-settings.module.css'
 
-export function GoogleAccountSettings(props: {
+export const GoogleAccountSettings = (props: {
   userId: number
   googleNotice?: GoogleSettingsNotice
-}) {
+}) => {
   const settings = useGoogleAccountSettings(props.userId)
   const t = useTranslate()
 

@@ -18,14 +18,14 @@ export interface GroupResultPanelProps {
   className?: string
 }
 
-export function GroupResultPanel({
+export const GroupResultPanel = ({
   tone,
   title,
   description,
   details,
   children,
   className,
-}: GroupResultPanelProps) {
+}: GroupResultPanelProps) => {
   return (
     <section className={cn(styles.panel, className)} data-tone={tone}>
       <span

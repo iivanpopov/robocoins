@@ -1,6 +1,6 @@
 import styles from '../../daily-mission.module.css'
 
-export function PortalDepth() {
+export const PortalDepth = () => {
   return (
     <svg
       className={styles['portal-depth']}

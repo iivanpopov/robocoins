@@ -19,14 +19,7 @@ import { useCourseRenamePage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/courses/$courseId/rename/',
-)({
-  params: { parse: (params) => parseCourseIdParams(params) },
-  component: CourseRenameRoute,
-})
-
-function CourseRenameRoute() {
+const CourseRenameRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/courses/$courseId/rename/',
   })
@@ -34,7 +27,14 @@ function CourseRenameRoute() {
   return <CourseRenamePage key={params.courseId} />
 }
 
-function CourseRenamePage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/courses/$courseId/rename/',
+)({
+  params: { parse: (params) => parseCourseIdParams(params) },
+  component: CourseRenameRoute,
+})
+
+const CourseRenamePage = () => {
   const { state, functions, features } = useCourseRenamePage()
 
   const t = useTranslate()

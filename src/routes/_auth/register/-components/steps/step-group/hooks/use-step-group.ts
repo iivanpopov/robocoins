@@ -6,7 +6,7 @@ import { useRegisterCategoryStep } from '../../../../-hooks'
 import { filterGroupIdsByCourses, getSelectedCoursesOutsideCategory } from '../../../../-utils'
 import { useRegisterDraft } from '../../../register-provider'
 
-export function useStepGroup() {
+export const useStepGroup = () => {
   const register = useRegisterDraft()
   const navigation = useRegisterCategoryStep()
   const [hasSelectionError, setHasSelectionError] = useState(false)
@@ -21,7 +21,7 @@ export function useStepGroup() {
   )
   const group = course?.groups?.find((item) => register.state.groupIds?.includes(item.id))
 
-  function handleRetryCourses() {
+  const handleRetryCourses = () => {
     void coursesQuery.refetch()
   }
 

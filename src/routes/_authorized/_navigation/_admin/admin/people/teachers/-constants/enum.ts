@@ -1,8 +1,8 @@
 export const TeacherAccessAction = {
-  Block: 'block',
-  Unblock: 'unblock',
-  ResetCode: 'reset-code',
-  RevokeSessions: 'revoke-sessions',
+  Block: 'Block',
+  Unblock: 'Unblock',
+  ResetCode: 'ResetCode',
+  RevokeSessions: 'RevokeSessions',
 } as const
 
 export type TeacherAccessAction = (typeof TeacherAccessAction)[keyof typeof TeacherAccessAction]

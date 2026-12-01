@@ -11,14 +11,7 @@ import { parseTeacherIdParams } from '../-utils'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/',
-)({
-  params: { parse: (params) => parseTeacherIdParams(params) },
-  component: TeacherProfilePage,
-})
-
-function TeacherProfilePage() {
+const TeacherProfilePage = () => {
   const { state, functions } = useTeacherProfilePage()
 
   const t = useTranslate()
@@ -136,3 +129,10 @@ function TeacherProfilePage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/',
+)({
+  params: { parse: (params) => parseTeacherIdParams(params) },
+  component: TeacherProfilePage,
+})

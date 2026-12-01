@@ -19,7 +19,7 @@ interface RegisterProgressProps {
   step: ProgressStep
 }
 
-export function RegisterProgress(props: RegisterProgressProps) {
+export const RegisterProgress = (props: RegisterProgressProps) => {
   const t = useTranslate()
 
   const currentStep = STEP_NUMBERS[props.step]

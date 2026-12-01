@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 const COPY_FEEDBACK_DURATION = 2000
 
-export function useCopyAccessCode(code: string) {
+export const useCopyAccessCode = (code: string) => {
   const [copiedCode, setCopiedCode] = useState<string | null>(null)
   const [copyErrorCode, setCopyErrorCode] = useState<string | null>(null)
   const timeoutReference = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -13,7 +13,7 @@ export function useCopyAccessCode(code: string) {
     }
   }, [])
 
-  async function handleCopy() {
+  const handleCopy = async () => {
     if (!code) return
 
     try {

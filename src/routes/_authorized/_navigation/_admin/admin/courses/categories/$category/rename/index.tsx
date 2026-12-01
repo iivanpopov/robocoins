@@ -10,14 +10,7 @@ import { useCategoryRenamePage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/courses/categories/$category/rename/',
-)({
-  params: { parse: (params) => parseCategoryKeyParams(params) },
-  component: CategoryRenameRoute,
-})
-
-function CategoryRenameRoute() {
+const CategoryRenameRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/courses/categories/$category/rename/',
   })
@@ -25,7 +18,14 @@ function CategoryRenameRoute() {
   return <CategoryRenamePage key={params.category} />
 }
 
-function CategoryRenamePage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/courses/categories/$category/rename/',
+)({
+  params: { parse: (params) => parseCategoryKeyParams(params) },
+  component: CategoryRenameRoute,
+})
+
+const CategoryRenamePage = () => {
   const { state, functions, features } = useCategoryRenamePage()
 
   const t = useTranslate()

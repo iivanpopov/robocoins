@@ -23,7 +23,7 @@ export interface AdminGroupRowProps {
   className?: string
 }
 
-export function AdminGroupRow({ group, className }: AdminGroupRowProps) {
+export const AdminGroupRow = ({ group, className }: AdminGroupRowProps) => {
   const t = useTranslate()
 
   const teacherNames = group.teachers.flatMap((teacher) => {

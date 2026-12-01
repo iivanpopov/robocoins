@@ -25,14 +25,7 @@ import { useStudentGroupsPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/',
-)({
-  params: { parse: (params) => parseStudentIdParams(params) },
-  component: StudentGroupsRoute,
-})
-
-function StudentGroupsRoute() {
+const StudentGroupsRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/',
   })
@@ -40,7 +33,14 @@ function StudentGroupsRoute() {
   return <StudentGroupsPage key={params.studentId} />
 }
 
-function StudentGroupsPage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/',
+)({
+  params: { parse: (params) => parseStudentIdParams(params) },
+  component: StudentGroupsRoute,
+})
+
+const StudentGroupsPage = () => {
   const { state, functions } = useStudentGroupsPage()
 
   const t = useTranslate()

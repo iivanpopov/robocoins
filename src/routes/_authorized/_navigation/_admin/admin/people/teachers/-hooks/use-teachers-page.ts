@@ -6,22 +6,22 @@ import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
 import type { TeacherRowData } from '../-components'
 import { getRequestErrorStatus } from '../-utils'
 
-export function useTeachersPage() {
+export const useTeachersPage = () => {
   const navigate = useNavigate()
 
   const [searchQuery, setSearchQuery] = useState('')
 
   const usersQuery = useGetUsersUsersGet()
 
-  function handleSearchChange(query: string) {
+  const handleSearchChange = (query: string) => {
     setSearchQuery(query)
   }
 
-  function handleRegister() {
+  const handleRegister = () => {
     void navigate({ to: '/admin/people/teachers/register' })
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (usersQuery.isError && !usersQuery.isFetching) void usersQuery.refetch()
   }
 

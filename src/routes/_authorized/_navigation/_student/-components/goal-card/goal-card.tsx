@@ -15,7 +15,7 @@ export interface GoalCardProps {
   onOpenShop: () => void
 }
 
-export function GoalCard(props: GoalCardProps) {
+export const GoalCard = (props: GoalCardProps) => {
   const t = useTranslate()
 
   if (!props.goal) {

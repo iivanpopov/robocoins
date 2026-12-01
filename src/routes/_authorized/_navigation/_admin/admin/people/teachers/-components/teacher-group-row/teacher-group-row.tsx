@@ -6,7 +6,7 @@ export interface TeacherGroupRowProps {
   className?: string
 }
 
-export function TeacherGroupRow({ group, className }: TeacherGroupRowProps) {
+export const TeacherGroupRow = ({ group, className }: TeacherGroupRowProps) => {
   return (
     <LearningCard.Root className={className} render={<article />}>
       <LearningCard.Row>

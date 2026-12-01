@@ -7,7 +7,7 @@ export interface RewardCategoryNameProps {
   className?: string
 }
 
-export function RewardCategoryName({ category, className }: RewardCategoryNameProps) {
+export const RewardCategoryName = ({ category, className }: RewardCategoryNameProps) => {
   const t = useTranslate()
 
   return (

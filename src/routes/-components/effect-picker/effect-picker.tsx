@@ -13,7 +13,7 @@ export interface EffectPickerProps {
   disabled?: boolean
 }
 
-export function EffectPicker(props: EffectPickerProps) {
+export const EffectPicker = (props: EffectPickerProps) => {
   const picker = useEffectPicker(props)
 
   return (

@@ -3,7 +3,7 @@ import { type ReactNode, useState } from 'react'
 import { Field, FieldLabel, InputGroup } from '#/components/ui'
 import { cn } from '#/utils/cn'
 
-export function MaskedReadOnlyField(props: {
+export const MaskedReadOnlyField = (props: {
   id: string
   label: string
   value: string
@@ -11,13 +11,13 @@ export function MaskedReadOnlyField(props: {
   hideLabel?: string
   placeholder?: string
   children?: ReactNode
-}) {
+}) => {
   const [isVisible, setIsVisible] = useState(false)
 
   const inputType = isVisible ? 'text' : 'password'
   const toggleLabel = isVisible && props.hideLabel ? props.hideLabel : props.showLabel
 
-  function handleToggle() {
+  const handleToggle = () => {
     setIsVisible((value) => !value)
   }
 

@@ -9,7 +9,7 @@ export interface ButtonProps extends ButtonPrimitive.Props {
   size?: 'sm' | 'md' | 'lg'
 }
 
-export function Button(props: ButtonProps) {
+export const Button = (props: ButtonProps) => {
   const variant = props.variant ?? 'contain'
   const buttonProps = { ...props, size: undefined, variant: undefined }
 

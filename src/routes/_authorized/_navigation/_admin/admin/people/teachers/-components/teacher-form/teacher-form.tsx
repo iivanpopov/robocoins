@@ -16,7 +16,7 @@ export interface TeacherFormProps {
   className?: string
 }
 
-export function TeacherForm({
+export const TeacherForm = ({
   onSubmit,
   submitLabel,
   isSubmitting,
@@ -25,7 +25,7 @@ export function TeacherForm({
   note,
   children,
   className,
-}: TeacherFormProps) {
+}: TeacherFormProps) => {
   return (
     <form className={cn(styles.form, className)} onSubmit={onSubmit} noValidate>
       {note && (

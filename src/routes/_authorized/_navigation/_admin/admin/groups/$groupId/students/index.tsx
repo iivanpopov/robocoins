@@ -27,14 +27,7 @@ import { useGroupStudentsPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/groups/$groupId/students/',
-)({
-  params: { parse: (params) => parseGroupIdParams(params) },
-  component: GroupStudentsRoute,
-})
-
-function GroupStudentsRoute() {
+const GroupStudentsRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/groups/$groupId/students/',
   })
@@ -42,7 +35,14 @@ function GroupStudentsRoute() {
   return <GroupStudentsPage key={params.groupId} />
 }
 
-function GroupStudentsPage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/groups/$groupId/students/',
+)({
+  params: { parse: (params) => parseGroupIdParams(params) },
+  component: GroupStudentsRoute,
+})
+
+const GroupStudentsPage = () => {
   const { state, functions } = useGroupStudentsPage()
 
   const t = useTranslate()
@@ -76,7 +76,7 @@ function GroupStudentsPage() {
       {state.isPending && <Loader grow />}
       {state.isError && state.groupErrorKey && (
         <GroupRequestError
-          messageKey={state.groupErrorKey}
+          message={state.groupErrorKey}
           onRetry={functions.handleRetryGroup}
           isRetrying={state.isGroupFetching}
         />

@@ -9,7 +9,7 @@ import { useMembershipOperations } from '../../../../../-hooks'
 import type { MembershipStudentCandidate } from '../../../../../-types'
 import { combineCourseGroups } from '../../../../../-utils'
 
-export function useStudentGroupsPage() {
+export const useStudentGroupsPage = () => {
   const navigate = useNavigate()
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/',
@@ -30,22 +30,22 @@ export function useStudentGroupsPage() {
   const coursesQuery = useGetCoursesCourseGet()
   const membership = useMembershipOperations()
 
-  function handleAddTargetChange(value: string) {
+  const handleAddTargetChange = (value: string) => {
     if (membership.state.isOperating) return
     setAddTargetValue(value)
   }
 
-  function handleTransferSourceChange(value: string) {
+  const handleTransferSourceChange = (value: string) => {
     if (membership.state.isOperating) return
     setTransferSourceValue(value)
   }
 
-  function handleTransferTargetChange(value: string) {
+  const handleTransferTargetChange = (value: string) => {
     if (membership.state.isOperating) return
     setTransferTargetValue(value)
   }
 
-  function handleAdd() {
+  const handleAdd = () => {
     if (!studentCandidate || !addTargetGroup || membership.state.isOperating) return
 
     setAddTargetValue('')
@@ -57,18 +57,18 @@ export function useStudentGroupsPage() {
     })
   }
 
-  function handleOpenRemoveDialog(groupId: number) {
+  const handleOpenRemoveDialog = (groupId: number) => {
     if (membership.state.isOperating) return
     setRemovalGroupId(groupId)
     setIsRemoveDialogOpen(true)
   }
 
-  function handleRemoveDialogOpenChange(isOpen: boolean) {
+  const handleRemoveDialogOpenChange = (isOpen: boolean) => {
     if (membership.state.isOperating) return
     setIsRemoveDialogOpen(isOpen)
   }
 
-  function handleConfirmRemove() {
+  const handleConfirmRemove = () => {
     if (!studentCandidate || !removalGroup || membership.state.isOperating) return
 
     setIsRemoveDialogOpen(false)
@@ -81,19 +81,19 @@ export function useStudentGroupsPage() {
     })
   }
 
-  function handleOpenTransferDialog() {
+  const handleOpenTransferDialog = () => {
     if (membership.state.isOperating || !sourceGroup || !transferTargetGroup || !studentCandidate) {
       return
     }
     setIsTransferDialogOpen(true)
   }
 
-  function handleTransferDialogOpenChange(isOpen: boolean) {
+  const handleTransferDialogOpenChange = (isOpen: boolean) => {
     if (membership.state.isOperating) return
     setIsTransferDialogOpen(isOpen)
   }
 
-  function handleConfirmTransfer() {
+  const handleConfirmTransfer = () => {
     if (membership.state.isOperating || !sourceGroup || !transferTargetGroup || !studentCandidate) {
       return
     }
@@ -111,25 +111,25 @@ export function useStudentGroupsPage() {
     })
   }
 
-  function handleRetryMembership() {
+  const handleRetryMembership = () => {
     void membership.functions.handleRetryFailed()
   }
 
-  function handleResetMembership() {
+  const handleResetMembership = () => {
     membership.functions.handleReset()
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (studentQuery.isFetching) return
     void studentQuery.refetch()
     if (coursesQuery.isError && !coursesQuery.isFetching) void coursesQuery.refetch()
   }
 
-  function handleLogin() {
+  const handleLogin = () => {
     window.location.assign('/login')
   }
 
-  function handleBack() {
+  const handleBack = () => {
     void navigate({
       to: '/admin/people/students/$studentId',
       params: { studentId },

@@ -4,7 +4,7 @@ import { getAllStudentsStudentGetQueryKey } from '#/api/hooks/useGetAllStudentsS
 import { getCoursesCourseGetQueryKey } from '#/api/hooks/useGetCoursesCourseGet'
 import { getTeacherGroupsTeacherGroupsGetQueryKey } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 
-export function invalidateStudentCaches(queryClient: QueryClient) {
+export const invalidateStudentCaches = (queryClient: QueryClient) => {
   return Promise.all([
     queryClient.invalidateQueries({ queryKey: getAllStudentsStudentGetQueryKey() }),
     queryClient.invalidateQueries({ queryKey: getCoursesCourseGetQueryKey() }),

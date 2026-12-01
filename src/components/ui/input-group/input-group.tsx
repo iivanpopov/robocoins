@@ -11,10 +11,10 @@ export interface InputGroupProps extends ComponentProps<'div'> {
   size?: 'sm' | 'md' | 'lg'
 }
 
-function InputGroupRoot(props: InputGroupProps) {
+const InputGroupRoot = (props: InputGroupProps) => {
   const groupProps = { ...props, size: undefined }
 
-  function handleClick(event: MouseEvent<HTMLDivElement>) {
+  const handleClick = (event: MouseEvent<HTMLDivElement>) => {
     props.onClick?.(event)
     if (event.defaultPrevented) return
     focusInputGroup(event, event.currentTarget)
@@ -36,7 +36,7 @@ export interface InputGroupAddonProps extends ComponentProps<'div'> {
   align?: 'inline-start' | 'inline-end' | 'block-start' | 'block-end'
 }
 
-function InputGroupAddon(props: InputGroupAddonProps) {
+const InputGroupAddon = (props: InputGroupAddonProps) => {
   const align = props.align ?? 'inline-start'
   const addonProps = { ...props, align: undefined }
 
@@ -55,7 +55,7 @@ export interface InputGroupButtonProps extends ComponentProps<'button'> {
   size?: 'xs' | 'sm' | 'md' | 'lg'
 }
 
-function InputGroupButton(props: InputGroupButtonProps) {
+const InputGroupButton = (props: InputGroupButtonProps) => {
   const buttonProps = { ...props, size: undefined }
 
   return (
@@ -71,7 +71,7 @@ function InputGroupButton(props: InputGroupButtonProps) {
 
 export interface InputGroupTextProps extends ComponentProps<'span'> {}
 
-function InputGroupText(props: InputGroupTextProps) {
+const InputGroupText = (props: InputGroupTextProps) => {
   return (
     <span {...props} data-slot="input-group-text" className={cn(styles.text, props.className)} />
   )
@@ -79,7 +79,7 @@ function InputGroupText(props: InputGroupTextProps) {
 
 export interface InputGroupInputProps extends InputPrimitive.Props {}
 
-function InputGroupInput(props: InputGroupInputProps) {
+const InputGroupInput = (props: InputGroupInputProps) => {
   return (
     <InputPrimitive
       {...props}
@@ -91,7 +91,7 @@ function InputGroupInput(props: InputGroupInputProps) {
 
 export interface InputGroupTextareaProps extends ComponentProps<'textarea'> {}
 
-function InputGroupTextarea(props: InputGroupTextareaProps) {
+const InputGroupTextarea = (props: InputGroupTextareaProps) => {
   return (
     <textarea
       {...props}

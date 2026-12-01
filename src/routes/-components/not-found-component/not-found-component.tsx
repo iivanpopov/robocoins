@@ -6,7 +6,7 @@ import { Typography } from '#/components/ui/typography'
 
 import styles from './not-found-component.module.css'
 
-export function NotFoundComponent() {
+export const NotFoundComponent = () => {
   const t = useTranslate()
 
   return (

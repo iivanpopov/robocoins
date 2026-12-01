@@ -4,7 +4,7 @@ import { useState } from 'react'
 import type { TeacherAccessAction } from '../-constants'
 import { useTeacherRecord } from './use-teacher-record'
 
-export function useTeacherAccessPage() {
+export const useTeacherAccessPage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/teachers/$userId/access/',
   })
@@ -16,27 +16,27 @@ export function useTeacherAccessPage() {
 
   const teacherData = useTeacherRecord(teacherId)
 
-  function handleActionSelect(action: TeacherAccessAction) {
+  const handleActionSelect = (action: TeacherAccessAction) => {
     if (!teacherData.state.isAvailable || completedAction) return
     setPendingAction(action)
   }
 
-  function handleDrawerOpenChange(isOpen: boolean) {
+  const handleDrawerOpenChange = (isOpen: boolean) => {
     if (isOpen) return
     setPendingAction(null)
   }
 
-  function handleCancel() {
+  const handleCancel = () => {
     setPendingAction(null)
   }
 
-  function handleConfirm() {
+  const handleConfirm = () => {
     if (!pendingAction) return
     setCompletedAction(pendingAction)
     setPendingAction(null)
   }
 
-  function handleResetResult() {
+  const handleResetResult = () => {
     setCompletedAction(null)
   }
 

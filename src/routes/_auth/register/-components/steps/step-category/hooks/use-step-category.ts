@@ -10,7 +10,7 @@ import { filterGroupIdsByCourses } from '../../../../-utils'
 import { useRegisterDraft } from '../../../register-provider'
 import { StepCategorySchema } from '../schemas'
 
-export function useStepCategory() {
+export const useStepCategory = () => {
   const navigate = useNavigate({ from: '/register' })
 
   const register = useRegisterDraft()
@@ -34,7 +34,7 @@ export function useStepCategory() {
     categories.some((item) => item.category === category),
   )
 
-  function handleRetryCourses() {
+  const handleRetryCourses = () => {
     void coursesQuery.refetch()
   }
 

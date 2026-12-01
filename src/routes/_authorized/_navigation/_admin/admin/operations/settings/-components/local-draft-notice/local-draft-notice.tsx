@@ -8,7 +8,7 @@ export interface LocalDraftNoticeProps {
   children?: ReactNode
 }
 
-export function LocalDraftNotice({ title, description, children }: LocalDraftNoticeProps) {
+export const LocalDraftNotice = ({ title, description, children }: LocalDraftNoticeProps) => {
   return (
     <section className={styles.notice} role="status">
       <span aria-hidden="true" className={styles.icon}>

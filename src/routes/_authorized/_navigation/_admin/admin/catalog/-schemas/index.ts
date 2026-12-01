@@ -1,13 +1,13 @@
 import * as v from 'valibot'
 
-import { courseCategory, rewardType } from '#/api/types'
+import { CourseCategory, RewardType } from '#/api/types'
 
 export const RewardTypeSchema = v.picklist(
-  Object.values(rewardType),
+  Object.values(RewardType),
   'admin.catalog.validation.type',
 )
 export const RewardCourseCategoryFieldSchema = v.nullable(
-  v.picklist(Object.values(courseCategory), 'admin.catalog.validation.category'),
+  v.picklist(Object.values(CourseCategory), 'admin.catalog.validation.category'),
 )
 
 export const RewardNameSchema = v.pipe(

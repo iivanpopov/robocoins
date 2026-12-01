@@ -7,7 +7,7 @@ import { useField } from '#/hooks/use-field'
 import { RenameTeacherStateSchema } from '../-schemas'
 import { useTeacherRecord } from './use-teacher-record'
 
-export function useTeacherRenamePage() {
+export const useTeacherRenamePage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/teachers/$userId/rename/',
   })
@@ -34,7 +34,7 @@ export function useTeacherRenamePage() {
     nameField.setValue(teacherData.state.name)
   }, [nameField, teacherData.state.isAvailable, teacherData.state.name, teacherId])
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!teacherData.state.isAvailable || renamedName) return
     void nameField.handleSubmit()

@@ -12,7 +12,11 @@ export interface TeacherUnavailableProps {
   isMismatch: boolean
 }
 
-export function TeacherUnavailable({ notFound, notTeacher, isMismatch }: TeacherUnavailableProps) {
+export const TeacherUnavailable = ({
+  notFound,
+  notTeacher,
+  isMismatch,
+}: TeacherUnavailableProps) => {
   const t = useTranslate()
 
   return (

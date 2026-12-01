@@ -121,7 +121,8 @@ export default {
   'admin.teachers.result.list': 'До списку викладачів',
   'admin.teachers.result.title': 'Викладача створено',
   'admin.teachers.search.empty': 'Викладачів за вашим запитом не знайдено.',
-  'admin.teachers.search.placeholder': 'Пошук викладача за іменем…',
+  'admin.teachers.search.label': 'Пошук викладачів',
+  'admin.teachers.search.placeholder': 'За іменем викладача…',
   'students.access.code.error': 'Не вдалося завантажити код доступу.',
   'students.access.code.forbidden': 'Недостатньо прав, щоб переглянути код доступу.',
   'students.access.code.note':

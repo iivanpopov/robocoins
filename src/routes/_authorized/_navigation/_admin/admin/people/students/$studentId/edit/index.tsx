@@ -21,14 +21,7 @@ import { useStudentEditPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/edit/',
-)({
-  params: { parse: (params) => parseStudentIdParams(params) },
-  component: StudentEditRoute,
-})
-
-function StudentEditRoute() {
+const StudentEditRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/edit/',
   })
@@ -36,10 +29,25 @@ function StudentEditRoute() {
   return <StudentEditPage key={params.studentId} />
 }
 
-function StudentEditPage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/students/$studentId/edit/',
+)({
+  params: { parse: (params) => parseStudentIdParams(params) },
+  component: StudentEditRoute,
+})
+
+const StudentEditPage = () => {
   const { state, mutations, functions, features } = useStudentEditPage()
 
   const t = useTranslate()
+
+  const nicknameDescription =
+    [
+      state.isNicknameUnchanged && 'student-edit-nickname-hint',
+      features.nicknameField.error && 'student-edit-nickname-error',
+    ]
+      .filter(Boolean)
+      .join(' ') || undefined
 
   return (
     <PageLayout.Root bottomSpace>
@@ -101,14 +109,19 @@ function StudentEditPage() {
                   autoComplete="off"
                   placeholder={t('field.student-nickname.placeholder')}
                   aria-invalid={!!features.nicknameField.error}
+                  aria-describedby={nicknameDescription}
                   onChange={(event) => features.nicknameField.handleChange(event.target.value)}
                   onBlur={features.nicknameField.handleBlur}
                 />
                 {!!features.nicknameField.error && (
-                  <FieldError>{t('students.edit.nickname.error')}</FieldError>
+                  <FieldError id="student-edit-nickname-error">
+                    {t('students.edit.nickname.error')}
+                  </FieldError>
                 )}
                 {state.isNicknameUnchanged && (
-                  <FieldDescription>{t('students.edit.nickname.same')}</FieldDescription>
+                  <FieldDescription id="student-edit-nickname-hint">
+                    {t('students.edit.nickname.same')}
+                  </FieldDescription>
                 )}
               </Field>
 

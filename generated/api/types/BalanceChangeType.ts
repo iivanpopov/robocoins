@@ -3,9 +3,9 @@
 * Do not edit manually.
 */
 
-export const balanceChangeType = {
-  punish: 'punish',
-  reward: 'reward',
+export const BalanceChangeType = {
+  Punish: 'punish',
+  Reward: 'reward',
 } as const;
 
-export type BalanceChangeTypeKey = (typeof balanceChangeType)[keyof typeof balanceChangeType];
+export type BalanceChangeTypeKey = (typeof BalanceChangeType)[keyof typeof BalanceChangeType];

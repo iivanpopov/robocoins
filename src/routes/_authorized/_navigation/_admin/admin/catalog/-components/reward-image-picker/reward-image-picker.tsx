@@ -1,6 +1,7 @@
 import { useTranslate } from '@kanjou/react'
+import { useId } from 'react'
 
-import { Button, Input } from '#/components/ui'
+import { Button, FieldLabel, Input } from '#/components/ui'
 
 import type { RewardImagePickerModel } from '../../-hooks/use-reward-image-picker'
 
@@ -11,41 +12,48 @@ export interface RewardImagePickerProps {
   disabled?: boolean
 }
 
-export function RewardImagePicker({ picker, disabled = false }: RewardImagePickerProps) {
+export const RewardImagePicker = (props: RewardImagePickerProps) => {
   const t = useTranslate()
+  const id = useId()
 
-  function handleFileModeClick() {
-    picker.functions.handleModeChange('file')
-    picker.functions.handleChooseFile()
-  }
+  const picker = props.picker
+  const disabled = props.disabled
+  const fileActionLabel =
+    picker.state.selection?.kind === 'file'
+      ? t('admin.catalog.image.file.replace')
+      : t('admin.catalog.image.file.choose')
+  const linkErrorId = picker.state.linkError ? `${id}-error` : undefined
+
+  const handleLinkMode = () => picker.functions.handleModeChange('link')
+  const handleFileMode = () => picker.functions.handleModeChange('file')
 
   return (
-    <section className={styles.picker}>
+    <section className={styles.root}>
       <div className={styles.header}>
-        <h2 className={styles.title}>{t('admin.catalog.image.title')}</h2>
+        <h2 id={`${id}-title`} className={styles.title}>
+          {t('admin.catalog.image.title')}
+        </h2>
         {picker.state.selection && (
           <span className={styles.badge}>{t('admin.catalog.image.unsaved')}</span>
         )}
       </div>
-      <div className={styles.modes} role="tablist" aria-label={t('admin.catalog.image.title')}>
+      <div className={styles.modes} role="group" aria-labelledby={`${id}-title`}>
         <Button
           type="button"
-          role="tab"
-          aria-selected={picker.state.mode === 'link'}
+          aria-pressed={picker.state.mode === 'link'}
           className={styles.mode}
           disabled={disabled}
-          onClick={() => picker.functions.handleModeChange('link')}
+          onClick={handleLinkMode}
         >
           <span className="i-ph:link-bold" aria-hidden="true" />
           {t('admin.catalog.image.mode.link')}
         </Button>
         <Button
           type="button"
-          role="tab"
-          aria-selected={picker.state.mode === 'file'}
+          aria-pressed={picker.state.mode === 'file'}
           className={styles.mode}
           disabled={disabled}
-          onClick={handleFileModeClick}
+          onClick={handleFileMode}
         >
           <span className="i-ph:upload-simple-bold" aria-hidden="true" />
           {t('admin.catalog.image.mode.file')}
@@ -53,9 +61,12 @@ export function RewardImagePicker({ picker, disabled = false }: RewardImagePicke
       </div>
 
       {picker.state.mode === 'link' && (
-        <div className={styles.panel} role="tabpanel">
+        <div className={styles.panel}>
+          <FieldLabel htmlFor={`${id}-url`}>{t('admin.catalog.image.link.label')}</FieldLabel>
           <div className={styles['link-row']}>
             <Input
+              id={`${id}-url`}
+              enterKeyHint="go"
               ref={picker.refs.linkInput}
               value={picker.state.linkValue}
               disabled={disabled}
@@ -63,6 +74,8 @@ export function RewardImagePicker({ picker, disabled = false }: RewardImagePicke
               autoComplete="off"
               placeholder={t('admin.catalog.image.link.placeholder')}
               aria-invalid={!!picker.state.linkError}
+              aria-describedby={linkErrorId}
+              onKeyDown={picker.functions.handleLinkKeyDown}
               onChange={(event) => picker.functions.handleLinkValueChange(event.target.value)}
             />
             <Button
@@ -73,11 +86,13 @@ export function RewardImagePicker({ picker, disabled = false }: RewardImagePicke
               {t('action.show')}
             </Button>
           </div>
-          {picker.state.linkError && (
-            <p className={styles.error} role="alert">
-              {t(picker.state.linkError)}
-            </p>
-          )}
+          <div role="alert" className={styles.notice}>
+            {picker.state.linkError && (
+              <p id={`${id}-error`} className={styles.error}>
+                {t(picker.state.linkError)}
+              </p>
+            )}
+          </div>
         </div>
       )}
 
@@ -91,13 +106,21 @@ export function RewardImagePicker({ picker, disabled = false }: RewardImagePicke
       />
 
       {picker.state.mode === 'file' && (
-        <div className={styles.panel} role="tabpanel">
-          <p className={styles.hint}>{t('admin.catalog.image.file.hint')}</p>
-          {picker.state.fileError && (
-            <p className={styles.error} role="alert">
-              {t(picker.state.fileError)}
-            </p>
-          )}
+        <div className={styles.panel}>
+          <Button
+            type="button"
+            disabled={disabled}
+            onClick={picker.functions.handleChooseFile}
+            aria-describedby={`${id}-file-hint`}
+          >
+            {fileActionLabel}
+          </Button>
+          <p id={`${id}-file-hint`} className={styles.hint}>
+            {t('admin.catalog.image.file.hint')}
+          </p>
+          <div role="alert" className={styles.notice}>
+            {picker.state.fileError && <p className={styles.error}>{t(picker.state.fileError)}</p>}
+          </div>
         </div>
       )}
 
@@ -132,16 +155,6 @@ export function RewardImagePicker({ picker, disabled = false }: RewardImagePicke
                   onClick={picker.functions.handleReplaceLink}
                 >
                   {t('admin.catalog.image.link.replace')}
-                </Button>
-              )}
-              {picker.state.selection.kind === 'file' && (
-                <Button
-                  type="button"
-                  variant="link"
-                  disabled={disabled}
-                  onClick={picker.functions.handleChooseFile}
-                >
-                  {t('admin.catalog.image.file.replace')}
                 </Button>
               )}
               <Button

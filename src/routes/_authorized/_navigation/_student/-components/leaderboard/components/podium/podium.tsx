@@ -14,7 +14,7 @@ export interface PodiumProps {
   studentId: number
 }
 
-export function Podium(props: PodiumProps) {
+export const Podium = (props: PodiumProps) => {
   const t = useTranslate()
 
   const entries = props.entries

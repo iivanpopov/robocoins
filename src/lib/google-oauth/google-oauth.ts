@@ -8,10 +8,10 @@ const FLOW_STORAGE_KEY = 'robocoins.google-oauth'
 
 type GoogleOAuthFlow = 'login' | 'link'
 
-async function requestGoogleOAuth(
+const requestGoogleOAuth = async (
   path: string,
   options?: Pick<RequestConfig, 'method' | 'signal'>,
-) {
+) => {
   const result = await client({
     url: `/auth/google/${path}`,
     ...options,
@@ -26,7 +26,7 @@ async function requestGoogleOAuth(
   return result.data
 }
 
-export async function startGoogleOAuth(flow: GoogleOAuthFlow) {
+export const startGoogleOAuth = async (flow: GoogleOAuthFlow) => {
   const result = v.parse(
     GoogleOAuthStartSchema,
     await requestGoogleOAuth(flow, { method: flow === 'link' ? 'POST' : 'GET' }),
@@ -40,7 +40,7 @@ export async function startGoogleOAuth(flow: GoogleOAuthFlow) {
   window.location.assign(url.href)
 }
 
-function takeGoogleOAuthFlow(state: string | null): GoogleOAuthFlow {
+const takeGoogleOAuthFlow = (state: string | null): GoogleOAuthFlow => {
   if (!state) return 'login'
 
   try {
@@ -64,7 +64,7 @@ function takeGoogleOAuthFlow(state: string | null): GoogleOAuthFlow {
   return 'login'
 }
 
-export async function completeGoogleOAuth(parameters: URLSearchParams) {
+export const completeGoogleOAuth = async (parameters: URLSearchParams) => {
   const flow = takeGoogleOAuthFlow(parameters.get('state'))
 
   try {
@@ -78,11 +78,11 @@ export async function completeGoogleOAuth(parameters: URLSearchParams) {
   }
 }
 
-export async function getGoogleLink(signal: AbortSignal) {
+export const getGoogleLink = async (signal: AbortSignal) => {
   return v.parse(GoogleLinkSchema, await requestGoogleOAuth('status', { signal }))
 }
 
-export async function unlinkGoogleAccount() {
+export const unlinkGoogleAccount = async () => {
   const link = v.parse(GoogleLinkSchema, await requestGoogleOAuth('link', { method: 'DELETE' }))
   if (link.linked) throw new Error('Google account is still linked')
   return link

@@ -6,7 +6,7 @@ import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import { combineCourseGroups, getApiErrorKind } from '../../-utils'
 
-export function useStudentProfilePage() {
+export const useStudentProfilePage = () => {
   const navigate = useNavigate()
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/',
@@ -17,16 +17,16 @@ export function useStudentProfilePage() {
   })
   const coursesQuery = useGetCoursesCourseGet()
 
-  function handleBack() {
+  const handleBack = () => {
     void navigate({ to: '/admin/people/students' })
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (!studentQuery.isFetching) void studentQuery.refetch()
     if (coursesQuery.isError && !coursesQuery.isFetching) void coursesQuery.refetch()
   }
 
-  function handleLogin() {
+  const handleLogin = () => {
     window.location.assign('/login')
   }
 

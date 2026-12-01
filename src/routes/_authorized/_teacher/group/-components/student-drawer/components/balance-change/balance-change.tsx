@@ -18,7 +18,7 @@ interface BalanceChangeProps {
   children: ReactNode
 }
 
-export function BalanceChange(props: BalanceChangeProps) {
+export const BalanceChange = (props: BalanceChangeProps) => {
   const t = useTranslate()
   const { refs, state, queries, mutations, functions } = useBalanceChange(props)
 

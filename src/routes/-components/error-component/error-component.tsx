@@ -5,7 +5,7 @@ import { Typography } from '#/components/ui/typography'
 
 import styles from './error-component.module.css'
 
-export function ErrorComponent() {
+export const ErrorComponent = () => {
   const t = useTranslate()
 
   return (

@@ -11,21 +11,7 @@ import { useAchievementsPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_student/achievements/')({
-  loader: async ({ context }) => {
-    const profile = context.user as StudentProfileResponse
-    await context.queryClient
-      .query(
-        getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions({
-          path: { student_id: profile.id },
-        }),
-      )
-      .catch(() => undefined)
-  },
-  component: AchievementsPage,
-})
-
-function AchievementsPage() {
+const AchievementsPage = () => {
   const { state, functions } = useAchievementsPage()
 
   const t = useTranslate()
@@ -79,3 +65,17 @@ function AchievementsPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_student/achievements/')({
+  loader: async ({ context }) => {
+    const profile = context.user as StudentProfileResponse
+    await context.queryClient
+      .query(
+        getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions({
+          path: { student_id: profile.id },
+        }),
+      )
+      .catch(() => undefined)
+  },
+  component: AchievementsPage,
+})

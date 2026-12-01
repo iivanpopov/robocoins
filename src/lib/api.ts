@@ -1,6 +1,7 @@
 import { client } from '#/api/.kubb/client'
+import { API_URL } from '#/constants'
 
 client.setConfig({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: API_URL,
   credentials: 'include',
 })

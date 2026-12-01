@@ -23,14 +23,7 @@ import { parseAchievementIdParams } from '../../-utils'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/',
-)({
-  params: { parse: (params) => parseAchievementIdParams(params) },
-  component: DeleteAchievementPage,
-})
-
-function DeleteAchievementPage() {
+const DeleteAchievementPage = () => {
   const { state, mutations, functions } = useDeleteAchievementPage()
 
   const t = useTranslate()
@@ -145,3 +138,10 @@ function DeleteAchievementPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/',
+)({
+  params: { parse: (params) => parseAchievementIdParams(params) },
+  component: DeleteAchievementPage,
+})

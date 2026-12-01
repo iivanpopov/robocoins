@@ -8,7 +8,7 @@ export interface TypographyProps extends useRender.ComponentProps<'div'> {
   variant: 'title' | 'subtitle' | 'accent' | 'caption'
 }
 
-export function Typography(props: TypographyProps) {
+export const Typography = (props: TypographyProps) => {
   const elementProps = { ...props, render: undefined, variant: undefined }
 
   return useRender({

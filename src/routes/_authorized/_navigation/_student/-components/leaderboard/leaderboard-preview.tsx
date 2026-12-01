@@ -9,7 +9,7 @@ import { useWeeklyLeaderboard } from './hooks'
 
 import styles from './leaderboard.module.css'
 
-export function LeaderboardPreview() {
+export const LeaderboardPreview = () => {
   const { state, queries, functions } = useWeeklyLeaderboard(3)
   const t = useTranslate()
 

@@ -14,12 +14,12 @@ export interface TeacherRegistrationResultProps {
   onRegisterAnother: () => void
 }
 
-export function TeacherRegistrationResult({
+export const TeacherRegistrationResult = ({
   result,
   isCopied,
   onCopy,
   onRegisterAnother,
-}: TeacherRegistrationResultProps) {
+}: TeacherRegistrationResultProps) => {
   const t = useTranslate()
 
   let copyLabel = t('admin.teachers.result.copy')

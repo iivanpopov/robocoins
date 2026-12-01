@@ -25,23 +25,7 @@ import { useGroupStudentsPage } from './-hooks'
 
 import styles from './$groupId.module.css'
 
-export const Route = createFileRoute('/_authorized/_teacher/group/$groupId')({
-  loader: async ({ context, params }) => {
-    await Promise.allSettled([
-      context.queryClient.query(
-        getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: Number(params.groupId) } }),
-      ),
-      context.queryClient.query(getCoursesCourseGetQueryOptions()),
-      context.queryClient.query(
-        getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions(),
-      ),
-    ])
-    return { now: Date.now() }
-  },
-  component: GroupStudentsPage,
-})
-
-function GroupStudentsPage() {
+const GroupStudentsPage = () => {
   const { state, mutations, functions } = useGroupStudentsPage()
 
   const t = useTranslate()
@@ -163,3 +147,19 @@ function GroupStudentsPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_teacher/group/$groupId')({
+  loader: async ({ context, params }) => {
+    await Promise.allSettled([
+      context.queryClient.query(
+        getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: Number(params.groupId) } }),
+      ),
+      context.queryClient.query(getCoursesCourseGetQueryOptions()),
+      context.queryClient.query(
+        getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions(),
+      ),
+    ])
+    return { now: Date.now() }
+  },
+  component: GroupStudentsPage,
+})

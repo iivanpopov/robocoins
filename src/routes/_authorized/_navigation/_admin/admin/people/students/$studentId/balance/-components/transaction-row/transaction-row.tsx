@@ -13,7 +13,7 @@ export interface TransactionRowProps {
   onCancel: (transaction: BalanceTransactionResponse) => void
 }
 
-export function TransactionRow(props: TransactionRowProps) {
+export const TransactionRow = (props: TransactionRowProps) => {
   const t = useTranslate()
 
   const isDeposit = props.transaction.operation === 'deposit'

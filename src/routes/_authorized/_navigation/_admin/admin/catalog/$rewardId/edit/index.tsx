@@ -12,6 +12,12 @@ import { useRewardEditPage } from './-hooks'
 
 import styles from './index.module.css'
 
+const RewardEditPage = () => {
+  const params = Route.useParams()
+
+  return <RewardEditContent key={params.rewardId} />
+}
+
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/catalog/$rewardId/edit/',
 )({
@@ -25,13 +31,7 @@ export const Route = createFileRoute(
   component: RewardEditPage,
 })
 
-function RewardEditPage() {
-  const params = Route.useParams()
-
-  return <RewardEditContent key={params.rewardId} />
-}
-
-function RewardEditContent() {
+const RewardEditContent = () => {
   const { state, functions, features } = useRewardEditPage()
 
   const t = useTranslate()

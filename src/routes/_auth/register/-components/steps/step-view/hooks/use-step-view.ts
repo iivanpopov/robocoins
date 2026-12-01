@@ -11,17 +11,35 @@ import { RegisterStep } from '../../../../-constants'
 import { registerDraft } from '../../../../-utils/register-draft'
 import { useRegisterDraft } from '../../../register-provider'
 
-export function useStepView() {
+export const useStepView = () => {
   const navigate = useNavigate()
 
   const register = useRegisterDraft()
   const [hasAttemptedFinish, setHasAttemptedFinish] = useState(false)
   const t = useTranslate()
 
-  const registerMutation = useCreateStudentStudentRegisterPost()
+  const registerMutation = useCreateStudentStudentRegisterPost({
+    mutation: {
+      onSuccess: async (response) => {
+        register.setAccessCode(response.access_code)
+        registerDraft.clear()
+        writeExpiringStorage(DID_REGISTER_STORAGE_KEY, true, STORAGE_YEAR_TTL_IN_MS)
+        await navigate({
+          to: '/register',
+          search: { step: RegisterStep.Success },
+          replace: true,
+          viewTransition: { types: ['slide-forward'] },
+        })
+      },
+      onError: () => {
+        toast.add({ title: t('error.registration-failed'), type: 'error', timeout: 0 })
+      },
+    },
+  })
   const coursesQuery = useGetCoursesCourseGet()
 
   const draft = register.state
+  const name = draft.name ? `${draft.name.first} ${draft.name.last}` : ''
   const groups = (coursesQuery.data ?? []).flatMap((course) => {
     if (!draft.courseIds?.includes(course.id)) return []
     const group = course.groups?.find((item) => draft.groupIds?.includes(item.id))
@@ -34,44 +52,25 @@ export function useStepView() {
     (draft.categories?.every((category) => groups.some((group) => group.category === category)) ??
       true)
   const hasIncompleteDraftError =
-    hasAttemptedFinish && (!draft.name || !draft.avatar || !hasCompleteSchedule)
+    hasAttemptedFinish && (!name || !draft.avatar || !hasCompleteSchedule)
 
-  function handleRetryCourses() {
+  const handleRetryCourses = () => {
     void coursesQuery.refetch()
   }
 
-  const handleFinish = async () => {
+  const handleFinish = () => {
     if (!coursesQuery.isSuccess || registerMutation.isPending) return
-    if (!draft.name || !draft.avatar || !draft.groupIds?.length || !hasCompleteSchedule) {
+    if (!name || !draft.avatar || !draft.groupIds?.length || !hasCompleteSchedule) {
       setHasAttemptedFinish(true)
       return
     }
 
-    try {
-      const response = await registerMutation.mutateAsync({
-        body: {
-          name: draft.name,
-          avatar: draft.avatar,
-          group_ids: draft.groupIds,
-        },
-      })
-      register.setAccessCode(response.access_code)
-      registerDraft.clear()
-      writeExpiringStorage(DID_REGISTER_STORAGE_KEY, true, STORAGE_YEAR_TTL_IN_MS)
-      await navigate({
-        to: '/register',
-        search: { step: RegisterStep.Success },
-        replace: true,
-        viewTransition: { types: ['slide-forward'] },
-      })
-    } catch {
-      toast.add({ title: t('error.registration-failed'), type: 'error', timeout: 0 })
-    }
+    registerMutation.mutate({ body: { name, avatar: draft.avatar, group_ids: draft.groupIds } })
   }
 
   return {
     state: {
-      name: draft.name ?? '',
+      name,
       avatar: draft.avatar,
       groups,
       hasIncompleteDraftError,

@@ -13,13 +13,13 @@ export interface LearningCardRootProps extends useRender.ComponentProps<'div'> {
   selection?: 'highlight' | 'check'
 }
 
-function Root({
+const Root = ({
   size = 'md',
   selection = 'highlight',
   className,
   render,
   ...props
-}: LearningCardRootProps) {
+}: LearningCardRootProps) => {
   return useRender({
     defaultTagName: 'div',
     render,
@@ -34,7 +34,7 @@ function Root({
 
 export interface LearningCardRowProps extends useRender.ComponentProps<'div'> {}
 
-function Row({ className, render, ...props }: LearningCardRowProps) {
+const Row = ({ className, render, ...props }: LearningCardRowProps) => {
   return useRender({
     defaultTagName: 'div',
     render,
@@ -46,7 +46,7 @@ export interface LearningCardIconProps extends ComponentProps<'span'> {
   category?: CourseCategoryKey
 }
 
-function Icon({ category, children, className, ...props }: LearningCardIconProps) {
+const Icon = ({ category, children, className, ...props }: LearningCardIconProps) => {
   return (
     <span
       {...props}
@@ -60,19 +60,19 @@ function Icon({ category, children, className, ...props }: LearningCardIconProps
   )
 }
 
-function Content({ className, ...props }: ComponentProps<'span'>) {
+const Content = ({ className, ...props }: ComponentProps<'span'>) => {
   return <span {...props} className={cn(styles.content, className)} />
 }
 
-function Title({ className, ...props }: ComponentProps<'span'>) {
+const Title = ({ className, ...props }: ComponentProps<'span'>) => {
   return <span {...props} className={cn(styles.title, className)} />
 }
 
-function Description({ className, ...props }: ComponentProps<'span'>) {
+const Description = ({ className, ...props }: ComponentProps<'span'>) => {
   return <span {...props} className={cn(styles.description, className)} />
 }
 
-function Meta({ className, ...props }: ComponentProps<'span'>) {
+const Meta = ({ className, ...props }: ComponentProps<'span'>) => {
   return <span {...props} className={cn(styles.meta, className)} />
 }
 
@@ -80,7 +80,7 @@ export interface LearningCardIndicatorProps extends ComponentProps<'span'> {
   kind: 'navigate' | 'expand' | 'select'
 }
 
-function Indicator({ kind, className, ...props }: LearningCardIndicatorProps) {
+const Indicator = ({ kind, className, ...props }: LearningCardIndicatorProps) => {
   return (
     <span
       {...props}
@@ -96,7 +96,7 @@ function Indicator({ kind, className, ...props }: LearningCardIndicatorProps) {
   )
 }
 
-function Actions({ className, ...props }: ComponentProps<'div'>) {
+const Actions = ({ className, ...props }: ComponentProps<'div'>) => {
   return <div {...props} className={cn(styles.actions, className)} />
 }
 

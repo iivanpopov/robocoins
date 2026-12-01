@@ -19,7 +19,7 @@ interface UseLessonRewardsProps {
   now: number
 }
 
-export function useLessonRewards(props: UseLessonRewardsProps) {
+export const useLessonRewards = (props: UseLessonRewardsProps) => {
   const reasonsQuery = useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet()
   const transactionsQuery = useQuery({
     queryKey: [

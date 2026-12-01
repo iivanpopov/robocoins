@@ -27,6 +27,7 @@ export default defineConfig(({ mode }) => {
       },
       plugins: ['react'],
       rules: {
+        'func-style': ['warn', 'expression', { overrides: { namedExports: 'expression' } }],
         'react/exhaustive-deps': 'off',
         'react/refs': 'off',
       },

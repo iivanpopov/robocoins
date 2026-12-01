@@ -3,7 +3,7 @@ import type { QueryClient } from '@tanstack/react-query'
 import { ValidationError } from '#/api/.kubb/standardSchema'
 import { getCurrentUserAuthMeGet } from '#/api/clients/getCurrentUserAuthMeGet'
 
-export function querySession(queryClient: QueryClient) {
+export const querySession = (queryClient: QueryClient) => {
   return queryClient.query({
     queryKey: ['session'],
     queryFn: getSession,
@@ -11,7 +11,7 @@ export function querySession(queryClient: QueryClient) {
   })
 }
 
-export async function getSession() {
+export const getSession = async () => {
   try {
     const result = await getCurrentUserAuthMeGet({
       throwOnError: false,

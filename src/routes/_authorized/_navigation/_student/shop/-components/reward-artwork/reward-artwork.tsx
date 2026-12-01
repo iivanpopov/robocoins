@@ -5,7 +5,7 @@ import { RewardSymbol } from '../reward-symbol'
 
 import styles from './reward-artwork.module.css'
 
-export function RewardArtwork(props: { reward: RewardResponse; compact?: boolean }) {
+export const RewardArtwork = (props: { reward: RewardResponse; compact?: boolean }) => {
   return (
     <div
       className={cn(

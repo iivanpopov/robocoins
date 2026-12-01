@@ -5,7 +5,7 @@ import { toast } from '#/components/ui/toast'
 
 import { useRegisterDraft } from '../../../register-provider'
 
-export function useStepSuccess() {
+export const useStepSuccess = () => {
   const register = useRegisterDraft()
   const loginMutation = useLoginAuthLoginPost()
   const t = useTranslate()

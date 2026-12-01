@@ -3,7 +3,7 @@ import type { QueryClient } from '@tanstack/react-query'
 import { getCoursesCourseGetQueryKey } from '#/api/hooks/useGetCoursesCourseGet'
 import { getUsersUsersGetQueryKey } from '#/api/hooks/useGetUsersUsersGet'
 
-export function invalidateGroupCaches(queryClient: QueryClient) {
+export const invalidateGroupCaches = (queryClient: QueryClient) => {
   return Promise.all([
     queryClient.invalidateQueries({ queryKey: getCoursesCourseGetQueryKey() }),
     queryClient.invalidateQueries({ queryKey: getUsersUsersGetQueryKey() }),

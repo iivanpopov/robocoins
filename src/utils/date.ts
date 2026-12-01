@@ -12,7 +12,7 @@ type ZonedParts = {
 
 const partsFormatters = new Map<string, Intl.DateTimeFormat>()
 
-function getPartsFormatter(timeZone: string) {
+const getPartsFormatter = (timeZone: string) => {
   const existing = partsFormatters.get(timeZone)
   if (existing) return existing
 
@@ -31,7 +31,7 @@ function getPartsFormatter(timeZone: string) {
   return formatter
 }
 
-function formatZonedParts(epoch: number, timeZone: string): ZonedParts {
+const formatZonedParts = (epoch: number, timeZone: string): ZonedParts => {
   const parts = getPartsFormatter(timeZone).formatToParts(new Date(epoch))
   const get = (type: Intl.DateTimeFormatPartTypes) =>
     parts.find((part) => part.type === type)?.value ?? ''
@@ -46,21 +46,21 @@ function formatZonedParts(epoch: number, timeZone: string): ZonedParts {
   }
 }
 
-function toEpoch(value: string | number) {
+const toEpoch = (value: string | number) => {
   return typeof value === 'number' ? value : Date.parse(value)
 }
 
-export function getKyivDate(value: string | number) {
+export const getKyivDate = (value: string | number) => {
   const { year, month, day } = formatZonedParts(toEpoch(value), KYIV_TIME_ZONE)
 
   return `${year}-${month}-${day}`
 }
 
-export function getKyivWeekday(value: string | number) {
+export const getKyivWeekday = (value: string | number) => {
   return new Date(Date.parse(getKyivDate(value))).getUTCDay()
 }
 
-export function kyivWallClockToEpoch(date: string, hour: number, minute: number) {
+export const kyivWallClockToEpoch = (date: string, hour: number, minute: number) => {
   const [year, month, day] = date.split('-').map(Number)
   const wallClock = Date.UTC(year, month - 1, day, hour, minute)
 
@@ -84,7 +84,7 @@ export function kyivWallClockToEpoch(date: string, hour: number, minute: number)
   return epoch
 }
 
-export function getISOWeek(date: string) {
+export const getISOWeek = (date: string) => {
   const target = new Date(`${date}T00:00:00Z`)
   const targetDay = (target.getUTCDay() + 6) % 7
   target.setUTCDate(target.getUTCDate() - targetDay + 3)

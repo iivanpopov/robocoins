@@ -12,14 +12,14 @@ export interface ThemedChipProps extends Omit<ChipProps, 'type'> {
   value?: string | number
 }
 
-export function ThemedChip({
+export const ThemedChip = ({
   type = 'default',
   icon = true,
   category,
   value,
   children,
   ...props
-}: ThemedChipProps) {
+}: ThemedChipProps) => {
   const resolvedCategory =
     category ??
     (type === 'category' && typeof value === 'string' ? (value as CourseCategoryKey) : undefined)

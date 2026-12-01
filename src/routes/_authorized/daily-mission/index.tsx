@@ -14,30 +14,7 @@ import { useDailyMissionPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/daily-mission/')({
-  beforeLoad: ({ context }) => {
-    if (context.user && context.user.role !== 'student') {
-      throw redirect({ to: getHomePath(context.user.role) })
-    }
-  },
-  loader: async ({ context }) => {
-    const profile = context.user as StudentProfileResponse
-    return Promise.all([
-      context.queryClient
-        .query({
-          ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({
-            path: { student_id: profile.id },
-          }),
-          retry: false,
-          staleTime: 0,
-        })
-        .catch(() => undefined),
-    ])
-  },
-  component: DailyMissionPage,
-})
-
-function DailyMissionPage() {
+const DailyMissionPage = () => {
   const { state, queries, mutations, functions } = useDailyMissionPage()
   const t = useTranslate()
 
@@ -163,3 +140,26 @@ function DailyMissionPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/daily-mission/')({
+  beforeLoad: ({ context }) => {
+    if (context.user && context.user.role !== 'student') {
+      throw redirect({ to: getHomePath(context.user.role) })
+    }
+  },
+  loader: async ({ context }) => {
+    const profile = context.user as StudentProfileResponse
+    return Promise.all([
+      context.queryClient
+        .query({
+          ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({
+            path: { student_id: profile.id },
+          }),
+          retry: false,
+          staleTime: 0,
+        })
+        .catch(() => undefined),
+    ])
+  },
+  component: DailyMissionPage,
+})

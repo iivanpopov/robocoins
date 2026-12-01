@@ -18,7 +18,7 @@ interface RegisterStepHeaderProps {
   viewTransition?: ComponentProps<typeof Link>['viewTransition']
 }
 
-export function RegisterStepHeader(props: RegisterStepHeaderProps) {
+export const RegisterStepHeader = (props: RegisterStepHeaderProps) => {
   const t = useTranslate()
   const viewTransition = props.viewTransition ?? { types: ['slide-backward'] }
 

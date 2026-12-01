@@ -9,7 +9,7 @@ export interface IconButtonProps extends ButtonPrimitive.Props {
   size?: 'sm' | 'md' | 'lg'
 }
 
-export function IconButton(props: IconButtonProps) {
+export const IconButton = (props: IconButtonProps) => {
   const variant = props.variant ?? 'contain'
   const buttonProps = { ...props, size: undefined, variant: undefined }
 

@@ -6,7 +6,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useAssignGroupTeachersGroupIdGroupIdTeachersPut } from '#/api/hooks/useAssignGroupTeachersGroupIdGroupIdTeachersPut'
 import { useField } from '#/hooks/use-field'
 
-import { useGroupRecord, useTeacherOptions } from '../../../-hooks'
+import { useGroupRecord } from '../../-hooks'
+import { useTeacherOptions } from '../../../-hooks'
 import { GroupTeacherAssignmentStateSchema } from '../../../-schemas'
 import type { GroupErrorKey, TeacherOption } from '../../../-types'
 import {
@@ -16,7 +17,7 @@ import {
   invalidateGroupCaches,
 } from '../../../-utils'
 
-export function useGroupTeachersPage() {
+export const useGroupTeachersPage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/groups/$groupId/teachers/',
   })
@@ -31,24 +32,24 @@ export function useGroupTeachersPage() {
   const groupData = useGroupRecord(groupId)
   const teacherOptions = useTeacherOptions()
   const assignTeachersMutation = useAssignGroupTeachersGroupIdGroupIdTeachersPut({
-    mutation: { retry: false },
+    mutation: {
+      retry: false,
+      onSuccess: async (_response, variables) => {
+        setSavedTeacherIds(variables.body.teacher_ids ?? [])
+        await invalidateGroupCaches(queryClient).catch(() => undefined)
+      },
+    },
   })
 
   const teachersField = useField<number[]>([], {
     schema: GroupTeacherAssignmentStateSchema.entries.teacherIds,
     onChange: () => assignTeachersMutation.reset(),
-    onSubmit: async (teacherIds) => {
+    onSubmit: (teacherIds) => {
       if (assignTeachersMutation.isPending || savedTeacherIds) return
-      try {
-        await assignTeachersMutation.mutateAsync({
-          path: { group_id: groupId },
-          body: { teacher_ids: teacherIds },
-        })
-        setSavedTeacherIds(teacherIds)
-        await invalidateGroupCaches(queryClient).catch(() => undefined)
-      } catch {
-        return
-      }
+      assignTeachersMutation.mutate({
+        path: { group_id: groupId },
+        body: { teacher_ids: teacherIds },
+      })
     },
   })
 
@@ -60,18 +61,18 @@ export function useGroupTeachersPage() {
     teachersField.setValue(group.teacher_ids ?? [])
   }, [groupData.group, teachersField])
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (assignTeachersMutation.isPending || savedTeacherIds) return
     void teachersField.handleSubmit()
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (groupData.groupQuery.isFetching) return
     void groupData.groupQuery.refetch()
   }
 
-  function handleRetryTeachers() {
+  const handleRetryTeachers = () => {
     if (teacherOptions.isFetching) return
     void teacherOptions.usersQuery.refetch()
   }

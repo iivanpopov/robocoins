@@ -1,6 +1,6 @@
 import { getKyivDate } from '#/utils/date'
 
-export function getTransactionTime(createdAt: string, now: number) {
+export const getTransactionTime = (createdAt: string, now: number) => {
   const minutes = Math.max(0, Math.floor((now - Date.parse(createdAt)) / 60_000))
 
   if (minutes <= 110) return { kind: 'relative', minutes } as const

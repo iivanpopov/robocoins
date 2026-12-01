@@ -10,11 +10,7 @@ import { useLeaderboardPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_student/leaderboard/')({
-  component: LeaderboardPage,
-})
-
-function LeaderboardPage() {
+const LeaderboardPage = () => {
   const { refs, state, queries, functions } = useLeaderboardPage()
   const t = useTranslate()
   const entries = state.entries.filter((entry) => entry.rank > 3)
@@ -83,3 +79,7 @@ function LeaderboardPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_student/leaderboard/')({
+  component: LeaderboardPage,
+})

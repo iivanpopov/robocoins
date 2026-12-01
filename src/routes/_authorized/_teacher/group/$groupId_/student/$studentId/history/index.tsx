@@ -41,36 +41,7 @@ const HistoryParamsSchema = v.object({
   ),
 })
 
-export const Route = createFileRoute(
-  '/_authorized/_teacher/group/$groupId_/student/$studentId/history/',
-)({
-  params: {
-    parse: (params) => {
-      const result = v.safeParse(HistoryParamsSchema, params)
-      if (!result.success) throw notFound()
-      return result.output
-    },
-  },
-  loader: async ({ context, params }) => {
-    const groups = await context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions())
-    if (!groups.some((group) => group.id === params.groupId)) throw notFound()
-
-    const group = await context.queryClient.query(
-      getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: params.groupId } }),
-    )
-    const student = group.students?.find((value) => value.id === params.studentId)
-    if (!student) throw notFound()
-
-    await context.queryClient
-      .infiniteQuery(getRewardHistoryQueryOptions(student.id))
-      .catch(() => undefined)
-    return student
-  },
-  component: StudentHistoryPage,
-  errorComponent: RequestErrorComponent,
-})
-
-function StudentHistoryPage() {
+const StudentHistoryPage = () => {
   const { state, mutations, functions } = useStudentHistoryPage()
   const t = useTranslate()
 
@@ -121,3 +92,32 @@ function StudentHistoryPage() {
     </>
   )
 }
+
+export const Route = createFileRoute(
+  '/_authorized/_teacher/group/$groupId_/student/$studentId/history/',
+)({
+  params: {
+    parse: (params) => {
+      const result = v.safeParse(HistoryParamsSchema, params)
+      if (!result.success) throw notFound()
+      return result.output
+    },
+  },
+  loader: async ({ context, params }) => {
+    const groups = await context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions())
+    if (!groups.some((group) => group.id === params.groupId)) throw notFound()
+
+    const group = await context.queryClient.query(
+      getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: params.groupId } }),
+    )
+    const student = group.students?.find((value) => value.id === params.studentId)
+    if (!student) throw notFound()
+
+    await context.queryClient
+      .infiniteQuery(getRewardHistoryQueryOptions(student.id))
+      .catch(() => undefined)
+    return student
+  },
+  component: StudentHistoryPage,
+  errorComponent: RequestErrorComponent,
+})

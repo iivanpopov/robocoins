@@ -4,7 +4,7 @@ import { getBalanceLeaderboardStudentLeaderboardBalanceGet } from '#/api/clients
 import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions } from '#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet'
 import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from '#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet'
 
-export function getWeeklyLeaderboardQueryOptions(pageSize: number) {
+export const getWeeklyLeaderboardQueryOptions = (pageSize: number) => {
   return infiniteQueryOptions({
     queryKey: [
       ...getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey(),
@@ -28,7 +28,7 @@ export function getWeeklyLeaderboardQueryOptions(pageSize: number) {
   })
 }
 
-export function getWeeklyLeaderboardRankQueryOptions(studentId: number) {
+export const getWeeklyLeaderboardRankQueryOptions = (studentId: number) => {
   return {
     ...getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions({
       path: { student_id: studentId },
@@ -37,7 +37,10 @@ export function getWeeklyLeaderboardRankQueryOptions(studentId: number) {
   }
 }
 
-export function getWeeklyLeaderboardNeighborQueryOptions(studentId: number, rank: number | null) {
+export const getWeeklyLeaderboardNeighborQueryOptions = (
+  studentId: number,
+  rank: number | null,
+) => {
   return queryOptions({
     queryKey: [
       ...getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey(),

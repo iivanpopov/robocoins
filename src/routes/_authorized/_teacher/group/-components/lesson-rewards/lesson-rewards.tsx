@@ -23,7 +23,7 @@ interface LessonRewardsProps {
   now: number
 }
 
-export function LessonRewards(props: LessonRewardsProps) {
+export const LessonRewards = (props: LessonRewardsProps) => {
   const lessonRewards = useLessonRewards(props)
   const t = useTranslate()
 

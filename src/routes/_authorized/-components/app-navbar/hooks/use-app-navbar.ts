@@ -41,7 +41,7 @@ const NAVIGATION_ITEMS = {
   ],
 } as const satisfies Record<UserRoleKey, readonly NavigationItem[]>
 
-function getActivePath(items: readonly NavigationItem[], currentPath: string) {
+const getActivePath = (items: readonly NavigationItem[], currentPath: string) => {
   const matches = items
     .map((item) => item.to)
     .filter((to) => {
@@ -54,14 +54,14 @@ function getActivePath(items: readonly NavigationItem[], currentPath: string) {
   return matches[0] ?? currentPath
 }
 
-export function useAppNavbar() {
+export const useAppNavbar = () => {
   const routeContext = useRouteContext({ from: '/_authorized' })
   const navigate = useNavigate()
   const currentPath = useResolvedPathname()
 
   const role = routeContext.user?.role ?? 'student'
 
-  function handleNavigate(to: NonNullable<NavigateOptions['to']>) {
+  const handleNavigate = (to: NonNullable<NavigateOptions['to']>) => {
     const items = NAVIGATION_ITEMS[role]
     const item = items.find((candidate) => candidate.to === to)
     let target: NonNullable<NavigateOptions['to']> = to

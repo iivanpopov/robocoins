@@ -22,7 +22,7 @@ interface RewardHistoryProps {
   variant?: PageLayoutVariant
 }
 
-export function RewardHistory(props: RewardHistoryProps) {
+export const RewardHistory = (props: RewardHistoryProps) => {
   const { refs, state, queries, functions } = useRewardHistory(props.studentId)
   const t = useTranslate()
 

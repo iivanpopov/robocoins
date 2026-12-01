@@ -14,8 +14,16 @@ import {
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
-import { useGroupRenamePage } from '../../-hooks'
 import { parseGroupIdParams } from '../../-utils'
+import { useGroupRenamePage } from './-hooks'
+
+const GroupRenameRoute = () => {
+  const params = useParams({
+    from: '/_authorized/_navigation/_admin/admin/groups/$groupId/rename/',
+  })
+
+  return <GroupRenamePage key={params.groupId} />
+}
 
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/groups/$groupId/rename/',
@@ -24,15 +32,7 @@ export const Route = createFileRoute(
   component: GroupRenameRoute,
 })
 
-function GroupRenameRoute() {
-  const params = useParams({
-    from: '/_authorized/_navigation/_admin/admin/groups/$groupId/rename/',
-  })
-
-  return <GroupRenamePage key={params.groupId} />
-}
-
-function GroupRenamePage() {
+const GroupRenamePage = () => {
   const { state, functions, features } = useGroupRenamePage()
 
   const t = useTranslate()
@@ -58,7 +58,7 @@ function GroupRenamePage() {
       {state.isPending && <Loader grow />}
       {state.isError && state.errorKey && (
         <GroupRequestError
-          messageKey={state.errorKey}
+          message={state.errorKey}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />

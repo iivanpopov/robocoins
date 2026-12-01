@@ -10,7 +10,7 @@ import {
 } from '../-schemas'
 import type { RewardDraft, RewardDraftErrors } from '../-types'
 
-export function createEmptyRewardDraft(): RewardDraft {
+export const createEmptyRewardDraft = (): RewardDraft => {
   return {
     name: '',
     price: '',
@@ -20,7 +20,7 @@ export function createEmptyRewardDraft(): RewardDraft {
   }
 }
 
-export function getRewardDraftFromReward(reward: RewardResponse): RewardDraft {
+export const getRewardDraftFromReward = (reward: RewardResponse): RewardDraft => {
   return {
     name: reward.name,
     price: String(reward.price),
@@ -30,7 +30,7 @@ export function getRewardDraftFromReward(reward: RewardResponse): RewardDraft {
   }
 }
 
-export function getRewardDraftErrors(draft: RewardDraft): RewardDraftErrors {
+export const getRewardDraftErrors = (draft: RewardDraft): RewardDraftErrors => {
   const errors: RewardDraftErrors = {}
 
   const nameResult = v.safeParse(RewardNameSchema, draft.name)
@@ -48,7 +48,7 @@ export function getRewardDraftErrors(draft: RewardDraft): RewardDraftErrors {
   return errors
 }
 
-export function haveRewardDraftsChanged(first: RewardDraft, second: RewardDraft) {
+export const haveRewardDraftsChanged = (first: RewardDraft, second: RewardDraft) => {
   return (
     first.name.trim() !== second.name.trim() ||
     first.price.trim() !== second.price.trim() ||
@@ -58,7 +58,7 @@ export function haveRewardDraftsChanged(first: RewardDraft, second: RewardDraft)
   )
 }
 
-export function toCreateRewardRequest(draft: RewardDraft): CreateRewardRequest {
+export const toCreateRewardRequest = (draft: RewardDraft): CreateRewardRequest => {
   const description = draft.description.trim()
 
   return {

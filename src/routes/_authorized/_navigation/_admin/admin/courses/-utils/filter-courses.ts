@@ -1,18 +1,17 @@
 import type { CourseResponse } from '#/api/types'
-
-import { CourseCategoryFilter } from '../-constants'
+import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
 
 export interface CourseFilter {
   query: string
   category: CourseCategoryFilter
 }
 
-export function filterCourses(courses: CourseResponse[], filter: CourseFilter) {
+export const filterCourses = (courses: CourseResponse[], filter: CourseFilter) => {
   const query = filter.query.trim().toLocaleLowerCase('uk')
 
   return courses
     .filter((course) => {
-      if (filter.category !== CourseCategoryFilter.All && course.category !== filter.category) {
+      if (filter.category !== ALL_COURSE_CATEGORIES && course.category !== filter.category) {
         return false
       }
 

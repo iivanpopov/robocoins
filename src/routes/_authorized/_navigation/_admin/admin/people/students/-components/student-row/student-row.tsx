@@ -15,7 +15,7 @@ export interface StudentRowProps {
   student: StudentRowData
 }
 
-export function StudentRow({ student }: StudentRowProps) {
+export const StudentRow = ({ student }: StudentRowProps) => {
   const t = useTranslate()
 
   return (

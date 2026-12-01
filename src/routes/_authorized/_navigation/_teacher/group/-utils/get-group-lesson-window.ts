@@ -12,10 +12,10 @@ const WEEKDAYS = [
   Weekday.Saturday,
 ]
 
-export function getGroupLessonWindow(
+export const getGroupLessonWindow = (
   schedule: ReturnType<typeof parseGroupSchedule>,
   now: Date | null,
-) {
+) => {
   if (
     !now ||
     !Number.isFinite(now.getTime()) ||

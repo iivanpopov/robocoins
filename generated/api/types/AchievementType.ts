@@ -3,10 +3,10 @@
 * Do not edit manually.
 */
 
-export const achievementType = {
-  badge: 'badge',
-  trophy: 'trophy',
-  certificate: 'certificate',
+export const AchievementType = {
+  Badge: 'badge',
+  Trophy: 'trophy',
+  Certificate: 'certificate',
 } as const;
 
-export type AchievementTypeKey = (typeof achievementType)[keyof typeof achievementType];
+export type AchievementTypeKey = (typeof AchievementType)[keyof typeof AchievementType];

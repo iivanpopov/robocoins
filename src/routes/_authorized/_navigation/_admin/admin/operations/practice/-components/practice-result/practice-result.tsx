@@ -6,9 +6,9 @@ import { formatSignedAmount } from '#/routes/-utils'
 
 import styles from './practice-result.module.css'
 
-function getSignedAmount(
+const getSignedAmount = (
   transaction: GroupPracticeAwardResponse['students'][number]['transaction'],
-) {
+) => {
   if (transaction.operation === 'deposit') return transaction.amount
   return -transaction.amount
 }
@@ -23,7 +23,7 @@ export interface PracticeResultProps {
   onRefreshData: () => void
 }
 
-export function PracticeResult({
+export const PracticeResult = ({
   result,
   studentNames,
   groupStudentsCount,
@@ -31,7 +31,7 @@ export function PracticeResult({
   isRefreshing,
   onReset,
   onRefreshData,
-}: PracticeResultProps) {
+}: PracticeResultProps) => {
   const t = useTranslate()
 
   return (

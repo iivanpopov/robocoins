@@ -20,33 +20,7 @@ const ShopSearchSchema = v.object({
   from: v.optional(v.picklist(['goal'])),
 })
 
-export const Route = createFileRoute('/_authorized/_navigation/_student/shop/')({
-  validateSearch: ShopSearchSchema,
-  loader: async ({ context }) => {
-    const profile = context.user as StudentProfileResponse
-    await Promise.allSettled([
-      context.queryClient.query(getShopRewardsShopGetQueryOptions()),
-      context.queryClient.query(
-        getStudentRewardCategoriesQueryOptions(context.queryClient, profile),
-      ),
-      context.queryClient
-        .query(
-          getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({
-            path: { student_id: profile.id },
-          }),
-        )
-        .catch(() => undefined),
-    ])
-
-    return {
-      seed: profile.id,
-    }
-  },
-  component: ShopPage,
-  errorComponent: ShopErrorComponent,
-})
-
-function ShopPage() {
+const ShopPage = () => {
   const { refs, state, functions } = useShopPage()
   const t = useTranslate()
 
@@ -264,3 +238,29 @@ function ShopPage() {
     </main>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_student/shop/')({
+  validateSearch: ShopSearchSchema,
+  loader: async ({ context }) => {
+    const profile = context.user as StudentProfileResponse
+    await Promise.allSettled([
+      context.queryClient.query(getShopRewardsShopGetQueryOptions()),
+      context.queryClient.query(
+        getStudentRewardCategoriesQueryOptions(context.queryClient, profile),
+      ),
+      context.queryClient
+        .query(
+          getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({
+            path: { student_id: profile.id },
+          }),
+        )
+        .catch(() => undefined),
+    ])
+
+    return {
+      seed: profile.id,
+    }
+  },
+  component: ShopPage,
+  errorComponent: ShopErrorComponent,
+})

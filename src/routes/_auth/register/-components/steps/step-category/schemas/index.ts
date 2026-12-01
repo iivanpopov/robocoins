@@ -1,5 +1,5 @@
 import * as v from 'valibot'
 
-import { courseCategory } from '#/api/types'
+import { CourseCategory } from '#/api/types'
 
-export const StepCategorySchema = v.pipe(v.array(v.enum(courseCategory)), v.minLength(1))
+export const StepCategorySchema = v.pipe(v.array(v.enum(CourseCategory)), v.minLength(1))

@@ -7,9 +7,9 @@ interface UseIntersectionObserverOptions extends IntersectionObserverInit {
   onChange: IntersectionObserverCallback
 }
 
-export function useIntersectionObserver<Target extends Element>(
+export const useIntersectionObserver = <Target extends Element>(
   options: UseIntersectionObserverOptions,
-) {
+) => {
   const ref = useRefState<Target | null>(null)
   const handleChange = useEffectEvent(options.onChange)
 

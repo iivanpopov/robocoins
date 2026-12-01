@@ -4,7 +4,7 @@ import styles from '../index.module.css'
 
 const BANDS = [0, 9, 23, 34, 51, 63, 78, 88, 100]
 
-export function AnswerPortal({ index }: { index: number }) {
+export const AnswerPortal = ({ index }: { index: number }) => {
   const id = useId()
 
   const strips = BANDS.slice(0, -1).map((top, i) => ({

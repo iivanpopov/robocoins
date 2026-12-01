@@ -2,6 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import { Button, Drawer, DrawerContent, Loader, Typography } from '#/components/ui'
 import { LearningCard } from '#/routes/-components'
+import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
 import { parseGroupSchedule } from '#/routes/-utils'
 import { AuthLayout } from '#/routes/_auth/-components'
 
@@ -11,7 +12,7 @@ import { useStepCourse } from './hooks'
 
 import styles from './step-course.module.css'
 
-export function StepCourse() {
+export const StepCourse = () => {
   const { state, queries, functions } = useStepCourse()
 
   const t = useTranslate()
@@ -65,7 +66,8 @@ export function StepCourse() {
                   <LearningCard.Title>{course.name}</LearningCard.Title>
                   {state.selectedCourseId === course.id && state.selectedGroup && (
                     <LearningCard.Description>
-                      {schedule.weekday && t(`weekday.${schedule.weekday}`)} {schedule.time}
+                      {schedule.weekday && t(WEEKDAY_TRANSLATION_KEYS[schedule.weekday])}{' '}
+                      {schedule.time}
                     </LearningCard.Description>
                   )}
                 </LearningCard.Content>

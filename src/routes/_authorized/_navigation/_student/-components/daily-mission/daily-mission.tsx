@@ -8,7 +8,7 @@ import { MissionWeek } from './components'
 
 import styles from './daily-mission.module.css'
 
-export function DailyMission({ studentId }: { studentId: number }) {
+export const DailyMission = ({ studentId }: { studentId: number }) => {
   const t = useTranslate()
   const taskQuery = useGetDailyTaskDailyStudentIdDailyTaskGet(
     { path: { student_id: studentId } },

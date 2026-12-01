@@ -1,4 +1,5 @@
 export * from './combine-course-groups'
+export * from './focus-result-heading'
 export * from './get-admin-groups-error-key'
 export * from './get-api-error-kind'
 export * from './get-response-error-status'

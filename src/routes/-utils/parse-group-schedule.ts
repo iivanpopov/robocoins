@@ -22,7 +22,7 @@ export const GROUP_NAME_PATTERN = new RegExp(`^(${WEEKDAY_PATTERN}) ${STRICT_TIM
 const SCHEDULE_PATTERN = new RegExp(`^(${WEEKDAY_PATTERN})[.,]?\\s+${SCHEDULE_TIME_PATTERN}$`, 'iu')
 const LESSON_DURATION_IN_MINUTES = 110
 
-export function parseGroupSchedule(value: string) {
+export const parseGroupSchedule = (value: string) => {
   const match = SCHEDULE_PATTERN.exec(value.trim())
   if (!match)
     return { weekday: undefined, time: value, startMinutes: undefined, durationMinutes: undefined }

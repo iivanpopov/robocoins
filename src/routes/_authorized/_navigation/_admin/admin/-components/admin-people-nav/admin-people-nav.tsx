@@ -11,7 +11,7 @@ const PEOPLE_TABS = [
   { to: '/admin/people/teachers', label: 'teachers.title' },
 ] as const
 
-export function AdminPeopleNav() {
+export const AdminPeopleNav = () => {
   const t = useTranslate()
   const pathname = useResolvedPathname()
   const isTeachers = pathname.startsWith('/admin/people/teachers')
