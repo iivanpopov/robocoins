@@ -7,12 +7,7 @@ import { useGoogleCallbackPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/auth/google/callback/')({
-  head: () => ({ meta: [{ name: 'referrer', content: 'no-referrer' }] }),
-  component: GoogleCallbackPage,
-})
-
-function GoogleCallbackPage() {
+const GoogleCallbackPage = () => {
   useGoogleCallbackPage()
 
   const t = useTranslate()
@@ -26,3 +21,8 @@ function GoogleCallbackPage() {
     </main>
   )
 }
+
+export const Route = createFileRoute('/auth/google/callback/')({
+  head: () => ({ meta: [{ name: 'referrer', content: 'no-referrer' }] }),
+  component: GoogleCallbackPage,
+})

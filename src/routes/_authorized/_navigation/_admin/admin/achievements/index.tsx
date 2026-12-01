@@ -10,11 +10,7 @@ import { useAdminAchievementsPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/achievements/')({
-  component: AdminAchievementsPage,
-})
-
-function AdminAchievementsPage() {
+const AdminAchievementsPage = () => {
   const { state, functions } = useAdminAchievementsPage()
 
   const t = useTranslate()
@@ -63,3 +59,7 @@ function AdminAchievementsPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/achievements/')({
+  component: AdminAchievementsPage,
+})

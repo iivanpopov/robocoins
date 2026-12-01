@@ -16,12 +16,12 @@ export interface CourseRequestErrorProps {
   className?: string
 }
 
-export function CourseRequestError({
+export const CourseRequestError = ({
   messageKey,
   onRetry,
   isRetrying,
   className,
-}: CourseRequestErrorProps) {
+}: CourseRequestErrorProps) => {
   const t = useTranslate()
 
   return (

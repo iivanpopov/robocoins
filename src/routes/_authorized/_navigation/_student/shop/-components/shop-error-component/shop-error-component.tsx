@@ -5,7 +5,7 @@ import { Typography } from '#/components/ui/typography'
 
 import styles from './shop-error-component.module.css'
 
-export function ShopErrorComponent() {
+export const ShopErrorComponent = () => {
   const t = useTranslate()
 
   return (

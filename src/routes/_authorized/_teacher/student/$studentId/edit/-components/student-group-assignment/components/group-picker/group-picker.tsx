@@ -18,7 +18,7 @@ export interface GroupPickerProps {
   onSelect: (group: GroupCardData) => void
 }
 
-export function GroupPicker(props: GroupPickerProps) {
+export const GroupPicker = (props: GroupPickerProps) => {
   const t = useTranslate()
 
   const [searchQuery, setSearchQuery] = useState('')
@@ -31,7 +31,7 @@ export function GroupPicker(props: GroupPickerProps) {
       group.courseName.toLowerCase().includes(query),
   )
 
-  function handleOpenChange(isOpen: boolean) {
+  const handleOpenChange = (isOpen: boolean) => {
     if (!isOpen) props.onClose()
   }
 

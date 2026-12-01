@@ -1,4 +1,4 @@
-.picker {
+.root {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
@@ -66,6 +66,10 @@
 
 .file-input {
   display: none;
+}
+
+.notice:empty {
+  position: absolute;
 }
 
 .error {

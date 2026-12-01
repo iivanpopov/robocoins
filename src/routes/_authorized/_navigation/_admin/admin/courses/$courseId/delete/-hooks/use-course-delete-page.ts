@@ -10,7 +10,7 @@ import { DeleteCourseStateSchema } from '../../../-schemas'
 import type { CourseErrorKey } from '../../../-types'
 import { getCourseErrorKey } from '../../../-utils'
 
-export function useCourseDeletePage() {
+export const useCourseDeletePage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/courses/$courseId/delete/',
   })
@@ -23,13 +23,13 @@ export function useCourseDeletePage() {
   const courseData = useCourseRecord(courseId)
 
   const confirmationField = useField('', {
-    customValidate: (value) => {
-      const result = v.safeParse(DeleteCourseStateSchema.entries.confirmation, value)
-      if (!result.success) return 'invalid'
-      if (!courseData.course) return 'unavailable'
-      if (result.output !== courseData.course.name) return 'mismatch'
-      return undefined
-    },
+    schema: v.pipe(
+      v.string('invalid'),
+      v.trim(),
+      v.check((value) => v.is(DeleteCourseStateSchema.entries.confirmation, value), 'invalid'),
+      v.check(() => !!courseData.course, 'unavailable'),
+      v.check((value) => value === courseData.course?.name, 'mismatch'),
+    ),
     onSubmit: (value) => {
       if (!courseData.course || isDeletedLocally) return
       if (value.trim() !== courseData.course.name) return
@@ -37,23 +37,23 @@ export function useCourseDeletePage() {
     },
   })
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!courseData.course || isDeletedLocally) return
     void confirmationField.handleSubmit()
   }
 
-  function handleDialogOpenChange(isOpen: boolean) {
+  const handleDialogOpenChange = (isOpen: boolean) => {
     setIsDialogOpen(isOpen)
   }
 
-  function handleConfirmDelete() {
+  const handleConfirmDelete = () => {
     if (isDeletedLocally) return
     setIsDialogOpen(false)
     setIsDeletedLocally(true)
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (courseData.coursesQuery.isFetching) return
     void courseData.coursesQuery.refetch()
   }

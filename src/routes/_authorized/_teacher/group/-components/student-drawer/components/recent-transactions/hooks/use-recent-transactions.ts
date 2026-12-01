@@ -18,7 +18,7 @@ interface UseRecentTransactionsProps {
   enabled: boolean
 }
 
-export function useRecentTransactions(props: UseRecentTransactionsProps) {
+export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
   const t = useTranslate()
   const queryClient = useQueryClient()
 
@@ -148,7 +148,7 @@ export function useRecentTransactions(props: UseRecentTransactionsProps) {
       },
     })
 
-  function handleCancel(transactionId: number) {
+  const handleCancel = (transactionId: number) => {
     if (
       !props.enabled ||
       cancellingReference.current ||
@@ -171,14 +171,14 @@ export function useRecentTransactions(props: UseRecentTransactionsProps) {
     cancelTransactionMutation.mutate({ path: { transaction_id: transactionId } })
   }
 
-  function handleExitComplete(transactionId: number) {
+  const handleExitComplete = (transactionId: number) => {
     setExitingTransactionId((currentTransactionId) => {
       if (currentTransactionId === transactionId) return null
       return currentTransactionId
     })
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     void transactionsQuery.refetch()
   }
 

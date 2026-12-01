@@ -15,6 +15,6 @@ export interface CategoryIconProps {
   className?: string
 }
 
-export function CategoryIcon({ category, className }: CategoryIconProps) {
+export const CategoryIcon = ({ category, className }: CategoryIconProps) => {
   return <span className={cn(CATEGORY_ICON[category], className)} />
 }

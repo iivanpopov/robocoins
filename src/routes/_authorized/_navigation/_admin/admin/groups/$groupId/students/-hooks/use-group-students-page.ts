@@ -5,14 +5,14 @@ import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStuden
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
-import { useGroupRecord } from '../../../-hooks'
+import { useGroupRecord } from '../../-hooks'
 import type { GroupErrorKey } from '../../../-types'
 import { getGroupErrorKey } from '../../../-utils'
 import { useMembershipOperations } from '../../../../-hooks'
 import type { MembershipStudentCandidate } from '../../../../-types'
 import { combineCourseGroups, getResponseErrorStatus } from '../../../../-utils'
 
-export function useGroupStudentsPage() {
+export const useGroupStudentsPage = () => {
   const navigate = useNavigate()
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/groups/$groupId/students/',
@@ -32,13 +32,13 @@ export function useGroupStudentsPage() {
   const coursesQuery = useGetCoursesCourseGet()
   const membership = useMembershipOperations()
 
-  function toCandidate(student: {
+  const toCandidate = (student: {
     id: number
     name: string
     avatar?: string | null
     avatar_ring?: string | null
     group_ids: number[]
-  }): MembershipStudentCandidate {
+  }): MembershipStudentCandidate => {
     return {
       id: student.id,
       name: student.name,
@@ -48,15 +48,15 @@ export function useGroupStudentsPage() {
     }
   }
 
-  function handleSearchChange(value: string) {
+  const handleSearchChange = (value: string) => {
     setSearch(value)
   }
 
-  function handleClearSearch() {
+  const handleClearSearch = () => {
     setSearch('')
   }
 
-  function handleCandidateToggle(studentId: number, checked: boolean) {
+  const handleCandidateToggle = (studentId: number, checked: boolean) => {
     if (membership.state.isOperating) return
 
     if (checked) {
@@ -70,7 +70,7 @@ export function useGroupStudentsPage() {
     setSelectedCandidateIds((current) => current.filter((id) => id !== studentId))
   }
 
-  function handleMemberToggle(studentId: number, checked: boolean) {
+  const handleMemberToggle = (studentId: number, checked: boolean) => {
     if (membership.state.isOperating) return
 
     if (checked) {
@@ -84,32 +84,32 @@ export function useGroupStudentsPage() {
     setSelectedMemberIds((current) => current.filter((id) => id !== studentId))
   }
 
-  function handleTargetGroupChange(value: string) {
+  const handleTargetGroupChange = (value: string) => {
     if (membership.state.isOperating) return
     setTargetGroupValue(value)
   }
 
-  function handleOpenRemoveDialog() {
+  const handleOpenRemoveDialog = () => {
     if (membership.state.isOperating || !selectedMembers.length) return
     setIsRemoveDialogOpen(true)
   }
 
-  function handleRemoveDialogOpenChange(isOpen: boolean) {
+  const handleRemoveDialogOpenChange = (isOpen: boolean) => {
     if (membership.state.isOperating) return
     setIsRemoveDialogOpen(isOpen)
   }
 
-  function handleOpenTransferDialog() {
+  const handleOpenTransferDialog = () => {
     if (membership.state.isOperating || !selectedMembers.length || !targetGroup) return
     setIsTransferDialogOpen(true)
   }
 
-  function handleTransferDialogOpenChange(isOpen: boolean) {
+  const handleTransferDialogOpenChange = (isOpen: boolean) => {
     if (membership.state.isOperating) return
     setIsTransferDialogOpen(isOpen)
   }
 
-  function handleAddSelected() {
+  const handleAddSelected = () => {
     if (!group || membership.state.isOperating || !selectedCandidateIds.length) return
 
     const students = selectedCandidates
@@ -124,7 +124,7 @@ export function useGroupStudentsPage() {
     })
   }
 
-  function handleConfirmRemove() {
+  const handleConfirmRemove = () => {
     if (membership.state.isOperating || !group || !selectedMembers.length) return
 
     const students = selectedMembers
@@ -138,7 +138,7 @@ export function useGroupStudentsPage() {
     })
   }
 
-  function handleConfirmTransfer() {
+  const handleConfirmTransfer = () => {
     if (membership.state.isOperating || !group || !targetGroup || !selectedMembers.length) return
 
     const students = selectedMembers
@@ -153,41 +153,41 @@ export function useGroupStudentsPage() {
     })
   }
 
-  function handleRetryMembership() {
+  const handleRetryMembership = () => {
     void membership.functions.handleRetryFailed()
   }
 
-  function handleResetMembership() {
+  const handleResetMembership = () => {
     membership.functions.handleReset()
   }
 
-  function handleRetryGroup() {
+  const handleRetryGroup = () => {
     if (groupData.groupQuery.isFetching) return
     void groupData.groupQuery.refetch()
   }
 
-  function handleRetryStudents() {
+  const handleRetryStudents = () => {
     if (studentsQuery.isFetching) return
     void studentsQuery.refetch()
   }
 
-  function handleRetryCourses() {
+  const handleRetryCourses = () => {
     if (coursesQuery.isFetching) return
     void coursesQuery.refetch()
   }
 
-  function handleBack() {
+  const handleBack = () => {
     void navigate({
       to: '/admin/groups/$groupId',
       params: { groupId },
     })
   }
 
-  function handleLogin() {
+  const handleLogin = () => {
     window.location.assign('/login')
   }
 
-  function getGroupName(id: number | null) {
+  const getGroupName = (id: number | null) => {
     if (id === null) return null
     const matchedGroup = groups.find((candidate) => candidate.id === id)
     if (matchedGroup) return matchedGroup.name

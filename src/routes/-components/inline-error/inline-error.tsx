@@ -11,13 +11,13 @@ export interface InlineErrorProps extends ComponentProps<'div'> {
   isRetrying?: boolean
 }
 
-export function InlineError({
+export const InlineError = ({
   onRetry,
   isRetrying,
   className,
   children,
   ...props
-}: InlineErrorProps) {
+}: InlineErrorProps) => {
   const t = useTranslate()
 
   return (

@@ -6,7 +6,7 @@ import {
 
 import { getOperationErrorKey } from './get-operation-error-key'
 
-export function getFinancialFailureOutcome(error: unknown) {
+export const getFinancialFailureOutcome = (error: unknown) => {
   const isUnknown = isUnknownResultError(error)
 
   return {

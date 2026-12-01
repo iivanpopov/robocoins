@@ -10,7 +10,7 @@ import { useStepCategory } from './hooks'
 
 import styles from './step-category.module.css'
 
-export function StepCategory() {
+export const StepCategory = () => {
   const { state, queries, functions } = useStepCategory()
 
   const t = useTranslate()

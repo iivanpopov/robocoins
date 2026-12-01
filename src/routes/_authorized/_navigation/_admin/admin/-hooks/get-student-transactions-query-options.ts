@@ -5,7 +5,7 @@ import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } f
 
 const TRANSACTIONS_PAGE_SIZE = 20
 
-export function getStudentTransactionsQueryOptions(studentId: number) {
+export const getStudentTransactionsQueryOptions = (studentId: number) => {
   return infiniteQueryOptions({
     queryKey: [
       ...getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({

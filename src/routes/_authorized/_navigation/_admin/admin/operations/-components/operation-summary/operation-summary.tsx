@@ -20,7 +20,7 @@ export interface OperationSummaryProps {
   onRefreshData: () => void
 }
 
-export function OperationSummary({
+export const OperationSummary = ({
   successCount,
   failureCount,
   unknownCount,
@@ -34,7 +34,7 @@ export function OperationSummary({
   onRetryFailed,
   onAcknowledgeUnknown,
   onRefreshData,
-}: OperationSummaryProps) {
+}: OperationSummaryProps) => {
   const t = useTranslate()
 
   return (

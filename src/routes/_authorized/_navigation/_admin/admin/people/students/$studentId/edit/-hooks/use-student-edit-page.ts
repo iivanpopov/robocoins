@@ -15,7 +15,7 @@ import { AVATARS, type Avatar } from '#/routes/-constants'
 import { EditStudentAvatarStateSchema, EditStudentNicknameStateSchema } from '../../-schemas'
 import { getRequestErrorStatus, invalidateStudentProfileCaches } from '../../-utils'
 
-export function useStudentEditPage() {
+export const useStudentEditPage = () => {
   const navigate = useNavigate()
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/edit/',
@@ -63,7 +63,7 @@ export function useStudentEditPage() {
     onChange: () => {
       if (!nicknameMutation.isPending) nicknameMutation.reset()
     },
-    onSubmit: async (value) => {
+    onSubmit: (value) => {
       if (nicknameMutation.isPending) return
       const student = studentQuery.data
       if (!student) return
@@ -71,14 +71,10 @@ export function useStudentEditPage() {
       const nickname = value.trim()
       if (nickname === student.name) return
 
-      try {
-        await nicknameMutation.mutateAsync({
-          path: { student_id: studentId },
-          body: { new_nickname: nickname },
-        })
-      } catch {
-        return
-      }
+      nicknameMutation.mutate({
+        path: { student_id: studentId },
+        body: { new_nickname: nickname },
+      })
     },
   })
 
@@ -87,20 +83,16 @@ export function useStudentEditPage() {
     onChange: () => {
       if (!avatarMutation.isPending) avatarMutation.reset()
     },
-    onSubmit: async (value) => {
+    onSubmit: (value) => {
       if (avatarMutation.isPending) return
       const student = studentQuery.data
       if (!student) return
       if (value === currentAvatar) return
 
-      try {
-        await avatarMutation.mutateAsync({
-          path: { student_id: studentId },
-          body: { new_avatar: value },
-        })
-      } catch {
-        return
-      }
+      avatarMutation.mutate({
+        path: { student_id: studentId },
+        body: { new_avatar: value },
+      })
     },
   })
 
@@ -113,36 +105,36 @@ export function useStudentEditPage() {
     avatarField.setValue(AVATARS.find((candidate) => candidate === student.avatar) ?? AVATARS[0])
   }, [studentQuery.data, nicknameField, avatarField])
 
-  function handleSubmitNickname(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmitNickname = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (nicknameMutation.isPending) return
     void nicknameField.handleSubmit()
   }
 
-  function handleSubmitAvatar(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmitAvatar = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (avatarMutation.isPending) return
     void avatarField.handleSubmit()
   }
 
-  function handleRetryNickname() {
+  const handleRetryNickname = () => {
     if (nicknameMutation.isPending) return
     nicknameMutation.reset()
     void nicknameField.handleSubmit()
   }
 
-  function handleRetryAvatar() {
+  const handleRetryAvatar = () => {
     if (avatarMutation.isPending) return
     avatarMutation.reset()
     void avatarField.handleSubmit()
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (studentQuery.isFetching) return
     void studentQuery.refetch()
   }
 
-  function handleBack() {
+  const handleBack = () => {
     void navigate({
       to: '/admin/people/students/$studentId',
       params: { studentId },

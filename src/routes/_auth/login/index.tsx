@@ -11,12 +11,7 @@ import { useLoginPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_auth/login/')({
-  validateSearch: validateGoogleLoginSearch,
-  component: RouteComponent,
-})
-
-function RouteComponent() {
+const RouteComponent = () => {
   const { state, mutations, functions, features } = useLoginPage()
 
   const t = useTranslate()
@@ -123,3 +118,8 @@ function RouteComponent() {
     </AuthLayout.Form>
   )
 }
+
+export const Route = createFileRoute('/_auth/login/')({
+  validateSearch: validateGoogleLoginSearch,
+  component: RouteComponent,
+})

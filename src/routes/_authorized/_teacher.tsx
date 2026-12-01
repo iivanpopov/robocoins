@@ -4,6 +4,14 @@ import messages from 'virtual:kanjou/uk/teacher'
 
 import { getHomePath } from '#/routes/-utils'
 
+const TeacherTranslationLayout = () => {
+  return (
+    <TranslateProvider messages={messages}>
+      <Outlet />
+    </TranslateProvider>
+  )
+}
+
 export const Route = createFileRoute('/_authorized/_teacher')({
   component: TeacherTranslationLayout,
   beforeLoad: ({ context }) => {
@@ -13,11 +21,3 @@ export const Route = createFileRoute('/_authorized/_teacher')({
     throw redirect({ to: getHomePath(context.user.role) })
   },
 })
-
-function TeacherTranslationLayout() {
-  return (
-    <TranslateProvider messages={messages}>
-      <Outlet />
-    </TranslateProvider>
-  )
-}

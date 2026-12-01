@@ -18,7 +18,7 @@ export interface AvatarPickerProps {
   onRetry: () => void
 }
 
-export function AvatarPicker(props: AvatarPickerProps) {
+export const AvatarPicker = (props: AvatarPickerProps) => {
   const t = useTranslate()
 
   return (

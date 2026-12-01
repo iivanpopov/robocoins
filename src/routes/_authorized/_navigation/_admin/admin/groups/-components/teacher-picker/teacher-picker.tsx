@@ -33,7 +33,7 @@ export interface TeacherPickerProps {
   className?: string
 }
 
-export function TeacherPicker({
+export const TeacherPicker = ({
   options,
   selectedIds,
   onChange,
@@ -45,7 +45,7 @@ export function TeacherPicker({
   onRetry,
   isInvalid,
   className,
-}: TeacherPickerProps) {
+}: TeacherPickerProps) => {
   const t = useTranslate()
 
   const [query, setQuery] = useState('')
@@ -53,7 +53,7 @@ export function TeacherPicker({
   const labelId = useId()
   const searchId = useId()
 
-  function handleToggle(userId: number, checked: boolean | 'indeterminate') {
+  const handleToggle = (userId: number, checked: boolean | 'indeterminate') => {
     if (disabled) return
     if (checked === true) {
       if (selectedIds.includes(userId) || selectedIds.length >= TEACHER_ASSIGNMENT_MAX) return

@@ -15,7 +15,7 @@ declare module '@tanstack/react-query' {
   }
 }
 
-export function isExpectedRequestError(error: unknown, meta?: RequestMeta) {
+export const isExpectedRequestError = (error: unknown, meta?: RequestMeta) => {
   if (!ResponseError.is(error) && !(error instanceof ValidationError)) return false
   const status = error.status
   if (status === 401) return true
@@ -24,7 +24,7 @@ export function isExpectedRequestError(error: unknown, meta?: RequestMeta) {
   return meta?.expectedErrorStatuses?.includes(status) ?? false
 }
 
-export function createQueryClient() {
+export const createQueryClient = () => {
   return new QueryClient({
     defaultOptions: {
       queries: {
@@ -35,26 +35,12 @@ export function createQueryClient() {
     queryCache: new QueryCache({
       onError: (error, query) => {
         if (isExpectedRequestError(error, query.meta)) return
-
-        if (import.meta.env.DEV) {
-          console.error('[query]', error.stack ?? error.message)
-          if (ResponseError.is(error)) {
-            console.error('[query response body]', error.data)
-          }
-        }
         captureException(error, { tags: { source: 'query' } })
       },
     }),
     mutationCache: new MutationCache({
       onError: (error, _variables, _context, mutation) => {
         if (isExpectedRequestError(error, mutation.meta)) return
-
-        if (import.meta.env.DEV) {
-          console.error('[mutation]', error.stack ?? error.message)
-          if (ResponseError.is(error)) {
-            console.error('[mutation response body]', error.data)
-          }
-        }
         captureException(error, { tags: { source: 'mutation' } })
       },
     }),

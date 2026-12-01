@@ -3,7 +3,7 @@ import { useGetUserByIdUsersUserIdGet } from '#/api/hooks/useGetUserByIdUsersUse
 
 import { getRequestErrorStatus } from '../-utils'
 
-export function useTeacherRecord(teacherId: number) {
+export const useTeacherRecord = (teacherId: number) => {
   const accountQuery = useGetUserByIdUsersUserIdGet({ path: { user_id: teacherId } })
 
   const canLoadProfile = accountQuery.isSuccess && accountQuery.data.role === 'teacher'
@@ -13,7 +13,7 @@ export function useTeacherRecord(teacherId: number) {
     { query: { enabled: canLoadProfile } },
   )
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (accountQuery.isError && !accountQuery.isFetching) void accountQuery.refetch()
     if (profileQuery.isError && !profileQuery.isFetching) void profileQuery.refetch()
   }

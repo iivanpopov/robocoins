@@ -17,17 +17,7 @@ import { animationsDisabled } from '#/utils/motion'
 
 import styles from './__root.module.css'
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  beforeLoad: () => ({
-    animationsDisabled: animationsDisabled(),
-  }),
-  shellComponent: RootShell,
-  errorComponent: RequestErrorComponent,
-  notFoundComponent: NotFoundComponent,
-  component: RootComponent,
-})
-
-function RootShell(props: { children: ReactNode }) {
+const RootShell = (props: { children: ReactNode }) => {
   const context = Route.useRouteContext()
   const animationsDisabled = useAnimationsDisabled(context?.animationsDisabled)
 
@@ -50,10 +40,20 @@ function RootShell(props: { children: ReactNode }) {
   )
 }
 
-function RootComponent() {
+const RootComponent = () => {
   return (
     <div className={styles.viewport}>
       <Outlet />
     </div>
   )
 }
+
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  beforeLoad: () => ({
+    animationsDisabled: animationsDisabled(),
+  }),
+  shellComponent: RootShell,
+  errorComponent: RequestErrorComponent,
+  notFoundComponent: NotFoundComponent,
+  component: RootComponent,
+})

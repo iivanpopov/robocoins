@@ -10,7 +10,7 @@ import { useStepSuccess } from './hooks'
 
 import styles from './step-success.module.css'
 
-export function StepSuccess() {
+export const StepSuccess = () => {
   const { state, mutations, functions } = useStepSuccess()
   const [isRevealed, toggleRevealed] = useBoolean()
   const t = useTranslate()

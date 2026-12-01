@@ -2,6 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import { Avatar, AvatarFallback, AvatarImage, Button, Loader } from '#/components/ui'
 import { LearningCard } from '#/routes/-components'
+import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
 import { getAvatarUrl, getInitial, parseGroupSchedule } from '#/routes/-utils'
 import { AuthLayout } from '#/routes/_auth/-components'
 
@@ -11,7 +12,7 @@ import { useStepView } from './hooks'
 
 import styles from './step-view.module.css'
 
-export function StepView() {
+export const StepView = () => {
   const { state, queries, mutations, functions } = useStepView()
 
   const t = useTranslate()
@@ -58,7 +59,9 @@ export function StepView() {
                       <LearningCard.Content>
                         <LearningCard.Title>{group.courseName}</LearningCard.Title>
                         <LearningCard.Description>
-                          {schedule.weekday && <>{t(`weekday.${schedule.weekday}`)}, </>}
+                          {schedule.weekday && (
+                            <>{t(WEEKDAY_TRANSLATION_KEYS[schedule.weekday])}, </>
+                          )}
                           {schedule.time}
                         </LearningCard.Description>
                       </LearningCard.Content>

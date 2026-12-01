@@ -4,7 +4,7 @@ import { clampMapOffset, getMapBounds, getMapPosition, getStarPositions } from '
 
 type Star = ReturnType<typeof getStarPositions>[number] & { glow: number }
 
-export function useMapAnimation(starsRef: React.RefObject<Star[]>) {
+export const useMapAnimation = (starsRef: React.RefObject<Star[]>) => {
   const mapRef = useRef<HTMLDivElement>(null)
   const backgroundRef = useRef<SVGSVGElement>(null)
   const starElementsRef = useRef(new Map<number, HTMLButtonElement>())
@@ -123,7 +123,7 @@ export function useMapAnimation(starsRef: React.RefObject<Star[]>) {
       }
     }
 
-    function getObstructions(label: (typeof labels)[number]) {
+    const getObstructions = (label: (typeof labels)[number]) => {
       return visuals.filter(
         (visual) =>
           label.left < visual.right + 8 &&
@@ -204,7 +204,7 @@ export function useMapAnimation(starsRef: React.RefObject<Star[]>) {
   useLayoutEffect(() => {
     const map = mapRef.current
     if (!map) return
-    function handleResize() {
+    const handleResize = () => {
       if (!map) return
       labelMeasurementsRef.current = new WeakMap()
       const previousSize = sizeRef.current
@@ -235,7 +235,7 @@ export function useMapAnimation(starsRef: React.RefObject<Star[]>) {
     handleInvalidate()
   })
 
-  function handleFocusStar(star: Star) {
+  const handleFocusStar = (star: Star) => {
     const size = sizeRef.current
     if (!size.width || !size.height) return
     const position = getMapPosition(star, offsetRef.current, size)
@@ -250,7 +250,7 @@ export function useMapAnimation(starsRef: React.RefObject<Star[]>) {
     handleInvalidate()
   }
 
-  function handleGetPosition(star: Star) {
+  const handleGetPosition = (star: Star) => {
     return getMapPosition(star, offsetRef.current, sizeRef.current)
   }
 

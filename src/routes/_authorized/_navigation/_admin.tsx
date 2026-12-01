@@ -4,6 +4,14 @@ import messages from 'virtual:kanjou/uk/admin'
 
 import { getHomePath } from '#/routes/-utils'
 
+const AdminTranslationLayout = () => {
+  return (
+    <TranslateProvider messages={messages}>
+      <Outlet />
+    </TranslateProvider>
+  )
+}
+
 export const Route = createFileRoute('/_authorized/_navigation/_admin')({
   component: AdminTranslationLayout,
   beforeLoad: ({ context }) => {
@@ -13,11 +21,3 @@ export const Route = createFileRoute('/_authorized/_navigation/_admin')({
     throw redirect({ to: getHomePath(context.user.role) })
   },
 })
-
-function AdminTranslationLayout() {
-  return (
-    <TranslateProvider messages={messages}>
-      <Outlet />
-    </TranslateProvider>
-  )
-}

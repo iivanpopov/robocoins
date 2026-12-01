@@ -4,12 +4,12 @@ import { prefersReducedMotion } from '#/utils/motion'
 
 import { advanceMapInertia, clampMapOffset, getMapBounds } from '../-utils'
 
-export function useDraggableMap(
+export const useDraggableMap = (
   offsetRef: React.RefObject<{ x: number; y: number }>,
   boundsRef: React.RefObject<ReturnType<typeof getMapBounds>>,
   onChange: () => void,
   isBlocked: () => boolean,
-) {
+) => {
   const pointerRef = useRef({
     id: null as number | null,
     x: 0,
@@ -29,13 +29,13 @@ export function useDraggableMap(
     [],
   )
 
-  function handleStop() {
+  const handleStop = () => {
     if (frameRef.current !== null) cancelAnimationFrame(frameRef.current)
     frameRef.current = null
     velocityRef.current = { x: 0, y: 0 }
   }
 
-  function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (isBlocked() || pointerRef.current.id !== null || !event.isPrimary || event.button !== 0)
       return
     handleStop()
@@ -50,7 +50,7 @@ export function useDraggableMap(
     }
   }
 
-  function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     const pointer = pointerRef.current
     if (pointer.id !== event.pointerId) return
     if (!pointer.moved) {
@@ -80,7 +80,7 @@ export function useDraggableMap(
     onChange()
   }
 
-  function handlePointerCancel(event: React.PointerEvent<HTMLDivElement>) {
+  const handlePointerCancel = (event: React.PointerEvent<HTMLDivElement>) => {
     if (pointerRef.current.id !== event.pointerId) return
     pointerRef.current.id = null
     pointerRef.current.moved = true
@@ -89,7 +89,7 @@ export function useDraggableMap(
       event.currentTarget.releasePointerCapture(event.pointerId)
   }
 
-  function handlePointerUp(event: React.PointerEvent<HTMLDivElement>) {
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
     const pointer = pointerRef.current
     if (pointer.id !== event.pointerId) return
     pointer.id = null
@@ -104,7 +104,7 @@ export function useDraggableMap(
     velocityRef.current.y *= releaseDecay
     if (Math.hypot(velocityRef.current.x, velocityRef.current.y) < 0.05) return
     let lastTime = performance.now()
-    function handleInertia(now: number) {
+    const handleInertia = (now: number) => {
       const elapsed = Math.min(50, now - lastTime)
       lastTime = now
       const motion = advanceMapInertia(
@@ -123,11 +123,11 @@ export function useDraggableMap(
     frameRef.current = requestAnimationFrame(handleInertia)
   }
 
-  function handlePointerLeave(event: React.PointerEvent<HTMLDivElement>) {
+  const handlePointerLeave = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!event.currentTarget.hasPointerCapture(event.pointerId)) handlePointerCancel(event)
   }
 
-  function handleWheel(event: React.WheelEvent<HTMLDivElement>) {
+  const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
     if (isBlocked() || pointerRef.current.id !== null) return
     handleStop()
     let unit = 1
@@ -143,7 +143,7 @@ export function useDraggableMap(
     onChange()
   }
 
-  function handleCanSelect() {
+  const handleCanSelect = () => {
     return pointerRef.current.id === null && !pointerRef.current.moved
   }
 

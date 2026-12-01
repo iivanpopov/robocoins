@@ -7,6 +7,7 @@ import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOpti
 import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
+import { BalanceChangeType } from '#/api/types'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -26,7 +27,7 @@ import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_naviga
 
 import { ApiErrorNotice } from '../../../../-components'
 import { CancelTransactionDialog, TransactionRow } from './-components'
-import { BalanceMutationKind, BalanceDirection } from './-constants'
+import { BalanceMutationKind } from './-constants'
 import { useStudentBalancePage } from './-hooks'
 
 import styles from './index.module.css'
@@ -40,6 +41,14 @@ const BalanceStudentParamsSchema = v.object({
     v.minValue(1),
   ),
 })
+
+const StudentBalancePage = () => {
+  const params = useParams({
+    from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/balance/',
+  })
+
+  return <StudentBalanceContent key={params.studentId} studentId={params.studentId} />
+}
 
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/people/students/$studentId/balance/',
@@ -78,19 +87,11 @@ export const Route = createFileRoute(
   component: StudentBalancePage,
 })
 
-function StudentBalancePage() {
-  const params = useParams({
-    from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/balance/',
-  })
-
-  return <StudentBalanceContent key={params.studentId} studentId={params.studentId} />
-}
-
 interface StudentBalanceContentProps {
   studentId: number
 }
 
-function StudentBalanceContent(props: StudentBalanceContentProps) {
+const StudentBalanceContent = (props: StudentBalanceContentProps) => {
   const { state, queries, mutations, functions } = useStudentBalancePage(props.studentId)
 
   const t = useTranslate()
@@ -273,16 +274,16 @@ function StudentBalanceContent(props: StudentBalanceContentProps) {
 
         <div className={styles.directions} role="group" aria-label={t('balance.direction')}>
           <Chip
-            selected={state.direction === BalanceDirection.Reward}
+            selected={state.direction === BalanceChangeType.Reward}
             disabled={mutations.changeBalance.isPending || !!state.unknownResult}
-            onClick={() => functions.handleDirectionChange(BalanceDirection.Reward)}
+            onClick={() => functions.handleDirectionChange(BalanceChangeType.Reward)}
           >
             {t('action.award')}
           </Chip>
           <Chip
-            selected={state.direction === BalanceDirection.Punish}
+            selected={state.direction === BalanceChangeType.Punish}
             disabled={mutations.changeBalance.isPending || !!state.unknownResult}
-            onClick={() => functions.handleDirectionChange(BalanceDirection.Punish)}
+            onClick={() => functions.handleDirectionChange(BalanceChangeType.Punish)}
           >
             {t('action.deduct')}
           </Chip>

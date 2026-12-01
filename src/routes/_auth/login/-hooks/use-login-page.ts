@@ -10,27 +10,24 @@ import { getHomePath } from '#/routes/-utils'
 
 import { LoginStateSchema } from '../-schemas'
 
-export function useLoginPage() {
+export const useLoginPage = () => {
   const search = useSearch({ from: '/_auth/login/' })
 
   const [showGoogleNotice, setShowGoogleNotice] = useState(true)
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)
   const keyboardInset = useKeyboardInset()
 
-  const loginMutation = useLoginAuthLoginPost()
+  const loginMutation = useLoginAuthLoginPost({
+    mutation: {
+      onSuccess: (response) => window.location.assign(getHomePath(response.user.role)),
+    },
+  })
   const googleMutation = useMutation({ mutationFn: () => startGoogleOAuth('login') })
 
   const passwordField = useField('', {
     schema: LoginStateSchema.entries.password,
     onChange: () => loginMutation.reset(),
-    onSubmit: async (value) => {
-      try {
-        const response = await loginMutation.mutateAsync({ body: { code: value } })
-        window.location.assign(getHomePath(response.user.role))
-      } catch {
-        return
-      }
-    },
+    onSubmit: (value) => loginMutation.mutate({ body: { code: value } }),
   })
 
   const isSignInDisabled = loginMutation.isPending || googleMutation.isPending
@@ -39,17 +36,17 @@ export function useLoginPage() {
 
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (googleMutation.isPending) return
+    if (isSignInDisabled) return
     void passwordField.handleSubmit()
   }
 
-  function handleGoogleLogin() {
+  const handleGoogleLogin = () => {
     if (googleMutation.isPending || loginMutation.isPending) return
     setShowGoogleNotice(false)
     googleMutation.mutate()
   }
 
-  function handleTogglePassword() {
+  const handleTogglePassword = () => {
     setIsPasswordVisible((isVisible) => !isVisible)
   }
 

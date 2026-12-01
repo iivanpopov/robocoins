@@ -9,14 +9,14 @@ export interface RegisterProviderProps {
   children: ReactNode
 }
 
-export function RegisterProvider({ initialState, children }: RegisterProviderProps) {
+export const RegisterProvider = ({ initialState, children }: RegisterProviderProps) => {
   const [state, setState] = useState<RegisterDraft>(initialState ?? {})
   const [accessCode, setAccessCode] = useState<string>()
 
   const _setState = async (newState: Partial<RegisterDraft>) => {
     const next = { ...state, ...newState }
     setState(next)
-    await registerDraft.save(next)
+    registerDraft.save(next)
   }
 
   const contextValue = useMemo(
@@ -27,7 +27,7 @@ export function RegisterProvider({ initialState, children }: RegisterProviderPro
   return <RegisterContext value={contextValue}>{children}</RegisterContext>
 }
 
-export function useRegisterDraft() {
+export const useRegisterDraft = () => {
   const register = use(RegisterContext)
 
   if (!register) throw new Error('Registration draft provider is unavailable')

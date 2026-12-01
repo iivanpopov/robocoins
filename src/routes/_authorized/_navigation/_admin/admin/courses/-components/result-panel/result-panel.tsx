@@ -18,14 +18,14 @@ export interface ResultPanelProps {
   className?: string
 }
 
-export function ResultPanel({
+export const ResultPanel = ({
   tone,
   title,
   description,
   details,
   children,
   className,
-}: ResultPanelProps) {
+}: ResultPanelProps) => {
   return (
     <section className={cn(styles.panel, className)} data-tone={tone}>
       <span

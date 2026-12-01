@@ -48,52 +48,7 @@ const EditSearchSchema = v.object({
   fromGroupId: v.optional(v.pipe(v.number(), v.safeInteger(), v.minValue(1))),
 })
 
-export const Route = createFileRoute('/_authorized/_teacher/student/$studentId/edit/')({
-  params: {
-    parse: (params) => {
-      const result = v.safeParse(EditParamsSchema, params)
-      if (!result.success) throw notFound()
-      return result.output
-    },
-  },
-  validateSearch: (search) => {
-    const result = v.safeParse(EditSearchSchema, search)
-    return result.success ? result.output : {}
-  },
-  remountDeps: ({ params }) => params.studentId,
-  loader: async ({ context, params }) => {
-    const student = await context.queryClient
-      .query(
-        getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
-      )
-      .catch((error) => {
-        if (ResponseError.is(error) && error.status === 404) throw notFound()
-        throw error
-      })
-    if (!student) throw notFound()
-
-    const [groups] = await Promise.all([
-      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
-      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
-    ])
-    const isStudentAccessible = student.group_ids.some((groupId) =>
-      groups.some((group) => group.id === groupId),
-    )
-    if (!isStudentAccessible) throw notFound()
-
-    await context.queryClient
-      .query(
-        showStudentCredentialsStudentStudentIdCredentialsGetQueryOptions({
-          path: { student_id: params.studentId },
-        }),
-      )
-      .catch(() => undefined)
-  },
-  component: StudentEditPage,
-  errorComponent: RequestErrorComponent,
-})
-
-function StudentEditPage() {
+const StudentEditPage = () => {
   const { state, queries, mutations, functions } = useStudentEditPage()
 
   const t = useTranslate()
@@ -276,3 +231,48 @@ function StudentEditPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_teacher/student/$studentId/edit/')({
+  params: {
+    parse: (params) => {
+      const result = v.safeParse(EditParamsSchema, params)
+      if (!result.success) throw notFound()
+      return result.output
+    },
+  },
+  validateSearch: (search) => {
+    const result = v.safeParse(EditSearchSchema, search)
+    return result.success ? result.output : {}
+  },
+  remountDeps: ({ params }) => params.studentId,
+  loader: async ({ context, params }) => {
+    const student = await context.queryClient
+      .query(
+        getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
+      )
+      .catch((error) => {
+        if (ResponseError.is(error) && error.status === 404) throw notFound()
+        throw error
+      })
+    if (!student) throw notFound()
+
+    const [groups] = await Promise.all([
+      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
+      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+    ])
+    const isStudentAccessible = student.group_ids.some((groupId) =>
+      groups.some((group) => group.id === groupId),
+    )
+    if (!isStudentAccessible) throw notFound()
+
+    await context.queryClient
+      .query(
+        showStudentCredentialsStudentStudentIdCredentialsGetQueryOptions({
+          path: { student_id: params.studentId },
+        }),
+      )
+      .catch(() => undefined)
+  },
+  component: StudentEditPage,
+  errorComponent: RequestErrorComponent,
+})

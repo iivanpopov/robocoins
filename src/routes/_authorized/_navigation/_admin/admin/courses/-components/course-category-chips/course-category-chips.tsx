@@ -2,9 +2,10 @@ import { useTranslate } from '@kanjou/react'
 
 import type { CourseCategoryKey } from '#/api/types'
 import { ThemedChip } from '#/routes/-components'
+import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
 import { cn } from '#/utils/cn'
 
-import { COURSE_CATEGORIES, CourseCategoryFilter } from '../../-constants'
+import { COURSE_CATEGORIES } from '../../-constants'
 
 import styles from './course-category-chips.module.css'
 
@@ -17,14 +18,14 @@ export interface CourseCategoryChipsProps {
   className?: string
 }
 
-export function CourseCategoryChips({
+export const CourseCategoryChips = ({
   value,
   onSelect,
   counts,
   allCount = 0,
   showAll = false,
   className,
-}: CourseCategoryChipsProps) {
+}: CourseCategoryChipsProps) => {
   const t = useTranslate()
 
   return (
@@ -32,8 +33,8 @@ export function CourseCategoryChips({
       {showAll && (
         <ThemedChip
           icon={false}
-          selected={value === CourseCategoryFilter.All}
-          onClick={() => onSelect(CourseCategoryFilter.All)}
+          selected={value === ALL_COURSE_CATEGORIES}
+          onClick={() => onSelect(ALL_COURSE_CATEGORIES)}
         >
           {t('admin.courses.filter.all', { count: allCount })}
         </ThemedChip>

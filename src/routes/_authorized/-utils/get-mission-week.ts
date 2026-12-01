@@ -5,7 +5,7 @@ import { getStreakDays } from './get-streak-days'
 
 const DAY_DURATION = 86_400_000
 
-export function getMissionWeek(task?: DailyTaskResponse, streak?: StreakResponse) {
+export const getMissionWeek = (task?: DailyTaskResponse, streak?: StreakResponse) => {
   const taskDate = Date.parse(`${task?.date}T12:00:00Z`)
   const weekday = Number.isFinite(taskDate) ? (new Date(taskDate).getUTCDay() + 6) % 7 : undefined
   const completedDays = Array<boolean>(7).fill(false)

@@ -3,10 +3,10 @@ import { useTranslate } from '@kanjou/react'
 import { InlineError } from '../inline-error'
 import { PageLayout } from '../page-layout'
 
-export function RequestErrorComponent() {
+export const RequestErrorComponent = () => {
   const t = useTranslate()
 
-  function handleRetry() {
+  const handleRetry = () => {
     window.location.reload()
   }
 

@@ -7,16 +7,13 @@ import { PageLayout } from '#/routes/-components/page-layout'
 import { cn } from '#/utils/cn'
 
 import { RewardCategoryName, RewardFields } from '../-components'
+import { focusResultHeading } from '../../-utils'
 // import { RewardImagePicker } from '../-components'
 import { useCreateRewardPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/catalog/create/')({
-  component: CreateRewardPage,
-})
-
-function CreateRewardPage() {
+const CreateRewardPage = () => {
   const { state, mutations, functions } = useCreateRewardPage()
   // const { state, mutations, functions, features } = useCreateRewardPage()
 
@@ -68,13 +65,15 @@ function CreateRewardPage() {
       )}
 
       {state.createdReward && (
-        <section className={styles.success} role="status">
+        <section className={styles.success}>
           <span
             className={cn('i-ph:check-circle-bold', styles['success-icon'])}
             aria-hidden="true"
           />
           <PageLayout.Heading>
-            <PageLayout.Title>{t('admin.catalog.create.success.title')}</PageLayout.Title>
+            <PageLayout.Title ref={focusResultHeading} tabIndex={-1}>
+              {t('admin.catalog.create.success.title')}
+            </PageLayout.Title>
             <PageLayout.Description>
               {t('admin.catalog.create.success.description')}
             </PageLayout.Description>
@@ -162,3 +161,7 @@ function CreateRewardPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/catalog/create/')({
+  component: CreateRewardPage,
+})

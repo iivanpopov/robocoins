@@ -20,13 +20,13 @@ const WEEKDAYS = [
   'weekday.sunday',
 ] as const
 
-export function MissionWeek({
+export const MissionWeek = ({
   task,
   streak,
 }: {
   task?: DailyTaskResponse
   streak?: StreakResponse
-}) {
+}) => {
   const t = useTranslate()
 
   const week = getMissionWeek(task, streak)

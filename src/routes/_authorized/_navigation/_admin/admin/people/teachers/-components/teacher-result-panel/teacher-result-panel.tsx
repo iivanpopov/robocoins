@@ -17,13 +17,13 @@ export interface TeacherResultPanelProps {
   className?: string
 }
 
-export function TeacherResultPanel({
+export const TeacherResultPanel = ({
   title,
   description,
   details,
   children,
   className,
-}: TeacherResultPanelProps) {
+}: TeacherResultPanelProps) => {
   return (
     <section className={cn(styles.panel, className)}>
       <div role="status" className={styles.summary}>

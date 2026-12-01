@@ -7,7 +7,7 @@ import {
   systemPrefersReducedMotion,
 } from '#/utils/motion'
 
-export function useAnimationsDisabled(initialDisabled = false) {
+export const useAnimationsDisabled = (initialDisabled = false) => {
   return useSyncExternalStore(
     subscribeAnimationsDisabled,
     animationsDisabled,
@@ -15,7 +15,7 @@ export function useAnimationsDisabled(initialDisabled = false) {
   )
 }
 
-export function useMotionPreference(initialDisabled = false) {
+export const useMotionPreference = (initialDisabled = false) => {
   const disabled = useAnimationsDisabled(initialDisabled)
   const systemReducedMotion = useSyncExternalStore(
     subscribeSystemReducedMotion,

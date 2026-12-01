@@ -11,7 +11,7 @@ export interface AchievementShowcaseItemProps {
   className?: string
 }
 
-export function AchievementShowcaseItem(props: AchievementShowcaseItemProps) {
+export const AchievementShowcaseItem = (props: AchievementShowcaseItemProps) => {
   const t = useTranslate()
 
   return (

@@ -4,6 +4,7 @@ import * as v from 'valibot'
 
 import { Button, Field, FieldDescription, FieldLabel, IconButton, Loader } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
+import { ALL_COURSE_CATEGORIES } from '#/routes/-constants'
 
 import {
   CourseCategoryChips,
@@ -12,7 +13,6 @@ import {
   CourseRequestError,
   ResultPanel,
 } from '../../-components'
-import { CourseCategoryFilter } from '../../-constants'
 import { parseCourseIdParams } from '../../-utils'
 import { useCourseCategoryPage } from './-hooks'
 
@@ -22,6 +22,14 @@ const CourseCategorySearchSchema = v.object({
   from: v.optional(v.picklist(['categories'])),
 })
 
+const CourseCategoryRoute = () => {
+  const params = useParams({
+    from: '/_authorized/_navigation/_admin/admin/courses/$courseId/category/',
+  })
+
+  return <CourseCategoryPage key={params.courseId} />
+}
+
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/courses/$courseId/category/',
 )({
@@ -30,15 +38,7 @@ export const Route = createFileRoute(
   component: CourseCategoryRoute,
 })
 
-function CourseCategoryRoute() {
-  const params = useParams({
-    from: '/_authorized/_navigation/_admin/admin/courses/$courseId/category/',
-  })
-
-  return <CourseCategoryPage key={params.courseId} />
-}
-
-function CourseCategoryPage() {
+const CourseCategoryPage = () => {
   const { state, functions, features } = useCourseCategoryPage()
 
   const search = useSearch({
@@ -116,7 +116,7 @@ function CourseCategoryPage() {
             <CourseCategoryChips
               value={features.categoryField.value}
               onSelect={(category) => {
-                if (category === CourseCategoryFilter.All) return
+                if (category === ALL_COURSE_CATEGORIES) return
                 features.categoryField.handleChange(category)
               }}
             />

@@ -4,11 +4,7 @@ import { useResolvedPathname } from '#/routes/-hooks'
 
 import { AdminLearningNav, AdminPeopleNav } from './-components'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin')({
-  component: AdminLayout,
-})
-
-function AdminLayout() {
+const AdminLayout = () => {
   const pathname = useResolvedPathname()
   const isLearningSection =
     pathname === '/admin' ||
@@ -24,3 +20,7 @@ function AdminLayout() {
     </>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin')({
+  component: AdminLayout,
+})

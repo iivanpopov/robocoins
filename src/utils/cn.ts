@@ -12,7 +12,7 @@ type ClassValue =
   | boolean
   | undefined
 
-function resolve(value: ClassValue): string {
+const resolve = (value: ClassValue): string => {
   if (!value) return ''
   if (typeof value === 'string') return value
   if (typeof value === 'number' || typeof value === 'bigint') return String(value)
@@ -27,6 +27,6 @@ function resolve(value: ClassValue): string {
   return ''
 }
 
-export function cn(...inputs: ClassValue[]) {
+export const cn = (...inputs: ClassValue[]) => {
   return inputs.map(resolve).filter(Boolean).join(' ')
 }

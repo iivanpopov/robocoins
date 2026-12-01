@@ -9,7 +9,7 @@ export interface StudentGroup {
   studentsCount: number
 }
 
-export function combineCourseGroups(courses: CourseResponse[] | undefined) {
+export const combineCourseGroups = (courses: CourseResponse[] | undefined) => {
   if (!courses) return []
 
   return courses.flatMap((course) =>

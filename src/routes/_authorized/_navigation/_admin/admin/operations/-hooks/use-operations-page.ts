@@ -7,7 +7,11 @@ import { useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost } from '
 import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
-import type { BalanceChangeReasonsKey } from '#/api/types'
+import {
+  BalanceChangeType,
+  type BalanceChangeReasonsKey,
+  type BalanceChangeTypeKey,
+} from '#/api/types'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-actions'
 import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-hooks'
@@ -16,13 +20,13 @@ import {
   runWithTimeout,
 } from '#/routes/_authorized/_navigation/_admin/admin/-utils'
 
-import { OperationBatchKind, OperationDirection } from '../-constants'
+import { OperationBatchKind } from '../-constants'
 import type { OperationBatchSnapshot, PendingOperation, StudentOperationResult } from '../-types'
 import { getFinancialFailureOutcome } from '../-utils'
 
-export function useOperationsPage() {
+export const useOperationsPage = () => {
   const [query, setQuery] = useState('')
-  const [direction, setDirection] = useState<OperationDirection>(OperationDirection.Reward)
+  const [direction, setDirection] = useState<BalanceChangeTypeKey>(BalanceChangeType.Reward)
   const [selectedReasons, setSelectedReasons] = useState<BalanceChangeReasonsKey[]>([])
   const [selectedIds, setSelectedIds] = useState<number[]>([])
   const [pendingOperation, setPendingOperation] = useState<PendingOperation | null>(null)
@@ -52,11 +56,11 @@ export function useOperationsPage() {
     },
   })
 
-  function handleQueryChange(value: string) {
+  const handleQueryChange = (value: string) => {
     setQuery(value)
   }
 
-  function handleDirectionChange(nextDirection: OperationDirection) {
+  const handleDirectionChange = (nextDirection: BalanceChangeTypeKey) => {
     if (isRunningReference.current || isRunning) return
 
     setDirection(nextDirection)
@@ -64,7 +68,7 @@ export function useOperationsPage() {
     setPendingOperation(null)
   }
 
-  function handleReasonToggle(reason: BalanceChangeReasonsKey) {
+  const handleReasonToggle = (reason: BalanceChangeReasonsKey) => {
     if (isRunningReference.current || isRunning) return
 
     setSelectedReasons((currentReasons) => {
@@ -75,7 +79,7 @@ export function useOperationsPage() {
     })
   }
 
-  function handleStudentToggle(studentId: number, isSelected: boolean) {
+  const handleStudentToggle = (studentId: number, isSelected: boolean) => {
     if (isRunningReference.current || isRunning) return
 
     setSelectedIds((currentIds) => {
@@ -87,7 +91,7 @@ export function useOperationsPage() {
     })
   }
 
-  function handleSelectFiltered() {
+  const handleSelectFiltered = () => {
     if (isRunningReference.current || isRunning) return
 
     setSelectedIds((currentIds) => {
@@ -97,22 +101,22 @@ export function useOperationsPage() {
     })
   }
 
-  function handleClearSelection() {
+  const handleClearSelection = () => {
     if (isRunningReference.current || isRunning) return
     setSelectedIds([])
   }
 
-  function handleRetryStudents() {
+  const handleRetryStudents = () => {
     if (studentsQuery.isFetching) return
     void studentsQuery.refetch()
   }
 
-  function handleRetryReasons() {
+  const handleRetryReasons = () => {
     if (reasonsQuery.isFetching) return
     void reasonsQuery.refetch()
   }
 
-  function handleRequestSubmit() {
+  const handleRequestSubmit = () => {
     if (isRunningReference.current || isRunning || hasUnresolvedUnknown) return
 
     const studentIds = selectedStudents.map((student) => student.id)
@@ -126,7 +130,7 @@ export function useOperationsPage() {
     })
   }
 
-  function handleRequestRetry() {
+  const handleRequestRetry = () => {
     if (isRunningReference.current || isRunning || !batchSnapshot) return
 
     const studentIds = results
@@ -142,12 +146,12 @@ export function useOperationsPage() {
     })
   }
 
-  function handleConfirmOpenChange(open: boolean) {
+  const handleConfirmOpenChange = (open: boolean) => {
     if (open || isRunningReference.current || isRunning) return
     setPendingOperation(null)
   }
 
-  function handleConfirm() {
+  const handleConfirm = () => {
     if (
       !pendingOperation ||
       !pendingOperation.studentIds.length ||
@@ -165,7 +169,7 @@ export function useOperationsPage() {
     })
   }
 
-  async function handleCheckHistory(studentId: number) {
+  const handleCheckHistory = async (studentId: number) => {
     const result = results.find((currentResult) => currentResult.studentId === studentId)
     if (!result || result.historyCheck === 'checking' || result.historyCheck === 'checked') return
 
@@ -195,7 +199,7 @@ export function useOperationsPage() {
     }
   }
 
-  function handleAcknowledgeUnknownResults() {
+  const handleAcknowledgeUnknownResults = () => {
     setResults((currentResults) =>
       currentResults.map((result) => {
         if (result.status !== 'unknown' || result.historyCheck !== 'checked') return result
@@ -204,7 +208,7 @@ export function useOperationsPage() {
     )
   }
 
-  async function handleRefreshData() {
+  const handleRefreshData = async () => {
     if (isRefreshing) return
 
     setIsRefreshing(true)
@@ -224,15 +228,15 @@ export function useOperationsPage() {
     }
   }
 
-  function handleLogin() {
+  const handleLogin = () => {
     window.location.assign('/login')
   }
 
-  async function runBatch(
+  const runBatch = async (
     studentIds: number[],
     kind: PendingOperation['kind'],
     snapshot: OperationBatchSnapshot,
-  ) {
+  ) => {
     if (
       isRunningReference.current ||
       !studentIds.length ||
@@ -334,7 +338,7 @@ export function useOperationsPage() {
     }
   }
 
-  function updateResult(studentId: number, patch: Partial<StudentOperationResult>) {
+  const updateResult = (studentId: number, patch: Partial<StudentOperationResult>) => {
     setResults((currentResults) =>
       currentResults.map((result) =>
         result.studentId === studentId ? { ...result, ...patch } : result,
@@ -432,7 +436,7 @@ export function useOperationsPage() {
   }
 }
 
-function createPendingResult(studentId: number, studentName: string): StudentOperationResult {
+const createPendingResult = (studentId: number, studentName: string): StudentOperationResult => {
   return {
     studentId,
     studentName,

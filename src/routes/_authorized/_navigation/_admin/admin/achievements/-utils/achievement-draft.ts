@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { achievementType, type AchievementCreateRequest } from '#/api/types'
+import { AchievementType, type AchievementCreateRequest } from '#/api/types'
 import { getAchievementArtworkIcon } from '#/routes/_authorized/-components/achievements'
 
 import {
@@ -10,11 +10,11 @@ import {
 } from '../-schemas'
 import type { AchievementDraft, AchievementDraftErrors } from '../-types'
 
-export function createEmptyAchievementDraft(): AchievementDraft {
+export const createEmptyAchievementDraft = (): AchievementDraft => {
   return { name: '', description: '', requiredCoins: '' }
 }
 
-export function getAchievementDraftErrors(draft: AchievementDraft): AchievementDraftErrors {
+export const getAchievementDraftErrors = (draft: AchievementDraft): AchievementDraftErrors => {
   const errors: AchievementDraftErrors = {}
 
   const nameResult = v.safeParse(AchievementNameSchema, draft.name)
@@ -29,21 +29,21 @@ export function getAchievementDraftErrors(draft: AchievementDraft): AchievementD
   return errors
 }
 
-export function getAchievementDraftCoins(draft: AchievementDraft) {
+export const getAchievementDraftCoins = (draft: AchievementDraft) => {
   const result = v.safeParse(AchievementRequiredCoinsSchema, draft.requiredCoins)
   if (!result.success) return null
 
   return Number(result.output)
 }
 
-export function toCreateAchievementRequest(draft: AchievementDraft): AchievementCreateRequest {
+export const toCreateAchievementRequest = (draft: AchievementDraft): AchievementCreateRequest => {
   const requiredCoins = Number(draft.requiredCoins.trim())
 
   return {
     name: draft.name.trim(),
     description: draft.description.trim(),
     icon: getAchievementArtworkIcon(requiredCoins),
-    type: achievementType.badge,
+    type: AchievementType.Badge,
     required_coins: requiredCoins,
   }
 }

@@ -5,7 +5,7 @@ import { cn } from '#/utils/cn'
 
 import styles from './operations-links.module.css'
 
-export function OperationsLinks() {
+export const OperationsLinks = () => {
   const t = useTranslate()
 
   return (

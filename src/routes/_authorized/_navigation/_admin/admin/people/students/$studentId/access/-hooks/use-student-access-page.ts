@@ -12,7 +12,7 @@ import {
 import { getRequestErrorStatus } from '../../-utils'
 import { useCopyAccessCode } from '../../../-hooks'
 
-export function useStudentAccessPage() {
+export const useStudentAccessPage = () => {
   const navigate = useNavigate()
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/access/',
@@ -57,61 +57,61 @@ export function useStudentAccessPage() {
   const code = resetMutation.data?.access_code ?? credentialsQuery.data?.access_code ?? ''
   const clipboard = useCopyAccessCode(code)
 
-  function handleBack() {
+  const handleBack = () => {
     void navigate({
       to: '/admin/people/students/$studentId',
       params: { studentId },
     })
   }
 
-  function handleRetryStudent() {
+  const handleRetryStudent = () => {
     if (studentQuery.isFetching) return
     void studentQuery.refetch()
   }
 
-  function handleRetryCredentials() {
+  const handleRetryCredentials = () => {
     if (credentialsQuery.isFetching) return
     void credentialsQuery.refetch()
   }
 
-  function handleOpenResetDialog() {
+  const handleOpenResetDialog = () => {
     if (resetMutation.isPending || !credentialsQuery.data) return
     resetMutation.reset()
     setIsResetDialogOpen(true)
   }
 
-  function handleResetDialogOpenChange(isOpen: boolean) {
+  const handleResetDialogOpenChange = (isOpen: boolean) => {
     if (resetMutation.isPending) return
     setIsResetDialogOpen(isOpen)
   }
 
-  function handleConfirmReset() {
+  const handleConfirmReset = () => {
     if (resetMutation.isPending || !studentQuery.data) return
     setIsResetDialogOpen(false)
     resetMutation.mutate({ path: { student_id: studentId } })
   }
 
-  function handleRetryReset() {
+  const handleRetryReset = () => {
     if (resetMutation.isPending) return
     handleOpenResetDialog()
   }
 
-  function handleOpenRevokeDialog() {
+  const handleOpenRevokeDialog = () => {
     if (!studentQuery.data) return
     setIsRevokeDialogOpen(true)
   }
 
-  function handleRevokeDialogOpenChange(isOpen: boolean) {
+  const handleRevokeDialogOpenChange = (isOpen: boolean) => {
     setIsRevokeDialogOpen(isOpen)
   }
 
-  function handleConfirmRevoke() {
+  const handleConfirmRevoke = () => {
     if (!studentQuery.data) return
     setIsRevokeDialogOpen(false)
     setIsRevokedLocally(true)
   }
 
-  function handleResetRevokeResult() {
+  const handleResetRevokeResult = () => {
     setIsRevokedLocally(false)
   }
 

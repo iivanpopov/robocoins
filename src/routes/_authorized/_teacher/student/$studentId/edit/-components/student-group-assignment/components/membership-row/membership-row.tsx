@@ -12,7 +12,7 @@ interface MembershipRowProps {
   onRemove: (group: GroupCardData) => void
 }
 
-export function MembershipRow(props: MembershipRowProps) {
+export const MembershipRow = (props: MembershipRowProps) => {
   const t = useTranslate()
 
   return (

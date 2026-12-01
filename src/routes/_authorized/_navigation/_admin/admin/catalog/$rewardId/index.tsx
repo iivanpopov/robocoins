@@ -17,6 +17,12 @@ import { useRewardDetailPage } from './-hooks'
 
 import styles from './index.module.css'
 
+const RewardDetailPage = () => {
+  const params = Route.useParams()
+
+  return <RewardDetailContent key={params.rewardId} />
+}
+
 export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/catalog/$rewardId/')({
   params: {
     parse: (params) => {
@@ -28,13 +34,7 @@ export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/cata
   component: RewardDetailPage,
 })
 
-function RewardDetailPage() {
-  const params = Route.useParams()
-
-  return <RewardDetailContent key={params.rewardId} />
-}
-
-function RewardDetailContent() {
+const RewardDetailContent = () => {
   const { state, functions } = useRewardDetailPage()
 
   const t = useTranslate()

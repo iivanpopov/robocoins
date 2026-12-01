@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { courseCategory } from '#/api/types'
+import { CourseCategory } from '#/api/types'
 
 import { CATEGORY_NAME_MAX_LENGTH, COURSE_NAME_MAX_LENGTH } from '../-constants'
 
@@ -22,7 +22,7 @@ export const CourseNameSchema = v.pipe(
 )
 
 export const CategoryKeyParamsSchema = v.object({
-  category: v.enum(courseCategory),
+  category: v.enum(CourseCategory),
 })
 
 export const CategoryNameSchema = v.pipe(
@@ -34,7 +34,7 @@ export const CategoryNameSchema = v.pipe(
 
 export const CreateCourseStateSchema = v.object({
   name: CourseNameSchema,
-  category: v.enum(courseCategory),
+  category: v.enum(CourseCategory),
 })
 
 export const RenameCourseStateSchema = v.object({
@@ -42,7 +42,7 @@ export const RenameCourseStateSchema = v.object({
 })
 
 export const ChangeCourseCategoryStateSchema = v.object({
-  category: v.enum(courseCategory),
+  category: v.enum(CourseCategory),
 })
 
 export const DeleteCourseStateSchema = v.object({

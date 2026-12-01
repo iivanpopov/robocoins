@@ -11,11 +11,7 @@ import { useCourseCategoriesPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/courses/categories/')({
-  component: CourseCategoriesPage,
-})
-
-function CourseCategoriesPage() {
+const CourseCategoriesPage = () => {
   const { state, functions } = useCourseCategoriesPage()
 
   const t = useTranslate()
@@ -122,3 +118,7 @@ function CourseCategoriesPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/courses/categories/')({
+  component: CourseCategoriesPage,
+})

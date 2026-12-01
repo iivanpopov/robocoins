@@ -12,7 +12,7 @@ export interface UserCardRootProps extends useRender.ComponentProps<'div'> {
   selected?: boolean
 }
 
-function Root({ selected, className, render, ...props }: UserCardRootProps) {
+const Root = ({ selected, className, render, ...props }: UserCardRootProps) => {
   return useRender({
     defaultTagName: 'div',
     render,
@@ -20,13 +20,13 @@ function Root({ selected, className, render, ...props }: UserCardRootProps) {
   })
 }
 
-function Avatar({ size = 'lg', ...props }: UserAvatarProps) {
+const Avatar = ({ size = 'lg', ...props }: UserAvatarProps) => {
   return <UserAvatar {...props} size={size} />
 }
 
 export interface UserCardContentProps extends useRender.ComponentProps<'span'> {}
 
-function Content({ className, render, ...props }: UserCardContentProps) {
+const Content = ({ className, render, ...props }: UserCardContentProps) => {
   return useRender({
     defaultTagName: 'span',
     render,
@@ -34,15 +34,15 @@ function Content({ className, render, ...props }: UserCardContentProps) {
   })
 }
 
-function Name({ className, ...props }: ComponentProps<'span'>) {
+const Name = ({ className, ...props }: ComponentProps<'span'>) => {
   return <span {...props} className={cn(styles.name, className)} />
 }
 
-function Description({ className, ...props }: ComponentProps<'span'>) {
+const Description = ({ className, ...props }: ComponentProps<'span'>) => {
   return <span {...props} className={cn(styles.description, className)} />
 }
 
-function Meta({ className, ...props }: ComponentProps<'span'>) {
+const Meta = ({ className, ...props }: ComponentProps<'span'>) => {
   return <span {...props} className={cn(styles.meta, className)} />
 }
 
@@ -50,7 +50,7 @@ export interface UserCardBalanceProps extends ComponentProps<'span'> {
   value: number
 }
 
-function Balance({ value, className, ...props }: UserCardBalanceProps) {
+const Balance = ({ value, className, ...props }: UserCardBalanceProps) => {
   const t = useTranslate()
 
   return (
@@ -65,7 +65,7 @@ function Balance({ value, className, ...props }: UserCardBalanceProps) {
   )
 }
 
-function Indicator({ className, ...props }: ComponentProps<'span'>) {
+const Indicator = ({ className, ...props }: ComponentProps<'span'>) => {
   return (
     <span
       {...props}

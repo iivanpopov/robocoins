@@ -71,14 +71,7 @@ const ACCESS_ACTIONS = [
   },
 ] as const
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/access/',
-)({
-  params: { parse: (params) => parseTeacherIdParams(params) },
-  component: TeacherAccessRoute,
-})
-
-function TeacherAccessRoute() {
+const TeacherAccessRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/teachers/$userId/access/',
   })
@@ -86,7 +79,14 @@ function TeacherAccessRoute() {
   return <TeacherAccessPage key={params.userId} />
 }
 
-function TeacherAccessPage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/access/',
+)({
+  params: { parse: (params) => parseTeacherIdParams(params) },
+  component: TeacherAccessRoute,
+})
+
+const TeacherAccessPage = () => {
   const { state, functions } = useTeacherAccessPage()
 
   const t = useTranslate()

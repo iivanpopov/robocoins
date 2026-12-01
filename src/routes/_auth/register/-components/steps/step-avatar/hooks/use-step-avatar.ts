@@ -8,7 +8,7 @@ import { RegisterStep } from '#/routes/_auth/register/-constants'
 
 import { useRegisterDraft } from '../../../register-provider'
 
-export function useStepAvatar() {
+export const useStepAvatar = () => {
   const register = useRegisterDraft()
 
   const navigate = useNavigate({ from: '/register' })

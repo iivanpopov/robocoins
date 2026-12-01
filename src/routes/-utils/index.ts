@@ -1,3 +1,4 @@
+export * from './avatar-ring'
 export * from './compare-transactions'
 export * from './format-signed-amount'
 export * from './get-image-url'

@@ -15,11 +15,11 @@ export interface StudentOperationResultRowProps {
   onCheckHistory: (studentId: number) => void
 }
 
-export function StudentOperationResultRow({
+export const StudentOperationResultRow = ({
   result,
   isRunning,
   onCheckHistory,
-}: StudentOperationResultRowProps) {
+}: StudentOperationResultRowProps) => {
   const t = useTranslate()
 
   return (

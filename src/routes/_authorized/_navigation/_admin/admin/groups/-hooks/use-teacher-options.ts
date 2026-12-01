@@ -3,7 +3,7 @@ import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import type { TeacherOption } from '../-types'
 
-export function useTeacherOptions() {
+export const useTeacherOptions = () => {
   const usersQuery = useGetUsersUsersGet()
 
   const options = (usersQuery.data ?? [])

@@ -10,11 +10,11 @@ export interface OwnPlaceProps {
   neededCoins: number | null
 }
 
-function CoinIcon() {
+const CoinIcon = () => {
   return <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.coin)} />
 }
 
-export function OwnPlace(props: OwnPlaceProps) {
+export const OwnPlace = (props: OwnPlaceProps) => {
   const t = useTranslate()
 
   return (

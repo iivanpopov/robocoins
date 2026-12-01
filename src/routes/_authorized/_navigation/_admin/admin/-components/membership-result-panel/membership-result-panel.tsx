@@ -23,7 +23,7 @@ export interface MembershipResultPanelProps {
   onLogin: () => void
 }
 
-export function MembershipResultPanel(props: MembershipResultPanelProps) {
+export const MembershipResultPanel = (props: MembershipResultPanelProps) => {
   const t = useTranslate()
 
   const hasFailures = props.results.some(
@@ -64,7 +64,7 @@ export function MembershipResultPanel(props: MembershipResultPanelProps) {
     })
   }
 
-  function getAdditionLabel(status: MembershipAdditionStatus) {
+  const getAdditionLabel = (status: MembershipAdditionStatus) => {
     if (status === 'pending') return t('admin.membership.addition.pending')
     if (status === 'added') return t('admin.membership.addition.added')
     if (status === 'skipped') return t('admin.membership.addition.skipped')
@@ -73,7 +73,7 @@ export function MembershipResultPanel(props: MembershipResultPanelProps) {
     return t('admin.membership.status.not-required')
   }
 
-  function getRemovalLabel(status: MembershipRemovalStatus) {
+  const getRemovalLabel = (status: MembershipRemovalStatus) => {
     if (status === 'pending') return t('admin.membership.removal.pending')
     if (status === 'waiting') return t('admin.membership.removal.waiting')
     if (status === 'removed') return t('admin.membership.removal.removed')

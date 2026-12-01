@@ -26,7 +26,7 @@ export interface CancelTransactionDialogProps {
   onConfirm: () => void
 }
 
-export function CancelTransactionDialog(props: CancelTransactionDialogProps) {
+export const CancelTransactionDialog = (props: CancelTransactionDialogProps) => {
   const t = useTranslate()
 
   return (
@@ -43,11 +43,15 @@ export function CancelTransactionDialog(props: CancelTransactionDialogProps) {
           )}
         </AlertDialogHeader>
 
-        {props.errorKind === 'session' && <p className={styles.error}>{t('error.session')}</p>}
-        {props.errorKind === 'forbidden' && <p className={styles.error}>{t('error.forbidden')}</p>}
-        {props.errorKind === 'other' && (
-          <p className={styles.error}>{t('admin.balance.cancel.error')}</p>
-        )}
+        <div role="alert">
+          {props.errorKind === 'session' && <p className={styles.error}>{t('error.session')}</p>}
+          {props.errorKind === 'forbidden' && (
+            <p className={styles.error}>{t('error.forbidden')}</p>
+          )}
+          {props.errorKind === 'other' && (
+            <p className={styles.error}>{t('admin.balance.cancel.error')}</p>
+          )}
+        </div>
 
         <AlertDialogFooter>
           <AlertDialogCancel disabled={props.isPending}>{t('action.cancel')}</AlertDialogCancel>

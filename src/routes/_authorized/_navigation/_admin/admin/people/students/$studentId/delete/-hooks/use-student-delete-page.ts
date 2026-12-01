@@ -9,7 +9,7 @@ import { useField } from '#/hooks/use-field'
 import { DeleteStudentStateSchema } from '../../-schemas'
 import { getRequestErrorStatus } from '../../-utils'
 
-export function useStudentDeletePage() {
+export const useStudentDeletePage = () => {
   const navigate = useNavigate()
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/delete/',
@@ -25,13 +25,13 @@ export function useStudentDeletePage() {
   })
 
   const confirmationField = useField('', {
-    customValidate: (value) => {
-      const result = v.safeParse(DeleteStudentStateSchema.entries.confirmation, value)
-      if (!result.success) return 'invalid'
-      if (!studentQuery.data) return 'unavailable'
-      if (result.output !== studentQuery.data.name) return 'mismatch'
-      return undefined
-    },
+    schema: v.pipe(
+      v.string('invalid'),
+      v.trim(),
+      v.check((value) => v.is(DeleteStudentStateSchema.entries.confirmation, value), 'invalid'),
+      v.check(() => !!studentQuery.data, 'unavailable'),
+      v.check((value) => value === studentQuery.data?.name, 'mismatch'),
+    ),
     onSubmit: (value) => {
       if (!studentQuery.data || isDeletedLocally) return
       if (value.trim() !== studentQuery.data.name) return
@@ -39,34 +39,34 @@ export function useStudentDeletePage() {
     },
   })
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!studentQuery.data || isDeletedLocally) return
     void confirmationField.handleSubmit()
   }
 
-  function handleDialogOpenChange(isOpen: boolean) {
+  const handleDialogOpenChange = (isOpen: boolean) => {
     if (isDeletedLocally) return
     setIsDialogOpen(isOpen)
   }
 
-  function handleConfirmDelete() {
+  const handleConfirmDelete = () => {
     if (!studentQuery.data || isDeletedLocally) return
     setIsDialogOpen(false)
     setIsDeletedLocally(true)
   }
 
-  function handleResetResult() {
+  const handleResetResult = () => {
     confirmationField.reset()
     setIsDeletedLocally(false)
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (studentQuery.isFetching) return
     void studentQuery.refetch()
   }
 
-  function handleBack() {
+  const handleBack = () => {
     void navigate({
       to: '/admin/people/students/$studentId',
       params: { studentId },

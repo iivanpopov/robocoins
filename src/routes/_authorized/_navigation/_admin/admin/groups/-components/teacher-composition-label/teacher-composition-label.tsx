@@ -5,10 +5,10 @@ export interface TeacherCompositionLabelProps {
   teacherNames: Array<string | null>
 }
 
-export function TeacherCompositionLabel({
+export const TeacherCompositionLabel = ({
   teacherIds,
   teacherNames,
-}: TeacherCompositionLabelProps) {
+}: TeacherCompositionLabelProps) => {
   const t = useTranslate()
 
   if (!teacherIds.length) return <>{t('admin.groups.teachers.no-teachers')}</>

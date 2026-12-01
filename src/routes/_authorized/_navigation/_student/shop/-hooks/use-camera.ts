@@ -6,7 +6,7 @@ import { getCameraProgress } from '../-utils'
 
 type Camera = { x: number; y: number; zoom: number }
 
-export function useCamera(cameraRef: React.RefObject<Camera>, onChange: () => void) {
+export const useCamera = (cameraRef: React.RefObject<Camera>, onChange: () => void) => {
   const frameRef = useRef<number | null>(null)
 
   useEffect(
@@ -16,7 +16,7 @@ export function useCamera(cameraRef: React.RefObject<Camera>, onChange: () => vo
     [],
   )
 
-  function handleAnimate(target: Camera, duration: number, onComplete?: () => void) {
+  const handleAnimate = (target: Camera, duration: number, onComplete?: () => void) => {
     if (frameRef.current !== null) cancelAnimationFrame(frameRef.current)
     frameRef.current = null
     if (prefersReducedMotion() || duration <= 0) {
@@ -27,7 +27,7 @@ export function useCamera(cameraRef: React.RefObject<Camera>, onChange: () => vo
     }
     const origin = { ...cameraRef.current }
     const startedAt = performance.now()
-    function handleFrame(now: number) {
+    const handleFrame = (now: number) => {
       const progress = Math.min(1, (now - startedAt) / duration)
       const eased = getCameraProgress(progress)
       cameraRef.current = {

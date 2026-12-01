@@ -26,12 +26,7 @@ import { useSettingsPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/settings/')({
-  validateSearch: validateGoogleSettingsSearch,
-  component: SettingsPage,
-})
-
-function SettingsPage() {
+const SettingsPage = () => {
   const { state, queries, mutations, functions } = useSettingsPage()
 
   const t = useTranslate()
@@ -138,3 +133,8 @@ function SettingsPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/settings/')({
+  validateSearch: validateGoogleSettingsSearch,
+  component: SettingsPage,
+})

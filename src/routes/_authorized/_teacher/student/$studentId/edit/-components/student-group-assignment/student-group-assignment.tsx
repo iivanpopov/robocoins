@@ -37,7 +37,7 @@ const CONFIRM_LABELS = {
   remove: 'student.edit.groups.remove-confirm-action',
 } as const
 
-export function StudentGroupAssignment(props: StudentGroupAssignmentProps) {
+export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
   const assignment = useStudentGroupAssignment(props)
   const t = useTranslate()
 

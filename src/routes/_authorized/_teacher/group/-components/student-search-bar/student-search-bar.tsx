@@ -24,20 +24,26 @@ export interface StudentSearchBarProps {
 }
 
 const SORT_ORDERS = Object.values(StudentSortOrder)
+const SORT_TRANSLATION_KEYS = {
+  NameAsc: 'sort.name-asc',
+  NameDesc: 'sort.name-desc',
+  BalanceDesc: 'sort.balance-desc',
+  BalanceAsc: 'sort.balance-asc',
+} as const satisfies Record<StudentSortOrder, string>
 
-export function StudentSearchBar({
+export const StudentSearchBar = ({
   searchQuery,
   onSearchChange,
   sortOrder,
   onSortChange,
-}: StudentSearchBarProps) {
+}: StudentSearchBarProps) => {
   const t = useTranslate()
 
-  function handleInputChange(event: ChangeEvent<HTMLInputElement>) {
+  const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     onSearchChange(event.target.value)
   }
 
-  function handleClearSearch() {
+  const handleClearSearch = () => {
     onSearchChange('')
   }
 
@@ -81,7 +87,7 @@ export function StudentSearchBar({
                 data-active={isActive || undefined}
                 onClick={() => onSortChange(order)}
               >
-                <span>{t(`sort.${order}`)}</span>
+                <span>{t(SORT_TRANSLATION_KEYS[order])}</span>
                 {isActive && <span className={cn('i-ph:check-bold', styles['check-icon'])} />}
               </PopoverClose>
             )

@@ -24,7 +24,7 @@ export interface ReasonIconProps {
   reason?: string | null
 }
 
-export function ReasonIcon(props: ReasonIconProps) {
+export const ReasonIcon = (props: ReasonIconProps) => {
   return (
     <span aria-hidden="true" className={cn(REASON_ICONS[props.reason ?? ''] ?? FALLBACK_ICON)} />
   )

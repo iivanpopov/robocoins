@@ -3,11 +3,11 @@
 * Do not edit manually.
 */
 
-export const taskType = {
-  multiple_choice: 'multiple_choice',
-  true_false: 'true_false',
-  text: 'text',
-  picture: 'picture',
+export const TaskType = {
+  MultipleChoice: 'multiple_choice',
+  TrueFalse: 'true_false',
+  Text: 'text',
+  Picture: 'picture',
 } as const;
 
-export type TaskTypeKey = (typeof taskType)[keyof typeof taskType];
+export type TaskTypeKey = (typeof TaskType)[keyof typeof TaskType];

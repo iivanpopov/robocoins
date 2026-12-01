@@ -18,7 +18,7 @@ export interface PageLayoutHeaderProps extends ComponentProps<'header'> {
   size?: 'default' | 'compact'
 }
 
-function Root(props: PageLayoutRootProps) {
+const Root = (props: PageLayoutRootProps) => {
   const elementProps = { ...props }
   delete elementProps.bottomSpace
   delete elementProps.variant
@@ -35,13 +35,13 @@ function Root(props: PageLayoutRootProps) {
   })
 }
 
-function Header({
+const Header = ({
   align = 'start',
   centered,
   size = 'default',
   className,
   ...props
-}: PageLayoutHeaderProps) {
+}: PageLayoutHeaderProps) => {
   return (
     <header
       className={cn(styles.header, centered && styles.centered, className)}
@@ -52,19 +52,19 @@ function Header({
   )
 }
 
-function Heading({ className, ...props }: ComponentProps<'div'>) {
+const Heading = ({ className, ...props }: ComponentProps<'div'>) => {
   return <div className={cn(styles.heading, className)} {...props} />
 }
 
-function Title(props: ComponentProps<'h1'>) {
+const Title = (props: ComponentProps<'h1'>) => {
   return <h1 {...props} className={cn(styles.title, props.className)} />
 }
 
-function Description({ className, ...props }: ComponentProps<'p'>) {
+const Description = ({ className, ...props }: ComponentProps<'p'>) => {
   return <p className={cn(styles.description, className)} {...props} />
 }
 
-function Actions({ className, ...props }: ComponentProps<'div'>) {
+const Actions = ({ className, ...props }: ComponentProps<'div'>) => {
   return <div className={cn(styles.actions, className)} {...props} />
 }
 

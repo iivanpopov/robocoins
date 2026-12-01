@@ -18,7 +18,7 @@ import { cn } from '#/utils/cn'
 import recencyStyles from '../reward-recency.module.css'
 import styles from './rewards-guide.module.css'
 
-export function RewardsGuide() {
+export const RewardsGuide = () => {
   const t = useTranslate()
 
   return (

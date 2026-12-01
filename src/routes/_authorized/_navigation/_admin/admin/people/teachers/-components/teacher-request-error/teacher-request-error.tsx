@@ -15,13 +15,13 @@ export interface TeacherRequestErrorProps {
   className?: string
 }
 
-export function TeacherRequestError({
+export const TeacherRequestError = ({
   status,
   message,
   onRetry,
   isRetrying,
   className,
-}: TeacherRequestErrorProps) {
+}: TeacherRequestErrorProps) => {
   const t = useTranslate()
 
   return (

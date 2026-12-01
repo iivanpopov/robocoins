@@ -4,25 +4,25 @@ import { useState } from 'react'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { useGetTeacherGroupsTeacherGroupsGet } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import { useCurrentTime } from '#/hooks'
+import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
 import { parseGroupSchedule } from '#/routes/-utils'
 
-import { GroupFilter } from '../-constants'
 import { isGroupScheduleActive } from '../-utils'
 
-export function useGroupPage() {
+export const useGroupPage = () => {
   const loaderData = useLoaderData({ from: '/_authorized/_navigation/_teacher/group/' })
 
-  const [selectedTheme, setSelectedTheme] = useState<GroupFilter>(GroupFilter.All)
+  const [selectedTheme, setSelectedTheme] = useState<CourseCategoryFilter>(ALL_COURSE_CATEGORIES)
   const now = useCurrentTime(loaderData.now)
 
   const coursesQuery = useGetCoursesCourseGet()
   const teacherGroupsQuery = useGetTeacherGroupsTeacherGroupsGet()
 
-  function handleThemeSelect(theme: GroupFilter) {
+  const handleThemeSelect = (theme: CourseCategoryFilter) => {
     setSelectedTheme(theme)
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (coursesQuery.isError && !coursesQuery.isFetching) void coursesQuery.refetch()
     if (teacherGroupsQuery.isError && !teacherGroupsQuery.isFetching)
       void teacherGroupsQuery.refetch()
@@ -47,7 +47,7 @@ export function useGroupPage() {
   const categories = [...new Set(groups.map((group) => group.category))]
   const filteredGroups = groups
     .filter((group) => {
-      if (selectedTheme === GroupFilter.All) return true
+      if (selectedTheme === ALL_COURSE_CATEGORIES) return true
       return group.category === selectedTheme
     })
     .toSorted((first, second) => Number(second.isActive) - Number(first.isActive))

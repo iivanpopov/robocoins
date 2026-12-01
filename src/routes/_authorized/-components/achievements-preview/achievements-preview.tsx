@@ -21,7 +21,7 @@ export interface AchievementsPreviewContentProps {
   limit?: number
 }
 
-function Root(props: AchievementsPreviewRootProps) {
+const Root = (props: AchievementsPreviewRootProps) => {
   const elementProps = { ...props }
   delete elementProps.variant
   delete elementProps.render
@@ -36,15 +36,15 @@ function Root(props: AchievementsPreviewRootProps) {
   })
 }
 
-function Header(props: ComponentProps<'div'>) {
+const Header = (props: ComponentProps<'div'>) => {
   return <div {...props} className={cn(styles.heading, props.className)} />
 }
 
-function Title(props: ComponentProps<'h2'>) {
+const Title = (props: ComponentProps<'h2'>) => {
   return <h2 {...props} className={cn(styles.title, props.className)} />
 }
 
-function AllLink() {
+const AllLink = () => {
   const t = useTranslate()
 
   return (
@@ -60,7 +60,7 @@ function AllLink() {
   )
 }
 
-function Content(props: AchievementsPreviewContentProps & { layout: 'preview' | 'collection' }) {
+const Content = (props: AchievementsPreviewContentProps & { layout: 'preview' | 'collection' }) => {
   const t = useTranslate()
 
   const achievementsQuery = useGetStudentAchievementProgressStudentStudentIdAchievementsGet(
@@ -68,7 +68,7 @@ function Content(props: AchievementsPreviewContentProps & { layout: 'preview' | 
     { query: { retry: false } },
   )
 
-  function handleRetry() {
+  const handleRetry = () => {
     void achievementsQuery.refetch()
   }
 
@@ -135,11 +135,11 @@ function Content(props: AchievementsPreviewContentProps & { layout: 'preview' | 
   )
 }
 
-function Preview(props: AchievementsPreviewContentProps) {
+const Preview = (props: AchievementsPreviewContentProps) => {
   return <Content studentId={props.studentId} limit={props.limit} layout="preview" />
 }
 
-function Collection(props: Pick<AchievementsPreviewContentProps, 'studentId'>) {
+const Collection = (props: Pick<AchievementsPreviewContentProps, 'studentId'>) => {
   return <Content studentId={props.studentId} layout="collection" />
 }
 

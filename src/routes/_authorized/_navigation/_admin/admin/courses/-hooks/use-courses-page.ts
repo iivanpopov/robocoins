@@ -1,26 +1,26 @@
 import { useState } from 'react'
 
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
+import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
 
-import { CourseCategoryFilter } from '../-constants'
 import type { CourseErrorKey } from '../-types'
 import { countCoursesByCategory, filterCourses, getCourseErrorKey } from '../-utils'
 
-export function useCoursesPage() {
+export const useCoursesPage = () => {
   const [query, setQuery] = useState('')
-  const [category, setCategory] = useState<CourseCategoryFilter>(CourseCategoryFilter.All)
+  const [category, setCategory] = useState<CourseCategoryFilter>(ALL_COURSE_CATEGORIES)
 
   const coursesQuery = useGetCoursesCourseGet()
 
-  function handleQueryChange(value: string) {
+  const handleQueryChange = (value: string) => {
     setQuery(value)
   }
 
-  function handleCategorySelect(nextCategory: CourseCategoryFilter) {
+  const handleCategorySelect = (nextCategory: CourseCategoryFilter) => {
     setCategory(nextCategory)
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (coursesQuery.isFetching) return
     void coursesQuery.refetch()
   }

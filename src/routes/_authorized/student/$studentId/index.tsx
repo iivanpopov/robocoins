@@ -48,46 +48,7 @@ const ProfileSearchSchema = v.object({
   fromGroupId: v.optional(v.pipe(v.number(), v.safeInteger(), v.minValue(1))),
 })
 
-export const Route = createFileRoute('/_authorized/student/$studentId/')({
-  params: {
-    parse: (params) => {
-      const result = v.safeParse(StudentParamsSchema, params)
-      if (!result.success) throw notFound()
-      return result.output
-    },
-  },
-  validateSearch: (search) => {
-    const result = v.safeParse(ProfileSearchSchema, search)
-    return result.success ? result.output : {}
-  },
-  loader: async ({ context, params }) => {
-    const user = context.user
-
-    const student = await context.queryClient
-      .query(
-        getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
-      )
-      .catch((error) => {
-        if (ResponseError.is(error) && error.status === 404) throw notFound()
-        throw error
-      })
-    if (!student) throw notFound()
-    if (user?.role === 'student') return student
-
-    const [groups] = await Promise.all([
-      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
-      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
-    ])
-    const isStudentAccessible = student.group_ids.some((groupId) =>
-      groups.some((group) => group.id === groupId),
-    )
-    if (!isStudentAccessible) throw notFound()
-  },
-  component: StudentProfilePage,
-  errorComponent: RequestErrorComponent,
-})
-
-function StudentProfilePage() {
+const StudentProfilePage = () => {
   const { state, queries, functions } = useStudentProfilePage()
 
   const t = useTranslate()
@@ -252,3 +213,42 @@ function StudentProfilePage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/student/$studentId/')({
+  params: {
+    parse: (params) => {
+      const result = v.safeParse(StudentParamsSchema, params)
+      if (!result.success) throw notFound()
+      return result.output
+    },
+  },
+  validateSearch: (search) => {
+    const result = v.safeParse(ProfileSearchSchema, search)
+    return result.success ? result.output : {}
+  },
+  loader: async ({ context, params }) => {
+    const user = context.user
+
+    const student = await context.queryClient
+      .query(
+        getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
+      )
+      .catch((error) => {
+        if (ResponseError.is(error) && error.status === 404) throw notFound()
+        throw error
+      })
+    if (!student) throw notFound()
+    if (user?.role === 'student') return student
+
+    const [groups] = await Promise.all([
+      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
+      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+    ])
+    const isStudentAccessible = student.group_ids.some((groupId) =>
+      groups.some((group) => group.id === groupId),
+    )
+    if (!isStudentAccessible) throw notFound()
+  },
+  component: StudentProfilePage,
+  errorComponent: RequestErrorComponent,
+})

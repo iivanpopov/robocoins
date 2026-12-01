@@ -18,12 +18,12 @@ interface UseGoalProgressValue {
   isAnimating: boolean
 }
 
-export function useGoalProgress(
+export const useGoalProgress = (
   studentId: number,
   data: RewardProgressResponse | undefined,
   savedSnapshot: GoalProgressSnapshot | null,
   isGoalResolved: boolean,
-): UseGoalProgressValue {
+): UseGoalProgressValue => {
   const snapshot = getGoalProgressSnapshot(data)
   const key = `${studentId}:${JSON.stringify(snapshot)}`
   const currentProgress = snapshot?.progress ?? 0
@@ -54,7 +54,7 @@ export function useGoalProgress(
 
     animationKeyReference.current = key
 
-    function handleFrame(now: number) {
+    const handleFrame = (now: number) => {
       startedAt ??= now
       const linear = Math.min(1, (now - startedAt) / ANIMATION_DURATION_IN_MS)
       const eased = 1 - (1 - linear) ** 3

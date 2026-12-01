@@ -20,7 +20,7 @@ export interface StudentHeaderProps {
   onOpenProfile: () => void
 }
 
-export function StudentHeader(props: StudentHeaderProps) {
+export const StudentHeader = (props: StudentHeaderProps) => {
   const t = useTranslate()
 
   return (

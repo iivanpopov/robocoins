@@ -27,14 +27,7 @@ import { useStudentDeletePage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/delete/',
-)({
-  params: { parse: (params) => parseStudentIdParams(params) },
-  component: StudentDeleteRoute,
-})
-
-function StudentDeleteRoute() {
+const StudentDeleteRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/delete/',
   })
@@ -42,7 +35,14 @@ function StudentDeleteRoute() {
   return <StudentDeletePage key={params.studentId} />
 }
 
-function StudentDeletePage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/students/$studentId/delete/',
+)({
+  params: { parse: (params) => parseStudentIdParams(params) },
+  component: StudentDeleteRoute,
+})
+
+const StudentDeletePage = () => {
   const { state, functions, features } = useStudentDeletePage()
 
   const t = useTranslate()
@@ -112,11 +112,16 @@ function StudentDeletePage() {
                   autoComplete="off"
                   placeholder={t('field.student-nickname.placeholder')}
                   aria-invalid={!!features.confirmationField.error}
+                  aria-describedby={
+                    features.confirmationField.error ? 'student-delete-error' : undefined
+                  }
                   onChange={(event) => features.confirmationField.handleChange(event.target.value)}
                   onBlur={features.confirmationField.handleBlur}
                 />
                 {!!features.confirmationField.error && (
-                  <FieldError>{t('students.delete.confirmation-error')}</FieldError>
+                  <FieldError id="student-delete-error">
+                    {t('students.delete.confirmation-error')}
+                  </FieldError>
                 )}
               </Field>
 

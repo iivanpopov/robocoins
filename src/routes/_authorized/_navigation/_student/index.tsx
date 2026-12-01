@@ -33,10 +33,67 @@ import { getSavedGoalProgressSnapshot, getStudentRewardCategoriesQueryOptions } 
 
 import styles from './index.module.css'
 
-function getSavedLastLogOn() {
+const getSavedLastLogOn = () => {
   const saved = readExpiringStorage(LAST_LOG_ON_STORAGE_KEY)
   if (typeof saved === 'number' && Number.isFinite(saved) && saved > 0) return saved
   return null
+}
+
+const StudentPage = () => {
+  const { state, queries, functions } = useStudentPage()
+  const t = useTranslate()
+
+  return (
+    <PageLayout.Root variant="comfortable" render={<main />} className={styles.page}>
+      <StudentHeader
+        name={state.profile.name}
+        avatar={state.avatar}
+        avatarRing={state.avatarRing}
+        balance={state.profile.balance}
+        streakDays={state.streakDays}
+        hasStreak={state.hasStreak}
+        isStreakInactive={state.isStreakInactive}
+        hasNewReward={state.hasNewReward}
+        greetingVariant={state.greetingVariant}
+        captionVariant={state.captionVariant}
+        onOpenProfile={functions.handleOpenProfile}
+      />
+      {state.isGoalPending && <Loader grow role="status" aria-label={t('profile.goal.loading')} />}
+      {state.isGoalError && (
+        <InlineError onRetry={functions.handleRetryGoal} isRetrying={state.isGoalFetching}>
+          {t('group.error')}
+        </InlineError>
+      )}
+      {!state.isGoalPending && !state.isGoalError && (
+        <GoalCard
+          goal={state.goal}
+          balance={state.profile.balance}
+          remainingBalance={state.remainingBalance}
+          progressPercent={state.goalProgressDisplay}
+          isCompleted={state.goalCompleted}
+          onOpenShop={functions.handleChangeGoal}
+        />
+      )}
+      <DailyMission studentId={state.profile.id} />
+      <AchievementsPreview.Root>
+        <AchievementsPreview.Header>
+          <AchievementsPreview.Title>{t('achievements.preview.title')}</AchievementsPreview.Title>
+          <AchievementsPreview.AllLink />
+        </AchievementsPreview.Header>
+        <AchievementsPreview.Preview studentId={state.profile.id} limit={3} />
+      </AchievementsPreview.Root>
+      <EarnWays />
+      <LeaderboardPreview />
+      <HistoryPreview
+        groups={state.groups}
+        isPending={queries.history.isPending}
+        isError={queries.history.isError}
+        isFetching={queries.history.isFetching}
+        onRetry={functions.handleRetryHistory}
+        onViewAll={functions.handleViewHistory}
+      />
+    </PageLayout.Root>
+  )
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_student/')({
@@ -103,60 +160,3 @@ export const Route = createFileRoute('/_authorized/_navigation/_student/')({
   },
   component: StudentPage,
 })
-
-function StudentPage() {
-  const { state, queries, functions } = useStudentPage()
-  const t = useTranslate()
-
-  return (
-    <PageLayout.Root variant="comfortable" render={<main />} className={styles.page}>
-      <StudentHeader
-        name={state.profile.name}
-        avatar={state.avatar}
-        avatarRing={state.avatarRing}
-        balance={state.profile.balance}
-        streakDays={state.streakDays}
-        hasStreak={state.hasStreak}
-        isStreakInactive={state.isStreakInactive}
-        hasNewReward={state.hasNewReward}
-        greetingVariant={state.greetingVariant}
-        captionVariant={state.captionVariant}
-        onOpenProfile={functions.handleOpenProfile}
-      />
-      {state.isGoalPending && <Loader grow role="status" aria-label={t('profile.goal.loading')} />}
-      {state.isGoalError && (
-        <InlineError onRetry={functions.handleRetryGoal} isRetrying={state.isGoalFetching}>
-          {t('group.error')}
-        </InlineError>
-      )}
-      {!state.isGoalPending && !state.isGoalError && (
-        <GoalCard
-          goal={state.goal}
-          balance={state.profile.balance}
-          remainingBalance={state.remainingBalance}
-          progressPercent={state.goalProgressDisplay}
-          isCompleted={state.goalCompleted}
-          onOpenShop={functions.handleChangeGoal}
-        />
-      )}
-      <DailyMission studentId={state.profile.id} />
-      <AchievementsPreview.Root>
-        <AchievementsPreview.Header>
-          <AchievementsPreview.Title>{t('achievements.preview.title')}</AchievementsPreview.Title>
-          <AchievementsPreview.AllLink />
-        </AchievementsPreview.Header>
-        <AchievementsPreview.Preview studentId={state.profile.id} limit={3} />
-      </AchievementsPreview.Root>
-      <EarnWays />
-      <LeaderboardPreview />
-      <HistoryPreview
-        groups={state.groups}
-        isPending={queries.history.isPending}
-        isError={queries.history.isError}
-        isFetching={queries.history.isFetching}
-        onRetry={functions.handleRetryHistory}
-        onViewAll={functions.handleViewHistory}
-      />
-    </PageLayout.Root>
-  )
-}

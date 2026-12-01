@@ -31,6 +31,12 @@ import { StudentIdParamsSchema } from './-schemas'
 
 import styles from './index.module.css'
 
+const StudentStreakRoute = () => {
+  const params = Route.useParams()
+
+  return <StudentStreakPage key={params.studentId} />
+}
+
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/people/students/$studentId/streak/',
 )({
@@ -64,13 +70,7 @@ export const Route = createFileRoute(
   component: StudentStreakRoute,
 })
 
-function StudentStreakRoute() {
-  const params = Route.useParams()
-
-  return <StudentStreakPage key={params.studentId} />
-}
-
-function StudentStreakPage() {
+const StudentStreakPage = () => {
   const { state, mutations, functions, features } = useStudentStreakPage()
 
   const t = useTranslate()

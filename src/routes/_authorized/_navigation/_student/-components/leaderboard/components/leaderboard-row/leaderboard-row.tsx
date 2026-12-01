@@ -11,7 +11,7 @@ export interface LeaderboardRowProps {
   isCurrent: boolean
 }
 
-export function LeaderboardRow({ entry, isCurrent }: LeaderboardRowProps) {
+export const LeaderboardRow = ({ entry, isCurrent }: LeaderboardRowProps) => {
   const t = useTranslate()
 
   return (

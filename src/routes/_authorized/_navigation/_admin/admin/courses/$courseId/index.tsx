@@ -10,12 +10,7 @@ import { useCourseDetailsPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/courses/$courseId/')({
-  params: { parse: (params) => parseCourseIdParams(params) },
-  component: CourseDetailsPage,
-})
-
-function CourseDetailsPage() {
+const CourseDetailsPage = () => {
   const { state, functions } = useCourseDetailsPage()
 
   const t = useTranslate()
@@ -149,3 +144,8 @@ function CourseDetailsPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/courses/$courseId/')({
+  params: { parse: (params) => parseCourseIdParams(params) },
+  component: CourseDetailsPage,
+})

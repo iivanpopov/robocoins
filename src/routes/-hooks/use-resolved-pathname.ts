@@ -1,6 +1,6 @@
 import { useRouterState } from '@tanstack/react-router'
 
-export function useResolvedPathname() {
+export const useResolvedPathname = () => {
   const pathname = useRouterState({
     select: (state) => (state.resolvedLocation ?? state.location).pathname,
   })

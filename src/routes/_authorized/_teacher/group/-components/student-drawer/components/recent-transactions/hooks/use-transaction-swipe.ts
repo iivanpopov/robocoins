@@ -1,4 +1,4 @@
-import { RefObject, useEffect, useRef, useState } from 'react'
+import { RefObject, useRef, useState } from 'react'
 
 import { SwipeEvent, UseSwipeValue, useSwipe } from '#/hooks'
 
@@ -10,43 +10,33 @@ import {
 } from '../../../utils'
 
 const FULL_SWIPE_WIDTH_RATIO = 0.4
-const CONFIRM_WINDOW_IN_MS = 1500
 
 interface UseTransactionSwipeProps {
   enabled: boolean
-  onCancel: () => void
 }
 
-export function useTransactionSwipe(
+export const useTransactionSwipe = (
   props: UseTransactionSwipeProps,
   elementReference: RefObject<HTMLDivElement | null>,
-) {
+) => {
   const [offset, setOffset] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
   const [isReady, setIsReady] = useState(false)
   const [isConfirming, setIsConfirming] = useState(false)
-  const [isArmed, setIsArmed] = useState(false)
   const gestureReference = useRef<{
     width: number
     axis: 'horizontal' | 'vertical' | null
   } | null>(null)
-  const resetTimeoutReference = useRef<number | null>(null)
-  useSwipe(elementReference, {
-    onStart: handleSwipeStart,
-    onMove: handleSwipeMove,
-    onEnd: handleSwipeEnd,
-  })
 
-  useEffect(() => () => clearConfirmationTimeouts(), [])
-
-  function clearConfirmationTimeouts() {
-    if (resetTimeoutReference.current !== null) {
-      clearTimeout(resetTimeoutReference.current)
-      resetTimeoutReference.current = null
-    }
+  const handleOpenConfirmation = () => {
+    if (props.enabled) setIsConfirming(true)
   }
 
-  function handleSwipeStart(_value: UseSwipeValue, event: SwipeEvent) {
+  const handleCloseConfirmation = () => {
+    setIsConfirming(false)
+  }
+
+  const handleSwipeStart = (_value: UseSwipeValue, event: SwipeEvent) => {
     if (event.target instanceof Element && event.target.closest('[data-confirm-action]')) return
 
     gestureReference.current = null
@@ -56,9 +46,7 @@ export function useTransactionSwipe(
     const width = elementReference.current?.getBoundingClientRect().width ?? 0
     if (!width) return
 
-    clearConfirmationTimeouts()
-    setIsConfirming(false)
-    setIsArmed(false)
+    handleCloseConfirmation()
 
     gestureReference.current = { width, axis: null }
     setOffset(0)
@@ -66,7 +54,7 @@ export function useTransactionSwipe(
     setIsDragging(true)
   }
 
-  function handleSwipeMove(value: UseSwipeValue) {
+  const handleSwipeMove = (value: UseSwipeValue) => {
     const gesture = gestureReference.current
     if (!gesture || !props.enabled) return
 
@@ -79,7 +67,7 @@ export function useTransactionSwipe(
     setIsReady(nextOffset >= gesture.width * FULL_SWIPE_WIDTH_RATIO)
   }
 
-  function handleSwipeEnd(value: UseSwipeValue, event: SwipeEvent) {
+  const handleSwipeEnd = (value: UseSwipeValue, event: SwipeEvent) => {
     handleSwipeMove(value)
     const gesture = gestureReference.current
     gestureReference.current = null
@@ -92,14 +80,21 @@ export function useTransactionSwipe(
     if (value.lengthX <= Math.abs(value.lengthY) * SWIPE_AXIS_DOMINANCE_RATIO) return
     if (value.lengthX < gesture.width * FULL_SWIPE_WIDTH_RATIO) return
 
-    setIsConfirming(true)
-    setIsArmed(true)
-    resetTimeoutReference.current = window.setTimeout(() => {
-      resetTimeoutReference.current = null
-      setIsConfirming(false)
-      setIsArmed(false)
-    }, CONFIRM_WINDOW_IN_MS)
+    handleOpenConfirmation()
   }
 
-  return { offset, isDragging, isReady, isConfirming, isArmed }
+  useSwipe(elementReference, {
+    onStart: handleSwipeStart,
+    onMove: handleSwipeMove,
+    onEnd: handleSwipeEnd,
+  })
+
+  return {
+    offset,
+    isDragging,
+    isReady,
+    isConfirming,
+    handleOpenConfirmation,
+    handleCloseConfirmation,
+  }
 }

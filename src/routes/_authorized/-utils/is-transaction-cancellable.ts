@@ -2,10 +2,10 @@ import type { BalanceTransactionResponse } from '#/api/types'
 
 const CANCEL_WINDOW_IN_MS = 24 * 60 * 60 * 1000
 
-export function isTransactionCancellable(
+export const isTransactionCancellable = (
   transaction: BalanceTransactionResponse,
   enabled: boolean,
-) {
+) => {
   return (
     enabled &&
     !transaction.cancelled_at &&

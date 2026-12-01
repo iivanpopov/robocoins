@@ -19,7 +19,7 @@ const REWARD_SYMBOLS: Record<number, string> = {
   14: 'i-ph:cube-bold',
 }
 
-export function RewardSymbol(props: { reward: RewardResponse; className?: string }) {
+export const RewardSymbol = (props: { reward: RewardResponse; className?: string }) => {
   const symbol = REWARD_SYMBOLS[props.reward.id]
 
   return (

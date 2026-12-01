@@ -45,7 +45,7 @@ export interface ProfileEditorProps {
   onCancel: () => void
 }
 
-export function ProfileEditor(props: ProfileEditorProps) {
+export const ProfileEditor = (props: ProfileEditorProps) => {
   const t = useTranslate()
 
   const saveFeedbackId = 'profile-save-feedback'

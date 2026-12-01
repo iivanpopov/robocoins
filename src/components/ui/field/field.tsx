@@ -8,7 +8,7 @@ export interface FieldProps extends ComponentProps<'div'> {
   orientation?: 'vertical' | 'horizontal'
 }
 
-function FieldRoot(props: FieldProps) {
+const FieldRoot = (props: FieldProps) => {
   const orientation = props.orientation ?? 'vertical'
   const elementProps = { ...props, orientation: undefined }
 
@@ -23,11 +23,11 @@ function FieldRoot(props: FieldProps) {
   )
 }
 
-export function FieldGroup({ className, ...props }: ComponentProps<'div'>) {
+export const FieldGroup = ({ className, ...props }: ComponentProps<'div'>) => {
   return <div {...props} data-slot="field-group" className={cn(styles.group, className)} />
 }
 
-export function FieldSet({ className, ...props }: ComponentProps<'fieldset'>) {
+export const FieldSet = ({ className, ...props }: ComponentProps<'fieldset'>) => {
   return <fieldset {...props} data-slot="field-set" className={cn(styles.set, className)} />
 }
 
@@ -35,7 +35,7 @@ export interface FieldLegendProps extends ComponentProps<'legend'> {
   variant?: 'legend' | 'label'
 }
 
-export function FieldLegend({ variant = 'legend', className, ...props }: FieldLegendProps) {
+export const FieldLegend = ({ variant = 'legend', className, ...props }: FieldLegendProps) => {
   return (
     <legend
       {...props}
@@ -46,15 +46,15 @@ export function FieldLegend({ variant = 'legend', className, ...props }: FieldLe
   )
 }
 
-export function FieldLabel({ className, ...props }: ComponentProps<'label'>) {
+export const FieldLabel = ({ className, ...props }: ComponentProps<'label'>) => {
   return <label {...props} data-slot="field-label" className={cn(styles.label, className)} />
 }
 
-export function FieldTitle({ className, ...props }: ComponentProps<'div'>) {
+export const FieldTitle = ({ className, ...props }: ComponentProps<'div'>) => {
   return <div {...props} data-slot="field-title" className={cn(styles.title, className)} />
 }
 
-export function FieldDescription({ className, ...props }: ComponentProps<'p'>) {
+export const FieldDescription = ({ className, ...props }: ComponentProps<'p'>) => {
   return (
     <p {...props} data-slot="field-description" className={cn(styles.description, className)} />
   )
@@ -64,7 +64,7 @@ export interface FieldErrorProps extends ComponentProps<'div'> {
   errors?: Array<{ message?: string } | undefined>
 }
 
-export function FieldError({ className, children, errors, ...props }: FieldErrorProps) {
+export const FieldError = ({ className, children, errors, ...props }: FieldErrorProps) => {
   const content = useMemo(() => {
     if (children) return children
     if (!errors?.length) return null
@@ -86,7 +86,7 @@ export function FieldError({ className, children, errors, ...props }: FieldError
   if (!content) return null
 
   return (
-    <div {...props} role="alert" data-slot="field-error" className={cn(styles.error, className)}>
+    <div role="alert" {...props} data-slot="field-error" className={cn(styles.error, className)}>
       {content}
     </div>
   )

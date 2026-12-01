@@ -14,7 +14,7 @@ interface AvatarOptionsProps {
   label: string
 }
 
-function AvatarOptions(props: AvatarOptionsProps) {
+const AvatarOptions = (props: AvatarOptionsProps) => {
   const carousel = useCarousel()
 
   return (
@@ -42,7 +42,7 @@ function AvatarOptions(props: AvatarOptionsProps) {
   )
 }
 
-export function StepAvatar() {
+export const StepAvatar = () => {
   const stepAvatar = useStepAvatar()
 
   const t = useTranslate()

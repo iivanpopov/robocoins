@@ -23,30 +23,7 @@ const StudentParamsSchema = v.object({
   ),
 })
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/',
-)({
-  params: {
-    parse: (params) => {
-      const result = v.safeParse(StudentParamsSchema, params)
-      if (!result.success) throw notFound()
-      return result.output
-    },
-  },
-  loader: async ({ context, params }) => {
-    await Promise.all([
-      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
-      context.queryClient
-        .query(
-          getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
-        )
-        .catch(() => undefined),
-    ])
-  },
-  component: StudentProfilePage,
-})
-
-function StudentProfilePage() {
+const StudentProfilePage = () => {
   const { state, functions } = useStudentProfilePage()
 
   const t = useTranslate()
@@ -206,3 +183,26 @@ function StudentProfilePage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/students/$studentId/',
+)({
+  params: {
+    parse: (params) => {
+      const result = v.safeParse(StudentParamsSchema, params)
+      if (!result.success) throw notFound()
+      return result.output
+    },
+  },
+  loader: async ({ context, params }) => {
+    await Promise.all([
+      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+      context.queryClient
+        .query(
+          getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
+        )
+        .catch(() => undefined),
+    ])
+  },
+  component: StudentProfilePage,
+})

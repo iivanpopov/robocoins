@@ -25,14 +25,7 @@ import { useStudentAccessPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/access/',
-)({
-  params: { parse: (params) => parseStudentIdParams(params) },
-  component: StudentAccessRoute,
-})
-
-function StudentAccessRoute() {
+const StudentAccessRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/access/',
   })
@@ -40,7 +33,14 @@ function StudentAccessRoute() {
   return <StudentAccessPage key={params.studentId} />
 }
 
-function StudentAccessPage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/students/$studentId/access/',
+)({
+  params: { parse: (params) => parseStudentIdParams(params) },
+  component: StudentAccessRoute,
+})
+
+const StudentAccessPage = () => {
   const { state, mutations, functions, features } = useStudentAccessPage()
 
   const t = useTranslate()

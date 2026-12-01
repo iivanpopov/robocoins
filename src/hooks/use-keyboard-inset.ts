@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export function useKeyboardInset() {
+export const useKeyboardInset = () => {
   const [keyboardInset, setKeyboardInset] = useState(0)
 
   useEffect(() => {

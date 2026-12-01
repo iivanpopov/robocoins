@@ -6,7 +6,7 @@ import { useField } from '#/hooks/use-field'
 
 import { RenameCategoryStateSchema } from '../../../../-schemas'
 
-export function useCategoryRenamePage() {
+export const useCategoryRenamePage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/courses/categories/$category/rename/',
   })
@@ -23,7 +23,7 @@ export function useCategoryRenamePage() {
     },
   })
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (renamedName) return
     void nameField.handleSubmit()

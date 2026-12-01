@@ -16,7 +16,7 @@ export interface GroupFormProps {
   className?: string
 }
 
-export function GroupForm({
+export const GroupForm = ({
   onSubmit,
   submitLabel,
   isSubmitting,
@@ -25,7 +25,7 @@ export function GroupForm({
   note,
   children,
   className,
-}: GroupFormProps) {
+}: GroupFormProps) => {
   return (
     <form className={cn(styles.form, className)} onSubmit={onSubmit} noValidate>
       {note && (

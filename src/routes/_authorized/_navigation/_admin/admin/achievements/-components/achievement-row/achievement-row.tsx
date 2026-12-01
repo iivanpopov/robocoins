@@ -14,7 +14,7 @@ export interface AchievementRowProps {
   achievement: AchievementResponse
 }
 
-export function AchievementRow(props: AchievementRowProps) {
+export const AchievementRow = (props: AchievementRowProps) => {
   const t = useTranslate()
   const tier = getAchievementArtworkTier(props.achievement.required_coins)
 

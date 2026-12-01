@@ -2,26 +2,18 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
-import { Button, Field, FieldLabel, IconButton, Input, Loader } from '#/components/ui'
+import { Button, IconButton, Loader } from '#/components/ui'
 import { AvatarPicker, LearningCard, ThemedChip } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 import { cn } from '#/utils/cn'
 
 import { ApiErrorNotice } from '../../../-components'
+import { focusResultHeading } from '../../../-utils'
 import { useRegisterStudentPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/students/register/',
-)({
-  loader: async ({ context }) => {
-    await context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
-  },
-  component: RegisterStudentPage,
-})
-
-function RegisterStudentPage() {
+const RegisterStudentPage = () => {
   const { state, mutations, functions, features } = useRegisterStudentPage()
 
   const t = useTranslate()
@@ -43,15 +35,15 @@ function RegisterStudentPage() {
             aria-hidden="true"
             className={cn('i-ph:check-circle-bold', styles['success-icon'])}
           />
-          <h2 className={styles['success-title']}>{t('students.register.success.title')}</h2>
+          <h2 ref={focusResultHeading} tabIndex={-1} className={styles['success-title']}>
+            {t('students.register.success.title')}
+          </h2>
           <p className={styles['success-description']}>
             {t('students.register.success.description', { name: state.created.name })}
           </p>
           <div className={styles['code-block']}>
             <span className={styles['code-label']}>{t('access.code.label')}</span>
-            <output className={styles.code} aria-label={t('access.code.label')}>
-              {state.created.accessCode}
-            </output>
+            <span className={styles.code}>{state.created.accessCode}</span>
           </div>
           <Button
             variant="contain"
@@ -95,43 +87,34 @@ function RegisterStudentPage() {
       {!state.created && (
         <form className={styles.form} onSubmit={functions.handleSubmit} noValidate>
           <section className={styles.section}>
-            <features.form.Field name="name">
+            <features.form.AppField name="name">
               {(field) => (
-                <Field>
-                  <FieldLabel htmlFor="student-register-name">
-                    {t('students.register.name.label')}
-                  </FieldLabel>
-                  <Input
-                    id="student-register-name"
-                    name={field.name}
-                    value={field.state.value}
-                    placeholder={t('students.register.name.placeholder')}
-                    autoComplete="name"
-                    maxLength={200}
-                    aria-invalid={!!field.state.meta.errors.length}
-                    onChange={(event) => field.handleChange(event.target.value)}
-                    onBlur={field.handleBlur}
-                  />
-                  {!!field.state.meta.errors.length && (
-                    <p className={styles.validation}>{t('students.register.name.error')}</p>
-                  )}
-                </Field>
+                <field.Input
+                  id="student-register-name"
+                  label={t('students.register.name.label')}
+                  error={t('students.register.name.error')}
+                  input={{
+                    placeholder: t('students.register.name.placeholder'),
+                    autoComplete: 'name',
+                    maxLength: 200,
+                  }}
+                />
               )}
-            </features.form.Field>
+            </features.form.AppField>
           </section>
 
           <section className={styles.section}>
             <h2 className={styles['section-title']}>{t('field.avatar.label')}</h2>
-            <features.form.Field name="avatar">
+            <features.form.AppField name="avatar">
               {(field) => (
                 <AvatarPicker
                   value={field.state.value}
                   onChange={field.handleChange}
-                  name={features.form.state.values.name}
+                  name={state.studentName}
                   disabled={mutations.create.isPending}
                 />
               )}
-            </features.form.Field>
+            </features.form.AppField>
           </section>
 
           <section className={styles.section}>
@@ -153,7 +136,7 @@ function RegisterStudentPage() {
               <p className={styles.empty}>{t('students.register.groups.empty')}</p>
             )}
             {!state.isGroupsPending && !state.isGroupsError && !!state.groups.length && (
-              <features.form.Field name="groupIds">
+              <features.form.AppField name="groupIds">
                 {(field) => (
                   <>
                     <div className={styles.filters}>
@@ -223,14 +206,14 @@ function RegisterStudentPage() {
                         )
                       })}
                     </div>
-                    {!!field.state.meta.errors.length && (
+                    {field.state.meta.isTouched && !field.state.meta.isValid && (
                       <p className={styles.validation}>
                         {t('students.register.groups.validation')}
                       </p>
                     )}
                   </>
                 )}
-              </features.form.Field>
+              </features.form.AppField>
             )}
           </section>
 
@@ -244,6 +227,9 @@ function RegisterStudentPage() {
             />
           )}
 
+          <features.form.AppForm>
+            <features.form.ValidationSummary />
+          </features.form.AppForm>
           <Button
             type="submit"
             variant="contain"
@@ -264,3 +250,12 @@ function RegisterStudentPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/students/register/',
+)({
+  loader: async ({ context }) => {
+    await context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
+  },
+  component: RegisterStudentPage,
+})

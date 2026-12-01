@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import { courseCategory } from '#/api/types'
+import { CourseCategory } from '#/api/types'
 import { Button, IconButton, InputGroup, Loader, Select } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
@@ -12,11 +12,7 @@ import { useAdminGroupsPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/')({
-  component: AdminGroupsPage,
-})
-
-function AdminGroupsPage() {
+const AdminGroupsPage = () => {
   const { state, functions } = useAdminGroupsPage()
 
   const t = useTranslate()
@@ -27,7 +23,7 @@ function AdminGroupsPage() {
   ]
   const categoryItems = [
     { value: GROUP_FILTER_ALL, label: t('filters.all-categories') },
-    ...Object.values(courseCategory).map((category) => ({
+    ...Object.values(CourseCategory).map((category) => ({
       value: category,
       label: t('course.category', { category }),
     })),
@@ -187,3 +183,7 @@ function AdminGroupsPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/')({
+  component: AdminGroupsPage,
+})

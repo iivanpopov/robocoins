@@ -3,12 +3,12 @@
 * Do not edit manually.
 */
 
-export const balanceTransactionResponseOperationEnum = {
-  deposit: 'deposit',
-  deduct: 'deduct',
+export const BalanceTransactionResponseOperationEnum = {
+  Deposit: 'deposit',
+  Deduct: 'deduct',
 } as const;
 
-export type BalanceTransactionResponseOperationEnumKey = (typeof balanceTransactionResponseOperationEnum)[keyof typeof balanceTransactionResponseOperationEnum];
+export type BalanceTransactionResponseOperationEnumKey = (typeof BalanceTransactionResponseOperationEnum)[keyof typeof BalanceTransactionResponseOperationEnum];
 
 export type BalanceTransactionResponse = {
   id: number;

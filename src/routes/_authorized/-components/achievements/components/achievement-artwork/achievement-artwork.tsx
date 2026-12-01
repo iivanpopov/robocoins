@@ -11,7 +11,7 @@ export interface AchievementArtworkProps {
   className?: string
 }
 
-export function AchievementArtwork(props: AchievementArtworkProps) {
+export const AchievementArtwork = (props: AchievementArtworkProps) => {
   const size = props.size ?? 'md'
   const earned = props.earned ?? true
 

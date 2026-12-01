@@ -5,24 +5,13 @@ import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourse
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import { Loader } from '#/components/ui'
 import { LearningCard, InlineError, PageLayout, ThemedChip } from '#/routes/-components'
+import { ALL_COURSE_CATEGORIES, WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
 
-import { GroupFilter } from './-constants'
 import { useGroupPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_teacher/group/')({
-  loader: async ({ context }) => {
-    await Promise.allSettled([
-      context.queryClient.query(getCoursesCourseGetQueryOptions()),
-      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
-    ])
-    return { now: Date.now() }
-  },
-  component: GroupPage,
-})
-
-function GroupPage() {
+const GroupPage = () => {
   const { state, functions } = useGroupPage()
 
   const t = useTranslate()
@@ -38,8 +27,8 @@ function GroupPage() {
       <div className={styles['themes-bar']}>
         <ThemedChip
           icon={false}
-          selected={state.selectedTheme === GroupFilter.All}
-          onClick={() => functions.handleThemeSelect(GroupFilter.All)}
+          selected={state.selectedTheme === ALL_COURSE_CATEGORIES}
+          onClick={() => functions.handleThemeSelect(ALL_COURSE_CATEGORIES)}
         >
           {t('group.filter.all', { count: state.allGroupsCount })}
         </ThemedChip>
@@ -56,7 +45,7 @@ function GroupPage() {
         ))}
       </div>
 
-      {state.isPending && <Loader grow />}
+      {state.isPending && <Loader grow label={t('status.loading')} />}
       {state.isError && (
         <InlineError onRetry={functions.handleRetry} isRetrying={state.isRetrying}>
           {t('group.error')}
@@ -85,7 +74,9 @@ function GroupPage() {
                     <LearningCard.Content>
                       <LearningCard.Title>{group.course_name}</LearningCard.Title>
                       <LearningCard.Description>
-                        {group.schedule.weekday && <>{t(`weekday.${group.schedule.weekday}`)}, </>}
+                        {group.schedule.weekday && (
+                          <>{t(WEEKDAY_TRANSLATION_KEYS[group.schedule.weekday])}, </>
+                        )}
                         {group.schedule.time}
                       </LearningCard.Description>
                     </LearningCard.Content>
@@ -103,3 +94,14 @@ function GroupPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_teacher/group/')({
+  loader: async ({ context }) => {
+    await Promise.allSettled([
+      context.queryClient.query(getCoursesCourseGetQueryOptions()),
+      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
+    ])
+    return { now: Date.now() }
+  },
+  component: GroupPage,
+})

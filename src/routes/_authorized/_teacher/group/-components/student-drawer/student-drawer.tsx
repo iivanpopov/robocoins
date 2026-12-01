@@ -19,7 +19,7 @@ export interface StudentDrawerProps {
   onOpenChangeComplete: (open: boolean) => void
 }
 
-export function StudentDrawer(props: StudentDrawerProps) {
+export const StudentDrawer = (props: StudentDrawerProps) => {
   const studentDrawer = useStudentDrawer(props)
 
   const t = useTranslate()

@@ -9,7 +9,7 @@ export interface CheckboxProps extends CheckboxPrimitive.Root.Props {
   variant?: 'error'
 }
 
-export function Checkbox({ size = 'md', variant, className, ...props }: CheckboxProps) {
+export const Checkbox = ({ size = 'md', variant, className, ...props }: CheckboxProps) => {
   return (
     <CheckboxPrimitive.Root
       {...props}

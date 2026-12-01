@@ -6,7 +6,7 @@ import { useAppNavbar } from './hooks'
 
 import styles from './app-navbar.module.css'
 
-export function AppNavbar() {
+export const AppNavbar = () => {
   const t = useTranslate()
 
   const navbar = useAppNavbar()

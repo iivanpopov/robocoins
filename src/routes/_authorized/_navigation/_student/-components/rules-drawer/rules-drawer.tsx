@@ -27,18 +27,18 @@ interface RulesDrawerProps {
   className?: string
 }
 
-export function RulesDrawer(props: RulesDrawerProps) {
+export const RulesDrawer = (props: RulesDrawerProps) => {
   const [open, setOpen] = useState(false)
   const t = useTranslate()
   const reasonsQuery = useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet({
     query: { enabled: open },
   })
 
-  function handleOpenChange(value: boolean) {
+  const handleOpenChange = (value: boolean) => {
     setOpen(value)
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     void reasonsQuery.refetch()
   }
 

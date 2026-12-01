@@ -10,11 +10,7 @@ import { useTeachersPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/people/teachers/')({
-  component: TeachersPage,
-})
-
-function TeachersPage() {
+const TeachersPage = () => {
   const { state, functions } = useTeachersPage()
 
   const t = useTranslate()
@@ -65,3 +61,7 @@ function TeachersPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/people/teachers/')({
+  component: TeachersPage,
+})

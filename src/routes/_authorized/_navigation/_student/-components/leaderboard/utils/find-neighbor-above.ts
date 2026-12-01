@@ -1,6 +1,6 @@
 import type { BalanceLeaderboardEntry } from '#/api/types'
 
-export function findNeighborAbove(entries: BalanceLeaderboardEntry[], rank: number) {
+export const findNeighborAbove = (entries: BalanceLeaderboardEntry[], rank: number) => {
   let closest: BalanceLeaderboardEntry | null = null
 
   for (const entry of entries) {

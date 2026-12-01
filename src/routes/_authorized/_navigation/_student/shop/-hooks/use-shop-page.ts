@@ -21,7 +21,7 @@ import { useDraggableMap } from './use-draggable-map'
 import { useMapAnimation } from './use-map-animation'
 import { useRewardSelection } from './use-reward-selection'
 
-export function useShopPage() {
+export const useShopPage = () => {
   const galaxy = Route.useLoaderData()
   const context = Route.useRouteContext()
   const search = Route.useSearch()
@@ -99,7 +99,7 @@ export function useShopPage() {
     }
   }, [rewardSelection.selection.phase])
 
-  function handleOpenReward(star: (typeof starPositions)[number], event: React.MouseEvent) {
+  const handleOpenReward = (star: (typeof starPositions)[number], event: React.MouseEvent) => {
     if (rewardSelection.handleIsBlocked()) return
     if (event.detail !== 0 && !draggableMap.handleCanSelect()) return
     draggableMap.handleStop()
@@ -108,10 +108,10 @@ export function useShopPage() {
     rewardSelection.handleOpen(star.reward, map.handleGetPosition(star))
   }
 
-  function handleOpenListReward(
+  const handleOpenListReward = (
     reward: RewardResponse,
     event: React.MouseEvent<HTMLButtonElement>,
-  ) {
+  ) => {
     if (rewardSelection.handleIsBlocked()) return
     draggableMap.handleStop()
     goalMutation.reset()
@@ -119,30 +119,30 @@ export function useShopPage() {
     rewardSelection.handleOpenDirect(reward)
   }
 
-  function handleShowGalaxy() {
+  const handleShowGalaxy = () => {
     if (rewardSelection.handleIsBlocked()) return
     draggableMap.handleStop()
     setView('galaxy')
     map.handleInvalidate()
   }
 
-  function handleShowList() {
+  const handleShowList = () => {
     if (rewardSelection.handleIsBlocked()) return
     draggableMap.handleStop()
     setView('list')
   }
 
-  function handleFocusStar(
+  const handleFocusStar = (
     star: (typeof starPositions)[number],
     event: React.FocusEvent<HTMLButtonElement>,
-  ) {
+  ) => {
     if (rewardSelection.handleIsBlocked() || selectedStar.current) return
     if (!event.currentTarget.matches(':focus-visible')) return
     draggableMap.handleStop()
     map.handleFocusStar(star)
   }
 
-  function handleChangeGoal() {
+  const handleChangeGoal = () => {
     const reward = rewardSelection.selection.reward
     if (
       !reward ||
@@ -160,12 +160,12 @@ export function useShopPage() {
     })
   }
 
-  function handleRetryCatalog() {
+  const handleRetryCatalog = () => {
     void rewardsQuery.refetch()
     void categoriesQuery.refetch()
   }
 
-  function handleRetryGoal() {
+  const handleRetryGoal = () => {
     if (goalQuery.isError) {
       void goalQuery.refetch()
       return

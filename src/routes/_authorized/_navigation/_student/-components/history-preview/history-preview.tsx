@@ -33,7 +33,7 @@ export interface HistoryPreviewProps {
   onViewAll: () => void
 }
 
-export function HistoryPreview(props: HistoryPreviewProps) {
+export const HistoryPreview = (props: HistoryPreviewProps) => {
   const t = useTranslate()
   const recent = props.groups
     .flatMap((group) =>

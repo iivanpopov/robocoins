@@ -21,7 +21,7 @@ import type { StudentNicknameEditRequest } from '#/api/types'
 import { AVATARS, type Avatar } from '#/routes/-constants'
 import { StudentNicknameSchema } from '#/routes/-schemas'
 
-export function useStudentEditPage() {
+export const useStudentEditPage = () => {
   const navigate = useNavigate()
   const params = useParams({ from: '/_authorized/_teacher/student/$studentId/edit/' })
   const search = useSearch({ from: '/_authorized/_teacher/student/$studentId/edit/' })
@@ -109,19 +109,19 @@ export function useStudentEditPage() {
     },
   })
 
-  function invalidateStudentQueries(client: QueryClient) {
+  const invalidateStudentQueries = (client: QueryClient) => {
     return Promise.all([
       client.invalidateQueries({ queryKey: [{ url: '/group/id/:group_id' }] }),
       client.invalidateQueries({ queryKey: [{ url: '/student' }] }),
     ])
   }
 
-  function handleNicknameChange(value: string) {
+  const handleNicknameChange = (value: string) => {
     if (nicknameMutation.isPending) return
     setNicknameDraft(value)
   }
 
-  function handleSaveNickname() {
+  const handleSaveNickname = () => {
     if (nicknameMutation.isPending) return
     const result = v.safeParse(StudentNicknameSchema, nickname)
     if (!result.success) return
@@ -133,24 +133,24 @@ export function useStudentEditPage() {
     nicknameMutation.mutate({ path: { student_id: studentId }, body })
   }
 
-  function handleOpenAvatarPicker() {
+  const handleOpenAvatarPicker = () => {
     if (avatarMutation.isPending) return
     setPickerAvatar(avatar)
     avatarMutation.reset()
     setIsAvatarPickerOpen(true)
   }
 
-  function handleAvatarPickerOpenChange(isOpen: boolean) {
+  const handleAvatarPickerOpenChange = (isOpen: boolean) => {
     if (avatarMutation.isPending) return
     setIsAvatarPickerOpen(isOpen)
   }
 
-  function handlePickerAvatarSelect(avatar: Avatar) {
+  const handlePickerAvatarSelect = (avatar: Avatar) => {
     if (avatarMutation.isPending) return
     setPickerAvatar(avatar)
   }
 
-  function handleSaveAvatar() {
+  const handleSaveAvatar = () => {
     if (avatarMutation.isPending || avatar === pickerAvatar) {
       setIsAvatarPickerOpen(false)
       return
@@ -161,42 +161,42 @@ export function useStudentEditPage() {
     })
   }
 
-  function handleRetryAvatar() {
+  const handleRetryAvatar = () => {
     if (avatarMutation.isPending || avatar === pickerAvatar) return
     avatarMutation.reset()
     handleSaveAvatar()
   }
 
-  function handlePasswordDialogOpenChange(isOpen: boolean) {
+  const handlePasswordDialogOpenChange = (isOpen: boolean) => {
     setIsPasswordDialogOpen(isOpen)
   }
 
-  function handleOpenPasswordDialog() {
+  const handleOpenPasswordDialog = () => {
     if (isPasswordDialogOpen) return
     setIsPasswordDialogOpen(true)
   }
 
-  function handleTogglePassword() {
+  const handleTogglePassword = () => {
     setIsPasswordVisible((value) => !value)
   }
 
-  function handleRetryPasswordRegeneration() {
+  const handleRetryPasswordRegeneration = () => {
     if (passwordRegenerationMutation.isPending) return
     passwordRegenerationMutation.reset()
     handleConfirmPasswordRegeneration()
   }
 
-  function handleConfirmPasswordRegeneration() {
+  const handleConfirmPasswordRegeneration = () => {
     if (passwordRegenerationMutation.isPending) return
     setIsPasswordDialogOpen(false)
     passwordRegenerationMutation.mutate({ path: { student_id: studentId } })
   }
 
-  function handleRetryStudent() {
+  const handleRetryStudent = () => {
     void studentQuery.refetch()
   }
 
-  function handleBack() {
+  const handleBack = () => {
     if (fromGroupId) {
       void navigate({ to: '/group/$groupId', params: { groupId: String(fromGroupId) } })
       return
@@ -204,7 +204,7 @@ export function useStudentEditPage() {
     void navigate({ to: '/group' })
   }
 
-  function handleAssignmentSuccess() {
+  const handleAssignmentSuccess = () => {
     void studentQuery.refetch()
   }
 

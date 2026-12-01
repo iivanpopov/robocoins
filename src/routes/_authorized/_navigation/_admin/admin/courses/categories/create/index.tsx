@@ -17,16 +17,13 @@ import { useCategoryCreatePage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/courses/categories/create/',
-)({
-  component: CategoryCreatePage,
-})
-
-function CategoryCreatePage() {
+const CategoryCreatePage = () => {
   const { state, functions, features } = useCategoryCreatePage()
 
   const t = useTranslate()
+  const nameDescription = features.nameField.error
+    ? 'category-create-hint category-create-error'
+    : 'category-create-hint'
 
   return (
     <PageLayout.Root>
@@ -81,12 +78,17 @@ function CategoryCreatePage() {
               placeholder={t('admin.courses.categories.name-placeholder')}
               autoComplete="off"
               aria-invalid={!!features.nameField.error}
+              aria-describedby={nameDescription}
               onChange={(event) => features.nameField.handleChange(event.target.value)}
               onBlur={features.nameField.handleBlur}
             />
-            <FieldDescription>{t('admin.courses.categories.create.description')}</FieldDescription>
+            <FieldDescription id="category-create-hint">
+              {t('admin.courses.categories.create.description')}
+            </FieldDescription>
             {features.nameField.error && (
-              <FieldError>{t('admin.courses.categories.name-error')}</FieldError>
+              <FieldError id="category-create-error">
+                {t('admin.courses.categories.name-error')}
+              </FieldError>
             )}
           </Field>
         </CourseForm>
@@ -94,3 +96,9 @@ function CategoryCreatePage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/courses/categories/create/',
+)({
+  component: CategoryCreatePage,
+})

@@ -9,7 +9,7 @@ import type { StudentRowData } from '../-components'
 import { combineCourseGroups, getApiErrorKind, getStudentCourseNames } from '../-utils'
 import { GROUP_FILTER_ALL } from '../../../-constants'
 
-export function useStudentsPage() {
+export const useStudentsPage = () => {
   const [search, setSearch] = useState('')
   const [isFiltersOpen, setIsFiltersOpen] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState<CourseCategoryKey | 'all'>('all')
@@ -19,26 +19,26 @@ export function useStudentsPage() {
   const studentsQuery = useGetAllStudentsStudentGet()
   const coursesQuery = useGetCoursesCourseGet()
 
-  function handleSearchChange(value: string) {
+  const handleSearchChange = (value: string) => {
     setSearch(value)
   }
 
-  function handleClearSearch() {
+  const handleClearSearch = () => {
     setSearch('')
   }
 
-  function handleFiltersToggle() {
+  const handleFiltersToggle = () => {
     setIsFiltersOpen((isOpen) => !isOpen)
   }
 
-  function handleCategorySelect(value: string) {
+  const handleCategorySelect = (value: string) => {
     const category = value === GROUP_FILTER_ALL ? 'all' : (value as CourseCategoryKey)
     setSelectedCategory(category)
     setSelectedCourseId(null)
     setSelectedGroupId(null)
   }
 
-  function handleCourseSelect(value: string) {
+  const handleCourseSelect = (value: string) => {
     const courseId = value === GROUP_FILTER_ALL ? null : Number(value)
     setSelectedCourseId(courseId)
     if (courseId === null) {
@@ -49,7 +49,7 @@ export function useStudentsPage() {
     if (selectedGroup && selectedGroup.courseId !== courseId) setSelectedGroupId(null)
   }
 
-  function handleGroupSelect(value: string) {
+  const handleGroupSelect = (value: string) => {
     const groupId = value === GROUP_FILTER_ALL ? null : Number(value)
     setSelectedGroupId(groupId)
     if (groupId === null) return
@@ -57,12 +57,12 @@ export function useStudentsPage() {
     if (group) setSelectedCourseId(group.courseId)
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (studentsQuery.isError && !studentsQuery.isFetching) void studentsQuery.refetch()
     if (coursesQuery.isError && !coursesQuery.isFetching) void coursesQuery.refetch()
   }
 
-  function handleLogin() {
+  const handleLogin = () => {
     window.location.assign('/login')
   }
 

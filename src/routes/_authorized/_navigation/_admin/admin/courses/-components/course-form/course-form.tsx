@@ -15,7 +15,7 @@ export interface CourseFormProps {
   className?: string
 }
 
-export function CourseForm({
+export const CourseForm = ({
   onSubmit,
   submitLabel,
   isSubmitting,
@@ -23,7 +23,7 @@ export function CourseForm({
   submitClassName,
   children,
   className,
-}: CourseFormProps) {
+}: CourseFormProps) => {
   return (
     <form className={cn(styles.form, className)} onSubmit={onSubmit} noValidate>
       <div className={styles.fields}>{children}</div>

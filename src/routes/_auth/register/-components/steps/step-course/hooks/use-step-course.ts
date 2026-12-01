@@ -9,7 +9,7 @@ import { useRegisterCategoryStep } from '../../../../-hooks'
 import { filterGroupIdsByCourses, getSelectedCoursesOutsideCategory } from '../../../../-utils'
 import { useRegisterDraft } from '../../../register-provider'
 
-export function useStepCourse() {
+export const useStepCourse = () => {
   const navigate = useNavigate({ from: '/register' })
   const search = useSearch({ from: '/_auth/register' })
 
@@ -28,7 +28,7 @@ export function useStepCourse() {
     register.state.groupIds?.includes(group.id),
   )
 
-  function handleRetryCourses() {
+  const handleRetryCourses = () => {
     void coursesQuery.refetch()
   }
 

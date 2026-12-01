@@ -15,8 +15,16 @@ import { CategoryIcon } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
-import { useGroupCoursePage } from '../../-hooks'
 import { parseGroupIdParams } from '../../-utils'
+import { useGroupCoursePage } from './-hooks'
+
+const GroupCourseRoute = () => {
+  const params = useParams({
+    from: '/_authorized/_navigation/_admin/admin/groups/$groupId/course/',
+  })
+
+  return <GroupCoursePage key={params.groupId} />
+}
 
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/groups/$groupId/course/',
@@ -25,15 +33,7 @@ export const Route = createFileRoute(
   component: GroupCourseRoute,
 })
 
-function GroupCourseRoute() {
-  const params = useParams({
-    from: '/_authorized/_navigation/_admin/admin/groups/$groupId/course/',
-  })
-
-  return <GroupCoursePage key={params.groupId} />
-}
-
-function GroupCoursePage() {
+const GroupCoursePage = () => {
   const { state, functions, features } = useGroupCoursePage()
 
   const t = useTranslate()
@@ -69,7 +69,7 @@ function GroupCoursePage() {
       {state.isPending && <Loader grow />}
       {state.isError && state.errorKey && (
         <GroupRequestError
-          messageKey={state.errorKey}
+          message={state.errorKey}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />

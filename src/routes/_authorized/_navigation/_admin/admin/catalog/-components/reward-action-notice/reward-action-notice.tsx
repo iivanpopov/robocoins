@@ -8,7 +8,7 @@ export interface RewardActionNoticeProps {
   onDismiss?: () => void
 }
 
-export function RewardActionNotice({ title, description, onDismiss }: RewardActionNoticeProps) {
+export const RewardActionNotice = ({ title, description, onDismiss }: RewardActionNoticeProps) => {
   const t = useTranslate()
 
   return (

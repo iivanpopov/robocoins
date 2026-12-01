@@ -32,14 +32,7 @@ import { parseTeacherIdParams } from '../../-utils'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/delete/',
-)({
-  params: { parse: (params) => parseTeacherIdParams(params) },
-  component: TeacherDeleteRoute,
-})
-
-function TeacherDeleteRoute() {
+const TeacherDeleteRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/teachers/$userId/delete/',
   })
@@ -47,7 +40,14 @@ function TeacherDeleteRoute() {
   return <TeacherDeletePage key={params.userId} />
 }
 
-function TeacherDeletePage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/delete/',
+)({
+  params: { parse: (params) => parseTeacherIdParams(params) },
+  component: TeacherDeleteRoute,
+})
+
+const TeacherDeletePage = () => {
   const { state, functions, features } = useTeacherDeletePage()
 
   const t = useTranslate()
@@ -120,11 +120,16 @@ function TeacherDeletePage() {
                 autoComplete="off"
                 placeholder={t('teachers.name')}
                 aria-invalid={!!features.confirmationField.error}
+                aria-describedby={
+                  features.confirmationField.error ? 'teacher-delete-error' : undefined
+                }
                 onChange={(event) => features.confirmationField.handleChange(event.target.value)}
                 onBlur={features.confirmationField.handleBlur}
               />
               {!!features.confirmationField.error && (
-                <FieldError>{t('admin.teachers.delete.confirm-error')}</FieldError>
+                <FieldError id="teacher-delete-error">
+                  {t('admin.teachers.delete.confirm-error')}
+                </FieldError>
               )}
             </Field>
           </TeacherForm>

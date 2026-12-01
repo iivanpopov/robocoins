@@ -5,9 +5,7 @@ import { readExpiringStorage, writeExpiringStorage } from '#/utils/storage'
 import { REGISTER_DRAFT_STORAGE_KEY, REGISTER_DRAFT_TTL_IN_MS } from '../-constants'
 import { RegisterDraftSchema, type RegisterDraft } from '../-schemas'
 
-function parseRegisterDraft(value: unknown) {
-  if (!value) return v.parse(RegisterDraftSchema, {})
-
+const parseRegisterDraft = (value: unknown) => {
   const draft = v.safeParse(RegisterDraftSchema, value)
   if (draft.success) return draft.output
   return v.parse(RegisterDraftSchema, {})

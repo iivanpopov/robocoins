@@ -2,11 +2,11 @@ import type { CourseCategoryKey, CourseResponse } from '#/api/types'
 
 import type { RegisterDraft } from '../-schemas'
 
-export function getSelectedCoursesOutsideCategory(
+export const getSelectedCoursesOutsideCategory = (
   courses: CourseResponse[],
   draft: RegisterDraft,
   category: CourseCategoryKey | undefined,
-) {
+) => {
   return courses.filter(
     (course) =>
       course.category !== category &&

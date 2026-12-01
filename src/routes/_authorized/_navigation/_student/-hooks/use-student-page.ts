@@ -25,7 +25,7 @@ import {
 } from '../-utils'
 import { useGoalProgress } from './use-goal-progress'
 
-export function useStudentPage() {
+export const useStudentPage = () => {
   const navigate = useNavigate()
   const context = useRouteContext({ from: '/_authorized/_navigation/_student/' })
   const t = useTranslate()
@@ -65,7 +65,7 @@ export function useStudentPage() {
     !isGoalPending && !isGoalError,
   )
 
-  function formatHistoryDate(value: string) {
+  const formatHistoryDate = (value: string) => {
     const dateKey = getKyivDate(value)
 
     if (dateKey === dateToday) return t('profile.history.today')
@@ -73,11 +73,11 @@ export function useStudentPage() {
     return t('profile.history.day', { date: new Date(dateKey) })
   }
 
-  function handleRetryHistory() {
+  const handleRetryHistory = () => {
     void historyQuery.refetch()
   }
 
-  function handleChangeGoal() {
+  const handleChangeGoal = () => {
     void navigate({
       to: '/shop',
       search: { from: 'goal' },
@@ -85,15 +85,15 @@ export function useStudentPage() {
     })
   }
 
-  function handleRetryGoal() {
+  const handleRetryGoal = () => {
     void Promise.all([goalQuery.refetch(), categoriesQuery.refetch()])
   }
 
-  function handleViewHistory() {
+  const handleViewHistory = () => {
     void navigate({ to: '/history' })
   }
 
-  function handleOpenProfile() {
+  const handleOpenProfile = () => {
     void navigate({
       to: '/student/$studentId',
       params: { studentId: profile.id },

@@ -9,7 +9,7 @@ export interface InputProps extends Omit<InputPrimitive.Props, 'size'> {
   size?: 'sm' | 'md' | 'lg'
 }
 
-export function Input(props: InputProps) {
+export const Input = (props: InputProps) => {
   const inputProps = { ...props, size: undefined, variant: undefined }
 
   return (

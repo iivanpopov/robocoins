@@ -2,7 +2,7 @@ import { useNavigate, useParams } from '@tanstack/react-router'
 
 import { useTeacherRecord } from './use-teacher-record'
 
-export function useTeacherProfilePage() {
+export const useTeacherProfilePage = () => {
   const navigate = useNavigate()
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/teachers/$userId/',
@@ -10,7 +10,7 @@ export function useTeacherProfilePage() {
 
   const teacherData = useTeacherRecord(params.userId)
 
-  function handleBack() {
+  const handleBack = () => {
     void navigate({ to: '/admin/people/teachers' })
   }
 

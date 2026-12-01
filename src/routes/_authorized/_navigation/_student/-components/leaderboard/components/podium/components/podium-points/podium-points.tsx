@@ -8,7 +8,7 @@ interface PodiumPointsProps {
   balance: number
 }
 
-export function PodiumPoints(props: PodiumPointsProps) {
+export const PodiumPoints = (props: PodiumPointsProps) => {
   const t = useTranslate()
 
   return (

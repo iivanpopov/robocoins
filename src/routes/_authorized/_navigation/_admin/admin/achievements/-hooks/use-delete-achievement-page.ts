@@ -11,7 +11,7 @@ import type { AchievementResponse } from '#/api/types'
 
 import { getAchievementRequestErrorKey } from '../-utils'
 
-export function useDeleteAchievementPage() {
+export const useDeleteAchievementPage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/',
   })
@@ -42,11 +42,11 @@ export function useDeleteAchievementPage() {
     },
   })
 
-  function handleDialogOpenChange(isOpen: boolean) {
+  const handleDialogOpenChange = (isOpen: boolean) => {
     setIsDialogOpen(isOpen)
   }
 
-  function handleConfirmDelete() {
+  const handleConfirmDelete = () => {
     if (!achievement || deleteMutation.isPending) return
 
     setDeletedAchievement(achievement)
@@ -54,7 +54,7 @@ export function useDeleteAchievementPage() {
     deleteMutation.mutate({ path: { achievement_id: achievement.id } })
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     void achievementsQuery.refetch()
   }
 

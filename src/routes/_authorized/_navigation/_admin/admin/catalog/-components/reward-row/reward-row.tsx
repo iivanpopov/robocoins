@@ -12,7 +12,7 @@ export interface RewardRowProps {
   reward: RewardResponse
 }
 
-export function RewardRow({ reward }: RewardRowProps) {
+export const RewardRow = ({ reward }: RewardRowProps) => {
   const t = useTranslate()
 
   return (

@@ -26,12 +26,7 @@ import { PracticeSearchSchema } from './-schemas'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/operations/practice/')({
-  validateSearch: PracticeSearchSchema,
-  component: PracticePage,
-})
-
-function PracticePage() {
+const PracticePage = () => {
   const search = useSearch({
     from: '/_authorized/_navigation/_admin/admin/operations/practice/',
   })
@@ -39,7 +34,12 @@ function PracticePage() {
   return <PracticeContent key={search.groupId ?? 'none'} />
 }
 
-function PracticeContent() {
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/operations/practice/')({
+  validateSearch: PracticeSearchSchema,
+  component: PracticePage,
+})
+
+const PracticeContent = () => {
   const { state, functions } = usePracticePage()
 
   const t = useTranslate()

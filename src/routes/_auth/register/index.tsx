@@ -13,19 +13,15 @@ import { RegisterStep } from './-constants'
 import styles from './index.module.css'
 
 const STEPS: Record<RegisterStep, ComponentType> = {
-  name: StepName,
-  category: StepCategory,
-  course: StepCourse,
-  avatar: StepAvatar,
-  view: StepView,
-  success: StepSuccess,
+  [RegisterStep.Name]: StepName,
+  [RegisterStep.Category]: StepCategory,
+  [RegisterStep.Course]: StepCourse,
+  [RegisterStep.Avatar]: StepAvatar,
+  [RegisterStep.View]: StepView,
+  [RegisterStep.Success]: StepSuccess,
 }
 
-export const Route = createFileRoute('/_auth/register/')({
-  component: RouteComponent,
-})
-
-function RouteComponent() {
+const RouteComponent = () => {
   const { step } = Route.useSearch()
 
   const Step = STEPS[step]
@@ -39,3 +35,7 @@ function RouteComponent() {
     </main>
   )
 }
+
+export const Route = createFileRoute('/_auth/register/')({
+  component: RouteComponent,
+})

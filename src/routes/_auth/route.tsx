@@ -9,6 +9,16 @@ import { validateGoogleLoginSearch } from '#/routes/-utils/google-oauth-notice'
 
 import styles from './route.module.css'
 
+const RouteComponent = () => {
+  return (
+    <TranslateProvider messages={messages}>
+      <div className={styles.wrapper} data-auth-scroll>
+        <Outlet />
+      </div>
+    </TranslateProvider>
+  )
+}
+
 export const Route = createFileRoute('/_auth')({
   beforeLoad: async (match) => {
     const pathname = match.location.pathname.replace(/\/+$/, '')
@@ -22,13 +32,3 @@ export const Route = createFileRoute('/_auth')({
   errorComponent: RequestErrorComponent,
   component: RouteComponent,
 })
-
-function RouteComponent() {
-  return (
-    <TranslateProvider messages={messages}>
-      <div className={styles.wrapper} data-auth-scroll>
-        <Outlet />
-      </div>
-    </TranslateProvider>
-  )
-}

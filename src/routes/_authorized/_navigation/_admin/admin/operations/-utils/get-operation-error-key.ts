@@ -1,6 +1,6 @@
 import { ResponseError } from '#/api/.kubb/client'
 
-export function getOperationErrorKey(error: unknown, fallback: string) {
+export const getOperationErrorKey = (error: unknown, fallback: string) => {
   if (!ResponseError.is(error)) return fallback
   if (error.status === 401) return 'error.session'
   if (error.status === 403) return 'admin.operations.result.error.forbidden'

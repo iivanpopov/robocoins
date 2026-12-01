@@ -16,7 +16,7 @@ interface RecentTransactionsProps {
   onViewAll: () => void
 }
 
-export function RecentTransactions(props: RecentTransactionsProps) {
+export const RecentTransactions = (props: RecentTransactionsProps) => {
   const t = useTranslate()
   const { state, queries, mutations, functions } = useRecentTransactions(props)
 
@@ -34,7 +34,9 @@ export function RecentTransactions(props: RecentTransactionsProps) {
           <span aria-hidden="true" className="i-ph:caret-right-bold" />
         </button>
       </div>
-      {queries.transactionsQuery.isPending && <Loader className={styles.loader} />}
+      {queries.transactionsQuery.isPending && (
+        <Loader className={styles.loader} label={t('history.loading')} />
+      )}
       {queries.transactionsQuery.isError && (
         <InlineError
           onRetry={functions.handleRetry}

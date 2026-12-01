@@ -3,7 +3,7 @@ import { useRouteContext } from '@tanstack/react-router'
 import { useGetStudentAchievementProgressStudentStudentIdAchievementsGet } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
 import { sortAchievementsByThreshold } from '#/routes/_authorized/-utils'
 
-export function useAchievementsPage() {
+export const useAchievementsPage = () => {
   const context = useRouteContext({ from: '/_authorized/_navigation/_student/achievements/' })
 
   const achievementsQuery = useGetStudentAchievementProgressStudentStudentIdAchievementsGet(
@@ -11,7 +11,7 @@ export function useAchievementsPage() {
     { query: { retry: false } },
   )
 
-  function handleRetry() {
+  const handleRetry = () => {
     void achievementsQuery.refetch()
   }
 

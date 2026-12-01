@@ -10,7 +10,6 @@ declare module '@kanjou/react' {
       | 'admin'
       | 'auth'
       | 'common'
-      | 'feedback'
       | 'settings'
       | 'student'
       | 'teacher'
@@ -48,6 +47,7 @@ declare module '@kanjou/react' {
       'access.sessions.end': {}
       'access.sessions.result-title': {}
       'action.award': {}
+      'action.back': {}
       'action.cancel': {}
       'action.clear-search.title': {}
       'action.close': {}
@@ -101,6 +101,7 @@ declare module '@kanjou/react' {
       'field.password.hide': {}
       'field.password.show': {}
       'field.proposed-name': {}
+      'field.validation.check': {}
       'field.student-nickname.placeholder': {}
       'field.student-search.placeholder': {}
       'filters.all-catalog-categories': {}
@@ -181,6 +182,7 @@ declare module '@kanjou/react' {
       'role.teacher': {}
       'settings.password': {}
       'settings.section.account': {}
+      'status.loading': {}
       'step.avatar.title': {}
       'step.success.profile': {}
       'student.profile.edit': {}
@@ -808,6 +810,7 @@ declare module '@kanjou/react' {
       'admin.teachers.result.list': {}
       'admin.teachers.result.title': {}
       'admin.teachers.search.empty': {}
+      'admin.teachers.search.label': {}
       'admin.teachers.search.placeholder': {}
       'students.access.code.error': {}
       'students.access.code.forbidden': {}
@@ -1063,8 +1066,10 @@ declare module '@kanjou/react' {
       'admin.catalog.image.error.file-type': {}
       'admin.catalog.image.error.link': {}
       'admin.catalog.image.error.preview': {}
+      'admin.catalog.image.file.choose': {}
       'admin.catalog.image.file.hint': {}
       'admin.catalog.image.file.replace': {}
+      'admin.catalog.image.link.label': {}
       'admin.catalog.image.link.placeholder': {}
       'admin.catalog.image.link.replace': {}
       'admin.catalog.image.mode.file': {}
@@ -1072,6 +1077,7 @@ declare module '@kanjou/react' {
       'admin.catalog.image.selected': {}
       'admin.catalog.image.title': {}
       'admin.catalog.image.unsaved': {}
+      'admin.catalog.search.label': {}
       'admin.catalog.search.placeholder': {}
       'admin.catalog.title': {}
       'admin.catalog.type.label': {}
@@ -1244,43 +1250,6 @@ declare module '@kanjou/react' {
       'error.forbidden': {}
       'error.session': {}
       'group.practice.title': {}
-      'feedback.counter': {
-        count: { __fn: 'number' }
-        limit: { __fn: 'number' }
-      }
-      'feedback.description.home': {}
-      'feedback.description.profile-avatar': {}
-      'feedback.description.registration-avatar': {}
-      'feedback.description.shop': {}
-      'feedback.error.author': {}
-      'feedback.error.conflict': {}
-      'feedback.error.generic': {}
-      'feedback.error.rate-limit': {}
-      'feedback.error.session': {}
-      'feedback.error.unavailable': {}
-      'feedback.error.validation': {}
-      'feedback.field.kind': {}
-      'feedback.field.message': {}
-      'feedback.field.message.placeholder': {}
-      'feedback.kind.avatar-suggestion': {}
-      'feedback.kind.idea': {}
-      'feedback.kind.other': {}
-      'feedback.kind.problem': {}
-      'feedback.kind.reward-suggestion': {}
-      'feedback.submit': {}
-      'feedback.success.avatar': {}
-      'feedback.success.close': {}
-      'feedback.success.home': {}
-      'feedback.success.reward': {}
-      'feedback.title.avatar': {}
-      'feedback.title.home': {}
-      'feedback.title.reward': {}
-      'feedback.trigger.home': {}
-      'feedback.trigger.profile-avatar': {}
-      'feedback.trigger.registration-avatar': {}
-      'feedback.trigger.shop': {}
-      'feedback.validation.kind': {}
-      'feedback.validation.message': {}
     }
   }
 }

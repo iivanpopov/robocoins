@@ -13,7 +13,7 @@ type AnimateCamera = (
   onComplete?: () => void,
 ) => void
 
-export function useRewardSelection(onAnimate: AnimateCamera) {
+export const useRewardSelection = (onAnimate: AnimateCamera) => {
   const phaseRef = useRef<RewardState['phase']>('idle')
   const isDirectRef = useRef(false)
   const closeFrameRef = useRef<number | null>(null)
@@ -26,7 +26,7 @@ export function useRewardSelection(onAnimate: AnimateCamera) {
     [],
   )
 
-  function handleOpen(reward: RewardResponse, position: { x: number; y: number }) {
+  const handleOpen = (reward: RewardResponse, position: { x: number; y: number }) => {
     if (phaseRef.current !== 'idle') return
     if (prefersReducedMotion()) {
       isDirectRef.current = true
@@ -43,14 +43,14 @@ export function useRewardSelection(onAnimate: AnimateCamera) {
     })
   }
 
-  function handleOpenDirect(reward: RewardResponse) {
+  const handleOpenDirect = (reward: RewardResponse) => {
     if (phaseRef.current !== 'idle') return
     isDirectRef.current = true
     phaseRef.current = 'open'
     setSelection({ phase: 'open', reward })
   }
 
-  function handleClose() {
+  const handleClose = () => {
     if (phaseRef.current !== 'open' || !selection.reward) return
     if (isDirectRef.current) {
       phaseRef.current = 'idle'
@@ -73,7 +73,7 @@ export function useRewardSelection(onAnimate: AnimateCamera) {
     })
   }
 
-  function handleRewardAnimationEnd(event: React.AnimationEvent<HTMLElement>) {
+  const handleRewardAnimationEnd = (event: React.AnimationEvent<HTMLElement>) => {
     if (event.target !== event.currentTarget) return
     if (isDirectRef.current) return
     if (phaseRef.current === 'open') {
@@ -85,7 +85,7 @@ export function useRewardSelection(onAnimate: AnimateCamera) {
     setSelection({ phase: 'idle', reward: null })
   }
 
-  function handleIsBlocked() {
+  const handleIsBlocked = () => {
     return phaseRef.current !== 'idle'
   }
 

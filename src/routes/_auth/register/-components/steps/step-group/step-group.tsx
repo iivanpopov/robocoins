@@ -10,6 +10,7 @@ import {
   Typography,
 } from '#/components/ui'
 import { LearningCard } from '#/routes/-components'
+import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
 import { parseGroupSchedule } from '#/routes/-utils'
 import { AuthLayout } from '#/routes/_auth/-components'
 
@@ -17,7 +18,7 @@ import { useStepGroup } from './hooks'
 
 import styles from './step-group.module.css'
 
-export function StepGroup() {
+export const StepGroup = () => {
   const { state, queries, functions } = useStepGroup()
 
   const t = useTranslate()
@@ -60,7 +61,9 @@ export function StepGroup() {
               >
                 <LearningCard.Content>
                   {schedule.weekday && (
-                    <LearningCard.Title>{t(`weekday.${schedule.weekday}`)}</LearningCard.Title>
+                    <LearningCard.Title>
+                      {t(WEEKDAY_TRANSLATION_KEYS[schedule.weekday])}
+                    </LearningCard.Title>
                   )}
                   <LearningCard.Description>{schedule.time}</LearningCard.Description>
                 </LearningCard.Content>

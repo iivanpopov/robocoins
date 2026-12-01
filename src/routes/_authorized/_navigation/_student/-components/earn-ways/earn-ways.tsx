@@ -27,7 +27,7 @@ const WAY_DESCRIPTIONS: Record<string, string> = {
   initiative: 'profile.earn.initiative',
 }
 
-export function EarnWays() {
+export const EarnWays = () => {
   const t = useTranslate()
   const reasonsQuery = useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet()
   const ways = (reasonsQuery.data?.reasons ?? [])

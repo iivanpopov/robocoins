@@ -22,7 +22,7 @@ import type { StreakActionResult } from '../-types'
 import { getStreakErrorKey, isMissingStreakResponse, parseStreakDays } from '../-utils'
 import { getApiErrorKind } from '../../../-utils'
 
-export function useStudentStreakPage() {
+export const useStudentStreakPage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/streak/',
   })
@@ -84,20 +84,16 @@ export function useStudentStreakPage() {
     onChange: () => {
       if (updateMutation.isError) updateMutation.reset()
     },
-    onSubmit: async (value) => {
+    onSubmit: (value) => {
       if (updateMutation.isPending || !isActive) return
 
       const days = parseStreakDays(value)
       if (days === null) return
 
-      try {
-        await updateMutation.mutateAsync({
-          path: { student_id: params.studentId },
-          body: { days },
-        })
-      } catch {
-        return
-      }
+      updateMutation.mutate({
+        path: { student_id: params.studentId },
+        body: { days },
+      })
     },
   })
 
@@ -111,15 +107,15 @@ export function useStudentStreakPage() {
     if (syncedStreakIdReference.current === streak.id) return
     syncedStreakIdReference.current = streak.id ?? null
     daysField.reset(String(streak.days))
-  }, [currentQuery.data, currentQuery.error, daysField])
+  }, [currentQuery.data, currentQuery.error, daysField.reset])
 
-  function clearOtherActionErrors(action: 'start' | 'end' | 'update') {
+  const clearOtherActionErrors = (action: 'start' | 'end' | 'update') => {
     if (action !== 'start' && startMutation.isError) startMutation.reset()
     if (action !== 'end' && endMutation.isError) endMutation.reset()
     if (action !== 'update' && updateMutation.isError) updateMutation.reset()
   }
 
-  function handleStart() {
+  const handleStart = () => {
     if (startMutation.isPending || endMutation.isPending || updateMutation.isPending) return
     if (isActive) return
 
@@ -128,11 +124,11 @@ export function useStudentStreakPage() {
     startMutation.mutate({ path: { student_id: params.studentId } })
   }
 
-  function handleEndOpenChange(isOpen: boolean) {
+  const handleEndOpenChange = (isOpen: boolean) => {
     setIsEndOpen(isOpen)
   }
 
-  function handleOpenEnd() {
+  const handleOpenEnd = () => {
     if (!isActive || startMutation.isPending || endMutation.isPending) return
     if (updateMutation.isPending) return
 
@@ -140,7 +136,7 @@ export function useStudentStreakPage() {
     setIsEndOpen(true)
   }
 
-  function handleConfirmEnd() {
+  const handleConfirmEnd = () => {
     setIsEndOpen(false)
     if (!isActive || startMutation.isPending || endMutation.isPending) return
     if (updateMutation.isPending) return
@@ -150,7 +146,7 @@ export function useStudentStreakPage() {
     endMutation.mutate({ path: { student_id: params.studentId } })
   }
 
-  function handleUpdateSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleUpdateSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!isActive || updateMutation.isPending || isFormSubmitting) return
     clearOtherActionErrors('update')
@@ -158,16 +154,16 @@ export function useStudentStreakPage() {
     void daysField.handleSubmit()
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (isCurrentError && !currentQuery.isFetching) void currentQuery.refetch()
     if (longestQuery.isError && !longestQuery.isFetching) void longestQuery.refetch()
   }
 
-  function handleLogin() {
+  const handleLogin = () => {
     window.location.assign('/login')
   }
 
-  const isFormSubmitting = daysField.isSubmitting
+  const isFormSubmitting = updateMutation.isPending
   const isCurrentMissing =
     isMissingStreakResponse(currentQuery.error) || (currentQuery.isSuccess && !currentQuery.data)
   const currentStreak = isCurrentMissing ? null : (currentQuery.data ?? null)

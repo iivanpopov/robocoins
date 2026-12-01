@@ -13,7 +13,7 @@ export interface AchievementStatusProps {
   className?: string
 }
 
-export function AchievementStatus(props: AchievementStatusProps) {
+export const AchievementStatus = (props: AchievementStatusProps) => {
   const t = useTranslate()
   const progressPercent = clampAchievementProgress(props.progressPercent)
   const showThreshold = props.showThreshold ?? true
