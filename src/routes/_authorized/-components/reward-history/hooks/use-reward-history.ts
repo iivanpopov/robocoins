@@ -7,7 +7,7 @@ import { compareTransactionsByNewest } from '#/routes/-utils'
 
 const PAGE_SIZE = 30
 
-export function getRewardHistoryQueryOptions(studentId: number) {
+export const getRewardHistoryQueryOptions = (studentId: number) => {
   return infiniteQueryOptions({
     queryKey: [
       ...getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
@@ -31,10 +31,13 @@ export function getRewardHistoryQueryOptions(studentId: number) {
   })
 }
 
-export function useRewardHistory(studentId: number) {
+export const useRewardHistory = (studentId: number) => {
   const sentinel = useRef<HTMLDivElement>(null)
 
-  const historyQuery = useInfiniteQuery(getRewardHistoryQueryOptions(studentId))
+  const historyQuery = useInfiniteQuery({
+    ...getRewardHistoryQueryOptions(studentId),
+    throwOnError: true,
+  })
 
   useEffect(() => {
     if (
@@ -63,12 +66,12 @@ export function useRewardHistory(studentId: number) {
     historyQuery.fetchNextPage,
   ])
 
-  function handleLoadMore() {
+  const handleLoadMore = () => {
     if (historyQuery.isFetching) return
     void historyQuery.fetchNextPage({ cancelRefetch: false })
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (historyQuery.isFetchNextPageError) {
       handleLoadMore()
       return

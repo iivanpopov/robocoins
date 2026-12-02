@@ -3,7 +3,7 @@ interface ExpiringStorageEntry {
   expiresAt: number
 }
 
-function isExpiringStorageEntry(value: unknown): value is ExpiringStorageEntry {
+const isExpiringStorageEntry = (value: unknown): value is ExpiringStorageEntry => {
   return (
     typeof value === 'object' &&
     value !== null &&
@@ -14,7 +14,7 @@ function isExpiringStorageEntry(value: unknown): value is ExpiringStorageEntry {
   )
 }
 
-export function readExpiringStorage(key: string): unknown {
+export const readExpiringStorage = (key: string): unknown => {
   const raw = localStorage.getItem(key)
   if (!raw) return null
 
@@ -31,7 +31,7 @@ export function readExpiringStorage(key: string): unknown {
   }
 }
 
-export function writeExpiringStorage(key: string, value: unknown, ttlInMs: number) {
+export const writeExpiringStorage = (key: string, value: unknown, ttlInMs: number) => {
   const entry: ExpiringStorageEntry = {
     value,
     expiresAt: Date.now() + ttlInMs,

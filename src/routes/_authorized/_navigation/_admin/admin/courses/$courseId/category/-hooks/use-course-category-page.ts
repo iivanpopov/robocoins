@@ -10,7 +10,7 @@ import { ChangeCourseCategoryStateSchema } from '../../../-schemas'
 import type { CourseErrorKey } from '../../../-types'
 import { getCourseErrorKey } from '../../../-utils'
 
-export function useCourseCategoryPage() {
+export const useCourseCategoryPage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/courses/$courseId/category/',
   })
@@ -39,13 +39,13 @@ export function useCourseCategoryPage() {
     categoryField.setValue(course.category)
   }, [courseData.course, categoryField])
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!courseData.course || selectedCategory) return
     void categoryField.handleSubmit()
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (courseData.coursesQuery.isFetching) return
     void courseData.coursesQuery.refetch()
   }

@@ -1,10 +1,11 @@
 import { useTranslate } from '@kanjou/react'
+import { useSelector } from '@tanstack/react-form'
 import type { SyntheticEvent } from 'react'
 import { useState } from 'react'
 
 import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { useForm } from '#/hooks/use-form'
+import { useAppForm } from '#/lib/form'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 import { getApiErrorKind } from '#/routes/_authorized/_navigation/_admin/admin/-utils'
 
@@ -22,7 +23,7 @@ interface TariffValues {
   tariffs: Record<string, string>
 }
 
-export function useLocalSettingsPage() {
+export const useLocalSettingsPage = () => {
   const [correctionDraft, setCorrectionDraft] = useState<LocalCorrectionDraft | null>(null)
   const [tariffDraft, setTariffDraft] = useState<LocalTariffDraft | null>(null)
 
@@ -31,15 +32,14 @@ export function useLocalSettingsPage() {
   const studentsQuery = useGetAllStudentsStudentGet()
   const reasonsQuery = useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet()
 
-  const correctionForm = useForm({
-    initialValues: {
-      studentId: '',
-      amount: '',
-      explanation: '',
-    } as CorrectionValues,
-    schema: CorrectionStateSchema,
-    onChange: () => setCorrectionDraft(null),
-    onSubmit: (value) => {
+  const correctionDefaults: CorrectionValues = { studentId: '', amount: '', explanation: '' }
+  const tariffDefaults: TariffValues = { tariffs: {} }
+  const correctionForm = useAppForm({
+    defaultValues: correctionDefaults,
+    validators: { onChange: CorrectionStateSchema },
+    listeners: { onChange: () => setCorrectionDraft(null) },
+    onSubmit: (submission) => {
+      const value = submission.value
       const student = (studentsQuery.data ?? []).find(
         (candidate) => String(candidate.id) === value.studentId,
       )
@@ -53,54 +53,54 @@ export function useLocalSettingsPage() {
     },
   })
 
-  const tariffForm = useForm({
-    initialValues: {
-      tariffs: {},
-    } as TariffValues,
-    schema: TariffStateSchema,
-    onChange: () => setTariffDraft(null),
-    onSubmit: (value) => {
-      const reasonCount = Object.values(value.tariffs).filter((tariff) => !!tariff).length
+  const tariffForm = useAppForm({
+    defaultValues: tariffDefaults,
+    validators: { onChange: TariffStateSchema },
+    listeners: { onChange: () => setTariffDraft(null) },
+    onSubmit: (submission) => {
+      const reasonCount = Object.values(submission.value.tariffs).filter(
+        (tariff) => !!tariff,
+      ).length
       if (!reasonCount) return
       setTariffDraft({ reasonCount })
     },
   })
 
-  const correctionValues = correctionForm.state.values
-  const tariffValues = tariffForm.state.values.tariffs
+  const studentId = useSelector(correctionForm.store, (formState) => formState.values.studentId)
+  const tariffValues = useSelector(tariffForm.store, (formState) => formState.values.tariffs)
 
-  function handleCorrectionSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleCorrectionSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     void correctionForm.handleSubmit()
   }
 
-  function handleCorrectionReset() {
+  const handleCorrectionReset = () => {
     setCorrectionDraft(null)
     correctionForm.reset()
   }
 
-  function handleTariffSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleTariffSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!configuredTariffCount) return
     void tariffForm.handleSubmit()
   }
 
-  function handleTariffReset() {
+  const handleTariffReset = () => {
     setTariffDraft(null)
     tariffForm.reset()
   }
 
-  function handleRetryStudents() {
+  const handleRetryStudents = () => {
     if (studentsQuery.isFetching) return
     void studentsQuery.refetch()
   }
 
-  function handleRetryReasons() {
+  const handleRetryReasons = () => {
     if (reasonsQuery.isFetching) return
     void reasonsQuery.refetch()
   }
 
-  function handleLogin() {
+  const handleLogin = () => {
     window.location.assign('/login')
   }
 
@@ -111,8 +111,7 @@ export function useLocalSettingsPage() {
     value: String(student.id),
     label: `${student.name} · ${t('coins.unit', { count: student.balance })}`,
   }))
-  const selectedStudent =
-    students.find((student) => String(student.id) === correctionValues.studentId) ?? null
+  const selectedStudent = students.find((student) => String(student.id) === studentId) ?? null
   const reasons = reasonsQuery.data?.reasons ?? []
   const configuredTariffCount = Object.values(tariffValues).filter((tariff) => !!tariff).length
   const invalidTariffReasonKeys = getInvalidTariffReasonKeys(tariffValues)

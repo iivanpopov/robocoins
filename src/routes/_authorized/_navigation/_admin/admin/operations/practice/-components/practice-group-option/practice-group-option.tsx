@@ -16,12 +16,12 @@ export interface PracticeGroupOptionProps {
   onSelect: (groupId: number) => void
 }
 
-export function PracticeGroupOption({
+export const PracticeGroupOption = ({
   group,
   selected,
   disabled,
   onSelect,
-}: PracticeGroupOptionProps) {
+}: PracticeGroupOptionProps) => {
   const t = useTranslate()
 
   return (

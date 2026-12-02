@@ -10,7 +10,7 @@ import {
 } from '../lib'
 import { findNeighborAbove } from '../utils'
 
-export function useWeeklyLeaderboard(pageSize: number) {
+export const useWeeklyLeaderboard = (pageSize: number) => {
   const context = useRouteContext({ from: '/_authorized' })
 
   const leaderboardQuery = useInfiniteQuery(getWeeklyLeaderboardQueryOptions(pageSize))
@@ -19,12 +19,12 @@ export function useWeeklyLeaderboard(pageSize: number) {
     getWeeklyLeaderboardNeighborQueryOptions(context.user!.id, rankQuery.data?.rank ?? null),
   )
 
-  function handleLoadMore() {
+  const handleLoadMore = () => {
     if (leaderboardQuery.isFetching) return
     void leaderboardQuery.fetchNextPage({ cancelRefetch: false })
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (leaderboardQuery.isFetchNextPageError) {
       handleLoadMore()
       return
@@ -32,7 +32,7 @@ export function useWeeklyLeaderboard(pageSize: number) {
     void leaderboardQuery.refetch()
   }
 
-  function handleRetryRank() {
+  const handleRetryRank = () => {
     void rankQuery.refetch()
   }
 

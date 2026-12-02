@@ -1,20 +1,16 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import { Button, Field, FieldError, FieldLabel, IconButton, Input } from '#/components/ui'
+import { Button, IconButton } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
-import { CourseCategoryChips, CourseForm, CourseRequestError, ResultPanel } from '../-components'
-import { CourseCategoryFilter } from '../-constants'
+import { CourseForm, CourseRequestError, ResultPanel } from '../-components'
+import { CourseCreateFields } from './-components'
 import { useCreateCoursePage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/courses/create/')({
-  component: CreateCoursePage,
-})
-
-function CreateCoursePage() {
+const CreateCoursePage = () => {
   const { state, functions, features } = useCreateCoursePage()
 
   const t = useTranslate()
@@ -27,7 +23,7 @@ function CreateCoursePage() {
           render={<Link to="/admin/courses" />}
           title={t('admin.courses.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.courses.create.title')}</PageLayout.Title>
@@ -69,46 +65,18 @@ function CreateCoursePage() {
           submitLabel={t('admin.courses.create.action')}
           isSubmitting={state.isSubmitting}
         >
-          <features.form.Field name="category">
-            {(field) => (
-              <Field>
-                <FieldLabel>{t('categories.label')}</FieldLabel>
-                <CourseCategoryChips
-                  value={field.state.value}
-                  onSelect={(category) => {
-                    if (category === CourseCategoryFilter.All) return
-                    field.handleChange(category)
-                  }}
-                />
-              </Field>
-            )}
-          </features.form.Field>
-
-          <features.form.Field name="name">
-            {(field) => (
-              <Field>
-                <FieldLabel htmlFor="course-create-name">{t('courses.name')}</FieldLabel>
-                <Input
-                  id="course-create-name"
-                  name={field.name}
-                  value={field.state.value}
-                  placeholder={t('admin.courses.form.name-placeholder')}
-                  autoComplete="off"
-                  disabled={state.isSubmitting}
-                  aria-invalid={!!field.state.meta.errors.length}
-                  onChange={(event) => field.handleChange(event.target.value)}
-                  onBlur={field.handleBlur}
-                />
-                {!!field.state.meta.errors.length && (
-                  <FieldError>{t('admin.courses.form.name-error')}</FieldError>
-                )}
-              </Field>
-            )}
-          </features.form.Field>
+          <CourseCreateFields form={features.form} isSubmitting={state.isSubmitting} />
 
           {state.errorKey && <CourseRequestError messageKey={state.errorKey} />}
+          <features.form.AppForm>
+            <features.form.ValidationSummary />
+          </features.form.AppForm>
         </CourseForm>
       )}
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/courses/create/')({
+  component: CreateCoursePage,
+})

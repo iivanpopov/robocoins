@@ -12,7 +12,12 @@ import { useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet } fro
 import { useGetStudentBalanceByIdStudentStudentIdBalanceGet } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useGetStudentRewardProgressStudentStudentIdRewardProgressGet } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
-import type { BalanceChangeReasonsKey, BalanceTransactionResponse } from '#/api/types'
+import {
+  BalanceChangeType,
+  type BalanceChangeReasonsKey,
+  type BalanceChangeTypeKey,
+  type BalanceTransactionResponse,
+} from '#/api/types'
 import { toast } from '#/components/ui'
 import { compareTransactionsByNewest } from '#/routes/-utils'
 import { invalidateStudentBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-actions'
@@ -22,13 +27,13 @@ import {
   runWithTimeout,
 } from '#/routes/_authorized/_navigation/_admin/admin/-utils'
 
-import { BalanceDirection, BalanceMutationKind } from '../-constants'
+import { BalanceMutationKind } from '../-constants'
 import { getApiErrorKind } from '../../../-utils'
 
-export function useStudentBalancePage(studentId: number) {
+export const useStudentBalancePage = (studentId: number) => {
   const navigate = useNavigate()
 
-  const [direction, setDirection] = useState<BalanceDirection>(BalanceDirection.Reward)
+  const [direction, setDirection] = useState<BalanceChangeTypeKey>(BalanceChangeType.Reward)
   const [selectedReasons, setSelectedReasons] = useState<BalanceChangeReasonsKey[]>([])
   const [pendingDeductionReasons, setPendingDeductionReasons] = useState<
     BalanceChangeReasonsKey[] | null
@@ -47,9 +52,12 @@ export function useStudentBalancePage(studentId: number) {
   const t = useTranslate()
   const queryClient = useQueryClient()
 
-  const studentQuery = useGetStudentByIdStudentStudentIdGet({
-    path: { student_id: studentId },
-  })
+  const studentQuery = useGetStudentByIdStudentStudentIdGet(
+    {
+      path: { student_id: studentId },
+    },
+    { query: { throwOnError: true } },
+  )
   const balanceQuery = useGetStudentBalanceByIdStudentStudentIdBalanceGet({
     path: { student_id: studentId },
   })
@@ -114,14 +122,14 @@ export function useStudentBalancePage(studentId: number) {
       },
     })
 
-  async function refreshBalanceData() {
+  const refreshBalanceData = async () => {
     await invalidateStudentBalanceCaches(queryClient, studentId, {
       throwOnError: true,
       cancelRefetch: false,
     })
   }
 
-  async function refreshBalanceAfterConfirmedResult() {
+  const refreshBalanceAfterConfirmedResult = async () => {
     try {
       await refreshBalanceData()
       setReadRefreshError(false)
@@ -130,7 +138,7 @@ export function useStudentBalancePage(studentId: number) {
     }
   }
 
-  function markUnknownResult(kind: BalanceMutationKind) {
+  const markUnknownResult = (kind: BalanceMutationKind) => {
     setUnknownResult(kind)
     setIsUnknownHistoryChecked(false)
     setUnknownReadError(false)
@@ -140,18 +148,18 @@ export function useStudentBalancePage(studentId: number) {
     setPendingCancelTransaction(null)
   }
 
-  function handleBack() {
+  const handleBack = () => {
     void navigate({
       to: '/admin/people/students/$studentId',
       params: { studentId },
     })
   }
 
-  function handleLogin() {
+  const handleLogin = () => {
     window.location.assign('/login')
   }
 
-  function handleRetrySummary() {
+  const handleRetrySummary = () => {
     if (studentQuery.isError && !studentQuery.isFetching) void studentQuery.refetch()
     if (balanceQuery.isError && !balanceQuery.isFetching) void balanceQuery.refetch()
     if (rewardProgressQuery.isError && !rewardProgressQuery.isFetching)
@@ -159,11 +167,11 @@ export function useStudentBalancePage(studentId: number) {
     if (rankQuery.isError && !rankQuery.isFetching) void rankQuery.refetch()
   }
 
-  function handleRetryReasons() {
+  const handleRetryReasons = () => {
     if (!reasonsQuery.isFetching) void reasonsQuery.refetch()
   }
 
-  async function handleRefreshReadData() {
+  const handleRefreshReadData = async () => {
     if (isRefreshingRead) return
 
     setIsRefreshingRead(true)
@@ -177,7 +185,7 @@ export function useStudentBalancePage(studentId: number) {
     }
   }
 
-  function handleDirectionChange(nextDirection: BalanceDirection) {
+  const handleDirectionChange = (nextDirection: BalanceChangeTypeKey) => {
     if (
       changeBalanceMutation.isPending ||
       submittingReference.current ||
@@ -191,7 +199,7 @@ export function useStudentBalancePage(studentId: number) {
     setSelectedReasons([])
   }
 
-  function handleReasonToggle(reason: BalanceChangeReasonsKey) {
+  const handleReasonToggle = (reason: BalanceChangeReasonsKey) => {
     if (
       changeBalanceMutation.isPending ||
       submittingReference.current ||
@@ -209,7 +217,7 @@ export function useStudentBalancePage(studentId: number) {
     })
   }
 
-  function submitBalanceChange(reasons: BalanceChangeReasonsKey[]) {
+  const submitBalanceChange = (reasons: BalanceChangeReasonsKey[]) => {
     if (
       !reasons.length ||
       submittingReference.current ||
@@ -225,7 +233,7 @@ export function useStudentBalancePage(studentId: number) {
     })
   }
 
-  function handleChangeSubmit() {
+  const handleChangeSubmit = () => {
     if (
       !selectedReasons.length ||
       changeBalanceMutation.isPending ||
@@ -235,24 +243,24 @@ export function useStudentBalancePage(studentId: number) {
     )
       return
 
-    if (direction === BalanceDirection.Punish) {
+    if (direction === BalanceChangeType.Punish) {
       setPendingDeductionReasons([...selectedReasons])
       return
     }
     submitBalanceChange(selectedReasons)
   }
 
-  function handleDeductionDialogOpenChange(open: boolean) {
+  const handleDeductionDialogOpenChange = (open: boolean) => {
     if (open || changeBalanceMutation.isPending || submittingReference.current) return
     setPendingDeductionReasons(null)
   }
 
-  function handleConfirmDeduction() {
+  const handleConfirmDeduction = () => {
     if (!pendingDeductionReasons) return
     submitBalanceChange(pendingDeductionReasons)
   }
 
-  function handleRequestCancel(transaction: BalanceTransactionResponse) {
+  const handleRequestCancel = (transaction: BalanceTransactionResponse) => {
     if (
       transaction.cancelled_at ||
       transaction.student_id !== studentId ||
@@ -266,13 +274,13 @@ export function useStudentBalancePage(studentId: number) {
     setPendingCancelTransaction(transaction)
   }
 
-  function handleCancelDialogOpenChange(open: boolean) {
+  const handleCancelDialogOpenChange = (open: boolean) => {
     if (open || cancelTransactionMutation.isPending || cancellingReference.current) return
     cancelTransactionMutation.reset()
     setPendingCancelTransaction(null)
   }
 
-  function handleConfirmCancel() {
+  const handleConfirmCancel = () => {
     if (
       !pendingCancelTransaction ||
       pendingCancelTransaction.student_id !== studentId ||
@@ -299,12 +307,12 @@ export function useStudentBalancePage(studentId: number) {
     })
   }
 
-  function handleLoadMore() {
+  const handleLoadMore = () => {
     if (historyQuery.isFetching || !historyQuery.hasNextPage) return
     void historyQuery.fetchNextPage({ cancelRefetch: false })
   }
 
-  function handleRetryHistory() {
+  const handleRetryHistory = () => {
     if (historyQuery.isFetchNextPageError) {
       handleLoadMore()
       return
@@ -312,7 +320,7 @@ export function useStudentBalancePage(studentId: number) {
     if (!historyQuery.isFetching) void historyQuery.refetch()
   }
 
-  async function handleVerifyUnknownResult() {
+  const handleVerifyUnknownResult = async () => {
     if (isVerifyingUnknown || isUnknownHistoryChecked) return
 
     setIsVerifyingUnknown(true)
@@ -328,7 +336,7 @@ export function useStudentBalancePage(studentId: number) {
     }
   }
 
-  function handleAcknowledgeUnknownResult() {
+  const handleAcknowledgeUnknownResult = () => {
     if (!isUnknownHistoryChecked || !unknownResult) return
 
     changeBalanceMutation.reset()

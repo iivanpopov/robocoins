@@ -19,14 +19,7 @@ import { useCourseRenamePage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/courses/$courseId/rename/',
-)({
-  params: { parse: (params) => parseCourseIdParams(params) },
-  component: CourseRenameRoute,
-})
-
-function CourseRenameRoute() {
+const CourseRenameRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/courses/$courseId/rename/',
   })
@@ -34,7 +27,14 @@ function CourseRenameRoute() {
   return <CourseRenamePage key={params.courseId} />
 }
 
-function CourseRenamePage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/courses/$courseId/rename/',
+)({
+  params: { parse: (params) => parseCourseIdParams(params) },
+  component: CourseRenameRoute,
+})
+
+const CourseRenamePage = () => {
   const { state, functions, features } = useCourseRenamePage()
 
   const t = useTranslate()
@@ -47,7 +47,7 @@ function CourseRenamePage() {
           render={<Link to="/admin/courses/$courseId" params={{ courseId: state.courseId }} />}
           title={t('admin.courses.back-to-course')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.courses.rename.title')}</PageLayout.Title>
@@ -67,7 +67,7 @@ function CourseRenamePage() {
       )}
       {state.isNotFound && (
         <CourseEmptyState
-          icon="i-ph:books"
+          icon="i-ph:books-bold"
           title={t('admin.courses.not-found.title')}
           description={t('admin.courses.not-found.description')}
         >

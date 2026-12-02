@@ -14,12 +14,12 @@ export interface TeacherRegistrationResultProps {
   onRegisterAnother: () => void
 }
 
-export function TeacherRegistrationResult({
+export const TeacherRegistrationResult = ({
   result,
   isCopied,
   onCopy,
   onRegisterAnother,
-}: TeacherRegistrationResultProps) {
+}: TeacherRegistrationResultProps) => {
   const t = useTranslate()
 
   let copyLabel = t('admin.teachers.result.copy')
@@ -33,7 +33,7 @@ export function TeacherRegistrationResult({
           render={<Link to="/admin/people/teachers" />}
           title={t('admin.teachers.result.list')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.teachers.result.title')}</PageLayout.Title>
@@ -52,8 +52,8 @@ export function TeacherRegistrationResult({
             aria-label={copyLabel}
             title={copyLabel}
           >
-            {isCopied && <span aria-hidden="true" className="i-ph:check" />}
-            {!isCopied && <span aria-hidden="true" className="i-ph:copy" />}
+            {isCopied && <span aria-hidden="true" className="i-ph:check-bold" />}
+            {!isCopied && <span aria-hidden="true" className="i-ph:copy-bold" />}
           </IconButton>
         </div>
         <span className={styles.status} role="status" aria-live="polite">

@@ -22,14 +22,11 @@ import {
   IconButton,
   Input,
   InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
   Loader,
 } from '#/components/ui'
 import { InlineError, PageLayout } from '#/routes/-components'
-import { RequestErrorComponent } from '#/routes/-components/request-error-component'
 import { UserAvatar } from '#/routes/-components/user-avatar'
+import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
 import { cn } from '#/utils/cn'
 
 import { AvatarPicker, StudentGroupAssignment } from './-components'
@@ -51,52 +48,7 @@ const EditSearchSchema = v.object({
   fromGroupId: v.optional(v.pipe(v.number(), v.safeInteger(), v.minValue(1))),
 })
 
-export const Route = createFileRoute('/_authorized/_teacher/student/$studentId/edit/')({
-  params: {
-    parse: (params) => {
-      const result = v.safeParse(EditParamsSchema, params)
-      if (!result.success) throw notFound()
-      return result.output
-    },
-  },
-  validateSearch: (search) => {
-    const result = v.safeParse(EditSearchSchema, search)
-    return result.success ? result.output : {}
-  },
-  remountDeps: ({ params }) => params.studentId,
-  loader: async ({ context, params }) => {
-    const student = await context.queryClient
-      .query(
-        getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
-      )
-      .catch((error) => {
-        if (ResponseError.is(error) && error.status === 404) throw notFound()
-        throw error
-      })
-    if (!student) throw notFound()
-
-    const [groups] = await Promise.all([
-      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
-      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
-    ])
-    const isStudentAccessible = student.group_ids.some((groupId) =>
-      groups.some((group) => group.id === groupId),
-    )
-    if (!isStudentAccessible) throw notFound()
-
-    await context.queryClient
-      .query(
-        showStudentCredentialsStudentStudentIdCredentialsGetQueryOptions({
-          path: { student_id: params.studentId },
-        }),
-      )
-      .catch(() => undefined)
-  },
-  component: StudentEditPage,
-  errorComponent: RequestErrorComponent,
-})
-
-function StudentEditPage() {
+const StudentEditPage = () => {
   const { state, queries, mutations, functions } = useStudentEditPage()
 
   const t = useTranslate()
@@ -105,7 +57,7 @@ function StudentEditPage() {
     <PageLayout.Root bottomSpace className={styles.page}>
       <PageLayout.Header align="end" centered>
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         {!queries.student.isPending && !queries.student.isError && (
           <PageLayout.Heading>
@@ -146,7 +98,7 @@ function StudentEditPage() {
                 >
                   {mutations.nickname.isPending && <Loader />}
                   {!mutations.nickname.isPending && (
-                    <span aria-hidden="true" className="i-ph:check" />
+                    <span aria-hidden="true" className="i-ph:check-bold" />
                   )}
                 </IconButton>
               </div>
@@ -157,16 +109,16 @@ function StudentEditPage() {
             <Field>
               <FieldLabel htmlFor="student-edit-password">{t('settings.password')}</FieldLabel>
               <div className={styles['password-row']}>
-                <InputGroup>
-                  <InputGroupInput
+                <InputGroup.Root>
+                  <InputGroup.Input
                     id="student-edit-password"
                     type={state.passwordInputType}
                     value={state.password}
                     readOnly
                     autoComplete="new-password"
                   />
-                  <InputGroupAddon align="inline-end">
-                    <InputGroupButton
+                  <InputGroup.Addon align="inline-end">
+                    <InputGroup.Button
                       onClick={functions.handleTogglePassword}
                       disabled={queries.credentials.isPending || queries.credentials.isError}
                       aria-label={
@@ -180,14 +132,14 @@ function StudentEditPage() {
                         <span
                           aria-hidden="true"
                           className={cn(
-                            state.isPasswordVisible && 'i-ph:eye-slash',
-                            !state.isPasswordVisible && 'i-ph:eye',
+                            state.isPasswordVisible && 'i-ph:eye-slash-bold',
+                            !state.isPasswordVisible && 'i-ph:eye-bold',
                           )}
                         />
                       )}
-                    </InputGroupButton>
-                  </InputGroupAddon>
-                </InputGroup>
+                    </InputGroup.Button>
+                  </InputGroup.Addon>
+                </InputGroup.Root>
                 <IconButton
                   className={styles['password-regenerate']}
                   onClick={functions.handleOpenPasswordDialog}
@@ -197,7 +149,7 @@ function StudentEditPage() {
                 >
                   {mutations.passwordRegeneration.isPending && <Loader />}
                   {!mutations.passwordRegeneration.isPending && (
-                    <span aria-hidden="true" className="i-ph:arrows-clockwise" />
+                    <span aria-hidden="true" className="i-ph:arrows-clockwise-bold" />
                   )}
                 </IconButton>
               </div>
@@ -253,7 +205,10 @@ function StudentEditPage() {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-                  <AlertDialogAction onClick={functions.handleConfirmPasswordRegeneration}>
+                  <AlertDialogAction
+                    data-variant="danger"
+                    onClick={functions.handleConfirmPasswordRegeneration}
+                  >
                     {t('student.password.regenerate.confirm.action')}
                   </AlertDialogAction>
                 </AlertDialogFooter>
@@ -276,3 +231,48 @@ function StudentEditPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_teacher/student/$studentId/edit/')({
+  params: {
+    parse: (params) => {
+      const result = v.safeParse(EditParamsSchema, params)
+      if (!result.success) throw notFound({ routeId: '__root__' })
+      return result.output
+    },
+  },
+  validateSearch: (search) => {
+    const result = v.safeParse(EditSearchSchema, search)
+    return result.success ? result.output : {}
+  },
+  remountDeps: ({ params }) => params.studentId,
+  loader: async ({ context, params }) => {
+    const student = await context.queryClient
+      .query(
+        getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
+      )
+      .catch((error) => {
+        if (ResponseError.is(error) && error.status === 404) throw notFound({ data: error })
+        throw error
+      })
+    if (!student) throw notFound()
+
+    const [groups] = await Promise.all([
+      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
+      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+    ])
+    const isStudentAccessible = student.group_ids.some((groupId) =>
+      groups.some((group) => group.id === groupId),
+    )
+    if (!isStudentAccessible) throw notFound()
+
+    await context.queryClient
+      .query(
+        showStudentCredentialsStudentStudentIdCredentialsGetQueryOptions({
+          path: { student_id: params.studentId },
+        }),
+      )
+      .catch(() => undefined)
+  },
+  notFoundComponent: StudentNotFound,
+  component: StudentEditPage,
+})

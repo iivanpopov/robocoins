@@ -5,7 +5,7 @@ import { RewardSymbol } from '../reward-symbol'
 
 import styles from './reward-artwork.module.css'
 
-export function RewardArtwork(props: { reward: RewardResponse; compact?: boolean }) {
+export const RewardArtwork = (props: { reward: RewardResponse; compact?: boolean }) => {
   return (
     <div
       className={cn(
@@ -18,7 +18,7 @@ export function RewardArtwork(props: { reward: RewardResponse; compact?: boolean
       <div className={styles.core}>
         <RewardSymbol reward={props.reward} />
       </div>
-      <span className={cn('i-ph:star-four', styles.spark)} />
+      <span className={cn('i-ph:star-four-bold', styles.spark)} />
       <span className={styles.satellite} />
     </div>
   )

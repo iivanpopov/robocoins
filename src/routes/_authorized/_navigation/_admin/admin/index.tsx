@@ -1,16 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import { courseCategory } from '#/api/types'
-import {
-  Button,
-  IconButton,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  Loader,
-  Select,
-} from '#/components/ui'
+import { CourseCategory } from '#/api/types'
+import { Button, IconButton, InputGroup, Loader, Select } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 
@@ -20,11 +12,7 @@ import { useAdminGroupsPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/')({
-  component: AdminGroupsPage,
-})
-
-function AdminGroupsPage() {
+const AdminGroupsPage = () => {
   const { state, functions } = useAdminGroupsPage()
 
   const t = useTranslate()
@@ -35,7 +23,7 @@ function AdminGroupsPage() {
   ]
   const categoryItems = [
     { value: GROUP_FILTER_ALL, label: t('filters.all-categories') },
-    ...Object.values(courseCategory).map((category) => ({
+    ...Object.values(CourseCategory).map((category) => ({
       value: category,
       label: t('course.category', { category }),
     })),
@@ -56,7 +44,7 @@ function AdminGroupsPage() {
         </PageLayout.Heading>
         <PageLayout.Actions>
           <Button nativeButton={false} render={<Link to="/admin/groups/create" />}>
-            <span aria-hidden="true" className="i-ph:plus" />
+            <span aria-hidden="true" className="i-ph:plus-bold" />
             {t('admin.learning.create')}
           </Button>
         </PageLayout.Actions>
@@ -64,11 +52,11 @@ function AdminGroupsPage() {
 
       <div className={styles.controls}>
         <div className={styles['search-row']}>
-          <InputGroup>
-            <InputGroupAddon aria-hidden="true">
-              <span className="i-ph:magnifying-glass" />
-            </InputGroupAddon>
-            <InputGroupInput
+          <InputGroup.Root>
+            <InputGroup.Addon aria-hidden="true">
+              <span className="i-ph:magnifying-glass-bold" />
+            </InputGroup.Addon>
+            <InputGroup.Input
               type="search"
               value={state.query}
               onChange={(event) => functions.handleQueryChange(event.target.value)}
@@ -76,7 +64,7 @@ function AdminGroupsPage() {
               aria-label={t('groups.search.label')}
               autoComplete="off"
             />
-          </InputGroup>
+          </InputGroup.Root>
           <IconButton
             aria-label={t('filters.toggle')}
             title={t('filters.toggle')}
@@ -84,7 +72,7 @@ function AdminGroupsPage() {
             aria-pressed={state.isFiltersOpen}
             onClick={functions.handleFiltersToggle}
           >
-            <span aria-hidden="true" className="i-ph:funnel" />
+            <span aria-hidden="true" className="i-ph:funnel-bold" />
           </IconButton>
         </div>
         {state.isFiltersOpen && (
@@ -161,7 +149,7 @@ function AdminGroupsPage() {
               render={<Link to="/login" />}
               className={styles.login}
             >
-              <span aria-hidden="true" className="i-ph:sign-in" />
+              <span aria-hidden="true" className="i-ph:sign-in-bold" />
               {t('action.enter.title')}
             </Button>
           )}
@@ -169,7 +157,7 @@ function AdminGroupsPage() {
       )}
       {!state.isPending && !state.isError && !state.totalCount && (
         <div className={styles.empty}>
-          <span aria-hidden="true" className="i-ph:users-three" />
+          <span aria-hidden="true" className="i-ph:users-three-bold" />
           <p>{t('groups.empty')}</p>
           <Button nativeButton={false} render={<Link to="/admin/groups/create" />}>
             {t('admin.groups.create-first')}
@@ -178,7 +166,7 @@ function AdminGroupsPage() {
       )}
       {!state.isPending && !state.isError && !!state.totalCount && !state.foundCount && (
         <div className={styles.empty}>
-          <span aria-hidden="true" className="i-ph:magnifying-glass" />
+          <span aria-hidden="true" className="i-ph:magnifying-glass-bold" />
           <p>{t('groups.empty-filtered')}</p>
           <Button type="button" variant="ghost" onClick={functions.handleClearFilters}>
             {t('filters.clear')}
@@ -195,3 +183,7 @@ function AdminGroupsPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/')({
+  component: AdminGroupsPage,
+})

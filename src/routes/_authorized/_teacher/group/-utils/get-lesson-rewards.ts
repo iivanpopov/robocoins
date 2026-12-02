@@ -1,11 +1,11 @@
 import type { BalanceTransactionResponse } from '#/api/types'
 
-export function getLessonRewards(
+export const getLessonRewards = (
   transactions: BalanceTransactionResponse[],
   reasons: string[],
   windowStart: number,
   now: number,
-) {
+) => {
   const rewards = new Map<string, { reason: string; count: number; latest: number }>()
 
   for (const transaction of transactions) {

@@ -1,4 +1,4 @@
-import type { SyntheticEvent } from 'react'
+import { useState, type SyntheticEvent } from 'react'
 
 import { useGetCoursesCourseGet } from '#/api/hooks'
 
@@ -6,23 +6,28 @@ import { useRegisterCategoryStep } from '../../../../-hooks'
 import { filterGroupIdsByCourses, getSelectedCoursesOutsideCategory } from '../../../../-utils'
 import { useRegisterDraft } from '../../../register-provider'
 
-export function useStepGroup() {
+export const useStepGroup = () => {
   const register = useRegisterDraft()
-  const coursesQuery = useGetCoursesCourseGet()
   const navigation = useRegisterCategoryStep()
+  const [hasSelectionError, setHasSelectionError] = useState(false)
 
-  function handleRetryCourses() {
+  const coursesQuery = useGetCoursesCourseGet()
+
+  const course = coursesQuery.data?.find(
+    (item) =>
+      item.category === navigation.category &&
+      item.groups?.length &&
+      register.state.courseIds?.includes(item.id),
+  )
+  const group = course?.groups?.find((item) => register.state.groupIds?.includes(item.id))
+
+  const handleRetryCourses = () => {
     void coursesQuery.refetch()
   }
 
-  const course = coursesQuery.data?.find(
-    (item) => item.category === navigation.category && register.state.courseIds?.includes(item.id),
-  )
-  const group = course?.groups?.find((item) => register.state.groupIds?.includes(item.id))
-  const canSubmit = coursesQuery.isSuccess && !!group
-
   const handleSelectGroup = (id: number) => {
     if (!coursesQuery.isSuccess || !course?.groups?.some((group) => group.id === id)) return
+    setHasSelectionError(false)
     const otherCourses = getSelectedCoursesOutsideCategory(
       coursesQuery.data,
       register.state,
@@ -34,7 +39,11 @@ export function useStepGroup() {
 
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!canSubmit) return
+    if (!coursesQuery.isSuccess) return
+    if (!group) {
+      setHasSelectionError(true)
+      return
+    }
     navigation.handleNextCategory()
   }
 
@@ -42,7 +51,7 @@ export function useStepGroup() {
     state: {
       course,
       selectedGroupId: group?.id,
-      canSubmit,
+      hasSelectionError,
     },
     queries: { courses: coursesQuery },
     functions: { handleSelectGroup, handleSubmit, handleRetryCourses },

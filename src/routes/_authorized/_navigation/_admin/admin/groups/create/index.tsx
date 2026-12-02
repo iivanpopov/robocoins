@@ -1,16 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import {
-  Button,
-  Field,
-  FieldError,
-  FieldLabel,
-  IconButton,
-  Input,
-  Loader,
-  Select,
-} from '#/components/ui'
+import { Button, IconButton, Loader, Select } from '#/components/ui'
 import { CategoryIcon } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 
@@ -21,13 +12,9 @@ import {
   GroupResultPanel,
   TeacherPicker,
 } from '../-components'
-import { useCreateGroupPage } from '../-hooks'
+import { useCreateGroupPage } from './-hooks'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/groups/create/')({
-  component: CreateGroupPage,
-})
-
-function CreateGroupPage() {
+const CreateGroupPage = () => {
   const { state, functions, features } = useCreateGroupPage()
 
   const t = useTranslate()
@@ -49,7 +36,7 @@ function CreateGroupPage() {
           render={<Link to="/admin" />}
           title={t('navigation.groups')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.groups.create.title')}</PageLayout.Title>
@@ -102,7 +89,7 @@ function CreateGroupPage() {
       {!state.createdGroup && state.isCoursesPending && <Loader grow />}
       {!state.createdGroup && state.isCoursesError && state.coursesErrorKey && (
         <GroupRequestError
-          messageKey={state.coursesErrorKey}
+          message={state.coursesErrorKey}
           onRetry={functions.handleRetryCourses}
           isRetrying={state.isCoursesFetching}
         />
@@ -112,7 +99,7 @@ function CreateGroupPage() {
         !state.isCoursesError &&
         !state.hasCourses && (
           <GroupEmptyState
-            icon="i-ph:books"
+            icon="i-ph:books-bold"
             title={t('admin.groups.create.courses-empty-title')}
             description={t('admin.groups.create.courses-empty-description')}
           >
@@ -130,58 +117,41 @@ function CreateGroupPage() {
             submitLabel={t('admin.groups.create.submit')}
             isSubmitting={state.isSubmitting}
           >
-            <features.form.Field name="name">
+            <features.form.AppField name="name">
               {(field) => (
-                <Field>
-                  <FieldLabel htmlFor="group-create-name">{t('groups.name')}</FieldLabel>
-                  <Input
-                    id="group-create-name"
-                    name={field.name}
-                    value={field.state.value}
-                    placeholder={t('admin.groups.create.name-placeholder')}
-                    autoComplete="off"
-                    disabled={state.isSubmitting}
-                    aria-invalid={!!field.state.meta.errors.length}
-                    onChange={(event) => field.handleChange(event.target.value)}
-                    onBlur={field.handleBlur}
-                  />
-                  {!!field.state.meta.errors.length && (
-                    <FieldError>{t('admin.groups.create.name-error')}</FieldError>
-                  )}
-                </Field>
+                <field.Input
+                  id="group-create-name"
+                  label={t('groups.name')}
+                  error={t('admin.groups.create.name-error')}
+                  input={{
+                    placeholder: t('admin.groups.create.name-placeholder'),
+                    autoComplete: 'off',
+                    disabled: state.isSubmitting,
+                  }}
+                />
               )}
-            </features.form.Field>
+            </features.form.AppField>
 
-            <features.form.Field name="courseId">
+            <features.form.AppField name="courseId">
               {(field) => (
-                <Field>
-                  <FieldLabel htmlFor="group-create-course">{t('courses.label')}</FieldLabel>
-                  <Select.Root
-                    name={field.name}
-                    value={field.state.value || null}
-                    onValueChange={(value) => field.handleChange(value ?? '')}
-                    items={courseItems}
-                    disabled={state.isSubmitting}
-                  >
-                    <Select.Trigger id="group-create-course" aria-label={t('courses.label')}>
-                      <Select.Value placeholder={t('admin.groups.create.course-placeholder')} />
-                    </Select.Trigger>
-                    <Select.Content>
-                      {courseItems.map((item) => (
-                        <Select.Item key={item.value} value={item.value}>
-                          {item.label}
-                        </Select.Item>
-                      ))}
-                    </Select.Content>
-                  </Select.Root>
-                  {!!field.state.meta.errors.length && (
-                    <FieldError>{t('admin.groups.create.course-error')}</FieldError>
-                  )}
-                </Field>
+                <field.Select
+                  id="group-create-course"
+                  label={t('courses.label')}
+                  error={t('admin.groups.create.course-error')}
+                  placeholder={t('admin.groups.create.course-placeholder')}
+                  items={courseItems}
+                  disabled={state.isSubmitting}
+                >
+                  {courseItems.map((item) => (
+                    <Select.Item key={item.value} value={item.value}>
+                      {item.label}
+                    </Select.Item>
+                  ))}
+                </field.Select>
               )}
-            </features.form.Field>
+            </features.form.AppField>
 
-            <features.form.Field name="teacherIds">
+            <features.form.AppField name="teacherIds">
               {(field) => (
                 <TeacherPicker
                   label={t('teachers.title')}
@@ -193,14 +163,21 @@ function CreateGroupPage() {
                   isError={state.isTeachersError}
                   isRetrying={state.isTeachersFetching}
                   onRetry={functions.handleRetryTeachers}
-                  isInvalid={field.state.meta.errors.length > 0}
+                  isInvalid={field.state.meta.isTouched && !field.state.meta.isValid}
                 />
               )}
-            </features.form.Field>
+            </features.form.AppField>
 
-            {state.errorKey && <GroupRequestError messageKey={state.errorKey} />}
+            {state.errorKey && <GroupRequestError message={state.errorKey} />}
+            <features.form.AppForm>
+              <features.form.ValidationSummary />
+            </features.form.AppForm>
           </GroupForm>
         )}
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/groups/create/')({
+  component: CreateGroupPage,
+})

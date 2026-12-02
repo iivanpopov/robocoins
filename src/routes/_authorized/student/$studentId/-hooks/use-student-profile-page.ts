@@ -22,16 +22,15 @@ import {
 } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useGetTeacherGroupsTeacherGroupsGet } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import type { StudentProfileResponse } from '#/api/types'
+import { useKeyboardInset } from '#/hooks/use-keyboard-inset'
 import {
   AVATARS,
-  isAvatarRing,
-  isAvatarRingAvailable,
   type AvailableAvatarRing,
   type Avatar,
   type AvatarRing,
 } from '#/routes/-constants'
 import { StudentNicknameSchema } from '#/routes/-schemas'
-import { parseGroupSchedule } from '#/routes/-utils'
+import { isAvatarRing, isAvatarRingAvailable, parseGroupSchedule } from '#/routes/-utils'
 import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
 
 import {
@@ -41,7 +40,6 @@ import {
   type ProfileFieldSaveState,
   type ProfileSaveOutcome,
 } from '../-types'
-import { useKeyboardInset } from './use-keyboard-inset'
 
 const INITIAL_FIELD_SAVE_STATES: Record<ProfileField, ProfileFieldSaveState> = {
   nickname: 'idle',
@@ -49,22 +47,22 @@ const INITIAL_FIELD_SAVE_STATES: Record<ProfileField, ProfileFieldSaveState> = {
   ring: 'idle',
 }
 
-function getPersistedAvatar(profile: StudentProfileResponse | null): Avatar {
+const getPersistedAvatar = (profile: StudentProfileResponse | null): Avatar => {
   return AVATARS.find((candidate) => candidate === profile?.avatar) ?? AVATARS[0]
 }
 
-function getPersistedRing(profile: StudentProfileResponse | null): AvatarRing {
+const getPersistedRing = (profile: StudentProfileResponse | null): AvatarRing => {
   const ring = profile?.avatar_ring
   return isAvatarRing(ring) ? ring : 'none'
 }
 
-function hasProfileChanges(
+const hasProfileChanges = (
   profile: StudentProfileResponse | null,
   isEditing: boolean,
   nicknameDraft: string,
   avatarDraft: Avatar,
   ringDraft: AvatarRing,
-) {
+) => {
   return (
     isEditing &&
     (nicknameDraft.trim() !== (profile?.name ?? '') ||
@@ -73,7 +71,7 @@ function hasProfileChanges(
   )
 }
 
-export function useStudentProfilePage() {
+export const useStudentProfilePage = () => {
   const navigate = useNavigate()
   const params = useParams({ from: '/_authorized/student/$studentId/' })
   const search = useSearch({ from: '/_authorized/student/$studentId/' })
@@ -103,9 +101,12 @@ export function useStudentProfilePage() {
   const studentId = params.studentId
   const fromGroupId = search.fromGroupId ?? null
 
-  const studentQuery = useGetStudentByIdStudentStudentIdGet({
-    path: { student_id: studentId },
-  })
+  const studentQuery = useGetStudentByIdStudentStudentIdGet(
+    {
+      path: { student_id: studentId },
+    },
+    { query: { throwOnError: true } },
+  )
   const profile = studentQuery.data ?? null
   const coursesQuery = useGetCoursesCourseGet({
     query: { enabled: isTeacher },
@@ -136,7 +137,11 @@ export function useStudentProfilePage() {
     )
   }, [isEditing, nicknameDraft, avatarDraft, ringDraft, profile])
 
-  function handleBack() {
+  const handleBack = () => {
+    if (isEditing) {
+      handleCancelEditing()
+      return
+    }
     if (!isTeacher) {
       void navigate({ to: '/' })
       return
@@ -148,7 +153,7 @@ export function useStudentProfilePage() {
     void navigate({ to: '/group' })
   }
 
-  function handleEdit() {
+  const handleEdit = () => {
     void navigate({
       to: '/student/$studentId/edit',
       params: { studentId: studentId },
@@ -156,14 +161,14 @@ export function useStudentProfilePage() {
     })
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (studentQuery.isError && !studentQuery.isFetching) void studentQuery.refetch()
     if (coursesQuery.isError && !coursesQuery.isFetching) void coursesQuery.refetch()
     if (teacherGroupsQuery.isError && !teacherGroupsQuery.isFetching)
       void teacherGroupsQuery.refetch()
   }
 
-  function handleStartEditing() {
+  const handleStartEditing = () => {
     if (!profile || isSaving) return
     setNicknameDraft(profile.name)
     setAvatarDraft(persistedAvatar)
@@ -173,7 +178,7 @@ export function useStudentProfilePage() {
     setIsEditing(true)
   }
 
-  function handleCancelEditing() {
+  const handleCancelEditing = () => {
     if (isSaving) return
     setNicknameDraft(persistedNickname)
     setAvatarDraft(persistedAvatar)
@@ -183,30 +188,30 @@ export function useStudentProfilePage() {
     setIsEditing(false)
   }
 
-  function handleNicknameChange(value: string) {
+  const handleNicknameChange = (value: string) => {
     if (isSaving) return
     setNicknameDraft(value)
     resetFieldSaveState('nickname')
   }
 
-  function handleAvatarSelect(avatar: Avatar) {
+  const handleAvatarSelect = (avatar: Avatar) => {
     if (isSaving) return
     setAvatarDraft(avatar)
     resetFieldSaveState('avatar')
   }
 
-  function handleRingSelect(ring: AvailableAvatarRing) {
+  const handleRingSelect = (ring: AvailableAvatarRing) => {
     if (isSaving || !isAvatarRingAvailable(ring)) return
     setRingDraft(ring)
     resetFieldSaveState('ring')
   }
 
-  function handleTabChange(tab: ProfileEditorTab) {
+  const handleTabChange = (tab: ProfileEditorTab) => {
     if (isSaving) return
     setActiveTab(tab)
   }
 
-  function handleSave() {
+  const handleSave = () => {
     if (saveLockReference.current || !profile) return
     const nickname = nicknameDraft.trim()
     const changedFields = PROFILE_FIELDS.filter((field) => {
@@ -242,11 +247,11 @@ export function useStudentProfilePage() {
     void saveFields(fieldsToSave, nickname, hasNicknameValidationError)
   }
 
-  async function saveFields(
+  const saveFields = async (
     fields: ProfileField[],
     nickname: string,
     hasValidationFailure: boolean,
-  ) {
+  ) => {
     saveLockReference.current = true
     setFieldSaveStates((current) => {
       const next = { ...current }
@@ -285,7 +290,7 @@ export function useStudentProfilePage() {
     }
   }
 
-  function saveField(field: ProfileField, nickname: string) {
+  const saveField = (field: ProfileField, nickname: string) => {
     const path = { student_id: studentId }
     if (field === 'nickname') {
       return nicknameMutation.mutateAsync({ path, body: { new_nickname: nickname } })
@@ -296,7 +301,7 @@ export function useStudentProfilePage() {
     return ringMutation.mutateAsync({ path, body: { new_avatar: ringDraft } })
   }
 
-  async function syncProfileCaches() {
+  const syncProfileCaches = async () => {
     await Promise.all([
       queryClient.invalidateQueries({
         queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path: { student_id: studentId } }),
@@ -312,18 +317,18 @@ export function useStudentProfilePage() {
     await router.invalidate().catch(() => undefined)
   }
 
-  function resetFieldSaveState(field: ProfileField) {
+  const resetFieldSaveState = (field: ProfileField) => {
     setFieldSaveStates((current) =>
       current[field] === 'idle' ? current : { ...current, [field]: 'idle' },
     )
   }
 
-  function handleNavigationDialogOpenChange(isOpen: boolean) {
+  const handleNavigationDialogOpenChange = (isOpen: boolean) => {
     if (isOpen || blocker.status !== 'blocked') return
     blocker.reset()
   }
 
-  function handleConfirmNavigation() {
+  const handleConfirmNavigation = () => {
     if (blocker.status !== 'blocked') return
     blocker.proceed()
   }

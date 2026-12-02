@@ -9,7 +9,7 @@ export interface CourseRowProps {
   className?: string
 }
 
-export function CourseRow({ course, className }: CourseRowProps) {
+export const CourseRow = ({ course, className }: CourseRowProps) => {
   const t = useTranslate()
 
   const groupsCount = course.groups_count ?? course.groups?.length ?? 0

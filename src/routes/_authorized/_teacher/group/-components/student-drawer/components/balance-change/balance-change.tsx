@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { ReactNode } from 'react'
 
-import { Chip, Loader } from '#/components/ui'
+import { Button, Chip, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants'
 import { cn } from '#/utils/cn'
@@ -18,7 +18,7 @@ interface BalanceChangeProps {
   children: ReactNode
 }
 
-export function BalanceChange(props: BalanceChangeProps) {
+export const BalanceChange = (props: BalanceChangeProps) => {
   const t = useTranslate()
   const { refs, state, queries, mutations, functions } = useBalanceChange(props)
 
@@ -41,7 +41,6 @@ export function BalanceChange(props: BalanceChangeProps) {
             {state.reasons.map((reason) => (
               <Chip
                 key={reason}
-                size="lg"
                 tone={state.reasonTone}
                 disabled={mutations.createAwardMutation.isPending}
                 selected={state.selectedReasons.includes(reason)}
@@ -54,13 +53,9 @@ export function BalanceChange(props: BalanceChangeProps) {
         </div>
       </div>
       <div className={styles['direction-toggle']}>
-        <button
+        <Button
           type="button"
           disabled={mutations.createAwardMutation.isPending}
-          className={cn(
-            styles['direction-btn'],
-            state.isPlus && styles['direction-btn-plus-active'],
-          )}
           onClick={() => functions.handleDirectionSelect(AwardDirection.Reward)}
           aria-label={t('award.reward')}
           aria-pressed={state.isPlus}
@@ -68,16 +63,13 @@ export function BalanceChange(props: BalanceChangeProps) {
         >
           {mutations.createAwardMutation.isPending && state.isPlus && <Loader />}
           {(!mutations.createAwardMutation.isPending || state.isMinus) && (
-            <span aria-hidden="true" className={cn('i-ph:star', styles['coin-icon'])} />
+            <span aria-hidden="true" className={cn('i-ph:star-bold', styles['coin-icon'])} />
           )}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
           disabled={mutations.createAwardMutation.isPending}
-          className={cn(
-            styles['direction-btn'],
-            state.isMinus && styles['direction-btn-minus-active'],
-          )}
+          data-variant={(state.isMinus && 'danger') || undefined}
           onClick={() => functions.handleDirectionSelect(AwardDirection.Punish)}
           aria-label={t('award.punish')}
           aria-pressed={state.isMinus}
@@ -85,12 +77,9 @@ export function BalanceChange(props: BalanceChangeProps) {
         >
           {mutations.createAwardMutation.isPending && state.isMinus && <Loader />}
           {(!mutations.createAwardMutation.isPending || state.isPlus) && (
-            <span
-              aria-hidden="true"
-              className={cn('i-ph:gavel', styles['coin-icon'], styles['punish-icon'])}
-            />
+            <span aria-hidden="true" className={cn('i-ph:gavel-bold', styles['coin-icon'])} />
           )}
-        </button>
+        </Button>
       </div>
     </>
   )

@@ -4,16 +4,7 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
 /*
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '#/components/ui'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '#/components/ui'
 */
 import { IconButton, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
@@ -26,6 +17,12 @@ import { useRewardDetailPage } from './-hooks'
 
 import styles from './index.module.css'
 
+const RewardDetailPage = () => {
+  const params = Route.useParams()
+
+  return <RewardDetailContent key={params.rewardId} />
+}
+
 export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/catalog/$rewardId/')({
   params: {
     parse: (params) => {
@@ -37,13 +34,7 @@ export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/cata
   component: RewardDetailPage,
 })
 
-function RewardDetailPage() {
-  const params = Route.useParams()
-
-  return <RewardDetailContent key={params.rewardId} />
-}
-
-function RewardDetailContent() {
+const RewardDetailContent = () => {
   const { state, functions } = useRewardDetailPage()
 
   const t = useTranslate()
@@ -56,7 +47,7 @@ function RewardDetailContent() {
           title={t('navigation.catalog')}
           aria-label={t('navigation.catalog')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title className={styles.title}>
@@ -71,7 +62,7 @@ function RewardDetailContent() {
           {!!state.reward && (
             <p className={styles.price}>
               {t('coins.amount', { count: state.reward.price })}
-              <span className="i-ph:coin" aria-hidden="true" />
+              <span className="i-ph:coin-bold" aria-hidden="true" />
             </p>
           )}
         </PageLayout.Heading>
@@ -100,20 +91,20 @@ function RewardDetailContent() {
             <div className={styles.actions}>
               <button type="button" className={styles.action} onClick={functions.handleEdit}>
                 <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:pencil-simple" />
+                  <span className="i-ph:pencil-simple-bold" />
                 </span>
                 <span className={styles['action-title']}>{t('admin.catalog.details.edit')}</span>
-                <span aria-hidden="true" className={cn('i-ph:caret-right', styles.caret)} />
+                <span aria-hidden="true" className={cn('i-ph:caret-right-bold', styles.caret)} />
               </button>
               <button type="button" className={styles.action} onClick={functions.handleOpenHide}>
                 <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:eye-slash" />
+                  <span className="i-ph:eye-slash-bold" />
                 </span>
                 <span className={styles['action-title']}>{t('admin.catalog.details.hide')}</span>
               </button>
               <button type="button" className={styles.action} onClick={functions.handleOpenShow}>
                 <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:eye" />
+                  <span className="i-ph:eye-bold" />
                 </span>
                 <span className={styles['action-title']}>{t('admin.catalog.details.show')}</span>
               </button>
@@ -124,7 +115,7 @@ function RewardDetailContent() {
                 onClick={functions.handleOpenDelete}
               >
                 <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:trash" />
+                  <span className="i-ph:trash-bold" />
                 </span>
                 <span className={styles['action-title']}>{t('admin.catalog.details.delete')}</span>
               </button>
@@ -207,7 +198,7 @@ function RewardDetailContent() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={functions.handleConfirmDelete}>
+            <AlertDialogAction data-variant="danger" onClick={functions.handleConfirmDelete}>
               {t('action.delete')}
             </AlertDialogAction>
           </AlertDialogFooter>

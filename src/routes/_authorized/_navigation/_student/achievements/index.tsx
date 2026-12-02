@@ -11,21 +11,7 @@ import { useAchievementsPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_student/achievements/')({
-  loader: async ({ context }) => {
-    const profile = context.user as StudentProfileResponse
-    await context.queryClient
-      .query(
-        getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions({
-          path: { student_id: profile.id },
-        }),
-      )
-      .catch(() => undefined)
-  },
-  component: AchievementsPage,
-})
-
-function AchievementsPage() {
+const AchievementsPage = () => {
   const { state, functions } = useAchievementsPage()
 
   const t = useTranslate()
@@ -34,7 +20,7 @@ function AchievementsPage() {
     <PageLayout.Root variant="comfortable" render={<main />}>
       <PageLayout.Header align="end" centered>
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('achievements.back')}>
-          <span className="i-ph:arrow-left" aria-hidden="true" />
+          <span className="i-ph:arrow-left-bold" aria-hidden="true" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('achievements.title')}</PageLayout.Title>
@@ -70,7 +56,10 @@ function AchievementsPage() {
           <ul className={styles.grid}>
             {state.achievements.map((achievement) => (
               <li key={achievement.id}>
-                <AchievementShowcaseItem achievement={achievement} />
+                <AchievementShowcaseItem
+                  achievement={achievement}
+                  earnedCoins={state.earnedCoins}
+                />
               </li>
             ))}
           </ul>
@@ -79,3 +68,17 @@ function AchievementsPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_student/achievements/')({
+  loader: async ({ context }) => {
+    const profile = context.user as StudentProfileResponse
+    await context.queryClient
+      .query(
+        getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions({
+          path: { student_id: profile.id },
+        }),
+      )
+      .catch(() => undefined)
+  },
+  component: AchievementsPage,
+})

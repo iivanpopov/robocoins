@@ -12,7 +12,7 @@ import { useField } from '#/hooks/use-field'
 import { TeacherRegistrationSchema } from '../-schemas'
 import { getRequestErrorStatus } from '../-utils'
 
-export function useTeacherRegistrationPage() {
+export const useTeacherRegistrationPage = () => {
   const navigate = useNavigate()
 
   const [isCopied, setIsCopied] = useState(false)
@@ -33,13 +33,9 @@ export function useTeacherRegistrationPage() {
   const nameField = useField('', {
     schema: TeacherRegistrationSchema.entries.name,
     onChange: () => registerMutation.reset(),
-    onSubmit: async (value) => {
+    onSubmit: (value) => {
       if (registerMutation.isPending) return
-      try {
-        await registerMutation.mutateAsync({ body: { name: value.trim() } })
-      } catch {
-        return
-      }
+      registerMutation.mutate({ body: { name: value.trim() } })
     },
   })
 
@@ -49,25 +45,25 @@ export function useTeacherRegistrationPage() {
     }
   }, [])
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (registerMutation.isPending) return
     void nameField.handleSubmit()
   }
 
-  function handleBack() {
+  const handleBack = () => {
     if (registerMutation.isPending) return
     void navigate({ to: '/admin/people/teachers' })
   }
 
-  function handleRegisterAnother() {
+  const handleRegisterAnother = () => {
     if (registerMutation.isPending) return
     registerMutation.reset()
     setIsCopied(false)
     nameField.reset()
   }
 
-  async function copyAccessCode(accessCode: string) {
+  const copyAccessCode = async (accessCode: string) => {
     try {
       await navigator.clipboard.writeText(accessCode)
       setIsCopied(true)
@@ -78,7 +74,7 @@ export function useTeacherRegistrationPage() {
     }
   }
 
-  function handleCopyCode() {
+  const handleCopyCode = () => {
     if (!registerMutation.data) return
     void copyAccessCode(registerMutation.data.access_code)
   }

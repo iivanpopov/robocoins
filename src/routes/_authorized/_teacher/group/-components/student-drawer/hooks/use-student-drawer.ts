@@ -2,18 +2,18 @@ import { useNavigate } from '@tanstack/react-router'
 
 import type { StudentDrawerProps } from '../student-drawer'
 
-export function useStudentDrawer(props: StudentDrawerProps) {
+export const useStudentDrawer = (props: StudentDrawerProps) => {
   const navigate = useNavigate()
 
-  function handleOpenChange(open: boolean) {
+  const handleOpenChange = (open: boolean) => {
     props.onOpenChange(open)
   }
 
-  function handleClose() {
+  const handleClose = () => {
     handleOpenChange(false)
   }
 
-  function navigateToStudent(path: '/student/$studentId' | '/student/$studentId/edit') {
+  const navigateToStudent = (path: '/student/$studentId' | '/student/$studentId/edit') => {
     if (!props.student) return
     props.onOpenChange(false)
     void navigate({
@@ -23,15 +23,15 @@ export function useStudentDrawer(props: StudentDrawerProps) {
     })
   }
 
-  function handleViewProfile() {
+  const handleViewProfile = () => {
     navigateToStudent('/student/$studentId')
   }
 
-  function handleEditStudent() {
+  const handleEditStudent = () => {
     navigateToStudent('/student/$studentId/edit')
   }
 
-  function handleViewHistory() {
+  const handleViewHistory = () => {
     if (!props.student) return
     void navigate({
       to: '/group/$groupId/student/$studentId/history',

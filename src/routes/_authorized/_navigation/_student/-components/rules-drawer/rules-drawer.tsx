@@ -12,6 +12,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
   Loader,
+  Typography,
 } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { cn } from '#/utils/cn'
@@ -19,26 +20,26 @@ import { cn } from '#/utils/cn'
 import styles from './rules-drawer.module.css'
 
 const RULE_SECTIONS = [
-  { type: 'reward', title: 'profile.rules.reward', icon: 'i-ph:star' },
-  { type: 'punish', title: 'profile.rules.punish', icon: 'i-ph:gavel' },
+  { type: 'reward', title: 'profile.rules.reward', icon: 'i-ph:star-bold' },
+  { type: 'punish', title: 'profile.rules.punish', icon: 'i-ph:gavel-bold' },
 ] as const
 
 interface RulesDrawerProps {
   className?: string
 }
 
-export function RulesDrawer(props: RulesDrawerProps) {
+export const RulesDrawer = (props: RulesDrawerProps) => {
   const [open, setOpen] = useState(false)
   const t = useTranslate()
   const reasonsQuery = useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet({
     query: { enabled: open },
   })
 
-  function handleOpenChange(value: boolean) {
+  const handleOpenChange = (value: boolean) => {
     setOpen(value)
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     void reasonsQuery.refetch()
   }
 
@@ -46,12 +47,16 @@ export function RulesDrawer(props: RulesDrawerProps) {
     <Drawer open={open} onOpenChange={handleOpenChange} showSwipeHandle>
       <DrawerTrigger render={<Button className={props.className} variant="link" />}>
         {t('profile.rules')}
-        <span aria-hidden="true" className="i-ph:caret-right" />
+        <span aria-hidden="true" className="i-ph:caret-right-bold" />
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader className={styles.header}>
-          <DrawerTitle>{t('profile.rules.title')}</DrawerTitle>
-          <DrawerDescription>{t('profile.rules.description')}</DrawerDescription>
+          <DrawerTitle render={<Typography variant="subtitle" />}>
+            {t('profile.rules.title')}
+          </DrawerTitle>
+          <DrawerDescription render={<Typography variant="caption" />}>
+            {t('profile.rules.description')}
+          </DrawerDescription>
         </DrawerHeader>
         <div className={styles.body}>
           {reasonsQuery.isPending && (

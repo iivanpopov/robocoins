@@ -1,14 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
-import {
-  Button,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  Loader,
-} from '#/components/ui'
+import { Button, Field, InputGroup, Loader } from '#/components/ui'
 import { InlineError, ThemedChip } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 import { cn } from '#/utils/cn'
@@ -19,11 +12,7 @@ import { useCatalogPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/catalog/')({
-  component: CatalogPage,
-})
-
-function CatalogPage() {
+const CatalogPage = () => {
   const { state, functions } = useCatalogPage()
 
   const t = useTranslate()
@@ -36,35 +25,39 @@ function CatalogPage() {
         </PageLayout.Heading>
         <PageLayout.Actions>
           <Button nativeButton={false} render={<Link to="/admin/catalog/create" />}>
-            <span className="i-ph:plus" aria-hidden="true" />
+            <span className="i-ph:plus-bold" aria-hidden="true" />
             {t('admin.catalog.add')}
           </Button>
         </PageLayout.Actions>
       </PageLayout.Header>
 
       <div className={styles.filters}>
-        <InputGroup>
-          <InputGroupAddon align="inline-start">
-            <span className="i-ph:magnifying-glass" aria-hidden="true" />
-          </InputGroupAddon>
-          <InputGroupInput
-            type="search"
-            autoComplete="off"
-            value={state.searchQuery}
-            placeholder={t('admin.catalog.search.placeholder')}
-            onChange={(event) => functions.handleSearchChange(event.target.value)}
-          />
-          {!!state.searchQuery && (
-            <InputGroupAddon align="inline-end">
-              <InputGroupButton
-                onClick={functions.handleClearSearch}
-                title={t('action.clear-search.title')}
-              >
-                <span className="i-ph:x" aria-hidden="true" />
-              </InputGroupButton>
-            </InputGroupAddon>
-          )}
-        </InputGroup>
+        <Field>
+          <Field.Label htmlFor="catalog-search">{t('admin.catalog.search.label')}</Field.Label>
+          <InputGroup.Root>
+            <InputGroup.Addon align="inline-start">
+              <span className="i-ph:magnifying-glass-bold" aria-hidden="true" />
+            </InputGroup.Addon>
+            <InputGroup.Input
+              id="catalog-search"
+              type="search"
+              autoComplete="off"
+              value={state.searchQuery}
+              placeholder={t('admin.catalog.search.placeholder')}
+              onChange={(event) => functions.handleSearchChange(event.target.value)}
+            />
+            {!!state.searchQuery && (
+              <InputGroup.Addon align="inline-end">
+                <InputGroup.Button
+                  onClick={functions.handleClearSearch}
+                  title={t('action.clear-search.title')}
+                >
+                  <span className="i-ph:x-bold" aria-hidden="true" />
+                </InputGroup.Button>
+              </InputGroup.Addon>
+            )}
+          </InputGroup.Root>
+        </Field>
 
         <div className={styles['filter-group']}>
           <span className={styles['filter-label']}>{t('admin.catalog.type.label')}</span>
@@ -125,7 +118,7 @@ function CatalogPage() {
 
       {!state.isPending && !state.isError && !state.rewards.length && (
         <div className={styles.empty}>
-          <span className="i-ph:storefront" aria-hidden="true" />
+          <span className="i-ph:storefront-bold" aria-hidden="true" />
           {!state.hasFilters && <p>{t('admin.catalog.empty')}</p>}
           {state.hasFilters && <p>{t('admin.catalog.empty.filtered')}</p>}
           {state.hasFilters && (
@@ -152,3 +145,7 @@ function CatalogPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/catalog/')({
+  component: CatalogPage,
+})

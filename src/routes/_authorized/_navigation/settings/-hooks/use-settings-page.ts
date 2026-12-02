@@ -8,7 +8,7 @@ import { useMotionPreference } from '#/hooks/use-motion-preference'
 import type { PageLayoutVariant } from '#/routes/-components/page-layout'
 import { setAnimationsDisabled } from '#/utils/motion'
 
-export function useSettingsPage() {
+export const useSettingsPage = () => {
   const context = useRouteContext({ from: '/_authorized' })
   const search = useSearch({ from: '/_authorized/_navigation/settings/' })
 
@@ -35,17 +35,17 @@ export function useSettingsPage() {
     logoutMutation.mutate(undefined)
   }
 
-  function handleLogoutDialogOpenChange(open: boolean) {
+  const handleLogoutDialogOpenChange = (open: boolean) => {
     if (logoutMutation.isPending) return
     if (open) logoutMutation.reset()
     setIsLogoutDialogOpen(open)
   }
 
-  function handleRetryCredentials() {
+  const handleRetryCredentials = () => {
     void credentialsQuery.refetch()
   }
 
-  function handleAnimationsChange(checked: boolean) {
+  const handleAnimationsChange = (checked: boolean) => {
     if (motionPreference.systemReducedMotion) return
     if (checked === motionPreference.disabled) return
     setAnimationsDisabled(checked)

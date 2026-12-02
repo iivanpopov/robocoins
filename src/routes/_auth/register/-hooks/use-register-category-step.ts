@@ -11,7 +11,7 @@ export interface RegisterStepSearch {
   drawer?: 'group'
 }
 
-export function useRegisterCategoryStep() {
+export const useRegisterCategoryStep = () => {
   const register = useRegisterDraft()
 
   const search = useSearch({ from: '/_auth/register' })

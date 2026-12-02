@@ -21,7 +21,7 @@ import { parseGroupSchedule } from '#/routes/-utils'
 
 import { StudentSortOrder } from '../-constants'
 
-export function useGroupStudentsPage() {
+export const useGroupStudentsPage = () => {
   const params = useParams({ from: '/_authorized/_teacher/group/$groupId' })
   const loaderData = useLoaderData({ from: '/_authorized/_teacher/group/$groupId' })
 
@@ -37,9 +37,12 @@ export function useGroupStudentsPage() {
   const t = useTranslate()
   const queryClient = useQueryClient()
   const coursesQuery = useGetCoursesCourseGet()
-  const groupQuery = useGetGroupByIdGroupIdGroupIdGet({
-    path: { group_id: Number(params.groupId) },
-  })
+  const groupQuery = useGetGroupByIdGroupIdGroupIdGet(
+    {
+      path: { group_id: Number(params.groupId) },
+    },
+    { query: { throwOnError: true } },
+  )
   const awardPracticeMutation = useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost({
     mutation: {
       retry: false,
@@ -84,13 +87,13 @@ export function useGroupStudentsPage() {
     },
   })
 
-  function handlePracticeDialogOpenChange(open: boolean) {
+  const handlePracticeDialogOpenChange = (open: boolean) => {
     if (awardPracticeMutation.isPending) return
     if (open) awardPracticeMutation.reset()
     setIsPracticeDialogOpen(open)
   }
 
-  function handleAwardPractice() {
+  const handleAwardPractice = () => {
     if (
       awardPracticeMutation.isPending ||
       !groupQuery.isSuccess ||
@@ -100,28 +103,28 @@ export function useGroupStudentsPage() {
     awardPracticeMutation.mutate({ path: { group_id: Number(params.groupId) } })
   }
 
-  function handleSearchChange(query: string) {
+  const handleSearchChange = (query: string) => {
     setSearchQuery(query)
   }
 
-  function handleSortChange(nextSortOrder: StudentSortOrder) {
+  const handleSortChange = (nextSortOrder: StudentSortOrder) => {
     setSortOrder(nextSortOrder)
   }
 
-  function handleSelectStudent(student: StudentProfileResponse & { avatar: Avatar }) {
+  const handleSelectStudent = (student: StudentProfileResponse & { avatar: Avatar }) => {
     setSelectedStudent(student)
     setIsDrawerOpen(true)
   }
 
-  function handleDrawerOpenChange(isOpen: boolean) {
+  const handleDrawerOpenChange = (isOpen: boolean) => {
     setIsDrawerOpen(isOpen)
   }
 
-  function handleDrawerOpenChangeComplete(isOpen: boolean) {
+  const handleDrawerOpenChangeComplete = (isOpen: boolean) => {
     if (!isOpen) setSelectedStudent(null)
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     void groupQuery.refetch()
     void coursesQuery.refetch()
   }

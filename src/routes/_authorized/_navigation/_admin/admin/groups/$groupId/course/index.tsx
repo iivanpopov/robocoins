@@ -15,8 +15,16 @@ import { CategoryIcon } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
-import { useGroupCoursePage } from '../../-hooks'
 import { parseGroupIdParams } from '../../-utils'
+import { useGroupCoursePage } from './-hooks'
+
+const GroupCourseRoute = () => {
+  const params = useParams({
+    from: '/_authorized/_navigation/_admin/admin/groups/$groupId/course/',
+  })
+
+  return <GroupCoursePage key={params.groupId} />
+}
 
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/groups/$groupId/course/',
@@ -25,15 +33,7 @@ export const Route = createFileRoute(
   component: GroupCourseRoute,
 })
 
-function GroupCourseRoute() {
-  const params = useParams({
-    from: '/_authorized/_navigation/_admin/admin/groups/$groupId/course/',
-  })
-
-  return <GroupCoursePage key={params.groupId} />
-}
-
-function GroupCoursePage() {
+const GroupCoursePage = () => {
   const { state, functions, features } = useGroupCoursePage()
 
   const t = useTranslate()
@@ -55,7 +55,7 @@ function GroupCoursePage() {
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
           title={t('admin.groups.back-to-group')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.groups.change-course.title')}</PageLayout.Title>
@@ -69,14 +69,14 @@ function GroupCoursePage() {
       {state.isPending && <Loader grow />}
       {state.isError && state.errorKey && (
         <GroupRequestError
-          messageKey={state.errorKey}
+          message={state.errorKey}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:users-three"
+          icon="i-ph:users-three-bold"
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >
@@ -88,7 +88,7 @@ function GroupCoursePage() {
 
       {state.group && !state.errorKey && !state.courses.length && (
         <GroupEmptyState
-          icon="i-ph:books"
+          icon="i-ph:books-bold"
           title={t('admin.groups.change-course.courses-empty-title')}
           description={t('admin.groups.change-course.courses-empty-description')}
         >

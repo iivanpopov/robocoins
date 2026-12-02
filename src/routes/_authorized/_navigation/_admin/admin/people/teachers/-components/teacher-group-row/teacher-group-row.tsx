@@ -6,12 +6,12 @@ export interface TeacherGroupRowProps {
   className?: string
 }
 
-export function TeacherGroupRow({ group, className }: TeacherGroupRowProps) {
+export const TeacherGroupRow = ({ group, className }: TeacherGroupRowProps) => {
   return (
     <LearningCard.Root className={className} render={<article />}>
       <LearningCard.Row>
         <LearningCard.Icon>
-          <span className="i-ph:users-three" />
+          <span className="i-ph:users-three-bold" />
         </LearningCard.Icon>
         <LearningCard.Content>
           <LearningCard.Title>{group.name}</LearningCard.Title>

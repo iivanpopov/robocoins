@@ -6,9 +6,9 @@ import { formatSignedAmount } from '#/routes/-utils'
 
 import styles from './practice-result.module.css'
 
-function getSignedAmount(
+const getSignedAmount = (
   transaction: GroupPracticeAwardResponse['students'][number]['transaction'],
-) {
+) => {
   if (transaction.operation === 'deposit') return transaction.amount
   return -transaction.amount
 }
@@ -23,7 +23,7 @@ export interface PracticeResultProps {
   onRefreshData: () => void
 }
 
-export function PracticeResult({
+export const PracticeResult = ({
   result,
   studentNames,
   groupStudentsCount,
@@ -31,14 +31,14 @@ export function PracticeResult({
   isRefreshing,
   onReset,
   onRefreshData,
-}: PracticeResultProps) {
+}: PracticeResultProps) => {
   const t = useTranslate()
 
   return (
     <div className={styles.result}>
       <header className={styles.header}>
         <span aria-hidden="true" className={styles.icon}>
-          <span className="i-ph:check-circle" />
+          <span className="i-ph:check-circle-bold" />
         </span>
         <div className={styles.heading}>
           <h2 className={styles.title}>{t('admin.operations.practice.result.title')}</h2>
@@ -91,7 +91,6 @@ export function PracticeResult({
           <p>{t('admin.operations.result.refresh-error')}</p>
           <Button
             variant="ghost"
-            size="sm"
             onClick={onRefreshData}
             disabled={isRefreshing}
             aria-busy={isRefreshing}

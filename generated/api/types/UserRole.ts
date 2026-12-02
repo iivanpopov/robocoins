@@ -3,10 +3,10 @@
 * Do not edit manually.
 */
 
-export const userRole = {
-  student: 'student',
-  teacher: 'teacher',
-  admin: 'admin',
+export const UserRole = {
+  Student: 'student',
+  Teacher: 'teacher',
+  Admin: 'admin',
 } as const;
 
-export type UserRoleKey = (typeof userRole)[keyof typeof userRole];
+export type UserRoleKey = (typeof UserRole)[keyof typeof UserRole];

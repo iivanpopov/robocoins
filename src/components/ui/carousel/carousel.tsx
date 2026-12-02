@@ -37,15 +37,15 @@ interface CarouselContextValue {
 
 const CarouselContext = createContext<CarouselContextValue | null>(null)
 
-export function useCarousel() {
+export const useCarousel = () => {
   const context = use(CarouselContext)
 
-  if (!context) throw new Error('useCarousel must be used within a <Carousel />')
+  if (!context) throw new Error('useCarousel must be used within Carousel.Root')
 
   return context
 }
 
-export function Carousel({ opts, plugins, setApi, className, children, ...props }: CarouselProps) {
+const CarouselRoot = ({ opts, plugins, setApi, className, children, ...props }: CarouselProps) => {
   const motionPreference = useMotionPreference()
   const [carouselRef, api] = useEmblaCarousel(
     {
@@ -73,7 +73,7 @@ export function Carousel({ opts, plugins, setApi, className, children, ...props 
     if (!api) return
 
     const onSelect = (api: NonNullable<CarouselApi>) => setSelectedIndex(api.selectedScrollSnap())
-    function handlePointerUp(api: NonNullable<CarouselApi>) {
+    const handlePointerUp = (api: NonNullable<CarouselApi>) => {
       if (prefersReducedMotion()) api.scrollTo(api.selectedScrollSnap(), true)
     }
 
@@ -97,6 +97,8 @@ export function Carousel({ opts, plugins, setApi, className, children, ...props 
   )
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.target instanceof HTMLInputElement && event.target.type === 'radio') return
+
     if (event.key === 'ArrowLeft') {
       event.preventDefault()
       scrollPrev()
@@ -123,7 +125,7 @@ export function Carousel({ opts, plugins, setApi, className, children, ...props 
 
 export interface CarouselContentProps extends ComponentProps<'div'> {}
 
-export function CarouselContent({ className, ...props }: CarouselContentProps) {
+const CarouselContent = ({ className, ...props }: CarouselContentProps) => {
   const carousel = useCarousel()
 
   return (
@@ -135,7 +137,7 @@ export function CarouselContent({ className, ...props }: CarouselContentProps) {
 
 export interface CarouselItemProps extends ComponentProps<'div'> {}
 
-export function CarouselItem({ className, ...props }: CarouselItemProps) {
+const CarouselItem = ({ className, ...props }: CarouselItemProps) => {
   return (
     <div
       {...props}
@@ -144,4 +146,10 @@ export function CarouselItem({ className, ...props }: CarouselItemProps) {
       className={cn(styles.item, className)}
     />
   )
+}
+
+export const Carousel = {
+  Root: CarouselRoot,
+  Content: CarouselContent,
+  Item: CarouselItem,
 }

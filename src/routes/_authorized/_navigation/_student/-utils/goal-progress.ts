@@ -13,11 +13,11 @@ const GoalProgressSnapshotSchema = v.object({
 
 export type GoalProgressSnapshot = v.InferOutput<typeof GoalProgressSnapshotSchema>
 
-export function getGoalProgressStorageKey(studentId: number) {
+export const getGoalProgressStorageKey = (studentId: number) => {
   return `robocoins-goal-progress-${studentId}`
 }
 
-export function getGoalProgressSnapshot(data: RewardProgressResponse | undefined) {
+export const getGoalProgressSnapshot = (data: RewardProgressResponse | undefined) => {
   if (!data?.current_goal) return null
 
   const snapshot = {
@@ -31,7 +31,7 @@ export function getGoalProgressSnapshot(data: RewardProgressResponse | undefined
   return snapshot
 }
 
-export function getSavedGoalProgressSnapshot(studentId: number) {
+export const getSavedGoalProgressSnapshot = (studentId: number) => {
   const saved = readExpiringStorage(getGoalProgressStorageKey(studentId))
   if (!saved) return null
 
@@ -39,17 +39,20 @@ export function getSavedGoalProgressSnapshot(studentId: number) {
   return parsed.success ? parsed.output : null
 }
 
-export function getGoalProgressOrigin(
+export const getGoalProgressOrigin = (
   previous: GoalProgressSnapshot | null,
   snapshot: GoalProgressSnapshot | null,
-) {
+) => {
   if (!previous || !snapshot) return null
   if (previous.goalId !== snapshot.goalId || previous.price !== snapshot.price) return null
   if (previous.balance >= snapshot.balance || previous.progress >= snapshot.progress) return null
   return previous.progress
 }
 
-export function saveGoalProgressSnapshot(studentId: number, snapshot: GoalProgressSnapshot | null) {
+export const saveGoalProgressSnapshot = (
+  studentId: number,
+  snapshot: GoalProgressSnapshot | null,
+) => {
   const key = getGoalProgressStorageKey(studentId)
 
   if (!snapshot) {

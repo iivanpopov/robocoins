@@ -23,14 +23,7 @@ import { parseAchievementIdParams } from '../../-utils'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/',
-)({
-  params: { parse: (params) => parseAchievementIdParams(params) },
-  component: DeleteAchievementPage,
-})
-
-function DeleteAchievementPage() {
+const DeleteAchievementPage = () => {
   const { state, mutations, functions } = useDeleteAchievementPage()
 
   const t = useTranslate()
@@ -43,7 +36,7 @@ function DeleteAchievementPage() {
           render={<Link to="/admin/achievements" />}
           title={t('admin.achievements.title')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.achievements.delete.title')}</PageLayout.Title>
@@ -92,7 +85,7 @@ function DeleteAchievementPage() {
             onClick={() => functions.handleDialogOpenChange(true)}
           >
             {mutations.delete.isPending && <Loader />}
-            {!mutations.delete.isPending && <span aria-hidden="true" className="i-ph:trash" />}
+            {!mutations.delete.isPending && <span aria-hidden="true" className="i-ph:trash-bold" />}
             {!mutations.delete.isPending && t('admin.achievements.delete.action')}
           </Button>
         </section>
@@ -101,7 +94,7 @@ function DeleteAchievementPage() {
       {mutations.delete.isSuccess && state.deletedAchievement && (
         <section className={styles.section} role="status">
           <span aria-hidden="true" className={styles['success-icon']}>
-            <span className="i-ph:check-circle" />
+            <span className="i-ph:check-circle-bold" />
           </span>
           <PageLayout.Heading>
             <PageLayout.Title>{t('admin.achievements.delete.result.title')}</PageLayout.Title>
@@ -132,6 +125,7 @@ function DeleteAchievementPage() {
             <AlertDialogFooter>
               <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
               <AlertDialogAction
+                data-variant="danger"
                 disabled={mutations.delete.isPending}
                 onClick={functions.handleConfirmDelete}
               >
@@ -144,3 +138,10 @@ function DeleteAchievementPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/',
+)({
+  params: { parse: (params) => parseAchievementIdParams(params) },
+  component: DeleteAchievementPage,
+})

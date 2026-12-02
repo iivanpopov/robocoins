@@ -8,7 +8,7 @@ import { useField } from '#/hooks/use-field'
 import { DeleteTeacherStateSchema } from '../-schemas'
 import { useTeacherRecord } from './use-teacher-record'
 
-export function useTeacherDeletePage() {
+export const useTeacherDeletePage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/teachers/$userId/delete/',
   })
@@ -21,13 +21,13 @@ export function useTeacherDeletePage() {
   const teacherData = useTeacherRecord(teacherId)
 
   const confirmationField = useField('', {
-    customValidate: (value) => {
-      const result = v.safeParse(DeleteTeacherStateSchema.entries.confirmation, value)
-      if (!result.success) return 'invalid'
-      if (!teacherData.state.isAvailable) return 'unavailable'
-      if (result.output !== teacherData.state.name) return 'mismatch'
-      return undefined
-    },
+    schema: v.pipe(
+      v.string('invalid'),
+      v.trim(),
+      v.check((value) => v.is(DeleteTeacherStateSchema.entries.confirmation, value), 'invalid'),
+      v.check(() => teacherData.state.isAvailable, 'unavailable'),
+      v.check((value) => value === teacherData.state.name, 'mismatch'),
+    ),
     onSubmit: (value) => {
       if (!teacherData.state.isAvailable || isDeletedLocally) return
       if (value.trim() !== teacherData.state.name) return
@@ -35,17 +35,17 @@ export function useTeacherDeletePage() {
     },
   })
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!teacherData.state.isAvailable || isDeletedLocally) return
     void confirmationField.handleSubmit()
   }
 
-  function handleDialogOpenChange(isOpen: boolean) {
+  const handleDialogOpenChange = (isOpen: boolean) => {
     setIsDialogOpen(isOpen)
   }
 
-  function handleConfirmDelete() {
+  const handleConfirmDelete = () => {
     if (!teacherData.state.isAvailable || isDeletedLocally) return
     setIsDialogOpen(false)
     setIsDeletedLocally(true)

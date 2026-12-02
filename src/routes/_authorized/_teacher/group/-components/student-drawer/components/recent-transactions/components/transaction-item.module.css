@@ -1,11 +1,11 @@
-.container {
+.root {
   position: relative;
   width: 100%;
   overflow: hidden;
   touch-action: pan-y;
 }
 
-.confirm-surface {
+.confirmation {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -15,17 +15,17 @@
   justify-content: flex-start;
   padding-left: var(--spacing-lg);
   color: oklch(from var(--surface) l c h / 60%);
-  background: var(--red-600);
+  background: var(--error);
   border-radius: var(--rounded-md);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
-.dragging.confirm-surface {
+.confirmation[data-dragging] {
   transition: none;
 }
 
-.ready .confirm-surface {
+.root[data-ready] .confirmation {
   color: var(--surface);
 }
 
@@ -34,10 +34,9 @@
   font-size: 1.5rem;
 }
 
-.confirm-action {
-  display: none;
-  flex-shrink: 0;
-  padding: 0;
+.action {
+  min-height: 2.75rem;
+  padding: var(--spacing-xs);
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 700;
@@ -48,20 +47,17 @@
   border: 0;
 }
 
-.confirming .confirm-surface {
+.root[data-confirming] .confirmation {
   justify-content: center;
+  padding-inline: var(--spacing-xs);
   color: var(--surface);
 }
 
-.confirming .confirm-indicator {
+.root[data-confirming] .confirm-indicator {
   display: none;
 }
 
-.confirming .confirm-action {
-  display: inline-flex;
-}
-
-.confirm-action:disabled {
+.action:disabled {
   cursor: default;
   opacity: 0.6;
 }
@@ -83,11 +79,34 @@
   border-radius: var(--rounded-md);
 }
 
-.dragging.item {
+.item[data-dragging] {
   cursor: grabbing;
 }
 
-.exiting {
+.trigger {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: var(--spacing-sm);
+  margin-left: auto;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--error-text);
+  cursor: pointer;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--rounded-sm);
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+
+.root[data-exiting] {
   pointer-events: none;
   animation: transaction-disappear 0.15s ease-in forwards;
 }
@@ -116,14 +135,14 @@
   border-radius: var(--rounded-full);
 }
 
-.amount-plus {
-  color: var(--brand);
+.amount[data-tone='positive'] {
+  color: var(--foreground);
   background: oklch(from var(--brand) l c h / 14%);
 }
 
-.amount-minus {
-  color: var(--red-600);
-  background: oklch(from var(--red-600) l c h / 14%);
+.amount[data-tone='negative'] {
+  color: var(--error-text);
+  background: oklch(from var(--error) l c h / 14%);
 }
 
 .details {

@@ -25,14 +25,7 @@ import { useStudentGroupsPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/',
-)({
-  params: { parse: (params) => parseStudentIdParams(params) },
-  component: StudentGroupsRoute,
-})
-
-function StudentGroupsRoute() {
+const StudentGroupsRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/',
   })
@@ -40,7 +33,14 @@ function StudentGroupsRoute() {
   return <StudentGroupsPage key={params.studentId} />
 }
 
-function StudentGroupsPage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/',
+)({
+  params: { parse: (params) => parseStudentIdParams(params) },
+  component: StudentGroupsRoute,
+})
+
+const StudentGroupsPage = () => {
   const { state, functions } = useStudentGroupsPage()
 
   const t = useTranslate()
@@ -77,7 +77,7 @@ function StudentGroupsPage() {
           }
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.students.groups.title')}</PageLayout.Title>
@@ -258,7 +258,6 @@ function StudentGroupsPage() {
                     <LearningCard.Actions>
                       <Button
                         variant="ghost"
-                        size="sm"
                         onClick={() => functions.handleOpenRemoveDialog(group.id)}
                         disabled={state.membership.isOperating}
                         aria-label={t('admin.students.groups.memberships.remove-label', {
@@ -295,6 +294,7 @@ function StudentGroupsPage() {
                   {t('action.cancel')}
                 </AlertDialogCancel>
                 <AlertDialogAction
+                  data-variant="danger"
                   onClick={functions.handleConfirmRemove}
                   disabled={state.membership.isOperating}
                 >

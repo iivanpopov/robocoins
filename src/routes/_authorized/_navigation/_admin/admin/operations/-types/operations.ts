@@ -1,14 +1,14 @@
-import type { BalanceChangeReasonsKey } from '#/api/types'
+import type { BalanceChangeReasonsKey, BalanceChangeTypeKey } from '#/api/types'
 import type { ApiErrorKind } from '#/routes/_authorized/_navigation/_admin/admin/-utils'
 
-import type { OperationDirection } from '../-constants'
+import type { OperationBatchKind } from '../-constants'
 
 export type StudentOperationStatus = 'pending' | 'success' | 'failure' | 'unknown'
 
 export type HistoryCheckStatus = 'idle' | 'checking' | 'checked' | 'error'
 
 export interface OperationBatchSnapshot {
-  direction: OperationDirection
+  direction: BalanceChangeTypeKey
   reasons: BalanceChangeReasonsKey[]
 }
 
@@ -26,7 +26,7 @@ export interface StudentOperationResult {
 }
 
 export interface PendingOperation extends OperationBatchSnapshot {
-  kind: 'initial' | 'retry'
+  kind: OperationBatchKind
   studentIds: number[]
 }
 

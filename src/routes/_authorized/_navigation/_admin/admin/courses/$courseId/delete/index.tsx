@@ -26,14 +26,7 @@ import { useCourseDeletePage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/courses/$courseId/delete/',
-)({
-  params: { parse: (params) => parseCourseIdParams(params) },
-  component: CourseDeleteRoute,
-})
-
-function CourseDeleteRoute() {
+const CourseDeleteRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/courses/$courseId/delete/',
   })
@@ -41,7 +34,14 @@ function CourseDeleteRoute() {
   return <CourseDeletePage key={params.courseId} />
 }
 
-function CourseDeletePage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/courses/$courseId/delete/',
+)({
+  params: { parse: (params) => parseCourseIdParams(params) },
+  component: CourseDeleteRoute,
+})
+
+const CourseDeletePage = () => {
   const { state, functions, features } = useCourseDeletePage()
 
   const t = useTranslate()
@@ -54,7 +54,7 @@ function CourseDeletePage() {
           render={<Link to="/admin/courses/$courseId" params={{ courseId: state.courseId }} />}
           title={t('admin.courses.back-to-course')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.courses.delete.title')}</PageLayout.Title>
@@ -74,7 +74,7 @@ function CourseDeletePage() {
       )}
       {state.isNotFound && (
         <CourseEmptyState
-          icon="i-ph:books"
+          icon="i-ph:books-bold"
           title={t('admin.courses.not-found.title')}
           description={t('admin.courses.not-found.description')}
         >
@@ -101,11 +101,16 @@ function CourseDeletePage() {
               placeholder={t('courses.name')}
               autoComplete="off"
               aria-invalid={!!features.confirmationField.error}
+              aria-describedby={
+                features.confirmationField.error ? 'course-delete-error' : undefined
+              }
               onChange={(event) => features.confirmationField.handleChange(event.target.value)}
               onBlur={features.confirmationField.handleBlur}
             />
             {features.confirmationField.error && (
-              <FieldError>{t('admin.courses.delete.confirm-error')}</FieldError>
+              <FieldError id="course-delete-error">
+                {t('admin.courses.delete.confirm-error')}
+              </FieldError>
             )}
           </Field>
         </CourseForm>
@@ -122,7 +127,7 @@ function CourseDeletePage() {
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-              <AlertDialogAction onClick={functions.handleConfirmDelete}>
+              <AlertDialogAction data-variant="danger" onClick={functions.handleConfirmDelete}>
                 {t('action.confirm')}
               </AlertDialogAction>
             </AlertDialogFooter>

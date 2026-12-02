@@ -14,7 +14,7 @@ export interface AchievementRowProps {
   achievement: AchievementResponse
 }
 
-export function AchievementRow(props: AchievementRowProps) {
+export const AchievementRow = (props: AchievementRowProps) => {
   const t = useTranslate()
   const tier = getAchievementArtworkTier(props.achievement.required_coins)
 
@@ -36,7 +36,6 @@ export function AchievementRow(props: AchievementRowProps) {
       </div>
       <Button
         variant="ghost"
-        size="sm"
         nativeButton={false}
         render={
           <Link

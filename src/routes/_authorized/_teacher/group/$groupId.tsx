@@ -25,23 +25,7 @@ import { useGroupStudentsPage } from './-hooks'
 
 import styles from './$groupId.module.css'
 
-export const Route = createFileRoute('/_authorized/_teacher/group/$groupId')({
-  loader: async ({ context, params }) => {
-    await Promise.allSettled([
-      context.queryClient.query(
-        getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: Number(params.groupId) } }),
-      ),
-      context.queryClient.query(getCoursesCourseGetQueryOptions()),
-      context.queryClient.query(
-        getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions(),
-      ),
-    ])
-    return { now: Date.now() }
-  },
-  component: GroupStudentsPage,
-})
-
-function GroupStudentsPage() {
+const GroupStudentsPage = () => {
   const { state, mutations, functions } = useGroupStudentsPage()
 
   const t = useTranslate()
@@ -51,7 +35,7 @@ function GroupStudentsPage() {
       <PageLayout.Header align="end" centered size="compact">
         <PageLayout.Actions>
           <IconButton nativeButton={false} render={<Link to="/group" />} title={t('group.back')}>
-            <span aria-hidden="true" className="i-ph:arrow-left" />
+            <span aria-hidden="true" className="i-ph:arrow-left-bold" />
           </IconButton>
           <RewardsGuide />
         </PageLayout.Actions>
@@ -123,7 +107,7 @@ function GroupStudentsPage() {
             render={<Button className={styles['practice-award-btn']} />}
             disabled={!state.canAwardPractice || mutations.awardPractice.isPending}
           >
-            <span aria-hidden="true" className="i-ph:coin" />
+            <span aria-hidden="true" className="i-ph:coin-bold" />
             {t('group.practice.award')}
           </AlertDialogTrigger>
           <AlertDialogContent>
@@ -163,3 +147,19 @@ function GroupStudentsPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_teacher/group/$groupId')({
+  loader: async ({ context, params }) => {
+    await Promise.allSettled([
+      context.queryClient.query(
+        getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: Number(params.groupId) } }),
+      ),
+      context.queryClient.query(getCoursesCourseGetQueryOptions()),
+      context.queryClient.query(
+        getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions(),
+      ),
+    ])
+    return { now: Date.now() }
+  },
+  component: GroupStudentsPage,
+})

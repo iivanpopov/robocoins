@@ -8,7 +8,7 @@ import { RegisterStep } from '#/routes/_auth/register/-constants'
 
 import { useRegisterDraft } from '../../../register-provider'
 
-export function useStepAvatar() {
+export const useStepAvatar = () => {
   const register = useRegisterDraft()
 
   const navigate = useNavigate({ from: '/register' })
@@ -41,21 +41,25 @@ export function useStepAvatar() {
     }
   }, [api])
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!register.state.avatar) return
-    void navigate({
+    const avatar = AVATARS[api?.selectedScrollSnap() ?? initialIndex]
+    if (avatar !== register.state.avatar) await register.setState({ avatar })
+    await navigate({
       search: { step: RegisterStep.View },
       viewTransition: { types: ['slide-forward', 'register-avatar'] },
     })
   }
 
-  const previousCategory = register.state.categories!.at(-1)!
+  const previousCategory = register.state.categories?.at(-1)
+  const previousSearch = previousCategory
+    ? { step: RegisterStep.Course, category: previousCategory }
+    : { step: RegisterStep.Category }
 
   return {
     state: {
       initialIndex,
-      previousSearch: { step: RegisterStep.Course, category: previousCategory },
+      previousSearch,
     },
     functions: {
       setApi,

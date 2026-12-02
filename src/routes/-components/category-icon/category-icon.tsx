@@ -2,12 +2,12 @@ import type { CourseCategoryKey } from '#/api/types'
 import { cn } from '#/utils/cn'
 
 const CATEGORY_ICON: Record<CourseCategoryKey, string> = {
-  'game dev': 'i-ph:game-controller',
-  embedded: 'i-ph:cpu',
-  'no category': 'i-ph:shapes',
-  primary: 'i-ph:rocket-launch',
-  python: 'i-ph:file-py',
-  web: 'i-ph:globe',
+  'game dev': 'i-ph:game-controller-bold',
+  embedded: 'i-ph:cpu-bold',
+  'no category': 'i-ph:shapes-bold',
+  primary: 'i-ph:rocket-launch-bold',
+  python: 'i-ph:file-py-bold',
+  web: 'i-ph:globe-bold',
 }
 
 export interface CategoryIconProps {
@@ -15,6 +15,6 @@ export interface CategoryIconProps {
   className?: string
 }
 
-export function CategoryIcon({ category, className }: CategoryIconProps) {
+export const CategoryIcon = ({ category, className }: CategoryIconProps) => {
   return <span className={cn(CATEGORY_ICON[category], className)} />
 }

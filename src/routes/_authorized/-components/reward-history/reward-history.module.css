@@ -24,7 +24,7 @@
 }
 
 .deposit {
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .cancelled {

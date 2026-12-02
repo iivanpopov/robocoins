@@ -1,56 +1,52 @@
+import { useSelector } from '@tanstack/react-form'
 import { useQueryClient } from '@tanstack/react-query'
 import type { SyntheticEvent } from 'react'
 import { useState } from 'react'
 
 import { useCreateCourseCoursePost } from '#/api/hooks/useCreateCourseCoursePost'
 import { getCoursesCourseGetQueryKey } from '#/api/hooks/useGetCoursesCourseGet'
-import type { CourseCategoryKey, CourseResponse } from '#/api/types'
-import { useForm } from '#/hooks/use-form'
+import type { CourseResponse } from '#/api/types'
+import { useAppForm } from '#/lib/form'
 
-import { CreateCourseStateSchema } from '../../-schemas'
+import { createCourseFormOptions } from '../-lib'
 import type { CourseErrorKey } from '../../-types'
 import { getCourseErrorKey } from '../../-utils'
 
-export function useCreateCoursePage() {
+export const useCreateCoursePage = () => {
   const queryClient = useQueryClient()
 
   const [createdCourse, setCreatedCourse] = useState<CourseResponse | null>(null)
 
-  const createCourseMutation = useCreateCourseCoursePost()
-
-  const form = useForm({
-    initialValues: {
-      name: '',
-      category: 'embedded' as CourseCategoryKey,
-    },
-    schema: CreateCourseStateSchema,
-    onChange: () => createCourseMutation.reset(),
-    onSubmit: async (value) => {
-      if (createCourseMutation.isPending || createdCourse) return
-
-      try {
-        const course = await createCourseMutation.mutateAsync({
-          body: { name: value.name.trim(), category: value.category },
-        })
+  const createCourseMutation = useCreateCourseCoursePost({
+    mutation: {
+      onSuccess: async (course) => {
         setCreatedCourse(course)
         await queryClient
           .invalidateQueries({ queryKey: getCoursesCourseGetQueryKey() })
           .catch(() => undefined)
-      } catch {
-        return
-      }
+      },
     },
   })
 
-  const isFormSubmitting = form.state.isSubmitting
+  const form = useAppForm({
+    ...createCourseFormOptions,
+    listeners: { onChange: () => createCourseMutation.reset() },
+    onSubmit: (submission) => {
+      if (createCourseMutation.isPending || createdCourse) return
+      const value = submission.value
+      createCourseMutation.mutate({ body: { name: value.name.trim(), category: value.category } })
+    },
+  })
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const isFormSubmitting = useSelector(form.store, (formState) => formState.isSubmitting)
+
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (createCourseMutation.isPending || createdCourse) return
     void form.handleSubmit()
   }
 
-  function handleCreateAnother() {
+  const handleCreateAnother = () => {
     if (createCourseMutation.isPending) return
     setCreatedCourse(null)
     createCourseMutation.reset()

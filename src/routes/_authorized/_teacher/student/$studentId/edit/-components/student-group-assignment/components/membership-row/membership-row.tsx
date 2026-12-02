@@ -12,7 +12,7 @@ interface MembershipRowProps {
   onRemove: (group: GroupCardData) => void
 }
 
-export function MembershipRow(props: MembershipRowProps) {
+export const MembershipRow = (props: MembershipRowProps) => {
   const t = useTranslate()
 
   return (
@@ -22,21 +22,19 @@ export function MembershipRow(props: MembershipRowProps) {
         <>
           <Button
             variant="ghost"
-            size="sm"
             onClick={() => props.onTransfer(props.group)}
             disabled={props.disabled}
           >
-            <span aria-hidden="true" className="i-ph:arrows-left-right" />
+            <span aria-hidden="true" className="i-ph:arrows-left-right-bold" />
             {t('student.edit.groups.transfer-action')}
           </Button>
           <Button
             variant="ghost"
-            size="sm"
             className={styles.remove}
             onClick={() => props.onRemove(props.group)}
             disabled={props.disabled}
           >
-            <span aria-hidden="true" className="i-ph:sign-out" />
+            <span aria-hidden="true" className="i-ph:sign-out-bold" />
             {t('student.edit.groups.remove-action')}
           </Button>
         </>

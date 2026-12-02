@@ -12,15 +12,15 @@ export interface MembershipStudentOptionProps {
   onCheckedChange: (studentId: number, checked: boolean) => void
 }
 
-export function MembershipStudentOption({
+export const MembershipStudentOption = ({
   id,
   student,
   checked,
   disabled,
   meta,
   onCheckedChange,
-}: MembershipStudentOptionProps) {
-  function handleCheckedChange(value: boolean | 'indeterminate') {
+}: MembershipStudentOptionProps) => {
+  const handleCheckedChange = (value: boolean | 'indeterminate') => {
     onCheckedChange(student.id, value === true)
   }
 

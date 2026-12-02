@@ -3,13 +3,13 @@
 * Do not edit manually.
 */
 
-export const balanceChangeReasons = {
-  theory: 'theory',
-  practice_completed: 'practice_completed',
-  additional_task_completed: 'additional_task_completed',
-  discipline_breakdown: 'discipline_breakdown',
-  middle_level_violation: 'middle_level_violation',
-  serious_violation: 'serious_violation',
+export const BalanceChangeReasons = {
+  Theory: 'theory',
+  PracticeCompleted: 'practice_completed',
+  AdditionalTaskCompleted: 'additional_task_completed',
+  DisciplineBreakdown: 'discipline_breakdown',
+  MiddleLevelViolation: 'middle_level_violation',
+  SeriousViolation: 'serious_violation',
 } as const;
 
-export type BalanceChangeReasonsKey = (typeof balanceChangeReasons)[keyof typeof balanceChangeReasons];
+export type BalanceChangeReasonsKey = (typeof BalanceChangeReasons)[keyof typeof BalanceChangeReasons];

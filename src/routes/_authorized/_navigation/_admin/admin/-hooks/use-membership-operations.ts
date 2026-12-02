@@ -18,11 +18,11 @@ import { getResponseErrorStatus } from '../-utils'
 
 type MembershipReadResult = 'member' | 'notMember' | 'unknown'
 
-function createResult(
+const createResult = (
   student: MembershipStudentCandidate,
   mode: MembershipOperationMode,
   previous?: MembershipOperationResult,
-) {
+) => {
   if (previous) return { ...previous, studentName: student.name }
 
   let addition: MembershipAdditionStatus = 'pending'
@@ -42,7 +42,7 @@ function createResult(
   }
 }
 
-export function useMembershipOperations() {
+export const useMembershipOperations = () => {
   const [results, setResults] = useState<MembershipOperationResult[]>([])
   const [mode, setMode] = useState<MembershipOperationMode | null>(null)
   const [sourceGroupId, setSourceGroupId] = useState<number | null>(null)
@@ -60,7 +60,10 @@ export function useMembershipOperations() {
     mutation: { retry: false },
   })
 
-  async function readMembership(studentId: number, groupId: number): Promise<MembershipReadResult> {
+  const readMembership = async (
+    studentId: number,
+    groupId: number,
+  ): Promise<MembershipReadResult> => {
     try {
       const student = await queryClient.query({
         ...getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: studentId } }),
@@ -74,11 +77,11 @@ export function useMembershipOperations() {
     }
   }
 
-  async function attemptAddition(
+  const attemptAddition = async (
     student: MembershipStudentCandidate,
     targetGroupId: number,
     shouldReconcile: boolean,
-  ) {
+  ) => {
     if (shouldReconcile) {
       const membership = await readMembership(student.id, targetGroupId)
       if (membership === 'member') {
@@ -108,11 +111,11 @@ export function useMembershipOperations() {
     }
   }
 
-  async function attemptRemoval(
+  const attemptRemoval = async (
     student: MembershipStudentCandidate,
     sourceGroupId: number,
     shouldReconcile: boolean,
-  ) {
+  ) => {
     if (shouldReconcile) {
       const membership = await readMembership(student.id, sourceGroupId)
       if (membership === 'notMember') {
@@ -141,11 +144,11 @@ export function useMembershipOperations() {
     }
   }
 
-  async function execute(
+  const execute = async (
     input: MembershipOperationInput,
     existingResults: MembershipOperationResult[],
     isRetry: boolean,
-  ) {
+  ) => {
     if (isOperatingReference.current) return
 
     isOperatingReference.current = true
@@ -229,7 +232,7 @@ export function useMembershipOperations() {
     }
   }
 
-  async function handleRun(input: MembershipOperationInput) {
+  const handleRun = async (input: MembershipOperationInput) => {
     if (isOperatingReference.current) return
 
     operationReference.current = input
@@ -242,14 +245,14 @@ export function useMembershipOperations() {
     await execute(input, [], false)
   }
 
-  async function handleRetryFailed() {
+  const handleRetryFailed = async () => {
     const input = operationReference.current
     if (!input || isOperatingReference.current) return
 
     await execute(input, results, true)
   }
 
-  function handleReset() {
+  const handleReset = () => {
     if (isOperatingReference.current) return
 
     operationReference.current = null

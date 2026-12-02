@@ -3,15 +3,15 @@
   gap: var(--spacing-md);
   align-items: flex-start;
   padding: var(--spacing-lg);
-  background: var(--orange-50);
-  border: 1px solid var(--orange-200);
-  border-radius: var(--rounded-lg);
+  background: var(--error);
+  border: var(--border);
+  border-radius: var(--control-radius);
 }
 
 .note-icon {
   flex-shrink: 0;
   font-size: 1.75rem;
-  color: var(--orange-700);
+  color: var(--foreground);
 }
 
 .note-copy {
@@ -48,7 +48,7 @@
   font-size: 0.8125rem;
   font-weight: 450;
   line-height: 1.45;
-  color: var(--muted-foreground);
+  color: var(--foreground);
 }
 
 .card {
@@ -57,7 +57,9 @@
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
   background: var(--surface);
-  border-radius: var(--rounded-lg);
+  border: var(--border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow);
 }
 
 .form {

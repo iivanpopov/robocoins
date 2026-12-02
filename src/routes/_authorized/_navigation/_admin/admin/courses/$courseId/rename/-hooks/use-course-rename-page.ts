@@ -9,7 +9,7 @@ import { RenameCourseStateSchema } from '../../../-schemas'
 import type { CourseErrorKey } from '../../../-types'
 import { getCourseErrorKey } from '../../../-utils'
 
-export function useCourseRenamePage() {
+export const useCourseRenamePage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/courses/$courseId/rename/',
   })
@@ -37,13 +37,13 @@ export function useCourseRenamePage() {
     nameField.setValue(course.name)
   }, [courseData.course, nameField])
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!courseData.course || renamedName) return
     void nameField.handleSubmit()
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (courseData.coursesQuery.isFetching) return
     void courseData.coursesQuery.refetch()
   }

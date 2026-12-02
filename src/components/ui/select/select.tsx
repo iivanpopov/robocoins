@@ -5,19 +5,33 @@ import { cn } from '#/utils/cn'
 
 import styles from './select.module.css'
 
-function SelectGroup(props: SelectPrimitive.Group.Props) {
+const SelectGroup = (props: SelectPrimitive.Group.Props) => {
   return <SelectPrimitive.Group {...props} className={cn(styles.group, props.className)} />
 }
 
-function SelectValue(props: SelectPrimitive.Value.Props) {
+const SelectValue = (props: SelectPrimitive.Value.Props) => {
   return <SelectPrimitive.Value {...props} className={cn(styles.value, props.className)} />
 }
 
-function SelectTrigger(props: SelectPrimitive.Trigger.Props) {
+interface SelectTriggerProps extends SelectPrimitive.Trigger.Props {
+  size?: 'sm' | 'md' | 'lg'
+}
+
+const SelectTrigger = (props: SelectTriggerProps) => {
+  const triggerProps = { ...props }
+  delete triggerProps.size
+
   return (
-    <SelectPrimitive.Trigger {...props} className={cn(styles.trigger, props.className)}>
+    <SelectPrimitive.Trigger
+      {...triggerProps}
+      data-ui-size={props.size ?? 'md'}
+      className={cn(styles.trigger, props.className)}
+    >
       {props.children}
-      <SelectPrimitive.Icon className={styles.icon} render={<span className="i-ph:caret-down" />} />
+      <SelectPrimitive.Icon
+        className={styles.icon}
+        render={<span className="i-ph:caret-down-bold" />}
+      />
     </SelectPrimitive.Trigger>
   )
 }
@@ -29,7 +43,7 @@ interface SelectContentProps extends SelectPrimitive.Popup.Props {
   >
 }
 
-function SelectContent(props: SelectContentProps) {
+const SelectContent = (props: SelectContentProps) => {
   const popupProps = { ...props }
   delete popupProps.positioner
 
@@ -51,11 +65,11 @@ function SelectContent(props: SelectContentProps) {
   )
 }
 
-function SelectLabel(props: SelectPrimitive.GroupLabel.Props) {
+const SelectLabel = (props: SelectPrimitive.GroupLabel.Props) => {
   return <SelectPrimitive.GroupLabel {...props} className={cn(styles.label, props.className)} />
 }
 
-function SelectItem(props: SelectPrimitive.Item.Props) {
+const SelectItem = (props: SelectPrimitive.Item.Props) => {
   return (
     <SelectPrimitive.Item {...props} className={cn(styles.item, props.className)}>
       <SelectPrimitive.ItemText className={styles['item-text']}>
@@ -63,7 +77,7 @@ function SelectItem(props: SelectPrimitive.Item.Props) {
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
         className={styles.indicator}
-        render={<span className="i-ph:check" />}
+        render={<span className="i-ph:check-bold" />}
       />
     </SelectPrimitive.Item>
   )
@@ -74,7 +88,7 @@ interface SelectOptionLabelProps {
   children: ReactNode
 }
 
-function SelectOptionLabel(props: SelectOptionLabelProps) {
+const SelectOptionLabel = (props: SelectOptionLabelProps) => {
   return (
     <span className={styles['option-label']}>
       <span className={styles['option-icon']} aria-hidden="true">
@@ -85,7 +99,7 @@ function SelectOptionLabel(props: SelectOptionLabelProps) {
   )
 }
 
-function SelectSeparator(props: SelectPrimitive.Separator.Props) {
+const SelectSeparator = (props: SelectPrimitive.Separator.Props) => {
   return <SelectPrimitive.Separator {...props} className={cn(styles.separator, props.className)} />
 }
 

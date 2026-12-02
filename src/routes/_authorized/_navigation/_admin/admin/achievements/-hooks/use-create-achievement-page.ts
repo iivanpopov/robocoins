@@ -13,7 +13,7 @@ import {
   toCreateAchievementRequest,
 } from '../-utils'
 
-export function useCreateAchievementPage() {
+export const useCreateAchievementPage = () => {
   const [draft, setDraft] = useState(createEmptyAchievementDraft)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const submissionLock = useRef(false)
@@ -39,12 +39,12 @@ export function useCreateAchievementPage() {
     },
   })
 
-  function handleDraftChange(nextDraft: AchievementDraft) {
+  const handleDraftChange = (nextDraft: AchievementDraft) => {
     setDraft(nextDraft)
     if (createMutation.isError) createMutation.reset()
   }
 
-  function submitDraft() {
+  const submitDraft = () => {
     if (submissionLock.current || createMutation.isPending) return
 
     const errors = getAchievementDraftErrors(draft)
@@ -54,19 +54,19 @@ export function useCreateAchievementPage() {
     createMutation.mutate({ body: toCreateAchievementRequest(draft) })
   }
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     setIsSubmitted(true)
     submitDraft()
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (createMutation.isPending) return
     createMutation.reset()
     submitDraft()
   }
 
-  function handleCreateAnother() {
+  const handleCreateAnother = () => {
     createMutation.reset()
     setDraft(createEmptyAchievementDraft())
     setIsSubmitted(false)

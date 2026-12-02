@@ -14,7 +14,7 @@ export interface PodiumProps {
   studentId: number
 }
 
-export function Podium(props: PodiumProps) {
+export const Podium = (props: PodiumProps) => {
   const t = useTranslate()
 
   const entries = props.entries
@@ -45,15 +45,14 @@ export function Podium(props: PodiumProps) {
               />
             </Link>
             {entry.rank === 1 && (
-              <span aria-hidden="true" className={cn('i-ph:crown', styles.crown)} />
+              <span aria-hidden="true" className={cn('i-ph:crown-bold', styles.crown)} />
             )}
           </span>
           <span className={styles.meta}>
             <span className={styles.name}>{entry.name}</span>
-            <PodiumPoints balance={entry.balance} />
           </span>
           <span aria-hidden="true" className={styles.step}>
-            <span className={styles['step-rank']}>{entry.rank}</span>
+            <PodiumPoints balance={entry.balance} />
           </span>
         </li>
       ))}

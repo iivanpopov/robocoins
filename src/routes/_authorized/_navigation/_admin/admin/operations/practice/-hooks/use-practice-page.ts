@@ -21,7 +21,7 @@ import {
 import { getOperationErrorKey } from '../../-utils'
 import { GROUP_FILTER_ALL } from '../../../-constants'
 
-export function usePracticePage() {
+export const usePracticePage = () => {
   const search = useSearch({
     from: '/_authorized/_navigation/_admin/admin/operations/practice/',
   })
@@ -70,15 +70,15 @@ export function usePracticePage() {
     },
   })
 
-  function handleQueryChange(value: string) {
+  const handleQueryChange = (value: string) => {
     setQuery(value)
   }
 
-  function handleCourseFilterChange(value: string) {
+  const handleCourseFilterChange = (value: string) => {
     setCourseFilter(value)
   }
 
-  function resetSelectionState() {
+  const resetSelectionState = () => {
     setAwardResult(null)
     setUnknownResult(false)
     setUnknownHistoryChecked(false)
@@ -87,7 +87,7 @@ export function usePracticePage() {
     awardMutation.reset()
   }
 
-  function handleSelectGroup(groupId: number) {
+  const handleSelectGroup = (groupId: number) => {
     if (isAwardingReference.current || isAwarding || unknownResult) return
 
     resetSelectionState()
@@ -98,41 +98,41 @@ export function usePracticePage() {
     })
   }
 
-  function handleClearGroup() {
+  const handleClearGroup = () => {
     if (isAwardingReference.current || isAwarding || unknownResult) return
 
     resetSelectionState()
     void navigate({ to: '/admin/operations/practice', search: {}, replace: true })
   }
 
-  function handleRetryCourses() {
+  const handleRetryCourses = () => {
     if (coursesQuery.isFetching) return
     void coursesQuery.refetch()
   }
 
-  function handleRetryGroups() {
+  const handleRetryGroups = () => {
     groupsQueries.forEach((groupsQuery) => {
       if (groupsQuery.isError && !groupsQuery.isFetching) void groupsQuery.refetch()
     })
   }
 
-  function handleRetryGroup() {
+  const handleRetryGroup = () => {
     if (groupQuery.isFetching) return
     void groupQuery.refetch()
   }
 
-  function handleRequestAward() {
+  const handleRequestAward = () => {
     if (!selectedGroup || isAwardingReference.current || isAwarding || awardResult || unknownResult)
       return
     setIsConfirmOpen(true)
   }
 
-  function handleConfirmOpenChange(open: boolean) {
+  const handleConfirmOpenChange = (open: boolean) => {
     if (open || isAwardingReference.current || isAwarding) return
     setIsConfirmOpen(false)
   }
 
-  function handleConfirmAward() {
+  const handleConfirmAward = () => {
     if (
       !selectedGroup ||
       isAwardingReference.current ||
@@ -147,7 +147,7 @@ export function usePracticePage() {
     void runAward(selectedGroup.id)
   }
 
-  async function runAward(groupId: number) {
+  const runAward = async (groupId: number) => {
     if (isAwardingReference.current) return
 
     isAwardingReference.current = true
@@ -181,7 +181,7 @@ export function usePracticePage() {
     }
   }
 
-  async function handleVerifyUnknown() {
+  const handleVerifyUnknown = async () => {
     if (!unknownResult || isVerifyingUnknown || unknownHistoryChecked) return
 
     const studentIds = (groupQuery.data?.students ?? []).map((student) => student.id)
@@ -222,7 +222,7 @@ export function usePracticePage() {
     }
   }
 
-  function handleAcknowledgeUnknown() {
+  const handleAcknowledgeUnknown = () => {
     if (!unknownHistoryChecked || !unknownResult) return
 
     setUnknownResult(false)
@@ -231,12 +231,12 @@ export function usePracticePage() {
     awardMutation.reset()
   }
 
-  function handleResetAward() {
+  const handleResetAward = () => {
     if (isAwardingReference.current || isAwarding) return
     resetSelectionState()
   }
 
-  async function handleRefreshData() {
+  const handleRefreshData = async () => {
     if (isRefreshing) return
 
     setIsRefreshing(true)
@@ -256,7 +256,7 @@ export function usePracticePage() {
     }
   }
 
-  function handleLogin() {
+  const handleLogin = () => {
     window.location.assign('/login')
   }
 

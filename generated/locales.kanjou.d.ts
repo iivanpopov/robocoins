@@ -10,7 +10,6 @@ declare module '@kanjou/react' {
       | 'admin'
       | 'auth'
       | 'common'
-      | 'feedback'
       | 'settings'
       | 'student'
       | 'teacher'
@@ -48,6 +47,7 @@ declare module '@kanjou/react' {
       'access.sessions.end': {}
       'access.sessions.result-title': {}
       'action.award': {}
+      'action.back': {}
       'action.cancel': {}
       'action.clear-search.title': {}
       'action.close': {}
@@ -84,11 +84,9 @@ declare module '@kanjou/react' {
       'courses.label': {}
       'courses.name': {}
       'courses.title': {}
-      'error.code': {}
       'error.description': {}
       'error.retry': {}
       'google.callback.loading': {}
-      'error.title': {}
       'field.action.label': {}
       'field.avatar.label': {}
       'field.current-name': {}
@@ -101,6 +99,7 @@ declare module '@kanjou/react' {
       'field.password.hide': {}
       'field.password.show': {}
       'field.proposed-name': {}
+      'field.validation.check': {}
       'field.student-nickname.placeholder': {}
       'field.student-search.placeholder': {}
       'filters.all-catalog-categories': {}
@@ -150,9 +149,6 @@ declare module '@kanjou/react' {
       'navigation.home': {}
       'navigation.login': {}
       'navigation.profile': {}
-      'not-found.code': {}
-      'not-found.description': {}
-      'not-found.title': {}
       'people.title': {}
       'profile.groups.empty': {}
       'profile.history.empty': {}
@@ -181,6 +177,7 @@ declare module '@kanjou/react' {
       'role.teacher': {}
       'settings.password': {}
       'settings.section.account': {}
+      'status.loading': {}
       'step.avatar.title': {}
       'step.success.profile': {}
       'student.profile.edit': {}
@@ -199,12 +196,22 @@ declare module '@kanjou/react' {
       'auth.google.error': {}
       'auth.google.not-linked': {}
       'auth.google.session-expired': {}
+      'auth.login.or': {}
       'caption.has-account': {}
       'caption.has-no-account': {}
-      'caption.mistake': {}
+      'error.category-required': {}
+      'error.course-required': {}
+      'error.course-unavailable': {}
+      'error.first-name-required': {}
+      'error.group-required': {}
       'error.incorrect-password': {}
+      'error.last-name-required': {}
+      'error.password-length': {}
       'error.profile-entry-failed': {}
       'error.registration-failed': {}
+      'error.registration-incomplete': {}
+      'field.first-name.label': {}
+      'field.last-name.label': {}
       'step.avatar.description': {}
       'step.avatar.suggest': {}
       'step.category.description': {}
@@ -215,13 +222,18 @@ declare module '@kanjou/react' {
         current: { __fn: 'number' }
         total: { __fn: 'number' }
       }
-      'step.group.description': {}
+      'step.group.description': { course: DefaultMessageValue }
       'step.group.title': {}
       'step.name.description': {}
       'step.name.title': {}
+      'step.progress': {
+        current: { __fn: 'number' }
+        total: { __fn: 'number' }
+      }
+      'step.progress.label': {}
       'step.selection.empty': {}
       'step.success.description': {}
-      'step.success.subtitle': {}
+      'step.success.password-hint': {}
       'step.success.title': {}
       'step.view.description': {}
       'step.view.title': {}
@@ -256,7 +268,6 @@ declare module '@kanjou/react' {
       'daily-mission.answer.submit': {}
       'daily-mission.answer.submitting': {}
       'daily-mission.completed': {}
-      'daily-mission.completed.mascot': {}
       'daily-mission.constellation.circuit': {}
       'daily-mission.constellation.code': {}
       'daily-mission.constellation.gamepad': {}
@@ -281,7 +292,6 @@ declare module '@kanjou/react' {
       'daily-mission.task.image-alt': {}
       'daily-mission.task.unsupported': {}
       'daily-mission.today': {}
-      'daily-mission.tomorrow': {}
       'daily-mission.title': {}
       'daily-mission.week.error': {}
       'daily-mission.week.loading': {}
@@ -294,6 +304,17 @@ declare module '@kanjou/react' {
       'leaderboard.loading': {}
       'leaderboard.own.near': {}
       'leaderboard.own.place': {}
+      'leaderboard.own.rank.engineer': {}
+      'leaderboard.own.rank.explorer': {}
+      'leaderboard.own.rank.inventor': {}
+      'leaderboard.own.rank.legend': {}
+      'leaderboard.own.rank.max': {}
+      'leaderboard.own.rank.next': {
+        count: { __fn: 'coins' }
+        next: DefaultMessageValue
+      }
+      'leaderboard.own.rank.novice': {}
+      'leaderboard.own.treasure': {}
       'leaderboard.own.points': { count: { __fn: 'coins' } }
       'leaderboard.place': {}
       'leaderboard.podium': {}
@@ -347,7 +368,6 @@ declare module '@kanjou/react' {
       'profile.goal.choose': {}
       'profile.goal.claim': {}
       'profile.goal.completed': {}
-      'profile.goal.kicker': {}
       'profile.goal.loading': {}
       'profile.goal.none': {}
       'profile.goal.progress': {
@@ -368,7 +388,7 @@ declare module '@kanjou/react' {
       'profile.greeting.pair.5.greeting': {}
       'profile.history.all': {}
       'profile.history.day': { date: { __fn: 'date' } }
-      'profile.history.empty.mascot': {}
+      'profile.history.empty.caption': {}
       'profile.history.title': {}
       'profile.history.today': {}
       'profile.history.yesterday': {}
@@ -442,12 +462,12 @@ declare module '@kanjou/react' {
       'group.rewards.guide.colors': {}
       'group.rewards.guide.red': {}
       'group.rewards.guide.red-time': {}
-      'group.rewards.guide.orange': {}
-      'group.rewards.guide.orange-time': {}
+      'group.rewards.guide.yellow': {}
+      'group.rewards.guide.yellow-time': {}
       'group.rewards.guide.green': {}
       'group.rewards.guide.green-time': {}
-      'group.rewards.guide.brand': {}
-      'group.rewards.guide.brand-time': {}
+      'group.rewards.guide.blue': {}
+      'group.rewards.guide.blue-time': {}
       'group.rewards.guide.counts': {}
       'group.rewards.guide.close': {}
       'sort.balance-asc': {}
@@ -794,6 +814,7 @@ declare module '@kanjou/react' {
       'admin.teachers.result.list': {}
       'admin.teachers.result.title': {}
       'admin.teachers.search.empty': {}
+      'admin.teachers.search.label': {}
       'admin.teachers.search.placeholder': {}
       'students.access.code.error': {}
       'students.access.code.forbidden': {}
@@ -1049,8 +1070,10 @@ declare module '@kanjou/react' {
       'admin.catalog.image.error.file-type': {}
       'admin.catalog.image.error.link': {}
       'admin.catalog.image.error.preview': {}
+      'admin.catalog.image.file.choose': {}
       'admin.catalog.image.file.hint': {}
       'admin.catalog.image.file.replace': {}
+      'admin.catalog.image.link.label': {}
       'admin.catalog.image.link.placeholder': {}
       'admin.catalog.image.link.replace': {}
       'admin.catalog.image.mode.file': {}
@@ -1058,6 +1081,7 @@ declare module '@kanjou/react' {
       'admin.catalog.image.selected': {}
       'admin.catalog.image.title': {}
       'admin.catalog.image.unsaved': {}
+      'admin.catalog.search.label': {}
       'admin.catalog.search.placeholder': {}
       'admin.catalog.title': {}
       'admin.catalog.type.label': {}
@@ -1230,43 +1254,6 @@ declare module '@kanjou/react' {
       'error.forbidden': {}
       'error.session': {}
       'group.practice.title': {}
-      'feedback.counter': {
-        count: { __fn: 'number' }
-        limit: { __fn: 'number' }
-      }
-      'feedback.description.home': {}
-      'feedback.description.profile-avatar': {}
-      'feedback.description.registration-avatar': {}
-      'feedback.description.shop': {}
-      'feedback.error.author': {}
-      'feedback.error.conflict': {}
-      'feedback.error.generic': {}
-      'feedback.error.rate-limit': {}
-      'feedback.error.session': {}
-      'feedback.error.unavailable': {}
-      'feedback.error.validation': {}
-      'feedback.field.kind': {}
-      'feedback.field.message': {}
-      'feedback.field.message.placeholder': {}
-      'feedback.kind.avatar-suggestion': {}
-      'feedback.kind.idea': {}
-      'feedback.kind.other': {}
-      'feedback.kind.problem': {}
-      'feedback.kind.reward-suggestion': {}
-      'feedback.submit': {}
-      'feedback.success.avatar': {}
-      'feedback.success.close': {}
-      'feedback.success.home': {}
-      'feedback.success.reward': {}
-      'feedback.title.avatar': {}
-      'feedback.title.home': {}
-      'feedback.title.reward': {}
-      'feedback.trigger.home': {}
-      'feedback.trigger.profile-avatar': {}
-      'feedback.trigger.registration-avatar': {}
-      'feedback.trigger.shop': {}
-      'feedback.validation.kind': {}
-      'feedback.validation.message': {}
     }
   }
 }

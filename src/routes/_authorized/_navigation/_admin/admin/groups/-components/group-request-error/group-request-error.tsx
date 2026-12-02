@@ -10,33 +10,28 @@ import type { GroupErrorKey } from '../../-types'
 import styles from './group-request-error.module.css'
 
 export interface GroupRequestErrorProps {
-  messageKey: GroupErrorKey
+  message: GroupErrorKey
   onRetry?: () => void
   isRetrying?: boolean
   className?: string
 }
 
-export function GroupRequestError({
-  messageKey,
-  onRetry,
-  isRetrying,
-  className,
-}: GroupRequestErrorProps) {
+export const GroupRequestError = (props: GroupRequestErrorProps) => {
   const t = useTranslate()
 
   return (
-    <div className={cn(styles.wrapper, className)}>
-      <InlineError onRetry={onRetry} isRetrying={isRetrying}>
-        {t(messageKey)}
+    <div className={cn(styles.wrapper, props.className)}>
+      <InlineError onRetry={props.onRetry} isRetrying={props.isRetrying}>
+        {t(props.message)}
       </InlineError>
-      {messageKey === 'error.session' && (
+      {props.message === 'error.session' && (
         <Button
           variant="link"
           nativeButton={false}
           render={<Link to="/login" />}
           className={styles.login}
         >
-          <span aria-hidden="true" className="i-ph:sign-in" />
+          <span aria-hidden="true" className="i-ph:sign-in-bold" />
           {t('action.enter.title')}
         </Button>
       )}

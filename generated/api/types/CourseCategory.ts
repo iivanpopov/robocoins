@@ -3,13 +3,13 @@
 * Do not edit manually.
 */
 
-export const courseCategory = {
-  embedded: 'embedded',
-  'game dev': 'game dev',
-  web: 'web',
-  primary: 'primary',
-  python: 'python',
-  'no category': 'no category',
+export const CourseCategory = {
+  Embedded: 'embedded',
+  GameDev: 'game dev',
+  Web: 'web',
+  Primary: 'primary',
+  Python: 'python',
+  NoCategory: 'no category',
 } as const;
 
-export type CourseCategoryKey = (typeof courseCategory)[keyof typeof courseCategory];
+export type CourseCategoryKey = (typeof CourseCategory)[keyof typeof CourseCategory];

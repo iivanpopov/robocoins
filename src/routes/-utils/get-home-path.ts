@@ -6,7 +6,7 @@ const HOME_PATH_BY_ROLE = {
   teacher: '/group',
 } as const satisfies Record<UserRoleKey, string>
 
-export function getHomePath(role?: UserRoleKey) {
+export const getHomePath = (role?: UserRoleKey) => {
   if (!role) return '/'
   return HOME_PATH_BY_ROLE[role]
 }

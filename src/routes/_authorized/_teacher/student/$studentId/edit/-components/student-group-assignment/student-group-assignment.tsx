@@ -37,7 +37,7 @@ const CONFIRM_LABELS = {
   remove: 'student.edit.groups.remove-confirm-action',
 } as const
 
-export function StudentGroupAssignment(props: StudentGroupAssignmentProps) {
+export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
   const assignment = useStudentGroupAssignment(props)
   const t = useTranslate()
 
@@ -54,11 +54,10 @@ export function StudentGroupAssignment(props: StudentGroupAssignmentProps) {
         </span>
         <Button
           variant="ghost"
-          size="sm"
           onClick={assignment.functions.handleOpenAdd}
           disabled={!options.groups.length || isBusy}
         >
-          <span aria-hidden="true" className="i-ph:plus" />
+          <span aria-hidden="true" className="i-ph:plus-bold" />
           {t('student.edit.groups.add-action')}
         </Button>
       </div>

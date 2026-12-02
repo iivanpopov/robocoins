@@ -10,13 +10,7 @@ import { useTeacherRegistrationPage } from '../-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/teachers/register/',
-)({
-  component: TeacherRegistrationPage,
-})
-
-function TeacherRegistrationPage() {
+const TeacherRegistrationPage = () => {
   const { state, mutations, functions, features } = useTeacherRegistrationPage()
 
   const t = useTranslate()
@@ -41,7 +35,7 @@ function TeacherRegistrationPage() {
           aria-label={t('admin.teachers.profile.back')}
           disabled={mutations.register.isPending}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.teachers.register.title')}</PageLayout.Title>
@@ -89,3 +83,9 @@ function TeacherRegistrationPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/teachers/register/',
+)({
+  component: TeacherRegistrationPage,
+})

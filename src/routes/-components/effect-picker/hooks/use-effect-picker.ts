@@ -2,10 +2,10 @@ import { useTranslate } from '@kanjou/react'
 
 import {
   AVATAR_RING_CATALOGUE,
-  isAvatarRingAvailable,
   type AvatarRing,
   type AvailableAvatarRing,
 } from '#/routes/-constants'
+import { isAvatarRingAvailable } from '#/routes/-utils'
 
 const RING_LABEL_KEYS = {
   none: 'profile.edit.ring.none',
@@ -22,10 +22,10 @@ export interface UseEffectPickerOptions {
   disabled?: boolean
 }
 
-export function useEffectPicker(options: UseEffectPickerOptions) {
+export const useEffectPicker = (options: UseEffectPickerOptions) => {
   const t = useTranslate()
 
-  function getStatusLabel(isLocked: boolean, isCurrent: boolean) {
+  const getStatusLabel = (isLocked: boolean, isCurrent: boolean) => {
     if (isLocked) return t('profile.edit.ring.soon')
     if (isCurrent) return t('profile.edit.ring.current')
   }
@@ -38,7 +38,7 @@ export function useEffectPicker(options: UseEffectPickerOptions) {
     statusLabel: getStatusLabel(option.isLocked, option.id === options.persistedValue),
   }))
 
-  function handleSelect(ring: AvatarRing) {
+  const handleSelect = (ring: AvatarRing) => {
     if (options.disabled || !isAvatarRingAvailable(ring) || ring === options.value) return
     options.onChange(ring)
   }

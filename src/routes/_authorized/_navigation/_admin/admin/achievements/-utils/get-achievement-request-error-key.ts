@@ -2,10 +2,10 @@ import { ResponseError } from '#/api/.kubb/client'
 
 import type { AchievementErrorKey } from '../-types'
 
-export function getAchievementRequestErrorKey(
+export const getAchievementRequestErrorKey = (
   error: unknown,
   fallbackKey: AchievementErrorKey = 'admin.achievements.error.request',
-): AchievementErrorKey {
+): AchievementErrorKey => {
   if (!ResponseError.is(error)) return fallbackKey
   if (error.status === 401) return 'error.session'
   if (error.status === 403) return 'admin.achievements.error.forbidden'

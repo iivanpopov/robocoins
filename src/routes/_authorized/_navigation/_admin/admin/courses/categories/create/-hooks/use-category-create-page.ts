@@ -5,7 +5,7 @@ import { useField } from '#/hooks/use-field'
 
 import { CreateCategoryStateSchema } from '../../../-schemas'
 
-export function useCategoryCreatePage() {
+export const useCategoryCreatePage = () => {
   const [createdName, setCreatedName] = useState<string | null>(null)
 
   const nameField = useField('', {
@@ -16,13 +16,13 @@ export function useCategoryCreatePage() {
     },
   })
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (createdName) return
     void nameField.handleSubmit()
   }
 
-  function handleCreateAnother() {
+  const handleCreateAnother = () => {
     setCreatedName(null)
     nameField.reset()
   }

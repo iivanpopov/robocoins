@@ -1,16 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import {
-  Button,
-  IconButton,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  Loader,
-  Select,
-} from '#/components/ui'
+import { Button, IconButton, InputGroup, Loader, Select } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 import { cn } from '#/utils/cn'
 
@@ -21,11 +12,7 @@ import { useStudentsPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/people/students/')({
-  component: StudentsPage,
-})
-
-function StudentsPage() {
+const StudentsPage = () => {
   const { state, functions } = useStudentsPage()
 
   const t = useTranslate()
@@ -54,7 +41,7 @@ function StudentsPage() {
         </PageLayout.Heading>
         <PageLayout.Actions>
           <Button nativeButton={false} render={<Link to="/admin/people/students/register" />}>
-            <span aria-hidden="true" className="i-ph:plus" />
+            <span aria-hidden="true" className="i-ph:plus-bold" />
             {t('students.register.action')}
           </Button>
         </PageLayout.Actions>
@@ -62,11 +49,11 @@ function StudentsPage() {
 
       <div className={styles.controls}>
         <div className={styles['search-row']}>
-          <InputGroup>
-            <InputGroupAddon align="inline-start">
-              <span aria-hidden="true" className="i-ph:magnifying-glass" />
-            </InputGroupAddon>
-            <InputGroupInput
+          <InputGroup.Root>
+            <InputGroup.Addon align="inline-start">
+              <span aria-hidden="true" className="i-ph:magnifying-glass-bold" />
+            </InputGroup.Addon>
+            <InputGroup.Input
               type="search"
               value={state.search}
               placeholder={t('students.search.placeholder')}
@@ -74,17 +61,17 @@ function StudentsPage() {
               onChange={(event) => functions.handleSearchChange(event.target.value)}
             />
             {!!state.search && (
-              <InputGroupAddon align="inline-end">
-                <InputGroupButton
+              <InputGroup.Addon align="inline-end">
+                <InputGroup.Button
                   onClick={functions.handleClearSearch}
                   aria-label={t('action.clear-search.title')}
                   title={t('action.clear-search.title')}
                 >
-                  <span aria-hidden="true" className="i-ph:x" />
-                </InputGroupButton>
-              </InputGroupAddon>
+                  <span aria-hidden="true" className="i-ph:x-bold" />
+                </InputGroup.Button>
+              </InputGroup.Addon>
             )}
-          </InputGroup>
+          </InputGroup.Root>
           <IconButton
             aria-label={t('filters.toggle')}
             title={t('filters.toggle')}
@@ -92,7 +79,7 @@ function StudentsPage() {
             aria-pressed={state.isFiltersOpen}
             onClick={functions.handleFiltersToggle}
           >
-            <span aria-hidden="true" className="i-ph:funnel" />
+            <span aria-hidden="true" className="i-ph:funnel-bold" />
           </IconButton>
         </div>
 
@@ -162,13 +149,16 @@ function StudentsPage() {
       )}
       {!state.isPending && !state.isError && !state.allCount && (
         <div className={styles.empty}>
-          <span aria-hidden="true" className={cn('i-ph:users-three', styles['empty-icon'])} />
+          <span aria-hidden="true" className={cn('i-ph:users-three-bold', styles['empty-icon'])} />
           <p>{t('students.empty')}</p>
         </div>
       )}
       {!state.isPending && !state.isError && !!state.allCount && !state.students.length && (
         <div className={styles.empty}>
-          <span aria-hidden="true" className={cn('i-ph:magnifying-glass', styles['empty-icon'])} />
+          <span
+            aria-hidden="true"
+            className={cn('i-ph:magnifying-glass-bold', styles['empty-icon'])}
+          />
           <p>{t('students.empty-filtered')}</p>
         </div>
       )}
@@ -182,3 +172,7 @@ function StudentsPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/people/students/')({
+  component: StudentsPage,
+})

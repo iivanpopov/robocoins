@@ -10,11 +10,7 @@ import { useTeachersPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/people/teachers/')({
-  component: TeachersPage,
-})
-
-function TeachersPage() {
+const TeachersPage = () => {
   const { state, functions } = useTeachersPage()
 
   const t = useTranslate()
@@ -27,7 +23,7 @@ function TeachersPage() {
         </PageLayout.Heading>
         <PageLayout.Actions>
           <Button type="button" onClick={functions.handleRegister}>
-            <span aria-hidden="true" className="i-ph:plus" />
+            <span aria-hidden="true" className="i-ph:plus-bold" />
             {t('action.register')}
           </Button>
         </PageLayout.Actions>
@@ -48,7 +44,7 @@ function TeachersPage() {
       )}
       {state.isReady && !state.teachers.length && (
         <div className={styles.empty}>
-          <span aria-hidden="true" className="i-ph:users-three" />
+          <span aria-hidden="true" className="i-ph:users-three-bold" />
           <p>
             {state.hasSearch && t('admin.teachers.search.empty')}
             {!state.hasSearch && t('teachers.empty')}
@@ -65,3 +61,7 @@ function TeachersPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/people/teachers/')({
+  component: TeachersPage,
+})

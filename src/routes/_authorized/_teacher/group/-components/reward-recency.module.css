@@ -1,0 +1,26 @@
+.marker[data-recency='recent'] {
+  --recency-color: var(--error);
+}
+
+.marker[data-recency='warm'] {
+  --recency-color: var(--brand);
+}
+
+.marker[data-recency='earlier'] {
+  --recency-color: var(--success);
+}
+
+.marker[data-recency='older'] {
+  --recency-color: var(--info);
+}
+
+.marker {
+  display: inline-flex;
+  gap: var(--spacing-xs);
+  align-items: center;
+  padding: 0.125rem var(--spacing-xs);
+  color: var(--foreground);
+  background: var(--recency-color);
+  border: var(--border);
+  border-radius: var(--control-radius);
+}

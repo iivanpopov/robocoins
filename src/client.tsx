@@ -1,3 +1,4 @@
+import '#/lib/api'
 import '#/lib/sentry'
 import { captureException } from '@sentry/react'
 import { QueryClientProvider } from '@tanstack/react-query'
@@ -24,7 +25,7 @@ const router = createRouter({
     if (pathname === '/') return 'student-home'
     return location.state.__TSR_key ?? location.href
   },
-  scrollToTopSelectors: ['[data-navigation-scroll]'],
+  scrollToTopSelectors: ['[data-navigation-scroll]', '[data-auth-scroll]'],
   notFoundMode: 'root',
   defaultNotFoundComponent: NotFoundComponent,
   defaultErrorComponent: ErrorComponent,

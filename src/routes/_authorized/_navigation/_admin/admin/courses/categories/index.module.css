@@ -25,7 +25,7 @@
 }
 
 .category-action[data-tone='error'] {
-  color: var(--error);
+  color: var(--error-text);
 }
 
 .category-action > [aria-hidden='true'] {

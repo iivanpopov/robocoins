@@ -24,14 +24,7 @@ import { parseTeacherIdParams } from '../../-utils'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/rename/',
-)({
-  params: { parse: (params) => parseTeacherIdParams(params) },
-  component: TeacherRenameRoute,
-})
-
-function TeacherRenameRoute() {
+const TeacherRenameRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/teachers/$userId/rename/',
   })
@@ -39,7 +32,14 @@ function TeacherRenameRoute() {
   return <TeacherRenamePage key={params.userId} />
 }
 
-function TeacherRenamePage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/rename/',
+)({
+  params: { parse: (params) => parseTeacherIdParams(params) },
+  component: TeacherRenameRoute,
+})
+
+const TeacherRenamePage = () => {
   const { state, functions, features } = useTeacherRenamePage()
 
   const t = useTranslate()
@@ -52,7 +52,7 @@ function TeacherRenamePage() {
           render={<Link to="/admin/people/teachers/$userId" params={{ userId: state.teacherId }} />}
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.teachers.rename.title')}</PageLayout.Title>

@@ -1,9 +1,10 @@
 .card {
   display: flex;
   padding: var(--spacing-xl);
-  overflow: hidden;
   background: var(--surface);
-  border-radius: 24px;
+  border: var(--border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow);
 }
 
 .content {
@@ -22,26 +23,28 @@
   width: 100%;
 }
 
-.kicker {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--brand);
-  letter-spacing: 0.04em;
-}
-
 .title {
   width: 100%;
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
+}
+
+.heading .title {
+  flex: 1;
+  width: auto;
+  min-width: 0;
 }
 
 .saved {
   display: flex;
   gap: 0.375rem;
   align-items: center;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
   color: var(--muted-foreground);
 }
 
@@ -53,55 +56,51 @@
 }
 
 .coin {
-  font-size: 1rem;
-  color: var(--coin);
+  font-size: 1.375rem;
+  color: var(--foreground);
 }
 
 .track {
   width: 100%;
-  height: 0.5rem;
+  height: 0.75rem;
   margin-block: var(--spacing-xs);
   overflow: hidden;
-  background: var(--muted);
-  border-radius: var(--rounded-full);
+  background: #e5e5e5;
+  border-radius: var(--rounded-sm);
 }
 
 .fill {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #ffd08a, var(--coin));
-  border-radius: inherit;
+  background: var(--brand);
+}
+
+.fill[data-active] {
+  min-width: 0.5rem;
 }
 
 .completed .fill {
-  background: linear-gradient(90deg, #7ee0c4, var(--success));
+  background: var(--success);
 }
 
 .remaining {
-  font-size: 0.875rem;
-  line-height: 1.4;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
   color: var(--muted-foreground);
 }
 
-.card .content .action {
-  min-height: 48px;
-  padding-inline: var(--spacing-lg);
+.action {
   margin-top: var(--spacing-xs);
-  font-size: 1rem;
-  font-weight: 600;
-  white-space: nowrap;
-  border-radius: var(--rounded-full);
 }
 
-.card .content .change {
-  min-height: 44px;
-  padding-inline: 0.25rem;
-  margin-block: -0.75rem;
-  font-size: 0.875rem;
+.heading .change {
+  flex-shrink: 0;
+  gap: 0.125rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--muted-foreground);
-}
-
-.card .content .change:hover {
-  color: var(--foreground);
+  line-height: 1.2;
+  color: var(--meta-foreground);
+  text-decoration: none;
 }

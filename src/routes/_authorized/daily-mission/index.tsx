@@ -3,43 +3,17 @@ import { createFileRoute, redirect } from '@tanstack/react-router'
 
 import { getDailyTaskDailyStudentIdDailyTaskGetQueryOptions } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
 import type { StudentProfileResponse } from '#/api/types'
-import { Mascot } from '#/components/mascot'
 import { Button, IconButton, Input, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 import { getHomePath } from '#/routes/-utils'
-import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
 import { cn } from '#/utils/cn'
 
-import { AnswerPortal } from './-components'
 import { useDailyMissionPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/daily-mission/')({
-  beforeLoad: ({ context }) => {
-    if (context.user && context.user.role !== 'student') {
-      throw redirect({ to: getHomePath(context.user.role) })
-    }
-  },
-  loader: async ({ context }) => {
-    const profile = context.user as StudentProfileResponse
-    return Promise.all([
-      context.queryClient
-        .query({
-          ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({
-            path: { student_id: profile.id },
-          }),
-          retry: false,
-          staleTime: 0,
-        })
-        .catch(() => undefined),
-    ])
-  },
-  component: DailyMissionPage,
-})
-
-function DailyMissionPage() {
+const DailyMissionPage = () => {
   const { state, queries, mutations, functions } = useDailyMissionPage()
   const t = useTranslate()
 
@@ -47,14 +21,13 @@ function DailyMissionPage() {
     <PageLayout.Root variant="comfortable" render={<main />} className={styles.page}>
       <PageLayout.Header align="end" centered className={styles.header}>
         <IconButton onClick={functions.handleHome} title={t('navigation.home')}>
-          <span className="i-ph:arrow-left" aria-hidden="true" />
+          <span className="i-ph:arrow-left-bold" aria-hidden="true" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('daily-mission.title')}</PageLayout.Title>
         </PageLayout.Heading>
       </PageLayout.Header>
       <div className={styles.scene}>
-        <SpaceBackground className={styles.space} />
         <div className={styles.content}>
           {queries.task.isPending && (
             <Loader grow role="status" aria-label={t('daily-mission.loading')} />
@@ -66,26 +39,8 @@ function DailyMissionPage() {
           )}
           {state.isCompleted && (
             <section className={styles.success} aria-labelledby="mission-completed">
-              <Mascot
-                mood="celebrate"
-                size={220}
-                alt={t('daily-mission.completed.mascot')}
-                className={styles.robot}
-              />
               <h2 id="mission-completed">{t('daily-mission.completed')}!</h2>
-              <p className={styles.reward}>
-                {state.reward !== undefined && (
-                  <>
-                    {t('daily-mission.reward.amount', { count: state.reward })}{' '}
-                    <span className="i-ph:coin" aria-hidden="true" />
-                    <span className={styles.unit}>{t('coins.unit', { count: state.reward })}</span>
-                  </>
-                )}
-              </p>
-              <p>{t('daily-mission.tomorrow')}</p>
-              <Button size="lg" onClick={functions.handleHome}>
-                {t('navigation.home')}
-              </Button>
+              <Button onClick={functions.handleHome}>{t('navigation.home')}</Button>
             </section>
           )}
           {state.task && !queries.task.isError && !state.isCompleted && (
@@ -111,7 +66,6 @@ function DailyMissionPage() {
                 <label className={styles.text}>
                   {t('daily-mission.answer.label')}
                   <Input
-                    size="lg"
                     value={state.answer}
                     onChange={functions.handleTextChange}
                     maxLength={200}
@@ -126,12 +80,11 @@ function DailyMissionPage() {
                   aria-labelledby="mission-question"
                   disabled={mutations.answer.isPending}
                 >
-                  {state.options.map((option, i) => (
+                  {state.options.map((option) => (
                     <label
                       key={option}
                       className={cn(styles.option, state.answer === option && styles.selected)}
                     >
-                      {state.answer === option && <AnswerPortal index={i} />}
                       <input
                         type="radio"
                         name="answer"
@@ -141,7 +94,7 @@ function DailyMissionPage() {
                       />
                       <span>{option}</span>
                       <span
-                        className={cn(styles.signal, 'i-ph:star-four-fill')}
+                        className={cn(styles.signal, 'i-ph:star-four-bold')}
                         aria-hidden="true"
                       />
                     </label>
@@ -164,7 +117,7 @@ function DailyMissionPage() {
                   {t('daily-mission.answer.retry')}
                 </Button>
               )}
-              <Button type="submit" size="lg" className={styles.check} disabled={!state.canSubmit}>
+              <Button type="submit" className={styles.check} disabled={!state.canSubmit}>
                 {!mutations.answer.isPending && t('daily-mission.answer.submit')}
                 {mutations.answer.isPending && t('daily-mission.answer.submitting')}
               </Button>
@@ -175,3 +128,26 @@ function DailyMissionPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/daily-mission/')({
+  beforeLoad: ({ context }) => {
+    if (context.user && context.user.role !== 'student') {
+      throw redirect({ to: getHomePath(context.user.role) })
+    }
+  },
+  loader: async ({ context }) => {
+    const profile = context.user as StudentProfileResponse
+    return Promise.all([
+      context.queryClient
+        .query({
+          ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({
+            path: { student_id: profile.id },
+          }),
+          retry: false,
+          staleTime: 0,
+        })
+        .catch(() => undefined),
+    ])
+  },
+  component: DailyMissionPage,
+})

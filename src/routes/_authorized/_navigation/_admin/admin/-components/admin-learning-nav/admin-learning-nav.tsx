@@ -12,7 +12,7 @@ const LEARNING_TABS = [
   { to: '/admin/courses/categories', label: 'categories.title' },
 ] as const
 
-export function AdminLearningNav() {
+export const AdminLearningNav = () => {
   const t = useTranslate()
   const pathname = useResolvedPathname()
 

@@ -1,59 +1,82 @@
 import { useTranslate } from '@kanjou/react'
 
-import {
-  HeroButton,
-  HeroCarousel,
-  HeroCarouselContent,
-  HeroCarouselItem,
-  Typography,
-} from '#/components/ui'
+import { Button, Carousel, useCarousel } from '#/components/ui'
 import { AVATARS } from '#/routes/-constants'
 import { getAvatarUrl } from '#/routes/-utils'
 import { AuthLayout } from '#/routes/_auth/-components'
 
-import { RegisterBackCaption } from '../../register-back-caption'
+import { RegisterStepHeader } from '../../register-step-header'
 import { useStepAvatar } from './hooks'
 
 import styles from './step-avatar.module.css'
 
-export function StepAvatar() {
-  const { state, functions } = useStepAvatar()
+interface AvatarOptionsProps {
+  label: string
+}
+
+const AvatarOptions = (props: AvatarOptionsProps) => {
+  const carousel = useCarousel()
+
+  return (
+    <Carousel.Content className={styles.options} role="radiogroup" aria-label={props.label}>
+      {AVATARS.map((avatar, index) => (
+        <Carousel.Item className={styles.item} key={avatar}>
+          <label
+            className={styles.card}
+            data-active={index === carousel.selectedIndex || undefined}
+          >
+            <input
+              className={styles.radio}
+              type="radio"
+              name="avatar"
+              value={avatar}
+              aria-label={avatar}
+              checked={index === carousel.selectedIndex}
+              onChange={() => carousel.scrollTo(index)}
+            />
+            <img src={getAvatarUrl(avatar)} alt="" draggable={false} className={styles.avatar} />
+          </label>
+        </Carousel.Item>
+      ))}
+    </Carousel.Content>
+  )
+}
+
+export const StepAvatar = () => {
+  const stepAvatar = useStepAvatar()
 
   const t = useTranslate()
 
   return (
-    <form className="flex flex-1 flex-col" onSubmit={functions.handleSubmit}>
+    <AuthLayout.Form onSubmit={stepAvatar.functions.handleSubmit}>
       <AuthLayout.Root>
         <AuthLayout.Top>
-          <Typography variant="title">{t('step.avatar.title')}</Typography>
-          <Typography variant="caption">{t('step.avatar.description')}</Typography>
-        </AuthLayout.Top>
-        <AuthLayout.Bottom style={{ marginTop: 0 }}>
-          <HeroCarousel
-            className="mt-4"
-            opts={{ startIndex: state.initialIndex }}
-            setApi={functions.setApi}
+          <RegisterStepHeader
+            step={4}
+            title={t('step.avatar.title')}
+            description={t('step.avatar.description')}
+            backSearch={stepAvatar.state.previousSearch}
+          />
+          <Carousel.Root
+            className={styles.carousel}
+            aria-label={t('step.avatar.title')}
+            opts={{
+              align: 'center',
+              containScroll: false,
+              startIndex: stepAvatar.state.initialIndex,
+            }}
+            setApi={stepAvatar.functions.setApi}
           >
-            <HeroCarouselContent>
-              {AVATARS.map((avatar) => (
-                <HeroCarouselItem key={avatar}>
-                  <img
-                    src={getAvatarUrl(avatar)}
-                    alt={avatar}
-                    draggable={false}
-                    className={styles.avatar}
-                  />
-                </HeroCarouselItem>
-              ))}
-            </HeroCarouselContent>
-          </HeroCarousel>
+            <AvatarOptions label={t('step.avatar.title')} />
+          </Carousel.Root>
+        </AuthLayout.Top>
 
-          <HeroButton type="submit" className={styles['next-button']}>
+        <AuthLayout.Bottom>
+          <Button size="lg" type="submit">
             {t('action.next.title')}
-          </HeroButton>
-          <RegisterBackCaption search={state.previousSearch} />
+          </Button>
         </AuthLayout.Bottom>
       </AuthLayout.Root>
-    </form>
+    </AuthLayout.Form>
   )
 }

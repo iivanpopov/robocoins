@@ -13,7 +13,7 @@ export interface VisualPickerGridProps {
   children: ReactNode
 }
 
-export function VisualPickerGrid(props: VisualPickerGridProps) {
+export const VisualPickerGrid = (props: VisualPickerGridProps) => {
   const layout = props.layout ?? 'effect'
 
   return (
@@ -39,7 +39,7 @@ export interface VisualPickerTileProps {
   onClick?: () => void
 }
 
-export function VisualPickerTile(props: VisualPickerTileProps) {
+export const VisualPickerTile = (props: VisualPickerTileProps) => {
   const layout = props.layout ?? 'effect'
 
   const content = (

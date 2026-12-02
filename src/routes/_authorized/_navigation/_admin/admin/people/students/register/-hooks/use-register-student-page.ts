@@ -1,3 +1,4 @@
+import { useSelector } from '@tanstack/react-form'
 import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { useState, type SyntheticEvent } from 'react'
@@ -7,7 +8,7 @@ import { getAllStudentsStudentGetQueryKey } from '#/api/hooks/useGetAllStudentsS
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import type { StudentProfileResponse } from '#/api/types'
 import type { CourseCategoryKey } from '#/api/types'
-import { useForm } from '#/hooks/use-form'
+import { useAppForm } from '#/lib/form'
 import { AVATARS, UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import { RegisterStudentFormSchema, type RegisterStudentFormValues } from '../-schemas'
@@ -20,7 +21,7 @@ interface CreatedStudent {
   accessCode: string
 }
 
-export function useRegisterStudentPage() {
+export const useRegisterStudentPage = () => {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
 
@@ -58,62 +59,57 @@ export function useRegisterStudentPage() {
     },
   })
 
-  const form = useForm({
-    initialValues: {
-      name: '',
-      avatar: AVATARS[0],
-      groupIds: [],
-    } as RegisterStudentFormValues,
-    schema: RegisterStudentFormSchema,
-    onChange: () => {
-      if (!createMutation.isPending) createMutation.reset()
+  const defaultValues: RegisterStudentFormValues = { name: '', avatar: AVATARS[0], groupIds: [] }
+  const form = useAppForm({
+    defaultValues,
+    validators: { onChange: RegisterStudentFormSchema },
+    listeners: {
+      onChange: () => {
+        if (!createMutation.isPending) createMutation.reset()
+      },
     },
-    onSubmit: async (value) => {
+    onSubmit: (submission) => {
       if (createMutation.isPending || created) return
-
-      try {
-        await createMutation.mutateAsync({
-          body: { name: value.name.trim(), avatar: value.avatar, group_ids: value.groupIds },
-        })
-        createMutation.reset()
-      } catch {
-        return
-      }
+      const value = submission.value
+      createMutation.mutate({
+        body: { name: value.name.trim(), avatar: value.avatar, group_ids: value.groupIds },
+      })
     },
   })
 
   const clipboard = useCopyAccessCode(created?.accessCode ?? '')
+  const studentName = useSelector(form.store, (formState) => formState.values.name)
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (createMutation.isPending || created) return
     void form.handleSubmit()
   }
 
-  function handleRetrySubmit() {
+  const handleRetrySubmit = () => {
     if (createMutation.isPending || created) return
     createMutation.reset()
     void form.handleSubmit()
   }
 
-  function handleGroupToggle(groupId: number) {
+  const handleGroupToggle = (groupId: number) => {
     if (createMutation.isPending || created) return
-    const groupIds = form.state.values.groupIds
+    const groupIds = form.getFieldValue('groupIds')
     const nextGroupIds = groupIds.includes(groupId)
       ? groupIds.filter((candidate) => candidate !== groupId)
       : [...groupIds, groupId]
     form.setFieldValue('groupIds', nextGroupIds)
   }
 
-  function handleBack() {
+  const handleBack = () => {
     void navigate({ to: '/admin/people/students' })
   }
 
-  function handleLogin() {
+  const handleLogin = () => {
     window.location.assign('/login')
   }
 
-  function handleRetryGroups() {
+  const handleRetryGroups = () => {
     if (coursesQuery.isError && !coursesQuery.isFetching) void coursesQuery.refetch()
   }
 
@@ -144,6 +140,7 @@ export function useRegisterStudentPage() {
   return {
     state: {
       created,
+      studentName,
       groups,
       categories,
       courses,

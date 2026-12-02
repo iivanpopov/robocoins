@@ -28,8 +28,15 @@ import { cn } from '#/utils/cn'
 import { ApiErrorNotice } from '../../../../-components'
 import { useStudentStreakPage } from './-hooks'
 import { StudentIdParamsSchema } from './-schemas'
+import { isMissingStreakResponse } from './-utils'
 
 import styles from './index.module.css'
+
+const StudentStreakRoute = () => {
+  const params = Route.useParams()
+
+  return <StudentStreakPage key={params.studentId} />
+}
 
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/people/students/$studentId/streak/',
@@ -50,27 +57,21 @@ export const Route = createFileRoute(
           }),
           retry: false,
         })
-        .catch(() => undefined),
-      context.queryClient
-        .query({
-          ...getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions({
-            path: { student_id: params.studentId },
-          }),
-          retry: false,
-        })
-        .catch(() => undefined),
+        .catch((error: unknown) => {
+          if (!isMissingStreakResponse(error)) throw error
+        }),
+      context.queryClient.query({
+        ...getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions({
+          path: { student_id: params.studentId },
+        }),
+        retry: false,
+      }),
     ])
   },
   component: StudentStreakRoute,
 })
 
-function StudentStreakRoute() {
-  const params = Route.useParams()
-
-  return <StudentStreakPage key={params.studentId} />
-}
-
-function StudentStreakPage() {
+const StudentStreakPage = () => {
   const { state, mutations, functions, features } = useStudentStreakPage()
 
   const t = useTranslate()
@@ -85,7 +86,7 @@ function StudentStreakPage() {
           }
           title={t('admin.streak.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.streak.title')}</PageLayout.Title>
@@ -97,17 +98,7 @@ function StudentStreakPage() {
 
       {state.isPending && <Loader grow />}
 
-      {state.isError && (
-        <ApiErrorNotice
-          kind={state.errorKind}
-          fallback={t(state.errorKey ?? 'admin.streak.error.load')}
-          onRetry={functions.handleRetry}
-          isRetrying={state.isFetching}
-          onLogin={functions.handleLogin}
-        />
-      )}
-
-      {!state.isPending && !state.isError && (
+      {!state.isPending && (
         <>
           <article className={styles.summary}>
             <div className={styles.metrics}>
@@ -134,7 +125,10 @@ function StudentStreakPage() {
 
               <div className={styles.metric}>
                 <span className={styles['metric-heading']}>
-                  <span aria-hidden="true" className={cn('i-ph:trophy', styles['metric-icon'])} />
+                  <span
+                    aria-hidden="true"
+                    className={cn('i-ph:trophy-bold', styles['metric-icon'])}
+                  />
                   <span className={styles['metric-label']}>{t('admin.streak.longest.title')}</span>
                 </span>
                 <span className={styles['metric-value']}>
@@ -186,21 +180,23 @@ function StudentStreakPage() {
                 aria-busy={mutations.start.isPending}
               >
                 {mutations.start.isPending && <Loader />}
-                {!mutations.start.isPending && <span aria-hidden="true" className="i-ph:play" />}
+                {!mutations.start.isPending && (
+                  <span aria-hidden="true" className="i-ph:play-bold" />
+                )}
                 {t('admin.streak.actions.start')}
               </Button>
 
-              <button
+              <Button
                 type="button"
-                className={styles['end-button']}
+                data-variant="danger"
                 onClick={functions.handleOpenEnd}
                 disabled={!state.isActive || state.isBusy}
                 aria-busy={mutations.end.isPending}
               >
                 {mutations.end.isPending && <Loader />}
-                {!mutations.end.isPending && <span aria-hidden="true" className="i-ph:stop" />}
+                {!mutations.end.isPending && <span aria-hidden="true" className="i-ph:stop-bold" />}
                 {t('admin.streak.actions.end')}
-              </button>
+              </Button>
             </div>
 
             {state.isActive && (
@@ -284,6 +280,7 @@ function StudentStreakPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
             <AlertDialogAction
+              data-variant="danger"
               onClick={functions.handleConfirmEnd}
               disabled={!state.isActive || state.isBusy}
             >

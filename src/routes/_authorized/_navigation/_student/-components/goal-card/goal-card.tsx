@@ -15,19 +15,18 @@ export interface GoalCardProps {
   onOpenShop: () => void
 }
 
-export function GoalCard(props: GoalCardProps) {
+export const GoalCard = (props: GoalCardProps) => {
   const t = useTranslate()
 
   if (!props.goal) {
     return (
       <article className={styles.card}>
         <div className={styles.content}>
-          <span className={styles.kicker}>{t('profile.goal.kicker')}</span>
           <h2 className={styles.title}>{t('profile.goal.none')}</h2>
           <p className={styles.remaining}>{t('profile.goal.shop')}</p>
-          <Button className={styles.action} size="md" onClick={props.onOpenShop}>
+          <Button className={styles.action} data-variant="info" onClick={props.onOpenShop}>
             {t('profile.goal.choose')}
-            <span aria-hidden="true" className="i-ph:arrow-right" />
+            <span aria-hidden="true" className="i-ph:arrow-right-bold" />
           </Button>
         </div>
       </article>
@@ -40,18 +39,17 @@ export function GoalCard(props: GoalCardProps) {
     <article className={cn(styles.card, props.isCompleted && styles.completed)}>
       <div className={styles.content}>
         <div className={styles.heading}>
-          <span className={styles.kicker}>{t('profile.goal.kicker')}</span>
-          <Button className={styles.change} size="md" variant="ghost" onClick={props.onOpenShop}>
+          <h2 className={styles.title}>{props.goal.name}</h2>
+          <Button className={styles.change} variant="link" onClick={props.onOpenShop}>
             {t('profile.goal.change')}
-            <span aria-hidden="true" className="i-ph:caret-right" />
+            <span aria-hidden="true" className="i-ph:caret-right-bold" />
           </Button>
         </div>
-        <h2 className={styles.title}>{props.goal.name}</h2>
         <p className={styles.saved}>
           <strong>
             {t('profile.goal.progress', { saved: props.balance, price: props.goal.price })}
           </strong>
-          <span aria-hidden="true" className={cn('i-ph:coin', styles.coin)} />
+          <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.coin)} />
         </p>
         <div
           className={styles.track}
@@ -61,7 +59,11 @@ export function GoalCard(props: GoalCardProps) {
           aria-valuemax={100}
           aria-valuenow={Math.round(progress)}
         >
-          <span className={styles.fill} style={{ width: `${progress}%` }} />
+          <span
+            className={styles.fill}
+            data-active={progress > 0 || undefined}
+            style={{ width: `${progress}%` }}
+          />
         </div>
         {!props.isCompleted && (
           <p className={styles.remaining}>

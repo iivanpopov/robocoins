@@ -5,22 +5,24 @@ import { Loader } from '#/components/ui'
 
 import { useGoogleCallbackPage } from './-hooks'
 
-export const Route = createFileRoute('/auth/google/callback/')({
-  head: () => ({ meta: [{ name: 'referrer', content: 'no-referrer' }] }),
-  component: GoogleCallbackPage,
-})
+import styles from './index.module.css'
 
-function GoogleCallbackPage() {
+const GoogleCallbackPage = () => {
   useGoogleCallbackPage()
 
   const t = useTranslate()
 
   return (
-    <main className="grid h-full place-content-center">
-      <div role="status" className="flex items-center gap-2">
+    <main className={styles.page}>
+      <div role="status" className={styles.status}>
         <Loader />
         {t('google.callback.loading')}
       </div>
     </main>
   )
 }
+
+export const Route = createFileRoute('/auth/google/callback/')({
+  head: () => ({ meta: [{ name: 'referrer', content: 'no-referrer' }] }),
+  component: GoogleCallbackPage,
+})

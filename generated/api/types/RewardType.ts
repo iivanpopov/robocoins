@@ -3,9 +3,9 @@
 * Do not edit manually.
 */
 
-export const rewardType = {
-  privilege: 'privilege',
-  reward: 'reward',
+export const RewardType = {
+  Privilege: 'privilege',
+  Reward: 'reward',
 } as const;
 
-export type RewardTypeKey = (typeof rewardType)[keyof typeof rewardType];
+export type RewardTypeKey = (typeof RewardType)[keyof typeof RewardType];
