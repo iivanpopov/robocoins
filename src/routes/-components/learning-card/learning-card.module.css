@@ -4,7 +4,7 @@
   min-width: 0;
   color: var(--foreground);
   background: var(--surface);
-  border: var(--accent-border);
+  border: var(--border);
   border-radius: var(--control-radius);
 }
 
@@ -69,7 +69,7 @@
   font-size: 1.5rem;
   color: var(--foreground);
   background: var(--muted);
-  border: var(--accent-border);
+  border: var(--border);
   border-radius: var(--control-radius);
 }
 

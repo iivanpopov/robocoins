@@ -46,14 +46,21 @@
 }
 
 .balance {
-  display: flex;
+  display: inline-flex;
   flex-shrink: 0;
   gap: var(--spacing-sm);
   align-items: center;
-  min-height: 36px;
+  min-height: var(--control-md);
+  padding: 0 var(--spacing-md);
   margin-left: auto;
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow);
   view-transition-name: student-balance;
 }
 
@@ -104,7 +111,7 @@
   text-align: left;
   cursor: pointer;
   background: var(--surface);
-  border: var(--accent-border);
+  border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
 }
@@ -150,7 +157,7 @@
 
 .map-background {
   overflow: clip;
-  background: var(--foreground);
+  background: #12151e;
 }
 
 .star-field {
@@ -200,39 +207,37 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 1em;
-  height: 1em;
-  font-size: var(--star-size, 26px);
-  opacity: var(--marker-opacity, 1);
-}
-
-.star-visual::before {
-  position: absolute;
-  width: calc(24px + 88px * var(--glow));
-  height: calc(24px + 88px * var(--glow));
-  pointer-events: none;
-  content: '';
-  background: radial-gradient(
-    circle,
-    rgb(255 255 255 / 70%) 0%,
-    rgb(255 255 255 / 24%) 28%,
-    rgb(255 255 255 / 6%) 48%,
-    transparent 70%
-  );
+  width: calc(var(--star-size, 26px) * 1.45);
+  height: calc(var(--star-size, 26px) * 1.45);
+  font-size: calc(var(--star-size, 26px) * 0.8);
+  color: var(--foreground);
+  background: var(--surface);
+  border: 2px solid var(--foreground);
   border-radius: var(--rounded-full);
-  opacity: calc(0.1 + 0.28 * var(--glow));
+  box-shadow: 3px 3px 0 var(--brand);
+  opacity: var(--marker-opacity, 1);
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .star-point {
   position: absolute;
   width: 1em;
   height: 1em;
-  color: var(--map-foreground);
+  color: var(--foreground);
 }
 
 .star-symbol {
   position: absolute;
   visibility: hidden;
+}
+
+.star[data-near='true'] .star-visual,
+.star:hover .star-visual,
+.star:focus-visible .star-visual {
+  background: var(--brand);
+  box-shadow: 3px 3px 0 var(--surface);
 }
 
 .star[data-near='true'] .star-point {
@@ -244,7 +249,7 @@
 }
 
 .star:focus-visible {
-  outline: 2px solid var(--map-foreground);
+  outline: 2px solid var(--brand);
   outline-offset: var(--focus-offset);
   border-radius: 50%;
 }
@@ -253,13 +258,17 @@
   position: absolute;
   bottom: 50%;
   left: 50%;
+  display: flex;
   visibility: hidden;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  align-items: center;
   width: max-content;
   max-width: min(240px, calc(100vw - 32px));
-  font-size: 1rem;
-  font-weight: 550;
-  line-height: 1.35;
-  color: var(--map-foreground);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--surface);
   text-align: center;
   white-space: nowrap;
   pointer-events: none;
@@ -272,19 +281,27 @@
 
 .star-name {
   display: block;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-shadow: 0 2px 0 var(--foreground);
 }
 
 .star-price {
-  display: flex;
+  display: inline-flex;
   gap: 4px;
   align-items: center;
   justify-content: center;
-  margin-top: 4px;
-  font-size: 12px;
-  font-weight: 400;
-  color: color-mix(in srgb, var(--map-foreground), transparent 25%);
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--foreground);
+  background: var(--brand);
+  border: 2px solid var(--foreground);
+  border-radius: var(--rounded-full);
+  box-shadow: 2px 2px 0 var(--foreground);
 }
 
 .star-label[aria-hidden='false'] {
@@ -380,6 +397,7 @@
 
 .back {
   text-align: left;
+  text-decoration: none;
 }
 
 .back > span {
@@ -443,7 +461,7 @@
   font-weight: 550;
   line-height: 1.45;
   background: var(--success);
-  border: var(--accent-border);
+  border: var(--border);
   border-radius: var(--control-radius);
 }
 
@@ -470,6 +488,7 @@
 
   .balance {
     gap: var(--spacing-xs);
+    padding: 0 var(--spacing-sm);
     font-size: 1rem;
   }
 

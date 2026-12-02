@@ -34,7 +34,10 @@ export const getRewardHistoryQueryOptions = (studentId: number) => {
 export const useRewardHistory = (studentId: number) => {
   const sentinel = useRef<HTMLDivElement>(null)
 
-  const historyQuery = useInfiniteQuery(getRewardHistoryQueryOptions(studentId))
+  const historyQuery = useInfiniteQuery({
+    ...getRewardHistoryQueryOptions(studentId),
+    throwOnError: true,
+  })
 
   useEffect(() => {
     if (

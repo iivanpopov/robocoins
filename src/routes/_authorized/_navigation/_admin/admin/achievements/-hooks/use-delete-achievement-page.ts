@@ -21,7 +21,9 @@ export const useDeleteAchievementPage = () => {
 
   const queryClient = useQueryClient()
 
-  const achievementsQuery = useGetAchievementsAchievementsGet({ query: { retry: false } })
+  const achievementsQuery = useGetAchievementsAchievementsGet({
+    query: { throwOnError: true, retry: false },
+  })
 
   const deleteMutation = useDeleteCoinEarningAchievementAchievementsAchievementIdDelete({
     mutation: {

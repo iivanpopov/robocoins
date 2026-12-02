@@ -4,7 +4,7 @@
   gap: 18px;
   padding: 20px;
   background: #fff;
-  border: var(--accent-border);
+  border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: 4px 4px 0 var(--foreground);
 }

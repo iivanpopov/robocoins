@@ -1,3 +1,7 @@
+.root:not(:empty) {
+  margin-block-end: var(--spacing-sm);
+}
+
 .root:empty {
   position: absolute;
 }

@@ -4,6 +4,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { getDailyTaskDailyStudentIdDailyTaskGetQueryOptions } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
 import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
+import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
@@ -49,11 +50,6 @@ const StudentPage = () => {
         name={state.profile.name}
         avatar={state.avatar}
         avatarRing={state.avatarRing}
-        balance={state.profile.balance}
-        streakDays={state.streakDays}
-        hasStreak={state.hasStreak}
-        isStreakInactive={state.isStreakInactive}
-        hasNewReward={state.hasNewReward}
         greetingVariant={state.greetingVariant}
         captionVariant={state.captionVariant}
         onOpenProfile={functions.handleOpenProfile}
@@ -107,6 +103,13 @@ export const Route = createFileRoute('/_authorized/_navigation/_student/')({
   loader: async ({ context }) => {
     const profile = context.user as StudentProfileResponse
     return Promise.allSettled([
+      context.queryClient
+        .query(
+          getStudentByIdStudentStudentIdGetQueryOptions({
+            path: { student_id: profile.id },
+          }),
+        )
+        .catch(() => undefined),
       context.queryClient
         .query({
           ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({

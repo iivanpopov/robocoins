@@ -84,11 +84,9 @@ declare module '@kanjou/react' {
       'courses.label': {}
       'courses.name': {}
       'courses.title': {}
-      'error.code': {}
       'error.description': {}
       'error.retry': {}
       'google.callback.loading': {}
-      'error.title': {}
       'field.action.label': {}
       'field.avatar.label': {}
       'field.current-name': {}
@@ -151,9 +149,6 @@ declare module '@kanjou/react' {
       'navigation.home': {}
       'navigation.login': {}
       'navigation.profile': {}
-      'not-found.code': {}
-      'not-found.description': {}
-      'not-found.title': {}
       'people.title': {}
       'profile.groups.empty': {}
       'profile.history.empty': {}
@@ -297,7 +292,6 @@ declare module '@kanjou/react' {
       'daily-mission.task.image-alt': {}
       'daily-mission.task.unsupported': {}
       'daily-mission.today': {}
-      'daily-mission.tomorrow': {}
       'daily-mission.title': {}
       'daily-mission.week.error': {}
       'daily-mission.week.loading': {}
@@ -310,6 +304,17 @@ declare module '@kanjou/react' {
       'leaderboard.loading': {}
       'leaderboard.own.near': {}
       'leaderboard.own.place': {}
+      'leaderboard.own.rank.engineer': {}
+      'leaderboard.own.rank.explorer': {}
+      'leaderboard.own.rank.inventor': {}
+      'leaderboard.own.rank.legend': {}
+      'leaderboard.own.rank.max': {}
+      'leaderboard.own.rank.next': {
+        count: { __fn: 'coins' }
+        next: DefaultMessageValue
+      }
+      'leaderboard.own.rank.novice': {}
+      'leaderboard.own.treasure': {}
       'leaderboard.own.points': { count: { __fn: 'coins' } }
       'leaderboard.place': {}
       'leaderboard.podium': {}
@@ -363,7 +368,6 @@ declare module '@kanjou/react' {
       'profile.goal.choose': {}
       'profile.goal.claim': {}
       'profile.goal.completed': {}
-      'profile.goal.kicker': {}
       'profile.goal.loading': {}
       'profile.goal.none': {}
       'profile.goal.progress': {

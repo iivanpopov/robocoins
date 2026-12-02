@@ -50,10 +50,9 @@ export const Podium = (props: PodiumProps) => {
           </span>
           <span className={styles.meta}>
             <span className={styles.name}>{entry.name}</span>
-            <PodiumPoints balance={entry.balance} />
           </span>
           <span aria-hidden="true" className={styles.step}>
-            <span className={styles['step-rank']}>{entry.rank}</span>
+            <PodiumPoints balance={entry.balance} />
           </span>
         </li>
       ))}

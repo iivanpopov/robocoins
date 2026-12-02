@@ -38,7 +38,7 @@
 
 .contain {
   background: var(--brand);
-  border: var(--control-border);
+  border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
 

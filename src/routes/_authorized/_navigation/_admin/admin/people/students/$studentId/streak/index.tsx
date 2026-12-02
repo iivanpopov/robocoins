@@ -28,6 +28,7 @@ import { cn } from '#/utils/cn'
 import { ApiErrorNotice } from '../../../../-components'
 import { useStudentStreakPage } from './-hooks'
 import { StudentIdParamsSchema } from './-schemas'
+import { isMissingStreakResponse } from './-utils'
 
 import styles from './index.module.css'
 
@@ -56,15 +57,15 @@ export const Route = createFileRoute(
           }),
           retry: false,
         })
-        .catch(() => undefined),
-      context.queryClient
-        .query({
-          ...getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions({
-            path: { student_id: params.studentId },
-          }),
-          retry: false,
-        })
-        .catch(() => undefined),
+        .catch((error: unknown) => {
+          if (!isMissingStreakResponse(error)) throw error
+        }),
+      context.queryClient.query({
+        ...getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions({
+          path: { student_id: params.studentId },
+        }),
+        retry: false,
+      }),
     ])
   },
   component: StudentStreakRoute,
@@ -97,17 +98,7 @@ const StudentStreakPage = () => {
 
       {state.isPending && <Loader grow />}
 
-      {state.isError && (
-        <ApiErrorNotice
-          kind={state.errorKind}
-          fallback={t(state.errorKey ?? 'admin.streak.error.load')}
-          onRetry={functions.handleRetry}
-          isRetrying={state.isFetching}
-          onLogin={functions.handleLogin}
-        />
-      )}
-
-      {!state.isPending && !state.isError && (
+      {!state.isPending && (
         <>
           <article className={styles.summary}>
             <div className={styles.metrics}>

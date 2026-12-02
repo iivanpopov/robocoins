@@ -9,8 +9,9 @@
   color: var(--brand-foreground);
   cursor: pointer;
   background: var(--surface);
-  border: var(--accent-border);
-  border-radius: var(--control-radius);
+  border: var(--border);
+  border-radius: calc(var(--control-radius) - 1px);
+  box-shadow: 2px 2px 0 var(--foreground);
   transition:
     background-color 0.15s ease,
     color 0.15s ease;

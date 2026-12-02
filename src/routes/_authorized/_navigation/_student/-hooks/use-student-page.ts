@@ -2,15 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate, useRouteContext } from '@tanstack/react-router'
 
-import { useGetDailyTaskDailyStudentIdDailyTaskGet } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
+import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useGetStudentRewardProgressStudentStudentIdRewardProgressGet } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
-import { useGetStudentStreakStudentStudentIdStreakGet } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
 import { useGetStudentTransactionHistoryStudentStudentIdTransactionsGet } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import type { StudentProfileResponse } from '#/api/types'
 import { useCurrentTime } from '#/hooks'
 import type { Avatar as AvatarName } from '#/routes/-constants'
 import { compareTransactionsByNewest } from '#/routes/-utils'
-import { getStreakDays } from '#/routes/_authorized/-utils'
 import { getKyivDate } from '#/utils/date'
 
 import {
@@ -32,15 +30,11 @@ export const useStudentPage = () => {
   const now = useCurrentTime(context.renderedAt)
 
   const queryClient = useQueryClient()
-  const profile = context.user as StudentProfileResponse
-  const taskQuery = useGetDailyTaskDailyStudentIdDailyTaskGet(
-    { path: { student_id: profile.id } },
-    { query: { retry: false, staleTime: 0, refetchOnMount: false } },
-  )
-  const streakQuery = useGetStudentStreakStudentStudentIdStreakGet(
-    { path: { student_id: profile.id } },
-    { query: { retry: false, staleTime: 0, refetchOnMount: false } },
-  )
+  const sessionUser = context.user as StudentProfileResponse
+  const studentQuery = useGetStudentByIdStudentStudentIdGet({
+    path: { student_id: sessionUser.id },
+  })
+  const profile = studentQuery.data ?? sessionUser
   const historyQuery = useGetStudentTransactionHistoryStudentStudentIdTransactionsGet({
     path: { student_id: profile.id },
     query: { limit: HISTORY_TRANSACTION_FETCH_LIMIT },
@@ -136,18 +130,10 @@ export const useStudentPage = () => {
   }))
 
   const goalCompleted = Boolean(goal && (goalQuery.data?.coins_remaining ?? 0) <= 0)
-  const hasNewReward = allTransactions.some(
-    (transaction) => transaction.isNew && transaction.isDeposit,
-  )
   const avatar = (profile.avatar as AvatarName | null) ?? null
   const avatarRing = profile.avatar_ring ?? null
   const localDayIndex = Math.floor(Date.parse(currentDate) / 86_400_000)
   const greetingPair = GREETING_PAIRS[localDayIndex % GREETING_PAIRS.length] ?? GREETING_PAIRS[0]
-  const task = !taskQuery.isError ? taskQuery.data : undefined
-  const streak = !streakQuery.isError ? streakQuery.data : undefined
-  const streakDays = Math.max(getStreakDays(streak), task?.completed_at ? 1 : 0)
-  const hasStreak = Boolean(streak || task?.completed_at)
-  const isStreakInactive = Boolean(task && !task.completed_at)
 
   return {
     state: {
@@ -157,7 +143,6 @@ export const useStudentPage = () => {
       groups,
       goal,
       goalCompleted,
-      hasNewReward,
       isGoalPending,
       isGoalError,
       isGoalFetching: goalQuery.isFetching || categoriesQuery.isFetching,
@@ -165,9 +150,6 @@ export const useStudentPage = () => {
       remainingBalance: Math.max(0, goalQuery.data?.coins_remaining ?? 0),
       greetingVariant: greetingPair.greeting,
       captionVariant: greetingPair.caption,
-      streakDays,
-      hasStreak,
-      isStreakInactive,
     },
     queries: { history: historyQuery },
     functions: {

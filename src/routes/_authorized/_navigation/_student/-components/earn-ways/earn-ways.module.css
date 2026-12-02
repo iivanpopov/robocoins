@@ -2,12 +2,22 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  gap: 0.875rem;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--spacing-sm);
+  align-items: center;
+  justify-content: space-between;
 }
 
 .title {
-  padding-left: 2.75rem;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .list {
@@ -36,18 +46,6 @@
   color: var(--foreground);
 }
 
-.theory {
-  color: var(--foreground);
-}
-
-.practice {
-  color: var(--foreground);
-}
-
-.additional {
-  color: var(--foreground);
-}
-
 .body {
   display: flex;
   flex-direction: column;
@@ -57,22 +55,23 @@
 
 .label {
   font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.3;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .description {
   font-size: 0.8125rem;
+  font-weight: 400;
   line-height: 1.35;
   color: var(--muted-foreground);
 }
 
 .all {
-  align-self: flex-start;
-  margin-top: var(--spacing-sm);
-  font-size: 1rem;
+  gap: 0.125rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--muted-foreground);
+  line-height: 1.2;
+  color: var(--meta-foreground);
   text-decoration: none;
 }
 

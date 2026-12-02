@@ -35,7 +35,7 @@ export const DailyMission = ({ studentId }: { studentId: number }) => {
           </h2>
           {(streak || isCompleted) && (
             <p className={styles.streak} data-inactive={isStreakInactive}>
-              <span className="i-ph:flame-bold" aria-hidden="true" />
+              <span className="i-ph:flame-fill" aria-hidden="true" />
               <strong>{t('daily-mission.streak', { count: streakDays })}</strong>
             </p>
           )}

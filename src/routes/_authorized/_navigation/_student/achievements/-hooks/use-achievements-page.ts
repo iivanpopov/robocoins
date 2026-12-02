@@ -8,7 +8,7 @@ export const useAchievementsPage = () => {
 
   const achievementsQuery = useGetStudentAchievementProgressStudentStudentIdAchievementsGet(
     { path: { student_id: context.user!.id } },
-    { query: { retry: false } },
+    { query: { throwOnError: true, retry: false } },
   )
 
   const handleRetry = () => {
@@ -17,10 +17,12 @@ export const useAchievementsPage = () => {
 
   const achievements = sortAchievementsByThreshold(achievementsQuery.data?.achievements ?? [])
   const earnedCount = achievements.filter((achievement) => achievement.earned).length
+  const earnedCoins = achievementsQuery.data?.earned_coins ?? 0
 
   return {
     state: {
       achievements,
+      earnedCoins,
       earnedCount,
       totalCount: achievements.length,
       isPending: achievementsQuery.isPending,

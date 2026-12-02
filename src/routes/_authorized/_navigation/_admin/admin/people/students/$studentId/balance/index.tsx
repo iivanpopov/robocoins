@@ -221,6 +221,7 @@ const StudentBalanceContent = (props: StudentBalanceContentProps) => {
                     >
                       <div
                         className={styles['progress-fill']}
+                        data-active={state.rewardProgressPercent > 0 || undefined}
                         style={{ width: `${state.rewardProgressPercent}%` }}
                       />
                     </div>

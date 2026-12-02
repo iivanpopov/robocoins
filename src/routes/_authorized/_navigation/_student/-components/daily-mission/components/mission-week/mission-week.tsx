@@ -2,6 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import type { DailyTaskResponse, StreakResponse } from '#/api/types'
+import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
 import { getMissionWeek } from '#/routes/_authorized/-utils'
 import { cn } from '#/utils/cn'
 
@@ -42,9 +43,10 @@ export const MissionWeek = ({
         className={styles.portal}
         style={{
           clipPath:
-            'polygon(0% 7%, 7% 7%, 13% 2%, 74% 2%, 80% 7%, 100% 7%, 100% 93%, 93% 93%, 87% 98%, 29% 98%, 23% 93%, 0% 93%)',
+            'polygon(0% 7%, 32% 7%, 38% 2%, 90% 2%, 96% 7%, 100% 7%, 100% 93%, 68% 93%, 62% 98%, 10% 98%, 4% 93%, 0% 93%)',
         }}
       >
+        <SpaceBackground className={styles['portal-space']} variant="home" />
         {todayStar && (
           <span
             className={styles['today-label']}

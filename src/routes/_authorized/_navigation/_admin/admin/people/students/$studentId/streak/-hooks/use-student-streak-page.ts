@@ -41,11 +41,16 @@ export const useStudentStreakPage = () => {
 
   const currentQuery = useGetStudentStreakStudentStudentIdStreakGet(
     { path: { student_id: params.studentId } },
-    { query: { retry: false } },
+    {
+      query: {
+        throwOnError: (error) => !isMissingStreakResponse(error),
+        retry: false,
+      },
+    },
   )
   const longestQuery = useGetStudentLongestStreakStudentStudentIdLongestStreakGet(
     { path: { student_id: params.studentId } },
-    { query: { retry: false } },
+    { query: { throwOnError: true, retry: false } },
   )
 
   const startMutation = useStartStudentStreakStudentStudentIdStreakStartPost({
@@ -154,11 +159,6 @@ export const useStudentStreakPage = () => {
     void daysField.handleSubmit()
   }
 
-  const handleRetry = () => {
-    if (isCurrentError && !currentQuery.isFetching) void currentQuery.refetch()
-    if (longestQuery.isError && !longestQuery.isFetching) void longestQuery.refetch()
-  }
-
   const handleLogin = () => {
     window.location.assign('/login')
   }
@@ -167,8 +167,6 @@ export const useStudentStreakPage = () => {
   const isCurrentMissing =
     isMissingStreakResponse(currentQuery.error) || (currentQuery.isSuccess && !currentQuery.data)
   const currentStreak = isCurrentMissing ? null : (currentQuery.data ?? null)
-  const isCurrentError = currentQuery.isError && !isCurrentMissing
-  const readError = isCurrentError ? currentQuery.error : longestQuery.error
   const isActive = !!currentStreak && !currentStreak.end_date
   const isBusy = startMutation.isPending || endMutation.isPending || updateMutation.isPending
   const actionError = startMutation.error ?? endMutation.error ?? updateMutation.error
@@ -183,12 +181,8 @@ export const useStudentStreakPage = () => {
       result,
       isEndOpen,
       isPending: currentQuery.isPending || longestQuery.isPending,
-      isError: !!readError,
-      isFetching: currentQuery.isFetching || longestQuery.isFetching,
       isBusy,
       isFormSubmitting,
-      errorKind: getApiErrorKind(readError),
-      errorKey: readError ? getStreakErrorKey(readError, 'admin.streak.error.load') : null,
       actionErrorKind: getApiErrorKind(actionError),
       actionErrorKey: actionError
         ? getStreakErrorKey(actionError, 'admin.streak.error.action')
@@ -209,7 +203,6 @@ export const useStudentStreakPage = () => {
       handleOpenEnd,
       handleConfirmEnd,
       handleUpdateSubmit,
-      handleRetry,
       handleLogin,
     },
     features: { daysField },

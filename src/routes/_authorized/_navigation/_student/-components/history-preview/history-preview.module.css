@@ -1,7 +1,7 @@
 .history {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  gap: 0.875rem;
 }
 
 .heading {
@@ -12,13 +12,17 @@
 
 .title {
   font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .all {
   gap: 0.125rem;
-  font-size: 1rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--muted-foreground);
+  line-height: 1.2;
+  color: var(--meta-foreground);
   text-decoration: none;
 }
 
@@ -70,13 +74,15 @@
 .reason {
   max-width: 60ch;
   font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.35;
+  font-weight: 700;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
 .date {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.35;
   color: var(--muted-foreground);
 }
 
@@ -85,7 +91,7 @@
   gap: 0.1875rem;
   align-items: center;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--muted-foreground);
   white-space: nowrap;

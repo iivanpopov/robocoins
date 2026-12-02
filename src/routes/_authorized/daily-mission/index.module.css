@@ -64,7 +64,7 @@
   overflow-wrap: anywhere;
   cursor: pointer;
   background: var(--surface);
-  border: var(--control-border);
+  border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
   isolation: isolate;
@@ -91,16 +91,6 @@
 
 .selected {
   background: var(--brand);
-}
-
-.answer-portal {
-  position: absolute;
-  inset: -6px -8px;
-  z-index: -1;
-  width: calc(100% + 16px);
-  height: calc(100% + 12px);
-  overflow: visible;
-  pointer-events: none;
 }
 
 .options:disabled .option {
@@ -147,23 +137,6 @@
 
 .success h2 {
   font-size: 1.75rem;
-}
-
-.reward {
-  display: flex;
-  gap: var(--spacing-sm);
-  align-items: center;
-  padding: var(--spacing-sm) var(--spacing-md);
-  font-size: 2rem;
-  font-weight: 600;
-  background: var(--success);
-  border: var(--accent-border);
-  border-radius: var(--control-radius);
-}
-
-.unit {
-  font-size: 0.875rem;
-  font-weight: 400;
 }
 
 @media (hover: hover) {

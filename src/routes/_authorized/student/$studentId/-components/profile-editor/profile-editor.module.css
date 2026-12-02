@@ -96,10 +96,9 @@
   .actions {
     position: fixed;
     right: max(var(--spacing-md), env(safe-area-inset-right, 0px));
-    bottom: calc(var(--keyboard-inset, 0px) + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--keyboard-inset, 0px) + var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
     left: max(var(--spacing-md), env(safe-area-inset-left, 0px));
     z-index: 9;
-    padding-bottom: var(--spacing-sm);
   }
 
   .buttons > button {

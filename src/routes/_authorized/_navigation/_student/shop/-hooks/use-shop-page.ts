@@ -35,8 +35,16 @@ export const useShopPage = () => {
   const [view, setView] = useState<'galaxy' | 'list'>('galaxy')
 
   const profile = context.user as StudentProfileResponse
-  const rewardsQuery = useGetShopRewardsShopGet()
-  const categoriesQuery = useQuery(getStudentRewardCategoriesQueryOptions(queryClient, profile))
+  const rewardsQuery = useGetShopRewardsShopGet(
+    {},
+    {
+      query: { throwOnError: true },
+    },
+  )
+  const categoriesQuery = useQuery({
+    ...getStudentRewardCategoriesQueryOptions(queryClient, profile),
+    throwOnError: true,
+  })
   const goalQuery = useGetStudentRewardProgressStudentStudentIdRewardProgressGet({
     path: { student_id: profile.id },
   })

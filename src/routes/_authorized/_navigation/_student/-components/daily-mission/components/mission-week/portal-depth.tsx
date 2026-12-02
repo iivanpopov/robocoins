@@ -9,8 +9,8 @@ export const PortalDepth = () => {
       fill="var(--foreground)"
       aria-hidden="true"
     >
-      <path d="M0 7H7L13 2H74L80 7H100V9H79.5L73.5 4H13.5L7.5 9H0Z" />
-      <path d="M0 91H23.5L29.5 96H86.5L92.5 91H100V93H93L87 98H29L23 93H0Z" />
+      <path d="M0 7H32L38 2H90L96 7H100V9H95.5L89.5 4H38.5L32.5 9H0Z" />
+      <path d="M0 91H4.5L10.5 96H61.5L67.5 91H100V93H68L62 98H10L4 93H0Z" />
     </svg>
   )
 }

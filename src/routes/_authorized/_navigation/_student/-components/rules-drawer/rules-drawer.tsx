@@ -12,6 +12,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
   Loader,
+  Typography,
 } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { cn } from '#/utils/cn'
@@ -50,8 +51,12 @@ export const RulesDrawer = (props: RulesDrawerProps) => {
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader className={styles.header}>
-          <DrawerTitle>{t('profile.rules.title')}</DrawerTitle>
-          <DrawerDescription>{t('profile.rules.description')}</DrawerDescription>
+          <DrawerTitle render={<Typography variant="subtitle" />}>
+            {t('profile.rules.title')}
+          </DrawerTitle>
+          <DrawerDescription render={<Typography variant="caption" />}>
+            {t('profile.rules.description')}
+          </DrawerDescription>
         </DrawerHeader>
         <div className={styles.body}>
           {reasonsQuery.isPending && (

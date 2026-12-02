@@ -25,8 +25,8 @@ import {
   Loader,
 } from '#/components/ui'
 import { InlineError, PageLayout } from '#/routes/-components'
-import { RequestErrorComponent } from '#/routes/-components/request-error-component'
 import { UserAvatar } from '#/routes/-components/user-avatar'
+import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
 import { cn } from '#/utils/cn'
 
 import { AvatarPicker, StudentGroupAssignment } from './-components'
@@ -236,7 +236,7 @@ export const Route = createFileRoute('/_authorized/_teacher/student/$studentId/e
   params: {
     parse: (params) => {
       const result = v.safeParse(EditParamsSchema, params)
-      if (!result.success) throw notFound()
+      if (!result.success) throw notFound({ routeId: '__root__' })
       return result.output
     },
   },
@@ -251,7 +251,7 @@ export const Route = createFileRoute('/_authorized/_teacher/student/$studentId/e
         getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
       )
       .catch((error) => {
-        if (ResponseError.is(error) && error.status === 404) throw notFound()
+        if (ResponseError.is(error) && error.status === 404) throw notFound({ data: error })
         throw error
       })
     if (!student) throw notFound()
@@ -273,6 +273,6 @@ export const Route = createFileRoute('/_authorized/_teacher/student/$studentId/e
       )
       .catch(() => undefined)
   },
+  notFoundComponent: StudentNotFound,
   component: StudentEditPage,
-  errorComponent: RequestErrorComponent,
 })

@@ -25,7 +25,7 @@ export const useRewardEditPage = () => {
 
   const rewardQuery = useGetShopRewardShopRewardIdGet(
     { path: { reward_id: params.rewardId } },
-    { query: { retry: false } },
+    { query: { throwOnError: true, retry: false } },
   )
 
   const imagePicker = useRewardImagePicker()

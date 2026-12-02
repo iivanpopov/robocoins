@@ -101,9 +101,12 @@ export const useStudentProfilePage = () => {
   const studentId = params.studentId
   const fromGroupId = search.fromGroupId ?? null
 
-  const studentQuery = useGetStudentByIdStudentStudentIdGet({
-    path: { student_id: studentId },
-  })
+  const studentQuery = useGetStudentByIdStudentStudentIdGet(
+    {
+      path: { student_id: studentId },
+    },
+    { query: { throwOnError: true } },
+  )
   const profile = studentQuery.data ?? null
   const coursesQuery = useGetCoursesCourseGet({
     query: { enabled: isTeacher },
@@ -135,6 +138,10 @@ export const useStudentProfilePage = () => {
   }, [isEditing, nicknameDraft, avatarDraft, ringDraft, profile])
 
   const handleBack = () => {
+    if (isEditing) {
+      handleCancelEditing()
+      return
+    }
     if (!isTeacher) {
       void navigate({ to: '/' })
       return

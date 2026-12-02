@@ -33,7 +33,14 @@ export const useDailyMissionPage = () => {
   const path = { student_id: profile.id }
   const taskQuery = useGetDailyTaskDailyStudentIdDailyTaskGet(
     { path },
-    { query: { retry: false, staleTime: 0, refetchOnMount: false } },
+    {
+      query: {
+        throwOnError: true,
+        retry: false,
+        staleTime: 0,
+        refetchOnMount: false,
+      },
+    },
   )
   const answerMutation = useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost({
     mutation: {
@@ -117,10 +124,9 @@ export const useDailyMissionPage = () => {
     answer.trim() &&
     answer.trim().length <= 200,
   )
-  const reward = answerMutation.data?.correct ? answerMutation.data.reward : task?.reward
 
   return {
-    state: { task, answer, options, isCompleted, isSupported, canSubmit, reward },
+    state: { task, answer, options, isCompleted, isSupported, canSubmit },
     queries: { task: taskQuery },
     mutations: { answer: answerMutation },
     functions: {

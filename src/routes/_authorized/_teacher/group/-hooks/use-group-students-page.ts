@@ -37,9 +37,12 @@ export const useGroupStudentsPage = () => {
   const t = useTranslate()
   const queryClient = useQueryClient()
   const coursesQuery = useGetCoursesCourseGet()
-  const groupQuery = useGetGroupByIdGroupIdGroupIdGet({
-    path: { group_id: Number(params.groupId) },
-  })
+  const groupQuery = useGetGroupByIdGroupIdGroupIdGet(
+    {
+      path: { group_id: Number(params.groupId) },
+    },
+    { query: { throwOnError: true } },
+  )
   const awardPracticeMutation = useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost({
     mutation: {
       retry: false,

@@ -22,7 +22,7 @@
   padding: var(--spacing-md);
   cursor: pointer;
   background: var(--surface);
-  border: var(--accent-border);
+  border: var(--border);
   border-radius: var(--control-radius);
   transform: scale(0.65);
   transition: transform 200ms ease;

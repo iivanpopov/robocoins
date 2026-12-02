@@ -12,7 +12,7 @@ export const useCatalogPage = () => {
   const [type, setType] = useState<RewardTypeKey | typeof ALL_FILTER>(ALL_FILTER)
 
   const rewardsQuery = useGetAllRewardsRewardsGet(getRewardsRequest(category), {
-    query: { retry: false },
+    query: { throwOnError: true, retry: false },
   })
 
   const handleSearchChange = (value: string) => {

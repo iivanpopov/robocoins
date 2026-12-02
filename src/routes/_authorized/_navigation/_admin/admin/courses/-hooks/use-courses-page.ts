@@ -10,7 +10,9 @@ export const useCoursesPage = () => {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<CourseCategoryFilter>(ALL_COURSE_CATEGORIES)
 
-  const coursesQuery = useGetCoursesCourseGet()
+  const coursesQuery = useGetCoursesCourseGet({
+    query: { throwOnError: true },
+  })
 
   const handleQueryChange = (value: string) => {
     setQuery(value)

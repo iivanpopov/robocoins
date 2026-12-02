@@ -21,6 +21,6 @@
   padding: 0.125rem var(--spacing-xs);
   color: var(--foreground);
   background: var(--recency-color);
-  border: var(--accent-border);
+  border: var(--border);
   border-radius: var(--control-radius);
 }

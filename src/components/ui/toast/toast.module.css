@@ -28,7 +28,7 @@
   color: var(--foreground);
   pointer-events: auto;
   background: var(--surface);
-  border: var(--accent-border);
+  border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
   transform: translateX(var(--toast-swipe-movement-x))
