@@ -109,7 +109,7 @@ export const HistoryPreview = (props: HistoryPreviewProps) => {
                   item.transaction.isDeposit && styles['amount-deposit'],
                 )}
               >
-                {formatSignedAmount(item.transaction.signedAmount, true)}
+                {formatSignedAmount(item.transaction.signedAmount)}
                 <span aria-hidden="true" className={cn('i-ph:coin-bold', styles['amount-coin'])} />
               </span>
             </li>

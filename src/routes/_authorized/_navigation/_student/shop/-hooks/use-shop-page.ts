@@ -33,6 +33,7 @@ export const useShopPage = () => {
   const rewardBack = useRef<HTMLButtonElement>(null)
   const selectedStar = useRef<HTMLButtonElement | null>(null)
   const [view, setView] = useState<'galaxy' | 'list'>('galaxy')
+  const [confirmedGoalId, setConfirmedGoalId] = useState<number | null>(null)
 
   const profile = context.user as StudentProfileResponse
   const rewardsQuery = useGetShopRewardsShopGet(
@@ -112,6 +113,7 @@ export const useShopPage = () => {
     if (event.detail !== 0 && !draggableMap.handleCanSelect()) return
     draggableMap.handleStop()
     goalMutation.reset()
+    setConfirmedGoalId(null)
     selectedStar.current = map.starElementsRef.current.get(star.reward.id) ?? null
     rewardSelection.handleOpen(star.reward, map.handleGetPosition(star))
   }
@@ -123,6 +125,7 @@ export const useShopPage = () => {
     if (rewardSelection.handleIsBlocked()) return
     draggableMap.handleStop()
     goalMutation.reset()
+    setConfirmedGoalId(null)
     selectedStar.current = event.currentTarget
     rewardSelection.handleOpenDirect(reward)
   }
@@ -160,7 +163,11 @@ export const useShopPage = () => {
       !rewardsQuery.isSuccess
     )
       return
-    if (reward.id === currentGoalId) return
+    if (reward.id === currentGoalId) {
+      setConfirmedGoalId(reward.id)
+      return
+    }
+    setConfirmedGoalId(null)
     if (goalMutation.isError) goalMutation.reset()
     goalMutation.mutate({
       path: { student_id: profile.id },
@@ -225,7 +232,8 @@ export const useShopPage = () => {
       isGoalSaving: goalMutation.isPending,
       goalAction,
       isGoalError: goalMutation.isError || goalQuery.isError,
-      isGoalSuccess: goalMutation.isSuccess,
+      isGoalSuccess:
+        goalMutation.isSuccess || Boolean(selectedReward && confirmedGoalId === selectedReward.id),
     },
     functions: {
       handlePointerDown: draggableMap.handlePointerDown,

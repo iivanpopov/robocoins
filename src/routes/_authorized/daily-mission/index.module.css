@@ -121,6 +121,10 @@
   display: none;
 }
 
+.feedback-error {
+  color: var(--error-text);
+}
+
 .task .check,
 .success button {
   width: 100%;

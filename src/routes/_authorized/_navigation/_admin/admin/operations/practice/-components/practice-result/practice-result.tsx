@@ -76,7 +76,7 @@ export const PracticeResult = ({
                   t('admin.operations.student-fallback', { id: student.student_id })}
               </span>
               <span className={styles.amount}>
-                {formatSignedAmount(getSignedAmount(student.transaction), true)}
+                {formatSignedAmount(getSignedAmount(student.transaction))}
               </span>
               <span className={styles.balance}>
                 {t('admin.operations.result.new-balance', { count: student.balance })}

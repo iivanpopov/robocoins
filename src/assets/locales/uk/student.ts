@@ -3,6 +3,8 @@ export default {
     'Не вдалося перевірити відповідь. Онови місію перед наступною спробою.',
   'daily-mission.answer.incorrect': 'Поки не так. Спробуй іншу відповідь.',
   'daily-mission.answer.label': 'Твоя відповідь',
+  'daily-mission.answer.required-choice': 'Спочатку обери варіант відповіді.',
+  'daily-mission.answer.required-text': 'Спочатку введи відповідь.',
   'daily-mission.answer.retry': 'Оновити місію',
   'daily-mission.answer.submit': 'Перевірити',
   'daily-mission.answer.submitting': 'Перевіряємо…',

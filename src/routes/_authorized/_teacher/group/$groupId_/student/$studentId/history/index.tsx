@@ -50,7 +50,6 @@ const StudentHistoryPage = () => {
       <RewardHistory
         studentId={state.studentId}
         studentName={state.studentName}
-        omitLeadingCoinZero
         isCancelling={mutations.cancelTransactionMutation.isPending}
         onCancel={functions.handleCancel}
         backLink={

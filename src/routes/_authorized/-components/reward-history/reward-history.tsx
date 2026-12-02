@@ -17,7 +17,6 @@ interface RewardHistoryProps {
   studentName?: string
   backLink: ReactNode
   isCancelling?: boolean
-  omitLeadingCoinZero?: boolean
   onCancel?: (transactionId: number) => void
   variant?: PageLayoutVariant
 }
@@ -63,10 +62,8 @@ export const RewardHistory = (props: RewardHistoryProps) => {
                 !!transaction.cancelled_at && styles.cancelled,
               )}
             >
-              {transaction.operation === 'deposit' &&
-                formatSignedAmount(transaction.amount, props.omitLeadingCoinZero)}
-              {transaction.operation !== 'deposit' &&
-                formatSignedAmount(-transaction.amount, props.omitLeadingCoinZero)}
+              {transaction.operation === 'deposit' && formatSignedAmount(transaction.amount)}
+              {transaction.operation !== 'deposit' && formatSignedAmount(-transaction.amount)}
             </strong>
             <ul className={styles.reasons}>
               {(transaction.reason ?? []).map((reason, i) => (
