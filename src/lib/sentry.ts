@@ -1,7 +1,9 @@
 import { init } from '@sentry/react'
 
+import { SENTRY_DSN } from '#/constants'
+
 init({
-  dsn: import.meta.env.VITE_SENTRY_DSN,
+  dsn: SENTRY_DSN,
   enabled: import.meta.env.PROD,
   environment: import.meta.env.MODE,
 })

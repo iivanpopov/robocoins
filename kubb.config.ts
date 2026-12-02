@@ -5,7 +5,11 @@ import { defineConfig } from 'kubb/config'
 import 'dotenv/config'
 
 export default defineConfig({
-  input: `${process.env.API_URL}/openapi.json`,
+  input: `${process.env.VITE_API_URL}/openapi.json`,
   output: { path: './generated/api', clean: true },
-  plugins: [pluginTs(), pluginFetch({ baseURL: '/api' }), pluginReactQuery({ hooks: true })],
+  plugins: [
+    pluginTs({ enum: { constCasing: 'pascalCase', keyCasing: 'pascalCase' } }),
+    pluginFetch({ baseURL: '/api' }),
+    pluginReactQuery({ hooks: true }),
+  ],
 })

@@ -17,7 +17,7 @@ export interface StudentRequestErrorProps {
   className?: string
 }
 
-export function StudentRequestError({
+export const StudentRequestError = ({
   status,
   message,
   forbiddenMessage,
@@ -25,7 +25,7 @@ export function StudentRequestError({
   onRetry,
   isRetrying,
   className,
-}: StudentRequestErrorProps) {
+}: StudentRequestErrorProps) => {
   const t = useTranslate()
 
   return (

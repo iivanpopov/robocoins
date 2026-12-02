@@ -9,7 +9,7 @@ import { useWeeklyLeaderboard } from './hooks'
 
 import styles from './leaderboard.module.css'
 
-export function LeaderboardPreview() {
+export const LeaderboardPreview = () => {
   const { state, queries, functions } = useWeeklyLeaderboard(3)
   const t = useTranslate()
 
@@ -26,7 +26,7 @@ export function LeaderboardPreview() {
           render={<Link to="/leaderboard" />}
         >
           {t('leaderboard.all')}
-          <span aria-hidden="true" className="i-ph:caret-right" />
+          <span aria-hidden="true" className="i-ph:caret-right-bold" />
         </Button>
       </div>
       <p className={styles.description}>{t('leaderboard.description')}</p>

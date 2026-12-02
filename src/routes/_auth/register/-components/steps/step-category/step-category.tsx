@@ -1,38 +1,39 @@
 import { useTranslate } from '@kanjou/react'
 
-import { HeroButton, Loader, Typography } from '#/components/ui'
-import { InlineError, LearningCard } from '#/routes/-components'
+import { Button, Loader, Typography } from '#/components/ui'
+import { LearningCard } from '#/routes/-components'
 import { AuthLayout } from '#/routes/_auth/-components'
 
 import { RegisterStep } from '../../../-constants'
-import { RegisterBackCaption } from '../../register-back-caption'
+import { RegisterStepHeader } from '../../register-step-header'
 import { useStepCategory } from './hooks'
 
 import styles from './step-category.module.css'
 
-export function StepCategory() {
+export const StepCategory = () => {
   const { state, queries, functions } = useStepCategory()
 
   const t = useTranslate()
 
   return (
-    <form className="flex flex-1 flex-col" onSubmit={functions.handleSubmit}>
+    <AuthLayout.Form onSubmit={functions.handleSubmit}>
       <AuthLayout.Root>
         <AuthLayout.Top>
-          <Typography variant="title">{t('step.category.title')}</Typography>
-          <Typography variant="caption">{t('step.category.description')}</Typography>
-        </AuthLayout.Top>
-
-        <AuthLayout.Bottom style={{ marginTop: 0 }}>
+          <RegisterStepHeader
+            step={2}
+            title={t('step.category.title')}
+            description={t('step.category.description')}
+            backSearch={{ step: RegisterStep.Name }}
+          />
           <div className={styles.categories}>
             {queries.courses.isPending && <Loader />}
             {queries.courses.isError && (
-              <InlineError
+              <AuthLayout.Error
                 onRetry={functions.handleRetryCourses}
                 isRetrying={queries.courses.isFetching}
               >
                 {t('error.description')}
-              </InlineError>
+              </AuthLayout.Error>
             )}
             {queries.courses.isSuccess && !state.categories.length && (
               <Typography variant="caption">{t('step.selection.empty')}</Typography>
@@ -59,18 +60,21 @@ export function StepCategory() {
                 </LearningCard.Row>
               </LearningCard.Root>
             ))}
+            {queries.courses.isSuccess && state.hasSelectionError && (
+              <AuthLayout.Error className={styles.error}>
+                <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+                {t('error.category-required')}
+              </AuthLayout.Error>
+            )}
           </div>
+        </AuthLayout.Top>
 
-          <HeroButton
-            type="submit"
-            className="w-full mt-8"
-            disabled={!state.selectedCategories.length || !queries.courses.isSuccess}
-          >
+        <AuthLayout.Bottom>
+          <Button size="lg" type="submit" disabled={!queries.courses.isSuccess}>
             {t('action.next.title')}
-          </HeroButton>
-          <RegisterBackCaption search={{ step: RegisterStep.Name }} />
+          </Button>
         </AuthLayout.Bottom>
       </AuthLayout.Root>
-    </form>
+    </AuthLayout.Form>
   )
 }

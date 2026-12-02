@@ -11,11 +11,7 @@ import { useCourseCategoriesPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/courses/categories/')({
-  component: CourseCategoriesPage,
-})
-
-function CourseCategoriesPage() {
+const CourseCategoriesPage = () => {
   const { state, functions } = useCourseCategoriesPage()
 
   const t = useTranslate()
@@ -29,7 +25,7 @@ function CourseCategoriesPage() {
         {/* No API integration: category creation only updates local state.
       <PageLayout.Actions>
         <Button nativeButton={false} render={<Link to="/admin/courses/categories/create" />}>
-          <span aria-hidden="true" className="i-ph:plus" />
+          <span aria-hidden="true" className="i-ph:plus-bold" />
           {t('admin.learning.create')}
         </Button>
       </PageLayout.Actions>
@@ -69,7 +65,7 @@ function CourseCategoriesPage() {
                         category: t('course.category', { category: summary.category }),
                       })}
                     >
-                      <span aria-hidden="true" className="i-ph:pencil-simple" />
+                      <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
                       {t('action.rename')}
                     </Link>
                   </div>
@@ -106,7 +102,7 @@ function CourseCategoriesPage() {
                               course: course.name,
                             })}
                           >
-                            <span aria-hidden="true" className="i-ph:arrows-left-right" />
+                            <span aria-hidden="true" className="i-ph:arrows-left-right-bold" />
                           </Link>
                           */}
                         </li>
@@ -122,3 +118,7 @@ function CourseCategoriesPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/courses/categories/')({
+  component: CourseCategoriesPage,
+})

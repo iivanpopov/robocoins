@@ -8,14 +8,11 @@ import { AchievementArtwork } from '#/routes/_authorized/-components/achievement
 
 import { AchievementFields } from '../-components'
 import { useCreateAchievementPage } from '../-hooks'
+import { focusResultHeading } from '../../-utils'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/achievements/create/')({
-  component: CreateAchievementPage,
-})
-
-function CreateAchievementPage() {
+const CreateAchievementPage = () => {
   const { state, mutations, functions } = useCreateAchievementPage()
 
   const t = useTranslate()
@@ -30,7 +27,7 @@ function CreateAchievementPage() {
               render={<Link to="/admin/achievements" />}
               title={t('admin.achievements.title')}
             >
-              <span aria-hidden="true" className="i-ph:arrow-left" />
+              <span aria-hidden="true" className="i-ph:arrow-left-bold" />
             </IconButton>
             <PageLayout.Heading>
               <PageLayout.Title>{t('admin.achievements.create.title')}</PageLayout.Title>
@@ -61,10 +58,12 @@ function CreateAchievementPage() {
       )}
 
       {state.createdAchievement && (
-        <section className={styles.success} role="status">
+        <section className={styles.success}>
           <AchievementArtwork requiredCoins={state.createdAchievement.required_coins} size="lg" />
           <PageLayout.Heading>
-            <PageLayout.Title>{t('admin.achievements.create.success.title')}</PageLayout.Title>
+            <PageLayout.Title ref={focusResultHeading} tabIndex={-1}>
+              {t('admin.achievements.create.success.title')}
+            </PageLayout.Title>
             <PageLayout.Description>
               {t('admin.achievements.create.success.description')}
             </PageLayout.Description>
@@ -104,3 +103,7 @@ function CreateAchievementPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/achievements/create/')({
+  component: CreateAchievementPage,
+})

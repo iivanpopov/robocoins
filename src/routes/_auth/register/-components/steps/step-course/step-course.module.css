@@ -1,10 +1,9 @@
-.progress {
-  margin-top: var(--spacing-xl);
-}
-
 .courses {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
+}
+
+.progress + .courses {
   margin-top: var(--spacing-md);
 }

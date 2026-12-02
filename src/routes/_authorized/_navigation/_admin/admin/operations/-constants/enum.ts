@@ -1,15 +1,6 @@
-import { balanceChangeType } from '#/api/types'
-
-export const OperationDirection = {
-  Reward: balanceChangeType.reward,
-  Punish: balanceChangeType.punish,
-} as const
-
-export type OperationDirection = (typeof OperationDirection)[keyof typeof OperationDirection]
-
 export const OperationBatchKind = {
-  Initial: 'initial',
-  Retry: 'retry',
+  Initial: 'Initial',
+  Retry: 'Retry',
 } as const
 
 export type OperationBatchKind = (typeof OperationBatchKind)[keyof typeof OperationBatchKind]

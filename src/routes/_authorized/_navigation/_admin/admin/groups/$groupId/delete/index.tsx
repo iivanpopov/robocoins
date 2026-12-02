@@ -1,15 +1,7 @@
 import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link, useParams } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
   Button,
   Field,
   FieldDescription,
@@ -22,30 +14,18 @@ import {
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
-import { useGroupDeletePage } from '../../-hooks'
-import { parseGroupIdParams } from '../../-utils'
+import { getGroupErrorKey, parseGroupIdParams } from '../../-utils'
+import { GroupDeleteDialog } from './-components'
+import { useGroupDeletePage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/groups/$groupId/delete/',
-)({
-  params: { parse: (params) => parseGroupIdParams(params) },
-  component: GroupDeleteRoute,
-})
-
-function GroupDeleteRoute() {
-  const params = useParams({
-    from: '/_authorized/_navigation/_admin/admin/groups/$groupId/delete/',
-  })
-
-  return <GroupDeletePage key={params.groupId} />
-}
-
-function GroupDeletePage() {
+const GroupDeletePage = () => {
   const { state, functions, features } = useGroupDeletePage()
 
   const t = useTranslate()
+
+  const confirmationErrorId = features.confirmationField.error ? 'group-delete-error' : undefined
 
   return (
     <PageLayout.Root>
@@ -55,7 +35,7 @@ function GroupDeletePage() {
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
           title={t('admin.groups.back-to-group')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.groups.delete.title')}</PageLayout.Title>
@@ -66,16 +46,16 @@ function GroupDeletePage() {
         </PageLayout.Heading>
       </PageLayout.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && state.errorKey && (
+      {state.error && (
         <GroupRequestError
-          messageKey={state.errorKey}
+          message={getGroupErrorKey(state.error, 'admin.groups.detail.error')}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:users-three"
+          icon="i-ph:users-three-bold"
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >
@@ -104,33 +84,26 @@ function GroupDeletePage() {
               placeholder={t('groups.name')}
               autoComplete="off"
               aria-invalid={!!features.confirmationField.error}
-              onChange={(event) => features.confirmationField.handleChange(event.target.value)}
+              aria-describedby={confirmationErrorId}
+              onChange={functions.handleConfirmationChange}
               onBlur={features.confirmationField.handleBlur}
             />
-            {!!features.confirmationField.error && (
-              <FieldError>{t('admin.groups.delete.confirm-error')}</FieldError>
+            {confirmationErrorId && (
+              <FieldError id={confirmationErrorId}>
+                {t('admin.groups.delete.confirm-error')}
+              </FieldError>
             )}
           </Field>
         </GroupForm>
       )}
 
       {state.group && (
-        <AlertDialog open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
-          <AlertDialogContent size="sm">
-            <AlertDialogHeader>
-              <AlertDialogTitle>{t('action.delete.confirm-title')}</AlertDialogTitle>
-              <AlertDialogDescription>
-                {t('admin.groups.delete.dialog-description', { group: state.group.name })}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-              <AlertDialogAction onClick={functions.handleConfirmDelete}>
-                {t('action.confirm')}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        <GroupDeleteDialog
+          groupName={state.group.name}
+          open={state.isDialogOpen}
+          onOpenChange={functions.handleDialogOpenChange}
+          onConfirm={functions.handleConfirmDelete}
+        />
       )}
 
       {state.group && state.isDeletedLocally && (
@@ -159,3 +132,11 @@ function GroupDeletePage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/groups/$groupId/delete/',
+)({
+  params: { parse: parseGroupIdParams },
+  remountDeps: (options) => options.params.groupId,
+  component: GroupDeletePage,
+})

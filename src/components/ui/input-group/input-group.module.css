@@ -1,46 +1,45 @@
 .group {
+  --control-size: var(--control-md);
+
   position: relative;
   display: flex;
   align-items: center;
   width: 100%;
   min-width: 0;
-  height: 2.75rem;
+  height: var(--control-size);
   background: var(--surface);
-  border: none;
-  border-radius: var(--rounded-md);
+  border: var(--border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow);
+
+  &[data-ui-size='sm'] {
+    --control-size: var(--control-sm);
+  }
+
+  &[data-ui-size='lg'] {
+    --control-size: var(--control-lg);
+  }
 
   &:has(textarea) {
     height: auto;
-    min-height: 2.75rem;
-  }
-
-  &:focus-within {
-    outline: 2px solid var(--brand);
-    outline-offset: 2px;
+    min-height: var(--control-size);
   }
 
   &[data-invalid='true'],
-  &:has([aria-invalid='true']) {
-    outline: 2px solid var(--error);
+  &:has([aria-invalid='true'], [data-invalid]) {
+    background: var(--error-surface);
+  }
+
+  &:has(.textarea:focus-visible) {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
   }
 
   &[data-disabled='true'],
-  &:has(:disabled) {
+  &:has(.input:disabled, .textarea:disabled) {
     cursor: not-allowed;
     opacity: 0.5;
   }
-}
-
-.sm {
-  height: 2.25rem;
-}
-
-.md {
-  height: 2.75rem;
-}
-
-.lg {
-  height: 3.25rem;
 }
 
 .addon {
@@ -49,7 +48,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1.125rem;
-  color: var(--muted-foreground);
+  color: var(--foreground);
   cursor: text;
   user-select: none;
   transition: color 0.15s ease;
@@ -87,18 +86,27 @@
   width: 1.5rem;
   height: 1.5rem;
   font-size: 0.875rem;
-  color: var(--muted-foreground);
+  color: var(--foreground);
   cursor: pointer;
   background: transparent;
   border: none;
-  border-radius: var(--rounded-full);
+  border-radius: var(--control-radius);
   transition:
     background-color 0.15s ease,
     color 0.15s ease;
 
-  &:hover {
-    color: var(--foreground);
-    background: var(--muted);
+  &:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--brand);
   }
 
   &[data-size='xs'] {
@@ -117,6 +125,12 @@
     width: 2rem;
     height: 2rem;
     font-size: 1rem;
+  }
+
+  &[data-size='lg'] {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.25rem;
   }
 }
 
@@ -159,7 +173,17 @@
   padding-right: 0.5rem;
 }
 
-.textarea {
+.textarea:not(:where(.group *)) {
+  border: var(--border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow);
+
+  &[aria-invalid='true'] {
+    background: var(--error-surface);
+  }
+}
+
+:where(.group) .textarea {
   flex: 1;
   width: 100%;
   min-width: 0;
@@ -182,9 +206,12 @@
   }
 }
 
-.group:focus-within .addon,
-.group:focus-within .button,
-.group:focus-within .input::placeholder,
-.group:focus-within .textarea::placeholder {
-  color: var(--brand);
+.group[data-ui-size='lg'] .input {
+  font-size: 1rem;
+  font-weight: 500;
+
+  &::placeholder {
+    color: #525252;
+    opacity: 1;
+  }
 }

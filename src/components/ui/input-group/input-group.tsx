@@ -11,28 +11,24 @@ export interface InputGroupProps extends ComponentProps<'div'> {
   size?: 'sm' | 'md' | 'lg'
 }
 
-export function InputGroup({
-  size = 'md',
-  className,
-  children,
-  onClick,
-  ...props
-}: InputGroupProps) {
-  function handleClick(event: MouseEvent<HTMLDivElement>) {
-    onClick?.(event)
+const InputGroupRoot = (props: InputGroupProps) => {
+  const groupProps = { ...props, size: undefined }
+
+  const handleClick = (event: MouseEvent<HTMLDivElement>) => {
+    props.onClick?.(event)
+    if (event.defaultPrevented) return
     focusInputGroup(event, event.currentTarget)
   }
 
   return (
     <div
-      {...props}
+      {...groupProps}
       role="group"
       data-slot="input-group"
-      className={cn(styles.group, styles[size], className)}
+      data-ui-size={props.size ?? 'md'}
+      className={cn(styles.group, props.className)}
       onClick={handleClick}
-    >
-      {children}
-    </div>
+    />
   )
 }
 
@@ -40,76 +36,76 @@ export interface InputGroupAddonProps extends ComponentProps<'div'> {
   align?: 'inline-start' | 'inline-end' | 'block-start' | 'block-end'
 }
 
-export function InputGroupAddon({
-  align = 'inline-start',
-  className,
-  onClick,
-  ...props
-}: InputGroupAddonProps) {
-  function handleClick(event: MouseEvent<HTMLDivElement>) {
-    onClick?.(event)
-    focusInputGroup(event, event.currentTarget.parentElement)
-  }
+const InputGroupAddon = (props: InputGroupAddonProps) => {
+  const align = props.align ?? 'inline-start'
+  const addonProps = { ...props, align: undefined }
 
   return (
     <div
-      {...props}
+      {...addonProps}
       role="group"
       data-slot="input-group-addon"
       data-align={align}
-      className={cn(styles.addon, styles[align], className)}
-      onClick={handleClick}
+      className={cn(styles.addon, styles[align], props.className)}
     />
   )
 }
 
 export interface InputGroupButtonProps extends ComponentProps<'button'> {
-  size?: 'xs' | 'sm' | 'md'
+  size?: 'xs' | 'sm' | 'md' | 'lg'
 }
 
-export function InputGroupButton({
-  type = 'button',
-  size = 'sm',
-  className,
-  ...props
-}: InputGroupButtonProps) {
+const InputGroupButton = (props: InputGroupButtonProps) => {
+  const buttonProps = { ...props, size: undefined }
+
   return (
     <button
-      {...props}
-      type={type}
+      {...buttonProps}
+      type={props.type ?? 'button'}
       data-slot="input-group-button"
-      data-size={size}
-      className={cn(styles.button, className)}
+      data-size={props.size ?? 'md'}
+      className={cn(styles.button, props.className)}
     />
   )
 }
 
 export interface InputGroupTextProps extends ComponentProps<'span'> {}
 
-export function InputGroupText({ className, ...props }: InputGroupTextProps) {
-  return <span {...props} data-slot="input-group-text" className={cn(styles.text, className)} />
+const InputGroupText = (props: InputGroupTextProps) => {
+  return (
+    <span {...props} data-slot="input-group-text" className={cn(styles.text, props.className)} />
+  )
 }
 
 export interface InputGroupInputProps extends InputPrimitive.Props {}
 
-export function InputGroupInput({ className, ...props }: InputGroupInputProps) {
+const InputGroupInput = (props: InputGroupInputProps) => {
   return (
     <InputPrimitive
       {...props}
       data-slot="input-group-control"
-      className={cn(styles.input, className)}
+      className={cn(styles.input, props.className)}
     />
   )
 }
 
 export interface InputGroupTextareaProps extends ComponentProps<'textarea'> {}
 
-export function InputGroupTextarea({ className, ...props }: InputGroupTextareaProps) {
+const InputGroupTextarea = (props: InputGroupTextareaProps) => {
   return (
     <textarea
       {...props}
       data-slot="input-group-control"
-      className={cn(styles.textarea, className)}
+      className={cn(styles.textarea, props.className)}
     />
   )
+}
+
+export const InputGroup = {
+  Root: InputGroupRoot,
+  Addon: InputGroupAddon,
+  Button: InputGroupButton,
+  Text: InputGroupText,
+  Input: InputGroupInput,
+  Textarea: InputGroupTextarea,
 }

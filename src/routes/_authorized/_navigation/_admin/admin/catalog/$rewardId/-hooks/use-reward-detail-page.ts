@@ -6,7 +6,7 @@ import { useGetShopRewardShopRewardIdGet } from '#/api/hooks/useGetShopRewardSho
 import type { RewardActionNotice } from '../../-types'
 import { getRewardRequestErrorKey } from '../../-utils'
 
-export function useRewardDetailPage() {
+export const useRewardDetailPage = () => {
   const navigate = useNavigate()
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/catalog/$rewardId/',
@@ -19,64 +19,64 @@ export function useRewardDetailPage() {
 
   const rewardQuery = useGetShopRewardShopRewardIdGet(
     { path: { reward_id: params.rewardId } },
-    { query: { retry: false } },
+    { query: { throwOnError: true, retry: false } },
   )
 
-  function handleHideOpenChange(isOpen: boolean) {
+  const handleHideOpenChange = (isOpen: boolean) => {
     setIsHideOpen(isOpen)
   }
 
-  function handleShowOpenChange(isOpen: boolean) {
+  const handleShowOpenChange = (isOpen: boolean) => {
     setIsShowOpen(isOpen)
   }
 
-  function handleDeleteOpenChange(isOpen: boolean) {
+  const handleDeleteOpenChange = (isOpen: boolean) => {
     setIsDeleteOpen(isOpen)
   }
 
-  function handleOpenHide() {
+  const handleOpenHide = () => {
     setNotice(null)
     setIsHideOpen(true)
   }
 
-  function handleOpenShow() {
+  const handleOpenShow = () => {
     setNotice(null)
     setIsShowOpen(true)
   }
 
-  function handleOpenDelete() {
+  const handleOpenDelete = () => {
     setNotice(null)
     setIsDeleteOpen(true)
   }
 
-  function handleConfirmHide() {
+  const handleConfirmHide = () => {
     setIsHideOpen(false)
     setNotice('hide')
   }
 
-  function handleConfirmShow() {
+  const handleConfirmShow = () => {
     setIsShowOpen(false)
     setNotice('show')
   }
 
-  function handleConfirmDelete() {
+  const handleConfirmDelete = () => {
     setIsDeleteOpen(false)
     setNotice('delete')
   }
 
-  function handleDismissNotice() {
+  const handleDismissNotice = () => {
     setNotice(null)
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     void rewardQuery.refetch()
   }
 
-  function handleBack() {
+  const handleBack = () => {
     void navigate({ to: '/admin/catalog' })
   }
 
-  function handleEdit() {
+  const handleEdit = () => {
     void navigate({
       to: '/admin/catalog/$rewardId/edit',
       params: { rewardId: params.rewardId },

@@ -13,7 +13,7 @@ import {
   haveRewardDraftsChanged,
 } from '../../../-utils'
 
-export function useRewardEditPage() {
+export const useRewardEditPage = () => {
   const navigate = useNavigate()
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/catalog/$rewardId/edit/',
@@ -25,17 +25,17 @@ export function useRewardEditPage() {
 
   const rewardQuery = useGetShopRewardShopRewardIdGet(
     { path: { reward_id: params.rewardId } },
-    { query: { retry: false } },
+    { query: { throwOnError: true, retry: false } },
   )
 
   const imagePicker = useRewardImagePicker()
 
-  function handleDraftChange(nextDraft: RewardDraft) {
+  const handleDraftChange = (nextDraft: RewardDraft) => {
     setDraftState(nextDraft)
     setIsNoticeVisible(false)
   }
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     setIsSubmitted(true)
     setIsNoticeVisible(false)
@@ -45,18 +45,18 @@ export function useRewardEditPage() {
     setIsNoticeVisible(true)
   }
 
-  function handleReset() {
+  const handleReset = () => {
     setDraftState(null)
     setIsSubmitted(false)
     setIsNoticeVisible(false)
     imagePicker.functions.handleRemove()
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     void rewardQuery.refetch()
   }
 
-  function handleBack() {
+  const handleBack = () => {
     if (!rewardQuery.data) {
       void navigate({ to: '/admin/catalog' })
       return

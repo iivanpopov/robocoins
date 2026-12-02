@@ -3,6 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
+import { BalanceChangeType } from '#/api/types'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,10 +17,9 @@ import {
   Chip,
   IconButton,
   InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
   Loader,
 } from '#/components/ui'
+import { VisuallyHidden } from '#/components/ui/visually-hidden'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { ApiErrorNotice } from '../-components'
@@ -29,24 +29,12 @@ import {
   OperationsLinks,
   StudentOperationResultRow,
 } from './-components'
-import { OperationBatchKind, OperationDirection } from './-constants'
+import { OperationBatchKind } from './-constants'
 import { useOperationsPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/operations/')({
-  loader: async ({ context }) => {
-    await Promise.all([
-      context.queryClient.query(getAllStudentsStudentGetQueryOptions()).catch(() => undefined),
-      context.queryClient
-        .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
-        .catch(() => undefined),
-    ])
-  },
-  component: OperationsPage,
-})
-
-function OperationsPage() {
+const OperationsPage = () => {
   const { state, functions } = useOperationsPage()
 
   const t = useTranslate()
@@ -66,15 +54,27 @@ function OperationsPage() {
     ? t.unsafe(`admin.operations.direction.${state.batchSnapshot.direction}`)
     : ''
 
+  const shouldAnnounceResult = !!state.results.length && !state.isRunning && !state.pendingCount
+
   return (
     <PageLayout.Root className={styles.page}>
+      <VisuallyHidden role="status">
+        {shouldAnnounceResult && (
+          <>
+            {t('admin.operations.result.success-count', { count: state.successCount })}.{' '}
+            {t('admin.operations.result.failure-count', { count: state.failureCount })}.{' '}
+            {t('admin.operations.result.unknown-count', { count: state.unknownCount })}.{' '}
+            {state.hasUnresolvedUnknown && t('admin.operations.result.unknown-blocked')}
+          </>
+        )}
+      </VisuallyHidden>
       <PageLayout.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin" />}
           title={t('navigation.groups')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.operations.title')}</PageLayout.Title>
@@ -88,7 +88,7 @@ function OperationsPage() {
           <h2 className={styles['card-title']}>{t('admin.operations.bulk.title')}</h2>
         </header>
 
-        {state.studentsIsPending && <Loader grow />}
+        {state.studentsIsPending && <Loader grow label={t('status.loading')} />}
         {state.studentsIsError && !!state.studentsErrorKind && (
           <ApiErrorNotice
             kind={state.studentsErrorKind}
@@ -104,11 +104,11 @@ function OperationsPage() {
             {!state.totalCount && <p className={styles.empty}>{t('students.empty')}</p>}
             {!!state.totalCount && (
               <>
-                <InputGroup>
-                  <InputGroupAddon aria-hidden="true">
-                    <span className="i-ph:magnifying-glass" />
-                  </InputGroupAddon>
-                  <InputGroupInput
+                <InputGroup.Root>
+                  <InputGroup.Addon aria-hidden="true">
+                    <span className="i-ph:magnifying-glass-bold" />
+                  </InputGroup.Addon>
+                  <InputGroup.Input
                     type="search"
                     value={state.query}
                     onChange={(event) => functions.handleQueryChange(event.target.value)}
@@ -116,7 +116,7 @@ function OperationsPage() {
                     aria-label={t('admin.operations.students.search-label')}
                     autoComplete="off"
                   />
-                </InputGroup>
+                </InputGroup.Root>
 
                 <div className={styles.summary}>
                   <span>{t('admin.operations.students.found', { count: state.foundCount })}</span>
@@ -129,7 +129,6 @@ function OperationsPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="sm"
                     onClick={functions.handleSelectFiltered}
                     disabled={state.isRunning || !state.foundCount}
                   >
@@ -138,7 +137,6 @@ function OperationsPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="sm"
                     onClick={functions.handleClearSelection}
                     disabled={state.isRunning || !state.selectedCount}
                   >
@@ -169,22 +167,22 @@ function OperationsPage() {
 
         <div className={styles.directions} role="group" aria-label={t('balance.direction')}>
           <Chip
-            selected={state.direction === OperationDirection.Reward}
+            selected={state.direction === BalanceChangeType.Reward}
             disabled={state.isRunning}
-            onClick={() => functions.handleDirectionChange(OperationDirection.Reward)}
+            onClick={() => functions.handleDirectionChange(BalanceChangeType.Reward)}
           >
             {t('action.award')}
           </Chip>
           <Chip
-            selected={state.direction === OperationDirection.Punish}
+            selected={state.direction === BalanceChangeType.Punish}
             disabled={state.isRunning}
-            onClick={() => functions.handleDirectionChange(OperationDirection.Punish)}
+            onClick={() => functions.handleDirectionChange(BalanceChangeType.Punish)}
           >
             {t('action.deduct')}
           </Chip>
         </div>
 
-        {state.reasonsIsPending && <Loader grow />}
+        {state.reasonsIsPending && <Loader grow label={t('status.loading')} />}
         {state.reasonsIsError && !!state.reasonsErrorKind && (
           <ApiErrorNotice
             kind={state.reasonsErrorKind}
@@ -328,3 +326,15 @@ function OperationsPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/operations/')({
+  loader: async ({ context }) => {
+    await Promise.all([
+      context.queryClient.query(getAllStudentsStudentGetQueryOptions()).catch(() => undefined),
+      context.queryClient
+        .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
+        .catch(() => undefined),
+    ])
+  },
+  component: OperationsPage,
+})

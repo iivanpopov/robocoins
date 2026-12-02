@@ -1,33 +1,7 @@
-.page {
-  --page-gradient-start: rgb(52 120 255 / 14%);
-  --page-gradient-end: rgb(128 101 233 / 6%);
-
+.page.page {
+  gap: 1.75rem;
+  padding-top: max(var(--spacing-xl), env(safe-area-inset-top));
   overflow-x: clip;
   color: var(--foreground);
   background-color: var(--background);
-  background-image: radial-gradient(
-    ellipse 105% 280px at 50% 0%,
-    var(--page-gradient-start) 0%,
-    var(--page-gradient-end) 55%,
-    transparent 100%
-  );
-}
-
-.page[data-gradient] {
-  padding-top: max(var(--spacing-xl), env(safe-area-inset-top));
-}
-
-.page[data-gradient='2'] {
-  --page-gradient-start: rgb(128 101 233 / 14%);
-  --page-gradient-end: rgb(52 120 255 / 6%);
-}
-
-.page[data-gradient='3'] {
-  --page-gradient-start: rgb(74 168 255 / 13%);
-  --page-gradient-end: rgb(52 120 255 / 6%);
-}
-
-.page[data-gradient='4'] {
-  --page-gradient-start: rgb(107 124 255 / 13%);
-  --page-gradient-end: rgb(180 140 255 / 6%);
 }

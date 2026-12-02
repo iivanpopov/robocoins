@@ -1,0 +1,11 @@
+.page {
+  display: grid;
+  place-content: center;
+  height: 100%;
+}
+
+.status {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}

@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 
-export function useCurrentTime(initialTime: number) {
+export const useCurrentTime = (initialTime: number) => {
   const [now, setNow] = useState(initialTime)
 
   useEffect(() => {
     const minuteInMilliseconds = 60_000
     let timeout: ReturnType<typeof setTimeout>
 
-    function handleClockUpdate() {
+    const handleClockUpdate = () => {
       clearTimeout(timeout)
       setNow(Date.now())
       timeout = setTimeout(

@@ -3,12 +3,12 @@
   gap: var(--spacing-sm);
   align-items: center;
   min-height: 3.5rem;
-  padding: var(--spacing-sm) 0.25rem;
+  padding: var(--spacing-sm) var(--spacing-md);
 }
 
 .current {
-  background: linear-gradient(90deg, rgb(52 120 255 / 10%), rgb(128 101 233 / 6%));
-  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--surface), var(--brand) 18%);
+  border-radius: var(--control-radius);
 }
 
 .rank {
@@ -21,7 +21,7 @@
 }
 
 .current .rank {
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .name {
@@ -30,17 +30,6 @@
   font-size: 0.9375rem;
   font-weight: 500;
   overflow-wrap: anywhere;
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.0625rem 0.375rem;
-  margin-left: 0.375rem;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  color: var(--brand);
-  background: rgb(52 120 255 / 12%);
-  border-radius: var(--rounded-full);
 }
 
 .points {
@@ -58,9 +47,9 @@
 .points > span {
   flex-shrink: 0;
   font-size: 0.875rem;
-  color: var(--coin);
+  color: var(--foreground);
 }
 
 .current .points {
-  color: var(--brand);
+  color: var(--foreground);
 }

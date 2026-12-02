@@ -5,13 +5,13 @@ import { useCurrentTime } from '#/hooks'
 
 import { getTransactionTime } from '../utils'
 
-export function useTransactionTime(createdAt: string) {
+export const useTransactionTime = (createdAt: string) => {
   const t = useTranslate()
 
   const [initialTime] = useState(Date.now)
   const now = useCurrentTime(initialTime)
 
-  function getLabel() {
+  const getLabel = () => {
     const time = getTransactionTime(createdAt, now)
 
     if (time.kind === 'today') return t('award.history.time.today')

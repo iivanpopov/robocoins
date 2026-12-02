@@ -30,7 +30,7 @@ type AssignmentDialog =
   | { step: 'pick'; selection: GroupSelection }
   | { step: 'confirm'; action: GroupAction; failure: 'error' | 'partial' | null }
 
-export function useStudentGroupAssignment(props: StudentGroupAssignmentProps) {
+export const useStudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
   const [dialog, setDialog] = useState<AssignmentDialog | null>(null)
   const [isOperating, setIsOperating] = useState(false)
 
@@ -69,7 +69,7 @@ export function useStudentGroupAssignment(props: StudentGroupAssignmentProps) {
   const selection = dialog?.step === 'pick' ? dialog.selection : null
   const confirmation = dialog?.step === 'confirm' ? dialog : null
 
-  function refetchStudent() {
+  const refetchStudent = () => {
     return queryClient
       .query({
         ...getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: props.studentId } }),
@@ -78,7 +78,7 @@ export function useStudentGroupAssignment(props: StudentGroupAssignmentProps) {
       .catch(() => undefined)
   }
 
-  async function invalidateAfterAssignment() {
+  const invalidateAfterAssignment = async () => {
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: [{ url: '/group/id/:group_id' }] }),
       queryClient.invalidateQueries({
@@ -91,7 +91,7 @@ export function useStudentGroupAssignment(props: StudentGroupAssignmentProps) {
     ])
   }
 
-  async function assignStudent(targetId: number) {
+  const assignStudent = async (targetId: number) => {
     if (props.groupIds.includes(targetId)) return true
     try {
       await assignGroupMutation.mutateAsync({
@@ -105,7 +105,7 @@ export function useStudentGroupAssignment(props: StudentGroupAssignmentProps) {
     }
   }
 
-  async function unassignStudent(sourceId: number) {
+  const unassignStudent = async (sourceId: number) => {
     try {
       await removeStudentMutation.mutateAsync({
         path: { group_id: sourceId, student_id: props.studentId },
@@ -117,29 +117,29 @@ export function useStudentGroupAssignment(props: StudentGroupAssignmentProps) {
     }
   }
 
-  function handleOpenAdd() {
+  const handleOpenAdd = () => {
     if (!isOperating) setDialog({ step: 'pick', selection: { kind: 'add' } })
   }
 
-  function handleOpenTransfer(source: GroupCardData) {
+  const handleOpenTransfer = (source: GroupCardData) => {
     if (!isOperating) setDialog({ step: 'pick', selection: { kind: 'transfer', source } })
   }
 
-  function handleOpenRemove(source: GroupCardData) {
+  const handleOpenRemove = (source: GroupCardData) => {
     if (!isOperating)
       setDialog({ step: 'confirm', action: { kind: 'remove', source }, failure: null })
   }
 
-  function handleSelectTarget(target: GroupCardData) {
+  const handleSelectTarget = (target: GroupCardData) => {
     if (!selection || isOperating) return
     setDialog({ step: 'confirm', action: { ...selection, target }, failure: null })
   }
 
-  function handleCloseDialog() {
+  const handleCloseDialog = () => {
     if (!isOperating) setDialog(null)
   }
 
-  async function handleConfirm() {
+  const handleConfirm = async () => {
     if (!confirmation || isOperating) return
     const action = confirmation.action
     setIsOperating(true)
@@ -168,7 +168,7 @@ export function useStudentGroupAssignment(props: StudentGroupAssignmentProps) {
     }
   }
 
-  function handleRetryOptions() {
+  const handleRetryOptions = () => {
     if (groupOptions.isRetrying) return
     if (coursesQuery.isError) void coursesQuery.refetch()
     if (teacherGroupsQuery.isError) void teacherGroupsQuery.refetch()

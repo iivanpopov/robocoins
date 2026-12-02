@@ -22,7 +22,7 @@ interface UseBalanceChangeProps {
   onSuccess: () => void
 }
 
-export function useBalanceChange(props: UseBalanceChangeProps) {
+export const useBalanceChange = (props: UseBalanceChangeProps) => {
   const t = useTranslate()
   const queryClient = useQueryClient()
 
@@ -65,6 +65,14 @@ export function useBalanceChange(props: UseBalanceChangeProps) {
     },
   })
 
+  const handleDirectionSelect = (selectedDirection: AwardDirection) => {
+    if (!props.enabled || createAwardMutation.isPending || submittingReference.current) return
+
+    clearTimeout(timeoutReference.current)
+    setSelectedReasons([])
+    setDirection(selectedDirection)
+  }
+
   const swipeRef = useDirectionSwipe({
     direction,
     enabled: props.enabled && !createAwardMutation.isPending,
@@ -80,19 +88,11 @@ export function useBalanceChange(props: UseBalanceChangeProps) {
     }
   }, [props.enabled, props.studentId])
 
-  function handleDirectionSelect(selectedDirection: AwardDirection) {
-    if (!props.enabled || createAwardMutation.isPending || submittingReference.current) return
-
-    clearTimeout(timeoutReference.current)
-    setSelectedReasons([])
-    setDirection(selectedDirection)
-  }
-
-  function handleRetryReasons() {
+  const handleRetryReasons = () => {
     void reasonsQuery.refetch()
   }
 
-  function handleReasonClick(reason: BalanceChangeReasonsKey) {
+  const handleReasonClick = (reason: BalanceChangeReasonsKey) => {
     if (!props.enabled || createAwardMutation.isPending || submittingReference.current) return
 
     clearTimeout(timeoutReference.current)

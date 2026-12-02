@@ -18,7 +18,7 @@
   width: 2rem;
   height: 2rem;
   font-size: 1.75rem;
-  color: var(--green-600);
+  color: var(--success-text);
 }
 
 .heading {
@@ -30,7 +30,6 @@
 
 .title {
   font-size: 1.125rem;
-  font-weight: 800;
   color: var(--foreground);
 }
 
@@ -88,7 +87,7 @@
 .amount {
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--brand);
+  color: var(--foreground);
   text-align: right;
 }
 
@@ -106,7 +105,7 @@
   align-items: flex-start;
   padding: var(--spacing-sm);
   font-size: 0.8125rem;
-  color: var(--error);
+  color: var(--error-text);
   background: color-mix(in srgb, var(--error) 10%, var(--surface));
   border-radius: var(--rounded-md);
 }

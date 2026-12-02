@@ -1,6 +1,5 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
-import { useId } from 'react'
 
 import type { DailyTaskResponse, StreakResponse } from '#/api/types'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
@@ -22,14 +21,13 @@ const WEEKDAYS = [
   'weekday.sunday',
 ] as const
 
-export function MissionWeek({
+export const MissionWeek = ({
   task,
   streak,
 }: {
   task?: DailyTaskResponse
   streak?: StreakResponse
-}) {
-  const id = useId()
+}) => {
   const t = useTranslate()
 
   const week = getMissionWeek(task, streak)
@@ -45,10 +43,10 @@ export function MissionWeek({
         className={styles.portal}
         style={{
           clipPath:
-            'polygon(0% 7%, 7% 7%, 13% 2%, 74% 2%, 80% 7%, 100% 7%, 100% 93%, 93% 93%, 87% 98%, 29% 98%, 23% 93%, 0% 93%)',
+            'polygon(0% 7%, 32% 7%, 38% 2%, 90% 2%, 96% 7%, 100% 7%, 100% 93%, 68% 93%, 62% 98%, 10% 98%, 4% 93%, 0% 93%)',
         }}
       >
-        <SpaceBackground className={styles.space} variant="home" />
+        <SpaceBackground className={styles['portal-space']} variant="home" />
         {todayStar && (
           <span
             className={styles['today-label']}
@@ -81,7 +79,7 @@ export function MissionWeek({
                 <span
                   key={j}
                   aria-hidden="true"
-                  className={cn(styles['sub-star'], 'i-ph:star-four-fill')}
+                  className={cn(styles['sub-star'], 'i-ph:star-four-bold')}
                   style={{
                     left: `${(satellite[0] / 600) * 100}%`,
                     top: `${(satellite[1] / 480) * 100}%`,
@@ -97,19 +95,15 @@ export function MissionWeek({
                 }}
               >
                 <span
-                  className={cn(styles['star-depth'], 'i-ph:star-four-fill')}
+                  className={cn(styles['star-depth'], 'i-ph:star-four-bold')}
                   aria-hidden="true"
                 />
                 <span
-                  className={cn(styles['star-bevel'], 'i-ph:star-four-fill')}
+                  className={cn(styles['star-bevel'], 'i-ph:star-four-bold')}
                   aria-hidden="true"
                 />
                 <span
-                  className={cn(
-                    styles['star-symbol'],
-                    week.completedDays[i] && 'i-ph:star-four-fill',
-                    !week.completedDays[i] && 'i-ph:star-four',
-                  )}
+                  className={cn(styles['star-symbol'], 'i-ph:star-four-bold')}
                   aria-hidden="true"
                 />
               </span>
@@ -123,7 +117,7 @@ export function MissionWeek({
             </li>
           ))}
         </ol>
-        <PortalDepth id={id} />
+        <PortalDepth />
         <Link
           to="/daily-mission"
           className={styles['portal-link']}

@@ -17,14 +17,16 @@ export interface AdminGroupTeacherOption {
   name: string | null
 }
 
-export function useAdminGroupsPage() {
+export const useAdminGroupsPage = () => {
   const [query, setQuery] = useState('')
   const [courseFilter, setCourseFilter] = useState(GROUP_FILTER_ALL)
   const [categoryFilter, setCategoryFilter] = useState<string>(GROUP_FILTER_ALL)
   const [teacherFilter, setTeacherFilter] = useState(GROUP_FILTER_ALL)
   const [isFiltersOpen, setIsFiltersOpen] = useState(false)
 
-  const coursesQuery = useGetCoursesCourseGet()
+  const coursesQuery = useGetCoursesCourseGet({
+    query: { throwOnError: true },
+  })
   const usersQuery = useGetUsersUsersGet()
 
   const groupsQueries = useQueries({
@@ -33,33 +35,33 @@ export function useAdminGroupsPage() {
     ),
   })
 
-  function handleQueryChange(value: string) {
+  const handleQueryChange = (value: string) => {
     setQuery(value)
   }
 
-  function handleCourseFilterChange(value: string) {
+  const handleCourseFilterChange = (value: string) => {
     setCourseFilter(value)
   }
 
-  function handleCategoryFilterChange(value: string) {
+  const handleCategoryFilterChange = (value: string) => {
     setCategoryFilter(value)
   }
 
-  function handleTeacherFilterChange(value: string) {
+  const handleTeacherFilterChange = (value: string) => {
     setTeacherFilter(value)
   }
 
-  function handleFiltersToggle() {
+  const handleFiltersToggle = () => {
     setIsFiltersOpen((value) => !value)
   }
 
-  function handleClearFilters() {
+  const handleClearFilters = () => {
     setQuery('')
     setCourseFilter(GROUP_FILTER_ALL)
     setCategoryFilter(GROUP_FILTER_ALL)
     setTeacherFilter(GROUP_FILTER_ALL)
   }
-  function handleRetry() {
+  const handleRetry = () => {
     if (coursesQuery.isError && !coursesQuery.isFetching) void coursesQuery.refetch()
     if (usersQuery.isError && !usersQuery.isFetching) void usersQuery.refetch()
 
@@ -160,6 +162,9 @@ export function useAdminGroupsPage() {
   if (isUsersError) errorKey = getAdminGroupsErrorKey(usersQuery.error, 'groups.error.load')
   const groupsQueryError = groupsQueries.find((groupsQuery) => groupsQuery.isError)?.error
   if (isGroupsError) errorKey = getAdminGroupsErrorKey(groupsQueryError, 'groups.error.load')
+
+  if (groupsQueries.length && groupsQueries.every((query) => query.isLoadingError))
+    throw groupsQueries[0].error
 
   return {
     state: {

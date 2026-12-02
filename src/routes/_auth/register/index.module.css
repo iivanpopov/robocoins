@@ -4,6 +4,7 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
+  padding-top: calc(28px + env(safe-area-inset-top, 0px));
   margin-block: calc(-1 * var(--auth-padding-block-start)) calc(-1 * var(--auth-padding-block-end));
   margin-inline: calc(-1 * var(--auth-padding-inline));
 }
@@ -15,8 +16,8 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  padding-block: var(--auth-padding-block-start) var(--auth-padding-block-end);
   padding-inline: var(--auth-padding-inline);
+  padding-bottom: calc(var(--auth-padding-block-end) + 4px);
   view-transition-name: slide-content;
 }
 

@@ -1,3 +1,52 @@
+.carousel {
+  --carousel-item-size: 60%;
+
+  margin-inline: calc(-1 * var(--auth-padding-inline));
+}
+
+.options {
+  align-items: center;
+  padding-block: var(--spacing-xs) var(--spacing-sm);
+}
+
+.item {
+  padding-inline: var(--spacing-sm);
+}
+
+.card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: var(--spacing-md);
+  cursor: pointer;
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--control-radius);
+  transform: scale(0.65);
+  transition: transform 200ms ease;
+
+  &[data-active] {
+    background: var(--brand);
+    box-shadow: var(--control-shadow);
+    transform: scale(1);
+  }
+
+  &:has(:focus-visible) {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+.radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  opacity: 0;
+}
+
 .avatar {
   width: 100%;
   height: auto;
@@ -5,8 +54,10 @@
   user-select: none;
 }
 
-.next-button {
-  margin-top: 4rem;
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
 }
 
 :root:active-view-transition-type(register-avatar) [data-active] > .avatar {

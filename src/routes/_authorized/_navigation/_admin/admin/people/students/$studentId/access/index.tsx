@@ -25,14 +25,7 @@ import { useStudentAccessPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/access/',
-)({
-  params: { parse: (params) => parseStudentIdParams(params) },
-  component: StudentAccessRoute,
-})
-
-function StudentAccessRoute() {
+const StudentAccessRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/access/',
   })
@@ -40,7 +33,14 @@ function StudentAccessRoute() {
   return <StudentAccessPage key={params.studentId} />
 }
 
-function StudentAccessPage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/students/$studentId/access/',
+)({
+  params: { parse: (params) => parseStudentIdParams(params) },
+  component: StudentAccessRoute,
+})
+
+const StudentAccessPage = () => {
   const { state, mutations, functions, features } = useStudentAccessPage()
 
   const t = useTranslate()
@@ -55,7 +55,7 @@ function StudentAccessPage() {
           }
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('students.access.title')}</PageLayout.Title>
@@ -117,10 +117,10 @@ function StudentAccessPage() {
                     disabled={mutations.reset.isPending}
                   >
                     {features.clipboard.state.isCopied && (
-                      <span aria-hidden="true" className="i-ph:check" />
+                      <span aria-hidden="true" className="i-ph:check-bold" />
                     )}
                     {!features.clipboard.state.isCopied && (
-                      <span aria-hidden="true" className="i-ph:copy" />
+                      <span aria-hidden="true" className="i-ph:copy-bold" />
                     )}
                     {t('students.register.success.copy')}
                   </Button>
@@ -240,7 +240,7 @@ function StudentAccessPage() {
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-                <AlertDialogAction onClick={functions.handleConfirmRevoke}>
+                <AlertDialogAction data-variant="danger" onClick={functions.handleConfirmRevoke}>
                   {t('action.continue-locally')}
                 </AlertDialogAction>
               </AlertDialogFooter>

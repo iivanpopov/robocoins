@@ -16,7 +16,7 @@ export interface BulkStudentRowProps {
   onToggle: (studentId: number, selected: boolean) => void
 }
 
-export function BulkStudentRow({ student, selected, disabled, onToggle }: BulkStudentRowProps) {
+export const BulkStudentRow = ({ student, selected, disabled, onToggle }: BulkStudentRowProps) => {
   const t = useTranslate()
 
   const checkboxId = `operations-student-${student.id}`

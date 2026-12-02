@@ -7,7 +7,7 @@ import styles from './app-link.module.css'
 
 type _LinkProps = ComponentProps<'a'>
 
-function _Link({ className, ...props }: _LinkProps) {
+const _Link = ({ className, ...props }: _LinkProps) => {
   return <a {...props} className={cn(styles.link, className)} />
 }
 

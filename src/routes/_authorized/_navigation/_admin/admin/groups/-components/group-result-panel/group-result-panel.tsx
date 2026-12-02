@@ -18,22 +18,22 @@ export interface GroupResultPanelProps {
   className?: string
 }
 
-export function GroupResultPanel({
+export const GroupResultPanel = ({
   tone,
   title,
   description,
   details,
   children,
   className,
-}: GroupResultPanelProps) {
+}: GroupResultPanelProps) => {
   return (
     <section className={cn(styles.panel, className)} data-tone={tone}>
       <span
         aria-hidden="true"
         className={cn(
           styles.icon,
-          tone === 'success' && 'i-ph:check-circle',
-          tone === 'local' && 'i-ph:info',
+          tone === 'success' && 'i-ph:check-circle-bold',
+          tone === 'local' && 'i-ph:info-bold',
         )}
       />
       <h2 className={styles.title}>{title}</h2>

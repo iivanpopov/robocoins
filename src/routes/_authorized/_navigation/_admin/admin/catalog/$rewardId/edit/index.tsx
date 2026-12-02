@@ -12,6 +12,12 @@ import { useRewardEditPage } from './-hooks'
 
 import styles from './index.module.css'
 
+const RewardEditPage = () => {
+  const params = Route.useParams()
+
+  return <RewardEditContent key={params.rewardId} />
+}
+
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/catalog/$rewardId/edit/',
 )({
@@ -25,13 +31,7 @@ export const Route = createFileRoute(
   component: RewardEditPage,
 })
 
-function RewardEditPage() {
-  const params = Route.useParams()
-
-  return <RewardEditContent key={params.rewardId} />
-}
-
-function RewardEditContent() {
+const RewardEditContent = () => {
   const { state, functions, features } = useRewardEditPage()
 
   const t = useTranslate()
@@ -44,7 +44,7 @@ function RewardEditContent() {
           title={t('admin.catalog.edit.back')}
           aria-label={t('admin.catalog.edit.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.catalog.edit.title')}</PageLayout.Title>
@@ -81,14 +81,14 @@ function RewardEditContent() {
               <Button type="submit" disabled={!state.canSubmit}>
                 {t('admin.catalog.edit.submit')}
               </Button>
-              <button
+              <Button
                 type="button"
-                className={styles.reset}
+                data-variant="light"
                 disabled={!state.canSubmit}
                 onClick={functions.handleReset}
               >
                 {t('admin.catalog.edit.reset')}
-              </button>
+              </Button>
             </div>
           </form>
         </>

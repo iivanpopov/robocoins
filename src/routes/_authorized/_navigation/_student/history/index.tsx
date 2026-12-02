@@ -9,16 +9,7 @@ import {
 
 import { useHistoryPage } from './-hooks'
 
-export const Route = createFileRoute('/_authorized/_navigation/_student/history/')({
-  loader: async ({ context }) => {
-    await context.queryClient
-      .infiniteQuery(getRewardHistoryQueryOptions(context.user!.id))
-      .catch(() => undefined)
-  },
-  component: HistoryPage,
-})
-
-function HistoryPage() {
+const HistoryPage = () => {
   const { state } = useHistoryPage()
   const t = useTranslate()
 
@@ -28,9 +19,18 @@ function HistoryPage() {
       variant="comfortable"
       backLink={
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('history.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
       }
     />
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_student/history/')({
+  loader: async ({ context }) => {
+    await context.queryClient
+      .infiniteQuery(getRewardHistoryQueryOptions(context.user!.id))
+      .catch(() => undefined)
+  },
+  component: HistoryPage,
+})

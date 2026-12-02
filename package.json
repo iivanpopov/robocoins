@@ -20,6 +20,7 @@
     "@kanjou/core": "^0.6.1",
     "@kanjou/react": "^0.6.1",
     "@sentry/react": "^11.16.0",
+    "@tanstack/react-form": "^1.33.6",
     "@tanstack/react-query": "^5.108.3",
     "@tanstack/react-router": "^1.170.46",
     "@tanstack/redact": "^0.3.1",
@@ -30,6 +31,7 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
+    "@iconify-json/logos": "^1.2.21",
     "@iconify-json/ph": "^1.2.2",
     "@iivanpopov/stylelint": "^0.0.1",
     "@kanjou/cli": "^0.6.1",
@@ -58,6 +60,9 @@
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plus": "1.8.0"
   },
+  "browserslist": [
+    "baseline widely available"
+  ],
   "engines": {
     "node": "26.x"
   },

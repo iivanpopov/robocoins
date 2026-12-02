@@ -8,7 +8,7 @@ export interface UseAvatarPickerOptions {
   disabled?: boolean
 }
 
-export function useAvatarPicker(options: UseAvatarPickerOptions) {
+export const useAvatarPicker = (options: UseAvatarPickerOptions) => {
   const t = useTranslate()
 
   const items = AVATARS.map((avatar, index) => ({
@@ -17,7 +17,7 @@ export function useAvatarPicker(options: UseAvatarPickerOptions) {
     label: t('avatar-picker.option', { number: index + 1 }),
   }))
 
-  function handleSelect(avatar: Avatar) {
+  const handleSelect = (avatar: Avatar) => {
     if (options.disabled || avatar === options.value) return
     options.onChange(avatar)
   }

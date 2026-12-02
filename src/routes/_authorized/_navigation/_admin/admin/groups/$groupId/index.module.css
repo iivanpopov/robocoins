@@ -17,7 +17,6 @@
 
 .section-title {
   font-size: 1.0625rem;
-  font-weight: 700;
   color: var(--foreground);
 }
 
@@ -49,8 +48,8 @@
 }
 
 .manage-link:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }
 
 .actions {
@@ -95,12 +94,12 @@
 }
 
 .action-icon[data-icon='practice'] {
-  color: var(--green-700);
-  background: color-mix(in srgb, var(--green-400) 14%, transparent);
+  color: var(--success-text);
+  background: color-mix(in srgb, var(--success) 14%, transparent);
 }
 
 .action[data-tone='error'] .action-icon {
-  color: var(--error);
+  color: var(--error-text);
   background: color-mix(in srgb, var(--error) 12%, transparent);
 }
 
@@ -127,5 +126,5 @@
 .back {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--brand);
+  color: var(--foreground);
 }

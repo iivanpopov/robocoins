@@ -1,8 +1,6 @@
 import { useTranslate } from '@kanjou/react'
 
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { Mascot } from '#/components/mascot'
-import { cn } from '#/utils/cn'
 
 import { ReasonIcon } from '../reason-icon'
 import { RulesDrawer } from '../rules-drawer'
@@ -10,12 +8,6 @@ import { RulesDrawer } from '../rules-drawer'
 import styles from './earn-ways.module.css'
 
 const WAYS_LIMIT = 3
-
-const WAY_TONES: Record<string, string> = {
-  theory: styles.theory,
-  practice_completed: styles.practice,
-  additional_task_completed: styles.additional,
-}
 
 const WAY_DESCRIPTIONS: Record<string, string> = {
   theory: 'profile.earn.theory',
@@ -28,7 +20,7 @@ const WAY_DESCRIPTIONS: Record<string, string> = {
   initiative: 'profile.earn.initiative',
 }
 
-export function EarnWays() {
+export const EarnWays = () => {
   const t = useTranslate()
   const reasonsQuery = useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet()
   const ways = (reasonsQuery.data?.reasons ?? [])
@@ -39,14 +31,16 @@ export function EarnWays() {
 
   return (
     <section className={styles.section} aria-labelledby="earn-ways-title">
-      <Mascot mood="explaining" size={64} alt="" aria-hidden="true" className={styles.helper} />
-      <h2 id="earn-ways-title" className={styles.title}>
-        {t('profile.earn.title')}
-      </h2>
+      <div className={styles.heading}>
+        <h2 id="earn-ways-title" className={styles.title}>
+          {t('profile.earn.title')}
+        </h2>
+        <RulesDrawer className={styles.all} />
+      </div>
       <ul className={styles.list}>
         {ways.map((way) => (
           <li key={way.reason} className={styles.row}>
-            <span className={cn(styles.icon, WAY_TONES[way.reason])}>
+            <span className={styles.icon}>
               <ReasonIcon reason={way.reason} />
             </span>
             <span className={styles.body}>
@@ -60,7 +54,6 @@ export function EarnWays() {
           </li>
         ))}
       </ul>
-      <RulesDrawer className={styles.all} />
     </section>
   )
 }

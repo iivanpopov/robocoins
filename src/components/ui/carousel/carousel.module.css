@@ -3,7 +3,7 @@
 }
 
 .viewport {
-  overflow: hidden;
+  overflow: clip;
 }
 
 .container {

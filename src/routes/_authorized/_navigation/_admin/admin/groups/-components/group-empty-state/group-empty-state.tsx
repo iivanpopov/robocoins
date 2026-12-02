@@ -12,13 +12,13 @@ export interface GroupEmptyStateProps {
   className?: string
 }
 
-export function GroupEmptyState({
+export const GroupEmptyState = ({
   icon,
   title,
   description,
   children,
   className,
-}: GroupEmptyStateProps) {
+}: GroupEmptyStateProps) => {
   return (
     <div className={cn(styles.empty, className)}>
       <span aria-hidden="true" className={cn(icon, styles.icon)} />

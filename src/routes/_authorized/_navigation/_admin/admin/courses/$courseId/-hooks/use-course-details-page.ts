@@ -6,7 +6,7 @@ import type { CourseErrorKey } from '../../-types'
 import { getCourseErrorKey } from '../../-utils'
 import { useCourseRecord } from './use-course-record'
 
-export function useCourseDetailsPage() {
+export const useCourseDetailsPage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/courses/$courseId/',
   })
@@ -19,12 +19,12 @@ export function useCourseDetailsPage() {
     { query: { enabled: !!courseData.course } },
   )
 
-  function handleRetryCourses() {
+  const handleRetryCourses = () => {
     if (courseData.coursesQuery.isFetching) return
     void courseData.coursesQuery.refetch()
   }
 
-  function handleRetryGroups() {
+  const handleRetryGroups = () => {
     if (!courseData.course || groupsQuery.isFetching) return
     void groupsQuery.refetch()
   }

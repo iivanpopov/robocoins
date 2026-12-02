@@ -12,7 +12,7 @@ export interface TeacherRowProps {
   teacher: TeacherRowData
 }
 
-export function TeacherRow({ teacher }: TeacherRowProps) {
+export const TeacherRow = ({ teacher }: TeacherRowProps) => {
   const t = useTranslate()
 
   return (

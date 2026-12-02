@@ -8,7 +8,9 @@
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
   background: var(--surface);
-  border-radius: var(--rounded-lg);
+  border: var(--border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow);
 }
 
 .card-header {
@@ -19,7 +21,6 @@
 
 .card-title {
   font-size: 1.125rem;
-  font-weight: 800;
   color: var(--foreground);
 }
 
@@ -44,20 +45,13 @@
   font-size: 0.9375rem;
   color: var(--foreground);
   resize: vertical;
-  background: var(--background);
-  border: 1px solid var(--muted);
-  border-radius: var(--rounded-md);
-}
-
-.textarea:focus {
-  outline: none;
-  border-color: var(--brand);
+  background: var(--surface);
 }
 
 .validation {
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--error);
+  color: var(--error-text);
 }
 
 .actions {

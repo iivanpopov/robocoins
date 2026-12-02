@@ -4,10 +4,10 @@ import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourse
 import { getGroupByIdGroupIdGroupIdGetQueryOptions } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
 import type { CourseCategoryKey, RewardResponse, StudentProfileResponse } from '#/api/types'
 
-export function isRewardEligible(
+export const isRewardEligible = (
   reward: RewardResponse,
   categories: CourseCategoryKey[] | undefined,
-) {
+) => {
   return (
     reward.course_category === null ||
     reward.course_category === 'no category' ||
@@ -15,10 +15,10 @@ export function isRewardEligible(
   )
 }
 
-export function getStudentRewardCategoriesQueryOptions(
+export const getStudentRewardCategoriesQueryOptions = (
   queryClient: QueryClient,
   profile: StudentProfileResponse,
-) {
+) => {
   const groupIds = [...new Set(profile.group_ids)].toSorted((first, second) => first - second)
 
   return queryOptions({

@@ -6,7 +6,7 @@ export const SWIPE_AXIS_DOMINANCE_RATIO = 1.5
 
 export type SwipeAxis = 'horizontal' | 'vertical' | null
 
-export function resolveSwipeAxis(value: UseSwipeValue, axis: SwipeAxis): SwipeAxis {
+export const resolveSwipeAxis = (value: UseSwipeValue, axis: SwipeAxis): SwipeAxis => {
   if (axis) return axis
 
   const horizontalDistance = Math.abs(value.lengthX)
@@ -18,11 +18,11 @@ export function resolveSwipeAxis(value: UseSwipeValue, axis: SwipeAxis): SwipeAx
   return null
 }
 
-export function isCancelledSwipe(event: SwipeEvent) {
+export const isCancelledSwipe = (event: SwipeEvent) => {
   return event.type === 'pointercancel' || event.type === 'touchcancel'
 }
 
-export function isPrimaryPointer(event: SwipeEvent) {
+export const isPrimaryPointer = (event: SwipeEvent) => {
   if (!('button' in event)) return true
   return event.button === 0
 }

@@ -12,7 +12,7 @@ import { toast } from '#/components/ui'
 import { getRewardHistoryQueryOptions } from '#/routes/_authorized/-components/reward-history'
 import { isTransactionCancellable } from '#/routes/_authorized/-utils'
 
-export function useStudentHistoryPage() {
+export const useStudentHistoryPage = () => {
   const params = useParams({
     from: '/_authorized/_teacher/group/$groupId_/student/$studentId/history/',
   })
@@ -57,7 +57,7 @@ export function useStudentHistoryPage() {
       },
     })
 
-  function handleCancel(transactionId: number) {
+  const handleCancel = (transactionId: number) => {
     if (cancellingReference.current || cancelTransactionMutation.isPending) return
 
     const history = queryClient.getQueryData(getRewardHistoryQueryOptions(student.id).queryKey)
@@ -75,7 +75,7 @@ export function useStudentHistoryPage() {
     setTransaction(selectedTransaction)
   }
 
-  function handleConfirmCancel() {
+  const handleConfirmCancel = () => {
     if (cancellingReference.current || cancelTransactionMutation.isPending || !transaction) return
     if (!isTransactionCancellable(transaction, true)) {
       setTransaction(null)
@@ -87,7 +87,7 @@ export function useStudentHistoryPage() {
     cancelTransactionMutation.mutate({ path: { transaction_id: transaction.id } })
   }
 
-  function handleCancelOpenChange(open: boolean) {
+  const handleCancelOpenChange = (open: boolean) => {
     if (!open && !cancellingReference.current && !cancelTransactionMutation.isPending) {
       setTransaction(null)
     }

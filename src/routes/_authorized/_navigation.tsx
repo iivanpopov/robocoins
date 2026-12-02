@@ -4,11 +4,7 @@ import { AppNavbar } from './-components'
 
 import styles from './_navigation.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation')({
-  component: NavigationLayout,
-})
-
-function NavigationLayout() {
+const NavigationLayout = () => {
   return (
     <div className={styles.layout}>
       <main className={styles.content} data-navigation-scroll>
@@ -18,3 +14,7 @@ function NavigationLayout() {
     </div>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation')({
+  component: NavigationLayout,
+})

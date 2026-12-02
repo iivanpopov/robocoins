@@ -2,11 +2,11 @@ import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import type { StudentGroup } from './combine-course-groups'
 
-export function getStudentCourseNames(
+export const getStudentCourseNames = (
   courseNames: string[],
   groupIds: number[],
   groups: StudentGroup[],
-) {
+) => {
   const memberCourseNames = groups
     .filter((group) => groupIds.includes(group.id))
     .map((group) => group.courseName)

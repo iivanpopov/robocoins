@@ -7,16 +7,13 @@ import { PageLayout } from '#/routes/-components/page-layout'
 import { cn } from '#/utils/cn'
 
 import { RewardCategoryName, RewardFields } from '../-components'
+import { focusResultHeading } from '../../-utils'
 // import { RewardImagePicker } from '../-components'
 import { useCreateRewardPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/catalog/create/')({
-  component: CreateRewardPage,
-})
-
-function CreateRewardPage() {
+const CreateRewardPage = () => {
   const { state, mutations, functions } = useCreateRewardPage()
   // const { state, mutations, functions, features } = useCreateRewardPage()
 
@@ -32,7 +29,7 @@ function CreateRewardPage() {
               render={<Link to="/admin/catalog" />}
               title={t('navigation.catalog')}
             >
-              <span aria-hidden="true" className="i-ph:arrow-left" />
+              <span aria-hidden="true" className="i-ph:arrow-left-bold" />
             </IconButton>
             <PageLayout.Heading>
               <PageLayout.Title>{t('admin.catalog.create.title')}</PageLayout.Title>
@@ -68,10 +65,15 @@ function CreateRewardPage() {
       )}
 
       {state.createdReward && (
-        <section className={styles.success} role="status">
-          <span className={cn('i-ph:check-circle', styles['success-icon'])} aria-hidden="true" />
+        <section className={styles.success}>
+          <span
+            className={cn('i-ph:check-circle-bold', styles['success-icon'])}
+            aria-hidden="true"
+          />
           <PageLayout.Heading>
-            <PageLayout.Title>{t('admin.catalog.create.success.title')}</PageLayout.Title>
+            <PageLayout.Title ref={focusResultHeading} tabIndex={-1}>
+              {t('admin.catalog.create.success.title')}
+            </PageLayout.Title>
             <PageLayout.Description>
               {t('admin.catalog.create.success.description')}
             </PageLayout.Description>
@@ -86,7 +88,7 @@ function CreateRewardPage() {
               <dt>{t('admin.catalog.form.price')}</dt>
               <dd>
                 {t('coins.amount', { count: state.createdReward.price })}
-                <span className="i-ph:coin" aria-hidden="true" />
+                <span className="i-ph:coin-bold" aria-hidden="true" />
               </dd>
             </div>
             <div className={styles['summary-row']}>
@@ -115,7 +117,7 @@ function CreateRewardPage() {
                     />
                   )}
                   {features.imagePicker.state.isPreviewBroken && (
-                    <span className="i-ph:image-broken" aria-hidden="true" />
+                    <span className="i-ph:image-broken-bold" aria-hidden="true" />
                   )}
                 </div>
                 <p className={styles['preview-description']}>
@@ -159,3 +161,7 @@ function CreateRewardPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/catalog/create/')({
+  component: CreateRewardPage,
+})

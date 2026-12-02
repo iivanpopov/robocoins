@@ -10,14 +10,14 @@ export interface ChipProps extends ButtonPrimitive.Props {
   tone?: 'brand' | 'error'
 }
 
-export function Chip({
+export const Chip = ({
   selected = false,
   size = 'md',
   tone = 'brand',
   className,
   children,
   ...props
-}: ChipProps) {
+}: ChipProps) => {
   return (
     <ButtonPrimitive
       {...props}

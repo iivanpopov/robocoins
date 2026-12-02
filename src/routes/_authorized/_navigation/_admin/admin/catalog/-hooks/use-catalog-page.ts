@@ -6,38 +6,38 @@ import type { CourseCategoryKey, RewardTypeKey } from '#/api/types'
 import { ALL_FILTER } from '../-constants'
 import { getRewardRequestErrorKey } from '../-utils'
 
-export function useCatalogPage() {
+export const useCatalogPage = () => {
   const [searchQuery, setSearchQuery] = useState('')
   const [category, setCategory] = useState<CourseCategoryKey | typeof ALL_FILTER>(ALL_FILTER)
   const [type, setType] = useState<RewardTypeKey | typeof ALL_FILTER>(ALL_FILTER)
 
   const rewardsQuery = useGetAllRewardsRewardsGet(getRewardsRequest(category), {
-    query: { retry: false },
+    query: { throwOnError: true, retry: false },
   })
 
-  function handleSearchChange(value: string) {
+  const handleSearchChange = (value: string) => {
     setSearchQuery(value)
   }
 
-  function handleClearSearch() {
+  const handleClearSearch = () => {
     setSearchQuery('')
   }
 
-  function handleCategoryChange(nextCategory: CourseCategoryKey | typeof ALL_FILTER) {
+  const handleCategoryChange = (nextCategory: CourseCategoryKey | typeof ALL_FILTER) => {
     setCategory(nextCategory)
   }
 
-  function handleTypeChange(nextType: RewardTypeKey | typeof ALL_FILTER) {
+  const handleTypeChange = (nextType: RewardTypeKey | typeof ALL_FILTER) => {
     setType(nextType)
   }
 
-  function handleResetFilters() {
+  const handleResetFilters = () => {
     setSearchQuery('')
     setCategory(ALL_FILTER)
     setType(ALL_FILTER)
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     void rewardsQuery.refetch()
   }
 
@@ -83,7 +83,7 @@ export function useCatalogPage() {
   }
 }
 
-function getRewardsRequest(category: CourseCategoryKey | typeof ALL_FILTER) {
+const getRewardsRequest = (category: CourseCategoryKey | typeof ALL_FILTER) => {
   if (category === ALL_FILTER) return {}
   return { query: { course_category: category } }
 }

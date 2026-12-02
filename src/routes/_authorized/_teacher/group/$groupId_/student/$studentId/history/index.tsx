@@ -16,11 +16,11 @@ import {
   IconButton,
   Loader,
 } from '#/components/ui'
-import { RequestErrorComponent } from '#/routes/-components/request-error-component'
 import {
   getRewardHistoryQueryOptions,
   RewardHistory,
 } from '#/routes/_authorized/-components/reward-history'
+import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
 
 import { useStudentHistoryPage } from './-hooks'
 
@@ -41,36 +41,7 @@ const HistoryParamsSchema = v.object({
   ),
 })
 
-export const Route = createFileRoute(
-  '/_authorized/_teacher/group/$groupId_/student/$studentId/history/',
-)({
-  params: {
-    parse: (params) => {
-      const result = v.safeParse(HistoryParamsSchema, params)
-      if (!result.success) throw notFound()
-      return result.output
-    },
-  },
-  loader: async ({ context, params }) => {
-    const groups = await context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions())
-    if (!groups.some((group) => group.id === params.groupId)) throw notFound()
-
-    const group = await context.queryClient.query(
-      getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: params.groupId } }),
-    )
-    const student = group.students?.find((value) => value.id === params.studentId)
-    if (!student) throw notFound()
-
-    await context.queryClient
-      .infiniteQuery(getRewardHistoryQueryOptions(student.id))
-      .catch(() => undefined)
-    return student
-  },
-  component: StudentHistoryPage,
-  errorComponent: RequestErrorComponent,
-})
-
-function StudentHistoryPage() {
+const StudentHistoryPage = () => {
   const { state, mutations, functions } = useStudentHistoryPage()
   const t = useTranslate()
 
@@ -88,7 +59,7 @@ function StudentHistoryPage() {
             render={<Link to="/group/$groupId" params={{ groupId: String(state.groupId) }} />}
             title={t('history.back')}
           >
-            <span aria-hidden="true" className="i-ph:arrow-left" />
+            <span aria-hidden="true" className="i-ph:arrow-left-bold" />
           </IconButton>
         }
       />
@@ -107,6 +78,7 @@ function StudentHistoryPage() {
               {t('action.cancel')}
             </AlertDialogCancel>
             <AlertDialogAction
+              data-variant="danger"
               onClick={functions.handleConfirmCancel}
               disabled={mutations.cancelTransactionMutation.isPending}
               aria-busy={mutations.cancelTransactionMutation.isPending}
@@ -120,3 +92,33 @@ function StudentHistoryPage() {
     </>
   )
 }
+
+export const Route = createFileRoute(
+  '/_authorized/_teacher/group/$groupId_/student/$studentId/history/',
+)({
+  params: {
+    parse: (params) => {
+      const result = v.safeParse(HistoryParamsSchema, params)
+      if (!result.success) throw notFound({ routeId: '__root__' })
+      return result.output
+    },
+  },
+  loader: async ({ context, params }) => {
+    const groups = await context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions())
+    if (!groups.some((group) => group.id === params.groupId))
+      throw notFound({ routeId: '__root__' })
+
+    const group = await context.queryClient.query(
+      getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: params.groupId } }),
+    )
+    const student = group.students?.find((value) => value.id === params.studentId)
+    if (!student) throw notFound()
+
+    await context.queryClient
+      .infiniteQuery(getRewardHistoryQueryOptions(student.id))
+      .catch(() => undefined)
+    return student
+  },
+  notFoundComponent: StudentNotFound,
+  component: StudentHistoryPage,
+})

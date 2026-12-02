@@ -1,0 +1,25 @@
+.root {
+  display: grid;
+  align-content: center;
+  min-height: 100%;
+  padding: var(--spacing-xl);
+}
+
+.content {
+  display: grid;
+  gap: var(--spacing-lg);
+  justify-items: start;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.reference {
+  margin-top: var(--spacing-md);
+  color: var(--muted-foreground);
+}
+
+.identifier {
+  user-select: all;
+}

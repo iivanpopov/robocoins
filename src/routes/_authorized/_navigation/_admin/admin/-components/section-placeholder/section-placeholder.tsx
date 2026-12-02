@@ -8,10 +8,10 @@ export interface SectionPlaceholderProps {
   className?: string
 }
 
-export function SectionPlaceholder({ title, description, className }: SectionPlaceholderProps) {
+export const SectionPlaceholder = ({ title, description, className }: SectionPlaceholderProps) => {
   return (
     <section className={cn(styles.page, className)}>
-      <span aria-hidden="true" className="i-ph:hammer" />
+      <span aria-hidden="true" className="i-ph:hammer-bold" />
       <h1 className={styles.title}>{title}</h1>
       <p className={styles.description}>{description}</p>
     </section>

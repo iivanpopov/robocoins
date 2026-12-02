@@ -15,7 +15,7 @@ export interface ApiErrorNoticeProps {
   isRetrying?: boolean
 }
 
-export function ApiErrorNotice(props: ApiErrorNoticeProps) {
+export const ApiErrorNotice = (props: ApiErrorNoticeProps) => {
   const t = useTranslate()
 
   const isSessionError = props.kind === 'session'

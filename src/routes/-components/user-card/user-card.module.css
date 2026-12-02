@@ -21,8 +21,8 @@
 }
 
 .root:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }
 
 .root:disabled {
@@ -86,7 +86,7 @@
 
 .balance-icon {
   font-size: 1rem;
-  color: var(--brand);
+  color: var(--foreground);
 }
 
 .indicator {

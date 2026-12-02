@@ -12,20 +12,11 @@ import 'virtual:uno.css'
 import { useAnimationsDisabled } from '#/hooks/use-motion-preference'
 import { translationComponents, translationFunctions } from '#/lib/translations'
 import { NotFoundComponent } from '#/routes/-components/not-found-component'
-import { RequestErrorComponent } from '#/routes/-components/request-error-component'
 import { animationsDisabled } from '#/utils/motion'
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  beforeLoad: () => ({
-    animationsDisabled: animationsDisabled(),
-  }),
-  shellComponent: RootShell,
-  errorComponent: RequestErrorComponent,
-  notFoundComponent: NotFoundComponent,
-  component: RootComponent,
-})
+import styles from './__root.module.css'
 
-function RootShell(props: { children: ReactNode }) {
+const RootShell = (props: { children: ReactNode }) => {
   const context = Route.useRouteContext()
   const animationsDisabled = useAnimationsDisabled(context?.animationsDisabled)
 
@@ -48,10 +39,19 @@ function RootShell(props: { children: ReactNode }) {
   )
 }
 
-function RootComponent() {
+const RootComponent = () => {
   return (
-    <div className="h-dvh">
+    <div className={styles.viewport}>
       <Outlet />
     </div>
   )
 }
+
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  beforeLoad: () => ({
+    animationsDisabled: animationsDisabled(),
+  }),
+  shellComponent: RootShell,
+  notFoundComponent: NotFoundComponent,
+  component: RootComponent,
+})

@@ -17,16 +17,17 @@ export default defineConfig(({ mode }) => {
       semi: false,
       singleQuote: true,
       sortImports: true,
-      ignorePatterns: ['generated/**'],
+      ignorePatterns: ['generated/**', '.agents/**'],
     },
     lint: {
-      ignorePatterns: ['generated/**'],
+      ignorePatterns: ['generated/**', '.agents/**'],
       options: {
         typeAware: true,
         typeCheck: true,
       },
       plugins: ['react'],
       rules: {
+        'func-style': ['warn', 'expression', { overrides: { namedExports: 'expression' } }],
         'react/exhaustive-deps': 'off',
         'react/refs': 'off',
       },
@@ -92,20 +93,13 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
-      proxy: env.API_URL
-        ? {
-            '^/api(?:/|\\?|$)': {
-              target: env.API_URL,
-              changeOrigin: true,
-              rewrite: (path) => path.replace(/^\/api(?=\/|\?|$)\/?/, '/'),
-              configure: (proxy) => {
-                proxy.on('proxyRes', (response) => {
-                  response.headers['cache-control'] = 'private, no-store'
-                })
-              },
-            },
-          }
-        : undefined,
+      proxy: {
+        '^/api(?:/|\\?|$)': {
+          target: env.VITE_API_URL,
+          changeOrigin: true,
+          rewrite: (path) => path.slice('/api'.length),
+        },
+      },
     },
   }
 })

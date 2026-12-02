@@ -43,7 +43,3 @@ export const RenameGroupStateSchema = v.object({
 export const ChangeGroupCourseStateSchema = v.object({
   courseId: v.pipe(v.string(), v.regex(/^\d+$/), v.transform(Number), v.minValue(1)),
 })
-
-export const DeleteGroupStateSchema = v.object({
-  confirmation: v.pipe(v.string(), v.trim(), v.minLength(1)),
-})

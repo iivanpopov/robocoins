@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 import type { CourseCategoryKey } from '#/api/types'
 import { LearningCard, type LearningCardRowProps } from '#/routes/-components'
-import type { Weekday } from '#/routes/-constants'
+import { WEEKDAY_TRANSLATION_KEYS, type Weekday } from '#/routes/-constants'
 
 export interface GroupCardSchedule {
   weekday?: Weekday
@@ -26,7 +26,7 @@ export interface GroupCardProps {
   render?: LearningCardRowProps['render']
 }
 
-export function GroupCard({ group, className, actions, render }: GroupCardProps) {
+export const GroupCard = ({ group, className, actions, render }: GroupCardProps) => {
   const t = useTranslate()
 
   return (
@@ -36,7 +36,7 @@ export function GroupCard({ group, className, actions, render }: GroupCardProps)
         <LearningCard.Content>
           <LearningCard.Title>{group.courseName}</LearningCard.Title>
           <LearningCard.Description>
-            {group.schedule.weekday && <>{t.unsafe(`weekday.${group.schedule.weekday}`)}</>}
+            {group.schedule.weekday && <>{t(WEEKDAY_TRANSLATION_KEYS[group.schedule.weekday])}</>}
             {group.schedule.weekday && group.schedule.time && ', '}
             {group.schedule.time}
           </LearningCard.Description>

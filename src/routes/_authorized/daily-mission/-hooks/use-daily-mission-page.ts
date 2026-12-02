@@ -16,7 +16,7 @@ import { getStudentStreakStudentStudentIdStreakGetQueryKey } from '#/api/hooks/u
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import type { DailyTaskAnswer, DailyTaskResponse, StudentProfileResponse } from '#/api/types'
 
-export function useDailyMissionPage() {
+export const useDailyMissionPage = () => {
   const context = useRouteContext({ from: '/_authorized/daily-mission/' })
   const navigate = useNavigate()
   const router = useRouter()
@@ -33,7 +33,14 @@ export function useDailyMissionPage() {
   const path = { student_id: profile.id }
   const taskQuery = useGetDailyTaskDailyStudentIdDailyTaskGet(
     { path },
-    { query: { retry: false, staleTime: 0, refetchOnMount: false } },
+    {
+      query: {
+        throwOnError: true,
+        retry: false,
+        staleTime: 0,
+        refetchOnMount: false,
+      },
+    },
   )
   const answerMutation = useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost({
     mutation: {
@@ -71,17 +78,17 @@ export function useDailyMissionPage() {
     },
   })
 
-  function handleSelectAnswer(value: string) {
+  const handleSelectAnswer = (value: string) => {
     if (answerMutation.isPending || isCompleted || !task) return
     setSelection({ taskId: task.id, date: task.date, value })
     if (!answerMutation.isError) answerMutation.reset()
   }
 
-  function handleTextChange(event: ChangeEvent<HTMLInputElement>) {
+  const handleTextChange = (event: ChangeEvent<HTMLInputElement>) => {
     handleSelectAnswer(event.target.value)
   }
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!canSubmit || submissionLock.current) return
     submissionLock.current = true
@@ -89,11 +96,11 @@ export function useDailyMissionPage() {
     answerMutation.mutate({ path, body })
   }
 
-  function handleHome() {
+  const handleHome = () => {
     void navigate({ to: '/' })
   }
 
-  async function handleRetry() {
+  const handleRetry = async () => {
     const result = await taskQuery.refetch()
     if (result.isSuccess) answerMutation.reset()
   }
@@ -117,10 +124,9 @@ export function useDailyMissionPage() {
     answer.trim() &&
     answer.trim().length <= 200,
   )
-  const reward = answerMutation.data?.correct ? answerMutation.data.reward : task?.reward
 
   return {
-    state: { task, answer, options, isCompleted, isSupported, canSubmit, reward },
+    state: { task, answer, options, isCompleted, isSupported, canSubmit },
     queries: { task: taskQuery },
     mutations: { answer: answerMutation },
     functions: {

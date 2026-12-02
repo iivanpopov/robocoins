@@ -25,11 +25,11 @@
 }
 
 .deposit {
-  color: var(--green-600);
+  color: var(--success-text);
 }
 
 .deduct {
-  color: var(--error);
+  color: var(--error-text);
 }
 
 .cancelled .amount {

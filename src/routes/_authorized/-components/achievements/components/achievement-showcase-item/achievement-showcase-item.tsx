@@ -1,4 +1,7 @@
+import { useTranslate } from '@kanjou/react'
+
 import type { CoinAchievementProgressItem } from '#/api/types'
+import { clampAchievementProgress } from '#/routes/_authorized/-utils'
 import { cn } from '#/utils/cn'
 
 import { AchievementArtwork } from '../achievement-artwork'
@@ -8,46 +11,49 @@ import styles from './achievement-showcase-item.module.css'
 
 export interface AchievementShowcaseItemProps {
   achievement: CoinAchievementProgressItem
+  earnedCoins?: number
   className?: string
 }
 
-export function AchievementShowcaseItem(props: AchievementShowcaseItemProps) {
+export const AchievementShowcaseItem = (props: AchievementShowcaseItemProps) => {
   const t = useTranslate()
 
+  const roundedPercent = Math.round(clampAchievementProgress(props.achievement.progress_percent))
+  const progressText =
+    props.achievement.required_coins !== null && props.earnedCoins !== undefined
+      ? `${Math.floor(Math.max(0, Math.min(props.earnedCoins, props.achievement.required_coins)))} / ${props.achievement.required_coins}`
+      : `${roundedPercent}%`
+
   return (
-    <figure className={cn(styles.item, props.className)} data-earned={props.achievement.earned}>
+    <figure
+      className={cn(styles.root, props.className)}
+      data-earned={props.achievement.earned || undefined}
+    >
       <span className={styles.media}>
         <AchievementArtwork
           requiredCoins={props.achievement.required_coins}
           earned={props.achievement.earned}
-          size="lg"
+          size="md"
         />
       </span>
       <figcaption className={styles.body}>
-        <div className={styles.heading}>
+        <div className={styles.header}>
           <h3 className={styles.name}>{props.achievement.name}</h3>
           {props.achievement.earned && (
             <span className={styles.earned}>
-              <span aria-hidden="true" className="i-ph:check-circle-fill" />
+              <span aria-hidden="true" className="i-ph:check-circle-bold" />
               {t('achievements.earned')}
             </span>
           )}
         </div>
-        <p className={styles.description}>{props.achievement.description}</p>
-        {props.achievement.earned && props.achievement.required_coins !== null && (
-          <p className={styles.threshold}>
-            {t('achievements.required', { count: props.achievement.required_coins })}
-          </p>
-        )}
+        <div className={styles.meta}>
+          <p className={styles.description}>{props.achievement.description}</p>
+          {!props.achievement.earned && <span className={styles.progress}>{progressText}</span>}
+        </div>
         {!props.achievement.earned && (
-          <AchievementStatus
-            earned={props.achievement.earned}
-            progressPercent={props.achievement.progress_percent}
-            requiredCoins={props.achievement.required_coins}
-          />
+          <AchievementStatus progressPercent={props.achievement.progress_percent} />
         )}
       </figcaption>
     </figure>
   )
 }
-import { useTranslate } from '@kanjou/react'

@@ -3,14 +3,14 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import {
   AlertDialog,
-  AlertDialogTrigger,
+  AlertDialogAction,
+  AlertDialogCancel,
   AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogTitle,
   AlertDialogDescription,
   AlertDialogFooter,
-  AlertDialogCancel,
-  AlertDialogAction,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
   Button,
   Checkbox,
   Field,
@@ -26,12 +26,7 @@ import { useSettingsPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/settings/')({
-  validateSearch: validateGoogleSettingsSearch,
-  component: SettingsPage,
-})
-
-function SettingsPage() {
+const SettingsPage = () => {
   const { state, queries, mutations, functions } = useSettingsPage()
 
   const t = useTranslate()
@@ -44,27 +39,29 @@ function SettingsPage() {
         </PageLayout.Heading>
       </PageLayout.Header>
 
-      {state.isStudent && state.user && (
+      {state.user && (
         <section className={styles.section}>
           <h2 className={styles['section-title']}>{t('settings.section.sign-in')}</h2>
-          <MaskedReadOnlyField
-            key={`code-${state.user.user_id}`}
-            id="settings-password"
-            label={t('settings.password')}
-            value={state.password}
-            showLabel={t('field.password.show')}
-            hideLabel={t('field.password.hide')}
-            placeholder={t('field.password.caption')}
-          >
-            {queries.credentials.isError && (
-              <InlineError
-                onRetry={functions.handleRetryCredentials}
-                isRetrying={queries.credentials.isFetching}
-              >
-                {t('settings.credentials.error')}
-              </InlineError>
-            )}
-          </MaskedReadOnlyField>
+          {state.isStudent && (
+            <MaskedReadOnlyField
+              key={`code-${state.user.user_id}`}
+              id="settings-password"
+              label={t('settings.password')}
+              value={state.password}
+              showLabel={t('field.password.show')}
+              hideLabel={t('field.password.hide')}
+              placeholder={t('field.password.caption')}
+            >
+              {queries.credentials.isError && (
+                <InlineError
+                  onRetry={functions.handleRetryCredentials}
+                  isRetrying={queries.credentials.isFetching}
+                >
+                  {t('settings.credentials.error')}
+                </InlineError>
+              )}
+            </MaskedReadOnlyField>
+          )}
           <GoogleAccountSettings
             key={state.user.user_id}
             userId={state.user.user_id}
@@ -102,10 +99,10 @@ function SettingsPage() {
           onOpenChange={functions.handleLogoutDialogOpenChange}
         >
           <AlertDialogTrigger
-            render={<Button variant="contain" className={styles.logout} />}
+            render={<Button data-variant="danger" />}
             disabled={mutations.logout.isPending}
           >
-            <span aria-hidden="true" className="i-ph:sign-out" />
+            <span aria-hidden="true" className="i-ph:sign-out-bold" />
             {t('settings.logout')}
           </AlertDialogTrigger>
           <AlertDialogContent size="sm">
@@ -121,7 +118,7 @@ function SettingsPage() {
                 {t('action.cancel')}
               </AlertDialogCancel>
               <AlertDialogAction
-                className={styles.logout}
+                data-variant="danger"
                 onClick={functions.handleLogout}
                 disabled={mutations.logout.isPending}
                 aria-busy={mutations.logout.isPending}
@@ -136,3 +133,8 @@ function SettingsPage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/settings/')({
+  validateSearch: validateGoogleSettingsSearch,
+  component: SettingsPage,
+})

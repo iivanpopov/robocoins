@@ -6,12 +6,22 @@ import styles from './loader.module.css'
 
 export interface LoaderProps extends ComponentProps<'div'> {
   grow?: boolean
+  label?: string
 }
 
-export function Loader({ grow, className, ...props }: LoaderProps) {
+export const Loader = ({ grow, label, className, ...props }: LoaderProps) => {
+  const role = label ? 'progressbar' : props.role
+  const name = label ?? props['aria-label']
+
   return (
-    <div {...props} className={cn(styles.loader, grow && styles.grow, className)}>
-      <div className={cn('i-ph:circle-notch', styles.icon)} />
+    <div
+      {...props}
+      role={role}
+      aria-label={name}
+      aria-hidden={props['aria-hidden'] ?? (!role && !name ? true : undefined)}
+      className={cn(styles.loader, grow && styles.grow, className)}
+    >
+      <div aria-hidden="true" className={cn('i-ph:circle-notch-bold', styles.icon)} />
     </div>
   )
 }

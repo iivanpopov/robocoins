@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 
 import { StudentProfileResponse } from '#/api/types'
-import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '#/components/ui'
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, IconButton } from '#/components/ui'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 import { Avatar as AvatarName } from '#/routes/-constants'
 import { cn } from '#/utils/cn'
@@ -19,7 +19,7 @@ export interface StudentDrawerProps {
   onOpenChangeComplete: (open: boolean) => void
 }
 
-export function StudentDrawer(props: StudentDrawerProps) {
+export const StudentDrawer = (props: StudentDrawerProps) => {
   const studentDrawer = useStudentDrawer(props)
 
   const t = useTranslate()
@@ -59,23 +59,19 @@ export function StudentDrawer(props: StudentDrawerProps) {
                       </span>
                       <span
                         aria-hidden="true"
-                        className={cn('i-ph:coin', styles['balance-icon'])}
+                        className={cn('i-ph:coin-bold', styles['balance-icon'])}
                       />
                     </span>
                   </span>
                 </button>
-                <button
+                <IconButton
                   type="button"
-                  className={styles['student-edit']}
                   onClick={studentDrawer.handleEditStudent}
                   aria-label={t('student.profile.edit')}
                   title={t('student.profile.edit')}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={cn('i-ph:pencil-simple', styles['profile-arrow'])}
-                  />
-                </button>
+                  <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
+                </IconButton>
               </DrawerTitle>
             </DrawerHeader>
             <BalanceChange

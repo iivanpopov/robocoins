@@ -4,15 +4,15 @@ import { completeGoogleOAuth } from '#/lib/google-oauth'
 import { getSession } from '#/routes/-actions/get-session'
 import { type GoogleLoginNotice, type GoogleSettingsNotice, getHomePath } from '#/routes/-utils'
 
-function getLoginPath(notice: GoogleLoginNotice) {
+const getLoginPath = (notice: GoogleLoginNotice) => {
   return `/login?google=${notice}`
 }
 
-function getSettingsPath(notice: GoogleSettingsNotice) {
+const getSettingsPath = (notice: GoogleSettingsNotice) => {
   return `/settings?google=${notice}`
 }
 
-async function getCallbackDestination() {
+const getCallbackDestination = async () => {
   const url = new URL(window.location.href)
   const parameters = new URLSearchParams()
   for (const name of ['code', 'state', 'error']) {
@@ -43,7 +43,7 @@ async function getCallbackDestination() {
   }
 }
 
-export function useGoogleCallbackPage() {
+export const useGoogleCallbackPage = () => {
   const started = useRef(false)
 
   useEffect(() => {

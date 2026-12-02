@@ -12,7 +12,7 @@ interface DrawerContextValue {
 
 const DrawerContext = createContext<DrawerContextValue>(null!)
 
-function useDrawerContext() {
+const useDrawerContext = () => {
   return use(DrawerContext)
 }
 
@@ -20,12 +20,12 @@ export interface DrawerProps extends DrawerPrimitive.Root.Props {
   showSwipeHandle?: boolean
 }
 
-export function Drawer({
+export const Drawer = ({
   modal = true,
   showSwipeHandle = false,
   swipeDirection = 'down',
   ...props
-}: DrawerProps) {
+}: DrawerProps) => {
   const contextValue = useMemo(() => ({ modal, showSwipeHandle }), [modal, showSwipeHandle])
 
   return (
@@ -37,37 +37,37 @@ export function Drawer({
 
 export interface DrawerTriggerProps extends DrawerPrimitive.Trigger.Props {}
 
-export function DrawerTrigger(props: DrawerTriggerProps) {
+export const DrawerTrigger = (props: DrawerTriggerProps) => {
   return <DrawerPrimitive.Trigger {...props} />
 }
 
 export interface DrawerCloseProps extends DrawerPrimitive.Close.Props {}
 
-export function DrawerClose(props: DrawerCloseProps) {
+export const DrawerClose = (props: DrawerCloseProps) => {
   return <DrawerPrimitive.Close {...props} />
 }
 
 export interface DrawerPortalProps extends DrawerPrimitive.Portal.Props {}
 
-export function DrawerPortal(props: DrawerPortalProps) {
+export const DrawerPortal = (props: DrawerPortalProps) => {
   return <DrawerPrimitive.Portal {...props} />
 }
 
 export interface DrawerOverlayProps extends DrawerPrimitive.Backdrop.Props {}
 
-export function DrawerOverlay({ className, ...props }: DrawerOverlayProps) {
+export const DrawerOverlay = ({ className, ...props }: DrawerOverlayProps) => {
   return <DrawerPrimitive.Backdrop {...props} className={cn(styles.overlay, className)} />
 }
 
 export interface DrawerSwipeHandleProps extends ComponentProps<'div'> {}
 
-export function DrawerSwipeHandle({ className, ...props }: DrawerSwipeHandleProps) {
+export const DrawerSwipeHandle = ({ className, ...props }: DrawerSwipeHandleProps) => {
   return <div aria-hidden="true" {...props} className={cn(styles['swipe-handle'], className)} />
 }
 
 export interface DrawerContentProps extends DrawerPrimitive.Popup.Props {}
 
-export function DrawerContent({ className, children, ...props }: DrawerContentProps) {
+export const DrawerContent = ({ className, children, ...props }: DrawerContentProps) => {
   const context = useDrawerContext()
   const isModal = context.modal === true
 
@@ -86,24 +86,24 @@ export function DrawerContent({ className, children, ...props }: DrawerContentPr
 
 export interface DrawerHeaderProps extends ComponentProps<'div'> {}
 
-export function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
+export const DrawerHeader = ({ className, ...props }: DrawerHeaderProps) => {
   return <div {...props} className={cn(styles.header, className)} />
 }
 
 export interface DrawerFooterProps extends ComponentProps<'div'> {}
 
-export function DrawerFooter({ className, ...props }: DrawerFooterProps) {
+export const DrawerFooter = ({ className, ...props }: DrawerFooterProps) => {
   return <div {...props} className={cn(styles.footer, className)} />
 }
 
 export interface DrawerTitleProps extends DrawerPrimitive.Title.Props {}
 
-export function DrawerTitle({ className, ...props }: DrawerTitleProps) {
-  return <DrawerPrimitive.Title {...props} className={cn(styles.title, className)} />
+export const DrawerTitle = (props: DrawerTitleProps) => {
+  return <DrawerPrimitive.Title {...props} className={cn(styles.title, props.className)} />
 }
 
 export interface DrawerDescriptionProps extends DrawerPrimitive.Description.Props {}
 
-export function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
+export const DrawerDescription = ({ className, ...props }: DrawerDescriptionProps) => {
   return <DrawerPrimitive.Description {...props} className={cn(styles.description, className)} />
 }

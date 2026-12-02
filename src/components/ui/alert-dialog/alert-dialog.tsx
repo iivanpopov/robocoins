@@ -7,27 +7,27 @@ import { Button } from '../button'
 
 import styles from './alert-dialog.module.css'
 
-export function AlertDialog(props: AlertDialogPrimitive.Root.Props) {
+export const AlertDialog = (props: AlertDialogPrimitive.Root.Props) => {
   return <AlertDialogPrimitive.Root {...props} />
 }
 
-export function AlertDialogTrigger(props: AlertDialogPrimitive.Trigger.Props) {
+export const AlertDialogTrigger = (props: AlertDialogPrimitive.Trigger.Props) => {
   return <AlertDialogPrimitive.Trigger {...props} />
 }
 
-export function AlertDialogPortal(props: AlertDialogPrimitive.Portal.Props) {
+export const AlertDialogPortal = (props: AlertDialogPrimitive.Portal.Props) => {
   return <AlertDialogPrimitive.Portal {...props} />
 }
 
-export function AlertDialogOverlay(props: AlertDialogPrimitive.Backdrop.Props) {
+export const AlertDialogOverlay = (props: AlertDialogPrimitive.Backdrop.Props) => {
   return (
     <AlertDialogPrimitive.Backdrop {...props} className={cn(styles.overlay, props.className)} />
   )
 }
 
-export function AlertDialogContent(
+export const AlertDialogContent = (
   props: AlertDialogPrimitive.Popup.Props & { size?: 'default' | 'sm' },
-) {
+) => {
   const { size = 'default', ...popupProps } = props
 
   return (
@@ -42,23 +42,23 @@ export function AlertDialogContent(
   )
 }
 
-export function AlertDialogHeader(props: ComponentProps<'div'>) {
+export const AlertDialogHeader = (props: ComponentProps<'div'>) => {
   return <div {...props} className={cn(styles.header, props.className)} />
 }
 
-export function AlertDialogFooter(props: ComponentProps<'div'>) {
+export const AlertDialogFooter = (props: ComponentProps<'div'>) => {
   return <div {...props} className={cn(styles.footer, props.className)} />
 }
 
-export function AlertDialogMedia(props: ComponentProps<'div'>) {
+export const AlertDialogMedia = (props: ComponentProps<'div'>) => {
   return <div {...props} className={cn(styles.media, props.className)} />
 }
 
-export function AlertDialogTitle(props: AlertDialogPrimitive.Title.Props) {
+export const AlertDialogTitle = (props: AlertDialogPrimitive.Title.Props) => {
   return <AlertDialogPrimitive.Title {...props} className={cn(styles.title, props.className)} />
 }
 
-export function AlertDialogDescription(props: AlertDialogPrimitive.Description.Props) {
+export const AlertDialogDescription = (props: AlertDialogPrimitive.Description.Props) => {
   return (
     <AlertDialogPrimitive.Description
       {...props}
@@ -67,13 +67,13 @@ export function AlertDialogDescription(props: AlertDialogPrimitive.Description.P
   )
 }
 
-export function AlertDialogAction(props: ComponentProps<typeof Button>) {
+export const AlertDialogAction = (props: ComponentProps<typeof Button>) => {
   return <Button {...props} />
 }
 
-export function AlertDialogCancel(
+export const AlertDialogCancel = (
   props: AlertDialogPrimitive.Close.Props & Pick<ComponentProps<typeof Button>, 'variant' | 'size'>,
-) {
+) => {
   const { variant = 'ghost', size = 'md', ...closeProps } = props
 
   return (

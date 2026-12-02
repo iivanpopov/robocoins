@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import type { ChangeEvent } from 'react'
 
-import { Field, FieldError, FieldGroup, FieldLabel, Input } from '#/components/ui'
+import { Field, FieldError, FieldGroup, FieldLabel, Input, InputGroup } from '#/components/ui'
 import { ThemedChip } from '#/routes/-components'
 
 import { REWARD_FORM_CATEGORY_OPTIONS, REWARD_TYPE_OPTIONS } from '../../-constants'
@@ -16,28 +16,31 @@ export interface RewardFieldsProps {
   onChange: (draft: RewardDraft) => void
 }
 
-export function RewardFields({ draft, errors, disabled = false, onChange }: RewardFieldsProps) {
+export const RewardFields = ({ draft, errors, disabled = false, onChange }: RewardFieldsProps) => {
   const t = useTranslate()
 
-  function handleNameChange(event: ChangeEvent<HTMLInputElement>) {
+  const handleNameChange = (event: ChangeEvent<HTMLInputElement>) => {
     onChange({ ...draft, name: event.target.value })
   }
 
-  function handlePriceChange(event: ChangeEvent<HTMLInputElement>) {
+  const handlePriceChange = (event: ChangeEvent<HTMLInputElement>) => {
     onChange({ ...draft, price: event.target.value })
   }
 
-  function handleDescriptionChange(event: ChangeEvent<HTMLTextAreaElement>) {
+  const handleDescriptionChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     onChange({ ...draft, description: event.target.value })
   }
 
   return (
     <FieldGroup className={styles.fields}>
       <Field>
-        <FieldLabel htmlFor="reward-name">{t('admin.catalog.form.name')}</FieldLabel>
+        <FieldLabel htmlFor="reward-name">
+          {t('admin.catalog.form.name')} <span aria-hidden="true">*</span>
+        </FieldLabel>
         <Input
           id="reward-name"
           name="reward-name"
+          required
           autoComplete="off"
           value={draft.name}
           disabled={disabled}
@@ -50,10 +53,13 @@ export function RewardFields({ draft, errors, disabled = false, onChange }: Rewa
       </Field>
 
       <Field>
-        <FieldLabel htmlFor="reward-price">{t('admin.catalog.form.price')}</FieldLabel>
+        <FieldLabel htmlFor="reward-price">
+          {t('admin.catalog.form.price')} <span aria-hidden="true">*</span>
+        </FieldLabel>
         <Input
           id="reward-price"
           name="reward-price"
+          required
           inputMode="numeric"
           autoComplete="off"
           value={draft.price}
@@ -68,7 +74,7 @@ export function RewardFields({ draft, errors, disabled = false, onChange }: Rewa
 
       <Field>
         <FieldLabel htmlFor="reward-description">{t('field.description.label')}</FieldLabel>
-        <textarea
+        <InputGroup.Textarea
           id="reward-description"
           name="reward-description"
           className={styles.textarea}

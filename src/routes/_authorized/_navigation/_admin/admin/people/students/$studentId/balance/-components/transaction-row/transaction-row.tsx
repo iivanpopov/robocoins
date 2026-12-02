@@ -13,7 +13,7 @@ export interface TransactionRowProps {
   onCancel: (transaction: BalanceTransactionResponse) => void
 }
 
-export function TransactionRow(props: TransactionRowProps) {
+export const TransactionRow = (props: TransactionRowProps) => {
   const t = useTranslate()
 
   const isDeposit = props.transaction.operation === 'deposit'
@@ -44,14 +44,13 @@ export function TransactionRow(props: TransactionRowProps) {
         {!isCancelled && (
           <Button
             variant="ghost"
-            size="sm"
             disabled={props.cancelDisabled}
             aria-label={t('admin.balance.cancel.trigger', {
               amount: props.transaction.amount,
             })}
             onClick={() => props.onCancel(props.transaction)}
           >
-            <span aria-hidden="true" className="i-ph:arrow-counter-clockwise" />
+            <span aria-hidden="true" className="i-ph:arrow-counter-clockwise-bold" />
             {t('action.cancel')}
           </Button>
         )}

@@ -2,7 +2,7 @@ import { ResponseError } from '#/api/.kubb/client'
 
 import type { StreakErrorKey } from '../-types'
 
-export function getStreakErrorKey(error: unknown, fallback: StreakErrorKey): StreakErrorKey {
+export const getStreakErrorKey = (error: unknown, fallback: StreakErrorKey): StreakErrorKey => {
   if (!ResponseError.is(error)) return fallback
   if (error.status === 401) return 'error.session'
   if (error.status === 403) return 'admin.streak.error.forbidden'

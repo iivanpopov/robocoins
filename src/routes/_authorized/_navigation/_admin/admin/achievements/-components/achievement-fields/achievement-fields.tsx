@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import type { ChangeEvent } from 'react'
 
-import { Field, FieldError, FieldGroup, FieldLabel, Input } from '#/components/ui'
+import { Field, FieldError, FieldGroup, FieldLabel, Input, InputGroup } from '#/components/ui'
 import {
   AchievementArtwork,
   getAchievementArtworkTier,
@@ -19,19 +19,19 @@ export interface AchievementFieldsProps {
   onChange: (draft: AchievementDraft) => void
 }
 
-export function AchievementFields(props: AchievementFieldsProps) {
+export const AchievementFields = (props: AchievementFieldsProps) => {
   const t = useTranslate()
   const tier = getAchievementArtworkTier(props.previewCoins)
 
-  function handleNameChange(event: ChangeEvent<HTMLInputElement>) {
+  const handleNameChange = (event: ChangeEvent<HTMLInputElement>) => {
     props.onChange({ ...props.draft, name: event.target.value })
   }
 
-  function handleDescriptionChange(event: ChangeEvent<HTMLTextAreaElement>) {
+  const handleDescriptionChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     props.onChange({ ...props.draft, description: event.target.value })
   }
 
-  function handleRequiredCoinsChange(event: ChangeEvent<HTMLInputElement>) {
+  const handleRequiredCoinsChange = (event: ChangeEvent<HTMLInputElement>) => {
     props.onChange({ ...props.draft, requiredCoins: event.target.value })
   }
 
@@ -44,10 +44,13 @@ export function AchievementFields(props: AchievementFieldsProps) {
   return (
     <FieldGroup className={styles.fields}>
       <Field>
-        <FieldLabel htmlFor="achievement-name">{t('admin.achievements.form.name')}</FieldLabel>
+        <FieldLabel htmlFor="achievement-name">
+          {t('admin.achievements.form.name')} <span aria-hidden="true">*</span>
+        </FieldLabel>
         <Input
           id="achievement-name"
           name="achievement-name"
+          required
           autoComplete="off"
           maxLength={200}
           value={props.draft.name}
@@ -64,11 +67,12 @@ export function AchievementFields(props: AchievementFieldsProps) {
 
       <Field>
         <FieldLabel htmlFor="achievement-description">
-          {t('admin.achievements.form.description')}
+          {t('admin.achievements.form.description')} <span aria-hidden="true">*</span>
         </FieldLabel>
-        <textarea
+        <InputGroup.Textarea
           id="achievement-description"
           name="achievement-description"
+          required
           className={styles.textarea}
           rows={4}
           maxLength={1000}

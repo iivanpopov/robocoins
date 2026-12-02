@@ -11,7 +11,7 @@ export interface AvatarPickerProps {
   disabled?: boolean
 }
 
-export function AvatarPicker(props: AvatarPickerProps) {
+export const AvatarPicker = (props: AvatarPickerProps) => {
   const picker = useAvatarPicker(props)
 
   return (

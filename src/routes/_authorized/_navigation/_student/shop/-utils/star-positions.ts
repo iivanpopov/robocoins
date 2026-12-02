@@ -1,11 +1,11 @@
 import type { RewardResponse } from '#/api/types/RewardResponse'
 
-export function getStarPositions(rewards: RewardResponse[], seed: number) {
+export const getStarPositions = (rewards: RewardResponse[], seed: number) => {
   const stars: { reward: RewardResponse; x: number; y: number }[] = []
   const minimumDistance = Math.min(30, 60 / Math.sqrt(rewards.length || 1))
   let randomState = seed >>> 0
 
-  function random() {
+  const random = () => {
     randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0
     return randomState / 4294967296
   }

@@ -11,7 +11,7 @@ export interface LeaderboardRowProps {
   isCurrent: boolean
 }
 
-export function LeaderboardRow({ entry, isCurrent }: LeaderboardRowProps) {
+export const LeaderboardRow = ({ entry, isCurrent }: LeaderboardRowProps) => {
   const t = useTranslate()
 
   return (
@@ -21,16 +21,13 @@ export function LeaderboardRow({ entry, isCurrent }: LeaderboardRowProps) {
         {entry.rank > 3 && <span aria-hidden="true">#{entry.rank}</span>}
       </span>
       <UserAvatar name={entry.name} avatar={entry.avatar} />
-      <span className={styles.name}>
-        {entry.name}
-        {isCurrent && <span className={styles.badge}>{t('leaderboard.you')}</span>}
-      </span>
+      <span className={styles.name}>{entry.name}</span>
       <strong
         className={styles.points}
         aria-label={t('leaderboard.points.label', { count: entry.balance })}
       >
         {t('coins.amount', { count: entry.balance })}
-        <span aria-hidden="true" className="i-ph:coin" />
+        <span aria-hidden="true" className="i-ph:coin-bold" />
       </strong>
     </div>
   )

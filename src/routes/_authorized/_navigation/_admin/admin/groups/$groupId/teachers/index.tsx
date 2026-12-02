@@ -15,14 +15,7 @@ import {
 import { parseGroupIdParams } from '../../-utils'
 import { useGroupTeachersPage } from './-hooks'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/groups/$groupId/teachers/',
-)({
-  params: { parse: (params) => parseGroupIdParams(params) },
-  component: GroupTeachersRoute,
-})
-
-function GroupTeachersRoute() {
+const GroupTeachersRoute = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/groups/$groupId/teachers/',
   })
@@ -30,7 +23,14 @@ function GroupTeachersRoute() {
   return <GroupTeachersPage key={params.groupId} />
 }
 
-function GroupTeachersPage() {
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/groups/$groupId/teachers/',
+)({
+  params: { parse: (params) => parseGroupIdParams(params) },
+  component: GroupTeachersRoute,
+})
+
+const GroupTeachersPage = () => {
   const { state, functions, features } = useGroupTeachersPage()
 
   const t = useTranslate()
@@ -45,7 +45,7 @@ function GroupTeachersPage() {
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
           title={t('admin.groups.back-to-group')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.groups.teachers.title')}</PageLayout.Title>
@@ -58,14 +58,14 @@ function GroupTeachersPage() {
       {state.isPending && <Loader grow />}
       {state.isError && state.errorKey && (
         <GroupRequestError
-          messageKey={state.errorKey}
+          message={state.errorKey}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:chalkboard-teacher"
+          icon="i-ph:chalkboard-teacher-bold"
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >
@@ -96,7 +96,7 @@ function GroupTeachersPage() {
             isInvalid={!!features.teachersField.error}
           />
 
-          {state.mutationErrorKey && <GroupRequestError messageKey={state.mutationErrorKey} />}
+          {state.mutationErrorKey && <GroupRequestError message={state.mutationErrorKey} />}
         </GroupForm>
       )}
 

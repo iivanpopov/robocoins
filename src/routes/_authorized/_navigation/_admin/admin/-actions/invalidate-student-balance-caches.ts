@@ -15,11 +15,11 @@ interface InvalidateStudentBalanceCachesOptions {
   cancelRefetch?: boolean
 }
 
-export function invalidateStudentsBalanceCaches(
+export const invalidateStudentsBalanceCaches = (
   queryClient: QueryClient,
   studentIds: number[],
   options: InvalidateStudentBalanceCachesOptions = {},
-) {
+) => {
   const invalidateOptions = {
     throwOnError: options.throwOnError ?? false,
     cancelRefetch: options.cancelRefetch ?? false,
@@ -99,10 +99,10 @@ export function invalidateStudentsBalanceCaches(
   ])
 }
 
-export function invalidateStudentBalanceCaches(
+export const invalidateStudentBalanceCaches = (
   queryClient: QueryClient,
   studentId: number,
   options: InvalidateStudentBalanceCachesOptions = {},
-) {
+) => {
   return invalidateStudentsBalanceCaches(queryClient, [studentId], options)
 }

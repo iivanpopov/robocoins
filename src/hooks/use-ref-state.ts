@@ -11,7 +11,7 @@ export const createRefState = <Value>(
   setState: (value: Value) => void,
 ) => {
   let temp = initialValue
-  function ref(value: Value) {
+  const ref = (value: Value) => {
     if (temp === value) return
     temp = value
     setState(temp)

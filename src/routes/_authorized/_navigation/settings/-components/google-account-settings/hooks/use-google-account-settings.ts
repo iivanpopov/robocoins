@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 import { getGoogleLink, startGoogleOAuth, unlinkGoogleAccount } from '#/lib/google-oauth'
 
-export function useGoogleAccountSettings(userId: number) {
+export const useGoogleAccountSettings = (userId: number) => {
   const [isUnlinkOpen, setIsUnlinkOpen] = useState(false)
   const [showNotice, setShowNotice] = useState(true)
 
@@ -26,23 +26,23 @@ export function useGoogleAccountSettings(userId: number) {
     },
   })
 
-  function handleRetryStatus() {
+  const handleRetryStatus = () => {
     void googleLink.refetch()
   }
 
-  function handleStartLink() {
+  const handleStartLink = () => {
     if (startLinkMutation.isPending) return
     setShowNotice(false)
     startLinkMutation.mutate()
   }
 
-  function handleUnlinkOpenChange(open: boolean) {
+  const handleUnlinkOpenChange = (open: boolean) => {
     if (unlink.isPending) return
     if (open) unlink.reset()
     setIsUnlinkOpen(open)
   }
 
-  function handleUnlink() {
+  const handleUnlink = () => {
     if (!unlink.isPending) unlink.mutate()
   }
 

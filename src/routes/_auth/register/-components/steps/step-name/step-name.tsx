@@ -1,45 +1,109 @@
 import { useTranslate } from '@kanjou/react'
 
-import { HeroButton } from '#/components/ui/hero-button'
-import { HeroInput } from '#/components/ui/hero-input'
-import { Typography } from '#/components/ui/typography'
+import { Button, Field, InputGroup, Loader } from '#/components/ui'
 import { AuthLayout } from '#/routes/_auth/-components'
 
+import { RegisterStepHeader } from '../../register-step-header'
 import { useStepName } from './hooks'
 
-export function StepName() {
-  const { functions, features } = useStepName()
+export const StepName = () => {
+  const { state, functions, features } = useStepName()
 
   const t = useTranslate()
 
   return (
-    <form className="flex flex-1 flex-col" onSubmit={functions.handleSubmit}>
+    <AuthLayout.Form method="post" noValidate onSubmit={functions.handleSubmit}>
       <AuthLayout.Root>
         <AuthLayout.Top>
-          <Typography variant="title">{t('step.name.title')}</Typography>
-          <Typography variant="caption">{t('step.name.description')}</Typography>
-          <HeroInput
-            name="name"
-            aria-label={t('field.name.placeholder')}
-            autoComplete="name"
-            value={features.nameField.value}
-            onChange={(event) => features.nameField.handleChange(event.target.value)}
-            onBlur={features.nameField.handleBlur}
-            aria-invalid={!!features.nameField.error}
-            placeholder={t('field.name.placeholder')}
-            className="mt-4"
-          />
+          <RegisterStepHeader step={1} title={t('step.name.title')} />
+          <Field.Root>
+            <Field.Group>
+              <features.form.AppField name="first">
+                {(field) => {
+                  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
+
+                  return (
+                    <Field.Root data-invalid={isInvalid || undefined}>
+                      <Field.Label htmlFor="given-name">{t('field.first-name.label')}</Field.Label>
+                      <InputGroup.Root size="lg">
+                        <InputGroup.Input
+                          id="given-name"
+                          name={field.name}
+                          autoComplete="given-name"
+                          value={field.state.value}
+                          onChange={(event) => field.handleChange(event.currentTarget.value)}
+                          onBlur={field.handleBlur}
+                          required
+                          aria-invalid={isInvalid}
+                          aria-describedby={
+                            (isInvalid && 'given-name-error name-hint') || 'name-hint'
+                          }
+                        />
+                      </InputGroup.Root>
+                      {isInvalid && (
+                        <Field.Error id="given-name-error" role={undefined}>
+                          <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+                          {t('error.first-name-required')}
+                        </Field.Error>
+                      )}
+                    </Field.Root>
+                  )
+                }}
+              </features.form.AppField>
+              <features.form.AppField name="last">
+                {(field) => {
+                  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
+
+                  return (
+                    <Field.Root data-invalid={isInvalid || undefined}>
+                      <Field.Label htmlFor="family-name">{t('field.last-name.label')}</Field.Label>
+                      <InputGroup.Root size="lg">
+                        <InputGroup.Input
+                          id="family-name"
+                          name={field.name}
+                          autoComplete="family-name"
+                          value={field.state.value}
+                          onChange={(event) => field.handleChange(event.currentTarget.value)}
+                          onBlur={field.handleBlur}
+                          required
+                          aria-invalid={isInvalid}
+                          aria-describedby={
+                            (isInvalid && 'family-name-error name-hint') || 'name-hint'
+                          }
+                        />
+                      </InputGroup.Root>
+                      {isInvalid && (
+                        <Field.Error id="family-name-error" role={undefined}>
+                          <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+                          {t('error.last-name-required')}
+                        </Field.Error>
+                      )}
+                    </Field.Root>
+                  )
+                }}
+              </features.form.AppField>
+            </Field.Group>
+            <Field.Description id="name-hint">{t('step.name.description')}</Field.Description>
+          </Field.Root>
         </AuthLayout.Top>
 
         <AuthLayout.Bottom>
-          <HeroButton type="submit" className="w-full">
-            {t('action.next.title')}
-          </HeroButton>
-          <Typography variant="caption" className="text-center mt-6">
-            {t.rich('caption.has-account', { to: '/login' })}
-          </Typography>
+          <features.form.AppForm>
+            <features.form.ValidationSummary />
+          </features.form.AppForm>
+          <Button
+            size="lg"
+            type="submit"
+            disabled={state.isSubmitting}
+            aria-busy={state.isSubmitting}
+            aria-label={t('action.next.title')}
+          >
+            {state.isSubmitting && <Loader />}
+            {!state.isSubmitting && t('action.next.title')}
+          </Button>
+          <AuthLayout.Footer>{t.rich('caption.has-account', { to: '/login' })}</AuthLayout.Footer>
         </AuthLayout.Bottom>
       </AuthLayout.Root>
-    </form>
+    </AuthLayout.Form>
   )
 }

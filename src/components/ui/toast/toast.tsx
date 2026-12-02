@@ -1,4 +1,5 @@
 import { Toast as ToastPrimitive } from '@base-ui/react/toast'
+import { useTranslate } from '@kanjou/react'
 import type { ReactNode } from 'react'
 
 import { Button } from '#/components/ui/button'
@@ -7,28 +8,30 @@ import styles from './toast.module.css'
 
 const toast = ToastPrimitive.createToastManager()
 
-export function Toast({ ...props }: ToastPrimitive.Root.Props) {
+export const Toast = ({ ...props }: ToastPrimitive.Root.Props) => {
   return <ToastPrimitive.Root className={styles.toast} {...props} />
 }
 
-export function ToastContent({ ...props }: ToastPrimitive.Content.Props) {
+export const ToastContent = ({ ...props }: ToastPrimitive.Content.Props) => {
   return <ToastPrimitive.Content className={styles.content} {...props} />
 }
 
-export function ToastTitle({ ...props }: ToastPrimitive.Title.Props) {
+export const ToastTitle = ({ ...props }: ToastPrimitive.Title.Props) => {
   return <ToastPrimitive.Title className={styles.title} {...props} />
 }
 
-export function ToastDescription({ ...props }: ToastPrimitive.Description.Props) {
+export const ToastDescription = ({ ...props }: ToastPrimitive.Description.Props) => {
   return <ToastPrimitive.Description className={styles.description} {...props} />
 }
 
-export function ToastClose({ children, ...props }: ToastPrimitive.Close.Props) {
+export const ToastClose = ({ children, ...props }: ToastPrimitive.Close.Props) => {
+  const t = useTranslate()
+
   return (
     <ToastPrimitive.Close
-      aria-label="Close toast"
+      aria-label={t('action.close')}
       className={styles.close}
-      render={<Button variant="ghost" size="sm" />}
+      render={<Button variant="ghost" />}
       {...props}
     >
       {children ?? '×'}
@@ -36,7 +39,7 @@ export function ToastClose({ children, ...props }: ToastPrimitive.Close.Props) {
   )
 }
 
-function ToastList() {
+const ToastList = () => {
   const manager = ToastPrimitive.useToastManager()
 
   return manager.toasts.map((toastItem) => (
@@ -52,7 +55,7 @@ function ToastList() {
   ))
 }
 
-export function Toaster({ children }: { children: ReactNode }) {
+export const Toaster = ({ children }: { children: ReactNode }) => {
   return (
     <ToastPrimitive.Provider toastManager={toast}>
       {children}

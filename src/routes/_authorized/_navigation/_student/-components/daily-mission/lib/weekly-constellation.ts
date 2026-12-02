@@ -584,7 +584,7 @@ const CONSTELLATIONS = [
   },
 ] as const satisfies readonly Constellation[]
 
-export function getWeeklyConstellation(date?: string): Constellation {
+export const getWeeklyConstellation = (date?: string): Constellation => {
   const weekOfYear = date ? getISOWeek(date) : 1
   return CONSTELLATIONS[(weekOfYear - 1) % CONSTELLATIONS.length]
 }

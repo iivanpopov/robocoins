@@ -10,20 +10,20 @@ import { useLeaderboardPage } from './-hooks'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute('/_authorized/_navigation/_student/leaderboard/')({
-  component: LeaderboardPage,
-})
+const LEADERBOARD_MAX_RANK = 15
 
-function LeaderboardPage() {
-  const { refs, state, queries, functions } = useLeaderboardPage()
+const LeaderboardPage = () => {
+  const { state, queries, functions } = useLeaderboardPage()
   const t = useTranslate()
-  const entries = state.entries.filter((entry) => entry.rank > 3)
+  const entries = state.entries.filter(
+    (entry) => entry.rank > 3 && entry.rank <= LEADERBOARD_MAX_RANK,
+  )
 
   return (
     <PageLayout.Root variant="comfortable" render={<main />} className={styles.page}>
       <PageLayout.Header align="end" centered>
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('navigation.home')}>
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{t('leaderboard.title')}</PageLayout.Title>
@@ -74,12 +74,10 @@ function LeaderboardPage() {
           {t('leaderboard.error')}
         </InlineError>
       )}
-      {queries.leaderboard.hasNextPage && (
-        <div ref={refs.sentinel} className={styles.sentinel} aria-hidden="true" />
-      )}
-      {queries.leaderboard.isFetchingNextPage && (
-        <Loader grow role="status" aria-label={t('leaderboard.loading')} />
-      )}
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/_navigation/_student/leaderboard/')({
+  component: LeaderboardPage,
+})

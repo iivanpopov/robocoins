@@ -9,7 +9,7 @@ export interface GroupTeacherRowProps {
   className?: string
 }
 
-export function GroupTeacherRow({ userId, name, className }: GroupTeacherRowProps) {
+export const GroupTeacherRow = ({ userId, name, className }: GroupTeacherRowProps) => {
   const t = useTranslate()
 
   const content = (

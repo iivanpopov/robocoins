@@ -23,10 +23,11 @@ import {
 } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
-import { RequestErrorComponent } from '#/routes/-components/request-error-component'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
 import { GroupCard } from '#/routes/_authorized/-components/group-card'
+import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
+import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
 import { cn } from '#/utils/cn'
 
 import { ProfileEditor } from './-components'
@@ -48,46 +49,7 @@ const ProfileSearchSchema = v.object({
   fromGroupId: v.optional(v.pipe(v.number(), v.safeInteger(), v.minValue(1))),
 })
 
-export const Route = createFileRoute('/_authorized/student/$studentId/')({
-  params: {
-    parse: (params) => {
-      const result = v.safeParse(StudentParamsSchema, params)
-      if (!result.success) throw notFound()
-      return result.output
-    },
-  },
-  validateSearch: (search) => {
-    const result = v.safeParse(ProfileSearchSchema, search)
-    return result.success ? result.output : {}
-  },
-  loader: async ({ context, params }) => {
-    const user = context.user
-
-    const student = await context.queryClient
-      .query(
-        getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
-      )
-      .catch((error) => {
-        if (ResponseError.is(error) && error.status === 404) throw notFound()
-        throw error
-      })
-    if (!student) throw notFound()
-    if (user?.role === 'student') return student
-
-    const [groups] = await Promise.all([
-      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
-      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
-    ])
-    const isStudentAccessible = student.group_ids.some((groupId) =>
-      groups.some((group) => group.id === groupId),
-    )
-    if (!isStudentAccessible) throw notFound()
-  },
-  component: StudentProfilePage,
-  errorComponent: RequestErrorComponent,
-})
-
-function StudentProfilePage() {
+const StudentProfilePage = () => {
   const { state, queries, functions } = useStudentProfilePage()
 
   const t = useTranslate()
@@ -100,13 +62,13 @@ function StudentProfilePage() {
       style={{ '--keyboard-inset': `${state.keyboardInset}px` } as CSSProperties}
     >
       {!state.isEditing && (
-        <div aria-hidden="true" className={styles.watermark}>
-          <span className={cn('i-ph:coin', styles['watermark-icon'])} />
+        <div aria-hidden="true" className={styles.sky}>
+          <SpaceBackground className={styles['sky-canvas']} variant="profile" />
         </div>
       )}
       <PageLayout.Header centered>
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         {state.isTeacher && (
           <PageLayout.Actions>
@@ -115,7 +77,7 @@ function StudentProfilePage() {
               onClick={functions.handleEdit}
               className={styles['edit-button']}
             >
-              <span aria-hidden="true" className="i-ph:pencil-simple" />
+              <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
               {t('student.profile.edit')}
             </Button>
           </PageLayout.Actions>
@@ -128,7 +90,7 @@ function StudentProfilePage() {
               title={t('profile.edit.action')}
               aria-label={t('profile.edit.action')}
             >
-              <span aria-hidden="true" className="i-ph:pencil-simple" />
+              <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
             </IconButton>
           </PageLayout.Actions>
         )}
@@ -177,6 +139,7 @@ function StudentProfilePage() {
           )}
           {!state.isEditing && (
             <div className={styles.balance}>
+              <span aria-hidden="true" className={cn('i-ph:coin-bold', styles['balance-icon'])} />
               <p
                 className={styles['balance-amount']}
                 aria-label={`${t('coins.amount', { count: state.profile.balance })} ${t('coins.unit', { count: state.profile.balance })}`}
@@ -252,3 +215,42 @@ function StudentProfilePage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute('/_authorized/student/$studentId/')({
+  params: {
+    parse: (params) => {
+      const result = v.safeParse(StudentParamsSchema, params)
+      if (!result.success) throw notFound({ routeId: '__root__' })
+      return result.output
+    },
+  },
+  validateSearch: (search) => {
+    const result = v.safeParse(ProfileSearchSchema, search)
+    return result.success ? result.output : {}
+  },
+  loader: async ({ context, params }) => {
+    const user = context.user
+
+    const student = await context.queryClient
+      .query(
+        getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
+      )
+      .catch((error) => {
+        if (ResponseError.is(error) && error.status === 404) throw notFound({ data: error })
+        throw error
+      })
+    if (!student) throw notFound()
+    if (user?.role === 'student') return student
+
+    const [groups] = await Promise.all([
+      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
+      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+    ])
+    const isStudentAccessible = student.group_ids.some((groupId) =>
+      groups.some((group) => group.id === groupId),
+    )
+    if (!isStudentAccessible) throw notFound()
+  },
+  notFoundComponent: StudentNotFound,
+  component: StudentProfilePage,
+})

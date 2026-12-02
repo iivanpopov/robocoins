@@ -7,7 +7,11 @@ import { useGetStudentAchievementProgressStudentStudentIdAchievementsGet } from 
 import { Button, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
-import { sortAchievementsForShowcase } from '#/routes/_authorized/-utils'
+import {
+  clampAchievementProgress,
+  findNearestUnearnedAchievement,
+  sortAchievementsForShowcase,
+} from '#/routes/_authorized/-utils'
 import { cn } from '#/utils/cn'
 
 import styles from './achievements-preview.module.css'
@@ -21,7 +25,7 @@ export interface AchievementsPreviewContentProps {
   limit?: number
 }
 
-function Root(props: AchievementsPreviewRootProps) {
+const Root = (props: AchievementsPreviewRootProps) => {
   const elementProps = { ...props }
   delete elementProps.variant
   delete elementProps.render
@@ -36,15 +40,15 @@ function Root(props: AchievementsPreviewRootProps) {
   })
 }
 
-function Header(props: ComponentProps<'div'>) {
+const Header = (props: ComponentProps<'div'>) => {
   return <div {...props} className={cn(styles.heading, props.className)} />
 }
 
-function Title(props: ComponentProps<'h2'>) {
+const Title = (props: ComponentProps<'h2'>) => {
   return <h2 {...props} className={cn(styles.title, props.className)} />
 }
 
-function AllLink() {
+const AllLink = () => {
   const t = useTranslate()
 
   return (
@@ -55,12 +59,12 @@ function AllLink() {
       render={<Link to="/achievements" />}
     >
       {t('achievements.preview.all')}
-      <span aria-hidden="true" className="i-ph:caret-right" />
+      <span aria-hidden="true" className="i-ph:caret-right-bold" />
     </Button>
   )
 }
 
-function Content(props: AchievementsPreviewContentProps & { layout: 'preview' | 'collection' }) {
+const Content = (props: AchievementsPreviewContentProps & { layout: 'preview' | 'collection' }) => {
   const t = useTranslate()
 
   const achievementsQuery = useGetStudentAchievementProgressStudentStudentIdAchievementsGet(
@@ -68,12 +72,16 @@ function Content(props: AchievementsPreviewContentProps & { layout: 'preview' | 
     { query: { retry: false } },
   )
 
-  function handleRetry() {
+  const handleRetry = () => {
     void achievementsQuery.refetch()
   }
 
   const achievements = sortAchievementsForShowcase(achievementsQuery.data?.achievements ?? [])
   const earnedAchievements = achievements.filter((achievement) => achievement.earned)
+  const nextAchievement = findNearestUnearnedAchievement(achievements)
+  const nextProgress = nextAchievement
+    ? clampAchievementProgress(nextAchievement.progress_percent)
+    : 0
   const visibleAchievements =
     props.layout === 'collection' ? achievements : earnedAchievements.slice(0, props.limit)
 
@@ -117,7 +125,7 @@ function Content(props: AchievementsPreviewContentProps & { layout: 'preview' | 
                     size="md"
                   />
                   <span className={styles['badge-name']}>{achievement.name}</span>
-                  <span className="sr-only">
+                  <span className={styles['badge-status']}>
                     {achievement.earned && t('achievements.earned')}
                     {!achievement.earned && t('achievements.locked')}
                   </span>
@@ -126,8 +134,36 @@ function Content(props: AchievementsPreviewContentProps & { layout: 'preview' | 
             </ul>
           )}
 
-          {!earnedAchievements.length && props.layout === 'preview' && (
-            <p className={styles.empty}>{t('achievements.locked')}</p>
+          {!earnedAchievements.length && props.layout === 'preview' && nextAchievement && (
+            <div className={styles.next}>
+              <AchievementArtwork
+                requiredCoins={nextAchievement.required_coins}
+                earned={false}
+                size="md"
+              />
+              <div className={styles['next-body']}>
+                <div className={styles['next-header']}>
+                  <span className={styles['next-name']}>{nextAchievement.name}</span>
+                  <span className={styles['next-percent']}>
+                    {t('achievements.progress', { percent: nextProgress })}
+                  </span>
+                </div>
+                <div
+                  className={styles.track}
+                  role="progressbar"
+                  aria-valuenow={nextProgress}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={t('achievements.progress.label', { percent: nextProgress })}
+                >
+                  <span
+                    className={styles.fill}
+                    data-active={nextProgress > 0 || undefined}
+                    style={{ width: `${nextProgress}%` }}
+                  />
+                </div>
+              </div>
+            </div>
           )}
         </>
       )}
@@ -135,11 +171,11 @@ function Content(props: AchievementsPreviewContentProps & { layout: 'preview' | 
   )
 }
 
-function Preview(props: AchievementsPreviewContentProps) {
+const Preview = (props: AchievementsPreviewContentProps) => {
   return <Content studentId={props.studentId} limit={props.limit} layout="preview" />
 }
 
-function Collection(props: Pick<AchievementsPreviewContentProps, 'studentId'>) {
+const Collection = (props: Pick<AchievementsPreviewContentProps, 'studentId'>) => {
   return <Content studentId={props.studentId} layout="collection" />
 }
 

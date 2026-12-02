@@ -12,13 +12,13 @@ export interface CourseEmptyStateProps {
   className?: string
 }
 
-export function CourseEmptyState({
+export const CourseEmptyState = ({
   icon,
   title,
   description,
   children,
   className,
-}: CourseEmptyStateProps) {
+}: CourseEmptyStateProps) => {
   return (
     <div className={cn(styles.empty, className)}>
       <span aria-hidden="true" className={cn(icon, styles.icon)} />

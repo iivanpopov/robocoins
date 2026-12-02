@@ -2,10 +2,10 @@ import { ResponseError } from '#/api/.kubb/client'
 
 import type { CatalogErrorKey } from '../-types'
 
-export function getRewardRequestErrorKey(
+export const getRewardRequestErrorKey = (
   error: unknown,
   fallbackKey: CatalogErrorKey = 'admin.catalog.error.request',
-): CatalogErrorKey {
+): CatalogErrorKey => {
   if (!ResponseError.is(error)) return fallbackKey
   if (error.status === 401) return 'error.session'
   if (error.status === 403) return 'admin.catalog.error.forbidden'

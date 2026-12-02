@@ -3,10 +3,12 @@ import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import type { CourseErrorKey } from '../../-types'
 import { getCourseErrorKey, summarizeCategories } from '../../-utils'
 
-export function useCourseCategoriesPage() {
-  const coursesQuery = useGetCoursesCourseGet()
+export const useCourseCategoriesPage = () => {
+  const coursesQuery = useGetCoursesCourseGet({
+    query: { throwOnError: true },
+  })
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (coursesQuery.isFetching) return
     void coursesQuery.refetch()
   }

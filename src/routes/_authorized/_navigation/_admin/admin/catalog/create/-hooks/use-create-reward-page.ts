@@ -13,7 +13,7 @@ import {
   toCreateRewardRequest,
 } from '../../-utils'
 
-export function useCreateRewardPage() {
+export const useCreateRewardPage = () => {
   const queryClient = useQueryClient()
 
   const [draft, setDraft] = useState(createEmptyRewardDraft)
@@ -33,12 +33,12 @@ export function useCreateRewardPage() {
 
   const imagePicker = useRewardImagePicker()
 
-  function handleDraftChange(nextDraft: RewardDraft) {
+  const handleDraftChange = (nextDraft: RewardDraft) => {
     setDraft(nextDraft)
     if (createMutation.isError) createMutation.reset()
   }
 
-  function submitReward() {
+  const submitReward = () => {
     if (createMutation.isPending) return
 
     const nextErrors = getRewardDraftErrors(draft)
@@ -47,19 +47,19 @@ export function useCreateRewardPage() {
     createMutation.mutate({ body: toCreateRewardRequest(draft) })
   }
 
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     setIsSubmitted(true)
     submitReward()
   }
 
-  function handleRetry() {
+  const handleRetry = () => {
     if (createMutation.isPending) return
     createMutation.reset()
     submitReward()
   }
 
-  function handleCreateAnother() {
+  const handleCreateAnother = () => {
     createMutation.reset()
     setDraft(createEmptyRewardDraft())
     setIsSubmitted(false)

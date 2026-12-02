@@ -1,9 +1,8 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import * as v from 'valibot'
 
 export interface UseFieldOptions<Value> {
   schema?: v.GenericSchema
-  customValidate?: (value: Value) => string | undefined
   validateOn?: 'change' | 'blur' | 'submit'
   onChange?: (value: Value) => void
   onSubmit?: (value: Value) => void | Promise<void>
@@ -16,170 +15,117 @@ export interface FieldApi<Value> {
   readonly touched: boolean
   readonly isSubmitting: boolean
   handleChange: (value: Value) => void
-  setValue: (value: Value) => void
   handleBlur: () => void
   handleSubmit: () => Promise<void>
-  reset: (value?: Value) => void
   getValue: () => Value
-  clearError: () => void
+  setValue: (value: Value) => void
+  reset: (value?: Value) => void
   setError: (error: string) => void
+  clearError: () => void
 }
 
 interface FieldState<Value> {
   value: Value
+  initialValue: Value
   error: string | undefined
   touched: boolean
   isSubmitting: boolean
 }
 
-export function useField<Value>(
+export const useField = <Value>(
   initialValue: Value,
   options?: UseFieldOptions<Value>,
-): FieldApi<Value> {
-  const optionsRef = useRef(options)
-  optionsRef.current = options
-
+): FieldApi<Value> => {
   const [state, setState] = useState<FieldState<Value>>({
     value: initialValue,
+    initialValue,
     error: undefined,
     touched: false,
     isSubmitting: false,
   })
-
   const stateRef = useRef(state)
-  stateRef.current = state
 
-  const baselineRef = useRef(initialValue)
-  const submittingRef = useRef(false)
+  const validateOn = options?.validateOn ?? 'change'
 
-  const commit = useCallback((next: FieldState<Value>) => {
+  const update = useCallback((next: FieldState<Value>) => {
     stateRef.current = next
     setState(next)
   }, [])
 
-  const validate = useCallback((value: Value): string | undefined => {
-    const currentOptions = optionsRef.current
-    if (currentOptions?.customValidate) return currentOptions.customValidate(value)
-    if (currentOptions?.schema) {
-      const result = v.safeParse(currentOptions.schema, value)
-      if (!result.success) return result.issues[0]?.message
+  const validate = (value: Value) => {
+    if (!options?.schema) return undefined
+    const result = v.safeParse(options.schema, value)
+    if (!result.success) return result.issues[0]?.message
+  }
+
+  const handleChange = (value: Value) => {
+    const current = stateRef.current
+    let error = current.error
+    if (validateOn === 'change') error = validate(value)
+    if (validateOn === 'submit') error = undefined
+    if (!Object.is(current.value, value) || current.error !== error) {
+      update({ ...current, value, error })
     }
-    return undefined
-  }, [])
+    options?.onChange?.(value)
+  }
 
-  const updateValue = useCallback(
-    (value: Value) => {
-      const currentOptions = optionsRef.current
-      const previous = stateRef.current
-      const validateOn = currentOptions?.validateOn ?? 'change'
-      let error: string | undefined
-      if (validateOn === 'change') {
-        error = validate(value)
-      } else if (validateOn === 'submit') {
-        error = undefined
-      } else {
-        error = previous.error
-      }
-      commit({ ...previous, value, error })
-      currentOptions?.onChange?.(value)
-    },
-    [commit, validate],
-  )
+  const handleBlur = () => {
+    const current = stateRef.current
+    const error = validateOn === 'blur' ? validate(current.value) : current.error
+    if (!current.touched || current.error !== error) update({ ...current, touched: true, error })
+  }
 
-  const handleChange = useCallback(
-    (value: Value) => {
-      updateValue(value)
-    },
-    [updateValue],
-  )
+  const handleSubmit = async () => {
+    const current = stateRef.current
+    if (current.isSubmitting) return
 
-  const setValue = useCallback(
-    (value: Value) => {
-      updateValue(value)
-    },
-    [updateValue],
-  )
-
-  const handleBlur = useCallback(() => {
-    const currentOptions = optionsRef.current
-    const previous = stateRef.current
-    const validateOn = currentOptions?.validateOn ?? 'change'
-    const error = validateOn === 'blur' ? validate(previous.value) : previous.error
-    commit({ ...previous, error, touched: true })
-  }, [commit, validate])
-
-  const handleSubmit = useCallback(async () => {
-    if (submittingRef.current) return
-    const currentOptions = optionsRef.current
-    const previous = stateRef.current
-    const error = validate(previous.value)
+    const error = validate(current.value)
     if (error !== undefined) {
-      commit({ ...previous, error, touched: true })
+      update({ ...current, touched: true, error })
       return
     }
-    submittingRef.current = true
-    commit({ ...previous, error: undefined, touched: true, isSubmitting: true })
+
+    update({ ...current, touched: true, error: undefined, isSubmitting: true })
     try {
-      await currentOptions?.onSubmit?.(previous.value)
+      await options?.onSubmit?.(current.value)
     } finally {
-      submittingRef.current = false
-      commit({ ...stateRef.current, isSubmitting: false })
+      update({ ...stateRef.current, isSubmitting: false })
     }
-  }, [commit, validate])
+  }
+
+  const getValue = () => stateRef.current.value
+  const setError = (error: string) => update({ ...stateRef.current, error })
+  const clearError = () => update({ ...stateRef.current, error: undefined })
 
   const reset = useCallback(
-    (value?: Value) => {
-      const nextValue = value === undefined ? baselineRef.current : value
-      baselineRef.current = nextValue
-      commit({
-        value: nextValue,
-        error: undefined,
-        touched: false,
-        isSubmitting: submittingRef.current,
-      })
+    (value = stateRef.current.initialValue) => {
+      const current = stateRef.current
+      if (
+        Object.is(current.value, value) &&
+        Object.is(current.initialValue, value) &&
+        current.error === undefined &&
+        !current.touched
+      )
+        return
+
+      update({ ...current, value, initialValue: value, error: undefined, touched: false })
     },
-    [commit],
+    [update],
   )
 
-  const getValue = useCallback(() => stateRef.current.value, [])
-
-  const clearError = useCallback(() => {
-    commit({ ...stateRef.current, error: undefined })
-  }, [commit])
-
-  const setError = useCallback(
-    (error: string) => {
-      commit({ ...stateRef.current, error })
-    },
-    [commit],
-  )
-
-  return useMemo<FieldApi<Value>>(
-    () => ({
-      get value() {
-        return stateRef.current.value
-      },
-      get error() {
-        return stateRef.current.error
-      },
-      get dirty() {
-        return !Object.is(stateRef.current.value, baselineRef.current)
-      },
-      get touched() {
-        return stateRef.current.touched
-      },
-      get isSubmitting() {
-        return stateRef.current.isSubmitting
-      },
-      handleChange,
-      setValue,
-      handleBlur,
-      handleSubmit,
-      reset,
-      getValue,
-      clearError,
-      setError,
-    }),
-    [handleChange, setValue, handleBlur, handleSubmit, reset, getValue, clearError, setError],
-  )
+  return {
+    value: state.value,
+    error: state.error,
+    dirty: !Object.is(state.value, state.initialValue),
+    touched: state.touched,
+    isSubmitting: state.isSubmitting,
+    handleChange,
+    handleBlur,
+    handleSubmit,
+    getValue,
+    setValue: handleChange,
+    setError,
+    clearError,
+    reset,
+  }
 }

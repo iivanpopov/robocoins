@@ -11,14 +11,7 @@ import { parseTeacherIdParams } from '../-utils'
 
 import styles from './index.module.css'
 
-export const Route = createFileRoute(
-  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/',
-)({
-  params: { parse: (params) => parseTeacherIdParams(params) },
-  component: TeacherProfilePage,
-})
-
-function TeacherProfilePage() {
+const TeacherProfilePage = () => {
   const { state, functions } = useTeacherProfilePage()
 
   const t = useTranslate()
@@ -31,7 +24,7 @@ function TeacherProfilePage() {
           title={t('admin.teachers.profile.back')}
           aria-label={t('admin.teachers.profile.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left" />
+          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{state.name ?? t('role.teacher')}</PageLayout.Title>
@@ -79,7 +72,7 @@ function TeacherProfilePage() {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:pencil-simple" />
+                  <span className="i-ph:pencil-simple-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>
@@ -89,7 +82,7 @@ function TeacherProfilePage() {
                     {t('admin.teachers.profile.rename-description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
               <Link
                 to="/admin/people/teachers/$userId/access"
@@ -97,7 +90,7 @@ function TeacherProfilePage() {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:lock-key" />
+                  <span className="i-ph:lock-key-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>
@@ -107,7 +100,7 @@ function TeacherProfilePage() {
                     {t('admin.teachers.profile.access-description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
               <Link
                 to="/admin/people/teachers/$userId/delete"
@@ -116,7 +109,7 @@ function TeacherProfilePage() {
                 data-tone="error"
               >
                 <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:trash" />
+                  <span className="i-ph:trash-bold" />
                 </span>
                 <span className={styles['action-copy']}>
                   <span className={styles['action-title']}>
@@ -126,7 +119,7 @@ function TeacherProfilePage() {
                     {t('admin.teachers.profile.delete-description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right" />
+                <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
             </div>
           </section>
@@ -136,3 +129,10 @@ function TeacherProfilePage() {
     </PageLayout.Root>
   )
 }
+
+export const Route = createFileRoute(
+  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/',
+)({
+  params: { parse: (params) => parseTeacherIdParams(params) },
+  component: TeacherProfilePage,
+})
