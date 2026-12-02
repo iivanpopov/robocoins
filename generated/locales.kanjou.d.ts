@@ -264,6 +264,8 @@ declare module '@kanjou/react' {
       'daily-mission.answer.error': {}
       'daily-mission.answer.incorrect': {}
       'daily-mission.answer.label': {}
+      'daily-mission.answer.required-choice': {}
+      'daily-mission.answer.required-text': {}
       'daily-mission.answer.retry': {}
       'daily-mission.answer.submit': {}
       'daily-mission.answer.submitting': {}

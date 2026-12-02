@@ -226,7 +226,7 @@ const ShopPage = () => {
               <Button
                 type="button"
                 onClick={functions.handleChangeGoal}
-                disabled={state.isGoalBusy || state.isCurrentGoal}
+                disabled={state.isGoalBusy}
                 aria-busy={state.isGoalSaving}
               >
                 {state.goalAction === 'loading' && t('shop.reward.goal.loading')}

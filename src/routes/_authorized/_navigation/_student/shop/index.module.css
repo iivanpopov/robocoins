@@ -455,14 +455,11 @@
 }
 
 .goal-status {
-  padding: var(--spacing-sm);
   margin-top: 18px;
   font-size: 15px;
-  font-weight: 550;
+  font-weight: 600;
   line-height: 1.45;
-  background: var(--success);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  color: var(--success-text);
 }
 
 .goal-error {

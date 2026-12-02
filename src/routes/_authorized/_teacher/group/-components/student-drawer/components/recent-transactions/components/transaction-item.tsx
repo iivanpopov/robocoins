@@ -124,8 +124,8 @@ export const TransactionItem = (props: TransactionItemProps) => {
         inert={swipe.isDragging || swipe.isConfirming || props.isExiting}
       >
         <span className={styles.amount} data-tone={amountTone}>
-          {isPlus && formatSignedAmount(props.transaction.amount, true)}
-          {!isPlus && formatSignedAmount(-props.transaction.amount, true)}
+          {isPlus && formatSignedAmount(props.transaction.amount)}
+          {!isPlus && formatSignedAmount(-props.transaction.amount)}
         </span>
         <div className={styles.details}>
           <span className={styles.reason}>

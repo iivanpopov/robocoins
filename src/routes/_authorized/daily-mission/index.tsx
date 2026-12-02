@@ -102,6 +102,12 @@ const DailyMissionPage = () => {
                 </fieldset>
               )}
               <div className={styles.feedback} aria-live="polite">
+                {state.isAnswerMissing && (
+                  <p role="alert" className={styles['feedback-error']}>
+                    {state.task.type === 'text' && t('daily-mission.answer.required-text')}
+                    {state.task.type !== 'text' && t('daily-mission.answer.required-choice')}
+                  </p>
+                )}
                 {mutations.answer.data && !mutations.answer.data.correct && (
                   <p>{t('daily-mission.answer.incorrect')}</p>
                 )}
@@ -117,7 +123,7 @@ const DailyMissionPage = () => {
                   {t('daily-mission.answer.retry')}
                 </Button>
               )}
-              <Button type="submit" className={styles.check} disabled={!state.canSubmit}>
+              <Button type="submit" className={styles.check} disabled={state.isSubmitDisabled}>
                 {!mutations.answer.isPending && t('daily-mission.answer.submit')}
                 {mutations.answer.isPending && t('daily-mission.answer.submitting')}
               </Button>

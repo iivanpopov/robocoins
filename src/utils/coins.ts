@@ -4,10 +4,4 @@ const coinFormatter = new Intl.NumberFormat('en-US', {
   signDisplay: 'negative',
 })
 
-export const formatCoinAmount = (amount: number, omitLeadingZero = false) => {
-  const formatted = coinFormatter.format(amount)
-
-  if (omitLeadingZero) return formatted.replace(/^(-?)0\./, '$1.')
-
-  return formatted
-}
+export const formatCoinAmount = (amount: number) => coinFormatter.format(amount)

@@ -183,7 +183,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
           <Button
             variant="contain"
             onClick={props.onSave}
-            disabled={props.isSaving || !props.hasUnsavedChanges}
+            disabled={props.isSaving}
             aria-busy={props.isSaving}
           >
             {props.isSaving && <Loader />}

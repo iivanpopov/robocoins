@@ -6,7 +6,7 @@ import { formatCoinAmount } from '#/utils/coins'
 
 const coins: MessageFunction<'coins', 'string'> = (context, options, operand: any) => {
   const input = defaultFunctions.number!(context, options, operand)
-  const formatted = formatCoinAmount(Number(input!.valueOf!()), true)
+  const formatted = formatCoinAmount(Number(input!.valueOf!()))
   const number = defaultFunctions.number!(context, { maximumFractionDigits: 2 }, Number(formatted))
   const text = defaultFunctions.string!(context, {}, formatted)
 
