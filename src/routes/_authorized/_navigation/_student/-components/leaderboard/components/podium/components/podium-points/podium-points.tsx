@@ -16,8 +16,8 @@ export const PodiumPoints = (props: PodiumPointsProps) => {
       className={styles.points}
       aria-label={t('leaderboard.points.label', { count: props.balance })}
     >
-      <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.coin)} />
       {t('coins.amount', { count: props.balance })}
+      <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.coin)} />
     </strong>
   )
 }

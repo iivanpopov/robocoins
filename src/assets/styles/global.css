@@ -10,7 +10,7 @@
 }
 
 :root {
-  --surface: #fef9f5;
+  --surface: #fff;
   --background: var(--surface);
   --foreground: #010101;
   --brand: #f5d81a;
@@ -28,7 +28,8 @@
   --accent: #0386b6;
   --violet: #6c3be0;
   --muted: color-mix(in srgb, var(--surface), var(--foreground) 6%);
-  --muted-foreground: #545352;
+  --muted-foreground: #666;
+  --meta-foreground: #404040;
   --divider: color-mix(in srgb, var(--surface), var(--foreground) 20%);
   --category-web: var(--error);
   --category-game-dev: var(--violet);
@@ -36,8 +37,7 @@
   --control-sm: 36px;
   --control-md: 44px;
   --control-lg: 56px;
-  --control-border: 3px solid var(--foreground);
-  --accent-border: 2px solid var(--foreground);
+  --border: 3px solid var(--foreground);
   --control-radius: 6px;
   --control-shadow: 3px 4px 0 var(--foreground);
   --focus-outline: 2px solid var(--foreground);

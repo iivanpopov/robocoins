@@ -22,7 +22,6 @@ export const GoalCard = (props: GoalCardProps) => {
     return (
       <article className={styles.card}>
         <div className={styles.content}>
-          <span className={styles.kicker}>{t('profile.goal.kicker')}</span>
           <h2 className={styles.title}>{t('profile.goal.none')}</h2>
           <p className={styles.remaining}>{t('profile.goal.shop')}</p>
           <Button className={styles.action} data-variant="info" onClick={props.onOpenShop}>
@@ -40,13 +39,12 @@ export const GoalCard = (props: GoalCardProps) => {
     <article className={cn(styles.card, props.isCompleted && styles.completed)}>
       <div className={styles.content}>
         <div className={styles.heading}>
-          <span className={styles.kicker}>{t('profile.goal.kicker')}</span>
+          <h2 className={styles.title}>{props.goal.name}</h2>
           <Button className={styles.change} variant="link" onClick={props.onOpenShop}>
             {t('profile.goal.change')}
             <span aria-hidden="true" className="i-ph:caret-right-bold" />
           </Button>
         </div>
-        <h2 className={styles.title}>{props.goal.name}</h2>
         <p className={styles.saved}>
           <strong>
             {t('profile.goal.progress', { saved: props.balance, price: props.goal.price })}
@@ -61,7 +59,11 @@ export const GoalCard = (props: GoalCardProps) => {
           aria-valuemax={100}
           aria-valuenow={Math.round(progress)}
         >
-          <span className={styles.fill} style={{ width: `${progress}%` }} />
+          <span
+            className={styles.fill}
+            data-active={progress > 0 || undefined}
+            style={{ width: `${progress}%` }}
+          />
         </div>
         {!props.isCompleted && (
           <p className={styles.remaining}>

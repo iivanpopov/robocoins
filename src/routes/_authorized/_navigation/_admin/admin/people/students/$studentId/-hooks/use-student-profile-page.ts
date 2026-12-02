@@ -12,9 +12,12 @@ export const useStudentProfilePage = () => {
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/',
   })
 
-  const studentQuery = useGetStudentByIdStudentStudentIdGet({
-    path: { student_id: params.studentId },
-  })
+  const studentQuery = useGetStudentByIdStudentStudentIdGet(
+    {
+      path: { student_id: params.studentId },
+    },
+    { query: { throwOnError: true } },
+  )
   const coursesQuery = useGetCoursesCourseGet()
 
   const handleBack = () => {

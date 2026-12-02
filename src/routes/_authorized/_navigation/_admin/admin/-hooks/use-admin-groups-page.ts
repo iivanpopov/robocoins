@@ -24,7 +24,9 @@ export const useAdminGroupsPage = () => {
   const [teacherFilter, setTeacherFilter] = useState(GROUP_FILTER_ALL)
   const [isFiltersOpen, setIsFiltersOpen] = useState(false)
 
-  const coursesQuery = useGetCoursesCourseGet()
+  const coursesQuery = useGetCoursesCourseGet({
+    query: { throwOnError: true },
+  })
   const usersQuery = useGetUsersUsersGet()
 
   const groupsQueries = useQueries({
@@ -160,6 +162,9 @@ export const useAdminGroupsPage = () => {
   if (isUsersError) errorKey = getAdminGroupsErrorKey(usersQuery.error, 'groups.error.load')
   const groupsQueryError = groupsQueries.find((groupsQuery) => groupsQuery.isError)?.error
   if (isGroupsError) errorKey = getAdminGroupsErrorKey(groupsQueryError, 'groups.error.load')
+
+  if (groupsQueries.length && groupsQueries.every((query) => query.isLoadingError))
+    throw groupsQueries[0].error
 
   return {
     state: {

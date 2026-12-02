@@ -4,7 +4,9 @@ import type { CourseErrorKey } from '../../-types'
 import { getCourseErrorKey, summarizeCategories } from '../../-utils'
 
 export const useCourseCategoriesPage = () => {
-  const coursesQuery = useGetCoursesCourseGet()
+  const coursesQuery = useGetCoursesCourseGet({
+    query: { throwOnError: true },
+  })
 
   const handleRetry = () => {
     if (coursesQuery.isFetching) return

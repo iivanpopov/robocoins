@@ -103,7 +103,7 @@ export const useMapAnimation = (starsRef: React.RefObject<Star[]>) => {
           -size.width / 2 + 16,
           Math.min(x - measurement.width / 2, size.width / 2 - 16 - measurement.width),
         )
-        for (const translate of [-visualSize / 2 - 14, visualSize / 2 + 14 + measurement.height]) {
+        for (const translate of [-visualSize / 2 - 22, visualSize / 2 + 22 + measurement.height]) {
           const bottom = y + translate
           labels.push({
             element: label,
@@ -115,7 +115,7 @@ export const useMapAnimation = (starsRef: React.RefObject<Star[]>) => {
             bottom,
             translate,
             translateX: left - x,
-            opacity: 0.45 + 0.55 * Math.exp(-((relativeDistance / 30) ** 2)),
+            opacity: 0.78 + 0.22 * Math.exp(-((relativeDistance / 30) ** 2)),
             x,
             y,
           })

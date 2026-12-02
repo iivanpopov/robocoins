@@ -1,0 +1,11 @@
+.theory {
+  color: var(--info);
+}
+
+.practice {
+  color: var(--violet);
+}
+
+.additional {
+  color: var(--brand);
+}

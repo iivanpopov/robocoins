@@ -68,7 +68,7 @@
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
   background: var(--surface);
-  border: var(--accent-border);
+  border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
 }
@@ -149,6 +149,10 @@
   background: var(--brand);
   border-radius: inherit;
   transition: width 0.2s ease;
+}
+
+.progress-fill[data-active] {
+  min-width: 0.5rem;
 }
 
 .caption {

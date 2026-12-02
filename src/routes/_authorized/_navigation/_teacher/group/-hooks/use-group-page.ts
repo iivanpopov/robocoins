@@ -15,8 +15,12 @@ export const useGroupPage = () => {
   const [selectedTheme, setSelectedTheme] = useState<CourseCategoryFilter>(ALL_COURSE_CATEGORIES)
   const now = useCurrentTime(loaderData.now)
 
-  const coursesQuery = useGetCoursesCourseGet()
-  const teacherGroupsQuery = useGetTeacherGroupsTeacherGroupsGet()
+  const coursesQuery = useGetCoursesCourseGet({
+    query: { throwOnError: true },
+  })
+  const teacherGroupsQuery = useGetTeacherGroupsTeacherGroupsGet({
+    query: { throwOnError: true },
+  })
 
   const handleThemeSelect = (theme: CourseCategoryFilter) => {
     setSelectedTheme(theme)

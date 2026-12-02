@@ -20,9 +20,12 @@ export const useStudentDeletePage = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [isDeletedLocally, setIsDeletedLocally] = useState(false)
 
-  const studentQuery = useGetStudentByIdStudentStudentIdGet({
-    path: { student_id: studentId },
-  })
+  const studentQuery = useGetStudentByIdStudentStudentIdGet(
+    {
+      path: { student_id: studentId },
+    },
+    { query: { throwOnError: true } },
+  )
 
   const confirmationField = useField('', {
     schema: v.pipe(

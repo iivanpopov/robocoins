@@ -4,7 +4,9 @@ import { sortAchievementsByThreshold } from '#/routes/_authorized/-utils'
 import { getAchievementRequestErrorKey } from '../-utils'
 
 export const useAdminAchievementsPage = () => {
-  const achievementsQuery = useGetAchievementsAchievementsGet({ query: { retry: false } })
+  const achievementsQuery = useGetAchievementsAchievementsGet({
+    query: { throwOnError: true, retry: false },
+  })
 
   const handleRetry = () => {
     void achievementsQuery.refetch()

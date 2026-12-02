@@ -16,7 +16,9 @@ export const useStudentsPage = () => {
   const [selectedCourseId, setSelectedCourseId] = useState<number | null>(null)
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null)
 
-  const studentsQuery = useGetAllStudentsStudentGet()
+  const studentsQuery = useGetAllStudentsStudentGet({
+    query: { throwOnError: true },
+  })
   const coursesQuery = useGetCoursesCourseGet()
 
   const handleSearchChange = (value: string) => {

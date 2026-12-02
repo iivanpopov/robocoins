@@ -37,9 +37,12 @@ export const useStudentEditPage = () => {
 
   const queryClient = useQueryClient()
 
-  const studentQuery = useGetStudentByIdStudentStudentIdGet({
-    path: { student_id: studentId },
-  })
+  const studentQuery = useGetStudentByIdStudentStudentIdGet(
+    {
+      path: { student_id: studentId },
+    },
+    { query: { throwOnError: true } },
+  )
 
   const credentialsQuery = useShowStudentCredentialsStudentStudentIdCredentialsGet(
     {

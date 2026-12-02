@@ -3,7 +3,6 @@ import { createFileRoute, redirect, Outlet } from '@tanstack/react-router'
 import messages from 'virtual:kanjou/uk/auth'
 
 import { querySession } from '#/routes/-actions/get-session'
-import { RequestErrorComponent } from '#/routes/-components/request-error-component'
 import { getHomePath } from '#/routes/-utils'
 import { validateGoogleLoginSearch } from '#/routes/-utils/google-oauth-notice'
 
@@ -29,6 +28,5 @@ export const Route = createFileRoute('/_auth')({
 
     throw redirect({ to: getHomePath(user.role) })
   },
-  errorComponent: RequestErrorComponent,
   component: RouteComponent,
 })

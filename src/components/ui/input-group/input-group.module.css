@@ -8,7 +8,7 @@
   min-width: 0;
   height: var(--control-size);
   background: var(--surface);
-  border: var(--control-border);
+  border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
 
@@ -174,7 +174,7 @@
 }
 
 .textarea:not(:where(.group *)) {
-  border: var(--control-border);
+  border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
 

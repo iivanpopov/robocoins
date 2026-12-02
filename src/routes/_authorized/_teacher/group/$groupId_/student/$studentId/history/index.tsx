@@ -16,11 +16,11 @@ import {
   IconButton,
   Loader,
 } from '#/components/ui'
-import { RequestErrorComponent } from '#/routes/-components/request-error-component'
 import {
   getRewardHistoryQueryOptions,
   RewardHistory,
 } from '#/routes/_authorized/-components/reward-history'
+import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
 
 import { useStudentHistoryPage } from './-hooks'
 
@@ -99,13 +99,14 @@ export const Route = createFileRoute(
   params: {
     parse: (params) => {
       const result = v.safeParse(HistoryParamsSchema, params)
-      if (!result.success) throw notFound()
+      if (!result.success) throw notFound({ routeId: '__root__' })
       return result.output
     },
   },
   loader: async ({ context, params }) => {
     const groups = await context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions())
-    if (!groups.some((group) => group.id === params.groupId)) throw notFound()
+    if (!groups.some((group) => group.id === params.groupId))
+      throw notFound({ routeId: '__root__' })
 
     const group = await context.queryClient.query(
       getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: params.groupId } }),
@@ -118,6 +119,6 @@ export const Route = createFileRoute(
       .catch(() => undefined)
     return student
   },
+  notFoundComponent: StudentNotFound,
   component: StudentHistoryPage,
-  errorComponent: RequestErrorComponent,
 })

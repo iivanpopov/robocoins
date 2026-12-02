@@ -4,7 +4,7 @@
   align-items: flex-start;
   padding: var(--spacing-lg);
   background: var(--error);
-  border: var(--accent-border);
+  border: var(--border);
   border-radius: var(--control-radius);
 }
 
@@ -57,7 +57,7 @@
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
   background: var(--surface);
-  border: var(--accent-border);
+  border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
 }

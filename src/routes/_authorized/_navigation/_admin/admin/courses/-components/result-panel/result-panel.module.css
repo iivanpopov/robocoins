@@ -4,7 +4,7 @@
   gap: var(--spacing-sm);
   padding: var(--spacing-lg);
   background: var(--surface);
-  border: var(--accent-border);
+  border: var(--border);
   border-radius: var(--control-radius);
 }
 
@@ -38,7 +38,7 @@
   flex-direction: column;
   gap: var(--spacing-sm);
   padding-top: var(--spacing-sm);
-  border-top: var(--accent-border);
+  border-top: var(--border);
 }
 
 .detail {

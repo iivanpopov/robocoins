@@ -24,9 +24,12 @@ export const useStudentGroupsPage = () => {
   const [isRemoveDialogOpen, setIsRemoveDialogOpen] = useState(false)
   const [isTransferDialogOpen, setIsTransferDialogOpen] = useState(false)
 
-  const studentQuery = useGetStudentByIdStudentStudentIdGet({
-    path: { student_id: studentId },
-  })
+  const studentQuery = useGetStudentByIdStudentStudentIdGet(
+    {
+      path: { student_id: studentId },
+    },
+    { query: { throwOnError: true } },
+  )
   const coursesQuery = useGetCoursesCourseGet()
   const membership = useMembershipOperations()
 

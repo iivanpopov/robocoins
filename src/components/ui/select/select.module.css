@@ -17,7 +17,7 @@
   cursor: pointer;
   outline: none;
   background: var(--surface);
-  border: var(--control-border);
+  border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
 
@@ -81,7 +81,7 @@
   overflow-y: auto;
   outline: none;
   background: var(--surface);
-  border: var(--accent-border);
+  border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
   transform-origin: var(--transform-origin);

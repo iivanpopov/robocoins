@@ -10,10 +10,14 @@ import { useLeaderboardPage } from './-hooks'
 
 import styles from './index.module.css'
 
+const LEADERBOARD_MAX_RANK = 15
+
 const LeaderboardPage = () => {
-  const { refs, state, queries, functions } = useLeaderboardPage()
+  const { state, queries, functions } = useLeaderboardPage()
   const t = useTranslate()
-  const entries = state.entries.filter((entry) => entry.rank > 3)
+  const entries = state.entries.filter(
+    (entry) => entry.rank > 3 && entry.rank <= LEADERBOARD_MAX_RANK,
+  )
 
   return (
     <PageLayout.Root variant="comfortable" render={<main />} className={styles.page}>
@@ -69,12 +73,6 @@ const LeaderboardPage = () => {
         <InlineError onRetry={functions.handleRetry} isRetrying={queries.leaderboard.isFetching}>
           {t('leaderboard.error')}
         </InlineError>
-      )}
-      {queries.leaderboard.hasNextPage && (
-        <div ref={refs.sentinel} className={styles.sentinel} aria-hidden="true" />
-      )}
-      {queries.leaderboard.isFetchingNextPage && (
-        <Loader grow role="status" aria-label={t('leaderboard.loading')} />
       )}
     </PageLayout.Root>
   )

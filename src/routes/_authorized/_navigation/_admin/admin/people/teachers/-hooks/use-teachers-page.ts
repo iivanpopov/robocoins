@@ -11,7 +11,9 @@ export const useTeachersPage = () => {
 
   const [searchQuery, setSearchQuery] = useState('')
 
-  const usersQuery = useGetUsersUsersGet()
+  const usersQuery = useGetUsersUsersGet({
+    query: { throwOnError: true },
+  })
 
   const handleSearchChange = (query: string) => {
     setSearchQuery(query)

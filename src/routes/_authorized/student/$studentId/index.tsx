@@ -23,10 +23,11 @@ import {
 } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
-import { RequestErrorComponent } from '#/routes/-components/request-error-component'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
 import { GroupCard } from '#/routes/_authorized/-components/group-card'
+import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
+import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
 import { cn } from '#/utils/cn'
 
 import { ProfileEditor } from './-components'
@@ -61,8 +62,8 @@ const StudentProfilePage = () => {
       style={{ '--keyboard-inset': `${state.keyboardInset}px` } as CSSProperties}
     >
       {!state.isEditing && (
-        <div aria-hidden="true" className={styles.watermark}>
-          <span className={cn('i-ph:coin-bold', styles['watermark-icon'])} />
+        <div aria-hidden="true" className={styles.sky}>
+          <SpaceBackground className={styles['sky-canvas']} variant="profile" />
         </div>
       )}
       <PageLayout.Header centered>
@@ -138,6 +139,7 @@ const StudentProfilePage = () => {
           )}
           {!state.isEditing && (
             <div className={styles.balance}>
+              <span aria-hidden="true" className={cn('i-ph:coin-bold', styles['balance-icon'])} />
               <p
                 className={styles['balance-amount']}
                 aria-label={`${t('coins.amount', { count: state.profile.balance })} ${t('coins.unit', { count: state.profile.balance })}`}
@@ -218,7 +220,7 @@ export const Route = createFileRoute('/_authorized/student/$studentId/')({
   params: {
     parse: (params) => {
       const result = v.safeParse(StudentParamsSchema, params)
-      if (!result.success) throw notFound()
+      if (!result.success) throw notFound({ routeId: '__root__' })
       return result.output
     },
   },
@@ -234,7 +236,7 @@ export const Route = createFileRoute('/_authorized/student/$studentId/')({
         getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
       )
       .catch((error) => {
-        if (ResponseError.is(error) && error.status === 404) throw notFound()
+        if (ResponseError.is(error) && error.status === 404) throw notFound({ data: error })
         throw error
       })
     if (!student) throw notFound()
@@ -249,6 +251,6 @@ export const Route = createFileRoute('/_authorized/student/$studentId/')({
     )
     if (!isStudentAccessible) throw notFound()
   },
+  notFoundComponent: StudentNotFound,
   component: StudentProfilePage,
-  errorComponent: RequestErrorComponent,
 })

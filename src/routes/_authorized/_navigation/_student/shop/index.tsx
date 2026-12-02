@@ -11,7 +11,7 @@ import { SpaceBackground } from '#/routes/_authorized/-components/space-backgrou
 import { cn } from '#/utils/cn'
 
 import { getStudentRewardCategoriesQueryOptions } from '../-utils'
-import { RewardArtwork, RewardSymbol, ShopErrorComponent } from './-components'
+import { RewardArtwork, RewardSymbol } from './-components'
 import { useShopPage } from './-hooks'
 
 import styles from './index.module.css'
@@ -27,7 +27,10 @@ const ShopPage = () => {
   return (
     <main className={styles.shop} data-galaxy="" ref={refs.map}>
       <header
-        className={cn(styles['shop-header'], !state.isRewardActive && styles['shop-header-solid'])}
+        className={cn(
+          styles['shop-header'],
+          !state.isRewardActive && state.isListView && styles['shop-header-solid'],
+        )}
       >
         {!state.isRewardActive && (
           <div className={styles['view-switch']} role="group" aria-label={t('shop.view.label')}>
@@ -262,5 +265,4 @@ export const Route = createFileRoute('/_authorized/_navigation/_student/shop/')(
     }
   },
   component: ShopPage,
-  errorComponent: ShopErrorComponent,
 })

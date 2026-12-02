@@ -9,7 +9,6 @@ import { PageLayout } from '#/routes/-components/page-layout'
 import { getHomePath } from '#/routes/-utils'
 import { cn } from '#/utils/cn'
 
-import { AnswerPortal } from './-components'
 import { useDailyMissionPage } from './-hooks'
 
 import styles from './index.module.css'
@@ -41,16 +40,6 @@ const DailyMissionPage = () => {
           {state.isCompleted && (
             <section className={styles.success} aria-labelledby="mission-completed">
               <h2 id="mission-completed">{t('daily-mission.completed')}!</h2>
-              <p className={styles.reward}>
-                {state.reward !== undefined && (
-                  <>
-                    {t('daily-mission.reward.amount', { count: state.reward })}{' '}
-                    <span className="i-ph:coin-bold" aria-hidden="true" />
-                    <span className={styles.unit}>{t('coins.unit', { count: state.reward })}</span>
-                  </>
-                )}
-              </p>
-              <p>{t('daily-mission.tomorrow')}</p>
               <Button onClick={functions.handleHome}>{t('navigation.home')}</Button>
             </section>
           )}
@@ -91,12 +80,11 @@ const DailyMissionPage = () => {
                   aria-labelledby="mission-question"
                   disabled={mutations.answer.isPending}
                 >
-                  {state.options.map((option, i) => (
+                  {state.options.map((option) => (
                     <label
                       key={option}
                       className={cn(styles.option, state.answer === option && styles.selected)}
                     >
-                      {state.answer === option && <AnswerPortal index={i} />}
                       <input
                         type="radio"
                         name="answer"

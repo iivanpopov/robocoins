@@ -56,7 +56,10 @@ const AchievementsPage = () => {
           <ul className={styles.grid}>
             {state.achievements.map((achievement) => (
               <li key={achievement.id}>
-                <AchievementShowcaseItem achievement={achievement} />
+                <AchievementShowcaseItem
+                  achievement={achievement}
+                  earnedCoins={state.earnedCoins}
+                />
               </li>
             ))}
           </ul>

@@ -12,7 +12,6 @@ import 'virtual:uno.css'
 import { useAnimationsDisabled } from '#/hooks/use-motion-preference'
 import { translationComponents, translationFunctions } from '#/lib/translations'
 import { NotFoundComponent } from '#/routes/-components/not-found-component'
-import { RequestErrorComponent } from '#/routes/-components/request-error-component'
 import { animationsDisabled } from '#/utils/motion'
 
 import styles from './__root.module.css'
@@ -53,7 +52,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     animationsDisabled: animationsDisabled(),
   }),
   shellComponent: RootShell,
-  errorComponent: RequestErrorComponent,
   notFoundComponent: NotFoundComponent,
   component: RootComponent,
 })

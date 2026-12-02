@@ -19,7 +19,7 @@ export const useRewardDetailPage = () => {
 
   const rewardQuery = useGetShopRewardShopRewardIdGet(
     { path: { reward_id: params.rewardId } },
-    { query: { retry: false } },
+    { query: { throwOnError: true, retry: false } },
   )
 
   const handleHideOpenChange = (isOpen: boolean) => {
