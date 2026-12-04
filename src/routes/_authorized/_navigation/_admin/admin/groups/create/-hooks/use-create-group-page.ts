@@ -1,12 +1,10 @@
-import { useSelector } from '@tanstack/react-form'
 import { useQueryClient } from '@tanstack/react-query'
-import type { SyntheticEvent } from 'react'
 import { useState } from 'react'
 
 import { useCreateGroupGroupCreatePost } from '#/api/hooks/useCreateGroupGroupCreatePost'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import type { GroupCreateRequest, GroupResponse } from '#/api/types'
-import { useAppForm } from '#/lib/form'
+import { useForm } from '#/hooks'
 
 import { useTeacherOptions } from '../../-hooks'
 import type { GroupErrorKey } from '../../-lib'
@@ -29,34 +27,28 @@ export const useCreateGroupPage = () => {
     },
   })
 
-  const defaultValues: { name: string; courseId: string; teacherIds: number[] } = {
+  const initialValues: { name: string; courseId: string; teacherIds: number[] } = {
     name: '',
     courseId: '',
     teacherIds: [],
   }
-  const form = useAppForm({
-    defaultValues,
-    validators: { onChange: CreateGroupStateSchema },
-    listeners: { onChange: () => createGroupMutation.reset() },
-    onSubmit: (submission) => {
-      if (createGroupMutation.isPending || createdGroup) return
-      const value = submission.value
-      const body: GroupCreateRequest = {
-        name: value.name.trim(),
-        course_id: Number(value.courseId),
-      }
-      if (value.teacherIds.length) body.teacher_ids = value.teacherIds
-      createGroupMutation.mutate({ body })
-    },
+  const form = useForm({
+    initialValues,
+    schema: CreateGroupStateSchema,
+    shouldValidateOnChange: true,
   })
 
-  const isFormSubmitting = useSelector(form.store, (formState) => formState.isSubmitting)
+  const isFormSubmitting = form.isSubmitting
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit((value) => {
     if (createGroupMutation.isPending || createdGroup) return
-    void form.handleSubmit()
-  }
+    const body: GroupCreateRequest = {
+      name: value.name.trim(),
+      course_id: Number(value.courseId),
+    }
+    if (value.teacherIds.length) body.teacher_ids = value.teacherIds
+    createGroupMutation.mutate({ body })
+  })
 
   const handleCreateAnother = () => {
     if (createGroupMutation.isPending) return

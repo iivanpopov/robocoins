@@ -24,7 +24,7 @@ export default {
   'daily-mission.day.unlit': ', зірку ще не запалено',
   'daily-mission.error': 'Не вдалося завантажити місію',
   'daily-mission.loading': 'Завантажуємо місію…',
-  'daily-mission.reward.amount': '+{$count :coins}',
+  'daily-mission.reward.amount': '+{$count :number}',
   'daily-mission.stars.hint': 'Натисни на зірки, щоб відкрити місію дня',
   'daily-mission.start': 'Вирушити',
   'daily-mission.start.label': 'Вирушити до місії дня',
@@ -48,7 +48,7 @@ export default {
   'leaderboard.description': 'Головні колекціонери робокоїнів за весь час',
   'leaderboard.empty': 'Цього тижня рейтинг ще порожній. Попереду нові досягнення!',
   'leaderboard.error': 'Не вдалося завантажити рейтинг.',
-  'leaderboard.gap': 'Ще {$count :coins} до наступної позиції',
+  'leaderboard.gap': 'Ще {$count :number} до наступної позиції',
   'leaderboard.loading': 'Завантажуємо рейтинг',
   'leaderboard.own.near': 'Однаковий результат із наступним місцем',
   'leaderboard.own.place': 'у списку',
@@ -57,11 +57,11 @@ export default {
   'leaderboard.own.rank.inventor': 'Винахідник',
   'leaderboard.own.rank.legend': 'Легенда',
   'leaderboard.own.rank.max': 'Найвищий ранг досягнуто!',
-  'leaderboard.own.rank.next': 'Ще {$count :coins} {#coin/} до рангу «{$next}»',
+  'leaderboard.own.rank.next': 'Ще {$count :number} {#coin/} до рангу «{$next}»',
   'leaderboard.own.rank.novice': 'Новачок',
   'leaderboard.own.treasure': 'Твій скарб',
   'leaderboard.own.points': `
-    .input {$count :coins}
+    .input {$count :number}
     .match $count
     one {{У тебе {$count} {#coin/} робокоїн}}
     few {{У тебе {$count} {#coin/} робокоїни}}
@@ -70,7 +70,7 @@ export default {
   'leaderboard.place': 'Твоє місце',
   'leaderboard.podium': 'Трійка лідерів',
   'leaderboard.points.label': `
-    .input {$count :coins}
+    .input {$count :number}
     .match $count
     one {{Зароблено за тиждень: {$count} робокоїн}}
     few {{Зароблено за тиждень: {$count} робокоїни}}
@@ -124,9 +124,9 @@ export default {
   'profile.goal.completed': 'Достатньо робокоїнів!',
   'profile.goal.loading': 'Завантажуємо ціль',
   'profile.goal.none': 'Ціль не обрана',
-  'profile.goal.progress': '{$saved :coins} / {$price :coins}',
+  'profile.goal.progress': '{$saved :number} / {$price :number}',
   'profile.goal.remaining': `
-    .input {$count :coins}
+    .input {$count :number}
     .match $count
     one {{Залишився {$count} робокоїн!}}
     few {{Залишилося {$count} робокоїни!}}
@@ -158,7 +158,7 @@ export default {
   'profile.rules.reward': 'За що нараховують',
   'profile.rules.title': 'Як працюють робокоїни',
   'shop.balance': `
-    .input {$count :coins}
+    .input {$count :number}
     .match $count
     one {{Баланс: {$count} робокоїн}}
     few {{Баланс: {$count} робокоїни}}
