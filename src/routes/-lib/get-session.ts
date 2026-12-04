@@ -4,9 +4,11 @@ import { ResponseError } from '#/api/.kubb/client'
 import { ValidationError } from '#/api/.kubb/standardSchema'
 import { getCurrentUserAuthMeGet } from '#/api/clients/getCurrentUserAuthMeGet'
 
+export const SESSION_QUERY_KEY = ['session'] as const
+
 export const querySession = (queryClient: QueryClient) => {
   return queryClient.query({
-    queryKey: ['session'],
+    queryKey: SESSION_QUERY_KEY,
     queryFn: getSession,
     retry: false,
   })

@@ -177,6 +177,7 @@ declare module '@kanjou/react' {
       'role.teacher': {}
       'settings.password': {}
       'settings.section.account': {}
+      'status.loading-app': {}
       'status.loading': {}
       'step.avatar.title': {}
       'step.success.profile': {}

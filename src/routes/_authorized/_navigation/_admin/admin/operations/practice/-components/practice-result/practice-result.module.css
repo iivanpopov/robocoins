@@ -106,6 +106,6 @@
   padding: var(--spacing-sm);
   font-size: 0.8125rem;
   color: var(--error-text);
-  background: color-mix(in srgb, var(--error) 10%, var(--surface));
+  background: color-mix(in srgb, var(--error) 10%, var(--background));
   border-radius: var(--rounded-md);
 }

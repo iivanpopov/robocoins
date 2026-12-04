@@ -10,8 +10,8 @@ import { getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions } from '#/api/hoo
 import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
 import type { GroupPracticeAwardResponse } from '#/api/types'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-actions'
 import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-hooks'
+import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 import {
   getApiErrorKind,
   isUnknownResultError,

@@ -13,8 +13,8 @@ import {
   type BalanceChangeTypeKey,
 } from '#/api/types'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-actions'
 import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-hooks'
+import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 import {
   getApiErrorKind,
   runWithTimeout,

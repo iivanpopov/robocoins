@@ -7,7 +7,7 @@
   flex-direction: column;
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
-  background: var(--surface);
+  background: var(--background);
   border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
@@ -45,7 +45,7 @@
   font-size: 0.9375rem;
   color: var(--foreground);
   resize: vertical;
-  background: var(--surface);
+  background: var(--background);
 }
 
 .validation {

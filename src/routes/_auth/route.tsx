@@ -2,7 +2,7 @@ import { TranslateProvider } from '@kanjou/react'
 import { createFileRoute, redirect, Outlet } from '@tanstack/react-router'
 import messages from 'virtual:kanjou/uk/auth'
 
-import { querySession } from '#/routes/-actions/get-session'
+import { querySession } from '#/routes/-lib'
 import { getHomePath } from '#/routes/-utils'
 import { validateGoogleLoginSearch } from '#/routes/-utils/google-oauth-notice'
 

@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: flex-start;
   padding-left: var(--spacing-lg);
-  color: oklch(from var(--surface) l c h / 60%);
+  color: oklch(from var(--background) l c h / 60%);
   background: var(--error);
   border-radius: var(--rounded-md);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -26,7 +26,7 @@
 }
 
 .root[data-ready] .confirmation {
-  color: var(--surface);
+  color: var(--background);
 }
 
 .confirm-indicator {
@@ -40,7 +40,7 @@
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--surface);
+  color: var(--background);
   text-align: center;
   cursor: pointer;
   background: transparent;
@@ -50,7 +50,7 @@
 .root[data-confirming] .confirmation {
   justify-content: center;
   padding-inline: var(--spacing-xs);
-  color: var(--surface);
+  color: var(--background);
 }
 
 .root[data-confirming] .confirm-indicator {
@@ -96,7 +96,7 @@
   font-weight: 700;
   color: var(--error-text);
   cursor: pointer;
-  background: var(--surface);
+  background: var(--background);
   border: 0;
   border-radius: var(--rounded-sm);
 

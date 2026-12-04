@@ -5,7 +5,7 @@ import { useAssignGroupStudentGroupIdGroupIdStudentPut } from '#/api/hooks/useAs
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete } from '#/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
 
-import { invalidateMembershipCaches } from '../-actions'
+import { invalidateMembershipCaches } from '../-lib'
 import type {
   MembershipAdditionStatus,
   MembershipOperationInput,

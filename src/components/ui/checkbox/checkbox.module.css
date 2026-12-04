@@ -8,7 +8,7 @@
   padding: 0;
   color: var(--brand-foreground);
   cursor: pointer;
-  background: var(--surface);
+  background: var(--background);
   border: var(--border);
   border-radius: calc(var(--control-radius) - 1px);
   box-shadow: 2px 2px 0 var(--foreground);

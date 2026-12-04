@@ -6,6 +6,7 @@ import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
+import { StartupGame, createStartupGame } from '#/components/loading-block-game'
 import { createQueryClient, isExpectedRequestError } from '#/lib/query'
 import { ErrorComponent } from '#/routes/-components/error-component'
 import { NotFoundComponent } from '#/routes/-components/not-found-component'
@@ -32,16 +33,11 @@ const router = createRouter({
   defaultPendingComponent: PendingComponent,
   defaultOnCatch: (error) => {
     if (isExpectedRequestError(error)) return
-
-    if (import.meta.env.DEV) {
-      console.error(
-        '[router]',
-        error instanceof Error ? (error.stack ?? error.message) : String(error),
-      )
-    }
     captureException(error)
   },
 })
+
+const startupGame = createStartupGame(queryClient, router)
 
 declare module '@tanstack/react-router' {
   interface Register {
@@ -52,7 +48,9 @@ declare module '@tanstack/react-router' {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
+      <StartupGame startup={startupGame}>
+        <RouterProvider router={router} />
+      </StartupGame>
     </QueryClientProvider>
   </StrictMode>,
 )

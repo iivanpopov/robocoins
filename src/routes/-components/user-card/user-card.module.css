@@ -10,7 +10,7 @@
   font: inherit;
   color: var(--foreground);
   text-align: left;
-  background: var(--surface);
+  background: var(--background);
   border: none;
   border-radius: var(--rounded-md);
   transition: background-color 0.15s ease;
@@ -35,7 +35,7 @@
 }
 
 .root[data-selected='true'] {
-  background: color-mix(in srgb, var(--brand) 8%, var(--surface));
+  background: color-mix(in srgb, var(--brand) 8%, var(--background));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 32%, transparent);
 }
 

@@ -20,8 +20,8 @@ import {
 } from '#/api/types'
 import { toast } from '#/components/ui'
 import { compareTransactionsByNewest } from '#/routes/-utils'
-import { invalidateStudentBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-actions'
 import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-hooks'
+import { invalidateStudentBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 import {
   isUnknownResultError,
   runWithTimeout,

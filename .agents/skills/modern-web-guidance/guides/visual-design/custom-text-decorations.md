@@ -248,7 +248,7 @@ Use an opaque layer when the element's background is a known flat color. Paint t
   border: var(--ring-width, max(2px, 0.12em)) solid transparent; /* Example width */
   /* Fallback: an opaque surface layer hides the gradient inside the border. */
   background:
-    linear-gradient(var(--surface, canvas) 0 100%) padding-box,
+    linear-gradient(var(--background, canvas) 0 100%) padding-box,
     linear-gradient(135deg, var(--ring-start, #2563eb), var(--ring-end, #db2777)) border-box;
 }
 

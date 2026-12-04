@@ -97,7 +97,7 @@
   overflow: hidden;
   font-size: 1.75rem;
   color: var(--muted-foreground);
-  background: var(--surface);
+  background: var(--background);
   border-radius: var(--rounded-sm);
 }
 

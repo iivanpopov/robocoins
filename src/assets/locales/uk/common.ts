@@ -166,6 +166,7 @@ export default {
   'role.teacher': 'Викладач',
   'settings.password': 'Пароль',
   'settings.section.account': 'Обліковий запис',
+  'status.loading-app': 'Завантажуємо Robocoins…',
   'status.loading': 'Завантаження…',
   'step.avatar.title': 'Обери аватар',
   'step.success.profile': 'Перейти в профіль',

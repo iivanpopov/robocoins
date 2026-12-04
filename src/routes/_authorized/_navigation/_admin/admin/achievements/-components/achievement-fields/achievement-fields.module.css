@@ -11,7 +11,7 @@
   line-height: 1.45;
   color: var(--foreground);
   resize: vertical;
-  background: var(--surface);
+  background: var(--background);
 }
 
 .textarea::placeholder {
@@ -30,7 +30,7 @@
   gap: var(--spacing-md);
   align-items: center;
   padding: var(--spacing-md);
-  background: var(--surface);
+  background: var(--background);
   border-radius: var(--rounded-lg);
 }
 
