@@ -33,9 +33,6 @@ export default defineConfig((configEnv) => {
         'react/refs': 'off',
       },
     },
-    staged: {
-      '*': 'vp check --fix',
-    },
     resolve: {
       tsconfigPaths: true,
       dedupe: ['react', 'react-dom'],

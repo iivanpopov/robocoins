@@ -16,5 +16,5 @@
     "noImplicitOverride": true,
     "types": ["node"]
   },
-  "include": ["./*.config.*"]
+  "include": ["./*.config.*", "./scripts"]
 }
