@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 
-import { completeGoogleOAuth } from '#/lib/google-oauth'
-import { getSession } from '#/routes/-actions/get-session'
-import { type GoogleLoginNotice, type GoogleSettingsNotice, getHomePath } from '#/routes/-utils'
+import { getSession } from '#/routes/-lib'
+import { type GoogleLoginNotice, type GoogleSettingsNotice, getHomePath } from '#/routes/-lib'
+import { completeGoogleOAuth } from '#/routes/-lib/google-oauth'
 
 const getLoginPath = (notice: GoogleLoginNotice) => {
   return `/login?google=${notice}`

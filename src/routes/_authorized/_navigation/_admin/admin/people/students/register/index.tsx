@@ -2,13 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
-import { Button, IconButton, Loader } from '#/components/ui'
+import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { AvatarPicker, LearningCard, ThemedChip } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
-import { cn } from '#/utils/cn'
 
 import { ApiErrorNotice } from '../../../-components'
-import { focusResultHeading } from '../../../-utils'
+import { focusResultHeading } from '../../../-lib'
 import { useRegisterStudentPage } from './-hooks'
 
 import styles from './index.module.css'
@@ -20,7 +20,7 @@ const RegisterStudentPage = () => {
 
   return (
     <PageLayout.Root className={styles.page}>
-      <PageLayout.Header align="end" centered>
+      <PageLayout.Header align="end" position="center">
         <IconButton onClick={functions.handleBack} title={t('students.profile.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
@@ -87,34 +87,33 @@ const RegisterStudentPage = () => {
       {!state.created && (
         <form className={styles.form} onSubmit={functions.handleSubmit} noValidate>
           <section className={styles.section}>
-            <features.form.AppField name="name">
-              {(field) => (
-                <field.Input
-                  id="student-register-name"
-                  label={t('students.register.name.label')}
-                  error={t('students.register.name.error')}
-                  input={{
-                    placeholder: t('students.register.name.placeholder'),
-                    autoComplete: 'name',
-                    maxLength: 200,
-                  }}
-                />
+            <Field.Root data-invalid={Boolean(features.form.errors.name) || undefined}>
+              <Field.Label htmlFor="student-register-name">
+                {t('students.register.name.label')}
+              </Field.Label>
+              <Input
+                id="student-register-name"
+                placeholder={t('students.register.name.placeholder')}
+                autoComplete="name"
+                maxLength={200}
+                value={features.form.values.name}
+                onChange={(event) => features.form.setValue('name', event.currentTarget.value)}
+                aria-invalid={Boolean(features.form.errors.name)}
+              />
+              {features.form.errors.name && (
+                <Field.Error>{t('students.register.name.error')}</Field.Error>
               )}
-            </features.form.AppField>
+            </Field.Root>
           </section>
 
           <section className={styles.section}>
             <h2 className={styles['section-title']}>{t('field.avatar.label')}</h2>
-            <features.form.AppField name="avatar">
-              {(field) => (
-                <AvatarPicker
-                  value={field.state.value}
-                  onChange={field.handleChange}
-                  name={state.studentName}
-                  disabled={mutations.create.isPending}
-                />
-              )}
-            </features.form.AppField>
+            <AvatarPicker
+              value={features.form.values.avatar}
+              onChange={(avatar) => features.form.setValue('avatar', avatar)}
+              name={state.studentName}
+              isDisabled={mutations.create.isPending}
+            />
           </section>
 
           <section className={styles.section}>
@@ -136,84 +135,78 @@ const RegisterStudentPage = () => {
               <p className={styles.empty}>{t('students.register.groups.empty')}</p>
             )}
             {!state.isGroupsPending && !state.isGroupsError && !!state.groups.length && (
-              <features.form.AppField name="groupIds">
-                {(field) => (
-                  <>
-                    <div className={styles.filters}>
-                      <div className={styles['filter-group']}>
-                        <span className={styles['filter-label']}>{t('categories.label')}</span>
-                        <div className={cn(styles.chips, styles.scroll)}>
-                          <ThemedChip
-                            icon={false}
-                            selected={state.categoryFilter === 'all'}
-                            onClick={() => functions.handleCategoryChange('all')}
-                          >
-                            {t('filters.all-catalog-categories')}
-                          </ThemedChip>
-                          {state.categories.map((category) => (
-                            <ThemedChip
-                              key={category}
-                              type="category"
-                              value={category}
-                              selected={state.categoryFilter === category}
-                              onClick={() => functions.handleCategoryChange(category)}
-                            >
-                              {t('course.category', { category })}
-                            </ThemedChip>
-                          ))}
-                        </div>
-                      </div>
-                      <div className={styles['filter-group']}>
-                        <span className={styles['filter-label']}>{t('courses.title')}</span>
-                        <div className={cn(styles.chips, styles.scroll)}>
-                          {state.courses.map((course) => (
-                            <ThemedChip
-                              key={course.id}
-                              type="course"
-                              category={course.category}
-                              selected={state.courseFilter === course.id}
-                              onClick={() => functions.handleCourseFilterChange(course.id)}
-                            >
-                              {course.name}
-                            </ThemedChip>
-                          ))}
-                        </div>
-                      </div>
+              <>
+                <div className={styles.filters}>
+                  <div className={styles['filter-group']}>
+                    <span className={styles['filter-label']}>{t('categories.label')}</span>
+                    <div className={cn(styles.chips, styles.scroll)}>
+                      <ThemedChip
+                        hasIcon={false}
+                        selected={state.categoryFilter === 'all'}
+                        onClick={() => functions.handleCategoryChange('all')}
+                      >
+                        {t('filters.all-catalog-categories')}
+                      </ThemedChip>
+                      {state.categories.map((category) => (
+                        <ThemedChip
+                          key={category}
+                          type="category"
+                          value={category}
+                          selected={state.categoryFilter === category}
+                          onClick={() => functions.handleCategoryChange(category)}
+                        >
+                          {t('course.category', { category })}
+                        </ThemedChip>
+                      ))}
                     </div>
-                    <div className={styles.groups} role="group" aria-label={t('groups.title')}>
-                      {state.filteredGroups.map((group) => {
-                        const isSelected = field.state.value.includes(group.id)
+                  </div>
+                  <div className={styles['filter-group']}>
+                    <span className={styles['filter-label']}>{t('courses.title')}</span>
+                    <div className={cn(styles.chips, styles.scroll)}>
+                      {state.courses.map((course) => (
+                        <ThemedChip
+                          key={course.id}
+                          type="course"
+                          category={course.category}
+                          selected={state.courseFilter === course.id}
+                          onClick={() => functions.handleCourseFilterChange(course.id)}
+                        >
+                          {course.name}
+                        </ThemedChip>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.groups} role="group" aria-label={t('groups.title')}>
+                  {state.filteredGroups.map((group) => {
+                    const isSelected = features.form.values.groupIds.includes(group.id)
 
-                        return (
-                          <LearningCard.Root key={group.id}>
-                            <LearningCard.Row
-                              render={
-                                <button
-                                  type="button"
-                                  aria-pressed={isSelected}
-                                  onClick={() => functions.handleGroupToggle(group.id)}
-                                />
-                              }
-                            >
-                              <LearningCard.Icon category={group.category} />
-                              <LearningCard.Content>
-                                <LearningCard.Title>{group.courseName}</LearningCard.Title>
-                                <LearningCard.Description>{group.name}</LearningCard.Description>
-                              </LearningCard.Content>
-                              <LearningCard.Indicator kind="select" />
-                            </LearningCard.Row>
-                          </LearningCard.Root>
-                        )
-                      })}
-                    </div>
-                    {field.state.meta.isTouched && !field.state.meta.isValid && (
-                      <p className={styles.validation}>
-                        {t('students.register.groups.validation')}
-                      </p>
-                    )}
-                  </>
+                    return (
+                      <LearningCard.Root key={group.id}>
+                        <LearningCard.Row
+                          render={
+                            <button
+                              type="button"
+                              aria-pressed={isSelected}
+                              onClick={() => functions.handleGroupToggle(group.id)}
+                            />
+                          }
+                        >
+                          <LearningCard.Icon category={group.category} />
+                          <LearningCard.Content>
+                            <LearningCard.Title>{group.courseName}</LearningCard.Title>
+                            <LearningCard.Description>{group.name}</LearningCard.Description>
+                          </LearningCard.Content>
+                          <LearningCard.Indicator kind="select" />
+                        </LearningCard.Row>
+                      </LearningCard.Root>
+                    )
+                  })}
+                </div>
+                {features.form.errors.groupIds && (
+                  <p className={styles.validation}>{t('students.register.groups.validation')}</p>
                 )}
-              </features.form.AppField>
+              </>
             )}
           </section>
 
@@ -227,9 +220,6 @@ const RegisterStudentPage = () => {
             />
           )}
 
-          <features.form.AppForm>
-            <features.form.ValidationSummary />
-          </features.form.AppForm>
           <Button
             type="submit"
             variant="contain"
@@ -254,8 +244,8 @@ const RegisterStudentPage = () => {
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/people/students/register/',
 )({
-  loader: async ({ context }) => {
-    await context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
+  loader: async (props) => {
+    await props.context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
   },
   component: RegisterStudentPage,
 })

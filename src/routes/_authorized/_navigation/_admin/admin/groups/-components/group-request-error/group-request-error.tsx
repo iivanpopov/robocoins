@@ -2,10 +2,10 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import { Button } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
-import { cn } from '#/utils/cn'
 
-import type { GroupErrorKey } from '../../-types'
+import type { GroupErrorKey } from '../../-lib'
 
 import styles from './group-request-error.module.css'
 
@@ -16,15 +16,20 @@ export interface GroupRequestErrorProps {
   className?: string
 }
 
-export const GroupRequestError = (props: GroupRequestErrorProps) => {
+export const GroupRequestError = ({
+  className,
+  onRetry,
+  isRetrying,
+  message,
+}: GroupRequestErrorProps) => {
   const t = useTranslate()
 
   return (
-    <div className={cn(styles.wrapper, props.className)}>
-      <InlineError onRetry={props.onRetry} isRetrying={props.isRetrying}>
-        {t(props.message)}
+    <div className={cn(styles.wrapper, className)}>
+      <InlineError onRetry={onRetry} isRetrying={isRetrying}>
+        {t(message)}
       </InlineError>
-      {props.message === 'error.session' && (
+      {message === 'error.session' && (
         <Button
           variant="link"
           nativeButton={false}

@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 
-import { SwipeEvent, UseSwipeValue, useSwipe } from '#/hooks'
+import { type SwipeEvent, type UseSwipeValue, useSwipe } from '#/hooks'
 import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants'
 
 import {
@@ -8,13 +8,13 @@ import {
   isPrimaryPointer,
   resolveSwipeAxis,
   SWIPE_AXIS_DOMINANCE_RATIO,
-} from '../../../utils'
+} from '../../../lib'
 
 const SWIPE_THRESHOLD_IN_PIXELS = 50
 
 interface UseDirectionSwipeProps {
   direction: AwardDirection
-  enabled: boolean
+  isEnabled: boolean
   onDirectionChange: (direction: AwardDirection) => void
 }
 
@@ -27,7 +27,7 @@ export const useDirectionSwipe = (props: UseDirectionSwipeProps) => {
   const handleSwipeStart = (_value: UseSwipeValue, event: SwipeEvent) => {
     swipeReference.current = null
 
-    if (!props.enabled) return
+    if (!props.isEnabled) return
     if (!isPrimaryPointer(event)) return
 
     swipeReference.current = { direction: props.direction, axis: null }
@@ -49,7 +49,7 @@ export const useDirectionSwipe = (props: UseDirectionSwipeProps) => {
     if (
       !swipe ||
       swipe.axis !== 'horizontal' ||
-      !props.enabled ||
+      !props.isEnabled ||
       props.direction !== swipe.direction ||
       Math.abs(value.lengthX) <= Math.abs(value.lengthY) * SWIPE_AXIS_DOMINANCE_RATIO
     )

@@ -1,14 +1,14 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 
 import type { RewardProgressResponse } from '#/api/types'
-import { prefersReducedMotion } from '#/utils/motion'
+import { prefersReducedMotion } from '#/lib/motion'
 
 import {
   type GoalProgressSnapshot,
   getGoalProgressOrigin,
   getGoalProgressSnapshot,
   saveGoalProgressSnapshot,
-} from '../-utils'
+} from '../-lib'
 
 const ANIMATION_DURATION_IN_MS = 3000
 
@@ -43,7 +43,7 @@ export const useGoalProgress = (
     }
 
     if (origin === null || origin >= currentProgress || prefersReducedMotion()) {
-      setIsAnimating(false)
+      queueMicrotask(() => setIsAnimating(false))
       return
     }
 

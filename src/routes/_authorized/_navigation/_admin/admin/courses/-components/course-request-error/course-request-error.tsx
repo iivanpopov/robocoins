@@ -2,10 +2,10 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import { Button } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
-import { cn } from '#/utils/cn'
 
-import type { CourseErrorKey } from '../../-types'
+import type { CourseErrorKey } from '../../-lib'
 
 import styles from './course-request-error.module.css'
 
@@ -17,10 +17,10 @@ export interface CourseRequestErrorProps {
 }
 
 export const CourseRequestError = ({
-  messageKey,
+  className,
   onRetry,
   isRetrying,
-  className,
+  messageKey,
 }: CourseRequestErrorProps) => {
   const t = useTranslate()
 

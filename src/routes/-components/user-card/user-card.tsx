@@ -2,21 +2,21 @@ import { useRender } from '@base-ui/react/use-render'
 import { useTranslate } from '@kanjou/react'
 import type { ComponentProps } from 'react'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import { UserAvatar, type UserAvatarProps } from '../user-avatar'
 
 import styles from './user-card.module.css'
 
 export interface UserCardRootProps extends useRender.ComponentProps<'div'> {
-  selected?: boolean
+  isSelected?: boolean
 }
 
-const Root = ({ selected, className, render, ...props }: UserCardRootProps) => {
+const Root = ({ isSelected, className, render, ...props }: UserCardRootProps) => {
   return useRender({
     defaultTagName: 'div',
     render,
-    props: { ...props, 'data-selected': selected, className: cn(styles.root, className) },
+    props: { ...props, 'data-selected': isSelected, className: cn(styles.root, className) },
   })
 }
 

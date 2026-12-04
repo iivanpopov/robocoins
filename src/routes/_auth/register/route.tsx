@@ -6,7 +6,7 @@ import { CourseCategory } from '#/api/types'
 
 import { RegisterProvider } from './-components/register-provider'
 import { RegisterStep } from './-constants'
-import { registerDraft } from './-utils/register-draft'
+import { registerDraft } from './-lib/register-draft'
 
 const RouteSearchSchema = v.object({
   step: v.optional(v.enum(RegisterStep), RegisterStep.Name),
@@ -27,8 +27,8 @@ const RouteComponent = () => {
 export const Route = createFileRoute('/_auth/register')({
   component: RouteComponent,
   validateSearch: RouteSearchSchema,
-  loader: async ({ context }) => {
-    await context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
+  loader: async (props) => {
+    await props.context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
     return registerDraft.get()
   },
 })

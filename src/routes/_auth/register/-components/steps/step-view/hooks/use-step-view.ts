@@ -4,11 +4,11 @@ import { useState } from 'react'
 
 import { useCreateStudentStudentRegisterPost, useGetCoursesCourseGet } from '#/api/hooks'
 import { toast } from '#/components/ui/toast'
+import { writeExpiringStorage } from '#/lib/storage'
 import { DID_REGISTER_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants'
-import { writeExpiringStorage } from '#/utils/storage'
 
 import { RegisterStep } from '../../../../-constants'
-import { registerDraft } from '../../../../-utils/register-draft'
+import { registerDraft } from '../../../../-lib/register-draft'
 import { useRegisterDraft } from '../../../register-provider'
 
 export const useStepView = () => {
@@ -47,7 +47,7 @@ export const useStepView = () => {
     return [{ ...group, courseName: course.name, category: course.category }]
   })
   const hasCompleteSchedule =
-    groups.length > 0 &&
+    groups.length &&
     groups.length === draft.groupIds?.length &&
     (draft.categories?.every((category) => groups.some((group) => group.category === category)) ??
       true)

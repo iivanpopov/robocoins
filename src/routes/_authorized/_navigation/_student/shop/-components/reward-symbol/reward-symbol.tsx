@@ -1,5 +1,5 @@
 import type { RewardResponse } from '#/api/types/RewardResponse'
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './reward-symbol.module.css'
 
@@ -19,17 +19,23 @@ const REWARD_SYMBOLS: Record<number, string> = {
   14: 'i-ph:cube-bold',
 }
 
-export const RewardSymbol = (props: { reward: RewardResponse; className?: string }) => {
-  const symbol = REWARD_SYMBOLS[props.reward.id]
+export const RewardSymbol = ({
+  reward,
+  className,
+}: {
+  reward: RewardResponse
+  className?: string
+}) => {
+  const symbol = REWARD_SYMBOLS[reward.id]
 
   return (
     <span
       className={cn(
         styles.symbol,
         symbol,
-        !symbol && props.reward.type === 'reward' && 'i-ph:cube-bold',
-        !symbol && props.reward.type === 'privilege' && 'i-ph:star-four-bold',
-        props.className,
+        !symbol && reward.type === 'reward' && 'i-ph:cube-bold',
+        !symbol && reward.type === 'privilege' && 'i-ph:star-four-bold',
+        className,
       )}
       aria-hidden="true"
     />

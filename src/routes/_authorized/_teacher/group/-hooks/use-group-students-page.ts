@@ -13,11 +13,11 @@ import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey } from '#/api/h
 import { getStudentByIdStudentStudentIdGetQueryKey } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import { StudentProfileResponse } from '#/api/types'
+import type { StudentProfileResponse } from '#/api/types'
 import { toast } from '#/components/ui'
 import { useCurrentTime } from '#/hooks'
-import { Avatar, AVATARS } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-utils'
+import { type Avatar, AVATARS } from '#/routes/-constants'
+import { parseGroupSchedule } from '#/routes/-lib'
 
 import { StudentSortOrder } from '../-constants'
 
@@ -87,10 +87,10 @@ export const useGroupStudentsPage = () => {
     },
   })
 
-  const handlePracticeDialogOpenChange = (open: boolean) => {
+  const handlePracticeDialogOpenChange = (isOpen: boolean) => {
     if (awardPracticeMutation.isPending) return
-    if (open) awardPracticeMutation.reset()
-    setIsPracticeDialogOpen(open)
+    if (isOpen) awardPracticeMutation.reset()
+    setIsPracticeDialogOpen(isOpen)
   }
 
   const handleAwardPractice = () => {

@@ -1,25 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  IconButton,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
 
 import { useDeleteAchievementPage } from '../../-hooks'
-import { parseAchievementIdParams } from '../../-utils'
+import { parseAchievementIdParams } from '../../-lib'
 
 import styles from './index.module.css'
 
@@ -29,7 +17,7 @@ const DeleteAchievementPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root bottomSpace className={styles.page}>
+    <PageLayout.Root hasBottomSpace className={styles.page}>
       <PageLayout.Header align="end">
         <IconButton
           nativeButton={false}
@@ -112,28 +100,28 @@ const DeleteAchievementPage = () => {
       )}
 
       {state.achievement && (
-        <AlertDialog open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
-          <AlertDialogContent size="sm">
-            <AlertDialogHeader>
-              <AlertDialogTitle>{t('admin.achievements.delete.confirm.title')}</AlertDialogTitle>
-              <AlertDialogDescription>
+        <AlertDialog.Root open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
+          <AlertDialog.Content size="sm">
+            <AlertDialog.Header>
+              <AlertDialog.Title>{t('admin.achievements.delete.confirm.title')}</AlertDialog.Title>
+              <AlertDialog.Description>
                 {t('admin.achievements.delete.confirm.description', {
                   name: state.achievement.name,
                 })}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-              <AlertDialogAction
+              </AlertDialog.Description>
+            </AlertDialog.Header>
+            <AlertDialog.Footer>
+              <AlertDialog.Cancel>{t('action.cancel')}</AlertDialog.Cancel>
+              <AlertDialog.Action
                 data-variant="danger"
                 disabled={mutations.delete.isPending}
                 onClick={functions.handleConfirmDelete}
               >
                 {t('action.confirm')}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+              </AlertDialog.Action>
+            </AlertDialog.Footer>
+          </AlertDialog.Content>
+        </AlertDialog.Root>
       )}
     </PageLayout.Root>
   )

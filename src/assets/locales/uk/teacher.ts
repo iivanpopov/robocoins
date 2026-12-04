@@ -1,6 +1,6 @@
 export default {
   'award.cancel.confirm.trigger': `
-    .input {$amount :coins}
+    .input {$amount :number}
     .match $amount
     one {{Скасувати транзакцію на {$amount} робокоїн}}
     few {{Скасувати транзакцію на {$amount} робокоїни}}

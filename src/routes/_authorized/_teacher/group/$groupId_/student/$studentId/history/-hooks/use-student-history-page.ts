@@ -10,7 +10,7 @@ import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } f
 import type { BalanceTransactionResponse } from '#/api/types'
 import { toast } from '#/components/ui'
 import { getRewardHistoryQueryOptions } from '#/routes/_authorized/-components/reward-history'
-import { isTransactionCancellable } from '#/routes/_authorized/-utils'
+import { isTransactionCancellable } from '#/routes/_authorized/-lib'
 
 export const useStudentHistoryPage = () => {
   const params = useParams({
@@ -87,8 +87,8 @@ export const useStudentHistoryPage = () => {
     cancelTransactionMutation.mutate({ path: { transaction_id: transaction.id } })
   }
 
-  const handleCancelOpenChange = (open: boolean) => {
-    if (!open && !cancellingReference.current && !cancelTransactionMutation.isPending) {
+  const handleCancelOpenChange = (isOpen: boolean) => {
+    if (!isOpen && !cancellingReference.current && !cancelTransactionMutation.isPending) {
       setTransaction(null)
     }
   }

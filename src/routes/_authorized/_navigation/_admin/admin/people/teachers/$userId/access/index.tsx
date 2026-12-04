@@ -1,22 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import {
-  Button,
-  Drawer,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-  IconButton,
-  Loader,
-} from '#/components/ui'
+import { Button, Drawer, IconButton, Loader } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { TeacherRequestError, TeacherResultPanel, TeacherUnavailable } from '../../-components'
 import { TeacherAccessAction } from '../../-constants'
 import { useTeacherAccessPage } from '../../-hooks'
-import { parseTeacherIdParams } from '../../-utils'
+import { parseTeacherIdParams } from '../../-lib'
 
 import styles from './index.module.css'
 
@@ -99,7 +90,7 @@ const TeacherAccessPage = () => {
   )
 
   return (
-    <PageLayout.Root bottomSpace>
+    <PageLayout.Root hasBottomSpace>
       <PageLayout.Header>
         <IconButton
           nativeButton={false}
@@ -126,8 +117,8 @@ const TeacherAccessPage = () => {
         />
       )}
       <TeacherUnavailable
-        notFound={state.notFound}
-        notTeacher={state.notTeacher}
+        isNotFound={state.notFound}
+        isNotTeacher={state.notTeacher}
         isMismatch={state.isMismatch}
       />
 
@@ -188,20 +179,20 @@ const TeacherAccessPage = () => {
         </TeacherResultPanel>
       )}
 
-      <Drawer
+      <Drawer.Root
         open={!!state.pendingAction}
         onOpenChange={functions.handleDrawerOpenChange}
         showSwipeHandle
       >
-        <DrawerContent>
+        <Drawer.Content>
           {pendingActionItem && (
             <div className={styles.sheet}>
-              <DrawerHeader>
-                <DrawerTitle>{t(pendingActionItem.confirmTitle)}</DrawerTitle>
-                <DrawerDescription>
+              <Drawer.Header>
+                <Drawer.Title>{t(pendingActionItem.confirmTitle)}</Drawer.Title>
+                <Drawer.Description>
                   {t(pendingActionItem.confirmDescription, { name: state.name })}
-                </DrawerDescription>
-              </DrawerHeader>
+                </Drawer.Description>
+              </Drawer.Header>
               <div className={styles['sheet-actions']}>
                 <Button type="button" onClick={functions.handleConfirm}>
                   {t(pendingActionItem.confirmLabel)}
@@ -212,8 +203,8 @@ const TeacherAccessPage = () => {
               </div>
             </div>
           )}
-        </DrawerContent>
-      </Drawer>
+        </Drawer.Content>
+      </Drawer.Root>
     </PageLayout.Root>
   )
 }

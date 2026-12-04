@@ -1,19 +1,23 @@
 ## Code style
 
 - Write new functions, components, hooks, and handlers as `const` arrow functions (`export const` for named exports).
-- Use descriptive names; `char`, `i`, and `j` are allowed. Name hook event handlers `handleX`, callback props `onX`, and schemas in PascalCase with a `Schema` suffix.
-- Access objects through properties, including props, events, and object-valued hook results. Destructure tuple hook results as needed. For page model results, destructure only the top-level groups.
+- Use descriptive names and full entity names in callbacks (e.g. `items.map((item) => ...)`, `boxes.forEach((box) => ...)`); `char`, `i`, and `j` are allowed.
+- Name event handlers `handleX`, callback props and callback options `onX`, and booleans (variables, state, fields, predicates, and domain props) with positive `is`/`has`/`can`/`should` prefixes; UI primitives in `src/components/ui/` may match HTML/Base UI prop names (e.g. `disabled`, `open`, `selected`).
+- Access objects through properties, including events, non-component function parameters, and object-valued hook results (e.g. `query.data`, `mutation.isPending`). Destructure tuple hook results, component props, and top-level groups of model hooks (`refs`, `state`, `queries`, `mutations`, `functions`, `features`).
 - Write code without comments. Exception: start non-`.tsx` files containing UnoCSS icons with `// @unocss-include`.
 
 ## JSX and UI
 
 - For conditional rendering, use `condition && …` and a separate `!condition && …` branch when needed. For props that need one of two values, select the value before JSX.
-- Merge classes with `cn()`, e.g. `cn('base', isActive && ACTIVE, !isActive && INACTIVE)`.
+- Merge classes with `cn()`, e.g. `cn(styles.base, isActive && styles.active, !isActive && styles.inactive)`.
 - In conditions, use `!items.length` for empty arrays and `items.length` for non-empty arrays.
 - Prefer compound components for selects, dropdowns, comboboxes, and similar controls. Expose parts under one namespace (e.g. `Select.Root`, `Select.Trigger`, `Select.Content`, `Select.Item`) and compose them at the call site.
 - Use mixed- or lowercase UI text and at most three cards per page.
 
 ## Components and hooks
+
+- Define one React component per file and export only that component (plus its prop types if needed). A compound component may define several parts in one file and must export a single namespace exposing them as `.Root`, `.Trigger`, and other named parts.
+- When a component grows past 4–5 props, group cohesive domain fields into an entity prop (e.g. `student`), split multi-slot UI into compound components, or take a single `props` parameter without destructuring.
 
 For page components, call and destructure the page model first, then call Kanjou hooks such as `useTranslate()`. Use this order for the rest of the page and for other components and custom hooks:
 
@@ -30,14 +34,25 @@ Omit unused sections and separate the rest with blank lines. Move dependencies b
 
 ## Files and ownership
 
-- Use directories with an `index.ts` barrel for these slices: `constants`, `utils`, `types`, `actions`, `components`, `hooks`, `schemas`, and `lib`. Slices can nest. Prefix a slice with `-` only if TanStack Router would otherwise discover it as a route.
-- Use `lib/` for third-party integration (setup, clients, adapters, API wrappers) and `utils/` for library-independent helpers.
-- When sibling branches share a utility, component, or constant, put it in the appropriate slice at their nearest common parent or higher. Update all consumers to import from that location.
-- Keep local technical and render-only constants in the file that uses them. Split the `constants/` slice by purpose; create only the files you need:
-  - `enum.ts`: only `as const` enum objects and their derived union types. For project-defined enums, use PascalCase for the object name, member keys, and member values (e.g. `CourseCategory.GameDev` is `'GameDev'`). For compatibility with an external contract, re-export the existing enum under a PascalCase name without changing its values.
-  - `constants.ts`: static values, arrays, and catalogs, together with types derived from them (e.g. `AVATARS` and `Avatar`, or `AVATAR_RING_CATALOGUE`). Put helpers and type guards in `utils/`.
-  - `config.ts`: values supplied by the environment or deployment (e.g. `const API_URL = import.meta.env.VITE_API_URL`).
-  - `index.ts`: public exports of the slice.
+- Split the codebase into two layers:
+  - `src/*` (outside `src/routes/` and `src/main.tsx`): domain-agnostic code reusable across apps (UI kit, generic hooks/helpers, domain-agnostic adapters like `src/lib/form`). Never import from `#/routes/*` or `#/api/*` here.
+  - `src/routes/*`: all application and domain logic, including app-specific library setup and env constants in `src/routes/-lib/` and `src/routes/-constants/`.
+- Structure features and complex units as fractal modules. Each module uses only these five slices (directories with an `index.ts` barrel): `components`, `hooks`, `lib`, `constants`, and `schemas`. Any item inside `components/`, `hooks/`, or `lib/` may itself be a nested module with its own `index.ts` and slices. Prefix a slice with `-` only if TanStack Router would otherwise discover it as a route.
+- Name files and directories in `kebab-case`, preserving TanStack Router segments (`$param`, `_layout`, `__root.tsx`).
+- File placement by slice:
+  - `components/`: React components; place a component used only by its parent in the parent's `components/`.
+  - `hooks/`: standalone React hooks (`use*` only).
+  - `schemas/`: Valibot schemas in PascalCase (`FooSchema`) with derived output type `Foo` (and `FooInput` when input differs); route search/param schemas stay in the route file.
+  - `lib/`: all non-component, non-hook logic — helpers, type guards, clients, query/cache helpers, React contexts, and library adapters/wrappers.
+  - `constants/`: every module-level static value (including single-file timings, keys, regexes, env values, catalogs, and enums). Split only into `enums.ts` and `constants.ts` as needed:
+    - `enums.ts`: `as const` enum objects in PascalCase (name, keys, and values, e.g. `CourseCategory.GameDev` is `'GameDev'`) with a same-named derived union type; for external contracts, re-export under a PascalCase name preserving original values.
+    - `constants.ts`: all other static values, in `SCREAMING_SNAKE_CASE`.
+- Co-locate types with their source of truth: derived types in `constants/` (`enums.ts`, `constants.ts`) and `schemas/`, helper/domain contracts in `lib/`, hook contracts in `hooks/`, and prop types in the component file. Reserve root `src/types/` strictly for ambient `.d.ts` declarations and generic domain-agnostic TypeScript utility types.
+- Before adding to a nested slice, check ancestor modules up to `src/routes/` and `src/` for existing equivalents.
+- Module and route boundaries:
+  - Inside a module, its own slices and nested submodules may import each other freely; external consumers may import only through the module's `index.ts` (no deep imports into another module's slices).
+  - Sibling modules inside the same slice container (`components/`, `hooks/`, `lib/`) may import one another unidirectionally through `index.ts` for composition without cycles.
+  - Route branches under `src/routes/` are isolated: a route may import only from its own subtree and from ancestor slices up to `src/routes/` and `src/`, never from sibling or child route branches. Lift code shared across route branches to their nearest common ancestor (or `src/` if domain-agnostic) and update all consumers.
 
 ## Pages and models
 

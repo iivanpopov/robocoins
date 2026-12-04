@@ -10,7 +10,7 @@ export interface CourseGroupRowProps {
   className?: string
 }
 
-export const CourseGroupRow = ({ group, category, className }: CourseGroupRowProps) => {
+export const CourseGroupRow = ({ className, group, category }: CourseGroupRowProps) => {
   const t = useTranslate()
 
   return (

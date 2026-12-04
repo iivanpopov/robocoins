@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import type { RewardResponse } from '#/api/types/RewardResponse'
-import { prefersReducedMotion } from '#/utils/motion'
+import { prefersReducedMotion } from '#/lib/motion'
 
 type RewardState =
   | { phase: 'idle'; reward: null }

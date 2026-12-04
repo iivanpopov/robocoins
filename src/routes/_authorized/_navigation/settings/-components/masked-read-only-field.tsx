@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react'
 
-import { Field, FieldLabel, InputGroup } from '#/components/ui'
-import { cn } from '#/utils/cn'
+import { Field, InputGroup } from '#/components/ui'
+import { cn } from '#/lib/cn'
 
 export const MaskedReadOnlyField = (props: {
   id: string
@@ -23,7 +23,7 @@ export const MaskedReadOnlyField = (props: {
 
   return (
     <Field>
-      <FieldLabel htmlFor={props.id}>{props.label}</FieldLabel>
+      <Field.Label htmlFor={props.id}>{props.label}</Field.Label>
       <InputGroup.Root>
         <InputGroup.Input
           id={props.id}

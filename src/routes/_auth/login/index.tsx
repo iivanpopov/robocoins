@@ -3,8 +3,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import type { CSSProperties } from 'react'
 
 import { Button, Field, InputGroup, Loader } from '#/components/ui'
-import { validateGoogleLoginSearch } from '#/routes/-utils'
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
+import { validateGoogleLoginSearch } from '#/routes/-lib'
 
 import { AuthLayout } from '../-components'
 import { useLoginPage } from './-hooks'

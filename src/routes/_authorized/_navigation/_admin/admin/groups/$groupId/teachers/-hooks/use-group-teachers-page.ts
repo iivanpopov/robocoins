@@ -8,14 +8,14 @@ import { useField } from '#/hooks/use-field'
 
 import { useGroupRecord } from '../../-hooks'
 import { useTeacherOptions } from '../../../-hooks'
-import { GroupTeacherAssignmentStateSchema } from '../../../-schemas'
-import type { GroupErrorKey, TeacherOption } from '../../../-types'
+import type { GroupErrorKey, TeacherOption } from '../../../-lib'
 import {
   getGroupErrorKey,
   getGroupErrorStatus,
   getTeacherAssignmentErrorKey,
   invalidateGroupCaches,
-} from '../../../-utils'
+} from '../../../-lib'
+import { GroupTeacherAssignmentStateSchema } from '../../../-schemas'
 
 export const useGroupTeachersPage = () => {
   const params = useParams({

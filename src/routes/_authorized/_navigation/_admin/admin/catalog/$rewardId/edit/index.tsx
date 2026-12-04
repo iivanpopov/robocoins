@@ -37,7 +37,7 @@ const RewardEditContent = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root bottomSpace className={styles.page}>
+    <PageLayout.Root hasBottomSpace className={styles.page}>
       <PageLayout.Header align="end">
         <IconButton
           onClick={functions.handleBack}

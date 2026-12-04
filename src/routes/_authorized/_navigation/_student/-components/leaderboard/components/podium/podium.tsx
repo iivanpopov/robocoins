@@ -2,8 +2,8 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import type { BalanceLeaderboardEntry } from '#/api/types'
+import { cn } from '#/lib/cn'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import { cn } from '#/utils/cn'
 
 import { PodiumPoints } from './components'
 
@@ -14,19 +14,19 @@ export interface PodiumProps {
   studentId: number
 }
 
-export const Podium = (props: PodiumProps) => {
+export const Podium = ({ entries, studentId }: PodiumProps) => {
   const t = useTranslate()
 
-  const entries = props.entries
+  const podiumEntries = entries
     .filter((entry) => entry.rank >= 1 && entry.rank <= 3)
     .toSorted((entry, otherEntry) => entry.rank - otherEntry.rank)
 
   return (
     <ol className={styles.podium} aria-label={t('leaderboard.podium')}>
-      {entries.map((entry) => (
+      {podiumEntries.map((entry) => (
         <li
           key={entry.student_id}
-          className={cn(styles.place, entry.student_id === props.studentId && styles.current)}
+          className={cn(styles.place, entry.student_id === studentId && styles.current)}
           data-place={entry.rank}
         >
           <span className={styles['sr-only']}>{t('ranking.place', { rank: entry.rank })}</span>

@@ -1,26 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  IconButton,
-  InputGroup,
-  Loader,
-  Select,
-} from '#/components/ui'
+import { AlertDialog, Button, IconButton, InputGroup, Loader, Select } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { GroupEmptyState, GroupRequestError } from '../../-components'
-import { parseGroupIdParams } from '../../-utils'
+import { parseGroupIdParams } from '../../-lib'
 import { MembershipResultPanel } from '../../../-components'
 import { MembershipStudentOption } from './-components'
 import { useGroupStudentsPage } from './-hooks'
@@ -173,8 +159,8 @@ const GroupStudentsPage = () => {
                         key={student.id}
                         id={`group-add-${student.id}`}
                         student={student}
-                        checked={state.selectedCandidateIds.includes(student.id)}
-                        disabled={state.membership.isOperating}
+                        isChecked={state.selectedCandidateIds.includes(student.id)}
+                        isDisabled={state.membership.isOperating}
                         meta={t('groups.count', { count: student.groupIds.length })}
                         onCheckedChange={functions.handleCandidateToggle}
                       />
@@ -219,8 +205,8 @@ const GroupStudentsPage = () => {
                     key={student.id}
                     id={`group-member-${student.id}`}
                     student={student}
-                    checked={state.selectedMemberIds.includes(student.id)}
-                    disabled={state.membership.isOperating}
+                    isChecked={state.selectedMemberIds.includes(student.id)}
+                    isDisabled={state.membership.isOperating}
                     meta={t('groups.count', { count: student.groupIds.length })}
                     onCheckedChange={functions.handleMemberToggle}
                   />
@@ -312,68 +298,68 @@ const GroupStudentsPage = () => {
             )}
           </section>
 
-          <AlertDialog
+          <AlertDialog.Root
             open={state.isRemoveDialogOpen}
             onOpenChange={functions.handleRemoveDialogOpenChange}
           >
-            <AlertDialogContent size="sm">
-              <AlertDialogHeader>
-                <AlertDialogTitle>
+            <AlertDialog.Content size="sm">
+              <AlertDialog.Header>
+                <AlertDialog.Title>
                   {t('admin.groups.membership.remove.dialog-title')}
-                </AlertDialogTitle>
-                <AlertDialogDescription>
+                </AlertDialog.Title>
+                <AlertDialog.Description>
                   {t('admin.groups.membership.remove.dialog-description', {
                     group: state.group.name,
                   })}
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel disabled={state.membership.isOperating}>
+                </AlertDialog.Description>
+              </AlertDialog.Header>
+              <AlertDialog.Footer>
+                <AlertDialog.Cancel disabled={state.membership.isOperating}>
                   {t('action.cancel')}
-                </AlertDialogCancel>
-                <AlertDialogAction
+                </AlertDialog.Cancel>
+                <AlertDialog.Action
                   data-variant="danger"
                   onClick={functions.handleConfirmRemove}
                   disabled={state.membership.isOperating}
                 >
                   {t('groups.remove.action')}
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+                </AlertDialog.Action>
+              </AlertDialog.Footer>
+            </AlertDialog.Content>
+          </AlertDialog.Root>
 
-          <AlertDialog
+          <AlertDialog.Root
             open={state.isTransferDialogOpen}
             onOpenChange={functions.handleTransferDialogOpenChange}
           >
-            <AlertDialogContent size="sm">
-              <AlertDialogHeader>
-                <AlertDialogTitle>
+            <AlertDialog.Content size="sm">
+              <AlertDialog.Header>
+                <AlertDialog.Title>
                   {t('admin.groups.membership.transfer.dialog-title')}
-                </AlertDialogTitle>
-                <AlertDialogDescription>
+                </AlertDialog.Title>
+                <AlertDialog.Description>
                   {t('admin.groups.membership.transfer.dialog-description', {
                     source: state.group.name,
                     target: state.targetGroupName ?? '',
                   })}
-                </AlertDialogDescription>
-              </AlertDialogHeader>
+                </AlertDialog.Description>
+              </AlertDialog.Header>
               <p className={styles['dialog-note']}>
                 {t('admin.groups.membership.transfer.dialog-note')}
               </p>
-              <AlertDialogFooter>
-                <AlertDialogCancel disabled={state.membership.isOperating}>
+              <AlertDialog.Footer>
+                <AlertDialog.Cancel disabled={state.membership.isOperating}>
                   {t('action.cancel')}
-                </AlertDialogCancel>
-                <AlertDialogAction
+                </AlertDialog.Cancel>
+                <AlertDialog.Action
                   onClick={functions.handleConfirmTransfer}
                   disabled={state.membership.isOperating}
                 >
                   {t('groups.transfer.action')}
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+                </AlertDialog.Action>
+              </AlertDialog.Footer>
+            </AlertDialog.Content>
+          </AlertDialog.Root>
         </>
       )}
     </PageLayout.Root>

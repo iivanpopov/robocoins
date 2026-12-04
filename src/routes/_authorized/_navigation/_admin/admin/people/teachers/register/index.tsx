@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
-import { Button, Field, FieldError, FieldLabel, IconButton, Input, Loader } from '#/components/ui'
+import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 
@@ -27,7 +27,7 @@ const TeacherRegistrationPage = () => {
   }
 
   return (
-    <PageLayout.Root bottomSpace className={styles.page}>
+    <PageLayout.Root hasBottomSpace className={styles.page}>
       <PageLayout.Header align="end" className={styles.header}>
         <IconButton
           onClick={functions.handleBack}
@@ -44,7 +44,7 @@ const TeacherRegistrationPage = () => {
 
       <form className={styles.form} onSubmit={functions.handleSubmit}>
         <Field>
-          <FieldLabel htmlFor="teacher-registration-name">{t('teachers.name')}</FieldLabel>
+          <Field.Label htmlFor="teacher-registration-name">{t('teachers.name')}</Field.Label>
           <Input
             id="teacher-registration-name"
             name="name"
@@ -57,7 +57,7 @@ const TeacherRegistrationPage = () => {
             onChange={(event) => features.nameField.handleChange(event.target.value)}
           />
           {!!features.nameField.error && (
-            <FieldError>{t('admin.teachers.register.name.error')}</FieldError>
+            <Field.Error>{t('admin.teachers.register.name.error')}</Field.Error>
           )}
         </Field>
 

@@ -26,6 +26,7 @@ export const useDailyMissionPage = () => {
     date: string
     value: string
   } | null>(null)
+  const [isAnswerMissing, setIsAnswerMissing] = useState(false)
   const submissionLock = useRef(false)
 
   const queryClient = useQueryClient()
@@ -81,6 +82,7 @@ export const useDailyMissionPage = () => {
   const handleSelectAnswer = (value: string) => {
     if (answerMutation.isPending || isCompleted || !task) return
     setSelection({ taskId: task.id, date: task.date, value })
+    setIsAnswerMissing(false)
     if (!answerMutation.isError) answerMutation.reset()
   }
 
@@ -90,9 +92,15 @@ export const useDailyMissionPage = () => {
 
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!canSubmit || submissionLock.current) return
+    if (isSubmitDisabled || submissionLock.current) return
+    const trimmedAnswer = answer.trim()
+    if (!trimmedAnswer || trimmedAnswer.length > 200) {
+      setIsAnswerMissing(true)
+      return
+    }
+    setIsAnswerMissing(false)
     submissionLock.current = true
-    const body: DailyTaskAnswer = { answer: answer.trim() }
+    const body: DailyTaskAnswer = { answer: trimmedAnswer }
     answerMutation.mutate({ path, body })
   }
 
@@ -113,20 +121,18 @@ export const useDailyMissionPage = () => {
   const isSupported =
     task?.type === 'text' ||
     ((task?.type === 'multiple_choice' || task?.type === 'true_false') && Boolean(options.length))
-  const canSubmit = Boolean(
-    task &&
-    isSupported &&
-    !isCompleted &&
-    !taskQuery.isFetching &&
-    !taskQuery.isError &&
-    !answerMutation.isPending &&
-    !answerMutation.isError &&
-    answer.trim() &&
-    answer.trim().length <= 200,
+  const isSubmitDisabled = Boolean(
+    !task ||
+    !isSupported ||
+    isCompleted ||
+    taskQuery.isFetching ||
+    taskQuery.isError ||
+    answerMutation.isPending ||
+    answerMutation.isError,
   )
 
   return {
-    state: { task, answer, options, isCompleted, isSupported, canSubmit },
+    state: { task, answer, options, isCompleted, isSupported, isAnswerMissing, isSubmitDisabled },
     queries: { task: taskQuery },
     mutations: { answer: answerMutation },
     functions: {

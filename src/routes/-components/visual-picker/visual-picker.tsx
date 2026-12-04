@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './visual-picker.module.css'
 
@@ -13,17 +13,20 @@ export interface VisualPickerGridProps {
   children: ReactNode
 }
 
-export const VisualPickerGrid = (props: VisualPickerGridProps) => {
-  const layout = props.layout ?? 'effect'
-
+const VisualPickerGrid = ({
+  layout = 'effect',
+  label,
+  className,
+  children,
+}: VisualPickerGridProps) => {
   return (
     <div
       role="group"
-      aria-label={props.label}
+      aria-label={label}
       data-layout={layout}
-      className={cn(styles.grid, props.className)}
+      className={cn(styles.grid, className)}
     >
-      {props.children}
+      {children}
     </div>
   )
 }
@@ -33,13 +36,13 @@ export interface VisualPickerTileProps {
   layout?: VisualPickerLayout
   isSelected?: boolean
   isLocked?: boolean
-  disabled?: boolean
+  isDisabled?: boolean
   status?: ReactNode
   children: ReactNode
   onClick?: () => void
 }
 
-export const VisualPickerTile = (props: VisualPickerTileProps) => {
+const VisualPickerTile = (props: VisualPickerTileProps) => {
   const layout = props.layout ?? 'effect'
 
   const content = (
@@ -66,10 +69,15 @@ export const VisualPickerTile = (props: VisualPickerTileProps) => {
       data-selected={props.isSelected || undefined}
       aria-pressed={props.isSelected}
       aria-label={props.label}
-      disabled={props.disabled}
+      disabled={props.isDisabled}
       onClick={props.onClick}
     >
       {content}
     </button>
   )
+}
+
+export const VisualPicker = {
+  Grid: VisualPickerGrid,
+  Tile: VisualPickerTile,
 }

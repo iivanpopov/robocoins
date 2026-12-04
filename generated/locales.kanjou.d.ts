@@ -37,7 +37,7 @@ declare module '@kanjou/react' {
       'achievements.preview.title': {}
       'achievements.progress': { percent: { __fn: 'number' } }
       'achievements.progress.label': { percent: { __fn: 'number' } }
-      'achievements.required': { count: { __fn: 'coins' } }
+      'achievements.required': { count: { __fn: 'number' } }
       'achievements.title': {}
       'access.code.copied': {}
       'access.code.label': {}
@@ -77,8 +77,8 @@ declare module '@kanjou/react' {
       'balance.direction': {}
       'categories.label': {}
       'categories.title': {}
-      'coins.amount': { count: { __fn: 'coins' } }
-      'coins.unit': { count: { __fn: 'coins' } }
+      'coins.amount': { count: { __fn: 'number' } }
+      'coins.unit': { count: { __fn: 'number' } }
       'course.category': { category: { __fn: 'string' } }
       'courses.error.load': {}
       'courses.label': {}
@@ -177,6 +177,7 @@ declare module '@kanjou/react' {
       'role.teacher': {}
       'settings.password': {}
       'settings.section.account': {}
+      'status.loading-app': {}
       'status.loading': {}
       'step.avatar.title': {}
       'step.success.profile': {}
@@ -264,6 +265,8 @@ declare module '@kanjou/react' {
       'daily-mission.answer.error': {}
       'daily-mission.answer.incorrect': {}
       'daily-mission.answer.label': {}
+      'daily-mission.answer.required-choice': {}
+      'daily-mission.answer.required-text': {}
       'daily-mission.answer.retry': {}
       'daily-mission.answer.submit': {}
       'daily-mission.answer.submitting': {}
@@ -283,7 +286,7 @@ declare module '@kanjou/react' {
       'daily-mission.day.unlit': {}
       'daily-mission.error': {}
       'daily-mission.loading': {}
-      'daily-mission.reward.amount': { count: { __fn: 'coins' } }
+      'daily-mission.reward.amount': { count: { __fn: 'number' } }
       'daily-mission.stars.hint': {}
       'daily-mission.start': {}
       'daily-mission.start.label': {}
@@ -300,7 +303,7 @@ declare module '@kanjou/react' {
       'leaderboard.description': {}
       'leaderboard.empty': {}
       'leaderboard.error': {}
-      'leaderboard.gap': { count: { __fn: 'coins' } }
+      'leaderboard.gap': { count: { __fn: 'number' } }
       'leaderboard.loading': {}
       'leaderboard.own.near': {}
       'leaderboard.own.place': {}
@@ -310,15 +313,15 @@ declare module '@kanjou/react' {
       'leaderboard.own.rank.legend': {}
       'leaderboard.own.rank.max': {}
       'leaderboard.own.rank.next': {
-        count: { __fn: 'coins' }
+        count: { __fn: 'number' }
         next: DefaultMessageValue
       }
       'leaderboard.own.rank.novice': {}
       'leaderboard.own.treasure': {}
-      'leaderboard.own.points': { count: { __fn: 'coins' } }
+      'leaderboard.own.points': { count: { __fn: 'number' } }
       'leaderboard.place': {}
       'leaderboard.podium': {}
-      'leaderboard.points.label': { count: { __fn: 'coins' } }
+      'leaderboard.points.label': { count: { __fn: 'number' } }
       'leaderboard.rank.error': {}
       'leaderboard.title': {}
       'leaderboard.unranked': {}
@@ -371,10 +374,10 @@ declare module '@kanjou/react' {
       'profile.goal.loading': {}
       'profile.goal.none': {}
       'profile.goal.progress': {
-        saved: { __fn: 'coins' }
-        price: { __fn: 'coins' }
+        saved: { __fn: 'number' }
+        price: { __fn: 'number' }
       }
-      'profile.goal.remaining': { count: { __fn: 'coins' } }
+      'profile.goal.remaining': { count: { __fn: 'number' } }
       'profile.goal.shop': {}
       'profile.greeting.pair.1.caption': {}
       'profile.greeting.pair.1.greeting': {}
@@ -400,7 +403,7 @@ declare module '@kanjou/react' {
       'profile.rules.punish': {}
       'profile.rules.reward': {}
       'profile.rules.title': {}
-      'shop.balance': { count: { __fn: 'coins' } }
+      'shop.balance': { count: { __fn: 'number' } }
       'shop.reward.back': {}
       'shop.reward.claim': {}
       'shop.reward.cost': {}
@@ -416,7 +419,7 @@ declare module '@kanjou/react' {
       'shop.view.label': {}
       'shop.view.list': {}
       'student.profile.title': {}
-      'award.cancel.confirm.trigger': { amount: { __fn: 'coins' } }
+      'award.cancel.confirm.trigger': { amount: { __fn: 'number' } }
       'award.cancel.error': {}
       'award.cancel.locked': {}
       'award.deduct.confirm.action': {}
@@ -946,7 +949,7 @@ declare module '@kanjou/react' {
       'admin.operations.result.failure-count': { count: { __fn: 'number' } }
       'admin.operations.result.history-acknowledged': {}
       'admin.operations.result.history-checked': {}
-      'admin.operations.result.new-balance': { count: { __fn: 'coins' } }
+      'admin.operations.result.new-balance': { count: { __fn: 'number' } }
       'admin.operations.result.no-retry': {}
       'admin.operations.result.open-history': {}
       'admin.operations.result.pending': {}
@@ -967,7 +970,7 @@ declare module '@kanjou/react' {
       'admin.operations.settings.correction.amount-error': {}
       'admin.operations.settings.correction.amount-placeholder': {}
       'admin.operations.settings.correction.current-balance': {
-        count: { __fn: 'coins' }
+        count: { __fn: 'number' }
       }
       'admin.operations.settings.correction.description': {}
       'admin.operations.settings.correction.empty': {}
@@ -1136,11 +1139,11 @@ declare module '@kanjou/react' {
       'admin.achievements.validation.required': {}
       'admin.balance.back': {}
       'admin.balance.cancel.already': {}
-      'admin.balance.cancel.confirm.description': { amount: { __fn: 'coins' } }
+      'admin.balance.cancel.confirm.description': { amount: { __fn: 'number' } }
       'admin.balance.cancel.confirm.title': {}
       'admin.balance.cancel.error': {}
       'admin.balance.cancel.success': {}
-      'admin.balance.cancel.trigger': { amount: { __fn: 'coins' } }
+      'admin.balance.cancel.trigger': { amount: { __fn: 'number' } }
       'admin.balance.history.description': {}
       'admin.balance.history.empty': {}
       'admin.balance.history.end': {}
@@ -1168,11 +1171,11 @@ declare module '@kanjou/react' {
       'admin.balance.summary.reward': {}
       'admin.balance.summary.reward-none': {}
       'admin.balance.summary.reward-progress': {
-        saved: { __fn: 'coins' }
-        price: { __fn: 'coins' }
+        saved: { __fn: 'number' }
+        price: { __fn: 'number' }
       }
       'admin.balance.summary.reward-ready': {}
-      'admin.balance.summary.reward-remaining': { count: { __fn: 'coins' } }
+      'admin.balance.summary.reward-remaining': { count: { __fn: 'number' } }
       'admin.balance.summary.title': {}
       'admin.balance.title': {}
       'admin.balance.unknown.cancel': {}

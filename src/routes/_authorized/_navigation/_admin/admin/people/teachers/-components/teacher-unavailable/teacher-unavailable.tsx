@@ -7,21 +7,21 @@ import { InlineError } from '#/routes/-components'
 import styles from './teacher-unavailable.module.css'
 
 export interface TeacherUnavailableProps {
-  notFound: boolean
-  notTeacher: boolean
+  isNotFound: boolean
+  isNotTeacher: boolean
   isMismatch: boolean
 }
 
 export const TeacherUnavailable = ({
-  notFound,
-  notTeacher,
+  isNotFound,
+  isNotTeacher,
   isMismatch,
 }: TeacherUnavailableProps) => {
   const t = useTranslate()
 
   return (
     <>
-      {notFound && (
+      {isNotFound && (
         <div className={styles.empty}>
           <span aria-hidden="true" className="i-ph:user-minus-bold" />
           <h2 className={styles.title}>{t('admin.teachers.profile.not-found')}</h2>
@@ -30,7 +30,7 @@ export const TeacherUnavailable = ({
           </Button>
         </div>
       )}
-      {notTeacher && <InlineError>{t('admin.teachers.profile.not-teacher')}</InlineError>}
+      {isNotTeacher && <InlineError>{t('admin.teachers.profile.not-teacher')}</InlineError>}
       {isMismatch && <InlineError>{t('admin.teachers.profile.mismatch')}</InlineError>}
     </>
   )

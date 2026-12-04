@@ -47,7 +47,7 @@
   gap: var(--spacing-md);
   align-items: center;
   padding: var(--spacing-sm) var(--spacing-md);
-  background: var(--surface);
+  background: var(--background);
   border-radius: var(--rounded-md);
   transition:
     background-color 0.15s ease,
@@ -109,6 +109,6 @@
   font-weight: 450;
   color: var(--muted-foreground);
   text-align: center;
-  background: var(--surface);
+  background: var(--background);
   border-radius: var(--rounded-md);
 }

@@ -10,16 +10,16 @@ export interface TeacherSearchProps {
   onSearchChange: (query: string) => void
 }
 
-export const TeacherSearch = (props: TeacherSearchProps) => {
+export const TeacherSearch = ({ onSearchChange, searchQuery }: TeacherSearchProps) => {
   const t = useTranslate()
   const searchId = useId()
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
-    props.onSearchChange(event.target.value)
+    onSearchChange(event.target.value)
   }
 
   const handleClearSearch = () => {
-    props.onSearchChange('')
+    onSearchChange('')
   }
 
   return (
@@ -33,10 +33,10 @@ export const TeacherSearch = (props: TeacherSearchProps) => {
           id={searchId}
           type="search"
           placeholder={t('admin.teachers.search.placeholder')}
-          value={props.searchQuery}
+          value={searchQuery}
           onChange={handleInputChange}
         />
-        {!!props.searchQuery && (
+        {!!searchQuery && (
           <InputGroup.Addon align="inline-end">
             <InputGroup.Button onClick={handleClearSearch} title={t('action.clear-search.title')}>
               <span className="i-ph:x-bold" aria-hidden="true" />

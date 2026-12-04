@@ -12,7 +12,7 @@ interface RecentTransactionsProps {
   studentId: number
   studentName: string
   groupId: number
-  enabled: boolean
+  isEnabled: boolean
   onViewAll: () => void
 }
 
@@ -53,10 +53,10 @@ export const RecentTransactions = (props: RecentTransactionsProps) => {
       <div className={styles['history-list']}>
         {state.transactions.map((transaction) => (
           <TransactionItem
-            key={`${transaction.student_id}:${transaction.id}:${props.enabled}`}
+            key={`${transaction.student_id}:${transaction.id}:${props.isEnabled}`}
             transaction={transaction}
-            enabled={
-              props.enabled &&
+            isEnabled={
+              props.isEnabled &&
               !mutations.cancelTransactionMutation.isPending &&
               state.exitingTransactionId === null
             }

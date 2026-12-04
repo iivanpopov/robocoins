@@ -1,22 +1,27 @@
 import { useTranslate } from '@kanjou/react'
 import type { ChangeEvent } from 'react'
 
-import { Field, FieldError, FieldGroup, FieldLabel, Input, InputGroup } from '#/components/ui'
+import { Field, Input, InputGroup } from '#/components/ui'
 import { ThemedChip } from '#/routes/-components'
 
 import { REWARD_FORM_CATEGORY_OPTIONS, REWARD_TYPE_OPTIONS } from '../../-constants'
-import type { RewardDraft, RewardDraftErrors } from '../../-types'
+import type { RewardDraft, RewardDraftErrors } from '../../-lib'
 
 import styles from './reward-fields.module.css'
 
 export interface RewardFieldsProps {
   draft: RewardDraft
   errors: RewardDraftErrors
-  disabled?: boolean
+  isDisabled?: boolean
   onChange: (draft: RewardDraft) => void
 }
 
-export const RewardFields = ({ draft, errors, disabled = false, onChange }: RewardFieldsProps) => {
+export const RewardFields = ({
+  draft,
+  errors,
+  isDisabled = false,
+  onChange,
+}: RewardFieldsProps) => {
   const t = useTranslate()
 
   const handleNameChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -32,30 +37,30 @@ export const RewardFields = ({ draft, errors, disabled = false, onChange }: Rewa
   }
 
   return (
-    <FieldGroup className={styles.fields}>
+    <Field.Group className={styles.fields}>
       <Field>
-        <FieldLabel htmlFor="reward-name">
+        <Field.Label htmlFor="reward-name">
           {t('admin.catalog.form.name')} <span aria-hidden="true">*</span>
-        </FieldLabel>
+        </Field.Label>
         <Input
           id="reward-name"
           name="reward-name"
           required
           autoComplete="off"
           value={draft.name}
-          disabled={disabled}
+          disabled={isDisabled}
           aria-invalid={!!errors.name}
-          aria-describedby={errors.name ? 'reward-name-error' : undefined}
+          aria-describedby={(errors.name && 'reward-name-error') || undefined}
           placeholder={t('admin.catalog.form.name.placeholder')}
           onChange={handleNameChange}
         />
-        {errors.name && <FieldError id="reward-name-error">{t(errors.name)}</FieldError>}
+        {errors.name && <Field.Error id="reward-name-error">{t(errors.name)}</Field.Error>}
       </Field>
 
       <Field>
-        <FieldLabel htmlFor="reward-price">
+        <Field.Label htmlFor="reward-price">
           {t('admin.catalog.form.price')} <span aria-hidden="true">*</span>
-        </FieldLabel>
+        </Field.Label>
         <Input
           id="reward-price"
           name="reward-price"
@@ -63,54 +68,54 @@ export const RewardFields = ({ draft, errors, disabled = false, onChange }: Rewa
           inputMode="numeric"
           autoComplete="off"
           value={draft.price}
-          disabled={disabled}
+          disabled={isDisabled}
           aria-invalid={!!errors.price}
-          aria-describedby={errors.price ? 'reward-price-error' : undefined}
+          aria-describedby={(errors.price && 'reward-price-error') || undefined}
           placeholder={t('admin.catalog.form.price.placeholder')}
           onChange={handlePriceChange}
         />
-        {errors.price && <FieldError id="reward-price-error">{t(errors.price)}</FieldError>}
+        {errors.price && <Field.Error id="reward-price-error">{t(errors.price)}</Field.Error>}
       </Field>
 
       <Field>
-        <FieldLabel htmlFor="reward-description">{t('field.description.label')}</FieldLabel>
+        <Field.Label htmlFor="reward-description">{t('field.description.label')}</Field.Label>
         <InputGroup.Textarea
           id="reward-description"
           name="reward-description"
           className={styles.textarea}
           rows={4}
           value={draft.description}
-          disabled={disabled}
+          disabled={isDisabled}
           placeholder={t('admin.catalog.form.description.placeholder')}
           onChange={handleDescriptionChange}
         />
       </Field>
 
       <Field>
-        <FieldLabel>{t('admin.catalog.type.label')}</FieldLabel>
+        <Field.Label>{t('admin.catalog.type.label')}</Field.Label>
         <div className={styles.choices} role="group" aria-label={t('admin.catalog.type.label')}>
           {REWARD_TYPE_OPTIONS.map((type) => (
             <ThemedChip
               key={type}
               type={type}
               selected={draft.type === type}
-              disabled={disabled}
+              disabled={isDisabled}
               onClick={() => onChange({ ...draft, type })}
             >
               {t(`admin.catalog.type.${type}`)}
             </ThemedChip>
           ))}
         </div>
-        {errors.type && <FieldError>{t(errors.type)}</FieldError>}
+        {errors.type && <Field.Error>{t(errors.type)}</Field.Error>}
       </Field>
 
       <Field>
-        <FieldLabel>{t('categories.label')}</FieldLabel>
+        <Field.Label>{t('categories.label')}</Field.Label>
         <div className={styles.choices} role="group" aria-label={t('categories.label')}>
           <ThemedChip
-            icon={false}
+            hasIcon={false}
             selected={!draft.courseCategory}
-            disabled={disabled}
+            disabled={isDisabled}
             onClick={() => onChange({ ...draft, courseCategory: null })}
           >
             {t('admin.catalog.category.none')}
@@ -121,15 +126,15 @@ export const RewardFields = ({ draft, errors, disabled = false, onChange }: Rewa
               type="category"
               value={category}
               selected={draft.courseCategory === category}
-              disabled={disabled}
+              disabled={isDisabled}
               onClick={() => onChange({ ...draft, courseCategory: category })}
             >
               {t('course.category', { category })}
             </ThemedChip>
           ))}
         </div>
-        {errors.courseCategory && <FieldError>{t(errors.courseCategory)}</FieldError>}
+        {errors.courseCategory && <Field.Error>{t(errors.courseCategory)}</Field.Error>}
       </Field>
-    </FieldGroup>
+    </Field.Group>
   )
 }

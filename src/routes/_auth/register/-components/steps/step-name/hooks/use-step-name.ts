@@ -1,8 +1,6 @@
-import { useSelector } from '@tanstack/react-form'
 import { useNavigate } from '@tanstack/react-router'
-import type { SyntheticEvent } from 'react'
 
-import { useAppForm } from '#/lib/form'
+import { useForm } from '#/hooks'
 
 import { RegisterStep } from '../../../../-constants'
 import { RegisterNameSchema } from '../../../../-schemas'
@@ -12,30 +10,23 @@ export const useStepName = () => {
   const navigate = useNavigate({ from: '/register' })
 
   const register = useRegisterDraft()
-  const form = useAppForm({
-    defaultValues: register.state.name ?? { first: '', last: '' },
-    validators: { onSubmit: RegisterNameSchema },
-    onSubmit: async (submission) => {
-      await register.setState({
-        name: { first: submission.value.first.trim(), last: submission.value.last.trim() },
-      })
-      await navigate({
-        search: { step: RegisterStep.Category },
-        viewTransition: { types: ['slide-forward'] },
-      })
-    },
+  const form = useForm({
+    initialValues: register.state.name ?? { first: '', last: '' },
+    schema: RegisterNameSchema,
   })
 
-  const isSubmitting = useSelector(form.store, (state) => state.isSubmitting)
-
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (form.state.isSubmitting) return
-    void form.handleSubmit()
-  }
+  const handleSubmit = form.handleSubmit(async (values) => {
+    await register.setState({
+      name: { first: values.first.trim(), last: values.last.trim() },
+    })
+    await navigate({
+      search: { step: RegisterStep.Category },
+      viewTransition: { types: ['slide-forward'] },
+    })
+  })
 
   return {
-    state: { isSubmitting },
+    state: { isSubmitting: form.isSubmitting },
     functions: { handleSubmit },
     features: { form },
   }

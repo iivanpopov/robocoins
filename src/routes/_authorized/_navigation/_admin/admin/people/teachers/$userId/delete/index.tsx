@@ -1,23 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  Field,
-  FieldError,
-  FieldLabel,
-  IconButton,
-  Input,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import {
@@ -28,7 +12,7 @@ import {
   TeacherUnavailable,
 } from '../../-components'
 import { useTeacherDeletePage } from '../../-hooks'
-import { parseTeacherIdParams } from '../../-utils'
+import { parseTeacherIdParams } from '../../-lib'
 
 import styles from './index.module.css'
 
@@ -53,7 +37,7 @@ const TeacherDeletePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root bottomSpace>
+    <PageLayout.Root hasBottomSpace>
       <PageLayout.Header>
         <IconButton
           nativeButton={false}
@@ -80,8 +64,8 @@ const TeacherDeletePage = () => {
         />
       )}
       <TeacherUnavailable
-        notFound={state.notFound}
-        notTeacher={state.notTeacher}
+        isNotFound={state.notFound}
+        isNotTeacher={state.notTeacher}
         isMismatch={state.isMismatch}
       />
 
@@ -109,9 +93,9 @@ const TeacherDeletePage = () => {
             note={t('admin.teachers.delete.note')}
           >
             <Field>
-              <FieldLabel htmlFor="teacher-delete-confirmation">
+              <Field.Label htmlFor="teacher-delete-confirmation">
                 {t('admin.teachers.delete.confirm-label')}
-              </FieldLabel>
+              </Field.Label>
               <Input
                 id="teacher-delete-confirmation"
                 name="confirmation"
@@ -121,15 +105,15 @@ const TeacherDeletePage = () => {
                 placeholder={t('teachers.name')}
                 aria-invalid={!!features.confirmationField.error}
                 aria-describedby={
-                  features.confirmationField.error ? 'teacher-delete-error' : undefined
+                  (features.confirmationField.error && 'teacher-delete-error') || undefined
                 }
                 onChange={(event) => features.confirmationField.handleChange(event.target.value)}
                 onBlur={features.confirmationField.handleBlur}
               />
               {!!features.confirmationField.error && (
-                <FieldError id="teacher-delete-error">
+                <Field.Error id="teacher-delete-error">
                   {t('admin.teachers.delete.confirm-error')}
-                </FieldError>
+                </Field.Error>
               )}
             </Field>
           </TeacherForm>
@@ -137,22 +121,22 @@ const TeacherDeletePage = () => {
       )}
 
       {state.isAvailable && (
-        <AlertDialog open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
-          <AlertDialogContent size="sm">
-            <AlertDialogHeader>
-              <AlertDialogTitle>{t('action.delete.confirm-title')}</AlertDialogTitle>
-              <AlertDialogDescription>
+        <AlertDialog.Root open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
+          <AlertDialog.Content size="sm">
+            <AlertDialog.Header>
+              <AlertDialog.Title>{t('action.delete.confirm-title')}</AlertDialog.Title>
+              <AlertDialog.Description>
                 {t('admin.teachers.delete.dialog-description', { name: state.name })}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-              <AlertDialogAction data-variant="danger" onClick={functions.handleConfirmDelete}>
+              </AlertDialog.Description>
+            </AlertDialog.Header>
+            <AlertDialog.Footer>
+              <AlertDialog.Cancel>{t('action.cancel')}</AlertDialog.Cancel>
+              <AlertDialog.Action data-variant="danger" onClick={functions.handleConfirmDelete}>
                 {t('action.confirm')}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+              </AlertDialog.Action>
+            </AlertDialog.Footer>
+          </AlertDialog.Content>
+        </AlertDialog.Root>
       )}
 
       {state.isAvailable && state.isDeletedLocally && (

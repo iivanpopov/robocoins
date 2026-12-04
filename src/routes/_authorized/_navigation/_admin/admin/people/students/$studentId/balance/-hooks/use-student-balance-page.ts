@@ -19,16 +19,16 @@ import {
   type BalanceTransactionResponse,
 } from '#/api/types'
 import { toast } from '#/components/ui'
-import { compareTransactionsByNewest } from '#/routes/-utils'
-import { invalidateStudentBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-actions'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-hooks'
+import { compareTransactionsByNewest } from '#/routes/-lib'
+import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
+import { invalidateStudentBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 import {
   isUnknownResultError,
   runWithTimeout,
-} from '#/routes/_authorized/_navigation/_admin/admin/-utils'
+} from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
 import { BalanceMutationKind } from '../-constants'
-import { getApiErrorKind } from '../../../-utils'
+import { getApiErrorKind } from '../../../-lib'
 
 export const useStudentBalancePage = (studentId: number) => {
   const navigate = useNavigate()
@@ -124,8 +124,8 @@ export const useStudentBalancePage = (studentId: number) => {
 
   const refreshBalanceData = async () => {
     await invalidateStudentBalanceCaches(queryClient, studentId, {
-      throwOnError: true,
-      cancelRefetch: false,
+      shouldThrowOnError: true,
+      shouldCancelRefetch: false,
     })
   }
 
@@ -250,8 +250,8 @@ export const useStudentBalancePage = (studentId: number) => {
     submitBalanceChange(selectedReasons)
   }
 
-  const handleDeductionDialogOpenChange = (open: boolean) => {
-    if (open || changeBalanceMutation.isPending || submittingReference.current) return
+  const handleDeductionDialogOpenChange = (isOpen: boolean) => {
+    if (isOpen || changeBalanceMutation.isPending || submittingReference.current) return
     setPendingDeductionReasons(null)
   }
 
@@ -274,8 +274,8 @@ export const useStudentBalancePage = (studentId: number) => {
     setPendingCancelTransaction(transaction)
   }
 
-  const handleCancelDialogOpenChange = (open: boolean) => {
-    if (open || cancelTransactionMutation.isPending || cancellingReference.current) return
+  const handleCancelDialogOpenChange = (isOpen: boolean) => {
+    if (isOpen || cancelTransactionMutation.isPending || cancellingReference.current) return
     cancelTransactionMutation.reset()
     setPendingCancelTransaction(null)
   }

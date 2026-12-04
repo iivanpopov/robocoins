@@ -1,10 +1,10 @@
 import { useTranslate } from '@kanjou/react'
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 import { Button, Chip, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
 import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants'
-import { cn } from '#/utils/cn'
 
 import { useBalanceChange } from './hooks'
 
@@ -13,7 +13,7 @@ import styles from './balance-change.module.css'
 interface BalanceChangeProps {
   studentId: number
   groupId: number
-  enabled: boolean
+  isEnabled: boolean
   onSuccess: () => void
   children: ReactNode
 }

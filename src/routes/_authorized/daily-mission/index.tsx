@@ -4,10 +4,10 @@ import { createFileRoute, redirect } from '@tanstack/react-router'
 import { getDailyTaskDailyStudentIdDailyTaskGetQueryOptions } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
 import type { StudentProfileResponse } from '#/api/types'
 import { Button, IconButton, Input, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
-import { getHomePath } from '#/routes/-utils'
-import { cn } from '#/utils/cn'
+import { getHomePath } from '#/routes/-lib'
 
 import { useDailyMissionPage } from './-hooks'
 
@@ -19,7 +19,7 @@ const DailyMissionPage = () => {
 
   return (
     <PageLayout.Root variant="comfortable" render={<main />} className={styles.page}>
-      <PageLayout.Header align="end" centered className={styles.header}>
+      <PageLayout.Header align="end" position="center" className={styles.header}>
         <IconButton onClick={functions.handleHome} title={t('navigation.home')}>
           <span className="i-ph:arrow-left-bold" aria-hidden="true" />
         </IconButton>
@@ -102,6 +102,12 @@ const DailyMissionPage = () => {
                 </fieldset>
               )}
               <div className={styles.feedback} aria-live="polite">
+                {state.isAnswerMissing && (
+                  <p role="alert" className={styles['feedback-error']}>
+                    {state.task.type === 'text' && t('daily-mission.answer.required-text')}
+                    {state.task.type !== 'text' && t('daily-mission.answer.required-choice')}
+                  </p>
+                )}
                 {mutations.answer.data && !mutations.answer.data.correct && (
                   <p>{t('daily-mission.answer.incorrect')}</p>
                 )}
@@ -117,7 +123,7 @@ const DailyMissionPage = () => {
                   {t('daily-mission.answer.retry')}
                 </Button>
               )}
-              <Button type="submit" className={styles.check} disabled={!state.canSubmit}>
+              <Button type="submit" className={styles.check} disabled={state.isSubmitDisabled}>
                 {!mutations.answer.isPending && t('daily-mission.answer.submit')}
                 {mutations.answer.isPending && t('daily-mission.answer.submitting')}
               </Button>
@@ -130,24 +136,22 @@ const DailyMissionPage = () => {
 }
 
 export const Route = createFileRoute('/_authorized/daily-mission/')({
-  beforeLoad: ({ context }) => {
-    if (context.user && context.user.role !== 'student') {
-      throw redirect({ to: getHomePath(context.user.role) })
+  beforeLoad: (props) => {
+    if (props.context.user && props.context.user.role !== 'student') {
+      throw redirect({ to: getHomePath(props.context.user.role) })
     }
   },
-  loader: async ({ context }) => {
-    const profile = context.user as StudentProfileResponse
-    return Promise.all([
-      context.queryClient
-        .query({
-          ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({
-            path: { student_id: profile.id },
-          }),
-          retry: false,
-          staleTime: 0,
-        })
-        .catch(() => undefined),
-    ])
+  loader: async (props) => {
+    const profile = props.context.user as StudentProfileResponse
+    return props.context.queryClient
+      .query({
+        ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({
+          path: { student_id: profile.id },
+        }),
+        retry: false,
+        staleTime: 0,
+      })
+      .catch(() => undefined)
   },
   component: DailyMissionPage,
 })

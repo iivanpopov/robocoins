@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ComponentType } from 'react'
+import type { ComponentType } from 'react'
 
 import { RegisterProgress } from './-components/register-progress'
 import StepAvatar from './-components/steps/step-avatar'
@@ -22,13 +22,13 @@ const STEPS: Record<RegisterStep, ComponentType> = {
 }
 
 const RouteComponent = () => {
-  const { step } = Route.useSearch()
+  const search = Route.useSearch()
 
-  const Step = STEPS[step]
+  const Step = STEPS[search.step]
 
   return (
     <main className={styles.root}>
-      {step !== RegisterStep.Success && <RegisterProgress step={step} />}
+      {search.step !== RegisterStep.Success && <RegisterProgress step={search.step} />}
       <div className={styles.content}>
         <Step />
       </div>

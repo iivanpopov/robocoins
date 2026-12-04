@@ -16,7 +16,7 @@
   flex-direction: column;
   gap: var(--spacing-md);
   padding: var(--spacing-md);
-  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
+  background: color-mix(in srgb, var(--brand) 16%, var(--background));
   border-radius: var(--rounded-lg);
 }
 
@@ -67,7 +67,7 @@
   flex-direction: column;
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
-  background: var(--surface);
+  background: var(--background);
   border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);

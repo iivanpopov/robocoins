@@ -4,3 +4,34 @@
   justify-content: center;
   min-height: 100dvh;
 }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  padding-block: max(var(--spacing-md), env(safe-area-inset-top))
+    max(var(--spacing-md), env(safe-area-inset-bottom));
+  padding-inline: max(var(--spacing-lg), env(safe-area-inset-left))
+    max(var(--spacing-lg), env(safe-area-inset-right));
+  overflow: clip;
+  background: var(--background);
+}
+
+.content {
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.body {
+  display: grid;
+  gap: var(--spacing-md);
+  justify-items: center;
+  inline-size: 100cqw;
+}
+
+.title {
+  font-weight: 700;
+  text-align: center;
+}

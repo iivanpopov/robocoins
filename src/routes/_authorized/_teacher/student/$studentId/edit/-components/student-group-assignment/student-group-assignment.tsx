@@ -1,21 +1,10 @@
 import { useTranslate } from '@kanjou/react'
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, Button, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 import type { Avatar as AvatarName } from '#/routes/-constants'
-import { cn } from '#/utils/cn'
 
 import { GroupPicker, MembershipRow } from './components'
 import { useStudentGroupAssignment } from './hooks'
@@ -80,7 +69,7 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
             <MembershipRow
               key={group.id}
               group={group}
-              disabled={isBusy}
+              isDisabled={isBusy}
               onTransfer={assignment.functions.handleOpenTransfer}
               onRemove={assignment.functions.handleOpenRemove}
             />
@@ -99,14 +88,14 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
       )}
 
       {confirmation && (
-        <AlertDialog
+        <AlertDialog.Root
           open
           onOpenChange={(open) => {
             if (!open) assignment.functions.handleCloseDialog()
           }}
         >
-          <AlertDialogContent size="sm">
-            <AlertDialogHeader>
+          <AlertDialog.Content size="sm">
+            <AlertDialog.Header>
               <div className={styles['confirm-identity']}>
                 <UserAvatar
                   name={props.studentName}
@@ -116,10 +105,10 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
                 />
                 <span>{props.studentName}</span>
               </div>
-              <AlertDialogTitle>
+              <AlertDialog.Title>
                 {t(`student.edit.groups.${confirmation.action.kind}-confirm-title`)}
-              </AlertDialogTitle>
-              <AlertDialogDescription>
+              </AlertDialog.Title>
+              <AlertDialog.Description>
                 {confirmation.action.kind === 'add' &&
                   t('student.edit.groups.confirm.add-description', {
                     student: props.studentName,
@@ -136,8 +125,8 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
                     student: props.studentName,
                     group: confirmation.action.source.name,
                   })}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
+              </AlertDialog.Description>
+            </AlertDialog.Header>
             {confirmation.action.kind === 'transfer' && (
               <p className={styles.note}>
                 {t('student.edit.groups.remove.description', {
@@ -151,9 +140,9 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
                 {confirmation.failure === 'error' && t('student.edit.groups.error')}
               </InlineError>
             )}
-            <AlertDialogFooter>
-              <AlertDialogCancel disabled={isBusy}>{t('action.cancel')}</AlertDialogCancel>
-              <AlertDialogAction
+            <AlertDialog.Footer>
+              <AlertDialog.Cancel disabled={isBusy}>{t('action.cancel')}</AlertDialog.Cancel>
+              <AlertDialog.Action
                 className={cn(confirmation.action.kind === 'remove' && styles.remove)}
                 onClick={assignment.functions.handleConfirm}
                 disabled={isBusy}
@@ -161,10 +150,10 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
               >
                 {isBusy && <Loader />}
                 {t(CONFIRM_LABELS[confirmation.action.kind])}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+              </AlertDialog.Action>
+            </AlertDialog.Footer>
+          </AlertDialog.Content>
+        </AlertDialog.Root>
       )}
     </div>
   )

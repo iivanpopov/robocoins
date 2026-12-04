@@ -1,19 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 
-import {
-  Button,
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-  IconButton,
-} from '#/components/ui'
+import { Button, Drawer, IconButton } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { UserCard } from '#/routes/-components'
-import { cn } from '#/utils/cn'
 
 import recencyStyles from '../reward-recency.module.css'
 import styles from './rewards-guide.module.css'
@@ -22,15 +11,15 @@ export const RewardsGuide = () => {
   const t = useTranslate()
 
   return (
-    <Drawer showSwipeHandle>
-      <DrawerTrigger render={<IconButton title={t('group.rewards.guide.title')} />}>
+    <Drawer.Root showSwipeHandle>
+      <Drawer.Trigger render={<IconButton title={t('group.rewards.guide.title')} />}>
         <span aria-hidden="true" className="i-ph:question-mark-bold" />
-      </DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>{t('group.rewards.guide.title')}</DrawerTitle>
-          <DrawerDescription>{t('group.rewards.guide.description')}</DrawerDescription>
-        </DrawerHeader>
+      </Drawer.Trigger>
+      <Drawer.Content>
+        <Drawer.Header>
+          <Drawer.Title>{t('group.rewards.guide.title')}</Drawer.Title>
+          <Drawer.Description>{t('group.rewards.guide.description')}</Drawer.Description>
+        </Drawer.Header>
         <div className={styles.body}>
           <section className={styles.section}>
             <h3 className={styles.heading}>{t('group.rewards.guide.example')}</h3>
@@ -130,10 +119,10 @@ export const RewardsGuide = () => {
           </section>
           <p className={styles.note}>{t('group.rewards.guide.counts')}</p>
         </div>
-        <DrawerFooter>
-          <DrawerClose render={<Button />}>{t('group.rewards.guide.close')}</DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
+        <Drawer.Footer>
+          <Drawer.Close render={<Button />}>{t('group.rewards.guide.close')}</Drawer.Close>
+        </Drawer.Footer>
+      </Drawer.Content>
+    </Drawer.Root>
   )
 }

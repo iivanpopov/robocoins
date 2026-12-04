@@ -1,14 +1,14 @@
 import { useTranslate } from '@kanjou/react'
 
 import { Button, Loader } from '#/components/ui'
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import type {
   MembershipAdditionStatus,
   MembershipOperationMode,
   MembershipOperationResult,
   MembershipRemovalStatus,
-} from '../../-types'
+} from '../../-lib'
 
 import styles from './membership-result-panel.module.css'
 

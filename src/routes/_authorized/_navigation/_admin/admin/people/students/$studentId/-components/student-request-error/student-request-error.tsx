@@ -2,8 +2,8 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import { Button } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
-import { cn } from '#/utils/cn'
 
 import styles from './student-request-error.module.css'
 
@@ -17,26 +17,18 @@ export interface StudentRequestErrorProps {
   className?: string
 }
 
-export const StudentRequestError = ({
-  status,
-  message,
-  forbiddenMessage,
-  notFoundMessage,
-  onRetry,
-  isRetrying,
-  className,
-}: StudentRequestErrorProps) => {
+export const StudentRequestError = (props: StudentRequestErrorProps) => {
   const t = useTranslate()
 
   return (
-    <div className={cn(styles.wrapper, className)}>
-      <InlineError onRetry={onRetry} isRetrying={isRetrying}>
-        {status === 401 && t('error.session')}
-        {status === 403 && (forbiddenMessage ?? t('error.forbidden'))}
-        {status === 404 && (notFoundMessage ?? t('students.not-found'))}
-        {status !== 401 && status !== 403 && status !== 404 && message}
+    <div className={cn(styles.wrapper, props.className)}>
+      <InlineError onRetry={props.onRetry} isRetrying={props.isRetrying}>
+        {props.status === 401 && t('error.session')}
+        {props.status === 403 && (props.forbiddenMessage ?? t('error.forbidden'))}
+        {props.status === 404 && (props.notFoundMessage ?? t('students.not-found'))}
+        {props.status !== 401 && props.status !== 403 && props.status !== 404 && props.message}
       </InlineError>
-      {status === 401 && (
+      {props.status === 401 && (
         <Button
           variant="link"
           nativeButton={false}

@@ -2,23 +2,27 @@ import { useTranslate } from '@kanjou/react'
 
 import type { BalanceTransactionResponse } from '#/api/types'
 import { Button } from '#/components/ui'
-import { formatSignedAmount } from '#/routes/-utils'
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
+import { formatSignedAmount } from '#/routes/-lib'
 
 import styles from './transaction-row.module.css'
 
 export interface TransactionRowProps {
   transaction: BalanceTransactionResponse
-  cancelDisabled: boolean
+  isCancelDisabled: boolean
   onCancel: (transaction: BalanceTransactionResponse) => void
 }
 
-export const TransactionRow = (props: TransactionRowProps) => {
+export const TransactionRow = ({
+  transaction,
+  isCancelDisabled,
+  onCancel,
+}: TransactionRowProps) => {
   const t = useTranslate()
 
-  const isDeposit = props.transaction.operation === 'deposit'
-  const isCancelled = !!props.transaction.cancelled_at
-  const reasons = props.transaction.reason ?? []
+  const isDeposit = transaction.operation === 'deposit'
+  const isCancelled = !!transaction.cancelled_at
+  const reasons = transaction.reason ?? []
 
   return (
     <li className={cn(styles.item, isCancelled && styles.cancelled)}>
@@ -26,11 +30,11 @@ export const TransactionRow = (props: TransactionRowProps) => {
         <span
           className={cn(styles.amount, isDeposit && styles.deposit, !isDeposit && styles.deduct)}
         >
-          {isDeposit && formatSignedAmount(props.transaction.amount, true)}
-          {!isDeposit && formatSignedAmount(-props.transaction.amount, true)}
+          {isDeposit && formatSignedAmount(transaction.amount)}
+          {!isDeposit && formatSignedAmount(-transaction.amount)}
         </span>
-        <time dateTime={props.transaction.created_at} className={styles.date}>
-          {t('history.date', { date: new Date(props.transaction.created_at) })}
+        <time dateTime={transaction.created_at} className={styles.date}>
+          {t('history.date', { date: new Date(transaction.created_at) })}
         </time>
       </div>
 
@@ -44,11 +48,11 @@ export const TransactionRow = (props: TransactionRowProps) => {
         {!isCancelled && (
           <Button
             variant="ghost"
-            disabled={props.cancelDisabled}
+            disabled={isCancelDisabled}
             aria-label={t('admin.balance.cancel.trigger', {
-              amount: props.transaction.amount,
+              amount: transaction.amount,
             })}
-            onClick={() => props.onCancel(props.transaction)}
+            onClick={() => onCancel(transaction)}
           >
             <span aria-hidden="true" className="i-ph:arrow-counter-clockwise-bold" />
             {t('action.cancel')}

@@ -49,7 +49,7 @@
   &[aria-pressed='false'],
   &[aria-selected='false'],
   &[data-variant='light'] {
-    background: var(--surface);
+    background: var(--background);
 
     &:hover:not(:disabled, [data-disabled]) {
       background: var(--muted);

@@ -1,9 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 
-import { Avatar, AvatarFallback, AvatarImage, Button, Loader } from '#/components/ui'
+import { Avatar, Button, Loader } from '#/components/ui'
 import { LearningCard } from '#/routes/-components'
 import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
-import { getAvatarUrl, getInitial, parseGroupSchedule } from '#/routes/-utils'
+import { getAvatarUrl, getInitial, parseGroupSchedule } from '#/routes/-lib'
 import { AuthLayout } from '#/routes/_auth/-components'
 
 import { RegisterStep } from '../../../-constants'
@@ -31,9 +31,9 @@ export const StepView = () => {
           <div className={styles.card}>
             {(state.name || state.avatar) && (
               <div className={styles.profile}>
-                <Avatar className={styles.avatar} aria-hidden="true">
+                <Avatar.Root className={styles.avatar} aria-hidden="true">
                   {state.avatar && (
-                    <AvatarImage
+                    <Avatar.Image
                       className={styles.image}
                       src={getAvatarUrl(state.avatar)}
                       alt=""
@@ -41,11 +41,11 @@ export const StepView = () => {
                     />
                   )}
                   {state.name && (
-                    <AvatarFallback className={styles.fallback}>
+                    <Avatar.Fallback className={styles.fallback}>
                       {getInitial(state.name)}
-                    </AvatarFallback>
+                    </Avatar.Fallback>
                   )}
-                </Avatar>
+                </Avatar.Root>
                 {state.name && <p className={styles.name}>{state.name}</p>}
               </div>
             )}

@@ -1,20 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import {
-  Button,
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  IconButton,
-  Input,
-  Loader,
-} from '#/components/ui'
+import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
-import { parseGroupIdParams } from '../../-utils'
+import { parseGroupIdParams } from '../../-lib'
 import { useGroupRenamePage } from './-hooks'
 
 const GroupRenameRoute = () => {
@@ -79,11 +70,11 @@ const GroupRenamePage = () => {
         <GroupForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('action.rename')}
-          submitDisabled={state.isUnchanged}
+          isSubmitDisabled={state.isUnchanged}
           note={t('admin.groups.rename.note')}
         >
           <Field>
-            <FieldLabel htmlFor="group-rename-name">{t('groups.name')}</FieldLabel>
+            <Field.Label htmlFor="group-rename-name">{t('groups.name')}</Field.Label>
             <Input
               id="group-rename-name"
               name="name"
@@ -95,10 +86,10 @@ const GroupRenamePage = () => {
               onBlur={features.nameField.handleBlur}
             />
             {!!features.nameField.error && (
-              <FieldError>{t('admin.groups.create.name-error')}</FieldError>
+              <Field.Error>{t('admin.groups.create.name-error')}</Field.Error>
             )}
             {state.isUnchanged && (
-              <FieldDescription>{t('validation.name-unchanged')}</FieldDescription>
+              <Field.Description>{t('validation.name-unchanged')}</Field.Description>
             )}
           </Field>
         </GroupForm>

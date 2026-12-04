@@ -1,8 +1,8 @@
 import type { ComponentProps } from 'react'
 
 import { Typography } from '#/components/ui/typography'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components/inline-error'
-import { cn } from '#/utils/cn'
 
 import styles from './auth-layout.module.css'
 
@@ -22,10 +22,10 @@ const AuthLayoutBottom = (props: ComponentProps<'div'>) => {
   return <div {...props} className={cn(styles.bottom, props.className)} />
 }
 
-const AuthLayoutFooter = (props: Pick<ComponentProps<'div'>, 'children'>) => {
+const AuthLayoutFooter = ({ children }: Pick<ComponentProps<'div'>, 'children'>) => {
   return (
     <Typography variant="caption" className={styles.footer}>
-      {props.children}
+      {children}
     </Typography>
   )
 }

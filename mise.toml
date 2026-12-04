@@ -2,3 +2,4 @@
 node = "26.5.0"
 pnpm = "11.20.0"
 vp = "1.8.0"
+wrangler = { version = "latest", allow_builds = ["esbuild", "sharp", "workerd"] }

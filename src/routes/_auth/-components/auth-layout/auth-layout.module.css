@@ -1,5 +1,5 @@
 .root {
-  --error-surface: var(--surface);
+  --error-surface: var(--background);
 
   display: flex;
   flex: 1;

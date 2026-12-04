@@ -10,7 +10,7 @@ import {
   GroupStudentRow,
   GroupTeacherRow,
 } from '../-components'
-import { parseGroupIdParams } from '../-utils'
+import { parseGroupIdParams } from '../-lib'
 import { useGroupDetailsPage } from './-hooks'
 
 import styles from './index.module.css'
@@ -139,59 +139,6 @@ const GroupDetailsPage = () => {
                 </span>
                 <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
-              {/* No API integration: rename, course change, and deletion only update local state.
-              <Link
-                to="/admin/groups/$groupId/rename"
-                params={{ groupId: state.groupId }}
-                className={styles.action}
-              >
-                <span aria-hidden="true" className={styles['action-icon']} data-icon="rename">
-                  <span className="i-ph:pencil-simple-bold" />
-                </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('admin.groups.detail.rename')}</span>
-                  <span className={styles['action-description']}>
-                    {t('admin.groups.detail.rename-description')}
-                  </span>
-                </span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
-              </Link>
-              <Link
-                to="/admin/groups/$groupId/course"
-                params={{ groupId: state.groupId }}
-                className={styles.action}
-              >
-                <span aria-hidden="true" className={styles['action-icon']} data-icon="course">
-                  <span className="i-ph:books-bold" />
-                </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>
-                    {t('admin.groups.change-course.action')}
-                  </span>
-                  <span className={styles['action-description']}>
-                    {t('admin.groups.detail.change-course-description')}
-                  </span>
-                </span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
-              </Link>
-              <Link
-                to="/admin/groups/$groupId/delete"
-                params={{ groupId: state.groupId }}
-                className={styles.action}
-                data-tone="error"
-              >
-                <span aria-hidden="true" className={styles['action-icon']} data-icon="delete">
-                  <span className="i-ph:trash-bold" />
-                </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('admin.groups.delete.action')}</span>
-                  <span className={styles['action-description']}>
-                    {t('admin.groups.detail.delete-description')}
-                  </span>
-                </span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
-              </Link>
-              */}
             </div>
           </section>
         </>

@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams, useSearch } from '@tanstack/react-router'
 import * as v from 'valibot'
 
-import { Button, Field, FieldDescription, FieldLabel, IconButton, Loader } from '#/components/ui'
+import { Button, Field, IconButton, Loader } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 import { ALL_COURSE_CATEGORIES } from '#/routes/-constants'
 
@@ -13,7 +13,7 @@ import {
   CourseRequestError,
   ResultPanel,
 } from '../../-components'
-import { parseCourseIdParams } from '../../-utils'
+import { parseCourseIdParams } from '../../-lib'
 import { useCourseCategoryPage } from './-hooks'
 
 import styles from './index.module.css'
@@ -40,12 +40,11 @@ export const Route = createFileRoute(
 
 const CourseCategoryPage = () => {
   const { state, functions, features } = useCourseCategoryPage()
+  const t = useTranslate()
 
   const search = useSearch({
     from: '/_authorized/_navigation/_admin/admin/courses/$courseId/category/',
   })
-
-  const t = useTranslate()
 
   const backToCategories = search.from === 'categories'
 
@@ -109,10 +108,10 @@ const CourseCategoryPage = () => {
         <CourseForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('admin.courses.category.action')}
-          submitDisabled={state.isUnchanged}
+          isSubmitDisabled={state.isUnchanged}
         >
           <Field>
-            <FieldLabel>{t('categories.label')}</FieldLabel>
+            <Field.Label>{t('categories.label')}</Field.Label>
             <CourseCategoryChips
               value={features.categoryField.value}
               onSelect={(category) => {
@@ -121,7 +120,7 @@ const CourseCategoryPage = () => {
               }}
             />
             {state.isUnchanged && (
-              <FieldDescription>{t('admin.courses.category.same')}</FieldDescription>
+              <Field.Description>{t('admin.courses.category.same')}</Field.Description>
             )}
           </Field>
         </CourseForm>

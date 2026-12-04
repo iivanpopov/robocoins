@@ -1,6 +1,6 @@
 import { useTranslate } from '@kanjou/react'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import { useLessonRewards } from './hooks'
 

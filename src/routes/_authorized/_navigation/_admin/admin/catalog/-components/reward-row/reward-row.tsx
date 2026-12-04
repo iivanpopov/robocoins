@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import type { RewardResponse } from '#/api/types'
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import { RewardCategoryName } from '../reward-category-name'
 

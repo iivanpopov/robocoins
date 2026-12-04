@@ -9,7 +9,7 @@ import {
   useShowStudentCredentialsStudentStudentIdCredentialsGet,
 } from '#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet'
 
-import { getRequestErrorStatus } from '../../-utils'
+import { getRequestErrorStatus } from '../../-lib'
 import { useCopyAccessCode } from '../../../-hooks'
 
 export const useStudentAccessPage = () => {

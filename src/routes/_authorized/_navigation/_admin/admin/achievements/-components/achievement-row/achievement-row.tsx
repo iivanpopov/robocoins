@@ -14,22 +14,22 @@ export interface AchievementRowProps {
   achievement: AchievementResponse
 }
 
-export const AchievementRow = (props: AchievementRowProps) => {
+export const AchievementRow = ({ achievement }: AchievementRowProps) => {
   const t = useTranslate()
-  const tier = getAchievementArtworkTier(props.achievement.required_coins)
+  const tier = getAchievementArtworkTier(achievement.required_coins)
 
   return (
     <article className={styles.row}>
-      <AchievementArtwork requiredCoins={props.achievement.required_coins} size="md" />
+      <AchievementArtwork requiredCoins={achievement.required_coins} size="md" />
       <div className={styles.body}>
-        <h2 className={styles.name}>{props.achievement.name}</h2>
-        <p className={styles.description}>{props.achievement.description}</p>
+        <h2 className={styles.name}>{achievement.name}</h2>
+        <p className={styles.description}>{achievement.description}</p>
         <p className={styles.meta}>
-          <span>{t(`admin.achievements.form.type.${props.achievement.type}`)}</span>
-          {props.achievement.required_coins !== null && <span>{t(tier.labelKey)}</span>}
-          {props.achievement.required_coins !== null && (
+          <span>{t(`admin.achievements.form.type.${achievement.type}`)}</span>
+          {achievement.required_coins !== null && <span>{t(tier.labelKey)}</span>}
+          {achievement.required_coins !== null && (
             <span className={styles.threshold}>
-              {t('achievements.required', { count: props.achievement.required_coins })}
+              {t('achievements.required', { count: achievement.required_coins })}
             </span>
           )}
         </p>
@@ -40,7 +40,7 @@ export const AchievementRow = (props: AchievementRowProps) => {
         render={
           <Link
             to="/admin/achievements/$achievementId/delete"
-            params={{ achievementId: props.achievement.id }}
+            params={{ achievementId: achievement.id }}
           />
         }
       >

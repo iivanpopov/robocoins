@@ -1,18 +1,18 @@
-import { RefObject, useRef, useState } from 'react'
+import { type RefObject, useRef, useState } from 'react'
 
-import { SwipeEvent, UseSwipeValue, useSwipe } from '#/hooks'
+import { type SwipeEvent, type UseSwipeValue, useSwipe } from '#/hooks'
 
 import {
   isCancelledSwipe,
   isPrimaryPointer,
   resolveSwipeAxis,
   SWIPE_AXIS_DOMINANCE_RATIO,
-} from '../../../utils'
+} from '../../../lib'
 
 const FULL_SWIPE_WIDTH_RATIO = 0.4
 
 interface UseTransactionSwipeProps {
-  enabled: boolean
+  isEnabled: boolean
 }
 
 export const useTransactionSwipe = (
@@ -29,7 +29,7 @@ export const useTransactionSwipe = (
   } | null>(null)
 
   const handleOpenConfirmation = () => {
-    if (props.enabled) setIsConfirming(true)
+    if (props.isEnabled) setIsConfirming(true)
   }
 
   const handleCloseConfirmation = () => {
@@ -40,7 +40,7 @@ export const useTransactionSwipe = (
     if (event.target instanceof Element && event.target.closest('[data-confirm-action]')) return
 
     gestureReference.current = null
-    if (!props.enabled) return
+    if (!props.isEnabled) return
     if (!isPrimaryPointer(event)) return
 
     const width = elementReference.current?.getBoundingClientRect().width ?? 0
@@ -56,7 +56,7 @@ export const useTransactionSwipe = (
 
   const handleSwipeMove = (value: UseSwipeValue) => {
     const gesture = gestureReference.current
-    if (!gesture || !props.enabled) return
+    if (!gesture || !props.isEnabled) return
 
     gesture.axis = resolveSwipeAxis(value, gesture.axis)
 
@@ -76,7 +76,7 @@ export const useTransactionSwipe = (
     setIsReady(false)
 
     if (isCancelledSwipe(event)) return
-    if (!props.enabled || !gesture || gesture.axis !== 'horizontal') return
+    if (!props.isEnabled || !gesture || gesture.axis !== 'horizontal') return
     if (value.lengthX <= Math.abs(value.lengthY) * SWIPE_AXIS_DOMINANCE_RATIO) return
     if (value.lengthX < gesture.width * FULL_SWIPE_WIDTH_RATIO) return
 

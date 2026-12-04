@@ -4,21 +4,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { BalanceChangeType } from '#/api/types'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  Chip,
-  IconButton,
-  InputGroup,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, Button, Chip, IconButton, InputGroup, Loader } from '#/components/ui'
 import { VisuallyHidden } from '#/components/ui/visually-hidden'
 import { PageLayout } from '#/routes/-components/page-layout'
 
@@ -153,8 +139,8 @@ const OperationsPage = () => {
                       <BulkStudentRow
                         key={student.id}
                         student={student}
-                        selected={state.selectedIds.includes(student.id)}
-                        disabled={state.isRunning}
+                        isSelected={state.selectedIds.includes(student.id)}
+                        isDisabled={state.isRunning}
                         onToggle={functions.handleStudentToggle}
                       />
                     ))}
@@ -266,7 +252,7 @@ const OperationsPage = () => {
             hasUnresolvedUnknown={state.hasUnresolvedUnknown}
             canAcknowledgeUnknown={state.canAcknowledgeUnknown}
             isRunning={state.isRunning}
-            refreshError={state.refreshError}
+            hasRefreshError={state.refreshError}
             isRefreshing={state.isRefreshing}
             onRetryFailed={functions.handleRequestRetry}
             onAcknowledgeUnknown={functions.handleAcknowledgeUnknownResults}
@@ -286,32 +272,35 @@ const OperationsPage = () => {
         </article>
       )}
 
-      <AlertDialog open={!!state.pendingOperation} onOpenChange={functions.handleConfirmOpenChange}>
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('admin.operations.confirm.title')}</AlertDialogTitle>
+      <AlertDialog.Root
+        open={!!state.pendingOperation}
+        onOpenChange={functions.handleConfirmOpenChange}
+      >
+        <AlertDialog.Content size="sm">
+          <AlertDialog.Header>
+            <AlertDialog.Title>{t('admin.operations.confirm.title')}</AlertDialog.Title>
             {!isRetry && (
-              <AlertDialogDescription>
+              <AlertDialog.Description>
                 {t('admin.operations.confirm.description', {
                   count: confirmStudentCount,
                   direction: pendingDirectionLabel,
                   reasons: pendingReasonsLabel,
                 })}
-              </AlertDialogDescription>
+              </AlertDialog.Description>
             )}
             {isRetry && (
-              <AlertDialogDescription>
+              <AlertDialog.Description>
                 {t('admin.operations.confirm.retry-description', {
                   count: confirmStudentCount,
                   direction: pendingDirectionLabel,
                   reasons: pendingReasonsLabel,
                 })}
-              </AlertDialogDescription>
+              </AlertDialog.Description>
             )}
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={state.isRunning}>{t('action.cancel')}</AlertDialogCancel>
-            <AlertDialogAction
+          </AlertDialog.Header>
+          <AlertDialog.Footer>
+            <AlertDialog.Cancel disabled={state.isRunning}>{t('action.cancel')}</AlertDialog.Cancel>
+            <AlertDialog.Action
               onClick={functions.handleConfirm}
               disabled={state.isRunning}
               aria-busy={state.isRunning}
@@ -319,19 +308,21 @@ const OperationsPage = () => {
               {state.isRunning && <Loader />}
               {!isRetry && t('admin.operations.confirm.action')}
               {isRetry && t('admin.operations.confirm.retry-action')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+            </AlertDialog.Action>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog.Root>
     </PageLayout.Root>
   )
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/operations/')({
-  loader: async ({ context }) => {
+  loader: async (props) => {
     await Promise.all([
-      context.queryClient.query(getAllStudentsStudentGetQueryOptions()).catch(() => undefined),
-      context.queryClient
+      props.context.queryClient
+        .query(getAllStudentsStudentGetQueryOptions())
+        .catch(() => undefined),
+      props.context.queryClient
         .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
         .catch(() => undefined),
     ])

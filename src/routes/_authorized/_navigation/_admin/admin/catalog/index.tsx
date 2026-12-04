@@ -2,9 +2,9 @@ import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { Button, Field, InputGroup, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError, ThemedChip } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
-import { cn } from '#/utils/cn'
 
 import { RewardRow } from './-components'
 import { ALL_FILTER, REWARD_FILTER_CATEGORY_OPTIONS, REWARD_TYPE_OPTIONS } from './-constants'
@@ -19,7 +19,7 @@ const CatalogPage = () => {
 
   return (
     <PageLayout.Root className={styles.page}>
-      <PageLayout.Header centered>
+      <PageLayout.Header position="center">
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.catalog.title')}</PageLayout.Title>
         </PageLayout.Heading>
@@ -63,7 +63,7 @@ const CatalogPage = () => {
           <span className={styles['filter-label']}>{t('admin.catalog.type.label')}</span>
           <div className={styles.chips} role="group" aria-label={t('admin.catalog.type.label')}>
             <ThemedChip
-              icon={false}
+              hasIcon={false}
               selected={state.type === ALL_FILTER}
               onClick={() => functions.handleTypeChange(ALL_FILTER)}
             >
@@ -86,7 +86,7 @@ const CatalogPage = () => {
           <span className={styles['filter-label']}>{t('categories.label')}</span>
           <div className={cn(styles.chips, styles.scroll)}>
             <ThemedChip
-              icon={false}
+              hasIcon={false}
               selected={state.category === ALL_FILTER}
               onClick={() => functions.handleCategoryChange(ALL_FILTER)}
             >

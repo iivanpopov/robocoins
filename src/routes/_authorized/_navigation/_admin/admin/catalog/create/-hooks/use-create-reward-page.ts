@@ -5,13 +5,13 @@ import { useCreateRewardRewardsPost } from '#/api/hooks/useCreateRewardRewardsPo
 import { getAllRewardsRewardsGetQueryKey } from '#/api/hooks/useGetAllRewardsRewardsGet'
 
 import { useRewardImagePicker } from '../../-hooks'
-import type { RewardDraft } from '../../-types'
+import type { RewardDraft } from '../../-lib'
 import {
   createEmptyRewardDraft,
   getRewardDraftErrors,
   getRewardRequestErrorKey,
   toCreateRewardRequest,
-} from '../../-utils'
+} from '../../-lib'
 
 export const useCreateRewardPage = () => {
   const queryClient = useQueryClient()

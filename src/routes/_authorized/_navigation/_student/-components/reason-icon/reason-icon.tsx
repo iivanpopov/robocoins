@@ -1,4 +1,4 @@
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './reason-icon.module.css'
 
@@ -20,7 +20,7 @@ const REASON_ICONS: Record<string, string> = {
   mistake: 'i-ph:warning-circle-bold',
 }
 
-const REASON_TONES: Record<string, string> = {
+const REASON_TONES: Record<string, string | undefined> = {
   theory: styles.theory,
   practice_completed: styles.practice,
   additional_task_completed: styles.additional,
@@ -32,13 +32,13 @@ export interface ReasonIconProps {
   reason?: string | null
 }
 
-export const ReasonIcon = (props: ReasonIconProps) => {
-  const reason = props.reason ?? ''
+export const ReasonIcon = ({ reason }: ReasonIconProps) => {
+  const key = reason ?? ''
 
   return (
     <span
       aria-hidden="true"
-      className={cn(REASON_ICONS[reason] ?? FALLBACK_ICON, REASON_TONES[reason])}
+      className={cn(REASON_ICONS[key] ?? FALLBACK_ICON, REASON_TONES[key])}
     />
   )
 }

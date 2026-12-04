@@ -1,14 +1,14 @@
-import { formOptions } from '@tanstack/react-form'
 import type * as v from 'valibot'
 
 import { CreateCourseStateSchema } from '../../-schemas'
 
-const defaultValues: v.InferInput<typeof CreateCourseStateSchema> = {
-  name: '',
-  category: 'embedded',
-}
+export type CreateCourseFormValues = v.InferInput<typeof CreateCourseStateSchema>
 
-export const createCourseFormOptions = formOptions({
-  defaultValues,
-  validators: { onChange: CreateCourseStateSchema },
-})
+export const createCourseFormOptions = {
+  initialValues: {
+    name: '',
+    category: 'embedded',
+  } satisfies CreateCourseFormValues,
+  schema: CreateCourseStateSchema,
+  shouldValidateOnChange: true,
+}

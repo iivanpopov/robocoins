@@ -1,32 +1,31 @@
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
-import { getAchievementArtworkUrl } from '../../utils'
+import { getAchievementArtworkUrl } from '../../lib'
 
 import styles from './achievement-artwork.module.css'
 
 export interface AchievementArtworkProps {
   requiredCoins: number | null
   size?: 'sm' | 'md' | 'lg'
-  earned?: boolean
+  isEarned?: boolean
   className?: string
 }
 
-export const AchievementArtwork = (props: AchievementArtworkProps) => {
-  const size = props.size ?? 'md'
-  const earned = props.earned ?? true
+export const AchievementArtwork = ({
+  size = 'md',
+  isEarned,
+  className,
+  requiredCoins,
+}: AchievementArtworkProps) => {
+  const earned = isEarned ?? true
 
   return (
     <span
-      className={cn(styles.artwork, styles[size], props.className)}
+      className={cn(styles.artwork, styles[size], className)}
       data-earned={earned}
       aria-hidden="true"
     >
-      <img
-        src={getAchievementArtworkUrl(props.requiredCoins)}
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
+      <img src={getAchievementArtworkUrl(requiredCoins)} alt="" loading="lazy" decoding="async" />
     </span>
   )
 }

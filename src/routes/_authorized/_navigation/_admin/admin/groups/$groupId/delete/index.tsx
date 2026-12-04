@@ -1,20 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import {
-  Button,
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  IconButton,
-  Input,
-  Loader,
-} from '#/components/ui'
+import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
-import { getGroupErrorKey, parseGroupIdParams } from '../../-utils'
+import { getGroupErrorKey, parseGroupIdParams } from '../../-lib'
 import { GroupDeleteDialog } from './-components'
 import { useGroupDeletePage } from './-hooks'
 
@@ -72,11 +63,11 @@ const GroupDeletePage = () => {
           submitClassName={styles.danger}
           note={t('admin.groups.delete.note')}
         >
-          <FieldDescription>{t('admin.groups.delete.warning')}</FieldDescription>
+          <Field.Description>{t('admin.groups.delete.warning')}</Field.Description>
           <Field>
-            <FieldLabel htmlFor="group-delete-confirmation">
+            <Field.Label htmlFor="group-delete-confirmation">
               {t('admin.groups.delete.confirm-label')}
-            </FieldLabel>
+            </Field.Label>
             <Input
               id="group-delete-confirmation"
               name="confirmation"
@@ -89,9 +80,9 @@ const GroupDeletePage = () => {
               onBlur={features.confirmationField.handleBlur}
             />
             {confirmationErrorId && (
-              <FieldError id={confirmationErrorId}>
+              <Field.Error id={confirmationErrorId}>
                 {t('admin.groups.delete.confirm-error')}
-              </FieldError>
+              </Field.Error>
             )}
           </Field>
         </GroupForm>
@@ -100,7 +91,7 @@ const GroupDeletePage = () => {
       {state.group && (
         <GroupDeleteDialog
           groupName={state.group.name}
-          open={state.isDialogOpen}
+          isOpen={state.isDialogOpen}
           onOpenChange={functions.handleDialogOpenChange}
           onConfirm={functions.handleConfirmDelete}
         />

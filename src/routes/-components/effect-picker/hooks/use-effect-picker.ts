@@ -5,7 +5,7 @@ import {
   type AvatarRing,
   type AvailableAvatarRing,
 } from '#/routes/-constants'
-import { isAvatarRingAvailable } from '#/routes/-utils'
+import { isAvatarRingAvailable } from '#/routes/-lib'
 
 const RING_LABEL_KEYS = {
   none: 'profile.edit.ring.none',
@@ -19,7 +19,7 @@ export interface UseEffectPickerOptions {
   value: AvatarRing
   persistedValue: AvatarRing
   onChange: (ring: AvailableAvatarRing) => void
-  disabled?: boolean
+  isDisabled?: boolean
 }
 
 export const useEffectPicker = (options: UseEffectPickerOptions) => {
@@ -39,7 +39,7 @@ export const useEffectPicker = (options: UseEffectPickerOptions) => {
   }))
 
   const handleSelect = (ring: AvatarRing) => {
-    if (options.disabled || !isAvatarRingAvailable(ring) || ring === options.value) return
+    if (options.isDisabled || !isAvatarRingAvailable(ring) || ring === options.value) return
     options.onChange(ring)
   }
 

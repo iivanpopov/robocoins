@@ -1,20 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 import { useId, useState } from 'react'
 
-import {
-  Checkbox,
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  InputGroup,
-  Loader,
-} from '#/components/ui'
+import { Checkbox, Field, InputGroup, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError, UserCard } from '#/routes/-components'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { cn } from '#/utils/cn'
 
-import type { TeacherOption } from '../../-types'
+import type { TeacherOption } from '../../-lib'
 import { TEACHER_ASSIGNMENT_MAX } from '../../../-constants'
 
 import styles from './teacher-picker.module.css'
@@ -24,7 +16,7 @@ export interface TeacherPickerProps {
   selectedIds: number[]
   onChange: (teacherIds: number[]) => void
   label: string
-  disabled?: boolean
+  isDisabled?: boolean
   isPending?: boolean
   isError?: boolean
   isRetrying?: boolean
@@ -33,19 +25,7 @@ export interface TeacherPickerProps {
   className?: string
 }
 
-export const TeacherPicker = ({
-  options,
-  selectedIds,
-  onChange,
-  label,
-  disabled,
-  isPending,
-  isError,
-  isRetrying,
-  onRetry,
-  isInvalid,
-  className,
-}: TeacherPickerProps) => {
+export const TeacherPicker = (props: TeacherPickerProps) => {
   const t = useTranslate()
 
   const [query, setQuery] = useState('')
@@ -54,30 +34,31 @@ export const TeacherPicker = ({
   const searchId = useId()
 
   const handleToggle = (userId: number, checked: boolean | 'indeterminate') => {
-    if (disabled) return
+    if (props.isDisabled) return
     if (checked === true) {
-      if (selectedIds.includes(userId) || selectedIds.length >= TEACHER_ASSIGNMENT_MAX) return
-      onChange([...selectedIds, userId])
+      if (props.selectedIds.includes(userId) || props.selectedIds.length >= TEACHER_ASSIGNMENT_MAX)
+        return
+      props.onChange([...props.selectedIds, userId])
       return
     }
-    onChange(selectedIds.filter((teacherId) => teacherId !== userId))
+    props.onChange(props.selectedIds.filter((teacherId) => teacherId !== userId))
   }
 
   const normalizedQuery = query.trim().toLocaleLowerCase(UKRAINIAN_LOCALE)
-  const filteredOptions = options.filter((option) => {
+  const filteredOptions = props.options.filter((option) => {
     if (!normalizedQuery) return true
     if (option.name?.toLocaleLowerCase(UKRAINIAN_LOCALE).includes(normalizedQuery)) return true
     return String(option.userId).includes(normalizedQuery)
   })
 
   return (
-    <Field className={cn(styles.picker, className)} aria-labelledby={labelId}>
+    <Field className={cn(styles.picker, props.className)} aria-labelledby={labelId}>
       <div className={styles.header}>
         <span id={labelId} className={styles.title}>
-          {label}
+          {props.label}
         </span>
         <span className={styles.count}>
-          {t('admin.groups.teachers.picker.selected', { count: selectedIds.length })}
+          {t('admin.groups.teachers.picker.selected', { count: props.selectedIds.length })}
         </span>
       </div>
 
@@ -95,45 +76,45 @@ export const TeacherPicker = ({
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t('teachers.name')}
           autoComplete="off"
-          disabled={disabled}
+          disabled={props.isDisabled}
         />
       </InputGroup.Root>
 
-      {isPending && <Loader />}
-      {isError && (
-        <InlineError onRetry={onRetry} isRetrying={isRetrying}>
+      {props.isPending && <Loader />}
+      {props.isError && (
+        <InlineError onRetry={props.onRetry} isRetrying={props.isRetrying}>
           {t('admin.groups.teachers.picker.error')}
         </InlineError>
       )}
-      {!isPending && !isError && !options.length && (
+      {!props.isPending && !props.isError && !props.options.length && (
         <p className={styles.empty}>{t('teachers.empty')}</p>
       )}
-      {!isPending && !isError && !!options.length && !filteredOptions.length && (
+      {!props.isPending && !props.isError && !!props.options.length && !filteredOptions.length && (
         <p className={styles.empty}>{t('admin.groups.teachers.picker.search-empty')}</p>
       )}
-      {!isPending && !isError && !!filteredOptions.length && (
+      {!props.isPending && !props.isError && !!filteredOptions.length && (
         <div className={styles.options}>
           {filteredOptions.map((option) => {
-            const isSelected = selectedIds.includes(option.userId)
-            const isLimited = !isSelected && selectedIds.length >= TEACHER_ASSIGNMENT_MAX
+            const isSelected = props.selectedIds.includes(option.userId)
+            const isLimited = !isSelected && props.selectedIds.length >= TEACHER_ASSIGNMENT_MAX
             const optionId = `${searchId}-teacher-${option.userId}`
             const optionName =
               option.name ?? t('admin.groups.teacher-unknown', { id: option.userId })
             return (
               <UserCard.Root
                 key={option.userId}
-                selected={isSelected}
+                isSelected={isSelected}
                 render={<Field orientation="horizontal" />}
               >
                 <UserCard.Avatar name={optionName} />
-                <UserCard.Content render={<FieldLabel htmlFor={optionId} />}>
+                <UserCard.Content render={<Field.Label htmlFor={optionId} />}>
                   <UserCard.Name>{optionName}</UserCard.Name>
                   <UserCard.Description>{t('role.teacher')}</UserCard.Description>
                 </UserCard.Content>
                 <Checkbox
                   id={optionId}
                   checked={isSelected}
-                  disabled={disabled || isLimited}
+                  disabled={props.isDisabled || isLimited}
                   onCheckedChange={(checked) => handleToggle(option.userId, checked)}
                 />
               </UserCard.Root>
@@ -142,8 +123,8 @@ export const TeacherPicker = ({
         </div>
       )}
 
-      <FieldDescription>{t('admin.groups.teachers.picker.limit')}</FieldDescription>
-      {isInvalid && <FieldError>{t('admin.groups.teachers.picker.validation')}</FieldError>}
+      <Field.Description>{t('admin.groups.teachers.picker.limit')}</Field.Description>
+      {props.isInvalid && <Field.Error>{t('admin.groups.teachers.picker.validation')}</Field.Error>}
     </Field>
   )
 }

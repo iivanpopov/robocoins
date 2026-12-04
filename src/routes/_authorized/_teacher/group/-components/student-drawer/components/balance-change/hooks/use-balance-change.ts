@@ -7,7 +7,7 @@ import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/a
 import { getGroupByIdGroupIdGroupIdGetQueryKey } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
 import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import { BalanceChangeReasonsKey } from '#/api/types'
+import type { BalanceChangeReasonsKey } from '#/api/types'
 import { toast } from '#/components/ui'
 import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants'
 
@@ -18,7 +18,7 @@ const REASON_DEBOUNCE_IN_MILLISECONDS = 800
 interface UseBalanceChangeProps {
   studentId: number
   groupId: number
-  enabled: boolean
+  isEnabled: boolean
   onSuccess: () => void
 }
 
@@ -66,7 +66,7 @@ export const useBalanceChange = (props: UseBalanceChangeProps) => {
   })
 
   const handleDirectionSelect = (selectedDirection: AwardDirection) => {
-    if (!props.enabled || createAwardMutation.isPending || submittingReference.current) return
+    if (!props.isEnabled || createAwardMutation.isPending || submittingReference.current) return
 
     clearTimeout(timeoutReference.current)
     setSelectedReasons([])
@@ -75,25 +75,25 @@ export const useBalanceChange = (props: UseBalanceChangeProps) => {
 
   const swipeRef = useDirectionSwipe({
     direction,
-    enabled: props.enabled && !createAwardMutation.isPending,
+    isEnabled: props.isEnabled && !createAwardMutation.isPending,
     onDirectionChange: handleDirectionSelect,
   })
 
   useEffect(() => {
-    activeReference.current = props.enabled
+    activeReference.current = props.isEnabled
 
     return () => {
       activeReference.current = false
       clearTimeout(timeoutReference.current)
     }
-  }, [props.enabled, props.studentId])
+  }, [props.isEnabled, props.studentId])
 
   const handleRetryReasons = () => {
     void reasonsQuery.refetch()
   }
 
   const handleReasonClick = (reason: BalanceChangeReasonsKey) => {
-    if (!props.enabled || createAwardMutation.isPending || submittingReference.current) return
+    if (!props.isEnabled || createAwardMutation.isPending || submittingReference.current) return
 
     clearTimeout(timeoutReference.current)
     const nextReasons = selectedReasons.filter((selectedReason) => selectedReason !== reason)

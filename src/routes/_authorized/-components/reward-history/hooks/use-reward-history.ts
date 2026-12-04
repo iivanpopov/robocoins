@@ -1,35 +1,9 @@
-import { infiniteQueryOptions, useInfiniteQuery } from '@tanstack/react-query'
+import { useInfiniteQuery } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
 
-import { getStudentTransactionHistoryStudentStudentIdTransactionsGet } from '#/api/clients/getStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import { compareTransactionsByNewest } from '#/routes/-utils'
+import { compareTransactionsByNewest } from '#/routes/-lib'
 
-const PAGE_SIZE = 30
-
-export const getRewardHistoryQueryOptions = (studentId: number) => {
-  return infiniteQueryOptions({
-    queryKey: [
-      ...getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
-        path: { student_id: studentId },
-      }),
-      'infinite',
-      { pageSize: PAGE_SIZE },
-    ],
-    initialPageParam: 0,
-    queryFn: ({ pageParam, signal }) =>
-      getStudentTransactionHistoryStudentStudentIdTransactionsGet({
-        path: { student_id: studentId },
-        query: { limit: PAGE_SIZE, offset: pageParam },
-        signal,
-        throwOnError: true,
-      }).unwrap(),
-    getNextPageParam: (lastPage, pages) => {
-      if (lastPage.transactions.length < PAGE_SIZE) return undefined
-      return pages.reduce((count, page) => count + page.transactions.length, 0)
-    },
-  })
-}
+import { getRewardHistoryQueryOptions } from '../lib'
 
 export const useRewardHistory = (studentId: number) => {
   const sentinel = useRef<HTMLDivElement>(null)

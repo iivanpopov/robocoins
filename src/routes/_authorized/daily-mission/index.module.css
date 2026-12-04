@@ -63,7 +63,7 @@
   padding: var(--spacing-md) var(--spacing-lg);
   overflow-wrap: anywhere;
   cursor: pointer;
-  background: var(--surface);
+  background: var(--background);
   border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
@@ -119,6 +119,10 @@
 
 .feedback:empty {
   display: none;
+}
+
+.feedback-error {
+  color: var(--error-text);
 }
 
 .task .check,

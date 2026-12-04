@@ -4,7 +4,7 @@
   gap: var(--spacing-sm);
   align-items: flex-start;
   padding: var(--spacing-lg);
-  background: var(--surface);
+  background: var(--background);
   border-radius: var(--rounded-lg);
 }
 

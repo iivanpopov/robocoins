@@ -124,26 +124,6 @@ const StudentProfilePage = () => {
                 </span>
                 <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
-
-              {/* No API integration: student deletion only updates local state.
-              <Link
-                to="/admin/people/students/$studentId/delete"
-                params={{ studentId: state.student.id }}
-                className={styles.action}
-                data-tone="error"
-              >
-                <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:user-minus-bold" />
-                </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('students.delete.title')}</span>
-                  <span className={styles['action-description']}>
-                    {t('students.profile.delete-description')}
-                  </span>
-                </span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
-              </Link>
-              */}
             </div>
           </section>
 
@@ -194,12 +174,14 @@ export const Route = createFileRoute(
       return result.output
     },
   },
-  loader: async ({ context, params }) => {
+  loader: async (props) => {
     await Promise.all([
-      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
-      context.queryClient
+      props.context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+      props.context.queryClient
         .query(
-          getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
+          getStudentByIdStudentStudentIdGetQueryOptions({
+            path: { student_id: props.params.studentId },
+          }),
         )
         .catch(() => undefined),
     ])

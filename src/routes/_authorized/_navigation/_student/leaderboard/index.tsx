@@ -2,8 +2,8 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { IconButton, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError, PageLayout } from '#/routes/-components'
-import { cn } from '#/utils/cn'
 
 import { LeaderboardRow, OwnPlace, Podium } from '../-components/leaderboard'
 import { useLeaderboardPage } from './-hooks'
@@ -21,7 +21,7 @@ const LeaderboardPage = () => {
 
   return (
     <PageLayout.Root variant="comfortable" render={<main />} className={styles.page}>
-      <PageLayout.Header align="end" centered>
+      <PageLayout.Header align="end" position="center">
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('navigation.home')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>

@@ -8,7 +8,7 @@ import { AchievementArtwork } from '#/routes/_authorized/-components/achievement
 
 import { AchievementFields } from '../-components'
 import { useCreateAchievementPage } from '../-hooks'
-import { focusResultHeading } from '../../-utils'
+import { focusResultHeading } from '../../-lib'
 
 import styles from './index.module.css'
 
@@ -18,7 +18,7 @@ const CreateAchievementPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root bottomSpace className={styles.page}>
+    <PageLayout.Root hasBottomSpace className={styles.page}>
       {!state.createdAchievement && (
         <>
           <PageLayout.Header align="end">
@@ -39,7 +39,7 @@ const CreateAchievementPage = () => {
               draft={state.draft}
               errors={state.errors}
               previewCoins={state.previewCoins}
-              disabled={mutations.create.isPending}
+              isDisabled={mutations.create.isPending}
               onChange={functions.handleDraftChange}
             />
 

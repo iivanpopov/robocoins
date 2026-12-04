@@ -2,20 +2,9 @@ import { useTranslate } from '@kanjou/react'
 import { useState } from 'react'
 
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import {
-  Button,
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-  Loader,
-  Typography,
-} from '#/components/ui'
+import { Button, Drawer, Loader, Typography } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
-import { cn } from '#/utils/cn'
 
 import styles from './rules-drawer.module.css'
 
@@ -28,15 +17,15 @@ interface RulesDrawerProps {
   className?: string
 }
 
-export const RulesDrawer = (props: RulesDrawerProps) => {
+export const RulesDrawer = ({ className }: RulesDrawerProps) => {
   const [open, setOpen] = useState(false)
   const t = useTranslate()
   const reasonsQuery = useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet({
     query: { enabled: open },
   })
 
-  const handleOpenChange = (value: boolean) => {
-    setOpen(value)
+  const handleOpenChange = (isOpen: boolean) => {
+    setOpen(isOpen)
   }
 
   const handleRetry = () => {
@@ -44,20 +33,20 @@ export const RulesDrawer = (props: RulesDrawerProps) => {
   }
 
   return (
-    <Drawer open={open} onOpenChange={handleOpenChange} showSwipeHandle>
-      <DrawerTrigger render={<Button className={props.className} variant="link" />}>
+    <Drawer.Root open={open} onOpenChange={handleOpenChange} showSwipeHandle>
+      <Drawer.Trigger render={<Button className={className} variant="link" />}>
         {t('profile.rules')}
         <span aria-hidden="true" className="i-ph:caret-right-bold" />
-      </DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader className={styles.header}>
-          <DrawerTitle render={<Typography variant="subtitle" />}>
+      </Drawer.Trigger>
+      <Drawer.Content>
+        <Drawer.Header className={styles.header}>
+          <Drawer.Title render={<Typography variant="subtitle" />}>
             {t('profile.rules.title')}
-          </DrawerTitle>
-          <DrawerDescription render={<Typography variant="caption" />}>
+          </Drawer.Title>
+          <Drawer.Description render={<Typography variant="caption" />}>
             {t('profile.rules.description')}
-          </DrawerDescription>
-        </DrawerHeader>
+          </Drawer.Description>
+        </Drawer.Header>
         <div className={styles.body}>
           {reasonsQuery.isPending && (
             <div className={styles.loading} role="status" aria-label={t('profile.rules.loading')}>
@@ -87,11 +76,11 @@ export const RulesDrawer = (props: RulesDrawerProps) => {
                 </ul>
               </section>
             ))}
-          <DrawerClose render={<Button variant="contain" />} className={styles.close}>
+          <Drawer.Close render={<Button variant="contain" />} className={styles.close}>
             {t('profile.rules.close')}
-          </DrawerClose>
+          </Drawer.Close>
         </div>
-      </DrawerContent>
-    </Drawer>
+      </Drawer.Content>
+    </Drawer.Root>
   )
 }

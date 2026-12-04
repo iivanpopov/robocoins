@@ -5,9 +5,9 @@ import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { useGetTeacherGroupsTeacherGroupsGet } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import { useCurrentTime } from '#/hooks'
 import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-utils'
+import { parseGroupSchedule } from '#/routes/-lib'
 
-import { isGroupScheduleActive } from '../-utils'
+import { isGroupScheduleActive } from '../-lib'
 
 export const useGroupPage = () => {
   const loaderData = useLoaderData({ from: '/_authorized/_navigation/_teacher/group/' })

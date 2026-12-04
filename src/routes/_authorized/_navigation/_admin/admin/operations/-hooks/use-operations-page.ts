@@ -13,16 +13,13 @@ import {
   type BalanceChangeTypeKey,
 } from '#/api/types'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-actions'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-hooks'
-import {
-  getApiErrorKind,
-  runWithTimeout,
-} from '#/routes/_authorized/_navigation/_admin/admin/-utils'
+import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
+import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
+import { getApiErrorKind, runWithTimeout } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
 import { OperationBatchKind } from '../-constants'
-import type { OperationBatchSnapshot, PendingOperation, StudentOperationResult } from '../-types'
-import { getFinancialFailureOutcome } from '../-utils'
+import type { OperationBatchSnapshot, PendingOperation, StudentOperationResult } from '../-lib'
+import { getFinancialFailureOutcome } from '../-lib'
 
 export const useOperationsPage = () => {
   const [query, setQuery] = useState('')
@@ -146,8 +143,8 @@ export const useOperationsPage = () => {
     })
   }
 
-  const handleConfirmOpenChange = (open: boolean) => {
-    if (open || isRunningReference.current || isRunning) return
+  const handleConfirmOpenChange = (isOpen: boolean) => {
+    if (isOpen || isRunningReference.current || isRunning) return
     setPendingOperation(null)
   }
 
@@ -173,7 +170,7 @@ export const useOperationsPage = () => {
     const result = results.find((currentResult) => currentResult.studentId === studentId)
     if (!result || result.historyCheck === 'checking' || result.historyCheck === 'checked') return
 
-    updateResult(studentId, { historyCheck: 'checking', historyAcknowledged: false })
+    updateResult(studentId, { historyCheck: 'checking', isHistoryAcknowledged: false })
 
     try {
       const [balance] = await Promise.all([
@@ -191,11 +188,11 @@ export const useOperationsPage = () => {
 
       updateResult(studentId, {
         historyCheck: 'checked',
-        historyAcknowledged: false,
+        isHistoryAcknowledged: false,
         balance: balance.balance,
       })
     } catch {
-      updateResult(studentId, { historyCheck: 'error', historyAcknowledged: false })
+      updateResult(studentId, { historyCheck: 'error', isHistoryAcknowledged: false })
     }
   }
 
@@ -203,7 +200,7 @@ export const useOperationsPage = () => {
     setResults((currentResults) =>
       currentResults.map((result) => {
         if (result.status !== 'unknown' || result.historyCheck !== 'checked') return result
-        return { ...result, historyAcknowledged: true }
+        return { ...result, isHistoryAcknowledged: true }
       }),
     )
   }
@@ -217,8 +214,8 @@ export const useOperationsPage = () => {
         .filter((result) => result.status === 'success')
         .map((result) => result.studentId)
       await invalidateStudentsBalanceCaches(queryClient, studentIds, {
-        throwOnError: true,
-        cancelRefetch: false,
+        shouldThrowOnError: true,
+        shouldCancelRefetch: false,
       })
       setRefreshError(false)
     } catch {
@@ -277,7 +274,7 @@ export const useOperationsPage = () => {
             errorKey: null,
             isRetryable: false,
             historyCheck: 'idle',
-            historyAcknowledged: false,
+            isHistoryAcknowledged: false,
           }
         }),
       )
@@ -303,7 +300,7 @@ export const useOperationsPage = () => {
           errorKey: null,
           isRetryable: false,
           historyCheck: 'idle',
-          historyAcknowledged: false,
+          isHistoryAcknowledged: false,
         })
       } catch (error) {
         const outcome = getFinancialFailureOutcome(error)
@@ -315,7 +312,7 @@ export const useOperationsPage = () => {
           errorKey: outcome.errorKey,
           isRetryable: outcome.isRetryable,
           historyCheck: 'idle',
-          historyAcknowledged: false,
+          isHistoryAcknowledged: false,
         })
       }
     }
@@ -328,8 +325,8 @@ export const useOperationsPage = () => {
     if (successfulIds.length) {
       try {
         await invalidateStudentsBalanceCaches(queryClient, successfulIds, {
-          throwOnError: true,
-          cancelRefetch: false,
+          shouldThrowOnError: true,
+          shouldCancelRefetch: false,
         })
         setRefreshError(false)
       } catch {
@@ -368,7 +365,7 @@ export const useOperationsPage = () => {
     (result) => result.status === 'failure' && result.isRetryable,
   ).length
   const unacknowledgedUnknownResults = results.filter(
-    (result) => result.status === 'unknown' && !result.historyAcknowledged,
+    (result) => result.status === 'unknown' && !result.isHistoryAcknowledged,
   )
   const hasUnresolvedUnknown = !!unacknowledgedUnknownResults.length
   const canAcknowledgeUnknown =
@@ -447,6 +444,6 @@ const createPendingResult = (studentId: number, studentName: string): StudentOpe
     errorKey: null,
     isRetryable: false,
     historyCheck: 'idle',
-    historyAcknowledged: false,
+    isHistoryAcknowledged: false,
   }
 }

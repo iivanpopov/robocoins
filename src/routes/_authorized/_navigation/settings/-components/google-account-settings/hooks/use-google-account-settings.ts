@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 
-import { getGoogleLink, startGoogleOAuth, unlinkGoogleAccount } from '#/lib/google-oauth'
+import { getGoogleLink, startGoogleOAuth, unlinkGoogleAccount } from '#/routes/-lib/google-oauth'
 
 export const useGoogleAccountSettings = (userId: number) => {
   const [isUnlinkOpen, setIsUnlinkOpen] = useState(false)
@@ -36,10 +36,10 @@ export const useGoogleAccountSettings = (userId: number) => {
     startLinkMutation.mutate()
   }
 
-  const handleUnlinkOpenChange = (open: boolean) => {
+  const handleUnlinkOpenChange = (isOpen: boolean) => {
     if (unlink.isPending) return
-    if (open) unlink.reset()
-    setIsUnlinkOpen(open)
+    if (isOpen) unlink.reset()
+    setIsUnlinkOpen(isOpen)
   }
 
   const handleUnlink = () => {

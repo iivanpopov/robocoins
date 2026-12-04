@@ -1,16 +1,14 @@
-import { useSelector } from '@tanstack/react-form'
 import { useQueryClient } from '@tanstack/react-query'
-import type { SyntheticEvent } from 'react'
 import { useState } from 'react'
 
 import { useCreateCourseCoursePost } from '#/api/hooks/useCreateCourseCoursePost'
 import { getCoursesCourseGetQueryKey } from '#/api/hooks/useGetCoursesCourseGet'
 import type { CourseResponse } from '#/api/types'
-import { useAppForm } from '#/lib/form'
+import { useForm } from '#/hooks'
 
 import { createCourseFormOptions } from '../-lib'
-import type { CourseErrorKey } from '../../-types'
-import { getCourseErrorKey } from '../../-utils'
+import type { CourseErrorKey } from '../../-lib'
+import { getCourseErrorKey } from '../../-lib'
 
 export const useCreateCoursePage = () => {
   const queryClient = useQueryClient()
@@ -28,23 +26,14 @@ export const useCreateCoursePage = () => {
     },
   })
 
-  const form = useAppForm({
-    ...createCourseFormOptions,
-    listeners: { onChange: () => createCourseMutation.reset() },
-    onSubmit: (submission) => {
-      if (createCourseMutation.isPending || createdCourse) return
-      const value = submission.value
-      createCourseMutation.mutate({ body: { name: value.name.trim(), category: value.category } })
-    },
-  })
+  const form = useForm(createCourseFormOptions)
 
-  const isFormSubmitting = useSelector(form.store, (formState) => formState.isSubmitting)
+  const isFormSubmitting = form.isSubmitting
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit((value) => {
     if (createCourseMutation.isPending || createdCourse) return
-    void form.handleSubmit()
-  }
+    createCourseMutation.mutate({ body: { name: value.name.trim(), category: value.category } })
+  })
 
   const handleCreateAnother = () => {
     if (createCourseMutation.isPending) return
