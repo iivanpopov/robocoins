@@ -32,6 +32,7 @@ const HistoryParamsSchema = v.object({
 
 const StudentHistoryPage = () => {
   const { state, mutations, functions } = useStudentHistoryPage()
+
   const t = useTranslate()
 
   return (
@@ -55,7 +56,7 @@ const StudentHistoryPage = () => {
         <AlertDialog.Content size="sm">
           <AlertDialog.Header>
             <AlertDialog.Title>{t('balance.cancel.action')}</AlertDialog.Title>
-            {state.transaction && (
+            {!!state.transaction && (
               <AlertDialog.Description>
                 {t('award.cancel.confirm.trigger', { amount: state.transaction.amount })}
               </AlertDialog.Description>

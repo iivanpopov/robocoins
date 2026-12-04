@@ -29,7 +29,7 @@ const CreateCoursePage = () => {
           <PageLayout.Title>{t('admin.courses.create.title')}</PageLayout.Title>
         </PageLayout.Heading>
       </PageLayout.Header>
-      {state.createdCourse && (
+      {!!state.createdCourse && (
         <ResultPanel
           tone="success"
           title={t('admin.courses.create.success-title')}
@@ -67,7 +67,7 @@ const CreateCoursePage = () => {
         >
           <CourseCreateFields form={features.form} isSubmitting={state.isSubmitting} />
 
-          {state.errorKey && <CourseRequestError messageKey={state.errorKey} />}
+          {!!state.errorMessage && <CourseRequestError message={state.errorMessage} />}
         </CourseForm>
       )}
     </PageLayout.Root>

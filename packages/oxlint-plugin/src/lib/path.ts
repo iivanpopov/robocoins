@@ -27,5 +27,3 @@ export const isUiPrimitiveFile = (filename: string, cwd?: string): boolean => {
   }
   return rel.startsWith('components/ui/')
 }
-
-export const isKebabCase = (value: string): boolean => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)

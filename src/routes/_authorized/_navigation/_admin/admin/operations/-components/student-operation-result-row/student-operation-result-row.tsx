@@ -71,9 +71,9 @@ export const StudentOperationResultRow = ({
 
       {result.status === 'failure' && (
         <div className={styles.details}>
-          {result.errorKey && (
+          {!!result.errorMessage && (
             <p className={styles.error} role="status">
-              {t.unsafe(result.errorKey)}
+              {t.unsafe(result.errorMessage)}
             </p>
           )}
           {result.isRetryable && (
@@ -122,14 +122,12 @@ export const StudentOperationResultRow = ({
           {result.historyCheck === 'checked' && (
             <>
               {result.isHistoryAcknowledged && (
-                <p className={styles['success-text']}>
+                <p className={styles.successText}>
                   {t('admin.operations.result.history-acknowledged')}
                 </p>
               )}
               {!result.isHistoryAcknowledged && (
-                <p className={styles['success-text']}>
-                  {t('admin.operations.result.history-checked')}
-                </p>
+                <p className={styles.successText}>{t('admin.operations.result.history-checked')}</p>
               )}
               <Link
                 to="/admin/people/students/$studentId/balance"

@@ -44,14 +44,14 @@ const CourseDeletePage = () => {
           <PageLayout.Title>{t('admin.courses.delete.title')}</PageLayout.Title>
           <PageLayout.Description>
             {!state.course && t('admin.courses.delete.description-empty')}
-            {state.course && t('admin.courses.delete.description', { course: state.course.name })}
+            {!!state.course && t('admin.courses.delete.description', { course: state.course.name })}
           </PageLayout.Description>
         </PageLayout.Heading>
       </PageLayout.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && state.errorKey && (
+      {state.isError && !!state.errorMessage && (
         <CourseRequestError
-          messageKey={state.errorKey}
+          message={state.errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -68,7 +68,7 @@ const CourseDeletePage = () => {
         </CourseEmptyState>
       )}
 
-      {state.course && !state.isDeletedLocally && (
+      {!!state.course && !state.isDeletedLocally && (
         <CourseForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('admin.courses.delete.action')}
@@ -86,12 +86,12 @@ const CourseDeletePage = () => {
               autoComplete="off"
               aria-invalid={!!features.confirmationField.error}
               aria-describedby={
-                (features.confirmationField.error && 'course-delete-error') || undefined
+                (!!features.confirmationField.error && 'course-delete-error') || undefined
               }
               onChange={(event) => features.confirmationField.handleChange(event.target.value)}
               onBlur={features.confirmationField.handleBlur}
             />
-            {features.confirmationField.error && (
+            {!!features.confirmationField.error && (
               <Field.Error id="course-delete-error">
                 {t('admin.courses.delete.confirm-error')}
               </Field.Error>
@@ -100,7 +100,7 @@ const CourseDeletePage = () => {
         </CourseForm>
       )}
 
-      {state.course && (
+      {!!state.course && (
         <AlertDialog.Root open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
           <AlertDialog.Content size="sm">
             <AlertDialog.Header>
@@ -119,7 +119,7 @@ const CourseDeletePage = () => {
         </AlertDialog.Root>
       )}
 
-      {state.course && state.isDeletedLocally && (
+      {!!state.course && state.isDeletedLocally && (
         <ResultPanel
           tone="local"
           title={t('admin.shared.local-result')}

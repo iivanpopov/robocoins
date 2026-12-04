@@ -5,12 +5,12 @@ import { Button } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
 
-import type { CourseErrorKey } from '../../-lib'
+import type { CourseError } from '../../-lib'
 
 import styles from './course-request-error.module.css'
 
 export interface CourseRequestErrorProps {
-  messageKey: CourseErrorKey
+  message: CourseError
   onRetry?: () => void
   isRetrying?: boolean
   className?: string
@@ -20,16 +20,16 @@ export const CourseRequestError = ({
   className,
   onRetry,
   isRetrying,
-  messageKey,
+  message,
 }: CourseRequestErrorProps) => {
   const t = useTranslate()
 
   return (
     <div className={cn(styles.wrapper, className)}>
       <InlineError onRetry={onRetry} isRetrying={isRetrying}>
-        {t(messageKey)}
+        {t(message)}
       </InlineError>
-      {messageKey === 'error.session' && (
+      {message === 'error.session' && (
         <Button
           variant="link"
           nativeButton={false}

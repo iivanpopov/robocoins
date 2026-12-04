@@ -13,6 +13,7 @@ const CategoryCreatePage = () => {
   const { state, functions, features } = useCategoryCreatePage()
 
   const t = useTranslate()
+
   const nameDescription = features.nameField.error
     ? 'category-create-hint category-create-error'
     : 'category-create-hint'
@@ -31,7 +32,7 @@ const CategoryCreatePage = () => {
           <PageLayout.Title>{t('admin.courses.categories.create.title')}</PageLayout.Title>
         </PageLayout.Heading>
       </PageLayout.Header>
-      {state.createdName && (
+      {!!state.createdName && (
         <ResultPanel
           tone="local"
           title={t('admin.shared.local-result')}
@@ -77,7 +78,7 @@ const CategoryCreatePage = () => {
             <Field.Description id="category-create-hint">
               {t('admin.courses.categories.create.description')}
             </Field.Description>
-            {features.nameField.error && (
+            {!!features.nameField.error && (
               <Field.Error id="category-create-error">
                 {t('admin.courses.categories.name-error')}
               </Field.Error>

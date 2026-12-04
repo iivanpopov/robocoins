@@ -10,13 +10,12 @@ import { useGoogleAccountSettings } from './hooks'
 
 import styles from './google-account-settings.module.css'
 
-export const GoogleAccountSettings = ({
-  userId,
-  googleNotice,
-}: {
+interface GoogleAccountSettingsProps {
   userId: number
   googleNotice?: GoogleSettingsNotice
-}) => {
+}
+
+export const GoogleAccountSettings = ({ userId, googleNotice }: GoogleAccountSettingsProps) => {
   const settings = useGoogleAccountSettings(userId)
   const t = useTranslate()
 
@@ -39,7 +38,7 @@ export const GoogleAccountSettings = ({
         </div>
       )}
       {settings.googleLink.isError && (
-        <div className={styles['status-error']}>
+        <div className={styles.statusError}>
           <InlineError>{t('settings.google.status-error')}</InlineError>
           <Button
             type="button"
@@ -61,20 +60,23 @@ export const GoogleAccountSettings = ({
           aria-busy={settings.startLinkMutation.isPending}
           onClick={settings.handleStartLink}
         >
-          <span aria-hidden="true" className={cn('i-logos:google-icon', styles['google-icon'])} />
+          <span aria-hidden="true" className={cn('i-logos:google-icon', styles.googleIcon)} />
           {t('settings.google.add')}
         </Button>
       )}
-      {(settings.googleLink.isSuccess || settings.isUnlinkOpen) && link?.linked && (
+      {(settings.googleLink.isSuccess || settings.isUnlinkOpen) && !!link?.linked && (
         <>
-          {link.email && (
-            <MaskedReadOnlyField
-              key={link.email}
-              id="settings-google-email"
-              label={t('settings.google.email')}
-              value={link.email}
-              showLabel={t('settings.google.toggle-email')}
-            />
+          {!!link.email && (
+            <MaskedReadOnlyField.Root key={link.email}>
+              <MaskedReadOnlyField.Label htmlFor="settings-google-email">
+                {t('settings.google.email')}
+              </MaskedReadOnlyField.Label>
+              <MaskedReadOnlyField.Control
+                id="settings-google-email"
+                value={link.email}
+                showLabel={t('settings.google.toggle-email')}
+              />
+            </MaskedReadOnlyField.Root>
           )}
           {!link.email && <p>{t('settings.google.connected')}</p>}
           <AlertDialog.Root

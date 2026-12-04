@@ -60,7 +60,7 @@ const GroupStudentsPage = () => {
         </PageLayout.Heading>
       </PageLayout.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && state.groupErrorKey && (
+      {state.isError && !!state.groupErrorKey && (
         <GroupRequestError
           message={state.groupErrorKey}
           onRetry={functions.handleRetryGroup}
@@ -83,16 +83,16 @@ const GroupStudentsPage = () => {
         <>
           <section className={styles.summary}>
             <div className={styles.stat}>
-              <span className={styles['stat-value']}>{state.studentsCount}</span>
-              <span className={styles['stat-label']}>{t('students.title')}</span>
+              <span className={styles.statValue}>{state.studentsCount}</span>
+              <span className={styles.statLabel}>{t('students.title')}</span>
             </div>
             <div className={styles.stat}>
-              <span className={styles['stat-value']}>{state.availableCount}</span>
-              <span className={styles['stat-label']}>{t('admin.groups.membership.available')}</span>
+              <span className={styles.statValue}>{state.availableCount}</span>
+              <span className={styles.statLabel}>{t('admin.groups.membership.available')}</span>
             </div>
           </section>
 
-          {!!state.membership.results.length && state.membership.mode && (
+          {!!state.membership.results.length && !!state.membership.mode && (
             <MembershipResultPanel
               mode={state.membership.mode}
               results={state.membership.results}
@@ -106,8 +106,8 @@ const GroupStudentsPage = () => {
           )}
 
           <section className={styles.section}>
-            <header className={styles['section-header']}>
-              <h2 className={styles['section-title']}>{t('admin.groups.membership.add.title')}</h2>
+            <header className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>{t('admin.groups.membership.add.title')}</h2>
               <p className={styles.note}>{t('admin.groups.membership.add.description')}</p>
             </header>
 
@@ -185,10 +185,8 @@ const GroupStudentsPage = () => {
           </section>
 
           <section className={styles.section}>
-            <header className={styles['section-header']}>
-              <h2 className={styles['section-title']}>
-                {t('admin.groups.membership.students.title')}
-              </h2>
+            <header className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>{t('admin.groups.membership.students.title')}</h2>
               <p className={styles.note}>{t('admin.groups.membership.students.description')}</p>
             </header>
 
@@ -344,7 +342,7 @@ const GroupStudentsPage = () => {
                   })}
                 </AlertDialog.Description>
               </AlertDialog.Header>
-              <p className={styles['dialog-note']}>
+              <p className={styles.dialogNote}>
                 {t('admin.groups.membership.transfer.dialog-note')}
               </p>
               <AlertDialog.Footer>

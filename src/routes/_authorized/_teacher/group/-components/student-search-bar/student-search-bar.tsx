@@ -43,7 +43,7 @@ export const StudentSearchBar = ({
 
   return (
     <div className={styles.row}>
-      <InputGroup.Root className={styles['search-wrapper']}>
+      <InputGroup.Root className={styles.searchWrapper}>
         <InputGroup.Addon align="inline-start">
           <span className="i-ph:magnifying-glass-bold" />
         </InputGroup.Addon>
@@ -68,19 +68,19 @@ export const StudentSearchBar = ({
         </Popover.Trigger>
 
         <Popover.Content align="end">
-          <Popover.Title className={styles['popover-title']}>{t('sort.title')}</Popover.Title>
+          <Popover.Title className={styles.popoverTitle}>{t('sort.title')}</Popover.Title>
           {SORT_ORDERS.map((order) => {
             const isActive = sortOrder === order
 
             return (
               <Popover.Close
                 key={order}
-                className={styles['popover-option']}
+                className={styles.popoverOption}
                 data-active={isActive || undefined}
                 onClick={() => onSortChange(order)}
               >
                 <span>{t(SORT_TRANSLATION_KEYS[order])}</span>
-                {isActive && <span className={cn('i-ph:check-bold', styles['check-icon'])} />}
+                {isActive && <span className={cn('i-ph:check-bold', styles.checkIcon)} />}
               </Popover.Close>
             )
           })}

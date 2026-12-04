@@ -51,14 +51,14 @@ const GroupTeachersPage = () => {
           <PageLayout.Title>{t('admin.groups.teachers.title')}</PageLayout.Title>
           <PageLayout.Description>
             {!state.group && t('admin.groups.teachers.description-empty')}
-            {state.group && t('admin.groups.teachers.description', { group: state.group.name })}
+            {!!state.group && t('admin.groups.teachers.description', { group: state.group.name })}
           </PageLayout.Description>
         </PageLayout.Heading>
       </PageLayout.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && state.errorKey && (
+      {state.isError && !!state.errorMessage && (
         <GroupRequestError
-          message={state.errorKey}
+          message={state.errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -75,7 +75,7 @@ const GroupTeachersPage = () => {
         </GroupEmptyState>
       )}
 
-      {state.group && !savedTeacherIds && (
+      {!!state.group && !savedTeacherIds && (
         <GroupForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('admin.groups.teachers.submit')}
@@ -96,11 +96,11 @@ const GroupTeachersPage = () => {
             isInvalid={!!features.teachersField.error}
           />
 
-          {state.mutationErrorKey && <GroupRequestError message={state.mutationErrorKey} />}
+          {!!state.mutationErrorKey && <GroupRequestError message={state.mutationErrorKey} />}
         </GroupForm>
       )}
 
-      {state.group && savedTeacherIds && (
+      {!!state.group && !!savedTeacherIds && (
         <GroupResultPanel
           tone="success"
           title={t('admin.groups.teachers.success-title')}

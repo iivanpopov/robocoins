@@ -4,21 +4,9 @@ import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/a
 
 import { ReasonIcon } from '../reason-icon'
 import { RulesDrawer } from '../rules-drawer'
+import { WAY_DESCRIPTIONS, WAYS_LIMIT } from './constants'
 
 import styles from './earn-ways.module.css'
-
-const WAYS_LIMIT = 3
-
-const WAY_DESCRIPTIONS: Record<string, string> = {
-  theory: 'profile.earn.theory',
-  practice_completed: 'profile.earn.practice',
-  additional_task_completed: 'profile.earn.additional',
-  activity: 'profile.earn.activity',
-  homework: 'profile.earn.homework',
-  teamwork: 'profile.earn.teamwork',
-  answer: 'profile.earn.answer',
-  initiative: 'profile.earn.initiative',
-}
 
 export const EarnWays = () => {
   const t = useTranslate()
@@ -47,7 +35,7 @@ export const EarnWays = () => {
               <span className={styles.label}>
                 {t.unsafe(`reason.${way.reason}`, { fallback: way.reason })}
               </span>
-              {WAY_DESCRIPTIONS[way.reason] && (
+              {!!WAY_DESCRIPTIONS[way.reason] && (
                 <span className={styles.description}>{t.unsafe(WAY_DESCRIPTIONS[way.reason])}</span>
               )}
             </span>

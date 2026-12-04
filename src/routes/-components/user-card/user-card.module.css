@@ -84,7 +84,7 @@
   white-space: nowrap;
 }
 
-.balance-icon {
+.balanceIcon {
   font-size: 1rem;
   color: var(--foreground);
 }

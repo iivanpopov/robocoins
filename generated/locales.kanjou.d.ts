@@ -368,6 +368,8 @@ declare module '@kanjou/react' {
       'profile.edit.tab.avatar': {}
       'profile.edit.tab.ring': {}
       'profile.goal.change': {}
+      'winter.snow.pause': {}
+      'winter.snow.resume': {}
       'profile.goal.choose': {}
       'profile.goal.claim': {}
       'profile.goal.completed': {}

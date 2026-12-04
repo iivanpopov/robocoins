@@ -2,7 +2,7 @@
   min-height: 100dvh;
 }
 
-.header-identity {
+.headerIdentity {
   display: flex;
   gap: var(--spacing-sm);
   align-items: center;
@@ -11,7 +11,7 @@
   min-width: 0;
 }
 
-.header-name {
+.headerName {
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: 600;
@@ -29,29 +29,29 @@
   gap: var(--spacing-md);
 }
 
-.section-title {
+.sectionTitle {
   font-size: 1.125rem;
   color: var(--foreground);
 }
 
-.nickname-row,
-.password-row {
+.nicknameRow,
+.passwordRow {
   display: flex;
   gap: var(--spacing-sm);
   align-items: center;
 }
 
-.nickname-row > :first-child,
-.password-row > :first-child {
+.nicknameRow > :first-child,
+.passwordRow > :first-child {
   flex: 1;
 }
 
-.nickname-save,
-.password-regenerate {
+.nicknameSave,
+.passwordRegenerate {
   flex-shrink: 0;
 }
 
-.avatar-field {
+.avatarField {
   display: flex;
   gap: var(--spacing-md);
   align-items: center;

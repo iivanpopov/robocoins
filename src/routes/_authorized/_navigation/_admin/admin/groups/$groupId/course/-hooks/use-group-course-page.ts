@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useField } from '#/hooks/use-field'
 
 import { useGroupWithCourse } from '../../-hooks'
-import type { GroupErrorKey } from '../../../-lib'
-import { getGroupErrorKey, getGroupErrorStatus } from '../../../-lib'
+import type { GroupError } from '../../../-lib'
+import { getGroupError, getGroupErrorStatus } from '../../../-lib'
 import { ChangeGroupCourseStateSchema } from '../../../-schemas'
 
 export const useGroupCoursePage = () => {
@@ -59,9 +59,9 @@ export const useGroupCoursePage = () => {
   const isNotFound = getGroupErrorStatus(groupData.groupQuery.error) === 404
   const error = groupData.groupQuery.error ?? groupData.coursesQuery.error ?? null
 
-  let errorKey: GroupErrorKey | null = null
+  let errorMessage: GroupError | null = null
   if (!isNotFound && error) {
-    errorKey = getGroupErrorKey(error, 'admin.groups.detail.error')
+    errorMessage = getGroupError(error, 'admin.groups.detail.error')
   }
 
   const selectedCourse =
@@ -87,10 +87,10 @@ export const useGroupCoursePage = () => {
       selectedCourse,
       selectedCourseFallbackId,
       isUnchanged,
-      errorKey,
+      errorMessage,
       isNotFound,
       isPending: groupData.groupQuery.isPending || groupData.coursesQuery.isPending,
-      isError: !!errorKey,
+      isError: !!errorMessage,
       isFetching: groupData.groupQuery.isFetching || groupData.coursesQuery.isFetching,
     },
     queries: { group: groupData.groupQuery, courses: groupData.coursesQuery },

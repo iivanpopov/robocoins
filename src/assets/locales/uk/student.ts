@@ -119,6 +119,8 @@ export default {
   'profile.edit.tab.avatar': 'Аватар',
   'profile.edit.tab.ring': 'Ефект',
   'profile.goal.change': 'Змінити',
+  'winter.snow.pause': 'Призупинити снігопад',
+  'winter.snow.resume': 'Продовжити снігопад',
   'profile.goal.choose': 'Обрати ціль',
   'profile.goal.claim': 'Забрати',
   'profile.goal.completed': 'Достатньо робокоїнів!',

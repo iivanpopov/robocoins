@@ -88,7 +88,7 @@
   color: var(--muted-foreground);
 }
 
-.success-text {
+.successText {
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--success-text);

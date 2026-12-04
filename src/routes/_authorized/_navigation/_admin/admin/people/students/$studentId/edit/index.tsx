@@ -41,7 +41,7 @@ const StudentEditPage = () => {
       .join(' ') || undefined
 
   return (
-    <PageLayout.Root hasBottomSpace>
+    <PageLayout.Root>
       <PageLayout.Header>
         <IconButton
           nativeButton={false}
@@ -78,7 +78,7 @@ const StudentEditPage = () => {
                 size="lg"
                 className={styles.avatar}
               />
-              <div className={styles['identity-copy']}>
+              <div className={styles.identityCopy}>
                 <span className={styles.name}>{state.student.name}</span>
                 <span className={styles.hint}>{t('students.edit.nickname.description')}</span>
               </div>
@@ -86,7 +86,7 @@ const StudentEditPage = () => {
           </article>
 
           <section className={styles.card}>
-            <h2 className={styles['section-title']}>{t('field.nickname.label')}</h2>
+            <h2 className={styles.sectionTitle}>{t('field.nickname.label')}</h2>
             <form className={styles.form} onSubmit={functions.handleSubmitNickname} noValidate>
               <Field>
                 <Field.Label htmlFor="student-edit-nickname">
@@ -144,7 +144,7 @@ const StudentEditPage = () => {
           </section>
 
           <section className={styles.card}>
-            <h2 className={styles['section-title']}>{t('field.avatar.label')}</h2>
+            <h2 className={styles.sectionTitle}>{t('field.avatar.label')}</h2>
             <p className={styles.note}>{t('students.edit.avatar.description')}</p>
             <form className={styles.form} onSubmit={functions.handleSubmitAvatar} noValidate>
               <AvatarPicker

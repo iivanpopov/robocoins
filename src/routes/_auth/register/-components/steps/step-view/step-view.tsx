@@ -27,12 +27,12 @@ export const StepView = () => {
           backSearch={{ step: RegisterStep.Avatar }}
           viewTransition={{ types: ['slide-backward', 'register-avatar'] }}
         />
-        {(state.name || state.avatar || !!state.groups.length) && (
+        {!!(state.name || state.avatar || !!state.groups.length) && (
           <div className={styles.card}>
-            {(state.name || state.avatar) && (
+            {!!(state.name || state.avatar) && (
               <div className={styles.profile}>
                 <Avatar.Root className={styles.avatar} aria-hidden="true">
-                  {state.avatar && (
+                  {!!state.avatar && (
                     <Avatar.Image
                       className={styles.image}
                       src={getAvatarUrl(state.avatar)}
@@ -40,13 +40,13 @@ export const StepView = () => {
                       keepMounted
                     />
                   )}
-                  {state.name && (
+                  {!!state.name && (
                     <Avatar.Fallback className={styles.fallback}>
                       {getInitial(state.name)}
                     </Avatar.Fallback>
                   )}
                 </Avatar.Root>
-                {state.name && <p className={styles.name}>{state.name}</p>}
+                {!!state.name && <p className={styles.name}>{state.name}</p>}
               </div>
             )}
             {!!state.groups.length && (
@@ -59,7 +59,7 @@ export const StepView = () => {
                       <LearningCard.Content>
                         <LearningCard.Title>{group.courseName}</LearningCard.Title>
                         <LearningCard.Description>
-                          {schedule.weekday && (
+                          {!!schedule.weekday && (
                             <>{t(WEEKDAY_TRANSLATION_KEYS[schedule.weekday])}, </>
                           )}
                           {schedule.time}

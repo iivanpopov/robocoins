@@ -32,7 +32,7 @@ const StudentDeletePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root hasBottomSpace>
+    <PageLayout.Root>
       <PageLayout.Header>
         <IconButton
           nativeButton={false}
@@ -64,10 +64,10 @@ const StudentDeletePage = () => {
       {!!state.student && !state.isDeletedLocally && (
         <>
           <article className={styles.note}>
-            <span aria-hidden="true" className={styles['note-icon']}>
+            <span aria-hidden="true" className={styles.noteIcon}>
               <span className="i-ph:warning-circle-bold" />
             </span>
-            <div className={styles['note-copy']}>
+            <div className={styles.noteCopy}>
               <div className={styles.identity}>
                 <UserAvatar
                   name={state.student.name}
@@ -78,7 +78,7 @@ const StudentDeletePage = () => {
                 />
                 <span className={styles.name}>{state.student.name}</span>
               </div>
-              <p className={styles['note-text']}>{t('students.delete.note')}</p>
+              <p className={styles.noteText}>{t('students.delete.note')}</p>
             </div>
           </article>
 
@@ -97,7 +97,7 @@ const StudentDeletePage = () => {
                   placeholder={t('field.student-nickname.placeholder')}
                   aria-invalid={!!features.confirmationField.error}
                   aria-describedby={
-                    (features.confirmationField.error && 'student-delete-error') || undefined
+                    (!!features.confirmationField.error && 'student-delete-error') || undefined
                   }
                   onChange={(event) => features.confirmationField.handleChange(event.target.value)}
                   onBlur={features.confirmationField.handleBlur}

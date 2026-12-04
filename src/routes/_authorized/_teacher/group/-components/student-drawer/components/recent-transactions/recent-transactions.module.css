@@ -1,4 +1,4 @@
-.history-section {
+.historySection {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
@@ -12,21 +12,21 @@
   padding: var(--spacing-md);
 }
 
-.history-header {
+.historyHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
 }
 
-.section-label {
+.sectionLabel {
   display: block;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--muted-foreground);
 }
 
-.history-all {
+.historyAll {
   display: flex;
   flex-shrink: 0;
   gap: var(--spacing-xs);
@@ -43,19 +43,19 @@
   border-radius: var(--rounded-md);
 }
 
-.history-all:focus-visible {
+.historyAll:focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
 }
 
-.history-empty {
+.historyEmpty {
   padding: var(--spacing-md);
   font-size: 0.8125rem;
   color: var(--muted-foreground);
   text-align: center;
 }
 
-.history-list {
+.historyList {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);

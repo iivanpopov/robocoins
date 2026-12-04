@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import { Button, IconButton, InputGroup, Loader, Select } from '#/components/ui'
+import { Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { PageLayout } from '#/routes/-components/page-layout'
 
@@ -16,22 +16,6 @@ const StudentsPage = () => {
   const { state, functions } = useStudentsPage()
 
   const t = useTranslate()
-
-  const categoryItems = [
-    { value: GROUP_FILTER_ALL, label: t('filters.all-categories') },
-    ...state.categories.map((category) => ({
-      value: category,
-      label: t('course.category', { category }),
-    })),
-  ]
-  const courseItems = [
-    { value: GROUP_FILTER_ALL, label: t('filters.all-courses') },
-    ...state.courses.map((course) => ({ value: String(course.id), label: course.name })),
-  ]
-  const groupItems = [
-    { value: GROUP_FILTER_ALL, label: t('filters.all-groups') },
-    ...state.groupsForSelect.map((group) => ({ value: String(group.id), label: group.name })),
-  ]
 
   return (
     <PageLayout.Root>
@@ -48,7 +32,7 @@ const StudentsPage = () => {
       </PageLayout.Header>
 
       <div className={styles.controls}>
-        <div className={styles['search-row']}>
+        <div className={styles.searchRow}>
           <InputGroup.Root>
             <InputGroup.Addon align="inline-start">
               <span aria-hidden="true" className="i-ph:magnifying-glass-bold" />
@@ -85,54 +69,65 @@ const StudentsPage = () => {
 
         {state.isFiltersOpen && (
           <div className={styles.filters}>
-            <Select.Root
+            <Combobox.Root
               value={state.selectedCategory}
               onValueChange={(value) => functions.handleCategorySelect(value ?? '')}
-              items={categoryItems}
             >
-              <Select.Trigger aria-label={t('students.filters.category')}>
-                <Select.Value placeholder={t('filters.all-categories')} />
-              </Select.Trigger>
-              <Select.Content>
-                {categoryItems.map((item) => (
-                  <Select.Item key={item.value} value={item.value}>
-                    {item.label}
-                  </Select.Item>
-                ))}
-              </Select.Content>
-            </Select.Root>
-            <Select.Root
+              <Combobox.Input
+                placeholder={t('filters.all-categories')}
+                aria-label={t('students.filters.category')}
+              />
+              <Combobox.Content>
+                <Combobox.List>
+                  <Combobox.Item value={GROUP_FILTER_ALL}>
+                    {t('filters.all-categories')}
+                  </Combobox.Item>
+                  {state.categories.map((category) => (
+                    <Combobox.Item key={category} value={category}>
+                      {t('course.category', { category })}
+                    </Combobox.Item>
+                  ))}
+                </Combobox.List>
+              </Combobox.Content>
+            </Combobox.Root>
+            <Combobox.Root
               value={String(state.selectedCourseId ?? GROUP_FILTER_ALL)}
               onValueChange={(value) => functions.handleCourseSelect(value ?? '')}
-              items={courseItems}
             >
-              <Select.Trigger aria-label={t('courses.title')}>
-                <Select.Value placeholder={t('filters.all-courses')} />
-              </Select.Trigger>
-              <Select.Content>
-                {courseItems.map((item) => (
-                  <Select.Item key={item.value} value={item.value}>
-                    {item.label}
-                  </Select.Item>
-                ))}
-              </Select.Content>
-            </Select.Root>
-            <Select.Root
+              <Combobox.Input
+                placeholder={t('filters.all-courses')}
+                aria-label={t('courses.title')}
+              />
+              <Combobox.Content>
+                <Combobox.List>
+                  <Combobox.Item value={GROUP_FILTER_ALL}>{t('filters.all-courses')}</Combobox.Item>
+                  {state.courses.map((course) => (
+                    <Combobox.Item key={course.id} value={String(course.id)}>
+                      {course.name}
+                    </Combobox.Item>
+                  ))}
+                </Combobox.List>
+              </Combobox.Content>
+            </Combobox.Root>
+            <Combobox.Root
               value={String(state.selectedGroupId ?? GROUP_FILTER_ALL)}
               onValueChange={(value) => functions.handleGroupSelect(value ?? '')}
-              items={groupItems}
             >
-              <Select.Trigger aria-label={t('groups.title')}>
-                <Select.Value placeholder={t('filters.all-groups')} />
-              </Select.Trigger>
-              <Select.Content>
-                {groupItems.map((item) => (
-                  <Select.Item key={item.value} value={item.value}>
-                    {item.label}
-                  </Select.Item>
-                ))}
-              </Select.Content>
-            </Select.Root>
+              <Combobox.Input
+                placeholder={t('filters.all-groups')}
+                aria-label={t('groups.title')}
+              />
+              <Combobox.Content>
+                <Combobox.List>
+                  <Combobox.Item value={GROUP_FILTER_ALL}>{t('filters.all-groups')}</Combobox.Item>
+                  {state.groupsForSelect.map((group) => (
+                    <Combobox.Item key={group.id} value={String(group.id)}>
+                      {group.name}
+                    </Combobox.Item>
+                  ))}
+                </Combobox.List>
+              </Combobox.Content>
+            </Combobox.Root>
           </div>
         )}
       </div>
@@ -149,16 +144,13 @@ const StudentsPage = () => {
       )}
       {!state.isPending && !state.isError && !state.allCount && (
         <div className={styles.empty}>
-          <span aria-hidden="true" className={cn('i-ph:users-three-bold', styles['empty-icon'])} />
+          <span aria-hidden="true" className={cn('i-ph:users-three-bold', styles.emptyIcon)} />
           <p>{t('students.empty')}</p>
         </div>
       )}
       {!state.isPending && !state.isError && !!state.allCount && !state.students.length && (
         <div className={styles.empty}>
-          <span
-            aria-hidden="true"
-            className={cn('i-ph:magnifying-glass-bold', styles['empty-icon'])}
-          />
+          <span aria-hidden="true" className={cn('i-ph:magnifying-glass-bold', styles.emptyIcon)} />
           <p>{t('students.empty-filtered')}</p>
         </div>
       )}

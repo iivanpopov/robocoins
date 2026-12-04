@@ -14,7 +14,9 @@ const LEADERBOARD_MAX_RANK = 15
 
 const LeaderboardPage = () => {
   const { state, queries, functions } = useLeaderboardPage()
+
   const t = useTranslate()
+
   const entries = state.entries.filter(
     (entry) => entry.rank > 3 && entry.rank <= LEADERBOARD_MAX_RANK,
   )
@@ -45,7 +47,7 @@ const LeaderboardPage = () => {
         <p className={styles.description}>{t('leaderboard.empty')}</p>
       )}
       {!!state.entries.length && <Podium entries={state.entries} studentId={state.studentId} />}
-      {state.ownEntry && state.ownEntry.rank > 3 && (
+      {!!state.ownEntry && state.ownEntry.rank > 3 && (
         <div className={styles.sticky}>
           <OwnPlace
             rank={state.ownEntry.rank}

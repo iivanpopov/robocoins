@@ -4,7 +4,7 @@ import {
   isUnknownResultError,
 } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
-import { getOperationErrorKey } from './get-operation-error-key'
+import { getOperationError } from './get-operation-error'
 
 export const getFinancialFailureOutcome = (error: unknown) => {
   const isUnknown = isUnknownResultError(error)
@@ -13,6 +13,6 @@ export const getFinancialFailureOutcome = (error: unknown) => {
     isUnknown,
     isRetryable: isRetryableFinancialError(error),
     errorKind: getApiErrorKind(error),
-    errorKey: getOperationErrorKey(error, 'admin.operations.result.error'),
+    errorMessage: getOperationError(error, 'admin.operations.result.error'),
   }
 }

@@ -36,7 +36,7 @@ const TeacherRenamePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root hasBottomSpace>
+    <PageLayout.Root>
       <PageLayout.Header>
         <IconButton
           nativeButton={false}

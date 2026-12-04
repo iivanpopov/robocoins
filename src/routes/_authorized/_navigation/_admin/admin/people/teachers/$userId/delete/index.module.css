@@ -4,7 +4,7 @@
   gap: var(--spacing-sm);
 }
 
-.section-title {
+.sectionTitle {
   font-size: 1.0625rem;
   color: var(--foreground);
 }
@@ -15,7 +15,7 @@
   gap: var(--spacing-xs);
 }
 
-.groups-empty {
+.groupsEmpty {
   padding: var(--spacing-lg);
   font-size: 0.875rem;
   font-weight: 450;

@@ -21,12 +21,12 @@ export const RecentTransactions = (props: RecentTransactionsProps) => {
   const { state, queries, mutations, functions } = useRecentTransactions(props)
 
   return (
-    <div className={styles['history-section']}>
-      <div className={styles['history-header']}>
-        <span className={styles['section-label']}>{t('award.history.title')}</span>
+    <div className={styles.historySection}>
+      <div className={styles.historyHeader}>
+        <span className={styles.sectionLabel}>{t('award.history.title')}</span>
         <button
           type="button"
-          className={styles['history-all']}
+          className={styles.historyAll}
           onClick={props.onViewAll}
           aria-label={t('history.title')}
         >
@@ -48,9 +48,9 @@ export const RecentTransactions = (props: RecentTransactionsProps) => {
       {!queries.transactionsQuery.isPending &&
         !queries.transactionsQuery.isError &&
         !state.transactions.length && (
-          <div className={styles['history-empty']}>{t('award.history.empty')}</div>
+          <div className={styles.historyEmpty}>{t('award.history.empty')}</div>
         )}
-      <div className={styles['history-list']}>
+      <div className={styles.historyList}>
         {state.transactions.map((transaction) => (
           <TransactionItem
             key={`${transaction.student_id}:${transaction.id}:${props.isEnabled}`}

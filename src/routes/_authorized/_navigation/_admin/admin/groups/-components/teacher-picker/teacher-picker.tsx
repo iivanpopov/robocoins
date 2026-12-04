@@ -62,7 +62,7 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
         </span>
       </div>
 
-      <label className={styles['search-label']} htmlFor={searchId}>
+      <label className={styles.searchLabel} htmlFor={searchId}>
         {t('admin.groups.teachers.picker.search-label')}
       </label>
       <InputGroup.Root>
@@ -80,8 +80,8 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
         />
       </InputGroup.Root>
 
-      {props.isPending && <Loader />}
-      {props.isError && (
+      {!!props.isPending && <Loader />}
+      {!!props.isError && (
         <InlineError onRetry={props.onRetry} isRetrying={props.isRetrying}>
           {t('admin.groups.teachers.picker.error')}
         </InlineError>
@@ -124,7 +124,9 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
       )}
 
       <Field.Description>{t('admin.groups.teachers.picker.limit')}</Field.Description>
-      {props.isInvalid && <Field.Error>{t('admin.groups.teachers.picker.validation')}</Field.Error>}
+      {!!props.isInvalid && (
+        <Field.Error>{t('admin.groups.teachers.picker.validation')}</Field.Error>
+      )}
     </Field>
   )
 }

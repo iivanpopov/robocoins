@@ -24,10 +24,10 @@ export const BalanceChange = (props: BalanceChangeProps) => {
 
   return (
     <>
-      <div className={styles['scroll-area']}>
+      <div className={styles.scrollArea}>
         {props.children}
-        <div ref={refs.swipe} className={styles['reasons-section']} data-base-ui-swipe-ignore="x">
-          <span className={styles['section-label']}>{t('award.reason.label')}</span>
+        <div ref={refs.swipe} className={styles.reasonsSection} data-base-ui-swipe-ignore="x">
+          <span className={styles.sectionLabel}>{t('award.reason.label')}</span>
           {queries.reasonsQuery.isPending && <Loader grow className={styles.loader} />}
           {queries.reasonsQuery.isError && (
             <InlineError
@@ -37,7 +37,7 @@ export const BalanceChange = (props: BalanceChangeProps) => {
               {t('group.error')}
             </InlineError>
           )}
-          <div key={state.direction} className={styles['reasons-list']}>
+          <div key={state.direction} className={styles.reasonsList}>
             {state.reasons.map((reason) => (
               <Chip
                 key={reason}
@@ -52,7 +52,7 @@ export const BalanceChange = (props: BalanceChangeProps) => {
           </div>
         </div>
       </div>
-      <div className={styles['direction-toggle']}>
+      <div className={styles.directionToggle}>
         <Button
           type="button"
           disabled={mutations.createAwardMutation.isPending}
@@ -63,7 +63,7 @@ export const BalanceChange = (props: BalanceChangeProps) => {
         >
           {mutations.createAwardMutation.isPending && state.isPlus && <Loader />}
           {(!mutations.createAwardMutation.isPending || state.isMinus) && (
-            <span aria-hidden="true" className={cn('i-ph:star-bold', styles['coin-icon'])} />
+            <span aria-hidden="true" className={cn('i-ph:star-bold', styles.coinIcon)} />
           )}
         </Button>
         <Button
@@ -77,7 +77,7 @@ export const BalanceChange = (props: BalanceChangeProps) => {
         >
           {mutations.createAwardMutation.isPending && state.isMinus && <Loader />}
           {(!mutations.createAwardMutation.isPending || state.isPlus) && (
-            <span aria-hidden="true" className={cn('i-ph:gavel-bold', styles['coin-icon'])} />
+            <span aria-hidden="true" className={cn('i-ph:gavel-bold', styles.coinIcon)} />
           )}
         </Button>
       </div>

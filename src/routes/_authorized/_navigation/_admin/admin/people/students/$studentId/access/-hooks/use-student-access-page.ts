@@ -18,7 +18,7 @@ export const useStudentAccessPage = () => {
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/access/',
   })
 
-  const studentId = Number(params.studentId)
+  const studentId = params.studentId
 
   const [isResetDialogOpen, setIsResetDialogOpen] = useState(false)
   const [isRevokeDialogOpen, setIsRevokeDialogOpen] = useState(false)

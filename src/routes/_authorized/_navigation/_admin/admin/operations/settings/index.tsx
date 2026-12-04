@@ -41,11 +41,9 @@ const LocalSettingsPage = () => {
       </PageLayout.Header>
 
       <article className={styles.card}>
-        <header className={styles['card-header']}>
-          <h2 className={styles['card-title']}>
-            {t('admin.operations.settings.correction.title')}
-          </h2>
-          <p className={styles['card-description']}>
+        <header className={styles.cardHeader}>
+          <h2 className={styles.cardTitle}>{t('admin.operations.settings.correction.title')}</h2>
+          <p className={styles.cardDescription}>
             {t('admin.operations.settings.correction.description')}
           </p>
         </header>
@@ -67,9 +65,7 @@ const LocalSettingsPage = () => {
               <p className={styles.empty}>{t('admin.operations.settings.correction.empty')}</p>
             )}
 
-            <Field.Root
-              data-invalid={Boolean(features.correctionForm.errors.studentId) || undefined}
-            >
+            <Field.Root data-invalid={!!features.correctionForm.errors.studentId || undefined}>
               <Field.Label htmlFor="operations-correction-student">{t('role.student')}</Field.Label>
               <Select.Root
                 id="operations-correction-student"
@@ -100,12 +96,12 @@ const LocalSettingsPage = () => {
                   })}
                 </Field.Description>
               )}
-              {features.correctionForm.errors.studentId && (
+              {!!features.correctionForm.errors.studentId && (
                 <Field.Error>{t('admin.operations.settings.correction.student-error')}</Field.Error>
               )}
             </Field.Root>
 
-            <Field.Root data-invalid={Boolean(features.correctionForm.errors.amount) || undefined}>
+            <Field.Root data-invalid={!!features.correctionForm.errors.amount || undefined}>
               <Field.Label htmlFor="operations-correction-amount">
                 {t('admin.operations.settings.correction.amount')}
               </Field.Label>
@@ -118,16 +114,14 @@ const LocalSettingsPage = () => {
                 onChange={(event) =>
                   features.correctionForm.setValue('amount', event.currentTarget.value)
                 }
-                aria-invalid={Boolean(features.correctionForm.errors.amount)}
+                aria-invalid={!!features.correctionForm.errors.amount}
               />
-              {features.correctionForm.errors.amount && (
+              {!!features.correctionForm.errors.amount && (
                 <Field.Error>{t('admin.operations.settings.correction.amount-error')}</Field.Error>
               )}
             </Field.Root>
 
-            <Field.Root
-              data-invalid={Boolean(features.correctionForm.errors.explanation) || undefined}
-            >
+            <Field.Root data-invalid={!!features.correctionForm.errors.explanation || undefined}>
               <Field.Label htmlFor="operations-correction-explanation">
                 {t('admin.operations.settings.correction.explanation')}
               </Field.Label>
@@ -141,14 +135,14 @@ const LocalSettingsPage = () => {
                 onChange={(event) =>
                   features.correctionForm.setValue('explanation', event.currentTarget.value)
                 }
-                aria-invalid={Boolean(features.correctionForm.errors.explanation)}
+                aria-invalid={!!features.correctionForm.errors.explanation}
               />
               <Field.Description>
                 {t('admin.operations.settings.correction.explanation-hint', {
                   count: EXPLANATION_MAX_LENGTH,
                 })}
               </Field.Description>
-              {features.correctionForm.errors.explanation && (
+              {!!features.correctionForm.errors.explanation && (
                 <Field.Error>
                   {t('admin.operations.settings.correction.explanation-error')}
                 </Field.Error>
@@ -171,15 +165,15 @@ const LocalSettingsPage = () => {
             description={t('admin.operations.settings.correction.result.description')}
           >
             <dl className={styles.draft}>
-              <div className={styles['draft-row']}>
+              <div className={styles.draftRow}>
                 <dt>{t('role.student')}</dt>
                 <dd>{state.correctionDraft.studentName}</dd>
               </div>
-              <div className={styles['draft-row']}>
+              <div className={styles.draftRow}>
                 <dt>{t('admin.operations.settings.correction.amount')}</dt>
                 <dd>{t('coins.unit', { count: state.correctionDraft.amount })}</dd>
               </div>
-              <div className={styles['draft-row']}>
+              <div className={styles.draftRow}>
                 <dt>{t('admin.operations.settings.correction.explanation')}</dt>
                 <dd>{state.correctionDraft.explanation}</dd>
               </div>
@@ -189,9 +183,9 @@ const LocalSettingsPage = () => {
       </article>
 
       <article className={styles.card}>
-        <header className={styles['card-header']}>
-          <h2 className={styles['card-title']}>{t('admin.operations.settings.tariffs.title')}</h2>
-          <p className={styles['card-description']}>
+        <header className={styles.cardHeader}>
+          <h2 className={styles.cardTitle}>{t('admin.operations.settings.tariffs.title')}</h2>
+          <p className={styles.cardDescription}>
             {t('admin.operations.settings.tariffs.description')}
           </p>
         </header>
@@ -221,15 +215,15 @@ const LocalSettingsPage = () => {
 
                     return (
                       <div key={reason.reason} className={styles.reason}>
-                        <div className={styles['reason-copy']}>
-                          <span className={styles['reason-name']}>
+                        <div className={styles.reasonCopy}>
+                          <span className={styles.reasonName}>
                             {t.unsafe(`reason.${reason.reason}`)}
                           </span>
-                          <span className={styles['reason-type']}>
+                          <span className={styles.reasonType}>
                             {t.unsafe(`admin.operations.direction.${reason.type}`)}
                           </span>
                         </div>
-                        <div className={styles['reason-field']}>
+                        <div className={styles.reasonField}>
                           <Input
                             value={features.tariffForm.values.tariffs[reason.reason] ?? ''}
                             inputMode="decimal"

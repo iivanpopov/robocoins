@@ -13,18 +13,18 @@
   box-shadow: var(--control-shadow);
 }
 
-.card-header {
+.cardHeader {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
 }
 
-.card-title {
+.cardTitle {
   font-size: 1.125rem;
   color: var(--foreground);
 }
 
-.card-description {
+.cardDescription {
   font-size: 0.8125rem;
   font-weight: 450;
   line-height: 1.45;
@@ -58,24 +58,24 @@
   border-radius: var(--rounded-md);
 }
 
-.selected-heading {
+.selectedHeading {
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
 }
 
-.selected-title {
+.selectedTitle {
   font-size: 1rem;
   color: var(--foreground);
 }
 
-.selected-course {
+.selectedCourse {
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--muted-foreground);
 }
 
-.selected-count {
+.selectedCount {
   font-size: 0.8125rem;
   font-weight: 450;
   color: var(--muted-foreground);
@@ -132,7 +132,7 @@
   border-radius: var(--rounded-lg);
 }
 
-.unknown-icon {
+.unknownIcon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -142,32 +142,32 @@
   color: var(--foreground);
 }
 
-.unknown-details {
+.unknownDetails {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
 }
 
-.unknown-title {
+.unknownTitle {
   font-size: 1rem;
   color: var(--foreground);
 }
 
-.unknown-description {
+.unknownDescription {
   font-size: 0.8125rem;
   font-weight: 450;
   line-height: 1.45;
   color: var(--muted-foreground);
 }
 
-.unknown-success {
+.unknownSuccess {
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.45;
   color: var(--success-text);
 }
 
-.unknown-error {
+.unknownError {
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.45;
@@ -188,7 +188,7 @@
     align-items: center;
   }
 
-  .unknown-details {
+  .unknownDetails {
     flex: 1;
   }
 }

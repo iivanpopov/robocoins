@@ -5,12 +5,12 @@ import { Button } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
 
-import type { GroupErrorKey } from '../../-lib'
+import type { GroupError } from '../../-lib'
 
 import styles from './group-request-error.module.css'
 
 export interface GroupRequestErrorProps {
-  message: GroupErrorKey
+  message: GroupError
   onRetry?: () => void
   isRetrying?: boolean
   className?: string

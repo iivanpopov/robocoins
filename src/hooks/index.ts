@@ -1,5 +1,4 @@
 export * from './use-boolean'
-export * from './use-current-time'
 export * from './use-disclosure'
 export * from './use-field'
 export * from './use-form'

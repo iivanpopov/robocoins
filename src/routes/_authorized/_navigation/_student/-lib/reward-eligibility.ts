@@ -11,7 +11,7 @@ export const isRewardEligible = (
   return (
     reward.course_category === null ||
     reward.course_category === 'no category' ||
-    Boolean(categories?.includes(reward.course_category))
+    !!categories?.includes(reward.course_category)
   )
 }
 

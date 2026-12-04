@@ -55,21 +55,19 @@ const StudentProfilePage = () => {
       {!!state.student && !state.isError && (
         <>
           <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('students.profile.manage')}</h2>
+            <h2 className={styles.sectionTitle}>{t('students.profile.manage')}</h2>
             <div className={styles.actions}>
               <Link
                 to="/admin/people/students/$studentId/edit"
                 params={{ studentId: state.student.id }}
                 className={styles.action}
               >
-                <span aria-hidden="true" className={styles['action-icon']}>
+                <span aria-hidden="true" className={styles.actionIcon}>
                   <span className="i-ph:pencil-simple-bold" />
                 </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('students.edit.title')}</span>
-                  <span className={styles['action-description']}>
-                    {t('students.edit.description')}
-                  </span>
+                <span className={styles.actionCopy}>
+                  <span className={styles.actionTitle}>{t('students.edit.title')}</span>
+                  <span className={styles.actionDescription}>{t('students.edit.description')}</span>
                 </span>
                 <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
@@ -79,12 +77,12 @@ const StudentProfilePage = () => {
                 params={{ studentId: state.student.id }}
                 className={styles.action}
               >
-                <span aria-hidden="true" className={styles['action-icon']}>
+                <span aria-hidden="true" className={styles.actionIcon}>
                   <span className="i-ph:key-bold" />
                 </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('students.access.title')}</span>
-                  <span className={styles['action-description']}>
+                <span className={styles.actionCopy}>
+                  <span className={styles.actionTitle}>{t('students.access.title')}</span>
+                  <span className={styles.actionDescription}>
                     {t('students.access.description-empty')}
                   </span>
                 </span>
@@ -96,12 +94,12 @@ const StudentProfilePage = () => {
                 params={{ studentId: state.student.id }}
                 className={styles.action}
               >
-                <span aria-hidden="true" className={styles['action-icon']}>
+                <span aria-hidden="true" className={styles.actionIcon}>
                   <span className="i-ph:coin-bold" />
                 </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('admin.balance.profile.link')}</span>
-                  <span className={styles['action-description']}>
+                <span className={styles.actionCopy}>
+                  <span className={styles.actionTitle}>{t('admin.balance.profile.link')}</span>
+                  <span className={styles.actionDescription}>
                     {t('admin.balance.profile.description')}
                   </span>
                 </span>
@@ -113,14 +111,12 @@ const StudentProfilePage = () => {
                 params={{ studentId: state.student.id }}
                 className={styles.action}
               >
-                <span aria-hidden="true" className={styles['action-icon']}>
+                <span aria-hidden="true" className={styles.actionIcon}>
                   <span className="i-ph:flame-bold" />
                 </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('admin.streak.title')}</span>
-                  <span className={styles['action-description']}>
-                    {t('admin.streak.description')}
-                  </span>
+                <span className={styles.actionCopy}>
+                  <span className={styles.actionTitle}>{t('admin.streak.title')}</span>
+                  <span className={styles.actionDescription}>{t('admin.streak.description')}</span>
                 </span>
                 <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
@@ -128,12 +124,12 @@ const StudentProfilePage = () => {
           </section>
 
           <section className={styles.section}>
-            <div className={styles['section-header']}>
-              <h2 className={styles['section-title']}>{t('students.profile.memberships')}</h2>
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>{t('students.profile.memberships')}</h2>
               <Link
                 to="/admin/people/students/$studentId/groups"
                 params={{ studentId: state.student.id }}
-                className={styles['manage-link']}
+                className={styles.manageLink}
               >
                 <span>{t('students.profile.memberships.manage')}</span>
                 <span aria-hidden="true" className="i-ph:caret-right-bold" />

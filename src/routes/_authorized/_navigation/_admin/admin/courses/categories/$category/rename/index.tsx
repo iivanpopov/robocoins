@@ -29,6 +29,7 @@ const CategoryRenamePage = () => {
   const { state, functions, features } = useCategoryRenamePage()
 
   const t = useTranslate()
+
   const categoryLabel = t('course.category', { category: state.category })
 
   return (
@@ -64,7 +65,7 @@ const CategoryRenamePage = () => {
               onChange={(event) => features.nameField.handleChange(event.target.value)}
               onBlur={features.nameField.handleBlur}
             />
-            {features.nameField.error && (
+            {!!features.nameField.error && (
               <Field.Error>{t('admin.courses.categories.name-error')}</Field.Error>
             )}
           </Field>

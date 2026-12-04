@@ -40,6 +40,7 @@ export const Route = createFileRoute(
 
 const CourseCategoryPage = () => {
   const { state, functions, features } = useCourseCategoryPage()
+
   const t = useTranslate()
 
   const search = useSearch({
@@ -79,15 +80,15 @@ const CourseCategoryPage = () => {
           <PageLayout.Description>
             <>
               {!state.course && t('admin.courses.category.description-empty')}
-              {state.course && <>{state.course.name}</>}
+              {!!state.course && <>{state.course.name}</>}
             </>
           </PageLayout.Description>
         </PageLayout.Heading>
       </PageLayout.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && state.errorKey && (
+      {state.isError && !!state.errorMessage && (
         <CourseRequestError
-          messageKey={state.errorKey}
+          message={state.errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -104,7 +105,7 @@ const CourseCategoryPage = () => {
         </CourseEmptyState>
       )}
 
-      {state.course && state.selectedCategory === null && (
+      {!!state.course && state.selectedCategory === null && (
         <CourseForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('admin.courses.category.action')}
@@ -126,7 +127,7 @@ const CourseCategoryPage = () => {
         </CourseForm>
       )}
 
-      {state.course && state.selectedCategory !== null && (
+      {!!state.course && state.selectedCategory !== null && (
         <ResultPanel
           tone="local"
           title={t('admin.shared.local-result')}

@@ -86,20 +86,17 @@ const StudentStreakPage = () => {
           <article className={styles.summary}>
             <div className={styles.metrics}>
               <div className={styles.metric}>
-                <span className={styles['metric-heading']}>
-                  <span
-                    aria-hidden="true"
-                    className={cn('i-ph:flame-bold', styles['metric-icon'])}
-                  />
-                  <span className={styles['metric-label']}>{t('admin.streak.current.title')}</span>
+                <span className={styles.metricHeading}>
+                  <span aria-hidden="true" className={cn('i-ph:flame-bold', styles.metricIcon)} />
+                  <span className={styles.metricLabel}>{t('admin.streak.current.title')}</span>
                 </span>
-                <span className={styles['metric-value']}>
+                <span className={styles.metricValue}>
                   {state.isCurrentMissing && t('admin.streak.current.none-value')}
                   {!state.isCurrentMissing &&
                     !!state.currentStreak &&
                     t('admin.streak.days', { count: state.currentStreak.days })}
                 </span>
-                <span className={styles['metric-meta']}>
+                <span className={styles.metricMeta}>
                   {state.isActive && t('admin.streak.current.active')}
                   {!!state.currentStreak && !state.isActive && t('admin.streak.current.ended')}
                   {state.isCurrentMissing && t('admin.streak.current.none')}
@@ -107,17 +104,14 @@ const StudentStreakPage = () => {
               </div>
 
               <div className={styles.metric}>
-                <span className={styles['metric-heading']}>
-                  <span
-                    aria-hidden="true"
-                    className={cn('i-ph:trophy-bold', styles['metric-icon'])}
-                  />
-                  <span className={styles['metric-label']}>{t('admin.streak.longest.title')}</span>
+                <span className={styles.metricHeading}>
+                  <span aria-hidden="true" className={cn('i-ph:trophy-bold', styles.metricIcon)} />
+                  <span className={styles.metricLabel}>{t('admin.streak.longest.title')}</span>
                 </span>
-                <span className={styles['metric-value']}>
+                <span className={styles.metricValue}>
                   {t('admin.streak.days', { count: state.longestDays })}
                 </span>
-                <span className={styles['metric-meta']}>{t('admin.streak.longest.hint')}</span>
+                <span className={styles.metricMeta}>{t('admin.streak.longest.hint')}</span>
               </div>
             </div>
 
@@ -148,11 +142,9 @@ const StudentStreakPage = () => {
           </article>
 
           <section className={styles.manage}>
-            <div className={styles['manage-heading']}>
-              <h2 className={styles['manage-title']}>{t('admin.streak.actions.title')}</h2>
-              <p className={styles['manage-description']}>
-                {t('admin.streak.actions.description')}
-              </p>
+            <div className={styles.manageHeading}>
+              <h2 className={styles.manageTitle}>{t('admin.streak.actions.title')}</h2>
+              <p className={styles.manageDescription}>{t('admin.streak.actions.description')}</p>
             </div>
 
             <div className={styles.actions}>

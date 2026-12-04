@@ -27,7 +27,7 @@ const TeacherRegistrationPage = () => {
   }
 
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
+    <PageLayout.Root className={styles.page}>
       <PageLayout.Header align="end" className={styles.header}>
         <IconButton
           onClick={functions.handleBack}

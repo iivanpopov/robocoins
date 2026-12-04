@@ -14,7 +14,7 @@ export const StudentNotFound = ({ data }: NotFoundRouteProps) => {
       <Button nativeButton={false} render={<Link to="/" />}>
         На головну
       </Button>
-      {requestId && <ErrorPage.RequestId value={requestId} />}
+      {!!requestId && <ErrorPage.RequestId value={requestId} />}
     </ErrorPage.Root>
   )
 }

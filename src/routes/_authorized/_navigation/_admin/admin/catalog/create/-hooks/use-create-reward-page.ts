@@ -9,7 +9,7 @@ import type { RewardDraft } from '../../-lib'
 import {
   createEmptyRewardDraft,
   getRewardDraftErrors,
-  getRewardRequestErrorKey,
+  getRewardRequestError,
   toCreateRewardRequest,
 } from '../../-lib'
 
@@ -68,8 +68,8 @@ export const useCreateRewardPage = () => {
 
   const errors = isSubmitted ? getRewardDraftErrors(draft) : {}
   const createdReward = createMutation.data?.reward ?? null
-  const errorKey = createMutation.isError
-    ? getRewardRequestErrorKey(createMutation.error, 'admin.catalog.create.error')
+  const errorMessage = createMutation.isError
+    ? getRewardRequestError(createMutation.error, 'admin.catalog.create.error')
     : null
 
   return {
@@ -78,7 +78,7 @@ export const useCreateRewardPage = () => {
       errors,
       isSubmitted,
       createdReward,
-      errorKey,
+      errorMessage,
     },
     mutations: {
       create: createMutation,

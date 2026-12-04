@@ -22,7 +22,11 @@ const Description = ({ children }: PropsWithChildren) => (
   </Typography>
 )
 
-const RequestId = ({ value }: { value: string }) => (
+interface RequestIdProps {
+  value: string
+}
+
+const RequestId = ({ value }: RequestIdProps) => (
   <Typography variant="caption" className={styles.reference} render={<p />}>
     Код запиту
     <br />

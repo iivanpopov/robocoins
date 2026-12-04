@@ -14,10 +14,10 @@ const TeacherTranslationLayout = () => {
 
 export const Route = createFileRoute('/_authorized/_teacher')({
   component: TeacherTranslationLayout,
-  beforeLoad: (props) => {
-    if (!props.context.user?.role) return
-    if (props.context.user.role === 'teacher') return
+  beforeLoad: ({ context }) => {
+    if (!context.user?.role) return
+    if (context.user.role === 'teacher') return
 
-    throw redirect({ to: getHomePath(props.context.user.role) })
+    throw redirect({ to: getHomePath(context.user.role) })
   },
 })

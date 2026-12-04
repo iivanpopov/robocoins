@@ -8,7 +8,6 @@ import styles from './page-layout.module.css'
 export type PageLayoutVariant = 'compact' | 'comfortable'
 
 export interface PageLayoutRootProps extends useRender.ComponentProps<'section'> {
-  hasBottomSpace?: boolean
   variant?: PageLayoutVariant
 }
 
@@ -18,19 +17,13 @@ export interface PageLayoutHeaderProps extends ComponentProps<'header'> {
   size?: 'default' | 'compact'
 }
 
-const Root = ({
-  hasBottomSpace,
-  variant = 'compact',
-  className,
-  render,
-  ...props
-}: PageLayoutRootProps) => {
+const Root = ({ variant = 'compact', className, render, ...props }: PageLayoutRootProps) => {
   return useRender({
     defaultTagName: 'section',
     render,
     props: {
       ...props,
-      className: cn(styles.page, hasBottomSpace && styles['bottom-space'], className),
+      className: cn(styles.page, className),
       'data-variant': variant,
     },
   })

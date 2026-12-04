@@ -33,7 +33,7 @@ const StudentAccessPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root hasBottomSpace>
+    <PageLayout.Root>
       <PageLayout.Header>
         <IconButton
           nativeButton={false}
@@ -72,14 +72,14 @@ const StudentAccessPage = () => {
               size="lg"
               className={styles.avatar}
             />
-            <div className={styles['identity-copy']}>
+            <div className={styles.identityCopy}>
               <span className={styles.name}>{state.student.name}</span>
               <span className={styles.hint}>{t('students.access.code.note')}</span>
             </div>
           </article>
 
           <section className={styles.card}>
-            <h2 className={styles['section-title']}>{t('access.code.label')}</h2>
+            <h2 className={styles.sectionTitle}>{t('access.code.label')}</h2>
 
             {state.isCredentialsPending && <Loader grow />}
             {!state.isCredentialsPending && state.isCredentialsError && (
@@ -125,8 +125,8 @@ const StudentAccessPage = () => {
                   role="status"
                   aria-live="polite"
                   className={cn(
-                    styles['copy-status'],
-                    features.clipboard.state.isCopyError && styles['copy-status-error'],
+                    styles.copyStatus,
+                    features.clipboard.state.isCopyError && styles.copyStatusError,
                   )}
                 >
                   {features.clipboard.state.isCopied && t('access.code.copied')}

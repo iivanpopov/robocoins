@@ -32,7 +32,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
         <h2 id={`${id}-title`} className={styles.title}>
           {t('admin.catalog.image.title')}
         </h2>
-        {picker.state.selection && (
+        {!!picker.state.selection && (
           <span className={styles.badge}>{t('admin.catalog.image.unsaved')}</span>
         )}
       </div>
@@ -62,7 +62,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
       {picker.state.mode === 'link' && (
         <div className={styles.panel}>
           <Field.Label htmlFor={`${id}-url`}>{t('admin.catalog.image.link.label')}</Field.Label>
-          <div className={styles['link-row']}>
+          <div className={styles.linkRow}>
             <Input
               id={`${id}-url`}
               enterKeyHint="go"
@@ -86,7 +86,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
             </Button>
           </div>
           <div role="alert" className={styles.notice}>
-            {picker.state.linkError && (
+            {!!picker.state.linkError && (
               <p id={`${id}-error`} className={styles.error}>
                 {t(picker.state.linkError)}
               </p>
@@ -99,7 +99,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
         ref={picker.refs.fileInput}
         type="file"
         accept="image/*"
-        className={styles['file-input']}
+        className={styles.fileInput}
         disabled={disabled}
         onChange={picker.functions.handleFileChange}
       />
@@ -118,14 +118,16 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
             {t('admin.catalog.image.file.hint')}
           </p>
           <div role="alert" className={styles.notice}>
-            {picker.state.fileError && <p className={styles.error}>{t(picker.state.fileError)}</p>}
+            {!!picker.state.fileError && (
+              <p className={styles.error}>{t(picker.state.fileError)}</p>
+            )}
           </div>
         </div>
       )}
 
-      {picker.state.selection && (
+      {!!picker.state.selection && (
         <div className={styles.preview}>
-          <div className={styles['preview-media']}>
+          <div className={styles.previewMedia}>
             {!picker.state.isPreviewBroken && (
               <img
                 src={picker.state.selection.url}
@@ -137,13 +139,13 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
               <span className="i-ph:image-broken-bold" aria-hidden="true" />
             )}
           </div>
-          <div className={styles['preview-details']}>
-            <span className={styles['preview-label']}>{t('admin.catalog.image.selected')}</span>
-            {picker.state.selection.fileName && (
-              <span className={styles['file-name']}>{picker.state.selection.fileName}</span>
+          <div className={styles.previewDetails}>
+            <span className={styles.previewLabel}>{t('admin.catalog.image.selected')}</span>
+            {!!picker.state.selection.fileName && (
+              <span className={styles.fileName}>{picker.state.selection.fileName}</span>
             )}
             {!picker.state.selection.fileName && (
-              <span className={styles['file-name']}>{picker.state.selection.url}</span>
+              <span className={styles.fileName}>{picker.state.selection.url}</span>
             )}
             <div className={styles.actions}>
               {picker.state.selection.kind === 'link' && (

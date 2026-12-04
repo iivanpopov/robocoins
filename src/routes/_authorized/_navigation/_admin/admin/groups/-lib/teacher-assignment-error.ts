@@ -1,6 +1,6 @@
 import { ResponseError } from '#/api/.kubb/client'
 
-import type { GroupErrorKey } from '../-lib'
+import type { GroupError } from '../-lib'
 
 const UNKNOWN_RESULT_STATUSES = [408, 429, 500, 502, 503, 504]
 
@@ -15,10 +15,7 @@ export const isDefiniteTeacherAssignmentFailure = (error: unknown) => {
   return status >= 400 && status < 500 && !UNKNOWN_RESULT_STATUSES.includes(status)
 }
 
-export const getTeacherAssignmentErrorKey = (
-  error: unknown,
-  fallback: GroupErrorKey,
-): GroupErrorKey => {
+export const getTeacherAssignmentErrorKey = (error: unknown, fallback: GroupError): GroupError => {
   if (!ResponseError.is(error)) return fallback
   if (error.status === 401) return 'error.session'
   if (error.status === 403) return 'admin.groups.error.forbidden'

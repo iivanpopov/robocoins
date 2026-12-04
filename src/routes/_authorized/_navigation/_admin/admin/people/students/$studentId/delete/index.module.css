@@ -8,13 +8,13 @@
   border-radius: var(--control-radius);
 }
 
-.note-icon {
+.noteIcon {
   flex-shrink: 0;
   font-size: 1.75rem;
   color: var(--foreground);
 }
 
-.note-copy {
+.noteCopy {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -44,7 +44,7 @@
   white-space: nowrap;
 }
 
-.note-text {
+.noteText {
   font-size: 0.8125rem;
   font-weight: 450;
   line-height: 1.45;

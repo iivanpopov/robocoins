@@ -18,7 +18,7 @@ const CreateRewardPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
+    <PageLayout.Root className={styles.page}>
       {!state.createdReward && (
         <>
           <PageLayout.Header align="end">
@@ -44,7 +44,7 @@ const CreateRewardPage = () => {
 
             {mutations.create.isError && (
               <InlineError onRetry={functions.handleRetry} isRetrying={mutations.create.isPending}>
-                {t(state.errorKey ?? 'admin.catalog.create.error')}
+                {t(state.errorMessage ?? 'admin.catalog.create.error')}
               </InlineError>
             )}
 
@@ -56,12 +56,9 @@ const CreateRewardPage = () => {
         </>
       )}
 
-      {state.createdReward && (
+      {!!state.createdReward && (
         <section className={styles.success}>
-          <span
-            className={cn('i-ph:check-circle-bold', styles['success-icon'])}
-            aria-hidden="true"
-          />
+          <span className={cn('i-ph:check-circle-bold', styles.successIcon)} aria-hidden="true" />
           <PageLayout.Heading>
             <PageLayout.Title ref={focusResultHeading} tabIndex={-1}>
               {t('admin.catalog.create.success.title')}
@@ -72,22 +69,22 @@ const CreateRewardPage = () => {
           </PageLayout.Heading>
 
           <dl className={styles.summary}>
-            <div className={styles['summary-row']}>
+            <div className={styles.summaryRow}>
               <dt>{t('admin.catalog.form.name')}</dt>
               <dd>{state.createdReward.name}</dd>
             </div>
-            <div className={styles['summary-row']}>
+            <div className={styles.summaryRow}>
               <dt>{t('admin.catalog.form.price')}</dt>
               <dd>
                 {t('coins.amount', { count: state.createdReward.price })}
                 <span className="i-ph:coin-bold" aria-hidden="true" />
               </dd>
             </div>
-            <div className={styles['summary-row']}>
+            <div className={styles.summaryRow}>
               <dt>{t('admin.catalog.type.label')}</dt>
               <dd>{t(`admin.catalog.type.${state.createdReward.type}`)}</dd>
             </div>
-            <div className={styles['summary-row']}>
+            <div className={styles.summaryRow}>
               <dt>{t('categories.label')}</dt>
               <dd>
                 <RewardCategoryName category={state.createdReward.course_category} />
@@ -99,18 +96,18 @@ const CreateRewardPage = () => {
             <Link
               to="/admin/catalog/$rewardId"
               params={{ rewardId: state.createdReward.id }}
-              className={styles['primary-action']}
+              className={styles.primaryAction}
             >
               {t('admin.catalog.create.success.open')}
             </Link>
             <button
               type="button"
-              className={styles['secondary-action']}
+              className={styles.secondaryAction}
               onClick={functions.handleCreateAnother}
             >
               {t('admin.catalog.create.success.another')}
             </button>
-            <Link to="/admin/catalog" className={styles['secondary-action']}>
+            <Link to="/admin/catalog" className={styles.secondaryAction}>
               {t('navigation.catalog')}
             </Link>
           </div>

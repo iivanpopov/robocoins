@@ -9,7 +9,7 @@ import {
 } from '#/api/hooks/useGetAchievementsAchievementsGet'
 import type { AchievementResponse } from '#/api/types'
 
-import { getAchievementRequestErrorKey } from '../-lib'
+import { getAchievementRequestError } from '../-lib'
 
 export const useDeleteAchievementPage = () => {
   const params = useParams({
@@ -62,11 +62,11 @@ export const useDeleteAchievementPage = () => {
 
   const achievement =
     achievementsQuery.data?.find((candidate) => candidate.id === params.achievementId) ?? null
-  const errorKey = achievementsQuery.isError
-    ? getAchievementRequestErrorKey(achievementsQuery.error, 'admin.achievements.error.load')
+  const errorMessage = achievementsQuery.isError
+    ? getAchievementRequestError(achievementsQuery.error, 'admin.achievements.error.load')
     : null
   const deleteErrorKey = deleteMutation.isError
-    ? getAchievementRequestErrorKey(deleteMutation.error, 'admin.achievements.delete.error')
+    ? getAchievementRequestError(deleteMutation.error, 'admin.achievements.delete.error')
     : null
 
   return {
@@ -79,7 +79,7 @@ export const useDeleteAchievementPage = () => {
       isError: achievementsQuery.isError,
       isFetching: achievementsQuery.isFetching,
       isNotFound: achievementsQuery.isSuccess && !achievement && !deleteMutation.isSuccess,
-      errorKey,
+      errorMessage,
       deleteErrorKey,
     },
     queries: { achievements: achievementsQuery },

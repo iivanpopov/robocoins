@@ -18,7 +18,7 @@ import type { StreakResponse } from '#/api/types'
 import { useField } from '#/hooks/use-field'
 
 import type { StreakActionResult } from '../-lib'
-import { getStreakErrorKey, isMissingStreakResponse, parseStreakDays } from '../-lib'
+import { getStreakError, isMissingStreakResponse, parseStreakDays } from '../-lib'
 import { StreakDaysFormSchema } from '../-schemas'
 import { getApiErrorKind } from '../../../-lib'
 
@@ -184,9 +184,7 @@ export const useStudentStreakPage = () => {
       isBusy,
       isFormSubmitting,
       actionErrorKind: getApiErrorKind(actionError),
-      actionErrorKey: actionError
-        ? getStreakErrorKey(actionError, 'admin.streak.error.action')
-        : null,
+      actionErrorKey: actionError ? getStreakError(actionError, 'admin.streak.error.action') : null,
     },
     queries: {
       current: currentQuery,

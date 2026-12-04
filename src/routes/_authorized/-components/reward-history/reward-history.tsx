@@ -31,7 +31,7 @@ export const RewardHistory = (props: RewardHistoryProps) => {
         {props.backLink}
         <PageLayout.Heading>
           <PageLayout.Title>{t('history.title')}</PageLayout.Title>
-          {props.studentName && (
+          {!!props.studentName && (
             <PageLayout.Description>{props.studentName}</PageLayout.Description>
           )}
         </PageLayout.Heading>
@@ -71,10 +71,10 @@ export const RewardHistory = (props: RewardHistoryProps) => {
               ))}
               {!transaction.reason?.length && <li>{t('history.no-reason')}</li>}
             </ul>
-            {transaction.cancelled_at && (
+            {!!transaction.cancelled_at && (
               <span className={styles.status}>{t('history.cancelled')}</span>
             )}
-            {props.onCancel && isTransactionCancellable(transaction, true) && (
+            {!!props.onCancel && isTransactionCancellable(transaction, true) && (
               <Button
                 variant="ghost"
                 className={styles.cancel}

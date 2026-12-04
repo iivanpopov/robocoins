@@ -8,14 +8,14 @@
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
-.title-row {
+.titleRow {
   display: flex;
   gap: var(--spacing-xs);
   align-items: center;
   width: 100%;
 }
 
-.student-wrap {
+.studentWrap {
   display: flex;
   flex: 1;
   gap: var(--spacing-sm);
@@ -31,12 +31,12 @@
   border-radius: var(--rounded-md);
 }
 
-.student-wrap:focus-visible {
+.studentWrap:focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
 }
 
-.student-details {
+.studentDetails {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -44,17 +44,17 @@
   min-width: 0;
 }
 
-.student-name {
+.studentName {
   overflow-wrap: anywhere;
 }
 
-.student-balance {
+.studentBalance {
   display: flex;
   gap: 0.25rem;
   align-items: center;
 }
 
-.balance-icon {
+.balanceIcon {
   font-size: 0.875rem;
   color: var(--foreground);
 }

@@ -50,7 +50,7 @@ const AllLink = () => {
   return (
     <Button
       variant="link"
-      className={styles['all-button']}
+      className={styles.allButton}
       nativeButton={false}
       render={<Link to="/achievements" />}
     >
@@ -124,8 +124,8 @@ const Content = ({
                     isEarned={achievement.earned}
                     size="md"
                   />
-                  <span className={styles['badge-name']}>{achievement.name}</span>
-                  <span className={styles['badge-status']}>
+                  <span className={styles.badgeName}>{achievement.name}</span>
+                  <span className={styles.badgeStatus}>
                     {achievement.earned && t('achievements.earned')}
                     {!achievement.earned && t('achievements.locked')}
                   </span>
@@ -134,17 +134,17 @@ const Content = ({
             </ul>
           )}
 
-          {!earnedAchievements.length && layout === 'preview' && nextAchievement && (
+          {!earnedAchievements.length && layout === 'preview' && !!nextAchievement && (
             <div className={styles.next}>
               <AchievementArtwork
                 requiredCoins={nextAchievement.required_coins}
                 isEarned={false}
                 size="md"
               />
-              <div className={styles['next-body']}>
-                <div className={styles['next-header']}>
-                  <span className={styles['next-name']}>{nextAchievement.name}</span>
-                  <span className={styles['next-percent']}>
+              <div className={styles.nextBody}>
+                <div className={styles.nextHeader}>
+                  <span className={styles.nextName}>{nextAchievement.name}</span>
+                  <span className={styles.nextPercent}>
                     {t('achievements.progress', { percent: nextProgress })}
                   </span>
                 </div>

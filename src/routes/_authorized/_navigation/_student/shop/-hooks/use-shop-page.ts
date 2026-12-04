@@ -190,7 +190,7 @@ export const useShopPage = () => {
 
   const selectedReward = rewardSelection.selection.reward
   const currentGoalId = goalQuery.data?.current_goal?.id ?? null
-  const isCurrentGoal = Boolean(selectedReward && selectedReward.id === currentGoalId)
+  const isCurrentGoal = !!(selectedReward && selectedReward.id === currentGoalId)
   const isGoalBusy =
     goalMutation.isPending ||
     goalQuery.isFetching ||
@@ -233,7 +233,7 @@ export const useShopPage = () => {
       goalAction,
       isGoalError: goalMutation.isError || goalQuery.isError,
       isGoalSuccess:
-        goalMutation.isSuccess || Boolean(selectedReward && confirmedGoalId === selectedReward.id),
+        goalMutation.isSuccess || !!(selectedReward && confirmedGoalId === selectedReward.id),
     },
     functions: {
       handlePointerDown: draggableMap.handlePointerDown,

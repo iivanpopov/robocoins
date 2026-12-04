@@ -59,8 +59,8 @@ const CatalogPage = () => {
           </InputGroup.Root>
         </Field>
 
-        <div className={styles['filter-group']}>
-          <span className={styles['filter-label']}>{t('admin.catalog.type.label')}</span>
+        <div className={styles.filterGroup}>
+          <span className={styles.filterLabel}>{t('admin.catalog.type.label')}</span>
           <div className={styles.chips} role="group" aria-label={t('admin.catalog.type.label')}>
             <ThemedChip
               hasIcon={false}
@@ -82,8 +82,8 @@ const CatalogPage = () => {
           </div>
         </div>
 
-        <div className={styles['filter-group']}>
-          <span className={styles['filter-label']}>{t('categories.label')}</span>
+        <div className={styles.filterGroup}>
+          <span className={styles.filterLabel}>{t('categories.label')}</span>
           <div className={cn(styles.chips, styles.scroll)}>
             <ThemedChip
               hasIcon={false}
@@ -112,7 +112,7 @@ const CatalogPage = () => {
 
       {state.isError && (
         <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t(state.errorKey ?? 'admin.catalog.error.load')}
+          {t(state.errorMessage ?? 'admin.catalog.error.load')}
         </InlineError>
       )}
 
@@ -124,7 +124,7 @@ const CatalogPage = () => {
           {state.hasFilters && (
             <button
               type="button"
-              className={styles['reset-button']}
+              className={styles.resetButton}
               onClick={functions.handleResetFilters}
             >
               {t('filters.clear')}

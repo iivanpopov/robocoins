@@ -4,12 +4,8 @@
   gap: var(--spacing-lg);
   width: 100%;
   min-height: 100%;
-  padding: var(--spacing-lg) var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-md) var(--page-layout-bottom-inset, var(--spacing-lg));
   margin: 0 auto;
-}
-
-.page.bottom-space {
-  padding-bottom: 4rem;
 }
 
 .page[data-variant='compact'] {
@@ -20,11 +16,7 @@
   --page-layout-header-gap: var(--spacing-xl);
 
   gap: var(--spacing-xl);
-  padding: var(--spacing-xl);
-}
-
-.page[data-variant='comfortable'].bottom-space {
-  padding-bottom: 4rem;
+  padding: var(--spacing-xl) var(--spacing-xl) var(--page-layout-bottom-inset, var(--spacing-xl));
 }
 
 .header {

@@ -21,7 +21,7 @@
   --avatar-fallback-font-size: 1.125rem;
 }
 
-.identity-copy {
+.identityCopy {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -46,7 +46,7 @@
   color: var(--muted-foreground);
 }
 
-.section-title {
+.sectionTitle {
   font-size: 1.0625rem;
   color: var(--foreground);
 }

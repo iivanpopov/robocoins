@@ -40,7 +40,7 @@ export const GroupPicker = ({ options, onClose, mode, onRetry, onSelect }: Group
       <Drawer.Content>
         <div className={styles.sheet}>
           <Drawer.Header>
-            <Drawer.Title className={styles['sheet-title']}>
+            <Drawer.Title className={styles.sheetTitle}>
               {t(`student.edit.groups.${mode}-picker-title`)}
             </Drawer.Title>
           </Drawer.Header>

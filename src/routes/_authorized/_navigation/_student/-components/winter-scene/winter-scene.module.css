@@ -1,0 +1,28 @@
+.root {
+  display: block;
+  align-self: center;
+  width: min(100%, 22rem);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.grove {
+  display: none;
+}
+
+.ground {
+  filter: drop-shadow(3px 3px 0 var(--foreground));
+}
+
+@media (width >= 44rem) {
+  .grove {
+    display: initial;
+  }
+
+  .ground {
+    transform: scaleX(1.55);
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+}

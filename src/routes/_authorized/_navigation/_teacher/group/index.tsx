@@ -24,7 +24,7 @@ const GroupPage = () => {
         </PageLayout.Heading>
       </PageLayout.Header>
 
-      <div className={styles['themes-bar']}>
+      <div className={styles.themesBar}>
         <ThemedChip
           hasIcon={false}
           selected={state.selectedTheme === ALL_COURSE_CATEGORIES}
@@ -57,11 +57,11 @@ const GroupPage = () => {
             return (
               <div
                 key={group.id}
-                className={styles['group-entry']}
+                className={styles.groupEntry}
                 data-current={group.isActive || undefined}
               >
                 {group.isActive && i === 0 && (
-                  <p className={styles['current-caption']}>
+                  <p className={styles.currentCaption}>
                     {!state.hasMultipleActiveGroups && t('group.current')}
                     {state.hasMultipleActiveGroups && t('group.current.multiple')}
                   </p>
@@ -74,7 +74,7 @@ const GroupPage = () => {
                     <LearningCard.Content>
                       <LearningCard.Title>{group.course_name}</LearningCard.Title>
                       <LearningCard.Description>
-                        {group.schedule.weekday && (
+                        {!!group.schedule.weekday && (
                           <>{t(WEEKDAY_TRANSLATION_KEYS[group.schedule.weekday])}, </>
                         )}
                         {group.schedule.time}
@@ -101,7 +101,6 @@ export const Route = createFileRoute('/_authorized/_navigation/_teacher/group/')
       props.context.queryClient.query(getCoursesCourseGetQueryOptions()),
       props.context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
     ])
-    return { now: Date.now() }
   },
   component: GroupPage,
 })

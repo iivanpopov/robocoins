@@ -20,7 +20,7 @@ export const LeaderboardPreview = () => {
           {t('leaderboard.title')}
         </Typography>
         <Button
-          className={styles['all-button']}
+          className={styles.allButton}
           variant="link"
           nativeButton={false}
           render={<Link to="/leaderboard" />}
@@ -52,7 +52,7 @@ export const LeaderboardPreview = () => {
               {t('leaderboard.rank.error')}
             </InlineError>
           )}
-          {state.ownEntry && (
+          {!!state.ownEntry && (
             <OwnPlace
               rank={state.ownEntry.rank}
               balance={state.ownEntry.balance}

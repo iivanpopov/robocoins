@@ -8,9 +8,9 @@ import { useField } from '#/hooks/use-field'
 
 import { useGroupRecord } from '../../-hooks'
 import { useTeacherOptions } from '../../../-hooks'
-import type { GroupErrorKey, TeacherOption } from '../../../-lib'
+import type { GroupError, TeacherOption } from '../../../-lib'
 import {
-  getGroupErrorKey,
+  getGroupError,
   getGroupErrorStatus,
   getTeacherAssignmentErrorKey,
   invalidateGroupCaches,
@@ -93,15 +93,15 @@ export const useGroupTeachersPage = () => {
   const isNotFound = getGroupErrorStatus(groupData.groupQuery.error) === 404
   const hasReadError = (groupData.groupQuery.isError && !isNotFound) || teacherOptions.isError
 
-  let errorKey: GroupErrorKey | null = null
+  let errorMessage: GroupError | null = null
   if (groupData.groupQuery.isError && !isNotFound) {
-    errorKey = getGroupErrorKey(groupData.groupQuery.error, 'admin.groups.detail.error')
+    errorMessage = getGroupError(groupData.groupQuery.error, 'admin.groups.detail.error')
   }
   if (teacherOptions.isError) {
-    errorKey = getGroupErrorKey(teacherOptions.usersQuery.error, 'admin.groups.teachers.read')
+    errorMessage = getGroupError(teacherOptions.usersQuery.error, 'admin.groups.teachers.read')
   }
 
-  let mutationErrorKey: GroupErrorKey | null = null
+  let mutationErrorKey: GroupError | null = null
   if (assignTeachersMutation.isError) {
     mutationErrorKey = getTeacherAssignmentErrorKey(
       assignTeachersMutation.error,
@@ -116,7 +116,7 @@ export const useGroupTeachersPage = () => {
       pickerOptions,
       savedTeacherIds,
       savedTeacherNames,
-      errorKey,
+      errorMessage,
       mutationErrorKey,
       isNotFound,
       hasReadError,

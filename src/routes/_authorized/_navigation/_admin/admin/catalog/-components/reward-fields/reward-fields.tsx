@@ -50,11 +50,11 @@ export const RewardFields = ({
           value={draft.name}
           disabled={isDisabled}
           aria-invalid={!!errors.name}
-          aria-describedby={(errors.name && 'reward-name-error') || undefined}
+          aria-describedby={(!!errors.name && 'reward-name-error') || undefined}
           placeholder={t('admin.catalog.form.name.placeholder')}
           onChange={handleNameChange}
         />
-        {errors.name && <Field.Error id="reward-name-error">{t(errors.name)}</Field.Error>}
+        {!!errors.name && <Field.Error id="reward-name-error">{t(errors.name)}</Field.Error>}
       </Field>
 
       <Field>
@@ -70,11 +70,11 @@ export const RewardFields = ({
           value={draft.price}
           disabled={isDisabled}
           aria-invalid={!!errors.price}
-          aria-describedby={(errors.price && 'reward-price-error') || undefined}
+          aria-describedby={(!!errors.price && 'reward-price-error') || undefined}
           placeholder={t('admin.catalog.form.price.placeholder')}
           onChange={handlePriceChange}
         />
-        {errors.price && <Field.Error id="reward-price-error">{t(errors.price)}</Field.Error>}
+        {!!errors.price && <Field.Error id="reward-price-error">{t(errors.price)}</Field.Error>}
       </Field>
 
       <Field>
@@ -106,7 +106,7 @@ export const RewardFields = ({
             </ThemedChip>
           ))}
         </div>
-        {errors.type && <Field.Error>{t(errors.type)}</Field.Error>}
+        {!!errors.type && <Field.Error>{t(errors.type)}</Field.Error>}
       </Field>
 
       <Field>
@@ -133,7 +133,7 @@ export const RewardFields = ({
             </ThemedChip>
           ))}
         </div>
-        {errors.courseCategory && <Field.Error>{t(errors.courseCategory)}</Field.Error>}
+        {!!errors.courseCategory && <Field.Error>{t(errors.courseCategory)}</Field.Error>}
       </Field>
     </Field.Group>
   )

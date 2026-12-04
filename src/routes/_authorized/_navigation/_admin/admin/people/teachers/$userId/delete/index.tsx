@@ -37,7 +37,7 @@ const TeacherDeletePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root hasBottomSpace>
+    <PageLayout.Root>
       <PageLayout.Header>
         <IconButton
           nativeButton={false}
@@ -72,7 +72,7 @@ const TeacherDeletePage = () => {
       {state.isAvailable && !state.isDeletedLocally && (
         <>
           <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('admin.teachers.delete.groups')}</h2>
+            <h2 className={styles.sectionTitle}>{t('admin.teachers.delete.groups')}</h2>
             {!!state.groups.length && (
               <div className={styles.groups}>
                 {state.groups.map((group) => (
@@ -81,7 +81,7 @@ const TeacherDeletePage = () => {
               </div>
             )}
             {!state.groups.length && (
-              <p className={styles['groups-empty']}>{t('admin.teachers.delete.groups-empty')}</p>
+              <p className={styles.groupsEmpty}>{t('admin.teachers.delete.groups-empty')}</p>
             )}
             <p className={styles.note}>{t('admin.teachers.delete.reassign-note')}</p>
           </section>
@@ -105,7 +105,7 @@ const TeacherDeletePage = () => {
                 placeholder={t('teachers.name')}
                 aria-invalid={!!features.confirmationField.error}
                 aria-describedby={
-                  (features.confirmationField.error && 'teacher-delete-error') || undefined
+                  (!!features.confirmationField.error && 'teacher-delete-error') || undefined
                 }
                 onChange={(event) => features.confirmationField.handleChange(event.target.value)}
                 onBlur={features.confirmationField.handleBlur}

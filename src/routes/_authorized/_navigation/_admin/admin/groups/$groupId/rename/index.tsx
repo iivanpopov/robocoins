@@ -42,14 +42,14 @@ const GroupRenamePage = () => {
           <PageLayout.Title>{t('admin.groups.rename.title')}</PageLayout.Title>
           <PageLayout.Description>
             {!state.group && t('admin.groups.rename.description-empty')}
-            {state.group && t('admin.groups.rename.description', { group: state.group.name })}
+            {!!state.group && t('admin.groups.rename.description', { group: state.group.name })}
           </PageLayout.Description>
         </PageLayout.Heading>
       </PageLayout.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && state.errorKey && (
+      {state.isError && !!state.errorMessage && (
         <GroupRequestError
-          message={state.errorKey}
+          message={state.errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -66,7 +66,7 @@ const GroupRenamePage = () => {
         </GroupEmptyState>
       )}
 
-      {state.group && !state.renamedName && (
+      {!!state.group && !state.renamedName && (
         <GroupForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('action.rename')}
@@ -95,7 +95,7 @@ const GroupRenamePage = () => {
         </GroupForm>
       )}
 
-      {state.group && !!state.renamedName && (
+      {!!state.group && !!state.renamedName && (
         <GroupResultPanel
           tone="local"
           title={t('admin.shared.local-result')}

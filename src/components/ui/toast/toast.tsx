@@ -55,7 +55,11 @@ const ToastList = () => {
   ))
 }
 
-export const Toaster = ({ children }: { children: ReactNode }) => {
+interface ToasterProps {
+  children: ReactNode
+}
+
+export const Toaster = ({ children }: ToasterProps) => {
   return (
     <ToastPrimitive.Provider toastManager={toast}>
       {children}

@@ -90,7 +90,7 @@ const TeacherAccessPage = () => {
   )
 
   return (
-    <PageLayout.Root hasBottomSpace>
+    <PageLayout.Root>
       <PageLayout.Header>
         <IconButton
           nativeButton={false}
@@ -125,7 +125,7 @@ const TeacherAccessPage = () => {
       {state.isAvailable && !state.completedAction && (
         <section className={styles.section}>
           <p className={styles.note}>{t('admin.teachers.access.note')}</p>
-          <h2 className={styles['section-title']}>{t('admin.teachers.access.actions')}</h2>
+          <h2 className={styles.sectionTitle}>{t('admin.teachers.access.actions')}</h2>
           <div className={styles.actions}>
             {ACCESS_ACTIONS.map((actionItem) => (
               <button
@@ -134,12 +134,12 @@ const TeacherAccessPage = () => {
                 className={styles.action}
                 onClick={() => functions.handleActionSelect(actionItem.value)}
               >
-                <span aria-hidden="true" className={styles['action-icon']}>
+                <span aria-hidden="true" className={styles.actionIcon}>
                   <span className={actionItem.icon} />
                 </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t(actionItem.title)}</span>
-                  <span className={styles['action-description']}>{t(actionItem.description)}</span>
+                <span className={styles.actionCopy}>
+                  <span className={styles.actionTitle}>{t(actionItem.title)}</span>
+                  <span className={styles.actionDescription}>{t(actionItem.description)}</span>
                 </span>
                 <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </button>
@@ -148,7 +148,7 @@ const TeacherAccessPage = () => {
         </section>
       )}
 
-      {state.isAvailable && completedActionItem && (
+      {state.isAvailable && !!completedActionItem && (
         <TeacherResultPanel
           title={t(completedActionItem.resultTitle)}
           description={t(completedActionItem.resultDescription)}
@@ -163,7 +163,7 @@ const TeacherAccessPage = () => {
             },
           ]}
         >
-          <div className={styles['result-actions']}>
+          <div className={styles.resultActions}>
             <Button
               nativeButton={false}
               render={
@@ -185,7 +185,7 @@ const TeacherAccessPage = () => {
         showSwipeHandle
       >
         <Drawer.Content>
-          {pendingActionItem && (
+          {!!pendingActionItem && (
             <div className={styles.sheet}>
               <Drawer.Header>
                 <Drawer.Title>{t(pendingActionItem.confirmTitle)}</Drawer.Title>
@@ -193,7 +193,7 @@ const TeacherAccessPage = () => {
                   {t(pendingActionItem.confirmDescription, { name: state.name })}
                 </Drawer.Description>
               </Drawer.Header>
-              <div className={styles['sheet-actions']}>
+              <div className={styles.sheetActions}>
                 <Button type="button" onClick={functions.handleConfirm}>
                   {t(pendingActionItem.confirmLabel)}
                 </Button>

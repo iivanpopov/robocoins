@@ -6,78 +6,28 @@ import { Button } from '#/components/ui/button'
 import { ConnectionError, getRequestId } from '#/routes/-lib/api'
 
 import { ErrorPage } from '../error-page'
+import {
+  CLIENT_ERROR_CONTENT,
+  CONNECTION_ERROR_CONTENT,
+  DEFAULT_ERROR_CONTENT,
+  type ErrorContent,
+  SERVER_ERROR_CONTENT,
+  STATUS_ERROR_CONTENT,
+} from './constants'
 
-const getErrorContent = (
-  error: unknown,
-): { title: string; description: string; action: 'retry' | 'home' | 'login' } => {
+const getErrorContent = (error: unknown): ErrorContent => {
+  if (error instanceof ConnectionError) return CONNECTION_ERROR_CONTENT
+
   const status =
     ResponseError.is(error) || error instanceof ValidationError ? error.status : undefined
-  if (error instanceof ConnectionError)
-    return {
-      action: 'retry',
-      title: 'Не вдалося з’єднатися',
-      description: 'Перевір, чи є інтернет, і спробуй ще раз.',
-    }
-  if (status === 401)
-    return {
-      action: 'login',
-      title: 'Увійди ще раз',
-      description: 'Щоб відкрити цю сторінку, потрібно увійти у свій акаунт.',
-    }
-  if (status === 403)
-    return {
-      action: 'home',
-      title: 'Сюди немає доступу',
-      description: 'Ця сторінка закрита для твого акаунта.',
-    }
-  if (status === 404 || status === 410)
-    return {
-      action: 'home',
-      title: 'За цим посиланням нічого немає',
-      description: 'Перевір адресу або повернися на головну.',
-    }
-  if (status === 429)
-    return {
-      action: 'retry',
-      title: 'Потрібна коротка перерва',
-      description: 'Ми отримали багато запитів. Зачекай трохи й спробуй ще раз.',
-    }
-  if (status === 408 || status === 504)
-    return {
-      action: 'retry',
-      title: 'Відповідь затримується',
-      description: 'Сторінка не встигла завантажитися. Спробуй ще раз.',
-    }
-  if (status === 409)
-    return {
-      action: 'retry',
-      title: 'Дані вже змінилися',
-      description: 'Онови сторінку, щоб побачити останні зміни.',
-    }
-  if (status && status >= 500)
-    return {
-      action: 'retry',
-      title: 'У нас щось зламалося',
-      description: 'Зараз ми не можемо відкрити сторінку. Спробуй ще раз трохи пізніше.',
-    }
-  if (status === 400 || status === 422)
-    return {
-      action: 'home',
-      title: 'Частина даних не підходить',
-      description:
-        'Не вдалося відкрити сторінку з такими даними. Перейди на головну й відкрий її звідти.',
-    }
-  if (status && status >= 400)
-    return {
-      action: 'home',
-      title: 'Не вдалося виконати запит',
-      description: 'Перевір посилання або повернися на головну.',
-    }
-  return {
-    action: 'retry',
-    title: 'Не вдалося відкрити сторінку',
-    description: 'Спробуй завантажити її ще раз.',
-  }
+
+  if (!status) return DEFAULT_ERROR_CONTENT
+  const statusContent = STATUS_ERROR_CONTENT[status]
+  if (statusContent) return statusContent
+  if (status >= 500) return SERVER_ERROR_CONTENT
+  if (status >= 400) return CLIENT_ERROR_CONTENT
+
+  return DEFAULT_ERROR_CONTENT
 }
 
 export const ErrorComponent = ({ error }: ErrorComponentProps) => {
@@ -105,7 +55,7 @@ export const ErrorComponent = ({ error }: ErrorComponentProps) => {
           Спробувати ще раз
         </Button>
       )}
-      {requestId && <ErrorPage.RequestId value={requestId} />}
+      {!!requestId && <ErrorPage.RequestId value={requestId} />}
     </ErrorPage.Root>
   )
 }

@@ -1,0 +1,93 @@
+.root {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  min-height: 3rem;
+  padding-block: var(--spacing-sm);
+}
+
+.icon {
+  display: grid;
+  flex: 0 0 1.25rem;
+  place-items: center;
+  width: 1.25rem;
+  font-size: 1.25rem;
+}
+
+.icon[data-tone='penalty'] {
+  color: var(--error-text);
+}
+
+.icon[data-tone='reward'] {
+  color: var(--foreground);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.0625rem;
+  min-width: 0;
+}
+
+.reason {
+  max-width: 60ch;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.date {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+
+.amount {
+  display: inline-flex;
+  gap: 0.1875rem;
+  align-items: center;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.amount[data-deposit] {
+  color: var(--foreground);
+}
+
+.coin {
+  font-size: 1rem;
+  color: var(--foreground);
+}
+
+.root[data-reward] .coin {
+  animation: reward-coin 900ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes reward-coin {
+  0% {
+    opacity: 0;
+    transform: translateY(0.375rem) scale(0.6);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translateY(-0.125rem) scale(1.2);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-reward] .coin {
+    animation: none;
+  }
+}

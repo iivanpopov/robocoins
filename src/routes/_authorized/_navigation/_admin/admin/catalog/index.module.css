@@ -9,13 +9,13 @@
   width: 100%;
 }
 
-.filter-group {
+.filterGroup {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
 }
 
-.filter-label {
+.filterLabel {
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--muted-foreground);
@@ -65,7 +65,7 @@
   font-size: 2.5rem;
 }
 
-.reset-button {
+.resetButton {
   padding: 0;
   font-family: inherit;
   font-size: 0.875rem;
@@ -78,7 +78,7 @@
   border: none;
 }
 
-.reset-button:focus-visible {
+.resetButton:focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
 }

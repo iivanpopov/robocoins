@@ -33,7 +33,7 @@ export const MembershipStudentOption = (props: MembershipStudentOptionProps) => 
       />
       <UserCard.Content render={<label htmlFor={props.id} />}>
         <UserCard.Name>{props.student.name}</UserCard.Name>
-        {props.meta && <UserCard.Description>{props.meta}</UserCard.Description>}
+        {!!props.meta && <UserCard.Description>{props.meta}</UserCard.Description>}
       </UserCard.Content>
     </UserCard.Root>
   )

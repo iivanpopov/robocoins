@@ -18,7 +18,7 @@ import {
   runWithTimeout,
 } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
-import { getOperationErrorKey } from '../../-lib'
+import { getOperationError } from '../../-lib'
 import { GROUP_FILTER_ALL } from '../../../-constants'
 
 export const usePracticePage = () => {
@@ -305,7 +305,7 @@ export const usePracticePage = () => {
   const awardErrorKind = awardMutation.error ? getApiErrorKind(awardMutation.error) : null
   const awardErrorKey =
     awardMutation.error && !unknownResult
-      ? getOperationErrorKey(awardMutation.error, 'admin.operations.practice.error')
+      ? getOperationError(awardMutation.error, 'admin.operations.practice.error')
       : null
   const canAward =
     !!selectedGroup &&

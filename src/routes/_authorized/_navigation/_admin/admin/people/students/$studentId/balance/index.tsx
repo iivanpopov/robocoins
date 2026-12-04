@@ -101,22 +101,22 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
 
       {!!state.unknownResult && (
         <section className={styles.unknown} role="alert">
-          <span aria-hidden="true" className={styles['unknown-icon']}>
+          <span aria-hidden="true" className={styles.unknownIcon}>
             <span className="i-ph:warning-circle-bold" />
           </span>
-          <div className={styles['unknown-details']}>
-            <h2 className={styles['unknown-title']}>{t('admin.balance.unknown.title')}</h2>
+          <div className={styles.unknownDetails}>
+            <h2 className={styles.unknownTitle}>{t('admin.balance.unknown.title')}</h2>
             {state.unknownResult === BalanceMutationKind.Change && (
-              <p className={styles['unknown-description']}>{t('admin.balance.unknown.change')}</p>
+              <p className={styles.unknownDescription}>{t('admin.balance.unknown.change')}</p>
             )}
             {state.unknownResult === BalanceMutationKind.Cancel && (
-              <p className={styles['unknown-description']}>{t('admin.balance.unknown.cancel')}</p>
+              <p className={styles.unknownDescription}>{t('admin.balance.unknown.cancel')}</p>
             )}
             {state.isUnknownHistoryChecked && (
-              <p className={styles['unknown-success']}>{t('admin.balance.unknown.checked')}</p>
+              <p className={styles.unknownSuccess}>{t('admin.balance.unknown.checked')}</p>
             )}
             {state.unknownReadError && (
-              <p className={styles['unknown-error']} role="status">
+              <p className={styles.unknownError} role="status">
                 {t('admin.balance.unknown.verify-error')}
               </p>
             )}
@@ -142,12 +142,12 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
 
       {state.readRefreshError && !state.unknownResult && (
         <section className={styles.unknown} role="alert">
-          <span aria-hidden="true" className={styles['unknown-icon']}>
+          <span aria-hidden="true" className={styles.unknownIcon}>
             <span className="i-ph:arrows-clockwise-bold" />
           </span>
-          <div className={styles['unknown-details']}>
-            <h2 className={styles['unknown-title']}>{t('admin.balance.refresh.title')}</h2>
-            <p className={styles['unknown-description']}>{t('admin.balance.refresh.error')}</p>
+          <div className={styles.unknownDetails}>
+            <h2 className={styles.unknownTitle}>{t('admin.balance.refresh.title')}</h2>
+            <p className={styles.unknownDescription}>{t('admin.balance.refresh.error')}</p>
           </div>
           <Button
             variant="ghost"
@@ -162,9 +162,9 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
       )}
 
       <article className={styles.card}>
-        <header className={styles['card-header']}>
-          <h2 className={styles['card-title']}>{t('admin.balance.summary.title')}</h2>
-          <p className={styles['card-description']}>{t('admin.balance.summary.description')}</p>
+        <header className={styles.cardHeader}>
+          <h2 className={styles.cardTitle}>{t('admin.balance.summary.title')}</h2>
+          <p className={styles.cardDescription}>{t('admin.balance.summary.description')}</p>
         </header>
 
         {state.summaryIsPending && !state.summaryIsError && <Loader grow />}
@@ -182,10 +182,10 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
           <div className={styles.summary}>
             <div className={styles.metric}>
               <span className={styles.label}>{t('admin.balance.summary.balance')}</span>
-              <span className={styles['balance-value']}>
+              <span className={styles.balanceValue}>
                 {t('coins.amount', { count: state.balance })}
               </span>
-              <span className={styles['balance-unit']}>
+              <span className={styles.balanceUnit}>
                 {t('coins.unit', { count: state.balance })}
               </span>
             </div>
@@ -194,7 +194,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
               <span className={styles.label}>{t('admin.balance.summary.reward')}</span>
               {!!state.rewardProgress?.current_goal && (
                 <>
-                  <span className={styles['reward-name']}>
+                  <span className={styles.rewardName}>
                     {state.rewardProgress.current_goal.name}
                   </span>
                   {state.rewardProgressPercent !== null && (
@@ -207,7 +207,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
                       aria-label={t('admin.balance.summary.reward')}
                     >
                       <div
-                        className={styles['progress-fill']}
+                        className={styles.progressFill}
                         data-active={state.rewardProgressPercent > 0 || undefined}
                         style={{ width: `${state.rewardProgressPercent}%` }}
                       />
@@ -228,7 +228,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
                       </span>
                     )}
                   {state.rewardProgress.coins_remaining === 0 && (
-                    <span className={styles['reward-ready']}>
+                    <span className={styles.rewardReady}>
                       {t('admin.balance.summary.reward-ready')}
                     </span>
                   )}
@@ -242,7 +242,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
             <div className={styles.metric}>
               <span className={styles.label}>{t('admin.balance.summary.rank')}</span>
               {!!state.rank && state.rank.rank > 0 && (
-                <span className={styles['rank-value']}>
+                <span className={styles.rankValue}>
                   {t('ranking.place', { rank: state.rank.rank })}
                 </span>
               )}
@@ -255,9 +255,9 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
       </article>
 
       <article className={styles.card}>
-        <header className={styles['card-header']}>
-          <h2 className={styles['card-title']}>{t('balance.change')}</h2>
-          <p className={styles['card-description']}>{t('admin.balance.operation.description')}</p>
+        <header className={styles.cardHeader}>
+          <h2 className={styles.cardTitle}>{t('balance.change')}</h2>
+          <p className={styles.cardDescription}>{t('admin.balance.operation.description')}</p>
         </header>
 
         <div className={styles.directions} role="group" aria-label={t('balance.direction')}>
@@ -341,9 +341,9 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
       </article>
 
       <article className={styles.card}>
-        <header className={styles['card-header']}>
-          <h2 className={styles['card-title']}>{t('admin.balance.history.title')}</h2>
-          <p className={styles['card-description']}>{t('admin.balance.history.description')}</p>
+        <header className={styles.cardHeader}>
+          <h2 className={styles.cardTitle}>{t('admin.balance.history.title')}</h2>
+          <p className={styles.cardDescription}>{t('admin.balance.history.description')}</p>
         </header>
 
         {queries.history.isPending && (

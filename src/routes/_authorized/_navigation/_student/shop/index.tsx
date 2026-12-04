@@ -22,18 +22,19 @@ const ShopSearchSchema = v.object({
 
 const ShopPage = () => {
   const { refs, state, functions } = useShopPage()
+
   const t = useTranslate()
 
   return (
     <main className={styles.shop} data-galaxy="" ref={refs.map}>
       <header
         className={cn(
-          styles['shop-header'],
-          !state.isRewardActive && state.isListView && styles['shop-header-solid'],
+          styles.shopHeader,
+          !state.isRewardActive && state.isListView && styles.shopHeaderSolid,
         )}
       >
         {!state.isRewardActive && (
-          <div className={styles['view-switch']} role="group" aria-label={t('shop.view.label')}>
+          <div className={styles.viewSwitch} role="group" aria-label={t('shop.view.label')}>
             <Button
               type="button"
               aria-pressed={!state.isListView}
@@ -58,28 +59,24 @@ const ShopPage = () => {
         </div>
       </header>
       {state.isCatalogPending && (
-        <div className={styles['catalog-feedback']}>
+        <div className={styles.catalogFeedback}>
           <Loader />
         </div>
       )}
       {state.isCatalogError && (
-        <div className={styles['catalog-feedback']}>
+        <div className={styles.catalogFeedback}>
           <InlineError onRetry={functions.handleRetryCatalog} isRetrying={state.isCatalogFetching}>
             {t('error.description')}
           </InlineError>
         </div>
       )}
-      <div className={styles['map-background']} hidden={state.isListView}>
-        <SpaceBackground
-          className={styles['star-background']}
-          ref={refs.background}
-          variant="shop"
-        />
+      <div className={styles.mapBackground} hidden={state.isListView}>
+        <SpaceBackground className={styles.starBackground} ref={refs.background} variant="shop" />
       </div>
       <div
         className={cn(
-          styles['star-field'],
-          (state.isRewardVisible || state.isListView) && styles['star-field-hidden'],
+          styles.starField,
+          (state.isRewardVisible || state.isListView) && styles.starFieldHidden,
         )}
         aria-hidden={state.isRewardActive || state.isListView}
         inert={state.isRewardActive || state.isListView}
@@ -105,18 +102,18 @@ const ShopPage = () => {
             aria-label={star.reward.name}
             aria-description={`${t(`shop.reward.type.${star.reward.type}`)} · ${t('shop.reward.cost')}: ${t('coins.amount', { count: star.reward.price })}`}
           >
-            <span className={styles['star-visual']} aria-hidden="true">
+            <span className={styles.starVisual} aria-hidden="true">
               {star.reward.type === 'privilege' && (
-                <span className={cn('i-ph:star-four-bold', styles['star-point'])} />
+                <span className={cn('i-ph:star-four-bold', styles.starPoint)} />
               )}
               {star.reward.type === 'reward' && (
-                <span className={cn('i-ph:cube-bold', styles['star-point'])} />
+                <span className={cn('i-ph:cube-bold', styles.starPoint)} />
               )}
-              <RewardSymbol reward={star.reward} className={styles['star-symbol']} />
+              <RewardSymbol reward={star.reward} className={styles.starSymbol} />
             </span>
-            <span className={styles['star-label']} data-star-label="" aria-hidden="true">
-              <span className={styles['star-name']}>{star.reward.name}</span>
-              <span className={styles['star-price']}>
+            <span className={styles.starLabel} data-star-label="" aria-hidden="true">
+              <span className={styles.starName}>{star.reward.name}</span>
+              <span className={styles.starPrice}>
                 {t('coins.amount', { count: star.reward.price })}
                 <span className="i-ph:coin-bold" />
               </span>
@@ -130,23 +127,21 @@ const ShopPage = () => {
           aria-label={t('shop.view.list')}
           inert={state.isRewardActive}
         >
-          <ul className={styles['reward-list']}>
+          <ul className={styles.rewardList}>
             {state.rewards.map((reward) => (
               <li key={reward.id}>
                 <button
                   type="button"
-                  className={styles['reward-card']}
+                  className={styles.rewardCard}
                   onClick={(event) => functions.handleOpenListReward(reward, event)}
                 >
-                  <div className={styles['card-artwork']}>
+                  <div className={styles.cardArtwork}>
                     <RewardArtwork reward={reward} isCompact />
                   </div>
-                  <span className={styles['card-content']}>
-                    <span className={styles['card-name']}>{reward.name}</span>
-                    <span className={styles['card-type']}>
-                      {t(`shop.reward.type.${reward.type}`)}
-                    </span>
-                    <span className={styles['card-price']}>
+                  <span className={styles.cardContent}>
+                    <span className={styles.cardName}>{reward.name}</span>
+                    <span className={styles.cardType}>{t(`shop.reward.type.${reward.type}`)}</span>
+                    <span className={styles.cardPrice}>
                       {t('coins.amount', { count: reward.price })}
                       <span className="i-ph:coin-bold" aria-hidden="true" />
                     </span>
@@ -157,15 +152,15 @@ const ShopPage = () => {
           </ul>
         </section>
       )}
-      {state.isRewardVisible && state.selectedReward && (
+      {state.isRewardVisible && !!state.selectedReward && (
         <section
-          className={cn(styles.detail, state.isClosingReward && styles['detail-closing'])}
+          className={cn(styles.detail, state.isClosingReward && styles.detailClosing)}
           data-shop-reward={state.isRewardOpen || undefined}
           data-shop-reward-closing={state.isClosingReward || undefined}
           onAnimationEnd={functions.handleRewardAnimationEnd}
           aria-label={state.selectedReward.name}
         >
-          <div className={styles['detail-header']}>
+          <div className={styles.detailHeader}>
             <Button
               className={styles.back}
               variant="link"
@@ -176,11 +171,11 @@ const ShopPage = () => {
               {t('shop.reward.back')}
             </Button>
           </div>
-          <div className={styles['detail-scroll']}>
+          <div className={styles.detailScroll}>
             <RewardArtwork reward={state.selectedReward} />
-            <div className={styles['detail-content']}>
-              <div className={styles['reward-meta']}>
-                <span className={styles['reward-type']}>
+            <div className={styles.detailContent}>
+              <div className={styles.rewardMeta}>
+                <span className={styles.rewardType}>
                   <span
                     className={cn(
                       state.selectedReward.type === 'reward' && 'i-ph:cube-bold',
@@ -190,19 +185,19 @@ const ShopPage = () => {
                   />
                   {t(`shop.reward.type.${state.selectedReward.type}`)}
                 </span>
-                {state.selectedReward.course_category &&
+                {!!state.selectedReward.course_category &&
                   state.selectedReward.course_category !== 'no category' && (
-                    <span className={styles['reward-category']}>
+                    <span className={styles.rewardCategory}>
                       {t('course.category', { category: state.selectedReward.course_category })}
                     </span>
                   )}
               </div>
-              <h1 className={styles['detail-heading']}>{state.selectedReward.name}</h1>
-              {state.rewardDescription && (
+              <h1 className={styles.detailHeading}>{state.selectedReward.name}</h1>
+              {!!state.rewardDescription && (
                 <p className={styles.description}>{state.rewardDescription}</p>
               )}
               {state.isGoalSuccess && (
-                <p role="status" aria-live="polite" className={styles['goal-status']}>
+                <p role="status" aria-live="polite" className={styles.goalStatus}>
                   {t('shop.reward.goal.success')}
                 </p>
               )}
@@ -210,19 +205,19 @@ const ShopPage = () => {
                 <InlineError
                   onRetry={functions.handleRetryGoal}
                   isRetrying={state.isGoalSaving}
-                  className={styles['goal-error']}
+                  className={styles.goalError}
                 >
                   {t('shop.reward.goal.error')}
                 </InlineError>
               )}
             </div>
           </div>
-          <div className={styles['detail-footer']}>
+          <div className={styles.detailFooter}>
             <div className={styles.price}>
               {t('coins.amount', { count: state.selectedReward.price })}
               <span className="i-ph:coin-bold" aria-hidden="true" />
             </div>
-            <div className={styles['detail-actions']}>
+            <div className={styles.detailActions}>
               <Button
                 type="button"
                 onClick={functions.handleChangeGoal}

@@ -26,7 +26,7 @@ export const TeacherRegistrationResult = ({
   if (isCopied) copyLabel = t('access.code.copied')
 
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
+    <PageLayout.Root className={styles.page}>
       <PageLayout.Header align="end">
         <IconButton
           nativeButton={false}
@@ -43,7 +43,7 @@ export const TeacherRegistrationResult = ({
 
       <div className={styles.credentials}>
         <span className={styles.label}>{t('access.code.label')}</span>
-        <div className={styles['code-row']}>
+        <div className={styles.codeRow}>
           <code className={styles.code}>{result.access_code}</code>
           <IconButton
             type="button"

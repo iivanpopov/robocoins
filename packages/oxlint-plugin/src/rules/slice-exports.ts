@@ -1,8 +1,8 @@
 import { defineRule, type ESTree } from 'vite-plus/lint/plugins'
 
+import { isScreamingSnakeCase } from '../lib/naming'
 import { getSrcRelativePath } from '../lib/path'
 
-const SCREAMING_SNAKE_RE = /^[A-Z][A-Z0-9_]*$/
 const PASCAL_CASE_RE = /^[A-Z][A-Za-z0-9]*$/
 const HOOK_FILE_RE = /^use-[a-z0-9-]+\.tsx?$/
 const HOOK_EXPORT_RE = /^use[A-Z]/
@@ -107,7 +107,7 @@ export const sliceExportsRule = defineRule({
             stmt.declaration?.type === 'VariableDeclaration'
           ) {
             for (const decl of stmt.declaration.declarations) {
-              if (decl.id.type === 'Identifier' && !SCREAMING_SNAKE_RE.test(decl.id.name)) {
+              if (decl.id.type === 'Identifier' && !isScreamingSnakeCase(decl.id.name)) {
                 context.report({
                   node: decl.id,
                   message: `Constant "${decl.id.name}" in constants.ts must be SCREAMING_SNAKE_CASE.`,

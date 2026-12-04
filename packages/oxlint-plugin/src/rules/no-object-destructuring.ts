@@ -1,10 +1,11 @@
 import { defineRule, type ESTree } from 'vite-plus/lint/plugins'
 
+import { isComponentFunction } from '../lib/component'
+
 const MODEL_GROUPS = new Set(['refs', 'state', 'queries', 'mutations', 'functions', 'features'])
 
-const COMPONENT_WRAPPERS = new Set(['memo', 'forwardRef'])
-
-const isPascalCaseComponentName = (name: string): boolean => /^_?[A-Z][A-Za-z0-9]*$/.test(name)
+const ROUTE_FACTORIES = new Set(['createRoute', 'createRootRoute'])
+const CURRIED_ROUTE_FACTORIES = new Set(['createFileRoute', 'createRootRouteWithContext'])
 
 const isModelHookCall = (init: ESTree.Expression | null): boolean => {
   if (!init || init.type !== 'CallExpression') {
@@ -61,78 +62,38 @@ const isAllowedFactoryExportPattern = (pattern: ESTree.ObjectPattern): boolean =
   return true
 }
 
-const isComponentWrapperCall = (node: ESTree.Node): boolean => {
-  if (node.type !== 'CallExpression') {
+const isRouteLoader = (callback: ESTree.Node): boolean => {
+  const property = callback.parent
+  if (property?.type !== 'Property' || property.value !== callback || property.computed) {
     return false
   }
-  if (node.callee.type === 'Identifier') {
-    return COMPONENT_WRAPPERS.has(node.callee.name)
+  if (property.key.type !== 'Identifier' && property.key.type !== 'Literal') {
+    return false
   }
-  if (node.callee.type === 'MemberExpression' && node.callee.property.type === 'Identifier') {
-    return COMPONENT_WRAPPERS.has(node.callee.property.name)
+  const name = property.key.type === 'Identifier' ? property.key.name : property.key.value
+  if (name !== 'beforeLoad' && name !== 'loader') {
+    return false
   }
-  return false
+  const options = property.parent
+  const call = options?.parent
+  if (
+    options?.type !== 'ObjectExpression' ||
+    call?.type !== 'CallExpression' ||
+    call.arguments[0] !== options
+  ) {
+    return false
+  }
+  if (call.callee.type === 'Identifier') {
+    return ROUTE_FACTORIES.has(call.callee.name)
+  }
+  return (
+    call.callee.type === 'CallExpression' &&
+    call.callee.callee.type === 'Identifier' &&
+    CURRIED_ROUTE_FACTORIES.has(call.callee.callee.name)
+  )
 }
 
-const isComponentFunction = (fn: ESTree.ArrowFunctionExpression | ESTree.Function): boolean => {
-  if (
-    (fn.type === 'FunctionDeclaration' || fn.type === 'FunctionExpression') &&
-    fn.id &&
-    isPascalCaseComponentName(fn.id.name)
-  ) {
-    return true
-  }
-
-  let current: ESTree.Node = fn
-  let parent: ESTree.Node | null = current.parent
-
-  while (
-    parent &&
-    (isComponentWrapperCall(parent) ||
-      parent.type === 'TSAsExpression' ||
-      parent.type === 'TSSatisfiesExpression')
-  ) {
-    current = parent
-    parent = current.parent
-  }
-
-  if (!parent) {
-    return false
-  }
-
-  if (
-    parent.type === 'VariableDeclarator' &&
-    parent.init === current &&
-    parent.id.type === 'Identifier' &&
-    isPascalCaseComponentName(parent.id.name)
-  ) {
-    return true
-  }
-
-  if (
-    parent.type === 'Property' &&
-    parent.value === current &&
-    parent.key.type === 'Identifier' &&
-    isPascalCaseComponentName(parent.key.name)
-  ) {
-    return true
-  }
-
-  if (parent.type === 'ExportDefaultDeclaration' && parent.declaration === current) {
-    return true
-  }
-
-  return false
-}
-
-const isAllowedComponentPropsPattern = (
-  pattern: ESTree.ObjectPattern,
-  filename: string,
-): boolean => {
-  if (!/\.[jt]sx$/.test(filename)) {
-    return false
-  }
-
+const isAllowedParameterPattern = (pattern: ESTree.ObjectPattern, filename: string): boolean => {
   const paramNode: ESTree.Node =
     pattern.parent?.type === 'AssignmentPattern' && pattern.parent.left === pattern
       ? pattern.parent
@@ -152,7 +113,7 @@ const isAllowedComponentPropsPattern = (
     return false
   }
 
-  return isComponentFunction(fn)
+  return isRouteLoader(fn) || (/\.[jt]sx$/.test(filename) && isComponentFunction(fn))
 }
 
 export const noObjectDestructuringRule = defineRule({
@@ -160,14 +121,14 @@ export const noObjectDestructuringRule = defineRule({
     type: 'suggestion',
     docs: {
       description:
-        'Disallow object destructuring except component props, top-level model hook groups, and module factory exports',
+        'Disallow object destructuring except component props, route loader parameters, top-level model hook groups, and module factory exports',
     },
     schema: [],
   },
   createOnce: (context) => ({
     ObjectPattern: (node) => {
       if (
-        isAllowedComponentPropsPattern(node, context.filename) ||
+        isAllowedParameterPattern(node, context.filename) ||
         isAllowedModelHookPattern(node) ||
         isAllowedFactoryExportPattern(node)
       ) {
@@ -176,7 +137,7 @@ export const noObjectDestructuringRule = defineRule({
       context.report({
         node,
         message:
-          'Avoid object destructuring. Access properties directly; only component props and top-level model hook groups may be destructured.',
+          'Access object properties directly. Destructuring is allowed for component props, route loader parameters, top-level model hook groups, and module factory exports.',
       })
     },
   }),

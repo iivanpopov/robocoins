@@ -46,7 +46,7 @@
   color: var(--foreground);
 }
 
-.confirm-identity {
+.confirmIdentity {
   display: flex;
   gap: var(--spacing-sm);
   align-items: center;

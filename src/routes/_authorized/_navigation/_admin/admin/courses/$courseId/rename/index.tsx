@@ -44,14 +44,14 @@ const CourseRenamePage = () => {
           <PageLayout.Title>{t('admin.courses.rename.title')}</PageLayout.Title>
           <PageLayout.Description>
             {!state.course && t('admin.courses.rename.description-empty')}
-            {state.course && t('admin.courses.rename.description', { course: state.course.name })}
+            {!!state.course && t('admin.courses.rename.description', { course: state.course.name })}
           </PageLayout.Description>
         </PageLayout.Heading>
       </PageLayout.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && state.errorKey && (
+      {state.isError && !!state.errorMessage && (
         <CourseRequestError
-          messageKey={state.errorKey}
+          message={state.errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -68,7 +68,7 @@ const CourseRenamePage = () => {
         </CourseEmptyState>
       )}
 
-      {state.course && !state.renamedName && (
+      {!!state.course && !state.renamedName && (
         <CourseForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('action.rename')}
@@ -86,7 +86,7 @@ const CourseRenamePage = () => {
               onChange={(event) => features.nameField.handleChange(event.target.value)}
               onBlur={features.nameField.handleBlur}
             />
-            {features.nameField.error && (
+            {!!features.nameField.error && (
               <Field.Error>{t('admin.courses.form.name-error')}</Field.Error>
             )}
             {state.isUnchanged && (
@@ -96,7 +96,7 @@ const CourseRenamePage = () => {
         </CourseForm>
       )}
 
-      {state.course && !!state.renamedName && (
+      {!!state.course && !!state.renamedName && (
         <ResultPanel
           tone="local"
           title={t('admin.shared.local-result')}

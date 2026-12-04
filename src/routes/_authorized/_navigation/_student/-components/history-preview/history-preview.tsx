@@ -1,23 +1,15 @@
 import { useTranslate } from '@kanjou/react'
+import { useState } from 'react'
 
 import { Button, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
+import { getKyivDate } from '#/lib/date'
 import { InlineError } from '#/routes/-components'
-import { formatSignedAmount } from '#/routes/-lib'
 
-import { ReasonIcon } from '../reason-icon'
+import { HistoryPreviewRow } from './components'
+import { PREVIEW_LIMIT } from './constants'
+import type { HistoryTransaction } from './lib'
 
 import styles from './history-preview.module.css'
-
-const PREVIEW_LIMIT = 3
-
-export interface HistoryTransaction {
-  id: number
-  isDeposit: boolean
-  isNew: boolean
-  signedAmount: number
-  reason: string[] | null
-}
 
 export interface HistoryGroup {
   date: string
@@ -34,19 +26,17 @@ export interface HistoryPreviewProps {
 }
 
 export const HistoryPreview = (props: HistoryPreviewProps) => {
+  const [today] = useState(() => Date.parse(getKyivDate(Date.now())))
+
   const t = useTranslate()
-  const recent = props.groups
+  const items = props.groups
     .flatMap((group) =>
-      group.transactions.map((transaction) => ({ transaction, dateLabel: group.date })),
+      group.transactions.map((transaction) => ({ transaction, date: group.date })),
     )
     .slice(0, PREVIEW_LIMIT)
-  const items = recent.map((item, i) => ({
-    ...item,
-    showDate: recent[i - 1]?.dateLabel !== item.dateLabel,
-  }))
 
   return (
-    <section className={styles.history} aria-labelledby="history-preview-title">
+    <section className={styles.root} aria-labelledby="history-preview-title">
       <div className={styles.heading}>
         <h2 id="history-preview-title" className={styles.title}>
           {t('profile.history.title')}
@@ -70,49 +60,18 @@ export const HistoryPreview = (props: HistoryPreviewProps) => {
       )}
       {!props.isPending && !props.isError && !items.length && (
         <div className={styles.empty}>
-          <p className={styles['empty-text']}>{t('profile.history.empty.caption')}</p>
+          <p className={styles.emptyText}>{t('profile.history.empty.caption')}</p>
         </div>
       )}
       {!!items.length && (
-        <ul className={styles.list}>
+        <ul className={styles.list} role="list">
           {items.map((item) => (
-            <li
+            <HistoryPreviewRow
               key={item.transaction.id}
-              className={styles.row}
-              data-reward={item.transaction.isNew && item.transaction.isDeposit}
-            >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  styles.icon,
-                  item.transaction.isDeposit && styles.reward,
-                  !item.transaction.isDeposit && styles.penalty,
-                )}
-              >
-                <ReasonIcon reason={item.transaction.reason?.[0]} />
-              </span>
-              <span className={styles.body}>
-                <span className={styles.reason}>
-                  {!item.transaction.reason?.length && t('history.no-reason')}
-                  {(item.transaction.reason ?? []).map((reason, i) => (
-                    <span key={`${reason}-${i}`}>
-                      {i > 0 && ', '}
-                      {t.unsafe(`reason.${reason}`, { fallback: reason })}
-                    </span>
-                  ))}
-                </span>
-                {item.showDate && <span className={styles.date}>{item.dateLabel}</span>}
-              </span>
-              <span
-                className={cn(
-                  styles.amount,
-                  item.transaction.isDeposit && styles['amount-deposit'],
-                )}
-              >
-                {formatSignedAmount(item.transaction.signedAmount)}
-                <span aria-hidden="true" className={cn('i-ph:coin-bold', styles['amount-coin'])} />
-              </span>
-            </li>
+              transaction={item.transaction}
+              date={item.date}
+              today={today}
+            />
           ))}
         </ul>
       )}
