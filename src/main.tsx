@@ -1,11 +1,16 @@
+import { TranslateProvider } from '@kanjou/react'
 import { captureException, init as initSentry } from '@sentry/react'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
+import { DraftFunctions } from 'messageformat/functions'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import messages from 'virtual:kanjou/uk/common'
 
+import { Toaster } from '#/components/ui/toast'
 import { SENTRY_DSN } from '#/constants'
 import { ErrorComponent, NotFoundComponent, PendingComponent } from '#/routes/-components'
+import { AppLink } from '#/routes/-components/app-link'
 import { initApi } from '#/routes/-lib/api'
 import { createQueryClient, isExpectedRequestError } from '#/routes/-lib/query'
 
@@ -47,10 +52,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
+const TRANSLATION_FUNCTIONS = { ...DraftFunctions }
+const TRANSLATION_COMPONENTS = { br: () => <br />, a: AppLink }
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>
+    <TranslateProvider
+      locale="uk"
+      messages={messages}
+      functions={TRANSLATION_FUNCTIONS}
+      components={TRANSLATION_COMPONENTS}
+    >
+      <Toaster>
+        <QueryClientProvider client={queryClient}>
+          <RouterProvider router={router} />
+        </QueryClientProvider>
+      </Toaster>
+    </TranslateProvider>
   </StrictMode>,
 )

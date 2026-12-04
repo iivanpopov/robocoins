@@ -3,6 +3,7 @@ import { API_URL } from '#/constants'
 
 const requestIds = new WeakMap<object, string>()
 const requestIdHeader = 'X-Request-ID'
+const REQUEST_TIMEOUT_MS = 60_000
 
 export class ConnectionError extends Error {}
 
@@ -29,8 +30,13 @@ export const initApi = () => {
     baseURL: API_URL,
     credentials: 'include',
     transport: async (request) => {
+      const timeoutSignal = AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+      const signal = request.signal
+        ? AbortSignal.any([request.signal, timeoutSignal])
+        : timeoutSignal
+
       try {
-        return await defaultTransport(request)
+        return await defaultTransport({ ...request, signal })
       } catch (error) {
         if (request.signal?.aborted || !(error instanceof TypeError)) throw error
         throw new ConnectionError('Unable to connect to the API', { cause: error })

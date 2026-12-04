@@ -40,9 +40,9 @@ export default {
   'balance.direction': 'Напрямок операції',
   'categories.label': 'Категорія',
   'categories.title': 'Категорії',
-  'coins.amount': '{$count :coins}',
+  'coins.amount': '{$count :number}',
   'coins.unit': `
-    .input {$count :coins}
+    .input {$count :number}
     .match $count
     one {{робокоїн}}
     few {{робокоїни}}

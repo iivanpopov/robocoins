@@ -68,9 +68,6 @@ const CreateCoursePage = () => {
           <CourseCreateFields form={features.form} isSubmitting={state.isSubmitting} />
 
           {state.errorKey && <CourseRequestError messageKey={state.errorKey} />}
-          <features.form.AppForm>
-            <features.form.ValidationSummary />
-          </features.form.AppForm>
         </CourseForm>
       )}
     </PageLayout.Root>

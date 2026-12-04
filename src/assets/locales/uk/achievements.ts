@@ -20,7 +20,7 @@ export default {
   'achievements.progress': 'Прогрес: {$percent :number}%',
   'achievements.progress.label': 'Прогрес досягнення: {$percent :number}%',
   'achievements.required': `
-    .input {$count :coins}
+    .input {$count :number}
     .match $count
     one {{Потрібен {$count} робокоїн}}
     few {{Потрібно {$count} робокоїни}}
