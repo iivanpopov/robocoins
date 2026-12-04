@@ -6,9 +6,9 @@ import type { CourseCategoryKey } from '#/api/types'
 import { useField } from '#/hooks/use-field'
 
 import { useCourseRecord } from '../../-hooks/use-course-record'
+import type { CourseErrorKey } from '../../../-lib'
+import { getCourseErrorKey } from '../../../-lib'
 import { ChangeCourseCategoryStateSchema } from '../../../-schemas'
-import type { CourseErrorKey } from '../../../-types'
-import { getCourseErrorKey } from '../../../-utils'
 
 export const useCourseCategoryPage = () => {
   const params = useParams({

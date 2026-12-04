@@ -1,1 +1,1 @@
-export { getRewardHistoryQueryOptions, useRewardHistory } from './use-reward-history'
+export { useRewardHistory } from './use-reward-history'

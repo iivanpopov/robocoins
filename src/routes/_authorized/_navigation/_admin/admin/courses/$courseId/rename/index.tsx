@@ -1,20 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import {
-  Button,
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  IconButton,
-  Input,
-  Loader,
-} from '#/components/ui'
+import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { CourseEmptyState, CourseForm, CourseRequestError, ResultPanel } from '../../-components'
-import { parseCourseIdParams } from '../../-utils'
+import { parseCourseIdParams } from '../../-lib'
 import { useCourseRenamePage } from './-hooks'
 
 import styles from './index.module.css'
@@ -81,10 +72,10 @@ const CourseRenamePage = () => {
         <CourseForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('action.rename')}
-          submitDisabled={state.isUnchanged}
+          isSubmitDisabled={state.isUnchanged}
         >
           <Field>
-            <FieldLabel htmlFor="course-rename-name">{t('courses.name')}</FieldLabel>
+            <Field.Label htmlFor="course-rename-name">{t('courses.name')}</Field.Label>
             <Input
               id="course-rename-name"
               name="name"
@@ -96,10 +87,10 @@ const CourseRenamePage = () => {
               onBlur={features.nameField.handleBlur}
             />
             {features.nameField.error && (
-              <FieldError>{t('admin.courses.form.name-error')}</FieldError>
+              <Field.Error>{t('admin.courses.form.name-error')}</Field.Error>
             )}
             {state.isUnchanged && (
-              <FieldDescription>{t('validation.name-unchanged')}</FieldDescription>
+              <Field.Description>{t('validation.name-unchanged')}</Field.Description>
             )}
           </Field>
         </CourseForm>

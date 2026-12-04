@@ -19,7 +19,7 @@ interface FormTextareaProps extends FormFieldProps {
   >
 }
 
-export const FormTextarea = (props: FormTextareaProps) => {
+export const FormTextarea = ({ id, label, description, error, textarea }: FormTextareaProps) => {
   const field = useFieldContext<string>()
 
   const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
@@ -27,10 +27,14 @@ export const FormTextarea = (props: FormTextareaProps) => {
   }
 
   return (
-    <FormBase id={props.id} label={props.label} description={props.description} error={props.error}>
-      {(controlProps) => (
+    <FormBase
+      id={id}
+      label={label}
+      description={description}
+      error={error}
+      onRenderControl={(controlProps) => (
         <InputGroup.Textarea
-          {...props.textarea}
+          {...textarea}
           {...controlProps}
           name={field.name}
           value={field.state.value}
@@ -38,6 +42,6 @@ export const FormTextarea = (props: FormTextareaProps) => {
           onBlur={field.handleBlur}
         />
       )}
-    </FormBase>
+    />
   )
 }

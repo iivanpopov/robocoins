@@ -8,7 +8,7 @@ import { FormBase, type FormFieldProps } from './form-base'
 interface FormSelectProps extends FormFieldProps {
   children: ReactNode
   items: ComponentProps<typeof Select.Root<string>>['items']
-  disabled?: boolean
+  isDisabled?: boolean
   placeholder?: ReactNode
 }
 
@@ -20,14 +20,18 @@ export const FormSelect = (props: FormSelectProps) => {
   }
 
   return (
-    <FormBase id={props.id} label={props.label} description={props.description} error={props.error}>
-      {(controlProps) => (
+    <FormBase
+      id={props.id}
+      label={props.label}
+      description={props.description}
+      error={props.error}
+      onRenderControl={(controlProps) => (
         <Select.Root
           name={field.name}
           value={field.state.value || null}
           onValueChange={handleValueChange}
           items={props.items}
-          disabled={props.disabled}
+          disabled={props.isDisabled}
         >
           <Select.Trigger {...controlProps} onBlur={field.handleBlur}>
             <Select.Value placeholder={props.placeholder} />
@@ -35,6 +39,6 @@ export const FormSelect = (props: FormSelectProps) => {
           <Select.Content>{props.children}</Select.Content>
         </Select.Root>
       )}
-    </FormBase>
+    />
   )
 }

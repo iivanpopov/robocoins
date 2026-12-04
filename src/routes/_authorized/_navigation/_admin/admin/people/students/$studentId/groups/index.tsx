@@ -1,25 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  IconButton,
-  Loader,
-  Select,
-} from '#/components/ui'
+import { AlertDialog, Button, IconButton, Loader, Select } from '#/components/ui'
 import { LearningCard } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 
-import { parseStudentIdParams } from '../-utils'
+import { parseStudentIdParams } from '../-lib'
 import { ApiErrorNotice, MembershipResultPanel } from '../../../../-components'
 import { useStudentGroupsPage } from './-hooks'
 
@@ -68,7 +55,7 @@ const StudentGroupsPage = () => {
   }))
 
   return (
-    <PageLayout.Root bottomSpace>
+    <PageLayout.Root hasBottomSpace>
       <PageLayout.Header>
         <IconButton
           nativeButton={false}
@@ -273,70 +260,70 @@ const StudentGroupsPage = () => {
             )}
           </section>
 
-          <AlertDialog
+          <AlertDialog.Root
             open={state.isRemoveDialogOpen}
             onOpenChange={functions.handleRemoveDialogOpenChange}
           >
-            <AlertDialogContent size="sm">
-              <AlertDialogHeader>
-                <AlertDialogTitle>
+            <AlertDialog.Content size="sm">
+              <AlertDialog.Header>
+                <AlertDialog.Title>
                   {t('admin.students.groups.remove.dialog-title')}
-                </AlertDialogTitle>
-                <AlertDialogDescription>
+                </AlertDialog.Title>
+                <AlertDialog.Description>
                   {t('admin.students.groups.remove.dialog-description', {
                     student: state.student.name,
                     group: state.removalGroupName ?? '',
                   })}
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel disabled={state.membership.isOperating}>
+                </AlertDialog.Description>
+              </AlertDialog.Header>
+              <AlertDialog.Footer>
+                <AlertDialog.Cancel disabled={state.membership.isOperating}>
                   {t('action.cancel')}
-                </AlertDialogCancel>
-                <AlertDialogAction
+                </AlertDialog.Cancel>
+                <AlertDialog.Action
                   data-variant="danger"
                   onClick={functions.handleConfirmRemove}
                   disabled={state.membership.isOperating}
                 >
                   {t('groups.remove.action')}
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+                </AlertDialog.Action>
+              </AlertDialog.Footer>
+            </AlertDialog.Content>
+          </AlertDialog.Root>
 
-          <AlertDialog
+          <AlertDialog.Root
             open={state.isTransferDialogOpen}
             onOpenChange={functions.handleTransferDialogOpenChange}
           >
-            <AlertDialogContent size="sm">
-              <AlertDialogHeader>
-                <AlertDialogTitle>
+            <AlertDialog.Content size="sm">
+              <AlertDialog.Header>
+                <AlertDialog.Title>
                   {t('admin.students.groups.transfer.dialog-title')}
-                </AlertDialogTitle>
-                <AlertDialogDescription>
+                </AlertDialog.Title>
+                <AlertDialog.Description>
                   {t('admin.students.groups.transfer.dialog-description', {
                     student: state.student.name,
                     source: state.sourceGroupName ?? '',
                     target: state.transferTargetGroupName ?? '',
                   })}
-                </AlertDialogDescription>
-              </AlertDialogHeader>
+                </AlertDialog.Description>
+              </AlertDialog.Header>
               <p className={styles['dialog-note']}>
                 {t('admin.students.groups.transfer.dialog-note')}
               </p>
-              <AlertDialogFooter>
-                <AlertDialogCancel disabled={state.membership.isOperating}>
+              <AlertDialog.Footer>
+                <AlertDialog.Cancel disabled={state.membership.isOperating}>
                   {t('action.cancel')}
-                </AlertDialogCancel>
-                <AlertDialogAction
+                </AlertDialog.Cancel>
+                <AlertDialog.Action
                   onClick={functions.handleConfirmTransfer}
                   disabled={state.membership.isOperating}
                 >
                   {t('groups.transfer.action')}
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+                </AlertDialog.Action>
+              </AlertDialog.Footer>
+            </AlertDialog.Content>
+          </AlertDialog.Root>
         </>
       )}
     </PageLayout.Root>

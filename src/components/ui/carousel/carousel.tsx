@@ -1,21 +1,16 @@
-import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react'
-import {
-  ComponentProps,
-  createContext,
-  KeyboardEvent,
-  use,
-  useCallback,
-  useEffect,
-  useState,
-} from 'react'
+import useEmblaCarousel from 'embla-carousel-react'
+import { type ComponentProps, type KeyboardEvent, useCallback, useEffect, useState } from 'react'
 
-import { useMotionPreference } from '#/hooks/use-motion-preference'
-import { cn } from '#/utils/cn'
-import { prefersReducedMotion } from '#/utils/motion'
+import { usePrefersReducedMotion } from '#/hooks/use-reduced-motion'
+import { cn } from '#/lib/cn'
+import { prefersReducedMotion } from '#/lib/motion'
+
+import { useCarousel } from './hooks'
+import { type CarouselApi, CarouselContext } from './lib'
 
 import styles from './carousel.module.css'
 
-export type CarouselApi = UseEmblaCarouselType[1]
+export type { CarouselApi }
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
 export type CarouselOptions = UseCarouselParameters[0]
 export type CarouselPlugin = UseCarouselParameters[1]
@@ -23,34 +18,22 @@ export type CarouselPlugin = UseCarouselParameters[1]
 export interface CarouselProps extends ComponentProps<'div'> {
   opts?: CarouselOptions
   plugins?: CarouselPlugin
-  setApi?: (api: CarouselApi) => void
+  onApiChange?: (api: CarouselApi) => void
 }
 
-interface CarouselContextValue {
-  carouselRef: UseEmblaCarouselType[0]
-  api: CarouselApi
-  selectedIndex: number
-  scrollPrev: () => void
-  scrollNext: () => void
-  scrollTo: (index: number) => void
-}
-
-const CarouselContext = createContext<CarouselContextValue | null>(null)
-
-export const useCarousel = () => {
-  const context = use(CarouselContext)
-
-  if (!context) throw new Error('useCarousel must be used within Carousel.Root')
-
-  return context
-}
-
-const CarouselRoot = ({ opts, plugins, setApi, className, children, ...props }: CarouselProps) => {
-  const motionPreference = useMotionPreference()
+const CarouselRoot = ({
+  opts,
+  plugins,
+  onApiChange,
+  className,
+  children,
+  ...props
+}: CarouselProps) => {
+  const reducedMotion = usePrefersReducedMotion()
   const [carouselRef, api] = useEmblaCarousel(
     {
       ...opts,
-      ...(motionPreference.reducedMotion && { duration: 0 }),
+      ...(reducedMotion.isReduced && { duration: 0 }),
       axis: 'x',
       breakpoints: {
         ...opts?.breakpoints,
@@ -65,9 +48,9 @@ const CarouselRoot = ({ opts, plugins, setApi, className, children, ...props }: 
   const [selectedIndex, setSelectedIndex] = useState(opts?.startIndex ?? 0)
 
   useEffect(() => {
-    if (!api || !setApi) return
-    setApi(api)
-  }, [api, setApi])
+    if (!api || !onApiChange) return
+    onApiChange(api)
+  }, [api, onApiChange])
 
   useEffect(() => {
     if (!api) return

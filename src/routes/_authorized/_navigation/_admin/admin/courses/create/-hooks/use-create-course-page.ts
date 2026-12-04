@@ -9,8 +9,8 @@ import type { CourseResponse } from '#/api/types'
 import { useAppForm } from '#/lib/form'
 
 import { createCourseFormOptions } from '../-lib'
-import type { CourseErrorKey } from '../../-types'
-import { getCourseErrorKey } from '../../-utils'
+import type { CourseErrorKey } from '../../-lib'
+import { getCourseErrorKey } from '../../-lib'
 
 export const useCreateCoursePage = () => {
   const queryClient = useQueryClient()

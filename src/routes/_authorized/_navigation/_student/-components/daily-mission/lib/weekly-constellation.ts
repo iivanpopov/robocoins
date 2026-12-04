@@ -1,4 +1,4 @@
-import { getISOWeek } from '#/utils/date'
+import { getISOWeek } from '#/lib/date'
 
 type Satellite = readonly [number, number]
 
@@ -586,5 +586,5 @@ const CONSTELLATIONS = [
 
 export const getWeeklyConstellation = (date?: string): Constellation => {
   const weekOfYear = date ? getISOWeek(date) : 1
-  return CONSTELLATIONS[(weekOfYear - 1) % CONSTELLATIONS.length]
+  return CONSTELLATIONS[(weekOfYear - 1) % CONSTELLATIONS.length] ?? CONSTELLATIONS[0]
 }

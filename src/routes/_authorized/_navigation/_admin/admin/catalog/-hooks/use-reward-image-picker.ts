@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react'
 import * as v from 'valibot'
 
+import type { RewardImageErrorKey, RewardImageMode, RewardImageSelection } from '../-lib'
 import { RewardImageLinkSchema } from '../-schemas'
-import type { RewardImageErrorKey, RewardImageMode, RewardImageSelection } from '../-types'
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024
 const IMAGE_TYPE_PREFIX = 'image/'

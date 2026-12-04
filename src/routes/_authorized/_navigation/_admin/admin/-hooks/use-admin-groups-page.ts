@@ -9,8 +9,8 @@ import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import type { AdminGroupRowData } from '../-components'
 import { GROUP_FILTER_ALL } from '../-constants'
-import type { AdminGroupsErrorKey } from '../-types'
-import { getAdminGroupsErrorKey } from '../-utils'
+import type { AdminGroupsErrorKey } from '../-lib'
+import { getAdminGroupsErrorKey } from '../-lib'
 
 export interface AdminGroupTeacherOption {
   userId: number
@@ -163,8 +163,9 @@ export const useAdminGroupsPage = () => {
   const groupsQueryError = groupsQueries.find((groupsQuery) => groupsQuery.isError)?.error
   if (isGroupsError) errorKey = getAdminGroupsErrorKey(groupsQueryError, 'groups.error.load')
 
-  if (groupsQueries.length && groupsQueries.every((query) => query.isLoadingError))
-    throw groupsQueries[0].error
+  const firstGroupsQuery = groupsQueries[0]
+  if (firstGroupsQuery && groupsQueries.every((query) => query.isLoadingError))
+    throw firstGroupsQuery.error
 
   return {
     state: {

@@ -1,16 +1,8 @@
 import { useTranslate } from '@kanjou/react'
-import { ChangeEvent } from 'react'
+import type { ChangeEvent } from 'react'
 
-import {
-  IconButton,
-  InputGroup,
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverTitle,
-  PopoverTrigger,
-} from '#/components/ui'
-import { cn } from '#/utils/cn'
+import { IconButton, InputGroup, Popover } from '#/components/ui'
+import { cn } from '#/lib/cn'
 
 import { StudentSortOrder } from '../../-constants'
 
@@ -32,8 +24,8 @@ const SORT_TRANSLATION_KEYS = {
 } as const satisfies Record<StudentSortOrder, string>
 
 export const StudentSearchBar = ({
-  searchQuery,
   onSearchChange,
+  searchQuery,
   sortOrder,
   onSortChange,
 }: StudentSearchBarProps) => {
@@ -70,18 +62,18 @@ export const StudentSearchBar = ({
         )}
       </InputGroup.Root>
 
-      <Popover>
-        <PopoverTrigger render={<IconButton title={t('sort.students')} />}>
+      <Popover.Root>
+        <Popover.Trigger render={<IconButton title={t('sort.students')} />}>
           <span className="i-ph:arrows-down-up-bold" />
-        </PopoverTrigger>
+        </Popover.Trigger>
 
-        <PopoverContent align="end">
-          <PopoverTitle className={styles['popover-title']}>{t('sort.title')}</PopoverTitle>
+        <Popover.Content align="end">
+          <Popover.Title className={styles['popover-title']}>{t('sort.title')}</Popover.Title>
           {SORT_ORDERS.map((order) => {
             const isActive = sortOrder === order
 
             return (
-              <PopoverClose
+              <Popover.Close
                 key={order}
                 className={styles['popover-option']}
                 data-active={isActive || undefined}
@@ -89,11 +81,11 @@ export const StudentSearchBar = ({
               >
                 <span>{t(SORT_TRANSLATION_KEYS[order])}</span>
                 {isActive && <span className={cn('i-ph:check-bold', styles['check-icon'])} />}
-              </PopoverClose>
+              </Popover.Close>
             )
           })}
-        </PopoverContent>
-      </Popover>
+        </Popover.Content>
+      </Popover.Root>
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import { useGetTeacherProfileTeacherTeacherIdGet } from '#/api/hooks/useGetTeacherProfileTeacherTeacherIdGet'
 import { useGetUserByIdUsersUserIdGet } from '#/api/hooks/useGetUserByIdUsersUserIdGet'
 
-import { getRequestErrorStatus } from '../-utils'
+import { getRequestErrorStatus } from '../-lib'
 
 export const useTeacherRecord = (teacherId: number) => {
   const accountQuery = useGetUserByIdUsersUserIdGet(

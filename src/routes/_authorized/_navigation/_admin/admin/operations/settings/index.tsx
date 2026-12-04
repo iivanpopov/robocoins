@@ -24,7 +24,7 @@ const LocalSettingsPage = () => {
 
   return (
     <PageLayout.Root className={styles.page}>
-      <PageLayout.Header centered>
+      <PageLayout.Header position="center">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/operations" />}
@@ -81,7 +81,7 @@ const LocalSettingsPage = () => {
                   }
                   placeholder={t('admin.operations.settings.correction.student-placeholder')}
                   items={state.studentItems}
-                  disabled={!state.students.length}
+                  isDisabled={!state.students.length}
                 >
                   {state.studentItems.map((item) => (
                     <Select.Item key={item.value} value={item.value}>
@@ -218,7 +218,7 @@ const LocalSettingsPage = () => {
                                   reason: t.unsafe(`reason.${reason.reason}`),
                                 })}
                                 aria-invalid={isInvalidTariff}
-                                aria-describedby={isInvalidTariff ? errorId : undefined}
+                                aria-describedby={(isInvalidTariff && errorId) || undefined}
                                 onChange={(event) =>
                                   field.handleChange({
                                     ...field.state.value,
@@ -279,10 +279,12 @@ const LocalSettingsPage = () => {
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/operations/settings/')({
-  loader: async ({ context }) => {
+  loader: async (props) => {
     await Promise.all([
-      context.queryClient.query(getAllStudentsStudentGetQueryOptions()).catch(() => undefined),
-      context.queryClient
+      props.context.queryClient
+        .query(getAllStudentsStudentGetQueryOptions())
+        .catch(() => undefined),
+      props.context.queryClient
         .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
         .catch(() => undefined),
     ])

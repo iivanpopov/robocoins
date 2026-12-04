@@ -11,8 +11,8 @@ import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } f
 import { getTeacherGroupsTeacherGroupsGetQueryKey } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 
 interface InvalidateStudentBalanceCachesOptions {
-  throwOnError?: boolean
-  cancelRefetch?: boolean
+  shouldThrowOnError?: boolean
+  shouldCancelRefetch?: boolean
 }
 
 export const invalidateStudentsBalanceCaches = (
@@ -21,8 +21,8 @@ export const invalidateStudentsBalanceCaches = (
   options: InvalidateStudentBalanceCachesOptions = {},
 ) => {
   const invalidateOptions = {
-    throwOnError: options.throwOnError ?? false,
-    cancelRefetch: options.cancelRefetch ?? false,
+    throwOnError: options.shouldThrowOnError ?? false,
+    cancelRefetch: options.shouldCancelRefetch ?? false,
   }
   const uniqueStudentIds = Array.from(new Set(studentIds))
 

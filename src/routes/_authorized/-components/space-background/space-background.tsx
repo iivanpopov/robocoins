@@ -57,174 +57,177 @@ const NEBULAE = {
   ],
 }
 
-export const SpaceBackground = memo(function SpaceBackground({
-  className,
-  variant = 'mission',
-  ref,
-}: {
-  className?: string
-  variant?: 'mission' | 'home' | 'shop' | 'profile'
-  ref?: Ref<SVGSVGElement>
-}) {
-  const id = useId()
+export const SpaceBackground = memo(
+  ({
+    className,
+    variant = 'mission',
+    ref,
+  }: {
+    className?: string
+    variant?: 'mission' | 'home' | 'shop' | 'profile'
+    ref?: Ref<SVGSVGElement>
+  }) => {
+    const id = useId()
 
-  const seamless = variant !== 'mission'
-  const isGraphicSky = variant === 'shop' || variant === 'profile'
-  const isLight = variant === 'profile'
-  const strips = STRIPS
-  const viewBox = variant === 'shop' ? '-600 -1000 1800 3000' : '0 0 600 1000'
-  const preserveAspectRatio = isLight ? 'xMidYMid slice' : 'none'
-  const clipPath = seamless ? undefined : `url(#${id})`
+    const seamless = variant !== 'mission'
+    const isGraphicSky = variant === 'shop' || variant === 'profile'
+    const isLight = variant === 'profile'
+    const strips = STRIPS
+    const viewBox = variant === 'shop' ? '-600 -1000 1800 3000' : '0 0 600 1000'
+    const preserveAspectRatio = isLight ? 'xMidYMid slice' : 'none'
+    const clipPath = seamless ? undefined : `url(#${id})`
+    const nebulaStartColor = isLight ? '#f5d81a' : '#27354c'
+    const nebulaStartOpacity = isLight ? '0.09' : '0.55'
+    const nebulaEndColor = isLight ? '#ffffff' : '#050608'
+    const backgroundFill = isLight ? '#ffffff' : variant === 'shop' ? '#12151e' : '#050608'
 
-  return (
-    <svg
-      viewBox={viewBox}
-      preserveAspectRatio={preserveAspectRatio}
-      className={className}
-      ref={ref}
-      aria-hidden="true"
-    >
-      <defs>
-        <clipPath id={id}>
-          {strips.map((strip) => (
-            <rect
-              key={strip.x}
-              x={strip.x}
-              y={strip.top}
-              width={strip.width + 0.5}
-              height={strip.bottom - strip.top}
-            />
-          ))}
-        </clipPath>
-        <radialGradient id={`${id}-nebula`}>
-          <stop
-            stopColor={isLight ? '#f5d81a' : '#27354c'}
-            stopOpacity={isLight ? '0.09' : '0.55'}
-          />
-          <stop offset="1" stopColor={isLight ? '#ffffff' : '#050608'} stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={`${id}-trail`} x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor="#647287" stopOpacity="0" />
-          <stop offset="1" stopColor="#647287" stopOpacity="0.9" />
-        </linearGradient>
-        <linearGradient id={`${id}-lower-trail`} x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor="#647287" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#647287" stopOpacity="0" />
-        </linearGradient>
-        <pattern id={`${id}-stars`} width="600" height="1000" patternUnits="userSpaceOnUse">
-          {STARS.map((star, i) => {
-            const neutralColor = isLight ? '#010101' : '#e5edff'
-            const accentColor = isLight ? '#e0be00' : '#f5d81a'
-            const dotOpacity = isLight ? star.opacity * 0.24 : star.opacity
-            const shapeOpacity = isLight
-              ? Math.min(0.45, star.opacity * 0.55)
-              : Math.min(0.95, star.opacity + 0.3)
-
-            if (isGraphicSky && i % 15 === 0) {
-              const size = 4.5 + (i % 3) * 1.5
-              const fill = i % 30 === 0 ? accentColor : neutralColor
-              return (
-                <path
-                  key={i}
-                  d={`M${star.x} ${star.y - size}L${star.x + size * 0.28} ${star.y - size * 0.28}L${star.x + size} ${star.y}L${star.x + size * 0.28} ${star.y + size * 0.28}L${star.x} ${star.y + size}L${star.x - size * 0.28} ${star.y + size * 0.28}L${star.x - size} ${star.y}L${star.x - size * 0.28} ${star.y - size * 0.28}Z`}
-                  fill={fill}
-                  opacity={i % 30 === 0 && isLight ? 0.65 : shapeOpacity}
-                />
-              )
-            }
-            if (isGraphicSky && i % 11 === 0) {
-              const size = 3 + (i % 2) * 1.5
-              const stroke = i % 22 === 0 ? accentColor : neutralColor
-              return (
-                <path
-                  key={i}
-                  d={`M${star.x - size} ${star.y}H${star.x + size}M${star.x} ${star.y - size}V${star.y + size}`}
-                  stroke={stroke}
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  opacity={i % 22 === 0 && isLight ? 0.55 : shapeOpacity}
-                />
-              )
-            }
-            return (
-              <circle
-                key={i}
-                cx={star.x}
-                cy={star.y}
-                r={star.radius}
-                fill={isGraphicSky && i % 19 === 0 ? accentColor : neutralColor}
-                opacity={dotOpacity}
-              />
-            )
-          })}
-        </pattern>
-      </defs>
-      {!seamless &&
-        strips.map((strip, i) => (
-          <g key={strip.x}>
-            {strip.top !== strips[i - 1]?.top && (
+    return (
+      <svg
+        viewBox={viewBox}
+        preserveAspectRatio={preserveAspectRatio}
+        className={className}
+        ref={ref}
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id={id}>
+            {strips.map((strip) => (
               <rect
+                key={strip.x}
                 x={strip.x}
-                y={strip.top - 36}
-                width="1.6"
-                height="36"
-                fill={`url(#${id}-trail)`}
+                y={strip.top}
+                width={strip.width + 0.5}
+                height={strip.bottom - strip.top}
               />
-            )}
-            {strip.top !== strips[i + 1]?.top && (
-              <rect
-                x={strip.x + strip.width - 1}
-                y={strip.top - 18}
-                width="1"
-                height="18"
-                fill={`url(#${id}-trail)`}
-              />
-            )}
-            {strip.bottom !== strips[i + 1]?.bottom && (
-              <rect
-                x={strip.x + strip.width - 1.6}
-                y={strip.bottom}
-                width="1.6"
-                height="36"
-                fill={`url(#${id}-lower-trail)`}
-              />
-            )}
-          </g>
-        ))}
-      <g clipPath={clipPath}>
-        <path
-          fill={isLight ? '#ffffff' : variant === 'shop' ? '#12151e' : '#050608'}
-          d="M-600-1000h1800v3000H-600z"
-        />
-        {!isLight &&
-          NEBULAE[variant].map((nebula, i) => (
-            <ellipse
-              key={i}
-              cx={nebula.x}
-              cy={nebula.y}
-              rx={nebula.radiusX}
-              ry={nebula.radiusY}
-              transform={`rotate(${nebula.rotation} ${nebula.x} ${nebula.y})`}
-              fill={`url(#${id}-nebula)`}
-            />
+            ))}
+          </clipPath>
+          <radialGradient id={`${id}-nebula`}>
+            <stop stopColor={nebulaStartColor} stopOpacity={nebulaStartOpacity} />
+            <stop offset="1" stopColor={nebulaEndColor} stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={`${id}-trail`} x1="0" y1="0" x2="0" y2="1">
+            <stop stopColor="#647287" stopOpacity="0" />
+            <stop offset="1" stopColor="#647287" stopOpacity="0.9" />
+          </linearGradient>
+          <linearGradient id={`${id}-lower-trail`} x1="0" y1="0" x2="0" y2="1">
+            <stop stopColor="#647287" stopOpacity="0.9" />
+            <stop offset="1" stopColor="#647287" stopOpacity="0" />
+          </linearGradient>
+          <pattern id={`${id}-stars`} width="600" height="1000" patternUnits="userSpaceOnUse">
+            {STARS.map((star, i) => {
+              const neutralColor = isLight ? '#010101' : '#e5edff'
+              const accentColor = isLight ? '#e0be00' : '#f5d81a'
+              const dotOpacity = isLight ? star.opacity * 0.24 : star.opacity
+              const shapeOpacity = isLight
+                ? Math.min(0.45, star.opacity * 0.55)
+                : Math.min(0.95, star.opacity + 0.3)
+
+              if (isGraphicSky && i % 15 === 0) {
+                const size = 4.5 + (i % 3) * 1.5
+                const fill = i % 30 === 0 ? accentColor : neutralColor
+                const opacity = i % 30 === 0 && isLight ? 0.65 : shapeOpacity
+                return (
+                  <path
+                    key={i}
+                    d={`M${star.x} ${star.y - size}L${star.x + size * 0.28} ${star.y - size * 0.28}L${star.x + size} ${star.y}L${star.x + size * 0.28} ${star.y + size * 0.28}L${star.x} ${star.y + size}L${star.x - size * 0.28} ${star.y + size * 0.28}L${star.x - size} ${star.y}L${star.x - size * 0.28} ${star.y - size * 0.28}Z`}
+                    fill={fill}
+                    opacity={opacity}
+                  />
+                )
+              }
+              if (isGraphicSky && i % 11 === 0) {
+                const size = 3 + (i % 2) * 1.5
+                const stroke = i % 22 === 0 ? accentColor : neutralColor
+                const opacity = i % 22 === 0 && isLight ? 0.55 : shapeOpacity
+                return (
+                  <path
+                    key={i}
+                    d={`M${star.x - size} ${star.y}H${star.x + size}M${star.x} ${star.y - size}V${star.y + size}`}
+                    stroke={stroke}
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    opacity={opacity}
+                  />
+                )
+              }
+              const circleFill = isGraphicSky && i % 19 === 0 ? accentColor : neutralColor
+              return (
+                <circle
+                  key={i}
+                  cx={star.x}
+                  cy={star.y}
+                  r={star.radius}
+                  fill={circleFill}
+                  opacity={dotOpacity}
+                />
+              )
+            })}
+          </pattern>
+        </defs>
+        {!seamless &&
+          strips.map((strip, i) => (
+            <g key={strip.x}>
+              {strip.top !== strips[i - 1]?.top && (
+                <rect
+                  x={strip.x}
+                  y={strip.top - 36}
+                  width="1.6"
+                  height="36"
+                  fill={`url(#${id}-trail)`}
+                />
+              )}
+              {strip.top !== strips[i + 1]?.top && (
+                <rect
+                  x={strip.x + strip.width - 1}
+                  y={strip.top - 18}
+                  width="1"
+                  height="18"
+                  fill={`url(#${id}-trail)`}
+                />
+              )}
+              {strip.bottom !== strips[i + 1]?.bottom && (
+                <rect
+                  x={strip.x + strip.width - 1.6}
+                  y={strip.bottom}
+                  width="1.6"
+                  height="36"
+                  fill={`url(#${id}-lower-trail)`}
+                />
+              )}
+            </g>
           ))}
-        {(variant === 'shop' ? SHOP_ORBITS : variant === 'profile' ? PROFILE_ORBITS : []).map(
-          (orbit) => (
-            <circle
-              key={orbit.r}
-              cx={orbit.cx}
-              cy={orbit.cy}
-              r={orbit.r}
-              fill="none"
-              stroke={orbit.stroke}
-              strokeWidth="1.5"
-              strokeDasharray={orbit.dash}
-              opacity={orbit.opacity}
-            />
-          ),
-        )}
-        <path fill={`url(#${id}-stars)`} d="M-600-1000h1800v3000H-600z" />
-      </g>
-    </svg>
-  )
-})
+        <g clipPath={clipPath}>
+          <path fill={backgroundFill} d="M-600-1000h1800v3000H-600z" />
+          {!isLight &&
+            NEBULAE[variant].map((nebula, i) => (
+              <ellipse
+                key={i}
+                cx={nebula.x}
+                cy={nebula.y}
+                rx={nebula.radiusX}
+                ry={nebula.radiusY}
+                transform={`rotate(${nebula.rotation} ${nebula.x} ${nebula.y})`}
+                fill={`url(#${id}-nebula)`}
+              />
+            ))}
+          {(variant === 'shop' ? SHOP_ORBITS : variant === 'profile' ? PROFILE_ORBITS : []).map(
+            (orbit) => (
+              <circle
+                key={orbit.r}
+                cx={orbit.cx}
+                cy={orbit.cy}
+                r={orbit.r}
+                fill="none"
+                stroke={orbit.stroke}
+                strokeWidth="1.5"
+                strokeDasharray={orbit.dash}
+                opacity={orbit.opacity}
+              />
+            ),
+          )}
+          <path fill={`url(#${id}-stars)`} d="M-600-1000h1800v3000H-600z" />
+        </g>
+      </svg>
+    )
+  },
+)

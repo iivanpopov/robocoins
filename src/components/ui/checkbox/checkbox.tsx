@@ -1,6 +1,6 @@
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './checkbox.module.css'
 

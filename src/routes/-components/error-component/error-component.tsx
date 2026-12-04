@@ -3,7 +3,7 @@ import { Link, type ErrorComponentProps } from '@tanstack/react-router'
 import { ResponseError } from '#/api/.kubb/client'
 import { ValidationError } from '#/api/.kubb/standardSchema'
 import { Button } from '#/components/ui/button'
-import { ConnectionError, getRequestId } from '#/lib/api'
+import { ConnectionError, getRequestId } from '#/routes/-lib/api'
 
 import { ErrorPage } from '../error-page'
 
@@ -80,9 +80,9 @@ const getErrorContent = (
   }
 }
 
-export const ErrorComponent = (props: ErrorComponentProps) => {
-  const content = getErrorContent(props.error)
-  const requestId = getRequestId(props.error)
+export const ErrorComponent = ({ error }: ErrorComponentProps) => {
+  const content = getErrorContent(error)
+  const requestId = getRequestId(error)
 
   const handleRetry = () => window.location.reload()
 

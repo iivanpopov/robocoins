@@ -4,18 +4,7 @@ import * as v from 'valibot'
 
 import { getGroupByIdGroupIdGroupIdGetQueryOptions } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  IconButton,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, IconButton, Loader } from '#/components/ui'
 import {
   getRewardHistoryQueryOptions,
   RewardHistory,
@@ -62,21 +51,21 @@ const StudentHistoryPage = () => {
           </IconButton>
         }
       />
-      <AlertDialog open={!!state.transaction} onOpenChange={functions.handleCancelOpenChange}>
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('balance.cancel.action')}</AlertDialogTitle>
+      <AlertDialog.Root open={!!state.transaction} onOpenChange={functions.handleCancelOpenChange}>
+        <AlertDialog.Content size="sm">
+          <AlertDialog.Header>
+            <AlertDialog.Title>{t('balance.cancel.action')}</AlertDialog.Title>
             {state.transaction && (
-              <AlertDialogDescription>
+              <AlertDialog.Description>
                 {t('award.cancel.confirm.trigger', { amount: state.transaction.amount })}
-              </AlertDialogDescription>
+              </AlertDialog.Description>
             )}
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={mutations.cancelTransactionMutation.isPending}>
+          </AlertDialog.Header>
+          <AlertDialog.Footer>
+            <AlertDialog.Cancel disabled={mutations.cancelTransactionMutation.isPending}>
               {t('action.cancel')}
-            </AlertDialogCancel>
-            <AlertDialogAction
+            </AlertDialog.Cancel>
+            <AlertDialog.Action
               data-variant="danger"
               onClick={functions.handleConfirmCancel}
               disabled={mutations.cancelTransactionMutation.isPending}
@@ -84,10 +73,10 @@ const StudentHistoryPage = () => {
             >
               {mutations.cancelTransactionMutation.isPending && <Loader />}
               {t('action.confirm')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+            </AlertDialog.Action>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog.Root>
     </>
   )
 }
@@ -102,18 +91,20 @@ export const Route = createFileRoute(
       return result.output
     },
   },
-  loader: async ({ context, params }) => {
-    const groups = await context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions())
-    if (!groups.some((group) => group.id === params.groupId))
+  loader: async (props) => {
+    const groups = await props.context.queryClient.query(
+      getTeacherGroupsTeacherGroupsGetQueryOptions(),
+    )
+    if (!groups.some((group) => group.id === props.params.groupId))
       throw notFound({ routeId: '__root__' })
 
-    const group = await context.queryClient.query(
-      getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: params.groupId } }),
+    const group = await props.context.queryClient.query(
+      getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: props.params.groupId } }),
     )
-    const student = group.students?.find((value) => value.id === params.studentId)
+    const student = group.students?.find((value) => value.id === props.params.studentId)
     if (!student) throw notFound()
 
-    await context.queryClient
+    await props.context.queryClient
       .infiniteQuery(getRewardHistoryQueryOptions(student.id))
       .catch(() => undefined)
     return student

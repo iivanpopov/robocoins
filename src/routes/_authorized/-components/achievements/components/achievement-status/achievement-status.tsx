@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 
-import { clampAchievementProgress } from '#/routes/_authorized/-utils'
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
+import { clampAchievementProgress } from '#/routes/_authorized/-lib'
 
 import styles from './achievement-status.module.css'
 
@@ -10,13 +10,16 @@ export interface AchievementStatusProps {
   className?: string
 }
 
-export const AchievementStatus = (props: AchievementStatusProps) => {
+export const AchievementStatus = ({
+  progressPercent: rawProgressPercent,
+  className,
+}: AchievementStatusProps) => {
   const t = useTranslate()
-  const progressPercent = Math.round(clampAchievementProgress(props.progressPercent))
+  const progressPercent = Math.round(clampAchievementProgress(rawProgressPercent))
 
   return (
     <span
-      className={cn(styles.root, props.className)}
+      className={cn(styles.root, className)}
       role="progressbar"
       aria-valuenow={progressPercent}
       aria-valuemin={0}

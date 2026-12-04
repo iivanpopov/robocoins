@@ -8,7 +8,7 @@ export interface GroupStudentRowProps {
   className?: string
 }
 
-export const GroupStudentRow = ({ student, className }: GroupStudentRowProps) => {
+export const GroupStudentRow = ({ className, student }: GroupStudentRowProps) => {
   const t = useTranslate()
 
   return (

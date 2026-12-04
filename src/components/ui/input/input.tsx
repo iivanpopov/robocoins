@@ -1,6 +1,6 @@
 import { Input as InputPrimitive } from '@base-ui/react'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './input.module.css'
 
@@ -9,14 +9,6 @@ export interface InputProps extends Omit<InputPrimitive.Props, 'size'> {
   size?: 'sm' | 'md' | 'lg'
 }
 
-export const Input = (props: InputProps) => {
-  const inputProps = { ...props, size: undefined, variant: undefined }
-
-  return (
-    <InputPrimitive
-      {...inputProps}
-      data-ui-size={props.size ?? 'md'}
-      className={cn(styles.input, props.className)}
-    />
-  )
+export const Input = ({ variant: _variant, size = 'md', className, ...props }: InputProps) => {
+  return <InputPrimitive {...props} data-ui-size={size} className={cn(styles.input, className)} />
 }

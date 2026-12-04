@@ -1,42 +1,38 @@
 import { useTranslate } from '@kanjou/react'
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '#/components/ui'
+import { AlertDialog } from '#/components/ui'
 
 interface GroupDeleteDialogProps {
   groupName: string
-  open: boolean
+  isOpen: boolean
   onOpenChange: (open: boolean) => void
   onConfirm: () => void
 }
 
-export const GroupDeleteDialog = (props: GroupDeleteDialogProps) => {
+export const GroupDeleteDialog = ({
+  isOpen,
+  onOpenChange,
+  groupName,
+  onConfirm,
+}: GroupDeleteDialogProps) => {
   const t = useTranslate()
 
   return (
-    <AlertDialog open={props.open} onOpenChange={props.onOpenChange}>
-      <AlertDialogContent size="sm">
-        <AlertDialogHeader>
-          <AlertDialogTitle>{t('action.delete.confirm-title')}</AlertDialogTitle>
-          <AlertDialogDescription>
-            {t('admin.groups.delete.dialog-description', { group: props.groupName })}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-          <AlertDialogAction data-variant="danger" onClick={props.onConfirm}>
+    <AlertDialog.Root open={isOpen} onOpenChange={onOpenChange}>
+      <AlertDialog.Content size="sm">
+        <AlertDialog.Header>
+          <AlertDialog.Title>{t('action.delete.confirm-title')}</AlertDialog.Title>
+          <AlertDialog.Description>
+            {t('admin.groups.delete.dialog-description', { group: groupName })}
+          </AlertDialog.Description>
+        </AlertDialog.Header>
+        <AlertDialog.Footer>
+          <AlertDialog.Cancel>{t('action.cancel')}</AlertDialog.Cancel>
+          <AlertDialog.Action data-variant="danger" onClick={onConfirm}>
             {t('action.confirm')}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+          </AlertDialog.Action>
+        </AlertDialog.Footer>
+      </AlertDialog.Content>
+    </AlertDialog.Root>
   )
 }

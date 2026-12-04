@@ -3,7 +3,7 @@ import { useState, type SyntheticEvent } from 'react'
 import { useGetCoursesCourseGet } from '#/api/hooks'
 
 import { useRegisterCategoryStep } from '../../../../-hooks'
-import { filterGroupIdsByCourses, getSelectedCoursesOutsideCategory } from '../../../../-utils'
+import { filterGroupIdsByCourses, getSelectedCoursesOutsideCategory } from '../../../../-lib'
 import { useRegisterDraft } from '../../../register-provider'
 
 export const useStepGroup = () => {

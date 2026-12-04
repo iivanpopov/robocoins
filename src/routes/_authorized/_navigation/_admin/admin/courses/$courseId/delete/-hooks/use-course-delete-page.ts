@@ -6,9 +6,9 @@ import * as v from 'valibot'
 import { useField } from '#/hooks/use-field'
 
 import { useCourseRecord } from '../../-hooks/use-course-record'
+import type { CourseErrorKey } from '../../../-lib'
+import { getCourseErrorKey } from '../../../-lib'
 import { DeleteCourseStateSchema } from '../../../-schemas'
-import type { CourseErrorKey } from '../../../-types'
-import { getCourseErrorKey } from '../../../-utils'
 
 export const useCourseDeletePage = () => {
   const params = useParams({

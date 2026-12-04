@@ -14,13 +14,17 @@ export const noCommentsRule = defineRule({
       const isTsx = context.filename.endsWith('.tsx')
 
       for (const comment of comments) {
+        const trimmed = comment.value.trim()
         const isAllowedUnocss =
           !isTsx &&
           comment.type === 'Line' &&
           comment.loc.start.line === 1 &&
-          comment.value.trim() === '@unocss-include'
+          trimmed === '@unocss-include'
+        const isAllowedLintIgnore = /^(?:eslint|oxlint)-disable(?:-next-line|-line)?\b/.test(
+          trimmed,
+        )
 
-        if (!isAllowedUnocss) {
+        if (!isAllowedUnocss && !isAllowedLintIgnore) {
           context.report({
             loc: comment.loc,
             message:

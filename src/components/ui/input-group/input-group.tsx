@@ -1,9 +1,9 @@
 import { Input as InputPrimitive } from '@base-ui/react'
-import { ComponentProps, MouseEvent } from 'react'
+import type { ComponentProps, MouseEvent } from 'react'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
-import { focusInputGroup } from '../utils'
+import { focusInputGroup } from '../lib'
 
 import styles from './input-group.module.css'
 
@@ -11,22 +11,20 @@ export interface InputGroupProps extends ComponentProps<'div'> {
   size?: 'sm' | 'md' | 'lg'
 }
 
-const InputGroupRoot = (props: InputGroupProps) => {
-  const groupProps = { ...props, size: undefined }
-
+const InputGroupRoot = ({ size = 'md', className, onClick, ...props }: InputGroupProps) => {
   const handleClick = (event: MouseEvent<HTMLDivElement>) => {
-    props.onClick?.(event)
+    onClick?.(event)
     if (event.defaultPrevented) return
     focusInputGroup(event, event.currentTarget)
   }
 
   return (
     <div
-      {...groupProps}
+      {...props}
       role="group"
       data-slot="input-group"
-      data-ui-size={props.size ?? 'md'}
-      className={cn(styles.group, props.className)}
+      data-ui-size={size}
+      className={cn(styles.group, className)}
       onClick={handleClick}
     />
   )
@@ -36,17 +34,14 @@ export interface InputGroupAddonProps extends ComponentProps<'div'> {
   align?: 'inline-start' | 'inline-end' | 'block-start' | 'block-end'
 }
 
-const InputGroupAddon = (props: InputGroupAddonProps) => {
-  const align = props.align ?? 'inline-start'
-  const addonProps = { ...props, align: undefined }
-
+const InputGroupAddon = ({ align = 'inline-start', className, ...props }: InputGroupAddonProps) => {
   return (
     <div
-      {...addonProps}
+      {...props}
       role="group"
       data-slot="input-group-addon"
       data-align={align}
-      className={cn(styles.addon, styles[align], props.className)}
+      className={cn(styles.addon, styles[align], className)}
     />
   )
 }
@@ -55,16 +50,19 @@ export interface InputGroupButtonProps extends ComponentProps<'button'> {
   size?: 'xs' | 'sm' | 'md' | 'lg'
 }
 
-const InputGroupButton = (props: InputGroupButtonProps) => {
-  const buttonProps = { ...props, size: undefined }
-
+const InputGroupButton = ({
+  size = 'xs',
+  type = 'button',
+  className,
+  ...props
+}: InputGroupButtonProps) => {
   return (
     <button
-      {...buttonProps}
-      type={props.type ?? 'button'}
+      {...props}
+      type={type}
       data-slot="input-group-button"
-      data-size={props.size ?? 'md'}
-      className={cn(styles.button, props.className)}
+      data-size={size}
+      className={cn(styles.button, className)}
     />
   )
 }

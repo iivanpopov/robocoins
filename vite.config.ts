@@ -1,4 +1,5 @@
 import kanjou from '@kanjou/plugin/vite'
+import { robocoinsConfig } from '@robocoins/oxlint-plugin'
 import { sentryVitePlugin } from '@sentry/bundler-plugins/vite'
 import { redact } from '@tanstack/redact/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
@@ -8,9 +9,9 @@ import unocss from 'unocss/vite'
 import { loadEnv } from 'vite'
 import { defineConfig } from 'vite-plus'
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
-  const isProduction = mode === 'production'
+export default defineConfig((configEnv) => {
+  const env = loadEnv(configEnv.mode, process.cwd(), '')
+  const isProduction = configEnv.mode === 'production'
 
   return {
     fmt: {
@@ -20,55 +21,17 @@ export default defineConfig(({ mode }) => {
       ignorePatterns: ['generated/**', '.agents/**'],
     },
     lint: {
+      extends: [robocoinsConfig],
       ignorePatterns: ['generated/**', '.agents/**'],
       options: {
         typeAware: true,
         typeCheck: true,
       },
       plugins: ['react'],
-      jsPlugins: ['@robocoins/oxlint-plugin'],
       rules: {
-        'func-style': ['warn', 'expression', { overrides: { namedExports: 'expression' } }],
-        'prefer-arrow-callback': 'warn',
         'react/exhaustive-deps': 'off',
         'react/refs': 'off',
-        'robocoins/fractal-structure': 'warn',
-        'robocoins/naming-conventions': 'warn',
-        'robocoins/no-comments': 'warn',
-        'robocoins/no-jsx-ternary': 'warn',
-        'robocoins/no-object-destructuring': 'warn',
-        'robocoins/no-string-class-concat': 'warn',
-        'robocoins/one-component-per-file': 'warn',
-        'robocoins/page-hook-order': 'warn',
-        'robocoins/page-model-contract': 'warn',
-        'robocoins/prefer-length-truthiness': 'warn',
-        'robocoins/slice-exports': 'warn',
       },
-      overrides: [
-        {
-          files: ['src/**/*.{ts,tsx}'],
-          rules: {
-            'no-restricted-imports': [
-              'warn',
-              {
-                patterns: [
-                  {
-                    group: ['#/routes/**', '#/api/**'],
-                    message:
-                      'Domain-agnostic code in src/* must not import from #/routes/* or #/api/*.',
-                  },
-                ],
-              },
-            ],
-          },
-        },
-        {
-          files: ['src/routes/**/*.{ts,tsx}', 'src/client.tsx'],
-          rules: {
-            'no-restricted-imports': 'off',
-          },
-        },
-      ],
     },
     staged: {
       '*': 'vp check --fix',
@@ -95,7 +58,7 @@ export default defineConfig(({ mode }) => {
         },
       }),
       unocss(),
-      ...(mode === 'analyze'
+      ...(configEnv.mode === 'analyze'
         ? [
             visualizer({
               filename: './dist/bundle-analysis.html',

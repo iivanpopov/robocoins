@@ -1,15 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import {
-  Button,
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  IconButton,
-  Input,
-} from '#/components/ui'
+import { Button, Field, IconButton, Input } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { CourseForm, ResultPanel } from '../../-components'
@@ -68,9 +60,9 @@ const CategoryCreatePage = () => {
           submitLabel={t('admin.courses.categories.create.submit')}
         >
           <Field>
-            <FieldLabel htmlFor="category-create-name">
+            <Field.Label htmlFor="category-create-name">
               {t('admin.courses.categories.name-label')}
-            </FieldLabel>
+            </Field.Label>
             <Input
               id="category-create-name"
               name="name"
@@ -82,13 +74,13 @@ const CategoryCreatePage = () => {
               onChange={(event) => features.nameField.handleChange(event.target.value)}
               onBlur={features.nameField.handleBlur}
             />
-            <FieldDescription id="category-create-hint">
+            <Field.Description id="category-create-hint">
               {t('admin.courses.categories.create.description')}
-            </FieldDescription>
+            </Field.Description>
             {features.nameField.error && (
-              <FieldError id="category-create-error">
+              <Field.Error id="category-create-error">
                 {t('admin.courses.categories.name-error')}
-              </FieldError>
+              </Field.Error>
             )}
           </Field>
         </CourseForm>

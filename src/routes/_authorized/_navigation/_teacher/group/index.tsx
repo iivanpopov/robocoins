@@ -26,7 +26,7 @@ const GroupPage = () => {
 
       <div className={styles['themes-bar']}>
         <ThemedChip
-          icon={false}
+          hasIcon={false}
           selected={state.selectedTheme === ALL_COURSE_CATEGORIES}
           onClick={() => functions.handleThemeSelect(ALL_COURSE_CATEGORIES)}
         >
@@ -96,10 +96,10 @@ const GroupPage = () => {
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_teacher/group/')({
-  loader: async ({ context }) => {
+  loader: async (props) => {
     await Promise.allSettled([
-      context.queryClient.query(getCoursesCourseGetQueryOptions()),
-      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
+      props.context.queryClient.query(getCoursesCourseGetQueryOptions()),
+      props.context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
     ])
     return { now: Date.now() }
   },

@@ -20,10 +20,12 @@ const isBooleanInit = (init: ESTree.Expression | null | undefined): boolean => {
     init.type === 'CallExpression' &&
     init.callee.type === 'Identifier' &&
     init.callee.name === 'useState' &&
-    init.arguments.length > 0
+    init.arguments.length
   ) {
     const firstArg = init.arguments[0]
-    return firstArg.type === 'Literal' && typeof firstArg.value === 'boolean'
+    return (
+      firstArg !== undefined && firstArg.type === 'Literal' && typeof firstArg.value === 'boolean'
+    )
   }
   return false
 }

@@ -2,7 +2,7 @@ import { useRender } from '@base-ui/react/use-render'
 import type { ComponentProps } from 'react'
 
 import type { CourseCategoryKey } from '#/api/types'
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import { CategoryIcon } from '../category-icon'
 
@@ -34,10 +34,10 @@ const Root = ({
 
 export interface LearningCardRowProps extends useRender.ComponentProps<'div'> {}
 
-const Row = ({ className, render, ...props }: LearningCardRowProps) => {
+const Row = ({ render, className, ...props }: LearningCardRowProps) => {
   return useRender({
     defaultTagName: 'div',
-    render,
+    render: render,
     props: { ...props, className: cn(styles.row, className) },
   })
 }
@@ -46,7 +46,7 @@ export interface LearningCardIconProps extends ComponentProps<'span'> {
   category?: CourseCategoryKey
 }
 
-const Icon = ({ category, children, className, ...props }: LearningCardIconProps) => {
+const Icon = ({ category, className, children, ...props }: LearningCardIconProps) => {
   return (
     <span
       {...props}

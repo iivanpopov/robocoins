@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import type { RewardResponse } from '#/api/types'
 import { Button } from '#/components/ui'
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './goal-card.module.css'
 

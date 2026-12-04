@@ -11,16 +11,16 @@ export interface PracticeGroupOptionData {
 
 export interface PracticeGroupOptionProps {
   group: PracticeGroupOptionData
-  selected: boolean
-  disabled: boolean
+  isSelected: boolean
+  isDisabled: boolean
   onSelect: (groupId: number) => void
 }
 
 export const PracticeGroupOption = ({
-  group,
-  selected,
-  disabled,
+  isSelected,
+  isDisabled,
   onSelect,
+  group,
 }: PracticeGroupOptionProps) => {
   const t = useTranslate()
 
@@ -30,8 +30,8 @@ export const PracticeGroupOption = ({
         render={
           <button
             type="button"
-            aria-pressed={selected}
-            disabled={disabled}
+            aria-pressed={isSelected}
+            disabled={isDisabled}
             onClick={() => onSelect(group.id)}
           />
         }

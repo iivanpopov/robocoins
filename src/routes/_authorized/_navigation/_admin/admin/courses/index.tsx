@@ -46,7 +46,7 @@ const CoursesPage = () => {
           onSelect={functions.handleCategorySelect}
           counts={state.categoryCounts}
           allCount={state.totalCount}
-          showAll
+          shouldShowAll
         />
       </div>
 

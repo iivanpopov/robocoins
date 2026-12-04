@@ -6,8 +6,8 @@ import * as v from 'valibot'
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useField } from '#/hooks/use-field'
 
+import { getRequestErrorStatus } from '../../-lib'
 import { DeleteStudentStateSchema } from '../../-schemas'
-import { getRequestErrorStatus } from '../../-utils'
 
 export const useStudentDeletePage = () => {
   const navigate = useNavigate()

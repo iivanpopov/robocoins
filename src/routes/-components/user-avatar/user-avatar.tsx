@@ -1,8 +1,8 @@
-import { Avatar, AvatarFallback, AvatarImage, type AvatarProps } from '#/components/ui'
+import { Avatar, type AvatarProps } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { AVATARS } from '#/routes/-constants'
-import { isAvatarRing } from '#/routes/-utils'
-import { getAvatarUrl, getInitial } from '#/routes/-utils'
-import { cn } from '#/utils/cn'
+import { isAvatarRing } from '#/routes/-lib'
+import { getAvatarUrl, getInitial } from '#/routes/-lib'
 
 import styles from './user-avatar.module.css'
 
@@ -17,20 +17,20 @@ export interface UserAvatarProps {
   className?: string
 }
 
-export const UserAvatar = (props: UserAvatarProps) => {
-  const knownAvatar = AVATARS.find((candidate) => candidate === props.avatar)
-  const ring = isAvatarRing(props.avatarRing) ? props.avatarRing : 'none'
+export const UserAvatar = ({ avatar, avatarRing, size, className, name }: UserAvatarProps) => {
+  const knownAvatar = AVATARS.find((candidate) => candidate === avatar)
+  const ring = isAvatarRing(avatarRing) ? avatarRing : 'none'
 
   return (
-    <Avatar
-      size={props.size ?? 'md'}
-      className={cn(styles.avatar, props.className)}
+    <Avatar.Root
+      size={size ?? 'md'}
+      className={cn(styles.avatar, className)}
       data-avatar-ring={ring}
     >
-      {knownAvatar && <AvatarImage src={getAvatarUrl(knownAvatar)} alt="" aria-hidden="true" />}
-      <AvatarFallback role="img" aria-label={props.name}>
-        {getInitial(props.name)}
-      </AvatarFallback>
+      {knownAvatar && <Avatar.Image src={getAvatarUrl(knownAvatar)} alt="" aria-hidden="true" />}
+      <Avatar.Fallback role="img" aria-label={name}>
+        {getInitial(name)}
+      </Avatar.Fallback>
       {ring !== 'none' && (
         <span className={styles.effect} aria-hidden="true">
           {ring === 'outline' && (
@@ -65,6 +65,6 @@ export const UserAvatar = (props: UserAvatarProps) => {
           )}
         </span>
       )}
-    </Avatar>
+    </Avatar.Root>
   )
 }

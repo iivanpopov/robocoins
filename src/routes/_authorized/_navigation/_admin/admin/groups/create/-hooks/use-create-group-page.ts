@@ -9,9 +9,9 @@ import type { GroupCreateRequest, GroupResponse } from '#/api/types'
 import { useAppForm } from '#/lib/form'
 
 import { useTeacherOptions } from '../../-hooks'
+import type { GroupErrorKey } from '../../-lib'
+import { getGroupErrorKey, invalidateGroupCaches } from '../../-lib'
 import { CreateGroupStateSchema } from '../../-schemas'
-import type { GroupErrorKey } from '../../-types'
-import { getGroupErrorKey, invalidateGroupCaches } from '../../-utils'
 
 export const useCreateGroupPage = () => {
   const [createdGroup, setCreatedGroup] = useState<GroupResponse | null>(null)

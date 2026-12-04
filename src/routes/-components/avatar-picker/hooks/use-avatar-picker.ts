@@ -5,7 +5,7 @@ import { AVATARS, type Avatar } from '#/routes/-constants'
 export interface UseAvatarPickerOptions {
   value: Avatar
   onChange: (avatar: Avatar) => void
-  disabled?: boolean
+  isDisabled?: boolean
 }
 
 export const useAvatarPicker = (options: UseAvatarPickerOptions) => {
@@ -18,7 +18,7 @@ export const useAvatarPicker = (options: UseAvatarPickerOptions) => {
   }))
 
   const handleSelect = (avatar: Avatar) => {
-    if (options.disabled || avatar === options.value) return
+    if (options.isDisabled || avatar === options.value) return
     options.onChange(avatar)
   }
 

@@ -1,6 +1,6 @@
 import { useTranslate } from '@kanjou/react'
 
-import { Navbar, NavbarItem } from '#/components/ui'
+import { Navbar } from '#/components/ui'
 
 import { useAppNavbar } from './hooks'
 
@@ -12,9 +12,9 @@ export const AppNavbar = () => {
   const navbar = useAppNavbar()
 
   return (
-    <Navbar aria-label={t('navbar.label')} className={styles.navbar}>
+    <Navbar.Root aria-label={t('navbar.label')} className={styles.navbar}>
       {navbar.items.map((item) => (
-        <NavbarItem
+        <Navbar.Item
           key={item.to}
           active={navbar.activePath === item.to}
           onClick={() => navbar.handleNavigate(item.to)}
@@ -22,8 +22,8 @@ export const AppNavbar = () => {
         >
           <div aria-hidden="true" className={item.icon} />
           <span>{t(item.label)}</span>
-        </NavbarItem>
+        </Navbar.Item>
       ))}
-    </Navbar>
+    </Navbar.Root>
   )
 }

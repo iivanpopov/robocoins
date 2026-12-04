@@ -1,25 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-  Button,
-  Checkbox,
-  Field,
-  FieldDescription,
-  FieldLabel,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, Button, Checkbox, Field, Loader } from '#/components/ui'
 import { InlineError, PageLayout } from '#/routes/-components'
-import { validateGoogleSettingsSearch } from '#/routes/-utils'
+import { validateGoogleSettingsSearch } from '#/routes/-lib'
 
 import { GoogleAccountSettings, MaskedReadOnlyField } from './-components'
 import { useSettingsPage } from './-hooks'
@@ -81,43 +65,43 @@ const SettingsPage = () => {
             onCheckedChange={functions.handleAnimationsChange}
             aria-describedby="settings-animations-description"
           />
-          <FieldLabel htmlFor="settings-animations" className={styles['checkbox-label']}>
+          <Field.Label htmlFor="settings-animations" className={styles['checkbox-label']}>
             {t('settings.animations.disable')}
-          </FieldLabel>
+          </Field.Label>
         </Field>
         {state.isSystemReducedMotion && (
-          <FieldDescription id="settings-animations-description">
+          <Field.Description id="settings-animations-description">
             {t('settings.animations.system')}
-          </FieldDescription>
+          </Field.Description>
         )}
       </section>
 
       <section className={styles.section}>
         <h2 className={styles['section-title']}>{t('settings.section.session')}</h2>
-        <AlertDialog
+        <AlertDialog.Root
           open={state.isLogoutDialogOpen}
           onOpenChange={functions.handleLogoutDialogOpenChange}
         >
-          <AlertDialogTrigger
+          <AlertDialog.Trigger
             render={<Button data-variant="danger" />}
             disabled={mutations.logout.isPending}
           >
             <span aria-hidden="true" className="i-ph:sign-out-bold" />
             {t('settings.logout')}
-          </AlertDialogTrigger>
-          <AlertDialogContent size="sm">
-            <AlertDialogHeader>
-              <AlertDialogTitle>{t('settings.logout.confirm.title')}</AlertDialogTitle>
-              <AlertDialogDescription>
+          </AlertDialog.Trigger>
+          <AlertDialog.Content size="sm">
+            <AlertDialog.Header>
+              <AlertDialog.Title>{t('settings.logout.confirm.title')}</AlertDialog.Title>
+              <AlertDialog.Description>
                 {t('settings.logout.confirm.description')}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
+              </AlertDialog.Description>
+            </AlertDialog.Header>
             {mutations.logout.isError && <InlineError>{t('settings.logout.error')}</InlineError>}
-            <AlertDialogFooter>
-              <AlertDialogCancel disabled={mutations.logout.isPending}>
+            <AlertDialog.Footer>
+              <AlertDialog.Cancel disabled={mutations.logout.isPending}>
                 {t('action.cancel')}
-              </AlertDialogCancel>
-              <AlertDialogAction
+              </AlertDialog.Cancel>
+              <AlertDialog.Action
                 data-variant="danger"
                 onClick={functions.handleLogout}
                 disabled={mutations.logout.isPending}
@@ -125,10 +109,10 @@ const SettingsPage = () => {
               >
                 {mutations.logout.isPending && <Loader />}
                 {t('settings.logout')}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+              </AlertDialog.Action>
+            </AlertDialog.Footer>
+          </AlertDialog.Content>
+        </AlertDialog.Root>
       </section>
     </PageLayout.Root>
   )

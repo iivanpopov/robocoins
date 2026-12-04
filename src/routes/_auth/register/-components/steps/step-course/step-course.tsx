@@ -1,9 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 
-import { Button, Drawer, DrawerContent, Loader, Typography } from '#/components/ui'
+import { Button, Drawer, Loader, Typography } from '#/components/ui'
 import { LearningCard } from '#/routes/-components'
 import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-utils'
+import { parseGroupSchedule } from '#/routes/-lib'
 import { AuthLayout } from '#/routes/_auth/-components'
 
 import { RegisterStepHeader } from '../../register-step-header'
@@ -78,7 +78,7 @@ export const StepCourse = () => {
           {queries.courses.isSuccess && state.hasSelectionError && (
             <AuthLayout.Error>
               <span aria-hidden="true" className="i-ph:warning-circle-bold" />
-              {state.courses.length > 0 && t('error.course-required')}
+              {state.courses.length && t('error.course-required')}
               {!state.courses.length && t('error.course-unavailable')}
             </AuthLayout.Error>
           )}
@@ -95,15 +95,15 @@ export const StepCourse = () => {
           {t('action.next.title')}
         </Button>
       </AuthLayout.Bottom>
-      <Drawer
+      <Drawer.Root
         open={state.isDrawerOpen}
         onOpenChange={functions.handleDrawerOpenChange}
         showSwipeHandle
       >
-        <DrawerContent>
+        <Drawer.Content>
           <StepGroup />
-        </DrawerContent>
-      </Drawer>
+        </Drawer.Content>
+      </Drawer.Root>
     </AuthLayout.Root>
   )
 }

@@ -4,31 +4,14 @@ import * as v from 'valibot'
 
 import { getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions } from '#/api/hooks/useGetStudentLongestStreakStudentStudentIdLongestStreakGet'
 import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  IconButton,
-  Input,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { PageLayout } from '#/routes/-components/page-layout'
-import { cn } from '#/utils/cn'
 
 import { ApiErrorNotice } from '../../../../-components'
 import { useStudentStreakPage } from './-hooks'
+import { isMissingStreakResponse } from './-lib'
 import { StudentIdParamsSchema } from './-schemas'
-import { isMissingStreakResponse } from './-utils'
 
 import styles from './index.module.css'
 
@@ -48,21 +31,21 @@ export const Route = createFileRoute(
       return result.output
     },
   },
-  loader: async ({ context, params }) => {
+  loader: async (props) => {
     await Promise.all([
-      context.queryClient
+      props.context.queryClient
         .query({
           ...getStudentStreakStudentStudentIdStreakGetQueryOptions({
-            path: { student_id: params.studentId },
+            path: { student_id: props.params.studentId },
           }),
           retry: false,
         })
         .catch((error: unknown) => {
           if (!isMissingStreakResponse(error)) throw error
         }),
-      context.queryClient.query({
+      props.context.queryClient.query({
         ...getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions({
-          path: { student_id: params.studentId },
+          path: { student_id: props.params.studentId },
         }),
         retry: false,
       }),
@@ -232,7 +215,7 @@ const StudentStreakPage = () => {
 
             <form className={styles.form} noValidate onSubmit={functions.handleUpdateSubmit}>
               <Field>
-                <FieldLabel htmlFor="streak-days">{t('admin.streak.update.label')}</FieldLabel>
+                <Field.Label htmlFor="streak-days">{t('admin.streak.update.label')}</Field.Label>
                 <Input
                   id="streak-days"
                   name="days"
@@ -245,14 +228,14 @@ const StudentStreakPage = () => {
                   onChange={(event) => features.daysField.handleChange(event.target.value)}
                   onBlur={features.daysField.handleBlur}
                 />
-                <FieldDescription id="streak-days-description">
+                <Field.Description id="streak-days-description">
                   {state.isActive && t('admin.streak.validation.days')}
                   {!state.isActive && t('admin.streak.update.unavailable')}
-                </FieldDescription>
+                </Field.Description>
                 {!!features.daysField.error && (
-                  <FieldError id="streak-days-error">
+                  <Field.Error id="streak-days-error">
                     {t('admin.streak.validation.days')}
-                  </FieldError>
+                  </Field.Error>
                 )}
               </Field>
 
@@ -269,26 +252,26 @@ const StudentStreakPage = () => {
         </>
       )}
 
-      <AlertDialog open={state.isEndOpen} onOpenChange={functions.handleEndOpenChange}>
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('admin.streak.end.confirm.title')}</AlertDialogTitle>
-            <AlertDialogDescription>
+      <AlertDialog.Root open={state.isEndOpen} onOpenChange={functions.handleEndOpenChange}>
+        <AlertDialog.Content size="sm">
+          <AlertDialog.Header>
+            <AlertDialog.Title>{t('admin.streak.end.confirm.title')}</AlertDialog.Title>
+            <AlertDialog.Description>
               {t('admin.streak.end.confirm.description')}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-            <AlertDialogAction
+            </AlertDialog.Description>
+          </AlertDialog.Header>
+          <AlertDialog.Footer>
+            <AlertDialog.Cancel>{t('action.cancel')}</AlertDialog.Cancel>
+            <AlertDialog.Action
               data-variant="danger"
               onClick={functions.handleConfirmEnd}
               disabled={!state.isActive || state.isBusy}
             >
               {t('action.finish.title')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+            </AlertDialog.Action>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog.Root>
     </PageLayout.Root>
   )
 }

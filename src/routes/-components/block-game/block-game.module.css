@@ -1,0 +1,128 @@
+.game {
+  --block-outline-width: 3px;
+  --board-frame: 6px;
+  --cell-size: max(
+    0px,
+    min(
+      3.5rem,
+      (100cqw - var(--board-frame)) / 6,
+      (100cqh - 1lh - 2 * var(--spacing-md) - var(--board-frame)) / 9
+    )
+  );
+
+  display: grid;
+  gap: var(--spacing-md);
+  justify-items: center;
+  inline-size: 100cqw;
+}
+
+.board {
+  overflow: hidden;
+  background: var(--background);
+  border: var(--border);
+  border-radius: var(--control-radius);
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template: repeat(6, var(--cell-size)) / repeat(6, var(--cell-size));
+  touch-action: none;
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  inset-block-start: calc(var(--particle-y) * var(--cell-size));
+  inset-inline-start: calc(var(--particle-x) * var(--cell-size));
+  inline-size: calc(var(--particle-size) * var(--cell-size));
+  block-size: calc(var(--particle-size) * var(--cell-size));
+  background: var(--info);
+  translate: -50% -50%;
+  animation: fragment-burst 280ms cubic-bezier(0.15, 0.65, 0.35, 1) both;
+
+  &[data-spark] {
+    background: var(--brand);
+  }
+}
+
+@keyframes fragment-burst {
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(
+        calc(var(--particle-dx) * var(--cell-size)),
+        calc(var(--particle-dy) * var(--cell-size))
+      )
+      rotate(var(--particle-spin)) scale(0.55);
+  }
+}
+
+.tray {
+  display: grid;
+  place-items: center;
+  block-size: calc(3 * var(--cell-size));
+}
+
+.preview,
+.piece {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.preview {
+  position: absolute;
+  fill: var(--muted);
+}
+
+.board-outline {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: var(--block-outline-width);
+  stroke-linecap: square;
+
+  & > path {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.piece {
+  touch-action: none;
+  user-select: none;
+  filter: drop-shadow(2px 2px var(--foreground));
+  fill: var(--brand);
+  stroke: var(--foreground);
+  stroke-width: var(--block-outline-width);
+  stroke-linejoin: round;
+
+  & > polygon {
+    vector-effect: non-scaling-stroke;
+  }
+
+  &[data-dragging] {
+    position: fixed;
+    inset: 0 auto auto 0;
+  }
+
+  &[data-clearing] {
+    visibility: hidden;
+  }
+
+  &:not([data-dragging]) > polygon {
+    pointer-events: visiblepainted;
+  }
+}

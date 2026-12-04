@@ -1,10 +1,10 @@
 import { useTranslate } from '@kanjou/react'
 
-import { StudentProfileResponse } from '#/api/types'
-import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, IconButton } from '#/components/ui'
+import type { StudentProfileResponse } from '#/api/types'
+import { Drawer, IconButton } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import { Avatar as AvatarName } from '#/routes/-constants'
-import { cn } from '#/utils/cn'
+import type { Avatar as AvatarName } from '#/routes/-constants'
 
 import { BalanceChange, RecentTransactions } from './components'
 import { useStudentDrawer } from './hooks'
@@ -12,7 +12,7 @@ import { useStudentDrawer } from './hooks'
 import styles from './student-drawer.module.css'
 
 export interface StudentDrawerProps {
-  open: boolean
+  isOpen: boolean
   groupId: number
   student: (StudentProfileResponse & { avatar: AvatarName }) | null
   onOpenChange: (open: boolean) => void
@@ -25,17 +25,17 @@ export const StudentDrawer = (props: StudentDrawerProps) => {
   const t = useTranslate()
 
   return (
-    <Drawer
-      open={props.open}
+    <Drawer.Root
+      open={props.isOpen}
       onOpenChange={studentDrawer.handleOpenChange}
       onOpenChangeComplete={props.onOpenChangeComplete}
       showSwipeHandle
     >
-      <DrawerContent>
+      <Drawer.Content>
         {props.student && (
           <div className={styles.layout}>
-            <DrawerHeader>
-              <DrawerTitle className={styles['title-row']}>
+            <Drawer.Header>
+              <Drawer.Title className={styles['title-row']}>
                 <button
                   type="button"
                   className={styles['student-wrap']}
@@ -72,13 +72,13 @@ export const StudentDrawer = (props: StudentDrawerProps) => {
                 >
                   <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
                 </IconButton>
-              </DrawerTitle>
-            </DrawerHeader>
+              </Drawer.Title>
+            </Drawer.Header>
             <BalanceChange
-              key={`${studentDrawer.groupId}:${props.student.id}:${props.open}`}
+              key={`${studentDrawer.groupId}:${props.student.id}:${props.isOpen}`}
               studentId={props.student.id}
               groupId={studentDrawer.groupId}
-              enabled={props.open}
+              isEnabled={props.isOpen}
               onSuccess={studentDrawer.handleClose}
             >
               <RecentTransactions
@@ -86,13 +86,13 @@ export const StudentDrawer = (props: StudentDrawerProps) => {
                 studentId={props.student.id}
                 studentName={props.student.name}
                 groupId={studentDrawer.groupId}
-                enabled={props.open}
+                isEnabled={props.isOpen}
                 onViewAll={studentDrawer.handleViewHistory}
               />
             </BalanceChange>
           </div>
         )}
-      </DrawerContent>
-    </Drawer>
+      </Drawer.Content>
+    </Drawer.Root>
   )
 }

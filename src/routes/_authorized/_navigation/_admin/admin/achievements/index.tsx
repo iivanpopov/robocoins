@@ -17,7 +17,7 @@ const AdminAchievementsPage = () => {
 
   return (
     <PageLayout.Root className={styles.page}>
-      <PageLayout.Header centered>
+      <PageLayout.Header position="center">
         <PageLayout.Heading>
           <PageLayout.Title>{t('admin.achievements.title')}</PageLayout.Title>
         </PageLayout.Heading>

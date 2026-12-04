@@ -1,10 +1,10 @@
 import { useTranslate } from '@kanjou/react'
-import { AnimationEvent, useEffect, useRef } from 'react'
+import { type AnimationEvent, useEffect, useRef } from 'react'
 
-import { BalanceTransactionResponse } from '#/api/types'
-import { formatSignedAmount } from '#/routes/-utils'
-import { isTransactionCancellable } from '#/routes/_authorized/-utils'
-import { cn } from '#/utils/cn'
+import type { BalanceTransactionResponse } from '#/api/types'
+import { cn } from '#/lib/cn'
+import { formatSignedAmount } from '#/routes/-lib'
+import { isTransactionCancellable } from '#/routes/_authorized/-lib'
 
 import { useTransactionSwipe, useTransactionTime } from '../hooks'
 
@@ -12,34 +12,40 @@ import styles from './transaction-item.module.css'
 
 interface TransactionItemProps {
   transaction: BalanceTransactionResponse
-  enabled: boolean
+  isEnabled: boolean
   isExiting: boolean
   onCancel: (transactionId: number) => void
   onExitComplete: (transactionId: number) => void
 }
 
-export const TransactionItem = (props: TransactionItemProps) => {
+export const TransactionItem = ({
+  transaction,
+  isEnabled,
+  onCancel,
+  isExiting,
+  onExitComplete,
+}: TransactionItemProps) => {
   const t = useTranslate()
 
   const elementReference = useRef<HTMLDivElement>(null)
   const triggerReference = useRef<HTMLButtonElement>(null)
   const backReference = useRef<HTMLButtonElement>(null)
   const pendingFocus = useRef<'trigger' | 'confirmation' | null>(null)
-  const transactionTime = useTransactionTime(props.transaction.created_at)
+  const transactionTime = useTransactionTime(transaction.created_at)
 
-  const isCancellable = isTransactionCancellable(props.transaction, true)
+  const isCancellable = isTransactionCancellable(transaction, true)
 
   const swipe = useTransactionSwipe(
     {
-      enabled: props.enabled && isCancellable,
+      isEnabled: isEnabled && isCancellable,
     },
     elementReference,
   )
 
-  const isLocked = !props.transaction.cancelled_at && !isCancellable
-  const isPlus = props.transaction.operation === 'deposit'
+  const isLocked = !transaction.cancelled_at && !isCancellable
+  const isPlus = transaction.operation === 'deposit'
   const amountTone = isPlus ? 'positive' : 'negative'
-  const cancelLabel = t('award.cancel.confirm.trigger', { amount: props.transaction.amount })
+  const cancelLabel = t('award.cancel.confirm.trigger', { amount: transaction.amount })
   const confirmSurfaceTransform = swipe.isConfirming
     ? 'translateX(0)'
     : `translateX(calc(100% - ${swipe.offset}px))`
@@ -55,16 +61,16 @@ export const TransactionItem = (props: TransactionItemProps) => {
   }
 
   const handleConfirmCancel = () => {
-    if (!props.enabled || !isCancellable || !swipe.isConfirming) return
+    if (!isEnabled || !isCancellable || !swipe.isConfirming) return
 
     swipe.handleCloseConfirmation()
-    props.onCancel(props.transaction.id)
+    onCancel(transaction.id)
   }
 
   const handleAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
-    if (event.target !== event.currentTarget || !props.isExiting) return
+    if (event.target !== event.currentTarget || !isExiting) return
 
-    props.onExitComplete(props.transaction.id)
+    onExitComplete(transaction.id)
   }
 
   useEffect(() => {
@@ -83,7 +89,7 @@ export const TransactionItem = (props: TransactionItemProps) => {
       className={styles.root}
       data-ready={swipe.isReady || undefined}
       data-confirming={swipe.isConfirming || undefined}
-      data-exiting={props.isExiting || undefined}
+      data-exiting={isExiting || undefined}
       data-base-ui-swipe-ignore="x"
       onAnimationEnd={handleAnimationEnd}
     >
@@ -109,7 +115,7 @@ export const TransactionItem = (props: TransactionItemProps) => {
             <button
               type="button"
               className={styles.action}
-              disabled={!props.enabled || !isCancellable}
+              disabled={!isEnabled || !isCancellable}
               onClick={handleConfirmCancel}
               data-confirm-action=""
             >
@@ -121,21 +127,19 @@ export const TransactionItem = (props: TransactionItemProps) => {
       <div
         className={styles.item}
         data-dragging={swipe.isDragging || undefined}
-        inert={swipe.isDragging || swipe.isConfirming || props.isExiting}
+        inert={swipe.isDragging || swipe.isConfirming || isExiting}
       >
         <span className={styles.amount} data-tone={amountTone}>
-          {isPlus && formatSignedAmount(props.transaction.amount)}
-          {!isPlus && formatSignedAmount(-props.transaction.amount)}
+          {isPlus && formatSignedAmount(transaction.amount)}
+          {!isPlus && formatSignedAmount(-transaction.amount)}
         </span>
         <div className={styles.details}>
           <span className={styles.reason}>
-            {(props.transaction.reason ?? [])
-              .map((reason) => t.unsafe(`reason.${reason}`))
-              .join(', ')}
+            {(transaction.reason ?? []).map((reason) => t.unsafe(`reason.${reason}`)).join(', ')}
           </span>
           <time
-            dateTime={props.transaction.created_at}
-            title={t('history.date', { date: new Date(props.transaction.created_at) })}
+            dateTime={transaction.created_at}
+            title={t('history.date', { date: new Date(transaction.created_at) })}
             className={styles.time}
           >
             {transactionTime.label}
@@ -153,7 +157,7 @@ export const TransactionItem = (props: TransactionItemProps) => {
             type="button"
             className={styles.trigger}
             ref={triggerReference}
-            disabled={!props.enabled}
+            disabled={!isEnabled}
             onClick={handleOpenConfirmation}
             aria-label={cancelLabel}
             data-confirm-action=""

@@ -1,7 +1,7 @@
 import type { Avatar, AvailableAvatarRing, AvatarRing } from '#/routes/-constants'
 
 import { UserAvatar } from '../user-avatar'
-import { VisualPickerGrid, VisualPickerTile } from '../visual-picker'
+import { VisualPicker } from '../visual-picker'
 import { useEffectPicker } from './hooks'
 
 export interface EffectPickerProps {
@@ -10,22 +10,22 @@ export interface EffectPickerProps {
   value: AvatarRing
   persistedValue: AvatarRing
   onChange: (ring: AvailableAvatarRing) => void
-  disabled?: boolean
+  isDisabled?: boolean
 }
 
 export const EffectPicker = (props: EffectPickerProps) => {
   const picker = useEffectPicker(props)
 
   return (
-    <VisualPickerGrid label={picker.state.label} layout="effect">
+    <VisualPicker.Grid label={picker.state.label} layout="effect">
       {picker.state.items.map((item) => (
-        <VisualPickerTile
+        <VisualPicker.Tile
           key={item.id}
           label={item.label}
           layout="effect"
           isSelected={item.isSelected}
           isLocked={item.isLocked}
-          disabled={props.disabled}
+          isDisabled={props.isDisabled}
           onClick={() => picker.functions.handleSelect(item.id)}
           status={
             item.statusLabel && (
@@ -37,8 +37,8 @@ export const EffectPicker = (props: EffectPickerProps) => {
           }
         >
           <UserAvatar name={props.name} avatar={props.avatar} avatarRing={item.id} size="lg" />
-        </VisualPickerTile>
+        </VisualPicker.Tile>
       ))}
-    </VisualPickerGrid>
+    </VisualPicker.Grid>
   )
 }

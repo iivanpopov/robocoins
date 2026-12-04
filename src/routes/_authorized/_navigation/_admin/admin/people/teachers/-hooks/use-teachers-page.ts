@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
 
 import type { TeacherRowData } from '../-components'
-import { getRequestErrorStatus } from '../-utils'
+import { getRequestErrorStatus } from '../-lib'
 
 export const useTeachersPage = () => {
   const navigate = useNavigate()

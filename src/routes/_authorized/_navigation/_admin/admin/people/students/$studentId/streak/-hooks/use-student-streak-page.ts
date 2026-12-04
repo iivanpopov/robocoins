@@ -17,10 +17,10 @@ import { useUpdateStudentStreakStudentStudentIdStreakPatch } from '#/api/hooks/u
 import type { StreakResponse } from '#/api/types'
 import { useField } from '#/hooks/use-field'
 
+import type { StreakActionResult } from '../-lib'
+import { getStreakErrorKey, isMissingStreakResponse, parseStreakDays } from '../-lib'
 import { StreakDaysFormSchema } from '../-schemas'
-import type { StreakActionResult } from '../-types'
-import { getStreakErrorKey, isMissingStreakResponse, parseStreakDays } from '../-utils'
-import { getApiErrorKind } from '../../../-utils'
+import { getApiErrorKind } from '../../../-lib'
 
 export const useStudentStreakPage = () => {
   const params = useParams({

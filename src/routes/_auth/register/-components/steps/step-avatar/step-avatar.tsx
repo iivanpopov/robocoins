@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import { Button, Carousel, useCarousel } from '#/components/ui'
 import { AVATARS } from '#/routes/-constants'
-import { getAvatarUrl } from '#/routes/-utils'
+import { getAvatarUrl } from '#/routes/-lib'
 import { AuthLayout } from '#/routes/_auth/-components'
 
 import { RegisterStepHeader } from '../../register-step-header'
@@ -14,11 +14,11 @@ interface AvatarOptionsProps {
   label: string
 }
 
-const AvatarOptions = (props: AvatarOptionsProps) => {
+const AvatarOptions = ({ label }: AvatarOptionsProps) => {
   const carousel = useCarousel()
 
   return (
-    <Carousel.Content className={styles.options} role="radiogroup" aria-label={props.label}>
+    <Carousel.Content className={styles.options} role="radiogroup" aria-label={label}>
       {AVATARS.map((avatar, index) => (
         <Carousel.Item className={styles.item} key={avatar}>
           <label
@@ -65,7 +65,7 @@ export const StepAvatar = () => {
               containScroll: false,
               startIndex: stepAvatar.state.initialIndex,
             }}
-            setApi={stepAvatar.functions.setApi}
+            onApiChange={stepAvatar.functions.setApi}
           >
             <AvatarOptions label={t('step.avatar.title')} />
           </Carousel.Root>

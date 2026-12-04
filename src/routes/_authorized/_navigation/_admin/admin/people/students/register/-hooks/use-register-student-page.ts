@@ -13,7 +13,7 @@ import { AVATARS, UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import { RegisterStudentFormSchema, type RegisterStudentFormValues } from '../-schemas'
 import { useCopyAccessCode } from '../../-hooks'
-import { combineCourseGroups, getApiErrorKind, invalidateStudentCaches } from '../../-utils'
+import { combineCourseGroups, getApiErrorKind, invalidateStudentCaches } from '../../-lib'
 
 interface CreatedStudent {
   id: number

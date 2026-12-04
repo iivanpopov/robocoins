@@ -1,17 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, notFound } from '@tanstack/react-router'
-// import { cn } from '#/utils/cn'
 import * as v from 'valibot'
 
-/*
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '#/components/ui'
-*/
 import { IconButton, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { RewardCategoryName } from '../-components'
-// import { RewardActionNotice } from '../-components'
 import { RewardParamsSchema } from '../-schemas'
 import { useRewardDetailPage } from './-hooks'
 
@@ -40,7 +35,7 @@ const RewardDetailContent = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root bottomSpace className={styles.page}>
+    <PageLayout.Root hasBottomSpace className={styles.page}>
       <PageLayout.Header align="end">
         <IconButton
           onClick={functions.handleBack}
@@ -84,127 +79,8 @@ const RewardDetailContent = () => {
               <p className={styles.description}>{state.reward.description}</p>
             </section>
           )}
-
-          {/* No API integration: editing, visibility changes, and deletion only update local state.
-          <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('admin.catalog.details.manage')}</h2>
-            <div className={styles.actions}>
-              <button type="button" className={styles.action} onClick={functions.handleEdit}>
-                <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:pencil-simple-bold" />
-                </span>
-                <span className={styles['action-title']}>{t('admin.catalog.details.edit')}</span>
-                <span aria-hidden="true" className={cn('i-ph:caret-right-bold', styles.caret)} />
-              </button>
-              <button type="button" className={styles.action} onClick={functions.handleOpenHide}>
-                <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:eye-slash-bold" />
-                </span>
-                <span className={styles['action-title']}>{t('admin.catalog.details.hide')}</span>
-              </button>
-              <button type="button" className={styles.action} onClick={functions.handleOpenShow}>
-                <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:eye-bold" />
-                </span>
-                <span className={styles['action-title']}>{t('admin.catalog.details.show')}</span>
-              </button>
-              <button
-                type="button"
-                className={styles.action}
-                data-tone="error"
-                onClick={functions.handleOpenDelete}
-              >
-                <span aria-hidden="true" className={styles['action-icon']}>
-                  <span className="i-ph:trash-bold" />
-                </span>
-                <span className={styles['action-title']}>{t('admin.catalog.details.delete')}</span>
-              </button>
-            </div>
-
-            {state.notice === 'hide' && (
-              <RewardActionNotice
-                title={t('admin.catalog.availability.result-title')}
-                description={t('admin.catalog.details.hide.result.description')}
-                onDismiss={functions.handleDismissNotice}
-              />
-            )}
-            {state.notice === 'show' && (
-              <RewardActionNotice
-                title={t('admin.catalog.availability.result-title')}
-                description={t('admin.catalog.details.show.result.description')}
-                onDismiss={functions.handleDismissNotice}
-              />
-            )}
-            {state.notice === 'delete' && (
-              <RewardActionNotice
-                title={t('admin.catalog.details.delete.result.title')}
-                description={t('admin.catalog.details.delete.result.description')}
-                onDismiss={functions.handleDismissNotice}
-              />
-            )}
-          </section>
-          */}
         </>
       )}
-
-      {/* No API integration: these confirmations only update local state.
-      <AlertDialog open={state.isHideOpen} onOpenChange={functions.handleHideOpenChange}>
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('admin.catalog.details.hide.confirm.title')}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {t('admin.catalog.details.hide.confirm.description', {
-                name: state.reward?.name ?? '',
-              })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={functions.handleConfirmHide}>
-              {t('admin.catalog.details.hide.confirm.action')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-
-      <AlertDialog open={state.isShowOpen} onOpenChange={functions.handleShowOpenChange}>
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('admin.catalog.details.show.confirm.title')}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {t('admin.catalog.details.show.confirm.description', {
-                name: state.reward?.name ?? '',
-              })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={functions.handleConfirmShow}>
-              {t('action.show')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-
-      <AlertDialog open={state.isDeleteOpen} onOpenChange={functions.handleDeleteOpenChange}>
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('admin.catalog.details.delete.confirm.title')}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {t('admin.catalog.details.delete.confirm.description', {
-                name: state.reward?.name ?? '',
-              })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-            <AlertDialogAction data-variant="danger" onClick={functions.handleConfirmDelete}>
-              {t('action.delete')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-      */}
     </PageLayout.Root>
   )
 }

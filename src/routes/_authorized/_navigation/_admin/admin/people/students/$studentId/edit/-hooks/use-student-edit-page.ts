@@ -12,8 +12,8 @@ import {
 import { useField } from '#/hooks/use-field'
 import { AVATARS, type Avatar } from '#/routes/-constants'
 
+import { getRequestErrorStatus, invalidateStudentProfileCaches } from '../../-lib'
 import { EditStudentAvatarStateSchema, EditStudentNicknameStateSchema } from '../../-schemas'
-import { getRequestErrorStatus, invalidateStudentProfileCaches } from '../../-utils'
 
 export const useStudentEditPage = () => {
   const navigate = useNavigate()

@@ -1,6 +1,6 @@
 import { useNavigate, useSearch } from '@tanstack/react-router'
 
-import { CourseCategoryKey } from '#/api/types'
+import type { CourseCategoryKey } from '#/api/types'
 
 import { useRegisterDraft } from '../-components/register-provider'
 import { RegisterStep } from '../-constants'

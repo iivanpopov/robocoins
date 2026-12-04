@@ -7,7 +7,7 @@ import { useField } from '#/hooks/use-field'
 
 import { DeleteGroupConfirmationSchema } from '../-schemas'
 import { useGroupRecord } from '../../-hooks'
-import { getGroupErrorStatus } from '../../../-utils'
+import { getGroupErrorStatus } from '../../../-lib'
 
 export const useGroupDeletePage = () => {
   const params = useParams({
@@ -55,7 +55,7 @@ export const useGroupDeletePage = () => {
     state: {
       groupId,
       group: groupData.group,
-      isDialogOpen: dialog.opened,
+      isDialogOpen: dialog.isOpen,
       isDeletedLocally,
       error,
       isNotFound,

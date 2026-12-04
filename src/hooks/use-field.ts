@@ -11,8 +11,8 @@ export interface UseFieldOptions<Value> {
 export interface FieldApi<Value> {
   readonly value: Value
   readonly error: string | undefined
-  readonly dirty: boolean
-  readonly touched: boolean
+  readonly isDirty: boolean
+  readonly isTouched: boolean
   readonly isSubmitting: boolean
   handleChange: (value: Value) => void
   handleBlur: () => void
@@ -28,7 +28,7 @@ interface FieldState<Value> {
   value: Value
   initialValue: Value
   error: string | undefined
-  touched: boolean
+  isTouched: boolean
   isSubmitting: boolean
 }
 
@@ -40,7 +40,7 @@ export const useField = <Value>(
     value: initialValue,
     initialValue,
     error: undefined,
-    touched: false,
+    isTouched: false,
     isSubmitting: false,
   })
   const stateRef = useRef(state)
@@ -72,7 +72,8 @@ export const useField = <Value>(
   const handleBlur = () => {
     const current = stateRef.current
     const error = validateOn === 'blur' ? validate(current.value) : current.error
-    if (!current.touched || current.error !== error) update({ ...current, touched: true, error })
+    if (!current.isTouched || current.error !== error)
+      update({ ...current, isTouched: true, error })
   }
 
   const handleSubmit = async () => {
@@ -81,11 +82,11 @@ export const useField = <Value>(
 
     const error = validate(current.value)
     if (error !== undefined) {
-      update({ ...current, touched: true, error })
+      update({ ...current, isTouched: true, error })
       return
     }
 
-    update({ ...current, touched: true, error: undefined, isSubmitting: true })
+    update({ ...current, isTouched: true, error: undefined, isSubmitting: true })
     try {
       await options?.onSubmit?.(current.value)
     } finally {
@@ -104,11 +105,11 @@ export const useField = <Value>(
         Object.is(current.value, value) &&
         Object.is(current.initialValue, value) &&
         current.error === undefined &&
-        !current.touched
+        !current.isTouched
       )
         return
 
-      update({ ...current, value, initialValue: value, error: undefined, touched: false })
+      update({ ...current, value, initialValue: value, error: undefined, isTouched: false })
     },
     [update],
   )
@@ -116,8 +117,8 @@ export const useField = <Value>(
   return {
     value: state.value,
     error: state.error,
-    dirty: !Object.is(state.value, state.initialValue),
-    touched: state.touched,
+    isDirty: !Object.is(state.value, state.initialValue),
+    isTouched: state.isTouched,
     isSubmitting: state.isSubmitting,
     handleChange,
     handleBlur,

@@ -29,8 +29,8 @@ import {
   type Avatar,
   type AvatarRing,
 } from '#/routes/-constants'
+import { isAvatarRing, isAvatarRingAvailable, parseGroupSchedule } from '#/routes/-lib'
 import { StudentNicknameSchema } from '#/routes/-schemas'
-import { isAvatarRing, isAvatarRingAvailable, parseGroupSchedule } from '#/routes/-utils'
 import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
 
 import {
@@ -39,7 +39,7 @@ import {
   type ProfileField,
   type ProfileFieldSaveState,
   type ProfileSaveOutcome,
-} from '../-types'
+} from '../-lib'
 
 const INITIAL_FIELD_SAVE_STATES: Record<ProfileField, ProfileFieldSaveState> = {
   nickname: 'idle',

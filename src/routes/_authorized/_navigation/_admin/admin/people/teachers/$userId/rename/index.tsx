@@ -1,16 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import {
-  Button,
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  IconButton,
-  Input,
-  Loader,
-} from '#/components/ui'
+import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import {
@@ -20,7 +11,7 @@ import {
   TeacherUnavailable,
 } from '../../-components'
 import { useTeacherRenamePage } from '../../-hooks'
-import { parseTeacherIdParams } from '../../-utils'
+import { parseTeacherIdParams } from '../../-lib'
 
 import styles from './index.module.css'
 
@@ -45,7 +36,7 @@ const TeacherRenamePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root bottomSpace>
+    <PageLayout.Root hasBottomSpace>
       <PageLayout.Header>
         <IconButton
           nativeButton={false}
@@ -72,8 +63,8 @@ const TeacherRenamePage = () => {
         />
       )}
       <TeacherUnavailable
-        notFound={state.notFound}
-        notTeacher={state.notTeacher}
+        isNotFound={state.notFound}
+        isNotTeacher={state.notTeacher}
         isMismatch={state.isMismatch}
       />
 
@@ -81,11 +72,11 @@ const TeacherRenamePage = () => {
         <TeacherForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('admin.teachers.rename.submit')}
-          submitDisabled={state.isUnchanged}
+          isSubmitDisabled={state.isUnchanged}
           note={t('admin.teachers.rename.note')}
         >
           <Field>
-            <FieldLabel htmlFor="teacher-rename-name">{t('teachers.name')}</FieldLabel>
+            <Field.Label htmlFor="teacher-rename-name">{t('teachers.name')}</Field.Label>
             <Input
               id="teacher-rename-name"
               name="name"
@@ -98,10 +89,10 @@ const TeacherRenamePage = () => {
               onBlur={features.nameField.handleBlur}
             />
             {!!features.nameField.error && (
-              <FieldError>{t('admin.teachers.rename.name-error')}</FieldError>
+              <Field.Error>{t('admin.teachers.rename.name-error')}</Field.Error>
             )}
             {state.isUnchanged && (
-              <FieldDescription>{t('admin.teachers.rename.same')}</FieldDescription>
+              <Field.Description>{t('admin.teachers.rename.same')}</Field.Description>
             )}
           </Field>
         </TeacherForm>

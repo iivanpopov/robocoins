@@ -1,22 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import {
-  Button,
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  IconButton,
-  Input,
-  Loader,
-} from '#/components/ui'
+import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { AvatarPicker } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 
 import { StudentRequestError } from '../-components'
-import { parseStudentIdParams } from '../-utils'
+import { parseStudentIdParams } from '../-lib'
 import { useStudentEditPage } from './-hooks'
 
 import styles from './index.module.css'
@@ -50,7 +41,7 @@ const StudentEditPage = () => {
       .join(' ') || undefined
 
   return (
-    <PageLayout.Root bottomSpace>
+    <PageLayout.Root hasBottomSpace>
       <PageLayout.Header>
         <IconButton
           nativeButton={false}
@@ -98,9 +89,9 @@ const StudentEditPage = () => {
             <h2 className={styles['section-title']}>{t('field.nickname.label')}</h2>
             <form className={styles.form} onSubmit={functions.handleSubmitNickname} noValidate>
               <Field>
-                <FieldLabel htmlFor="student-edit-nickname">
+                <Field.Label htmlFor="student-edit-nickname">
                   {t('field.student-nickname.placeholder')}
-                </FieldLabel>
+                </Field.Label>
                 <Input
                   id="student-edit-nickname"
                   name="nickname"
@@ -114,14 +105,14 @@ const StudentEditPage = () => {
                   onBlur={features.nicknameField.handleBlur}
                 />
                 {!!features.nicknameField.error && (
-                  <FieldError id="student-edit-nickname-error">
+                  <Field.Error id="student-edit-nickname-error">
                     {t('students.edit.nickname.error')}
-                  </FieldError>
+                  </Field.Error>
                 )}
                 {state.isNicknameUnchanged && (
-                  <FieldDescription id="student-edit-nickname-hint">
+                  <Field.Description id="student-edit-nickname-hint">
                     {t('students.edit.nickname.same')}
-                  </FieldDescription>
+                  </Field.Description>
                 )}
               </Field>
 
@@ -160,7 +151,7 @@ const StudentEditPage = () => {
                 value={features.avatarField.value}
                 onChange={features.avatarField.handleChange}
                 name={state.student?.name ?? ''}
-                disabled={mutations.avatar.isPending}
+                isDisabled={mutations.avatar.isPending}
               />
 
               {mutations.avatar.isError && (

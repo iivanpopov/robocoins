@@ -140,7 +140,7 @@ const CreateGroupPage = () => {
                   error={t('admin.groups.create.course-error')}
                   placeholder={t('admin.groups.create.course-placeholder')}
                   items={courseItems}
-                  disabled={state.isSubmitting}
+                  isDisabled={state.isSubmitting}
                 >
                   {courseItems.map((item) => (
                     <Select.Item key={item.value} value={item.value}>
@@ -158,7 +158,7 @@ const CreateGroupPage = () => {
                   options={state.teacherOptions}
                   selectedIds={field.state.value}
                   onChange={(teacherIds) => field.handleChange(teacherIds)}
-                  disabled={state.isSubmitting}
+                  isDisabled={state.isSubmitting}
                   isPending={state.isTeachersPending}
                   isError={state.isTeachersError}
                   isRetrying={state.isTeachersFetching}

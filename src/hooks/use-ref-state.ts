@@ -6,7 +6,7 @@ export interface StateRef<Value> {
   state?: Value
 }
 
-export const createRefState = <Value>(
+const createRefState = <Value>(
   initialValue: Value | undefined,
   setState: (value: Value) => void,
 ) => {
@@ -36,6 +36,7 @@ export const createRefState = <Value>(
 export const useRefState = <Value>(initialValue?: Value) => {
   const [state, setState] = useState<Value | undefined>(initialValue)
   const [ref] = useState(() => createRefState<Value>(initialValue, setState))
-  ref.state = state // oxlint-disable-line react/immutability
+  // eslint-disable-next-line react/immutability
+  ref.state = state
   return ref
 }
