@@ -21,7 +21,7 @@
   aspect-ratio: 1;
   padding: var(--spacing-md);
   cursor: pointer;
-  background: var(--surface);
+  background: var(--background);
   border: var(--border);
   border-radius: var(--control-radius);
   transform: scale(0.65);

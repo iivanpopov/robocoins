@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 0.5rem;
   padding: var(--spacing-lg) var(--spacing-md);
-  background: var(--surface);
+  background: var(--background);
   border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: 2px 2px 0 var(--foreground);

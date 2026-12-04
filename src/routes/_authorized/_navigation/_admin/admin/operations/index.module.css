@@ -78,7 +78,7 @@
   font-weight: 500;
   line-height: 1.45;
   color: var(--foreground);
-  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
+  background: color-mix(in srgb, var(--brand) 16%, var(--background));
   border-radius: var(--rounded-md);
 }
 

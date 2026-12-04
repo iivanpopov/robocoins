@@ -10,7 +10,7 @@
   white-space: nowrap;
   cursor: pointer;
   outline: none;
-  background: var(--chip-background, var(--surface));
+  background: var(--chip-background, var(--background));
   border: var(--border);
   border-radius: var(--control-radius);
   transition: background-color 0.15s ease;

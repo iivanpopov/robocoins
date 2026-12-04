@@ -1,0 +1,42 @@
+.cell {
+  box-shadow:
+    inset -1px 0 var(--right-divider, transparent),
+    inset 0 -1px var(--bottom-divider, transparent);
+
+  &[data-right-divider] {
+    --right-divider: var(--divider);
+  }
+
+  &[data-bottom-divider] {
+    --bottom-divider: var(--divider);
+  }
+
+  &[data-filled] {
+    background: var(--info);
+  }
+
+  &[data-clearing] {
+    position: relative;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background: var(--brand);
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: line-flash var(--flash-duration) ease-out var(--flash-delay) both;
+      }
+    }
+  }
+}
+
+@keyframes line-flash {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

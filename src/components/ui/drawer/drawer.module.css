@@ -54,7 +54,7 @@
   min-height: 0;
   color: var(--foreground);
   outline: none;
-  background: var(--surface);
+  background: var(--background);
   border: var(--border);
   box-shadow: var(--control-shadow);
   transform: translate3d(var(--translate-x, 0), var(--translate-y, 0), 0);
@@ -78,7 +78,7 @@
     position: absolute;
     pointer-events: none;
     content: '';
-    background: var(--surface);
+    background: var(--background);
   }
 
   &[data-swipe-direction='down'] {

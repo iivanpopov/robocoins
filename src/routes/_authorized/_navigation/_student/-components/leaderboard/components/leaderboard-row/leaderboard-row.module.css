@@ -7,7 +7,7 @@
 }
 
 .current {
-  background: color-mix(in srgb, var(--surface), var(--brand) 18%);
+  background: color-mix(in srgb, var(--background), var(--brand) 18%);
   border-radius: var(--control-radius);
 }
 

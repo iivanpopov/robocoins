@@ -7,7 +7,7 @@
   width: 100%;
   min-width: 0;
   height: var(--control-size);
-  background: var(--surface);
+  background: var(--background);
   border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);

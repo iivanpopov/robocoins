@@ -85,7 +85,7 @@
   align-items: center;
   padding: var(--spacing-xl) var(--spacing-lg);
   text-align: center;
-  background: var(--surface);
+  background: var(--background);
   border-radius: var(--rounded-lg);
 }
 
