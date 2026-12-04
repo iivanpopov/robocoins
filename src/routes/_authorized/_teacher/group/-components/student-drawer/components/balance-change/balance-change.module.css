@@ -1,4 +1,4 @@
-.scroll-area {
+.scrollArea {
   display: flex;
   flex: 0 1 auto;
   flex-direction: column;
@@ -8,11 +8,11 @@
   overscroll-behavior: contain;
 }
 
-.scroll-area > * {
+.scrollArea > * {
   flex-shrink: 0;
 }
 
-.direction-toggle {
+.directionToggle {
   display: grid;
   flex-shrink: 0;
   grid-template-columns: 1fr 1fr;
@@ -20,12 +20,12 @@
   width: 100%;
 }
 
-.coin-icon {
+.coinIcon {
   font-size: 1.75rem;
   color: var(--foreground);
 }
 
-.section-label {
+.sectionLabel {
   display: block;
   margin-bottom: var(--spacing-sm);
   font-size: 0.75rem;
@@ -33,7 +33,7 @@
   color: var(--muted-foreground);
 }
 
-.reasons-section {
+.reasonsSection {
   padding-bottom: var(--spacing-xs);
   touch-action: pan-y;
 }
@@ -42,7 +42,7 @@
   padding: var(--spacing-md);
 }
 
-.reasons-list {
+.reasonsList {
   --chip-background: var(--muted);
 
   display: flex;

@@ -15,6 +15,7 @@ import styles from './index.module.css'
 
 const DailyMissionPage = () => {
   const { state, queries, mutations, functions } = useDailyMissionPage()
+
   const t = useTranslate()
 
   return (
@@ -43,7 +44,7 @@ const DailyMissionPage = () => {
               <Button onClick={functions.handleHome}>{t('navigation.home')}</Button>
             </section>
           )}
-          {state.task && !queries.task.isError && !state.isCompleted && (
+          {!!state.task && !queries.task.isError && !state.isCompleted && (
             <form
               className={styles.task}
               onSubmit={functions.handleSubmit}
@@ -52,7 +53,7 @@ const DailyMissionPage = () => {
               <h2 id="mission-question" className={styles.question}>
                 {state.task.question}
               </h2>
-              {state.task.image_url && (
+              {!!state.task.image_url && (
                 <img
                   src={state.task.image_url}
                   alt={t('daily-mission.task.image-alt')}
@@ -103,12 +104,12 @@ const DailyMissionPage = () => {
               )}
               <div className={styles.feedback} aria-live="polite">
                 {state.isAnswerMissing && (
-                  <p role="alert" className={styles['feedback-error']}>
+                  <p role="alert" className={styles.feedbackError}>
                     {state.task.type === 'text' && t('daily-mission.answer.required-text')}
                     {state.task.type !== 'text' && t('daily-mission.answer.required-choice')}
                   </p>
                 )}
-                {mutations.answer.data && !mutations.answer.data.correct && (
+                {!!mutations.answer.data && !mutations.answer.data.correct && (
                   <p>{t('daily-mission.answer.incorrect')}</p>
                 )}
                 {mutations.answer.isError && <p role="alert">{t('daily-mission.answer.error')}</p>}

@@ -42,7 +42,7 @@ const CreateGroupPage = () => {
           <PageLayout.Title>{t('admin.groups.create.title')}</PageLayout.Title>
         </PageLayout.Heading>
       </PageLayout.Header>
-      {state.createdGroup && (
+      {!!state.createdGroup && (
         <GroupResultPanel
           tone="success"
           title={t('admin.groups.create.success-title')}
@@ -87,7 +87,7 @@ const CreateGroupPage = () => {
       )}
 
       {!state.createdGroup && state.isCoursesPending && <Loader grow />}
-      {!state.createdGroup && state.isCoursesError && state.coursesErrorKey && (
+      {!state.createdGroup && state.isCoursesError && !!state.coursesErrorKey && (
         <GroupRequestError
           message={state.coursesErrorKey}
           onRetry={functions.handleRetryCourses}
@@ -117,7 +117,7 @@ const CreateGroupPage = () => {
             submitLabel={t('admin.groups.create.submit')}
             isSubmitting={state.isSubmitting}
           >
-            <Field.Root data-invalid={Boolean(features.form.errors.name) || undefined}>
+            <Field.Root data-invalid={!!features.form.errors.name || undefined}>
               <Field.Label htmlFor="group-create-name">{t('groups.name')}</Field.Label>
               <Input
                 id="group-create-name"
@@ -126,14 +126,14 @@ const CreateGroupPage = () => {
                 disabled={state.isSubmitting}
                 value={features.form.values.name}
                 onChange={(event) => features.form.setValue('name', event.currentTarget.value)}
-                aria-invalid={Boolean(features.form.errors.name)}
+                aria-invalid={!!features.form.errors.name}
               />
-              {features.form.errors.name && (
+              {!!features.form.errors.name && (
                 <Field.Error>{t('admin.groups.create.name-error')}</Field.Error>
               )}
             </Field.Root>
 
-            <Field.Root data-invalid={Boolean(features.form.errors.courseId) || undefined}>
+            <Field.Root data-invalid={!!features.form.errors.courseId || undefined}>
               <Field.Label htmlFor="group-create-course">{t('courses.label')}</Field.Label>
               <Select.Root
                 id="group-create-course"
@@ -153,7 +153,7 @@ const CreateGroupPage = () => {
                   ))}
                 </Select.Content>
               </Select.Root>
-              {features.form.errors.courseId && (
+              {!!features.form.errors.courseId && (
                 <Field.Error>{t('admin.groups.create.course-error')}</Field.Error>
               )}
             </Field.Root>
@@ -168,10 +168,10 @@ const CreateGroupPage = () => {
               isError={state.isTeachersError}
               isRetrying={state.isTeachersFetching}
               onRetry={functions.handleRetryTeachers}
-              isInvalid={Boolean(features.form.errors.teacherIds)}
+              isInvalid={!!features.form.errors.teacherIds}
             />
 
-            {state.errorKey && <GroupRequestError message={state.errorKey} />}
+            {!!state.errorMessage && <GroupRequestError message={state.errorMessage} />}
           </GroupForm>
         )}
     </PageLayout.Root>

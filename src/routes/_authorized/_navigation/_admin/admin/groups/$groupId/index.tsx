@@ -35,18 +35,18 @@ const GroupDetailsPage = () => {
         <PageLayout.Heading>
           <PageLayout.Title>{groupName}</PageLayout.Title>
           <PageLayout.Description>
-            {state.course && state.course.name}
+            {!!state.course && state.course.name}
             {!state.course &&
-              state.group &&
+              !!state.group &&
               t('admin.groups.detail.course-fallback', { id: state.group.course_id })}
             {!state.group && t('admin.groups.detail.description-empty')}
           </PageLayout.Description>
         </PageLayout.Heading>
       </PageLayout.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && state.errorKey && (
+      {state.isError && !!state.errorMessage && (
         <GroupRequestError
-          message={state.errorKey}
+          message={state.errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -63,15 +63,15 @@ const GroupDetailsPage = () => {
         </GroupEmptyState>
       )}
 
-      {state.group && (
+      {!!state.group && (
         <>
           <section className={styles.section}>
-            <div className={styles['section-header']}>
-              <h2 className={styles['section-title']}>{t('admin.groups.teachers.title')}</h2>
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>{t('admin.groups.teachers.title')}</h2>
               <Link
                 to="/admin/groups/$groupId/teachers"
                 params={{ groupId: state.groupId }}
-                className={styles['manage-link']}
+                className={styles.manageLink}
               >
                 <span>{t('admin.groups.teachers.entry')}</span>
                 <span aria-hidden="true" className="i-ph:caret-right-bold" />
@@ -94,12 +94,12 @@ const GroupDetailsPage = () => {
           </section>
 
           <section className={styles.section}>
-            <div className={styles['section-header']}>
-              <h2 className={styles['section-title']}>{t('admin.groups.detail.students')}</h2>
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>{t('admin.groups.detail.students')}</h2>
               <Link
                 to="/admin/groups/$groupId/students"
                 params={{ groupId: state.groupId }}
-                className={styles['manage-link']}
+                className={styles.manageLink}
               >
                 <span>{t('admin.groups.detail.students-manage')}</span>
                 <span aria-hidden="true" className="i-ph:caret-right-bold" />
@@ -121,19 +121,19 @@ const GroupDetailsPage = () => {
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('admin.groups.detail.manage')}</h2>
+            <h2 className={styles.sectionTitle}>{t('admin.groups.detail.manage')}</h2>
             <div className={styles.actions}>
               <Link
                 to="/admin/operations/practice"
                 search={{ groupId: state.groupId }}
                 className={styles.action}
               >
-                <span aria-hidden="true" className={styles['action-icon']} data-icon="practice">
+                <span aria-hidden="true" className={styles.actionIcon} data-icon="practice">
                   <span className="i-ph:check-circle-bold" />
                 </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('group.practice.title')}</span>
-                  <span className={styles['action-description']}>
+                <span className={styles.actionCopy}>
+                  <span className={styles.actionTitle}>{t('group.practice.title')}</span>
+                  <span className={styles.actionDescription}>
                     {t('admin.groups.detail.practice-description')}
                   </span>
                 </span>

@@ -38,15 +38,15 @@ const StudentEditPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
+    <PageLayout.Root className={styles.page}>
       <PageLayout.Header align="end" position="center">
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         {!queries.student.isPending && !queries.student.isError && (
           <PageLayout.Heading>
-            <div className={styles['header-identity']}>
-              <span className={styles['header-name']}>{state.name}</span>
+            <div className={styles.headerIdentity}>
+              <span className={styles.headerName}>{state.name}</span>
               <UserAvatar name={state.name} avatar={state.avatar} avatarRing={state.avatarRing} />
             </div>
           </PageLayout.Heading>
@@ -61,10 +61,10 @@ const StudentEditPage = () => {
       {state.isAvailable && (
         <>
           <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('settings.section.account')}</h2>
+            <h2 className={styles.sectionTitle}>{t('settings.section.account')}</h2>
             <Field>
               <Field.Label htmlFor="student-edit-nickname">{t('field.nickname.label')}</Field.Label>
-              <div className={styles['nickname-row']}>
+              <div className={styles.nicknameRow}>
                 <Input
                   id="student-edit-nickname"
                   value={state.nickname}
@@ -74,7 +74,7 @@ const StudentEditPage = () => {
                   onChange={(event) => functions.handleNicknameChange(event.target.value)}
                 />
                 <IconButton
-                  className={styles['nickname-save']}
+                  className={styles.nicknameSave}
                   onClick={functions.handleSaveNickname}
                   disabled={mutations.nickname.isPending || !state.canSaveNickname}
                   aria-label={t('action.save-nickname')}
@@ -92,7 +92,7 @@ const StudentEditPage = () => {
             </Field>
             <Field>
               <Field.Label htmlFor="student-edit-password">{t('settings.password')}</Field.Label>
-              <div className={styles['password-row']}>
+              <div className={styles.passwordRow}>
                 <InputGroup.Root>
                   <InputGroup.Input
                     id="student-edit-password"
@@ -125,7 +125,7 @@ const StudentEditPage = () => {
                   </InputGroup.Addon>
                 </InputGroup.Root>
                 <IconButton
-                  className={styles['password-regenerate']}
+                  className={styles.passwordRegenerate}
                   onClick={functions.handleOpenPasswordDialog}
                   disabled={mutations.passwordRegeneration.isPending}
                   aria-label={t('student.password.regenerate')}
@@ -151,7 +151,7 @@ const StudentEditPage = () => {
             </Field>
             <Field>
               <Field.Label>{t('field.avatar.label')}</Field.Label>
-              <div className={styles['avatar-field']}>
+              <div className={styles.avatarField}>
                 <UserAvatar
                   name={state.name}
                   avatar={state.avatar}
@@ -200,7 +200,7 @@ const StudentEditPage = () => {
             </AlertDialog.Root>
           </section>
           <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('groups.title')}</h2>
+            <h2 className={styles.sectionTitle}>{t('groups.title')}</h2>
             <StudentGroupAssignment
               studentId={state.studentId}
               studentName={state.name}

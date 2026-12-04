@@ -35,7 +35,7 @@ const RewardDetailContent = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
+    <PageLayout.Root className={styles.page}>
       <PageLayout.Header align="end">
         <IconButton
           onClick={functions.handleBack}
@@ -67,7 +67,7 @@ const RewardDetailContent = () => {
 
       {state.isError && (
         <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t(state.errorKey ?? 'admin.catalog.error.load')}
+          {t(state.errorMessage ?? 'admin.catalog.error.load')}
         </InlineError>
       )}
 
@@ -75,7 +75,7 @@ const RewardDetailContent = () => {
         <>
           {!!state.reward.description?.trim() && (
             <section className={styles.section}>
-              <h2 className={styles['section-title']}>{t('field.description.label')}</h2>
+              <h2 className={styles.sectionTitle}>{t('field.description.label')}</h2>
               <p className={styles.description}>{state.reward.description}</p>
             </section>
           )}

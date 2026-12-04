@@ -18,7 +18,7 @@ const CreateAchievementPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
+    <PageLayout.Root className={styles.page}>
       {!state.createdAchievement && (
         <>
           <PageLayout.Header align="end">
@@ -45,7 +45,7 @@ const CreateAchievementPage = () => {
 
             {mutations.create.isError && (
               <InlineError onRetry={functions.handleRetry} isRetrying={mutations.create.isPending}>
-                {t(state.errorKey ?? 'admin.achievements.create.error')}
+                {t(state.errorMessage ?? 'admin.achievements.create.error')}
               </InlineError>
             )}
 
@@ -57,7 +57,7 @@ const CreateAchievementPage = () => {
         </>
       )}
 
-      {state.createdAchievement && (
+      {!!state.createdAchievement && (
         <section className={styles.success}>
           <AchievementArtwork requiredCoins={state.createdAchievement.required_coins} size="lg" />
           <PageLayout.Heading>
@@ -70,12 +70,12 @@ const CreateAchievementPage = () => {
           </PageLayout.Heading>
 
           <dl className={styles.summary}>
-            <div className={styles['summary-row']}>
+            <div className={styles.summaryRow}>
               <dt>{t('admin.achievements.form.name')}</dt>
               <dd>{state.createdAchievement.name}</dd>
             </div>
             {state.createdAchievement.required_coins !== null && (
-              <div className={styles['summary-row']}>
+              <div className={styles.summaryRow}>
                 <dt>{t('admin.achievements.form.required')}</dt>
                 <dd>
                   {t('achievements.required', {
@@ -84,7 +84,7 @@ const CreateAchievementPage = () => {
                 </dd>
               </div>
             )}
-            <div className={styles['summary-row']}>
+            <div className={styles.summaryRow}>
               <dt>{t('admin.achievements.form.type')}</dt>
               <dd>{t(`admin.achievements.form.type.${state.createdAchievement.type}`)}</dd>
             </div>

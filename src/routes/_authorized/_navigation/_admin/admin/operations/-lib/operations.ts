@@ -19,7 +19,7 @@ export interface StudentOperationResult {
   balance: number | null
   transactionAmount: number | null
   errorKind: ApiErrorKind | null
-  errorKey: string | null
+  errorMessage: string | null
   isRetryable: boolean
   historyCheck: HistoryCheckStatus
   isHistoryAcknowledged: boolean

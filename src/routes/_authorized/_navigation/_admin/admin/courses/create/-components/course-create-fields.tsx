@@ -27,7 +27,7 @@ export const CourseCreateFields = ({ form, isSubmitting }: CourseCreateFieldsPro
           }
         />
       </Field.Root>
-      <Field.Root data-invalid={Boolean(form.errors.name) || undefined}>
+      <Field.Root data-invalid={!!form.errors.name || undefined}>
         <Field.Label htmlFor="course-create-name">{t('courses.name')}</Field.Label>
         <Input
           id="course-create-name"
@@ -36,9 +36,9 @@ export const CourseCreateFields = ({ form, isSubmitting }: CourseCreateFieldsPro
           disabled={isSubmitting}
           value={form.values.name}
           onChange={(event) => form.setValue('name', event.currentTarget.value)}
-          aria-invalid={Boolean(form.errors.name)}
+          aria-invalid={!!form.errors.name}
         />
-        {form.errors.name && <Field.Error>{t('admin.courses.form.name-error')}</Field.Error>}
+        {!!form.errors.name && <Field.Error>{t('admin.courses.form.name-error')}</Field.Error>}
       </Field.Root>
     </>
   )

@@ -18,7 +18,7 @@ export const useStepCategory = () => {
 
   const coursesQuery = useGetCoursesCourseGet()
 
-  const availableCourses = coursesQuery.data?.filter((course) => course.groups?.length) ?? []
+  const availableCourses = coursesQuery.data?.filter((course) => !!course.groups?.length) ?? []
   const categories = [...new Set(availableCourses.map((course) => course.category))].map(
     (category) => ({
       category,

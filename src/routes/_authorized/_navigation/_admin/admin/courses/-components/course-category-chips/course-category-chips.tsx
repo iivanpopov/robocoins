@@ -49,7 +49,7 @@ export const CourseCategoryChips = ({
           onClick={() => onSelect(category)}
         >
           {t('course.category', { category })}
-          {counts && <span className={styles.count}>({counts[category]})</span>}
+          {!!counts && <span className={styles.count}>({counts[category]})</span>}
         </ThemedChip>
       ))}
     </div>

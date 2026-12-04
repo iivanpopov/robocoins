@@ -15,7 +15,7 @@ export const useStudentGroupsPage = () => {
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/',
   })
 
-  const studentId = Number(params.studentId)
+  const studentId = params.studentId
 
   const [addTargetValue, setAddTargetValue] = useState('')
   const [transferSourceValue, setTransferSourceValue] = useState('')

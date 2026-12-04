@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useField } from '#/hooks/use-field'
 
 import { useGroupRecord } from '../../-hooks'
-import type { GroupErrorKey } from '../../../-lib'
-import { getGroupErrorKey, getGroupErrorStatus } from '../../../-lib'
+import type { GroupError } from '../../../-lib'
+import { getGroupError, getGroupErrorStatus } from '../../../-lib'
 import { RenameGroupStateSchema } from '../../../-schemas'
 
 export const useGroupRenamePage = () => {
@@ -52,9 +52,9 @@ export const useGroupRenamePage = () => {
   const isUnchanged = !!groupData.group && name.trim() === groupData.group.name
   const isNotFound = getGroupErrorStatus(groupData.groupQuery.error) === 404
 
-  let errorKey: GroupErrorKey | null = null
+  let errorMessage: GroupError | null = null
   if (!isNotFound && groupData.groupQuery.isError) {
-    errorKey = getGroupErrorKey(groupData.groupQuery.error, 'admin.groups.detail.error')
+    errorMessage = getGroupError(groupData.groupQuery.error, 'admin.groups.detail.error')
   }
 
   return {
@@ -63,10 +63,10 @@ export const useGroupRenamePage = () => {
       group: groupData.group,
       renamedName,
       isUnchanged,
-      errorKey,
+      errorMessage,
       isNotFound,
       isPending: groupData.groupQuery.isPending,
-      isError: !!errorKey,
+      isError: !!errorMessage,
       isFetching: groupData.groupQuery.isFetching,
     },
     queries: { group: groupData.groupQuery },

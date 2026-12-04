@@ -8,18 +8,18 @@
   gap: var(--spacing-md);
 }
 
-.search-row {
+.searchRow {
   display: flex;
   gap: var(--spacing-xs);
   align-items: center;
 }
 
-.search-row > :first-child {
+.searchRow > :first-child {
   flex: 1;
   min-width: 0;
 }
 
-.search-row > [aria-pressed='true'] {
+.searchRow > [aria-pressed='true'] {
   color: var(--foreground);
 }
 
@@ -48,6 +48,6 @@
   text-align: center;
 }
 
-.empty-icon {
+.emptyIcon {
   font-size: 2.5rem;
 }

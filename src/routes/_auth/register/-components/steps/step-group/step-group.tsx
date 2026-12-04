@@ -19,7 +19,7 @@ export const StepGroup = () => {
     <AuthLayout.Form className={styles.form} onSubmit={functions.handleSubmit}>
       <Drawer.Header className={styles.header}>
         <Drawer.Title className={styles.title}>{t('step.group.title')}</Drawer.Title>
-        {state.course && (
+        {!!state.course && (
           <Drawer.Description className={styles.description}>
             {t('step.group.description', { course: state.course.name })}
           </Drawer.Description>
@@ -52,7 +52,7 @@ export const StepGroup = () => {
                 }
               >
                 <LearningCard.Content>
-                  {schedule.weekday && (
+                  {!!schedule.weekday && (
                     <LearningCard.Title>
                       {t(WEEKDAY_TRANSLATION_KEYS[schedule.weekday])}
                     </LearningCard.Title>

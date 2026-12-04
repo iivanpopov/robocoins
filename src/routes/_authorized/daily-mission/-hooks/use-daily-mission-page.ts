@@ -116,20 +116,19 @@ export const useDailyMissionPage = () => {
   const task = taskQuery.data
   const answer =
     selection?.taskId === task?.id && selection?.date === task?.date ? (selection?.value ?? '') : ''
-  const isCompleted = Boolean(task?.completed_at || answerMutation.data?.correct)
+  const isCompleted = !!(task?.completed_at || answerMutation.data?.correct)
   const options = task?.options ?? []
   const isSupported =
     task?.type === 'text' ||
-    ((task?.type === 'multiple_choice' || task?.type === 'true_false') && Boolean(options.length))
-  const isSubmitDisabled = Boolean(
+    ((task?.type === 'multiple_choice' || task?.type === 'true_false') && !!options.length)
+  const isSubmitDisabled =
     !task ||
     !isSupported ||
     isCompleted ||
     taskQuery.isFetching ||
     taskQuery.isError ||
     answerMutation.isPending ||
-    answerMutation.isError,
-  )
+    answerMutation.isError
 
   return {
     state: { task, answer, options, isCompleted, isSupported, isAnswerMissing, isSubmitDisabled },

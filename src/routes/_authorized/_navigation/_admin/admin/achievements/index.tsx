@@ -33,7 +33,7 @@ const AdminAchievementsPage = () => {
 
       {state.isError && (
         <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t(state.errorKey ?? 'admin.achievements.error.load')}
+          {t(state.errorMessage ?? 'admin.achievements.error.load')}
         </InlineError>
       )}
 

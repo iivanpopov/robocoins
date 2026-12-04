@@ -5,7 +5,7 @@ import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
-import { getGroupErrorKey, parseGroupIdParams } from '../../-lib'
+import { getGroupError, parseGroupIdParams } from '../../-lib'
 import { GroupDeleteDialog } from './-components'
 import { useGroupDeletePage } from './-hooks'
 
@@ -32,14 +32,14 @@ const GroupDeletePage = () => {
           <PageLayout.Title>{t('admin.groups.delete.title')}</PageLayout.Title>
           <PageLayout.Description>
             {!state.group && t('admin.groups.delete.description-empty')}
-            {state.group && t('admin.groups.delete.description', { group: state.group.name })}
+            {!!state.group && t('admin.groups.delete.description', { group: state.group.name })}
           </PageLayout.Description>
         </PageLayout.Heading>
       </PageLayout.Header>
       {state.isPending && <Loader grow />}
-      {state.error && (
+      {!!state.error && (
         <GroupRequestError
-          message={getGroupErrorKey(state.error, 'admin.groups.detail.error')}
+          message={getGroupError(state.error, 'admin.groups.detail.error')}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -56,7 +56,7 @@ const GroupDeletePage = () => {
         </GroupEmptyState>
       )}
 
-      {state.group && !state.isDeletedLocally && (
+      {!!state.group && !state.isDeletedLocally && (
         <GroupForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('admin.groups.delete.action')}
@@ -79,7 +79,7 @@ const GroupDeletePage = () => {
               onChange={functions.handleConfirmationChange}
               onBlur={features.confirmationField.handleBlur}
             />
-            {confirmationErrorId && (
+            {!!confirmationErrorId && (
               <Field.Error id={confirmationErrorId}>
                 {t('admin.groups.delete.confirm-error')}
               </Field.Error>
@@ -88,7 +88,7 @@ const GroupDeletePage = () => {
         </GroupForm>
       )}
 
-      {state.group && (
+      {!!state.group && (
         <GroupDeleteDialog
           groupName={state.group.name}
           isOpen={state.isDialogOpen}
@@ -97,7 +97,7 @@ const GroupDeletePage = () => {
         />
       )}
 
-      {state.group && state.isDeletedLocally && (
+      {!!state.group && state.isDeletedLocally && (
         <GroupResultPanel
           tone="local"
           title={t('admin.shared.local-result')}

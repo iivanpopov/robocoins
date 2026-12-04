@@ -1,7 +1,7 @@
 import { useGetAchievementsAchievementsGet } from '#/api/hooks/useGetAchievementsAchievementsGet'
 import { sortAchievementsByThreshold } from '#/routes/_authorized/-lib'
 
-import { getAchievementRequestErrorKey } from '../-lib'
+import { getAchievementRequestError } from '../-lib'
 
 export const useAdminAchievementsPage = () => {
   const achievementsQuery = useGetAchievementsAchievementsGet({
@@ -13,8 +13,8 @@ export const useAdminAchievementsPage = () => {
   }
 
   const achievements = sortAchievementsByThreshold(achievementsQuery.data ?? [])
-  const errorKey = achievementsQuery.isError
-    ? getAchievementRequestErrorKey(achievementsQuery.error, 'admin.achievements.error.load')
+  const errorMessage = achievementsQuery.isError
+    ? getAchievementRequestError(achievementsQuery.error, 'admin.achievements.error.load')
     : null
 
   return {
@@ -23,7 +23,7 @@ export const useAdminAchievementsPage = () => {
       isPending: achievementsQuery.isPending,
       isError: achievementsQuery.isError,
       isFetching: achievementsQuery.isFetching,
-      errorKey,
+      errorMessage,
     },
     queries: { achievements: achievementsQuery },
     functions: { handleRetry },

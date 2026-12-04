@@ -1,11 +1,11 @@
 .status,
-.status-error {
+.statusError {
   display: flex;
   gap: var(--spacing-sm);
   align-items: center;
 }
 
-.status-error {
+.statusError {
   flex-wrap: wrap;
 }
 
@@ -13,6 +13,6 @@
   width: 100%;
 }
 
-.google-icon {
+.googleIcon {
   font-size: 1.25rem;
 }

@@ -37,7 +37,7 @@ const RewardEditContent = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
+    <PageLayout.Root className={styles.page}>
       <PageLayout.Header align="end">
         <IconButton
           onClick={functions.handleBack}
@@ -56,11 +56,11 @@ const RewardEditContent = () => {
 
       {state.isError && (
         <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t(state.errorKey ?? 'admin.catalog.error.load')}
+          {t(state.errorMessage ?? 'admin.catalog.error.load')}
         </InlineError>
       )}
 
-      {state.reward && (
+      {!!state.reward && (
         <>
           <form className={styles.form} noValidate onSubmit={functions.handleSubmit}>
             <RewardFields

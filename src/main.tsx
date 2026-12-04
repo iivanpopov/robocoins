@@ -8,7 +8,6 @@ import { createRoot } from 'react-dom/client'
 import messages from 'virtual:kanjou/uk/common'
 
 import { Toaster } from '#/components/ui/toast'
-import { SENTRY_DSN } from '#/constants'
 import { ErrorComponent, NotFoundComponent, PendingComponent } from '#/routes/-components'
 import { AppLink } from '#/routes/-components/app-link'
 import { initApi } from '#/routes/-lib/api'
@@ -18,7 +17,7 @@ import { routeTree } from '../generated/routeTree.gen'
 
 initApi()
 initSentry({
-  dsn: SENTRY_DSN,
+  dsn: import.meta.env.VITE_SENTRY_DSN,
   enabled: import.meta.env.PROD,
   environment: import.meta.env.MODE,
 })

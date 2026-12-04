@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useField } from '#/hooks/use-field'
 
 import { useCourseRecord } from '../../-hooks/use-course-record'
-import type { CourseErrorKey } from '../../../-lib'
-import { getCourseErrorKey } from '../../../-lib'
+import type { CourseError } from '../../../-lib'
+import { getCourseError } from '../../../-lib'
 import { RenameCourseStateSchema } from '../../../-schemas'
 
 export const useCourseRenamePage = () => {
@@ -50,9 +50,9 @@ export const useCourseRenamePage = () => {
 
   const isUnchanged = !!courseData.course && nameField.value.trim() === courseData.course.name
 
-  let errorKey: CourseErrorKey | null = null
+  let errorMessage: CourseError | null = null
   if (courseData.coursesQuery.isError) {
-    errorKey = getCourseErrorKey(courseData.coursesQuery.error, 'courses.error.load')
+    errorMessage = getCourseError(courseData.coursesQuery.error, 'courses.error.load')
   }
 
   const isPending = courseData.coursesQuery.isPending
@@ -66,7 +66,7 @@ export const useCourseRenamePage = () => {
       course: courseData.course,
       renamedName,
       isUnchanged,
-      errorKey,
+      errorMessage,
       isPending,
       isError,
       isFetching,

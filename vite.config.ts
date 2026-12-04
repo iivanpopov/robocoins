@@ -31,6 +31,7 @@ export default defineConfig((configEnv) => {
       rules: {
         'react/exhaustive-deps': 'off',
         'react/refs': 'off',
+        'typescript/no-unnecessary-type-conversion': 'error',
       },
     },
     resolve: {

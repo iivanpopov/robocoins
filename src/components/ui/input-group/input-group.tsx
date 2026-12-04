@@ -34,6 +34,13 @@ export interface InputGroupAddonProps extends ComponentProps<'div'> {
   align?: 'inline-start' | 'inline-end' | 'block-start' | 'block-end'
 }
 
+const ALIGN_CLASSES = {
+  'inline-start': styles.inlineStart,
+  'inline-end': styles.inlineEnd,
+  'block-start': styles.blockStart,
+  'block-end': styles.blockEnd,
+} as const
+
 const InputGroupAddon = ({ align = 'inline-start', className, ...props }: InputGroupAddonProps) => {
   return (
     <div
@@ -41,7 +48,7 @@ const InputGroupAddon = ({ align = 'inline-start', className, ...props }: InputG
       role="group"
       data-slot="input-group-addon"
       data-align={align}
-      className={cn(styles.addon, styles[align], className)}
+      className={cn(styles.addon, ALIGN_CLASSES[align], className)}
     />
   )
 }

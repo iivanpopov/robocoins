@@ -16,7 +16,7 @@ const TeacherProfilePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root hasBottomSpace>
+    <PageLayout.Root>
       <PageLayout.Header>
         <IconButton
           onClick={functions.handleBack}
@@ -27,7 +27,7 @@ const TeacherProfilePage = () => {
         </IconButton>
         <PageLayout.Heading>
           <PageLayout.Title>{state.name ?? t('role.teacher')}</PageLayout.Title>
-          {state.profile && <PageLayout.Description>{t('role.teacher')}</PageLayout.Description>}
+          {!!state.profile && <PageLayout.Description>{t('role.teacher')}</PageLayout.Description>}
         </PageLayout.Heading>
       </PageLayout.Header>
       {state.isPending && <Loader grow />}
@@ -45,10 +45,10 @@ const TeacherProfilePage = () => {
         isMismatch={state.isMismatch}
       />
 
-      {state.profile && (
+      {!!state.profile && (
         <>
           <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('groups.title')}</h2>
+            <h2 className={styles.sectionTitle}>{t('groups.title')}</h2>
             {!!state.groups.length && (
               <div className={styles.groups}>
                 {state.groups.map((group) => (
@@ -57,7 +57,7 @@ const TeacherProfilePage = () => {
               </div>
             )}
             {!state.groups.length && (
-              <p className={styles['groups-empty']}>{t('admin.teachers.profile.groups.empty')}</p>
+              <p className={styles.groupsEmpty}>{t('admin.teachers.profile.groups.empty')}</p>
             )}
           </section>
         </>

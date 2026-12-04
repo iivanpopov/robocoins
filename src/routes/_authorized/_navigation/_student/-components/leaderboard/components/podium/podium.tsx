@@ -29,10 +29,10 @@ export const Podium = ({ entries, studentId }: PodiumProps) => {
           className={cn(styles.place, entry.student_id === studentId && styles.current)}
           data-place={entry.rank}
         >
-          <span className={styles['sr-only']}>{t('ranking.place', { rank: entry.rank })}</span>
+          <span className={styles.srOnly}>{t('ranking.place', { rank: entry.rank })}</span>
           <span className={styles.figure}>
             <Link
-              className={styles['avatar-link']}
+              className={styles.avatarLink}
               to="/student/$studentId"
               params={{ studentId: entry.student_id }}
               aria-label={t('profile.open-label', { name: entry.name })}

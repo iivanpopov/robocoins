@@ -1,17 +1,17 @@
-import { useTranslate } from '@kanjou/react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate, useRouteContext } from '@tanstack/react-router'
+import { useState } from 'react'
 
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useGetStudentRewardProgressStudentStudentIdRewardProgressGet } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { useGetStudentTransactionHistoryStudentStudentIdTransactionsGet } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import type { StudentProfileResponse } from '#/api/types'
-import { useCurrentTime } from '#/hooks'
 import { getKyivDate } from '#/lib/date'
 import type { Avatar as AvatarName } from '#/routes/-constants'
 import { compareTransactionsByNewest } from '#/routes/-lib'
 
 import {
+  DAY_DURATION_IN_MS,
   GREETING_PAIRS,
   HISTORY_MINIMUM_TRANSACTIONS,
   HISTORY_TRANSACTION_FETCH_LIMIT,
@@ -22,8 +22,8 @@ import { useGoalProgress } from './use-goal-progress'
 export const useStudentPage = () => {
   const navigate = useNavigate()
   const context = useRouteContext({ from: '/_authorized/_navigation/_student/' })
-  const t = useTranslate()
-  const now = useCurrentTime(context.renderedAt)
+
+  const [now] = useState(Date.now)
 
   const queryClient = useQueryClient()
   const sessionUser = context.user as StudentProfileResponse
@@ -55,14 +55,6 @@ export const useStudentPage = () => {
     !isGoalPending && !isGoalError,
   )
 
-  const formatHistoryDate = (value: string) => {
-    const dateKey = getKyivDate(value)
-
-    if (dateKey === dateToday) return t('profile.history.today')
-    if (dateKey === dateYesterday) return t('profile.history.yesterday')
-    return t('profile.history.day', { date: new Date(dateKey) })
-  }
-
   const handleRetryHistory = () => {
     void historyQuery.refetch()
   }
@@ -90,22 +82,21 @@ export const useStudentPage = () => {
     })
   }
 
-  const currentDate = getKyivDate(now)
-  const dateToday = currentDate
-  const dateYesterday = getKyivDate(Date.parse(currentDate) - 86_400_000)
+  const today = Date.parse(getKyivDate(now))
   const allTransactions = (historyQuery.data?.transactions ?? [])
     .toSorted(compareTransactionsByNewest)
     .map((transaction) => ({
       id: transaction.id,
       createdAt: transaction.created_at,
+      date: getKyivDate(transaction.created_at),
       isDeposit: transaction.operation === 'deposit',
       isNew: Date.parse(transaction.created_at) > context.lastLogOn - 5 * 60 * 1000,
       signedAmount: getSignedAmount(transaction),
       reason: transaction.reason,
     }))
   const recentTransactions = allTransactions.filter((transaction) => {
-    const dateKey = getKyivDate(transaction.createdAt)
-    return dateKey === dateToday || dateKey === dateYesterday
+    const daysAgo = (today - Date.parse(transaction.date)) / DAY_DURATION_IN_MS
+    return daysAgo === 0 || daysAgo === 1
   })
   const hasFullRecentWindow = recentTransactions.length >= HISTORY_MINIMUM_TRANSACTIONS
   const paddedTransactions = hasFullRecentWindow
@@ -119,16 +110,16 @@ export const useStudentPage = () => {
   )
 
   const groups = Object.entries(
-    Object.groupBy(transactions, (transaction) => formatHistoryDate(transaction.createdAt)),
+    Object.groupBy(transactions, (transaction) => transaction.date),
   ).map(([date, transactions]) => ({
     date,
     transactions: transactions ?? [],
   }))
 
-  const goalCompleted = Boolean(goal && (goalQuery.data?.coins_remaining ?? 0) <= 0)
+  const goalCompleted = !!(goal && (goalQuery.data?.coins_remaining ?? 0) <= 0)
   const avatar = (profile.avatar as AvatarName | null) ?? null
   const avatarRing = profile.avatar_ring ?? null
-  const localDayIndex = Math.floor(Date.parse(currentDate) / 86_400_000)
+  const localDayIndex = Math.floor(today / DAY_DURATION_IN_MS)
   const greetingPair = GREETING_PAIRS[localDayIndex % GREETING_PAIRS.length] ?? GREETING_PAIRS[0]
 
   return {

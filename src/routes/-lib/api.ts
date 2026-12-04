@@ -1,5 +1,4 @@
 import { client, defaultTransport, ResponseError } from '#/api/.kubb/client'
-import { API_URL } from '#/constants'
 
 const requestIds = new WeakMap<object, string>()
 const requestIdHeader = 'X-Request-ID'
@@ -27,7 +26,7 @@ export const getRequestId = (error: unknown) => {
 
 export const initApi = () => {
   client.setConfig({
-    baseURL: API_URL,
+    baseURL: import.meta.env.VITE_API_URL,
     credentials: 'include',
     transport: async (request) => {
       const timeoutSignal = AbortSignal.timeout(REQUEST_TIMEOUT_MS)

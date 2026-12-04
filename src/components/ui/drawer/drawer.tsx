@@ -62,7 +62,7 @@ const Overlay = ({ className, ...props }: DrawerOverlayProps) => {
 export interface DrawerSwipeHandleProps extends ComponentProps<'div'> {}
 
 const SwipeHandle = ({ className, ...props }: DrawerSwipeHandleProps) => {
-  return <div aria-hidden="true" {...props} className={cn(styles['swipe-handle'], className)} />
+  return <div aria-hidden="true" {...props} className={cn(styles.swipeHandle, className)} />
 }
 
 export interface DrawerContentProps extends DrawerPrimitive.Popup.Props {}

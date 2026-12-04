@@ -26,7 +26,7 @@ export const CourseForm = (props: CourseFormProps) => {
           disabled={props.isSubmitting || props.isSubmitDisabled}
           aria-busy={props.isSubmitting}
         >
-          {props.isSubmitting && <Loader />}
+          {!!props.isSubmitting && <Loader />}
           {props.submitLabel}
         </Button>
       </div>

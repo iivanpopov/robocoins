@@ -77,7 +77,7 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
         </div>
       )}
 
-      {assignment.state.selection && (
+      {!!assignment.state.selection && (
         <GroupPicker
           mode={assignment.state.selection.kind}
           options={options}
@@ -87,7 +87,7 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
         />
       )}
 
-      {confirmation && (
+      {!!confirmation && (
         <AlertDialog.Root
           open
           onOpenChange={(open) => {
@@ -96,7 +96,7 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
         >
           <AlertDialog.Content size="sm">
             <AlertDialog.Header>
-              <div className={styles['confirm-identity']}>
+              <div className={styles.confirmIdentity}>
                 <UserAvatar
                   name={props.studentName}
                   avatar={props.studentAvatar}
@@ -134,7 +134,7 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
                 })}
               </p>
             )}
-            {confirmation.failure && (
+            {!!confirmation.failure && (
               <InlineError onRetry={assignment.functions.handleConfirm} isRetrying={isBusy}>
                 {confirmation.failure === 'partial' && t('student.edit.groups.partial-error')}
                 {confirmation.failure === 'error' && t('student.edit.groups.error')}

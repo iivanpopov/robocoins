@@ -59,7 +59,7 @@ const Balance = ({ value, className, ...props }: UserCardBalanceProps) => {
       className={cn(styles.balance, className)}
       aria-label={`${t('coins.amount', { count: value })} ${t('coins.unit', { count: value })}`}
     >
-      <span aria-hidden="true" className={cn('i-ph:coin-bold', styles['balance-icon'])} />
+      <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.balanceIcon)} />
       <span aria-hidden="true">{t('coins.amount', { count: value })}</span>
     </span>
   )

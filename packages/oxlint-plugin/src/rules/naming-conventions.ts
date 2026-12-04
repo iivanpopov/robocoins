@@ -1,5 +1,6 @@
 import { defineRule, type ESTree } from 'vite-plus/lint/plugins'
 
+import { isScreamingSnakeCase } from '../lib/naming'
 import { isUiPrimitiveFile } from '../lib/path'
 
 const BOOLEAN_PREFIX_RE = /^(is|has|can|should)[A-Z]/
@@ -121,6 +122,17 @@ export const namingConventionsRule = defineRule({
 
     VariableDeclarator: (node) => {
       if (node.id.type !== 'Identifier') {
+        return
+      }
+      const declaration = node.parent
+      const statement = declaration?.parent
+      if (
+        declaration?.type === 'VariableDeclaration' &&
+        declaration.kind === 'const' &&
+        (statement?.type === 'Program' ||
+          (statement?.type === 'ExportNamedDeclaration' && statement.parent?.type === 'Program')) &&
+        isScreamingSnakeCase(node.id.name)
+      ) {
         return
       }
       if (isBooleanTypedNode(node.id.typeAnnotation) || isBooleanInit(node.init)) {

@@ -84,7 +84,7 @@
   fill: var(--muted);
 }
 
-.board-outline {
+.boardOutline {
   position: absolute;
   inset: 0;
   inline-size: 100%;

@@ -41,5 +41,5 @@ export interface RewardImageSelection {
 }
 
 export type RewardActionNotice = 'hide' | 'show' | 'delete'
-export * from './get-reward-request-error-key'
+export * from './get-reward-request-error'
 export * from './reward-draft'

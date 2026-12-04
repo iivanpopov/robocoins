@@ -1,7 +1,4 @@
-.page.page {
-  gap: 1.75rem;
-  padding-top: max(var(--spacing-xl), env(safe-area-inset-top));
+.root {
   overflow-x: clip;
-  color: var(--foreground);
-  background-color: var(--background);
+  isolation: isolate;
 }

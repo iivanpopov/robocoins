@@ -2,8 +2,8 @@ import { useParams } from '@tanstack/react-router'
 
 import { useGetGroupsByCourseIdGroupCourseCourseIdGet } from '#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet'
 
-import type { CourseErrorKey } from '../../-lib'
-import { getCourseErrorKey } from '../../-lib'
+import type { CourseError } from '../../-lib'
+import { getCourseError } from '../../-lib'
 import { useCourseRecord } from './use-course-record'
 
 export const useCourseDetailsPage = () => {
@@ -32,14 +32,14 @@ export const useCourseDetailsPage = () => {
   const groups = groupsQuery.data ?? courseData.course?.groups ?? []
   const groupsCount = groupsQuery.data?.length ?? courseData.course?.groups_count ?? groups.length
 
-  let coursesErrorKey: CourseErrorKey | null = null
+  let coursesErrorKey: CourseError | null = null
   if (courseData.coursesQuery.isError) {
-    coursesErrorKey = getCourseErrorKey(courseData.coursesQuery.error, 'courses.error.load')
+    coursesErrorKey = getCourseError(courseData.coursesQuery.error, 'courses.error.load')
   }
 
-  let groupsErrorKey: CourseErrorKey | null = null
+  let groupsErrorKey: CourseError | null = null
   if (groupsQuery.isError) {
-    groupsErrorKey = getCourseErrorKey(groupsQuery.error, 'admin.courses.error.groups')
+    groupsErrorKey = getCourseError(groupsQuery.error, 'admin.courses.error.groups')
   }
 
   const isCoursesPending = courseData.coursesQuery.isPending

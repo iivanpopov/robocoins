@@ -1,6 +1,7 @@
 import type { OxlintConfig } from 'vite-plus/lint'
 import { definePlugin } from 'vite-plus/lint/plugins'
 
+import { componentPropsInterfaceRule } from './rules/component-props-interface'
 import { fractalStructureRule } from './rules/fractal-structure'
 import { namingConventionsRule } from './rules/naming-conventions'
 import { noCommentsRule } from './rules/no-comments'
@@ -10,7 +11,9 @@ import { noStringClassConcatRule } from './rules/no-string-class-concat'
 import { oneComponentPerFileRule } from './rules/one-component-per-file'
 import { pageHookOrderRule } from './rules/page-hook-order'
 import { pageModelContractRule } from './rules/page-model-contract'
-import { preferLengthTruthinessRule } from './rules/prefer-length-truthiness'
+import { pageSectionSpacingRule } from './rules/page-section-spacing'
+import { preferDoubleNotRule } from './rules/prefer-double-not'
+import { preferTruthyLengthCheckRule } from './rules/prefer-truthy-length-check'
 import { sliceExportsRule } from './rules/slice-exports'
 
 const plugin = definePlugin({
@@ -18,6 +21,7 @@ const plugin = definePlugin({
     name: 'robocoins',
   },
   rules: {
+    'component-props-interface': componentPropsInterfaceRule,
     'fractal-structure': fractalStructureRule,
     'naming-conventions': namingConventionsRule,
     'no-comments': noCommentsRule,
@@ -27,7 +31,9 @@ const plugin = definePlugin({
     'one-component-per-file': oneComponentPerFileRule,
     'page-hook-order': pageHookOrderRule,
     'page-model-contract': pageModelContractRule,
-    'prefer-length-truthiness': preferLengthTruthinessRule,
+    'page-section-spacing': pageSectionSpacingRule,
+    'prefer-double-not': preferDoubleNotRule,
+    'prefer-truthy-length-check': preferTruthyLengthCheckRule,
     'slice-exports': sliceExportsRule,
   },
 })
@@ -37,6 +43,7 @@ export const robocoinsConfig: OxlintConfig = {
   rules: {
     'func-style': ['error', 'expression', { overrides: { namedExports: 'expression' } }],
     'prefer-arrow-callback': 'error',
+    'robocoins/component-props-interface': 'error',
     'robocoins/fractal-structure': 'error',
     'robocoins/naming-conventions': 'error',
     'robocoins/no-comments': 'error',
@@ -46,7 +53,9 @@ export const robocoinsConfig: OxlintConfig = {
     'robocoins/one-component-per-file': 'error',
     'robocoins/page-hook-order': 'error',
     'robocoins/page-model-contract': 'error',
-    'robocoins/prefer-length-truthiness': 'error',
+    'robocoins/page-section-spacing': 'error',
+    'robocoins/prefer-double-not': 'error',
+    'robocoins/prefer-truthy-length-check': 'error',
     'robocoins/slice-exports': 'error',
   },
   overrides: [

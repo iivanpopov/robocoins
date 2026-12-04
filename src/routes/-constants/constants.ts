@@ -44,3 +44,13 @@ export const WEEKDAY_TRANSLATION_KEYS = {
   Saturday: 'weekday.saturday',
   Sunday: 'weekday.sunday',
 } as const satisfies Record<Weekday, string>
+
+export const WEEKDAYS = [
+  WEEKDAY_TRANSLATION_KEYS.Monday,
+  WEEKDAY_TRANSLATION_KEYS.Tuesday,
+  WEEKDAY_TRANSLATION_KEYS.Wednesday,
+  WEEKDAY_TRANSLATION_KEYS.Thursday,
+  WEEKDAY_TRANSLATION_KEYS.Friday,
+  WEEKDAY_TRANSLATION_KEYS.Saturday,
+  WEEKDAY_TRANSLATION_KEYS.Sunday,
+] as const

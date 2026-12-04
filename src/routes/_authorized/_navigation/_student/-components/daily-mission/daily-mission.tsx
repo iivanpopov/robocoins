@@ -8,7 +8,11 @@ import { MissionWeek } from './components'
 
 import styles from './daily-mission.module.css'
 
-export const DailyMission = ({ studentId }: { studentId: number }) => {
+interface DailyMissionProps {
+  studentId: number
+}
+
+export const DailyMission = ({ studentId }: DailyMissionProps) => {
   const t = useTranslate()
   const taskQuery = useGetDailyTaskDailyStudentIdDailyTaskGet(
     { path: { student_id: studentId } },
@@ -19,12 +23,12 @@ export const DailyMission = ({ studentId }: { studentId: number }) => {
     { query: { retry: false, staleTime: 0, refetchOnMount: false } },
   )
 
-  const isCompleted = Boolean(taskQuery.data?.completed_at)
+  const isCompleted = !!taskQuery.data?.completed_at
   const reward = taskQuery.data?.reward
   const streak = !streakQuery.isError ? streakQuery.data : undefined
   const task = !taskQuery.isError ? taskQuery.data : undefined
   const streakDays = Math.max(getStreakDays(streak), isCompleted ? 1 : 0)
-  const isStreakInactive = Boolean(task && !isCompleted)
+  const isStreakInactive = !!(task && !isCompleted)
 
   return (
     <section className={styles.mission} aria-labelledby="daily-mission-title">
@@ -33,7 +37,7 @@ export const DailyMission = ({ studentId }: { studentId: number }) => {
           <h2 id="daily-mission-title" className={styles.title}>
             {t('daily-mission.title')}
           </h2>
-          {(streak || isCompleted) && (
+          {!!(streak || isCompleted) && (
             <p className={styles.streak} data-inactive={isStreakInactive}>
               <span className="i-ph:flame-fill" aria-hidden="true" />
               <strong>{t('daily-mission.streak', { count: streakDays })}</strong>
@@ -42,10 +46,10 @@ export const DailyMission = ({ studentId }: { studentId: number }) => {
         </div>
         {reward !== undefined && (
           <p className={styles.reward} data-inactive={!isCompleted}>
-            <strong className={styles['reward-amount']}>
+            <strong className={styles.rewardAmount}>
               {t('daily-mission.reward.amount', { count: reward })}
             </strong>
-            <span className={styles['reward-unit']}>{t('coins.unit', { count: reward })}</span>
+            <span className={styles.rewardUnit}>{t('coins.unit', { count: reward })}</span>
           </p>
         )}
         {!isCompleted && taskQuery.isPending && (

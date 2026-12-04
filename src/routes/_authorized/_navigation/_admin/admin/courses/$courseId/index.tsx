@@ -28,9 +28,9 @@ const CourseDetailsPage = () => {
         <PageLayout.Heading>
           <PageLayout.Title>
             {!state.course && t('courses.label')}
-            {state.course && state.course.name}
+            {!!state.course && state.course.name}
           </PageLayout.Title>
-          {state.course && (
+          {!!state.course && (
             <PageLayout.Description>
               {t('course.category', { category: state.course.category })}
             </PageLayout.Description>
@@ -38,9 +38,9 @@ const CourseDetailsPage = () => {
         </PageLayout.Heading>
       </PageLayout.Header>
       {state.isCoursesPending && <Loader grow />}
-      {state.isCoursesError && state.coursesErrorKey && (
+      {state.isCoursesError && !!state.coursesErrorKey && (
         <CourseRequestError
-          messageKey={state.coursesErrorKey}
+          message={state.coursesErrorKey}
           onRetry={functions.handleRetryCourses}
           isRetrying={state.isCoursesFetching}
         />
@@ -57,14 +57,14 @@ const CourseDetailsPage = () => {
         </CourseEmptyState>
       )}
 
-      {state.course && (
+      {!!state.course && (
         <>
           <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('groups.title')}</h2>
+            <h2 className={styles.sectionTitle}>{t('groups.title')}</h2>
             {state.isGroupsPending && <Loader />}
-            {state.isGroupsError && state.groupsErrorKey && (
+            {state.isGroupsError && !!state.groupsErrorKey && (
               <CourseRequestError
-                messageKey={state.groupsErrorKey}
+                message={state.groupsErrorKey}
                 onRetry={functions.handleRetryGroups}
                 isRetrying={state.isGroupsFetching}
               />

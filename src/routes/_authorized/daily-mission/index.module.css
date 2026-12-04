@@ -121,7 +121,7 @@
   display: none;
 }
 
-.feedback-error {
+.feedbackError {
   color: var(--error-text);
 }
 

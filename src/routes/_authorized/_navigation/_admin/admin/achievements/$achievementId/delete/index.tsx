@@ -17,7 +17,7 @@ const DeleteAchievementPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
+    <PageLayout.Root className={styles.page}>
       <PageLayout.Header align="end">
         <IconButton
           nativeButton={false}
@@ -35,7 +35,7 @@ const DeleteAchievementPage = () => {
 
       {state.isError && (
         <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t(state.errorKey ?? 'admin.achievements.error.load')}
+          {t(state.errorMessage ?? 'admin.achievements.error.load')}
         </InlineError>
       )}
 
@@ -43,7 +43,7 @@ const DeleteAchievementPage = () => {
         <p className={styles.notice}>{t('admin.achievements.error.not-found')}</p>
       )}
 
-      {state.achievement && !mutations.delete.isSuccess && (
+      {!!state.achievement && !mutations.delete.isSuccess && (
         <section className={styles.section}>
           <div className={styles.achievement}>
             <AchievementArtwork requiredCoins={state.achievement.required_coins} size="lg" />
@@ -79,9 +79,9 @@ const DeleteAchievementPage = () => {
         </section>
       )}
 
-      {mutations.delete.isSuccess && state.deletedAchievement && (
+      {mutations.delete.isSuccess && !!state.deletedAchievement && (
         <section className={styles.section} role="status">
-          <span aria-hidden="true" className={styles['success-icon']}>
+          <span aria-hidden="true" className={styles.successIcon}>
             <span className="i-ph:check-circle-bold" />
           </span>
           <PageLayout.Heading>
@@ -90,7 +90,7 @@ const DeleteAchievementPage = () => {
               {t('admin.achievements.delete.result.description')}
             </PageLayout.Description>
           </PageLayout.Heading>
-          <p className={styles['deleted-name']}>{state.deletedAchievement.name}</p>
+          <p className={styles.deletedName}>{state.deletedAchievement.name}</p>
           <div className={styles.actions}>
             <Button nativeButton={false} render={<Link to="/admin/achievements" />}>
               {t('admin.achievements.create.success.open')}
@@ -99,7 +99,7 @@ const DeleteAchievementPage = () => {
         </section>
       )}
 
-      {state.achievement && (
+      {!!state.achievement && (
         <AlertDialog.Root open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
           <AlertDialog.Content size="sm">
             <AlertDialog.Header>
@@ -130,6 +130,6 @@ const DeleteAchievementPage = () => {
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/',
 )({
-  params: { parse: (params) => parseAchievementIdParams(params) },
+  params: { parse: parseAchievementIdParams },
   component: DeleteAchievementPage,
 })

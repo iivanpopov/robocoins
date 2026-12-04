@@ -1,0 +1,47 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  color: color-mix(in srgb, var(--background), var(--foreground) 37%);
+  pointer-events: none;
+}
+
+.action.action {
+  display: none;
+}
+
+.flake {
+  position: absolute;
+  inset-block-start: var(--flake-block);
+  inset-inline-start: var(--flake-inline);
+  font-size: var(--flake-size);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion='true']) .action.action {
+    display: inline-flex;
+    align-self: flex-end;
+    margin-block-start: calc(-1 * var(--spacing-xl));
+    font-size: 0.75rem;
+  }
+
+  html:not([data-reduced-motion='true']) .flake {
+    inset-block-start: 0;
+    animation: fall var(--flake-duration) linear var(--flake-delay) infinite;
+  }
+
+  html:not([data-reduced-motion='true']) .root[data-paused] .flake {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translate(-0.75rem, -1.5rem) rotate(-24deg);
+  }
+
+  100% {
+    transform: translate(0.75rem, calc(100dvh + 1.5rem)) rotate(30deg);
+  }
+}

@@ -34,7 +34,7 @@
   border-radius: var(--rounded-lg);
 }
 
-.preview-body {
+.previewBody {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -44,7 +44,7 @@
   color: var(--muted-foreground);
 }
 
-.preview-tier {
+.previewTier {
   font-size: 0.9375rem;
   font-weight: 700;
   color: var(--foreground);

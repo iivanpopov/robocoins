@@ -47,7 +47,7 @@ export const useStepView = () => {
     return [{ ...group, courseName: course.name, category: course.category }]
   })
   const hasCompleteSchedule =
-    groups.length &&
+    !!groups.length &&
     groups.length === draft.groupIds?.length &&
     (draft.categories?.every((category) => groups.some((group) => group.category === category)) ??
       true)
@@ -60,7 +60,13 @@ export const useStepView = () => {
 
   const handleFinish = () => {
     if (!coursesQuery.isSuccess || registerMutation.isPending) return
-    if (!name || !draft.avatar || !draft.groupIds?.length || !hasCompleteSchedule) {
+    if (
+      !name ||
+      !draft.avatar ||
+      !draft.groupIds ||
+      !draft.groupIds.length ||
+      !hasCompleteSchedule
+    ) {
       setHasAttemptedFinish(true)
       return
     }

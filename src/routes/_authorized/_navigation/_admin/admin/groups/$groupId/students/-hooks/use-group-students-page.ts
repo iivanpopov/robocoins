@@ -6,8 +6,8 @@ import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import { useGroupRecord } from '../../-hooks'
-import type { GroupErrorKey } from '../../../-lib'
-import { getGroupErrorKey } from '../../../-lib'
+import type { GroupError } from '../../../-lib'
+import { getGroupError } from '../../../-lib'
 import { useMembershipOperations } from '../../../../-hooks'
 import type { MembershipStudentCandidate } from '../../../../-lib'
 import { combineCourseGroups, getResponseErrorStatus } from '../../../../-lib'
@@ -220,9 +220,9 @@ export const useGroupStudentsPage = () => {
   const resultTargetGroupName = getGroupName(membership.state.targetGroupId)
   const isNotFound = getResponseErrorStatus(groupData.groupQuery.error) === 404
 
-  let groupErrorKey: GroupErrorKey | null = null
+  let groupErrorKey: GroupError | null = null
   if (!isNotFound && groupData.groupQuery.isError) {
-    groupErrorKey = getGroupErrorKey(groupData.groupQuery.error, 'admin.groups.detail.error')
+    groupErrorKey = getGroupError(groupData.groupQuery.error, 'admin.groups.detail.error')
   }
 
   return {

@@ -98,7 +98,7 @@ export const TransactionItem = ({
         data-dragging={swipe.isDragging || undefined}
         style={{ transform: confirmSurfaceTransform }}
       >
-        <span aria-hidden="true" className={styles['confirm-indicator']}>
+        <span aria-hidden="true" className={styles.confirmIndicator}>
           <span className="i-ph:arrow-counter-clockwise-bold" />
         </span>
         {swipe.isConfirming && (
@@ -149,7 +149,7 @@ export const TransactionItem = ({
           <span
             aria-hidden="true"
             title={t('award.cancel.locked')}
-            className={cn('i-ph:lock-bold', styles['lock-indicator'])}
+            className={cn('i-ph:lock-bold', styles.lockIndicator)}
           />
         )}
         {isCancellable && (

@@ -18,7 +18,7 @@ const GroupStudentsPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
+    <PageLayout.Root className={styles.page}>
       <PageLayout.Header align="end" position="center" size="compact">
         <PageLayout.Actions>
           <IconButton nativeButton={false} render={<Link to="/group" />} title={t('group.back')}>
@@ -29,8 +29,8 @@ const GroupStudentsPage = () => {
         <PageLayout.Heading>
           <PageLayout.Title title={state.courseName}>{state.courseName}</PageLayout.Title>
           <PageLayout.Description>
-            {state.schedule.weekday && t.unsafe(`weekday.${state.schedule.weekday}`)}
-            {state.schedule.weekday && state.schedule.time && ', '}
+            {!!state.schedule.weekday && t.unsafe(`weekday.${state.schedule.weekday}`)}
+            {!!state.schedule.weekday && !!state.schedule.time && ', '}
             {state.schedule.time}
           </PageLayout.Description>
         </PageLayout.Heading>
@@ -52,12 +52,12 @@ const GroupStudentsPage = () => {
       {!state.isPending && !state.isError && !state.hasStudents && (
         <div className={styles.empty}>
           {!state.searchQuery && t('student.group-empty')}
-          {state.searchQuery && t('student.empty')}
+          {!!state.searchQuery && t('student.empty')}
         </div>
       )}
 
       {state.hasStudents && (
-        <div className={styles['student-list']}>
+        <div className={styles.studentList}>
           {state.students.map((student) => {
             return (
               <UserCard.Root
@@ -85,13 +85,13 @@ const GroupStudentsPage = () => {
         </div>
       )}
 
-      <div className={styles['practice-award']}>
+      <div className={styles.practiceAward}>
         <AlertDialog.Root
           open={state.isPracticeDialogOpen}
           onOpenChange={functions.handlePracticeDialogOpenChange}
         >
           <AlertDialog.Trigger
-            render={<Button className={styles['practice-award-btn']} />}
+            render={<Button className={styles.practiceAwardBtn} />}
             disabled={!state.canAwardPractice || mutations.awardPractice.isPending}
           >
             <span aria-hidden="true" className="i-ph:coin-bold" />
@@ -148,7 +148,6 @@ export const Route = createFileRoute('/_authorized/_teacher/group/$groupId')({
         getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions(),
       ),
     ])
-    return { now: Date.now() }
   },
   component: GroupStudentsPage,
 })

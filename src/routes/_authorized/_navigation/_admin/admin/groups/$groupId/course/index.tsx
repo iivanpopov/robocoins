@@ -52,15 +52,15 @@ const GroupCoursePage = () => {
           <PageLayout.Title>{t('admin.groups.change-course.title')}</PageLayout.Title>
           <PageLayout.Description>
             {!state.group && t('admin.groups.change-course.description-empty')}
-            {state.group &&
+            {!!state.group &&
               t('admin.groups.change-course.description', { group: state.group.name })}
           </PageLayout.Description>
         </PageLayout.Heading>
       </PageLayout.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && state.errorKey && (
+      {state.isError && !!state.errorMessage && (
         <GroupRequestError
-          message={state.errorKey}
+          message={state.errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -77,7 +77,7 @@ const GroupCoursePage = () => {
         </GroupEmptyState>
       )}
 
-      {state.group && !state.errorKey && !state.courses.length && (
+      {!!state.group && !state.errorMessage && !state.courses.length && (
         <GroupEmptyState
           icon="i-ph:books-bold"
           title={t('admin.groups.change-course.courses-empty-title')}
@@ -89,43 +89,46 @@ const GroupCoursePage = () => {
         </GroupEmptyState>
       )}
 
-      {state.group && !state.errorKey && !!state.courses.length && !state.selectedCourseId && (
-        <GroupForm
-          onSubmit={functions.handleSubmit}
-          submitLabel={t('admin.groups.change-course.action')}
-          isSubmitDisabled={state.isUnchanged}
-          note={t('admin.groups.change-course.note')}
-        >
-          <Field>
-            <Field.Label htmlFor="group-change-course">{t('courses.label')}</Field.Label>
-            <Select.Root
-              name="courseId"
-              value={features.courseField.value || null}
-              onValueChange={(value) => features.courseField.handleChange(value ?? '')}
-              items={courseItems}
-            >
-              <Select.Trigger id="group-change-course" aria-label={t('courses.label')}>
-                <Select.Value placeholder={t('admin.groups.create.course-placeholder')} />
-              </Select.Trigger>
-              <Select.Content>
-                {courseItems.map((item) => (
-                  <Select.Item key={item.value} value={item.value}>
-                    {item.label}
-                  </Select.Item>
-                ))}
-              </Select.Content>
-            </Select.Root>
-            {!!features.courseField.error && (
-              <Field.Error>{t('admin.groups.create.course-error')}</Field.Error>
-            )}
-            {state.isUnchanged && (
-              <Field.Description>{t('admin.groups.change-course.same')}</Field.Description>
-            )}
-          </Field>
-        </GroupForm>
-      )}
+      {!!state.group &&
+        !state.errorMessage &&
+        !!state.courses.length &&
+        !state.selectedCourseId && (
+          <GroupForm
+            onSubmit={functions.handleSubmit}
+            submitLabel={t('admin.groups.change-course.action')}
+            isSubmitDisabled={state.isUnchanged}
+            note={t('admin.groups.change-course.note')}
+          >
+            <Field>
+              <Field.Label htmlFor="group-change-course">{t('courses.label')}</Field.Label>
+              <Select.Root
+                name="courseId"
+                value={features.courseField.value || null}
+                onValueChange={(value) => features.courseField.handleChange(value ?? '')}
+                items={courseItems}
+              >
+                <Select.Trigger id="group-change-course" aria-label={t('courses.label')}>
+                  <Select.Value placeholder={t('admin.groups.create.course-placeholder')} />
+                </Select.Trigger>
+                <Select.Content>
+                  {courseItems.map((item) => (
+                    <Select.Item key={item.value} value={item.value}>
+                      {item.label}
+                    </Select.Item>
+                  ))}
+                </Select.Content>
+              </Select.Root>
+              {!!features.courseField.error && (
+                <Field.Error>{t('admin.groups.create.course-error')}</Field.Error>
+              )}
+              {state.isUnchanged && (
+                <Field.Description>{t('admin.groups.change-course.same')}</Field.Description>
+              )}
+            </Field>
+          </GroupForm>
+        )}
 
-      {state.group && !!state.selectedCourseId && (
+      {!!state.group && !!state.selectedCourseId && (
         <GroupResultPanel
           tone="local"
           title={t('admin.shared.local-result')}
@@ -135,9 +138,9 @@ const GroupCoursePage = () => {
               label: t('admin.groups.change-course.current'),
               value: (
                 <>
-                  {state.course && state.course.name}
+                  {!!state.course && state.course.name}
                   {!state.course &&
-                    state.group &&
+                    !!state.group &&
                     t('admin.groups.detail.course-fallback', { id: state.group.course_id })}
                 </>
               ),
@@ -146,7 +149,7 @@ const GroupCoursePage = () => {
               label: t('admin.groups.change-course.proposed'),
               value: (
                 <>
-                  {state.selectedCourse && state.selectedCourse.name}
+                  {!!state.selectedCourse && state.selectedCourse.name}
                   {!state.selectedCourse &&
                     !!state.selectedCourseFallbackId &&
                     t('admin.groups.detail.course-fallback', {

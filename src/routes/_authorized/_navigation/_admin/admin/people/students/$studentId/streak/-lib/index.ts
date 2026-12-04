@@ -7,6 +7,6 @@ export type StreakErrorKey =
   | 'admin.streak.error.validation'
 
 export type StreakActionResult = 'started' | 'ended' | 'updated'
-export * from './get-streak-error-key'
+export * from './get-streak-error'
 export * from './is-missing-streak-response'
 export * from './parse-streak-days'

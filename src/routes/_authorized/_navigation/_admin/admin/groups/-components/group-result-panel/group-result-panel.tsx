@@ -31,7 +31,7 @@ export const GroupResultPanel = (props: GroupResultPanelProps) => {
       />
       <h2 className={styles.title}>{props.title}</h2>
       <p className={styles.description}>{props.description}</p>
-      {!!props.details?.length && (
+      {props.details != null && !!props.details.length && (
         <dl className={styles.details}>
           {props.details.map((detail) => (
             <div key={detail.label} className={styles.detail}>
@@ -41,7 +41,7 @@ export const GroupResultPanel = (props: GroupResultPanelProps) => {
           ))}
         </dl>
       )}
-      {props.children && <div className={styles.actions}>{props.children}</div>}
+      {!!props.children && <div className={styles.actions}>{props.children}</div>}
     </section>
   )
 }

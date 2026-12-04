@@ -11,6 +11,7 @@ import { useHistoryPage } from './-hooks'
 
 const HistoryPage = () => {
   const { state } = useHistoryPage()
+
   const t = useTranslate()
 
   return (

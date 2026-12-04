@@ -1,17 +1,17 @@
-import { type ReactNode, useState } from 'react'
+import { useState } from 'react'
 
 import { Field, InputGroup } from '#/components/ui'
 import { cn } from '#/lib/cn'
 
-export const MaskedReadOnlyField = (props: {
+interface MaskedReadOnlyFieldControlProps {
   id: string
-  label: string
   value: string
   showLabel: string
   hideLabel?: string
   placeholder?: string
-  children?: ReactNode
-}) => {
+}
+
+const Control = (props: MaskedReadOnlyFieldControlProps) => {
   const [isVisible, setIsVisible] = useState(false)
 
   const inputType = isVisible ? 'text' : 'password'
@@ -22,32 +22,30 @@ export const MaskedReadOnlyField = (props: {
   }
 
   return (
-    <Field>
-      <Field.Label htmlFor={props.id}>{props.label}</Field.Label>
-      <InputGroup.Root>
-        <InputGroup.Input
-          id={props.id}
-          type={inputType}
-          value={props.value}
-          placeholder={props.placeholder}
-          readOnly
-          autoComplete="off"
-        />
-        <InputGroup.Addon align="inline-end">
-          <InputGroup.Button
-            type="button"
-            aria-label={toggleLabel}
-            aria-pressed={isVisible}
-            onClick={handleToggle}
-          >
-            <span
-              aria-hidden="true"
-              className={cn(isVisible && 'i-ph:eye-slash-bold', !isVisible && 'i-ph:eye-bold')}
-            />
-          </InputGroup.Button>
-        </InputGroup.Addon>
-      </InputGroup.Root>
-      {props.children}
-    </Field>
+    <InputGroup.Root>
+      <InputGroup.Input
+        id={props.id}
+        type={inputType}
+        value={props.value}
+        placeholder={props.placeholder}
+        readOnly
+        autoComplete="off"
+      />
+      <InputGroup.Addon align="inline-end">
+        <InputGroup.Button
+          type="button"
+          aria-label={toggleLabel}
+          aria-pressed={isVisible}
+          onClick={handleToggle}
+        >
+          <span
+            aria-hidden="true"
+            className={cn(isVisible && 'i-ph:eye-slash-bold', !isVisible && 'i-ph:eye-bold')}
+          />
+        </InputGroup.Button>
+      </InputGroup.Addon>
+    </InputGroup.Root>
   )
 }
+
+export const MaskedReadOnlyField = { Root: Field, Label: Field.Label, Control }

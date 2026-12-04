@@ -152,7 +152,7 @@
   }
 }
 
-.swipe-handle {
+.swipeHandle {
   flex-shrink: 0;
   align-self: center;
   width: 2.5rem;

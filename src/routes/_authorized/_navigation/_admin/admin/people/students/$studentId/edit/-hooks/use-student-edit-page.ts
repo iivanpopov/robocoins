@@ -21,7 +21,7 @@ export const useStudentEditPage = () => {
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/edit/',
   })
 
-  const studentId = Number(params.studentId)
+  const studentId = params.studentId
   const syncedStudentIdReference = useRef<number | null>(null)
 
   const queryClient = useQueryClient()

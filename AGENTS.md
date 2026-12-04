@@ -2,15 +2,16 @@
 
 - Write new functions, components, hooks, and handlers as `const` arrow functions (`export const` for named exports).
 - Use descriptive names and full entity names in callbacks (e.g. `items.map((item) => ...)`, `boxes.forEach((box) => ...)`); `char`, `i`, and `j` are allowed.
-- Name event handlers `handleX`, callback props and callback options `onX`, and booleans (variables, state, fields, predicates, and domain props) with positive `is`/`has`/`can`/`should` prefixes; UI primitives in `src/components/ui/` may match HTML/Base UI prop names (e.g. `disabled`, `open`, `selected`).
-- Access objects through properties, including events, non-component function parameters, and object-valued hook results (e.g. `query.data`, `mutation.isPending`). Destructure tuple hook results, component props, and top-level groups of model hooks (`refs`, `state`, `queries`, `mutations`, `functions`, `features`).
+- Prefer domain names over representation suffixes (e.g. name a calendar date `date` regardless of type or grouping use).
+- Name event handlers `handleX`, callback props and callback options `onX`, and booleans (variables, state, fields, predicates, and domain props) with positive `is`/`has`/`can`/`should` prefixes; module-level boolean constants use `SCREAMING_SNAKE_CASE`. UI primitives in `src/components/ui/` may match HTML/Base UI prop names (e.g. `disabled`, `open`, `selected`).
+- Access objects through properties, including events, non-component function parameters, and object-valued hook results (e.g. `query.data`, `mutation.isPending`). Destructure tuple hook results, component props, and top-level groups of model hooks (`refs`, `state`, `queries`, `mutations`, `functions`, `features`). TanStack Router's `beforeLoad` and `loader` callbacks may destructure their first parameter.
 - Write code without comments. Exception: start non-`.tsx` files containing UnoCSS icons with `// @unocss-include`.
 
 ## JSX and UI
 
-- For conditional rendering, use `condition && …` and a separate `!condition && …` branch when needed. For props that need one of two values, select the value before JSX.
+- Format and translate data at the last step in the rendering component: hooks return domain data, components (or their pure helpers) prepare display inputs, and `t` is called in JSX or derived display values.
+- For conditional rendering, use separate `condition && …` and `!condition && …` branches (coerce non-booleans with `!!value` in the truthy branch); select two-value props before JSX. Use `!items.length` for empty arrays and `items.length` for non-empty arrays in ordinary conditions (`!!items.length` in JSX and booleans).
 - Merge classes with `cn()`, e.g. `cn(styles.base, isActive && styles.active, !isActive && styles.inactive)`.
-- In conditions, use `!items.length` for empty arrays and `items.length` for non-empty arrays.
 - Prefer compound components for selects, dropdowns, comboboxes, and similar controls. Expose parts under one namespace (e.g. `Select.Root`, `Select.Trigger`, `Select.Content`, `Select.Item`) and compose them at the call site.
 - Use mixed- or lowercase UI text and at most three cards per page.
 
@@ -40,7 +41,7 @@ Omit unused sections and separate the rest with blank lines. Move dependencies b
 - Structure features and complex units as fractal modules. Each module uses only these five slices (directories with an `index.ts` barrel): `components`, `hooks`, `lib`, `constants`, and `schemas`. Any item inside `components/`, `hooks/`, or `lib/` may itself be a nested module with its own `index.ts` and slices. Prefix a slice with `-` only if TanStack Router would otherwise discover it as a route.
 - Name files and directories in `kebab-case`, preserving TanStack Router segments (`$param`, `_layout`, `__root.tsx`).
 - File placement by slice:
-  - `components/`: React components; place a component used only by its parent in the parent's `components/`.
+  - `components/`: React components, each in its own `kebab-case` module directory (`components/<name>/<name>.tsx`, optional `<name>.module.css`, `index.ts`, and child slices). Place a component used only by its parent in the parent's `components/`. Every directory under `components/` defines its own component (avoid bare component files directly in `components/` and component-less grouping folders).
   - `hooks/`: standalone React hooks (`use*` only).
   - `schemas/`: Valibot schemas in PascalCase (`FooSchema`) with derived output type `Foo` (and `FooInput` when input differs); route search/param schemas stay in the route file.
   - `lib/`: all non-component, non-hook logic — helpers, type guards, clients, query/cache helpers, React contexts, and library adapters/wrappers.

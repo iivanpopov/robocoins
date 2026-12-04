@@ -36,8 +36,8 @@ export const GroupCard = ({ className, render, group, actions }: GroupCardProps)
         <LearningCard.Content>
           <LearningCard.Title>{group.courseName}</LearningCard.Title>
           <LearningCard.Description>
-            {group.schedule.weekday && <>{t(WEEKDAY_TRANSLATION_KEYS[group.schedule.weekday])}</>}
-            {group.schedule.weekday && group.schedule.time && ', '}
+            {!!group.schedule.weekday && <>{t(WEEKDAY_TRANSLATION_KEYS[group.schedule.weekday])}</>}
+            {!!group.schedule.weekday && !!group.schedule.time && ', '}
             {group.schedule.time}
           </LearningCard.Description>
         </LearningCard.Content>
@@ -47,7 +47,7 @@ export const GroupCard = ({ className, render, group, actions }: GroupCardProps)
           </LearningCard.Meta>
         )}
       </LearningCard.Row>
-      {actions && <LearningCard.Actions>{actions}</LearningCard.Actions>}
+      {!!actions && <LearningCard.Actions>{actions}</LearningCard.Actions>}
     </LearningCard.Root>
   )
 }

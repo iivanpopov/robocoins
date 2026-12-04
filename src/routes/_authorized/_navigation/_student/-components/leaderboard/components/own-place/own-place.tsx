@@ -28,14 +28,14 @@ export const OwnPlace = ({ rank, balance }: OwnPlaceProps) => {
   return (
     <article className={styles.own} aria-label={t('leaderboard.place')}>
       <div className={styles.top}>
-        <strong className={styles['rank-title']}>{currentRankLabel}</strong>
+        <strong className={styles.rankTitle}>{currentRankLabel}</strong>
         {isTopTen && (
           <span className={styles.place}>
             #{rank} {t('leaderboard.own.place')}
           </span>
         )}
       </div>
-      {nextRankLabel && (
+      {!!nextRankLabel && (
         <p className={styles.gap}>
           {t.rich(
             'leaderboard.own.rank.next',

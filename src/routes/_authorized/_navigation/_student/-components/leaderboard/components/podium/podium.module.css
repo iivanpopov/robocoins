@@ -36,13 +36,13 @@
   line-height: 0;
 }
 
-.avatar-link {
+.avatarLink {
   display: block;
   line-height: 0;
   border-radius: 50%;
 }
 
-.avatar-link:focus-visible {
+.avatarLink:focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
 }
@@ -127,7 +127,7 @@
   height: 3.375rem;
 }
 
-.sr-only {
+.srOnly {
   position: absolute;
   width: 1px;
   height: 1px;

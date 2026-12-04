@@ -15,7 +15,7 @@ export const useStudentDeletePage = () => {
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/delete/',
   })
 
-  const studentId = Number(params.studentId)
+  const studentId = params.studentId
 
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [isDeletedLocally, setIsDeletedLocally] = useState(false)
