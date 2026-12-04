@@ -4,7 +4,7 @@ import { useGetAllRewardsRewardsGet } from '#/api/hooks/useGetAllRewardsRewardsG
 import type { CourseCategoryKey, RewardTypeKey } from '#/api/types'
 
 import { ALL_FILTER } from '../-constants'
-import { getRewardRequestErrorKey } from '../-utils'
+import { getRewardRequestErrorKey } from '../-lib'
 
 export const useCatalogPage = () => {
   const [searchQuery, setSearchQuery] = useState('')

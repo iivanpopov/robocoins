@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { isValidTariffValue } from '../-utils'
+import { isValidTariffValue } from '../-lib'
 import {
   AMOUNT_INPUT_MAX_LENGTH,
   EXPLANATION_MAX_LENGTH,

@@ -3,12 +3,12 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { Button, IconButton, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { AvatarPicker, LearningCard, ThemedChip } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
-import { cn } from '#/utils/cn'
 
 import { ApiErrorNotice } from '../../../-components'
-import { focusResultHeading } from '../../../-utils'
+import { focusResultHeading } from '../../../-lib'
 import { useRegisterStudentPage } from './-hooks'
 
 import styles from './index.module.css'
@@ -20,7 +20,7 @@ const RegisterStudentPage = () => {
 
   return (
     <PageLayout.Root className={styles.page}>
-      <PageLayout.Header align="end" centered>
+      <PageLayout.Header align="end" position="center">
         <IconButton onClick={functions.handleBack} title={t('students.profile.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
@@ -111,7 +111,7 @@ const RegisterStudentPage = () => {
                   value={field.state.value}
                   onChange={field.handleChange}
                   name={state.studentName}
-                  disabled={mutations.create.isPending}
+                  isDisabled={mutations.create.isPending}
                 />
               )}
             </features.form.AppField>
@@ -144,7 +144,7 @@ const RegisterStudentPage = () => {
                         <span className={styles['filter-label']}>{t('categories.label')}</span>
                         <div className={cn(styles.chips, styles.scroll)}>
                           <ThemedChip
-                            icon={false}
+                            hasIcon={false}
                             selected={state.categoryFilter === 'all'}
                             onClick={() => functions.handleCategoryChange('all')}
                           >
@@ -254,8 +254,8 @@ const RegisterStudentPage = () => {
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/people/students/register/',
 )({
-  loader: async ({ context }) => {
-    await context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
+  loader: async (props) => {
+    await props.context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
   },
   component: RegisterStudentPage,
 })

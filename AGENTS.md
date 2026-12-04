@@ -3,7 +3,7 @@
 - Write new functions, components, hooks, and handlers as `const` arrow functions (`export const` for named exports).
 - Use descriptive names and full entity names in callbacks (e.g. `items.map((item) => ...)`, `boxes.forEach((box) => ...)`); `char`, `i`, and `j` are allowed.
 - Name event handlers `handleX`, callback props and callback options `onX`, and booleans (variables, state, fields, predicates, and domain props) with positive `is`/`has`/`can`/`should` prefixes; UI primitives in `src/components/ui/` may match HTML/Base UI prop names (e.g. `disabled`, `open`, `selected`).
-- Access objects through properties, including props, events, and object-valued hook results. Destructure tuple hook results as needed. For page model results, destructure only the top-level groups.
+- Access objects through properties, including events, non-component function parameters, and object-valued hook results (e.g. `query.data`, `mutation.isPending`). Destructure tuple hook results, component props, and top-level groups of model hooks (`refs`, `state`, `queries`, `mutations`, `functions`, `features`).
 - Write code without comments. Exception: start non-`.tsx` files containing UnoCSS icons with `// @unocss-include`.
 
 ## JSX and UI
@@ -17,6 +17,7 @@
 ## Components and hooks
 
 - Define one React component per file and export only that component (plus its prop types if needed). A compound component may define several parts in one file and must export a single namespace exposing them as `.Root`, `.Trigger`, and other named parts.
+- When a component grows past 4–5 props, group cohesive domain fields into an entity prop (e.g. `student`), split multi-slot UI into compound components, or take a single `props` parameter without destructuring.
 
 For page components, call and destructure the page model first, then call Kanjou hooks such as `useTranslate()`. Use this order for the rest of the page and for other components and custom hooks:
 
@@ -34,7 +35,7 @@ Omit unused sections and separate the rest with blank lines. Move dependencies b
 ## Files and ownership
 
 - Split the codebase into two layers:
-  - `src/*` (outside `src/routes/` and `src/client.tsx`): domain-agnostic code reusable across apps (UI kit, generic hooks/helpers, domain-agnostic adapters like `src/lib/form`). Never import from `#/routes/*` or `#/api/*` here.
+  - `src/*` (outside `src/routes/` and `src/main.tsx`): domain-agnostic code reusable across apps (UI kit, generic hooks/helpers, domain-agnostic adapters like `src/lib/form`). Never import from `#/routes/*` or `#/api/*` here.
   - `src/routes/*`: all application and domain logic, including app-specific library setup and env constants in `src/routes/-lib/` and `src/routes/-constants/`.
 - Structure features and complex units as fractal modules. Each module uses only these five slices (directories with an `index.ts` barrel): `components`, `hooks`, `lib`, `constants`, and `schemas`. Any item inside `components/`, `hooks/`, or `lib/` may itself be a nested module with its own `index.ts` and slices. Prefix a slice with `-` only if TanStack Router would otherwise discover it as a route.
 - Name files and directories in `kebab-case`, preserving TanStack Router segments (`$param`, `_layout`, `__root.tsx`).

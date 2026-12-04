@@ -4,27 +4,27 @@ import type { ReactNode } from 'react'
 
 import { Button } from '#/components/ui/button'
 
+import { toast } from './lib'
+
 import styles from './toast.module.css'
 
-const toast = ToastPrimitive.createToastManager()
-
-export const Toast = ({ ...props }: ToastPrimitive.Root.Props) => {
+const Toast = ({ ...props }: ToastPrimitive.Root.Props) => {
   return <ToastPrimitive.Root className={styles.toast} {...props} />
 }
 
-export const ToastContent = ({ ...props }: ToastPrimitive.Content.Props) => {
+const ToastContent = ({ ...props }: ToastPrimitive.Content.Props) => {
   return <ToastPrimitive.Content className={styles.content} {...props} />
 }
 
-export const ToastTitle = ({ ...props }: ToastPrimitive.Title.Props) => {
+const ToastTitle = ({ ...props }: ToastPrimitive.Title.Props) => {
   return <ToastPrimitive.Title className={styles.title} {...props} />
 }
 
-export const ToastDescription = ({ ...props }: ToastPrimitive.Description.Props) => {
+const ToastDescription = ({ ...props }: ToastPrimitive.Description.Props) => {
   return <ToastPrimitive.Description className={styles.description} {...props} />
 }
 
-export const ToastClose = ({ children, ...props }: ToastPrimitive.Close.Props) => {
+const ToastClose = ({ children, ...props }: ToastPrimitive.Close.Props) => {
   const t = useTranslate()
 
   return (
@@ -67,5 +67,3 @@ export const Toaster = ({ children }: { children: ReactNode }) => {
     </ToastPrimitive.Provider>
   )
 }
-
-export { toast }

@@ -2,10 +2,10 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import { Button, Loader } from '#/components/ui'
-import { formatSignedAmount } from '#/routes/-utils'
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
+import { formatSignedAmount } from '#/routes/-lib'
 
-import type { StudentOperationResult } from '../../-types'
+import type { StudentOperationResult } from '../../-lib'
 
 import styles from './student-operation-result-row.module.css'
 
@@ -121,12 +121,12 @@ export const StudentOperationResultRow = ({
           )}
           {result.historyCheck === 'checked' && (
             <>
-              {result.historyAcknowledged && (
+              {result.isHistoryAcknowledged && (
                 <p className={styles['success-text']}>
                   {t('admin.operations.result.history-acknowledged')}
                 </p>
               )}
-              {!result.historyAcknowledged && (
+              {!result.isHistoryAcknowledged && (
                 <p className={styles['success-text']}>
                   {t('admin.operations.result.history-checked')}
                 </p>

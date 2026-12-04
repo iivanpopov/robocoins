@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import { useResolvedPathname } from '#/routes/-hooks'
-import { getTabViewTransition } from '#/routes/-utils'
+import { getTabViewTransition } from '#/routes/-lib'
 
 import styles from './admin-learning-nav.module.css'
 

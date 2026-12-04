@@ -20,7 +20,7 @@ interface FormInputProps extends FormFieldProps {
   >
 }
 
-export const FormInput = (props: FormInputProps) => {
+export const FormInput = ({ id, label, description, error, input }: FormInputProps) => {
   const field = useFieldContext<string>()
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -28,10 +28,14 @@ export const FormInput = (props: FormInputProps) => {
   }
 
   return (
-    <FormBase id={props.id} label={props.label} description={props.description} error={props.error}>
-      {(controlProps) => (
+    <FormBase
+      id={id}
+      label={label}
+      description={description}
+      error={error}
+      onRenderControl={(controlProps) => (
         <Input
-          {...props.input}
+          {...input}
           {...controlProps}
           name={field.name}
           value={field.state.value}
@@ -39,6 +43,6 @@ export const FormInput = (props: FormInputProps) => {
           onBlur={field.handleBlur}
         />
       )}
-    </FormBase>
+    />
   )
 }

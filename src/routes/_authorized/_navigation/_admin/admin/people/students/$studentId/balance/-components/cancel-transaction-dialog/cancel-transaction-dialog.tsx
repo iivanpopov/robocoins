@@ -1,24 +1,14 @@
 import { useTranslate } from '@kanjou/react'
 
 import type { BalanceTransactionResponse } from '#/api/types'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, Loader } from '#/components/ui'
 
-import type { ApiErrorKind } from '../../../../-utils'
+import type { ApiErrorKind } from '../../../../-lib'
 
 import styles from './cancel-transaction-dialog.module.css'
 
 export interface CancelTransactionDialogProps {
-  open: boolean
+  isOpen: boolean
   transaction: BalanceTransactionResponse | null
   isPending: boolean
   errorKind: ApiErrorKind | null
@@ -30,18 +20,18 @@ export const CancelTransactionDialog = (props: CancelTransactionDialogProps) => 
   const t = useTranslate()
 
   return (
-    <AlertDialog open={props.open} onOpenChange={props.onOpenChange}>
-      <AlertDialogContent size="sm">
-        <AlertDialogHeader>
-          <AlertDialogTitle>{t('admin.balance.cancel.confirm.title')}</AlertDialogTitle>
+    <AlertDialog.Root open={props.isOpen} onOpenChange={props.onOpenChange}>
+      <AlertDialog.Content size="sm">
+        <AlertDialog.Header>
+          <AlertDialog.Title>{t('admin.balance.cancel.confirm.title')}</AlertDialog.Title>
           {!!props.transaction && (
-            <AlertDialogDescription>
+            <AlertDialog.Description>
               {t('admin.balance.cancel.confirm.description', {
                 amount: props.transaction.amount,
               })}
-            </AlertDialogDescription>
+            </AlertDialog.Description>
           )}
-        </AlertDialogHeader>
+        </AlertDialog.Header>
 
         <div role="alert">
           {props.errorKind === 'session' && <p className={styles.error}>{t('error.session')}</p>}
@@ -53,9 +43,9 @@ export const CancelTransactionDialog = (props: CancelTransactionDialogProps) => 
           )}
         </div>
 
-        <AlertDialogFooter>
-          <AlertDialogCancel disabled={props.isPending}>{t('action.cancel')}</AlertDialogCancel>
-          <AlertDialogAction
+        <AlertDialog.Footer>
+          <AlertDialog.Cancel disabled={props.isPending}>{t('action.cancel')}</AlertDialog.Cancel>
+          <AlertDialog.Action
             data-variant="danger"
             onClick={props.onConfirm}
             disabled={props.isPending}
@@ -63,9 +53,9 @@ export const CancelTransactionDialog = (props: CancelTransactionDialogProps) => 
           >
             {props.isPending && <Loader />}
             {t('balance.cancel.action')}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+          </AlertDialog.Action>
+        </AlertDialog.Footer>
+      </AlertDialog.Content>
+    </AlertDialog.Root>
   )
 }

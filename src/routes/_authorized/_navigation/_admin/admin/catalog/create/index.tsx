@@ -2,25 +2,23 @@ import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { Button, IconButton, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
-import { cn } from '#/utils/cn'
 
 import { RewardCategoryName, RewardFields } from '../-components'
-import { focusResultHeading } from '../../-utils'
-// import { RewardImagePicker } from '../-components'
+import { focusResultHeading } from '../../-lib'
 import { useCreateRewardPage } from './-hooks'
 
 import styles from './index.module.css'
 
 const CreateRewardPage = () => {
   const { state, mutations, functions } = useCreateRewardPage()
-  // const { state, mutations, functions, features } = useCreateRewardPage()
 
   const t = useTranslate()
 
   return (
-    <PageLayout.Root bottomSpace className={styles.page}>
+    <PageLayout.Root hasBottomSpace className={styles.page}>
       {!state.createdReward && (
         <>
           <PageLayout.Header align="end">
@@ -40,15 +38,9 @@ const CreateRewardPage = () => {
             <RewardFields
               draft={state.draft}
               errors={state.errors}
-              disabled={mutations.create.isPending}
+              isDisabled={mutations.create.isPending}
               onChange={functions.handleDraftChange}
             />
-            {/* No API integration: selected images are not included in the create request.
-            <RewardImagePicker
-              picker={features.imagePicker}
-              disabled={mutations.create.isPending}
-            />
-            */}
 
             {mutations.create.isError && (
               <InlineError onRetry={functions.handleRetry} isRetrying={mutations.create.isPending}>
@@ -102,40 +94,6 @@ const CreateRewardPage = () => {
               </dd>
             </div>
           </dl>
-
-          {/* No API integration: image previews do not represent saved reward images.
-          {features.imagePicker.state.selection && (
-            <div className={styles['image-preview']}>
-              <h2 className={styles['preview-title']}>{t('admin.catalog.create.success.image')}</h2>
-              <div className={styles['preview-body']}>
-                <div className={styles['preview-media']}>
-                  {!features.imagePicker.state.isPreviewBroken && (
-                    <img
-                      src={features.imagePicker.state.selection.url}
-                      alt=""
-                      onError={features.imagePicker.functions.handlePreviewError}
-                    />
-                  )}
-                  {features.imagePicker.state.isPreviewBroken && (
-                    <span className="i-ph:image-broken-bold" aria-hidden="true" />
-                  )}
-                </div>
-                <p className={styles['preview-description']}>
-                  {t('admin.catalog.create.success.image.description')}
-                </p>
-              </div>
-              {features.imagePicker.state.isPreviewBroken && (
-                <p className={styles['preview-error']} role="alert">
-                  {t('admin.catalog.image.error.preview')}
-                </p>
-              )}
-            </div>
-          )}
-
-          {!features.imagePicker.state.selection && (
-            <p className={styles['image-empty']}>{t('admin.catalog.create.success.no-image')}</p>
-          )}
-          */}
 
           <div className={styles.actions}>
             <Link

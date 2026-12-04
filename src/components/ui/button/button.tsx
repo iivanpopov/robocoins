@@ -1,6 +1,6 @@
 import { Button as ButtonPrimitive } from '@base-ui/react'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './button.module.css'
 
@@ -9,15 +9,12 @@ export interface ButtonProps extends ButtonPrimitive.Props {
   size?: 'sm' | 'md' | 'lg'
 }
 
-export const Button = (props: ButtonProps) => {
-  const variant = props.variant ?? 'contain'
-  const buttonProps = { ...props, size: undefined, variant: undefined }
-
+export const Button = ({ variant = 'contain', size = 'md', className, ...props }: ButtonProps) => {
   return (
     <ButtonPrimitive
-      {...buttonProps}
-      data-ui-size={props.size ?? 'md'}
-      className={cn(styles.button, styles[variant], props.className)}
+      {...props}
+      data-ui-size={size}
+      className={cn(styles.button, styles[variant], className)}
     />
   )
 }

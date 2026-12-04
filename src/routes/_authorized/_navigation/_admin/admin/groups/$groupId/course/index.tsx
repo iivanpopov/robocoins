@@ -1,21 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import {
-  Button,
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  IconButton,
-  Loader,
-  Select,
-} from '#/components/ui'
+import { Button, Field, IconButton, Loader, Select } from '#/components/ui'
 import { CategoryIcon } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
-import { parseGroupIdParams } from '../../-utils'
+import { parseGroupIdParams } from '../../-lib'
 import { useGroupCoursePage } from './-hooks'
 
 const GroupCourseRoute = () => {
@@ -102,11 +93,11 @@ const GroupCoursePage = () => {
         <GroupForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('admin.groups.change-course.action')}
-          submitDisabled={state.isUnchanged}
+          isSubmitDisabled={state.isUnchanged}
           note={t('admin.groups.change-course.note')}
         >
           <Field>
-            <FieldLabel htmlFor="group-change-course">{t('courses.label')}</FieldLabel>
+            <Field.Label htmlFor="group-change-course">{t('courses.label')}</Field.Label>
             <Select.Root
               name="courseId"
               value={features.courseField.value || null}
@@ -125,10 +116,10 @@ const GroupCoursePage = () => {
               </Select.Content>
             </Select.Root>
             {!!features.courseField.error && (
-              <FieldError>{t('admin.groups.create.course-error')}</FieldError>
+              <Field.Error>{t('admin.groups.create.course-error')}</Field.Error>
             )}
             {state.isUnchanged && (
-              <FieldDescription>{t('admin.groups.change-course.same')}</FieldDescription>
+              <Field.Description>{t('admin.groups.change-course.same')}</Field.Description>
             )}
           </Field>
         </GroupForm>

@@ -1,21 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useSearch } from '@tanstack/react-router'
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  IconButton,
-  InputGroup,
-  Loader,
-  Select,
-} from '#/components/ui'
+import { AlertDialog, Button, IconButton, InputGroup, Loader, Select } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { ApiErrorNotice } from '../../-components'
@@ -51,7 +37,7 @@ const PracticeContent = () => {
 
   return (
     <PageLayout.Root className={styles.page}>
-      <PageLayout.Header centered>
+      <PageLayout.Header position="center">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/operations" />}
@@ -155,8 +141,8 @@ const PracticeContent = () => {
                       <PracticeGroupOption
                         key={group.id}
                         group={group}
-                        selected={state.selectedGroupId === group.id}
-                        disabled={state.isAwarding || state.unknownResult}
+                        isSelected={state.selectedGroupId === group.id}
+                        isDisabled={state.isAwarding || state.unknownResult}
                         onSelect={functions.handleSelectGroup}
                       />
                     ))}
@@ -262,7 +248,7 @@ const PracticeContent = () => {
             result={state.awardResult}
             studentNames={state.groupStudentNames}
             groupStudentsCount={state.groupStudentsCount}
-            refreshError={state.refreshError}
+            hasRefreshError={state.refreshError}
             isRefreshing={state.isRefreshing}
             onReset={functions.handleResetAward}
             onRefreshData={functions.handleRefreshData}
@@ -270,32 +256,34 @@ const PracticeContent = () => {
         </article>
       )}
 
-      <AlertDialog open={state.isConfirmOpen} onOpenChange={functions.handleConfirmOpenChange}>
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('admin.operations.practice.confirm.title')}</AlertDialogTitle>
+      <AlertDialog.Root open={state.isConfirmOpen} onOpenChange={functions.handleConfirmOpenChange}>
+        <AlertDialog.Content size="sm">
+          <AlertDialog.Header>
+            <AlertDialog.Title>{t('admin.operations.practice.confirm.title')}</AlertDialog.Title>
             {!!state.selectedGroup && (
-              <AlertDialogDescription>
+              <AlertDialog.Description>
                 {t('admin.operations.practice.confirm.description', {
                   group: state.selectedGroup.name,
                   count: state.groupStudentsCount,
                 })}
-              </AlertDialogDescription>
+              </AlertDialog.Description>
             )}
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={state.isAwarding}>{t('action.cancel')}</AlertDialogCancel>
-            <AlertDialogAction
+          </AlertDialog.Header>
+          <AlertDialog.Footer>
+            <AlertDialog.Cancel disabled={state.isAwarding}>
+              {t('action.cancel')}
+            </AlertDialog.Cancel>
+            <AlertDialog.Action
               onClick={functions.handleConfirmAward}
               disabled={state.isAwarding}
               aria-busy={state.isAwarding}
             >
               {state.isAwarding && <Loader />}
               {t('action.award')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+            </AlertDialog.Action>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog.Root>
     </PageLayout.Root>
   )
 }

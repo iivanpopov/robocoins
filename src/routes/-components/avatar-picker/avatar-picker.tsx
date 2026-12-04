@@ -1,33 +1,33 @@
 import type { Avatar } from '#/routes/-constants'
 
 import { UserAvatar } from '../user-avatar'
-import { VisualPickerGrid, VisualPickerTile } from '../visual-picker'
+import { VisualPicker } from '../visual-picker'
 import { useAvatarPicker } from './hooks'
 
 export interface AvatarPickerProps {
   value: Avatar
   onChange: (avatar: Avatar) => void
   name: string
-  disabled?: boolean
+  isDisabled?: boolean
 }
 
 export const AvatarPicker = (props: AvatarPickerProps) => {
   const picker = useAvatarPicker(props)
 
   return (
-    <VisualPickerGrid label={picker.state.label} layout="avatar">
+    <VisualPicker.Grid label={picker.state.label} layout="avatar">
       {picker.state.items.map((item) => (
-        <VisualPickerTile
+        <VisualPicker.Tile
           key={item.avatar}
           label={item.label}
           layout="avatar"
           isSelected={item.isSelected}
-          disabled={props.disabled}
+          isDisabled={props.isDisabled}
           onClick={() => picker.functions.handleSelect(item.avatar)}
         >
           <UserAvatar name={props.name} avatar={item.avatar} size="lg" />
-        </VisualPickerTile>
+        </VisualPicker.Tile>
       ))}
-    </VisualPickerGrid>
+    </VisualPicker.Grid>
   )
 }

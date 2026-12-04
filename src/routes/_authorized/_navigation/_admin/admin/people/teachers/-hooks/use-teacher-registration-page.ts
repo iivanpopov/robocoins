@@ -9,8 +9,8 @@ import { useRegisterTeacherTeacherRegisterPost } from '#/api/hooks/useRegisterTe
 import { toast } from '#/components/ui'
 import { useField } from '#/hooks/use-field'
 
+import { getRequestErrorStatus } from '../-lib'
 import { TeacherRegistrationSchema } from '../-schemas'
-import { getRequestErrorStatus } from '../-utils'
 
 export const useTeacherRegistrationPage = () => {
   const navigate = useNavigate()

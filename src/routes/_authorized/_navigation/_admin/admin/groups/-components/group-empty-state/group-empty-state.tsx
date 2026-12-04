@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './group-empty-state.module.css'
 
@@ -13,11 +13,11 @@ export interface GroupEmptyStateProps {
 }
 
 export const GroupEmptyState = ({
+  className,
   icon,
   title,
   description,
   children,
-  className,
 }: GroupEmptyStateProps) => {
   return (
     <div className={cn(styles.empty, className)}>

@@ -1,8 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 
 import type { BalanceLeaderboardEntry } from '#/api/types'
+import { cn } from '#/lib/cn'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import { cn } from '#/utils/cn'
 
 import styles from './leaderboard-row.module.css'
 
@@ -11,7 +11,7 @@ export interface LeaderboardRowProps {
   isCurrent: boolean
 }
 
-export const LeaderboardRow = ({ entry, isCurrent }: LeaderboardRowProps) => {
+export const LeaderboardRow = ({ isCurrent, entry }: LeaderboardRowProps) => {
   const t = useTranslate()
 
   return (

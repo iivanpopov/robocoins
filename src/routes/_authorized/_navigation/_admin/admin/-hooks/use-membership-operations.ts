@@ -13,8 +13,8 @@ import type {
   MembershipOperationResult,
   MembershipRemovalStatus,
   MembershipStudentCandidate,
-} from '../-types'
-import { getResponseErrorStatus } from '../-utils'
+} from '../-lib'
+import { getResponseErrorStatus } from '../-lib'
 
 type MembershipReadResult = 'member' | 'notMember' | 'unknown'
 
@@ -166,6 +166,7 @@ export const useMembershipOperations = () => {
       for (let index = 0; index < input.students.length; index += 1) {
         const student = input.students[index]
         let result = nextResults[index]
+        if (!student || !result) continue
 
         if (
           input.mode !== 'remove' &&

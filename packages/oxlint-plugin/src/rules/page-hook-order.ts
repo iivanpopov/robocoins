@@ -64,18 +64,23 @@ export const pageHookOrderRule = defineRule({
       }
 
       const pageHookIndex = hookCalls.findIndex((call) => isPageModelHookName(call.name))
-      if (pageHookIndex > 0) {
+      const pageHookCall = pageHookIndex > 0 ? hookCalls[pageHookIndex] : undefined
+      if (pageHookCall) {
         context.report({
-          node: hookCalls[pageHookIndex].node,
+          node: pageHookCall.node,
           message: 'Call `use*Page()` as the first hook in a route page component.',
         })
       }
 
       const translateIndex = hookCalls.findIndex((call) => call.name === 'useTranslate')
       const expectedTranslateIndex = pageHookIndex !== -1 ? 1 : 0
-      if (translateIndex !== -1 && translateIndex !== expectedTranslateIndex) {
+      const translateCall =
+        translateIndex !== -1 && translateIndex !== expectedTranslateIndex
+          ? hookCalls[translateIndex]
+          : undefined
+      if (translateCall) {
         context.report({
-          node: hookCalls[translateIndex].node,
+          node: translateCall.node,
           message:
             pageHookIndex !== -1
               ? 'Call `useTranslate()` immediately after `use*Page()`.'

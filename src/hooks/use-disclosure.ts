@@ -6,7 +6,7 @@ export interface UseDisclosureOptions {
 }
 
 export interface UseDisclosureReturn {
-  opened: boolean
+  isOpen: boolean
   close: () => void
   open: () => void
   toggle: (value?: boolean) => void
@@ -16,14 +16,14 @@ export const useDisclosure = (
   initialValue = false,
   options?: UseDisclosureOptions,
 ): UseDisclosureReturn => {
-  const [opened, setOpened] = useState(initialValue)
+  const [isOpen, setIsOpen] = useState(initialValue)
   const openedRef = useRef(initialValue)
 
   const toggle = (value = !openedRef.current) => {
     if (openedRef.current === value) return
 
     openedRef.current = value
-    setOpened(value)
+    setIsOpen(value)
 
     if (value) {
       options?.onOpen?.()
@@ -35,5 +35,5 @@ export const useDisclosure = (
   const open = () => toggle(true)
   const close = () => toggle(false)
 
-  return { opened, close, open, toggle }
+  return { isOpen, close, open, toggle }
 }

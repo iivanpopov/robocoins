@@ -1,51 +1,53 @@
 import { useRender } from '@base-ui/react/use-render'
 import type { ComponentProps } from 'react'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './page-layout.module.css'
 
 export type PageLayoutVariant = 'compact' | 'comfortable'
 
 export interface PageLayoutRootProps extends useRender.ComponentProps<'section'> {
-  bottomSpace?: boolean
+  hasBottomSpace?: boolean
   variant?: PageLayoutVariant
 }
 
 export interface PageLayoutHeaderProps extends ComponentProps<'header'> {
   align?: 'start' | 'end'
-  centered?: boolean
+  position?: 'default' | 'center'
   size?: 'default' | 'compact'
 }
 
-const Root = (props: PageLayoutRootProps) => {
-  const elementProps = { ...props }
-  delete elementProps.bottomSpace
-  delete elementProps.variant
-  delete elementProps.render
-
+const Root = ({
+  hasBottomSpace,
+  variant = 'compact',
+  className,
+  render,
+  ...props
+}: PageLayoutRootProps) => {
   return useRender({
     defaultTagName: 'section',
-    render: props.render,
+    render,
     props: {
-      ...elementProps,
-      className: cn(styles.page, props.bottomSpace && styles['bottom-space'], props.className),
-      'data-variant': props.variant ?? 'compact',
+      ...props,
+      className: cn(styles.page, hasBottomSpace && styles['bottom-space'], className),
+      'data-variant': variant,
     },
   })
 }
 
 const Header = ({
   align = 'start',
-  centered,
+  position = 'default',
   size = 'default',
   className,
   ...props
 }: PageLayoutHeaderProps) => {
   return (
     <header
-      className={cn(styles.header, centered && styles.centered, className)}
+      className={cn(styles.header, className)}
       data-align={align}
+      data-position={position}
       data-size={size}
       {...props}
     />

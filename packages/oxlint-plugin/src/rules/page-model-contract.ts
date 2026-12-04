@@ -28,7 +28,7 @@ const getReturnedObject = (
   }
   for (let i = fn.body.body.length - 1; i >= 0; i -= 1) {
     const stmt = fn.body.body[i]
-    if (stmt.type === 'ReturnStatement' && stmt.argument) {
+    if (stmt?.type === 'ReturnStatement' && stmt.argument) {
       const unwrapped = unwrapExpression(stmt.argument)
       return unwrapped.type === 'ObjectExpression' ? unwrapped : null
     }

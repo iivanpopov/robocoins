@@ -1,17 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 
-import {
-  Button,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  Loader,
-  Typography,
-} from '#/components/ui'
+import { Drawer, Button, Loader, Typography } from '#/components/ui'
 import { LearningCard } from '#/routes/-components'
 import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-utils'
+import { parseGroupSchedule } from '#/routes/-lib'
 import { AuthLayout } from '#/routes/_auth/-components'
 
 import { useStepGroup } from './hooks'
@@ -25,14 +17,14 @@ export const StepGroup = () => {
 
   return (
     <AuthLayout.Form className={styles.form} onSubmit={functions.handleSubmit}>
-      <DrawerHeader className={styles.header}>
-        <DrawerTitle className={styles.title}>{t('step.group.title')}</DrawerTitle>
+      <Drawer.Header className={styles.header}>
+        <Drawer.Title className={styles.title}>{t('step.group.title')}</Drawer.Title>
         {state.course && (
-          <DrawerDescription className={styles.description}>
+          <Drawer.Description className={styles.description}>
             {t('step.group.description', { course: state.course.name })}
-          </DrawerDescription>
+          </Drawer.Description>
         )}
-      </DrawerHeader>
+      </Drawer.Header>
       <div className={styles.groups}>
         {queries.courses.isPending && <Loader />}
         {queries.courses.isError && (
@@ -80,11 +72,11 @@ export const StepGroup = () => {
         )}
       </div>
       {!!state.course?.groups?.length && (
-        <DrawerFooter className={styles.footer}>
+        <Drawer.Footer className={styles.footer}>
           <Button size="lg" type="submit" disabled={!queries.courses.isSuccess}>
             {t('action.next.title')}
           </Button>
-        </DrawerFooter>
+        </Drawer.Footer>
       )}
     </AuthLayout.Form>
   )

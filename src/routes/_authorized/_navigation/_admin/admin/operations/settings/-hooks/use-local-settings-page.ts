@@ -7,11 +7,11 @@ import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStuden
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { useAppForm } from '#/lib/form'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { getApiErrorKind } from '#/routes/_authorized/_navigation/_admin/admin/-utils'
+import { getApiErrorKind } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
+import { getInvalidTariffReasonKeys } from '../-lib'
 import { CorrectionStateSchema, TariffStateSchema } from '../-schemas'
-import { getInvalidTariffReasonKeys } from '../-utils'
-import type { LocalCorrectionDraft, LocalTariffDraft } from '../../-types'
+import type { LocalCorrectionDraft, LocalTariffDraft } from '../../-lib'
 
 interface CorrectionValues {
   studentId: string

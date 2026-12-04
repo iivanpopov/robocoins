@@ -1,11 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { Button, Field, FieldError, FieldLabel, IconButton, Input } from '#/components/ui'
+import { Button, Field, IconButton, Input } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { CourseForm, ResultPanel } from '../../../-components'
-import { parseCategoryKeyParams } from '../../../-utils'
+import { parseCategoryKeyParams } from '../../../-lib'
 import { useCategoryRenamePage } from './-hooks'
 
 import styles from './index.module.css'
@@ -51,9 +51,9 @@ const CategoryRenamePage = () => {
       {!state.renamedName && (
         <CourseForm onSubmit={functions.handleSubmit} submitLabel={t('action.rename')}>
           <Field>
-            <FieldLabel htmlFor="category-rename-name">
+            <Field.Label htmlFor="category-rename-name">
               {t('admin.courses.categories.name-label')}
-            </FieldLabel>
+            </Field.Label>
             <Input
               id="category-rename-name"
               name="name"
@@ -65,7 +65,7 @@ const CategoryRenamePage = () => {
               onBlur={features.nameField.handleBlur}
             />
             {features.nameField.error && (
-              <FieldError>{t('admin.courses.categories.name-error')}</FieldError>
+              <Field.Error>{t('admin.courses.categories.name-error')}</Field.Error>
             )}
           </Field>
         </CourseForm>

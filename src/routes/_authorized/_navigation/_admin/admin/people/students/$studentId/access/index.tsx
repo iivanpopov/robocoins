@@ -1,26 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  IconButton,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { PageLayout } from '#/routes/-components/page-layout'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import { cn } from '#/utils/cn'
 
 import { StudentRequestError } from '../-components'
-// import { StudentResultPanel } from '../-components'
-import { parseStudentIdParams } from '../-utils'
+import { parseStudentIdParams } from '../-lib'
 import { useStudentAccessPage } from './-hooks'
 
 import styles from './index.module.css'
@@ -46,7 +33,7 @@ const StudentAccessPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root bottomSpace>
+    <PageLayout.Root hasBottomSpace>
       <PageLayout.Header>
         <IconButton
           nativeButton={false}
@@ -160,93 +147,28 @@ const StudentAccessPage = () => {
             )}
           </section>
 
-          {/* No API integration: session revocation only updates local state.
-          {!state.isRevokedLocally && (
-            <section className={styles.card}>
-              <h2 className={styles['section-title']}>{t('students.access.sessions.title')}</h2>
-              <p className={styles.note}>{t('students.access.sessions.note')}</p>
-              <div className={styles.actions}>
-                <Button variant="ghost" onClick={functions.handleOpenRevokeDialog}>
-                  {t('access.sessions.end')}
-                </Button>
-              </div>
-            </section>
-          )}
-
-          {state.isRevokedLocally && (
-            <StudentResultPanel
-              title={t('access.sessions.result-title')}
-              description={t('students.access.sessions.result-description')}
-              details={[
-                {
-                  label: t('role.student'),
-                  value: state.name,
-                },
-              ]}
-            >
-              <Button variant="ghost" onClick={functions.handleResetRevokeResult}>
-                {t('students.access.sessions.again')}
-              </Button>
-              <Button
-                nativeButton={false}
-                render={
-                  <Link
-                    to="/admin/people/students/$studentId"
-                    params={{ studentId: state.studentId }}
-                  />
-                }
-              >
-                {t('navigation.profile')}
-              </Button>
-            </StudentResultPanel>
-          )}
-
-          */}
-
-          <AlertDialog
+          <AlertDialog.Root
             open={state.isResetDialogOpen}
             onOpenChange={functions.handleResetDialogOpenChange}
           >
-            <AlertDialogContent size="sm">
-              <AlertDialogHeader>
-                <AlertDialogTitle>{t('access.code.reset-confirm-title')}</AlertDialogTitle>
-                <AlertDialogDescription>
+            <AlertDialog.Content size="sm">
+              <AlertDialog.Header>
+                <AlertDialog.Title>{t('access.code.reset-confirm-title')}</AlertDialog.Title>
+                <AlertDialog.Description>
                   {t('students.access.code.reset-confirm-description', { name: state.name })}
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-                <AlertDialogAction
+                </AlertDialog.Description>
+              </AlertDialog.Header>
+              <AlertDialog.Footer>
+                <AlertDialog.Cancel>{t('action.cancel')}</AlertDialog.Cancel>
+                <AlertDialog.Action
                   onClick={functions.handleConfirmReset}
                   disabled={mutations.reset.isPending}
                 >
                   {t('access.code.reset')}
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-
-          {/* No API integration: this confirmation does not revoke server sessions.
-          <AlertDialog
-            open={state.isRevokeDialogOpen}
-            onOpenChange={functions.handleRevokeDialogOpenChange}
-          >
-            <AlertDialogContent size="sm">
-              <AlertDialogHeader>
-                <AlertDialogTitle>{t('access.sessions.confirm-title')}</AlertDialogTitle>
-                <AlertDialogDescription>
-                  {t('students.access.sessions.confirm-description', { name: state.name })}
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-                <AlertDialogAction data-variant="danger" onClick={functions.handleConfirmRevoke}>
-                  {t('action.continue-locally')}
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-          */}
+                </AlertDialog.Action>
+              </AlertDialog.Footer>
+            </AlertDialog.Content>
+          </AlertDialog.Root>
         </>
       )}
     </PageLayout.Root>

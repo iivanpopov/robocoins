@@ -1,46 +1,39 @@
 import { Checkbox } from '#/components/ui'
 import { UserCard } from '#/routes/-components'
 
-import type { MembershipStudentCandidate } from '../../../../../-types'
+import type { MembershipStudentCandidate } from '../../../../../-lib'
 
 export interface MembershipStudentOptionProps {
   id: string
   student: MembershipStudentCandidate
-  checked: boolean
-  disabled?: boolean
+  isChecked: boolean
+  isDisabled?: boolean
   meta?: string
   onCheckedChange: (studentId: number, checked: boolean) => void
 }
 
-export const MembershipStudentOption = ({
-  id,
-  student,
-  checked,
-  disabled,
-  meta,
-  onCheckedChange,
-}: MembershipStudentOptionProps) => {
+export const MembershipStudentOption = (props: MembershipStudentOptionProps) => {
   const handleCheckedChange = (value: boolean | 'indeterminate') => {
-    onCheckedChange(student.id, value === true)
+    props.onCheckedChange(props.student.id, value === true)
   }
 
   return (
-    <UserCard.Root selected={checked}>
+    <UserCard.Root isSelected={props.isChecked}>
       <Checkbox
-        id={id}
+        id={props.id}
         size="lg"
-        checked={checked}
-        disabled={disabled}
+        checked={props.isChecked}
+        disabled={props.isDisabled}
         onCheckedChange={handleCheckedChange}
       />
       <UserCard.Avatar
-        name={student.name}
-        avatar={student.avatar}
-        avatarRing={student.avatarRing}
+        name={props.student.name}
+        avatar={props.student.avatar}
+        avatarRing={props.student.avatarRing}
       />
-      <UserCard.Content render={<label htmlFor={id} />}>
-        <UserCard.Name>{student.name}</UserCard.Name>
-        {meta && <UserCard.Description>{meta}</UserCard.Description>}
+      <UserCard.Content render={<label htmlFor={props.id} />}>
+        <UserCard.Name>{props.student.name}</UserCard.Name>
+        {props.meta && <UserCard.Description>{props.meta}</UserCard.Description>}
       </UserCard.Content>
     </UserCard.Root>
   )

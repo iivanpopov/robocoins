@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
-import type { HookTarget } from '#/utils/helpers'
-import { isTarget } from '#/utils/helpers'
+import type { HookTarget } from '#/lib/helpers'
+import { isTarget } from '#/lib/helpers'
 
 import type { StateRef } from './use-ref-state'
 import { useRefState } from './use-ref-state'
@@ -26,7 +26,7 @@ export interface UseSwipeValue {
 
 export interface UseSwipeReturn {
   snapshot: UseSwipeValue
-  swiping: boolean
+  isSwiping: boolean
   watch: () => UseSwipeValue
 }
 
@@ -84,7 +84,7 @@ export const useSwipe = ((...params: any[]) => {
         : params[0]
   ) as UseSwipeOptions | undefined
 
-  const [swiping, setSwiping] = useState(false)
+  const [isSwiping, setSwiping] = useState(false)
   const internalRef = useRefState<Element>()
   const snapshotRef = useRef<UseSwipeValue>({
     direction: 'none',
@@ -214,6 +214,6 @@ export const useSwipe = ((...params: any[]) => {
     }
   }, [target && isTarget.getRawElement(target), internalRef.state])
 
-  if (target) return { swiping, snapshot: snapshotRef.current, watch }
-  return { ref: internalRef, swiping, snapshot: snapshotRef.current, watch }
+  if (target) return { isSwiping, snapshot: snapshotRef.current, watch }
+  return { ref: internalRef, isSwiping, snapshot: snapshotRef.current, watch }
 }) as UseSwipe

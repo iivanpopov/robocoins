@@ -5,8 +5,8 @@ import type { StudentDrawerProps } from '../student-drawer'
 export const useStudentDrawer = (props: StudentDrawerProps) => {
   const navigate = useNavigate()
 
-  const handleOpenChange = (open: boolean) => {
-    props.onOpenChange(open)
+  const handleOpenChange = (isOpen: boolean) => {
+    props.onOpenChange(isOpen)
   }
 
   const handleClose = () => {

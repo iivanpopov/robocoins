@@ -1,7 +1,7 @@
 import type { FormEvent, ReactNode } from 'react'
 
 import { Button, Loader } from '#/components/ui'
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './group-form.module.css'
 
@@ -9,41 +9,32 @@ export interface GroupFormProps {
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
   submitLabel: string
   isSubmitting?: boolean
-  submitDisabled?: boolean
+  isSubmitDisabled?: boolean
   submitClassName?: string
   note?: string
   children: ReactNode
   className?: string
 }
 
-export const GroupForm = ({
-  onSubmit,
-  submitLabel,
-  isSubmitting,
-  submitDisabled,
-  submitClassName,
-  note,
-  children,
-  className,
-}: GroupFormProps) => {
+export const GroupForm = (props: GroupFormProps) => {
   return (
-    <form className={cn(styles.form, className)} onSubmit={onSubmit} noValidate>
-      {note && (
+    <form className={cn(styles.form, props.className)} onSubmit={props.onSubmit} noValidate>
+      {props.note && (
         <p className={styles.note}>
           <span aria-hidden="true" className="i-ph:info-bold" />
-          <span>{note}</span>
+          <span>{props.note}</span>
         </p>
       )}
-      <div className={styles.fields}>{children}</div>
+      <div className={styles.fields}>{props.children}</div>
       <div className={styles.actions}>
         <Button
           type="submit"
-          className={submitClassName}
-          disabled={isSubmitting || submitDisabled}
-          aria-busy={isSubmitting}
+          className={props.submitClassName}
+          disabled={props.isSubmitting || props.isSubmitDisabled}
+          aria-busy={props.isSubmitting}
         >
-          {isSubmitting && <Loader />}
-          {submitLabel}
+          {props.isSubmitting && <Loader />}
+          {props.submitLabel}
         </Button>
       </div>
     </form>

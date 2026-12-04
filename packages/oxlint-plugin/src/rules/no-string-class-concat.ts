@@ -19,7 +19,7 @@ export const noStringClassConcatRule = defineRule({
 
       const expression = node.value.expression
 
-      if (expression.type === 'TemplateLiteral' && expression.expressions.length > 0) {
+      if (expression.type === 'TemplateLiteral' && expression.expressions.length) {
         context.report({
           node: expression,
           message: 'Use `cn(...)` instead of template literal interpolation in `className`.',

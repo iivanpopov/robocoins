@@ -4,20 +4,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getGroupByIdGroupIdGroupIdGetQueryOptions } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
-import {
-  AlertDialog,
-  AlertDialogTrigger,
-  AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogCancel,
-  AlertDialogAction,
-  Button,
-  IconButton,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
 import { InlineError, PageLayout, UserCard } from '#/routes/-components'
 
 import { LessonRewards, RewardsGuide, StudentDrawer, StudentSearchBar } from './-components'
@@ -31,8 +18,8 @@ const GroupStudentsPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root bottomSpace className={styles.page}>
-      <PageLayout.Header align="end" centered size="compact">
+    <PageLayout.Root hasBottomSpace className={styles.page}>
+      <PageLayout.Header align="end" position="center" size="compact">
         <PageLayout.Actions>
           <IconButton nativeButton={false} render={<Link to="/group" />} title={t('group.back')}>
             <span aria-hidden="true" className="i-ph:arrow-left-bold" />
@@ -99,46 +86,46 @@ const GroupStudentsPage = () => {
       )}
 
       <div className={styles['practice-award']}>
-        <AlertDialog
+        <AlertDialog.Root
           open={state.isPracticeDialogOpen}
           onOpenChange={functions.handlePracticeDialogOpenChange}
         >
-          <AlertDialogTrigger
+          <AlertDialog.Trigger
             render={<Button className={styles['practice-award-btn']} />}
             disabled={!state.canAwardPractice || mutations.awardPractice.isPending}
           >
             <span aria-hidden="true" className="i-ph:coin-bold" />
             {t('group.practice.award')}
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>{t('group.practice.confirm.title')}</AlertDialogTitle>
-              <AlertDialogDescription>
+          </AlertDialog.Trigger>
+          <AlertDialog.Content>
+            <AlertDialog.Header>
+              <AlertDialog.Title>{t('group.practice.confirm.title')}</AlertDialog.Title>
+              <AlertDialog.Description>
                 {t('group.practice.confirm.description', { count: state.studentsCount })}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
+              </AlertDialog.Description>
+            </AlertDialog.Header>
             {mutations.awardPractice.isError && (
               <InlineError>{t('group.practice.error')}</InlineError>
             )}
-            <AlertDialogFooter>
-              <AlertDialogCancel disabled={mutations.awardPractice.isPending}>
+            <AlertDialog.Footer>
+              <AlertDialog.Cancel disabled={mutations.awardPractice.isPending}>
                 {t('action.cancel')}
-              </AlertDialogCancel>
-              <AlertDialogAction
+              </AlertDialog.Cancel>
+              <AlertDialog.Action
                 onClick={functions.handleAwardPractice}
                 disabled={!state.canAwardPractice || mutations.awardPractice.isPending}
                 aria-busy={mutations.awardPractice.isPending}
               >
                 {mutations.awardPractice.isPending && <Loader />}
                 {t('action.award')}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+              </AlertDialog.Action>
+            </AlertDialog.Footer>
+          </AlertDialog.Content>
+        </AlertDialog.Root>
       </div>
 
       <StudentDrawer
-        open={state.isDrawerOpen}
+        isOpen={state.isDrawerOpen}
         groupId={state.groupId}
         student={state.selectedStudent}
         onOpenChange={functions.handleDrawerOpenChange}
@@ -149,13 +136,15 @@ const GroupStudentsPage = () => {
 }
 
 export const Route = createFileRoute('/_authorized/_teacher/group/$groupId')({
-  loader: async ({ context, params }) => {
+  loader: async (props) => {
     await Promise.allSettled([
-      context.queryClient.query(
-        getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: Number(params.groupId) } }),
+      props.context.queryClient.query(
+        getGroupByIdGroupIdGroupIdGetQueryOptions({
+          path: { group_id: Number(props.params.groupId) },
+        }),
       ),
-      context.queryClient.query(getCoursesCourseGetQueryOptions()),
-      context.queryClient.query(
+      props.context.queryClient.query(getCoursesCourseGetQueryOptions()),
+      props.context.queryClient.query(
         getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions(),
       ),
     ])

@@ -2,8 +2,8 @@ import { useNavigate, useParams } from '@tanstack/react-router'
 
 import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
 
-import type { GroupErrorKey } from '../../-types'
-import { getGroupErrorKey, getGroupErrorStatus } from '../../-utils'
+import type { GroupErrorKey } from '../../-lib'
+import { getGroupErrorKey, getGroupErrorStatus } from '../../-lib'
 import { useGroupWithCourse } from './use-group-with-course'
 
 export const useGroupDetailsPage = () => {

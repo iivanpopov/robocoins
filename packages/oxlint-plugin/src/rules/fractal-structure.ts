@@ -30,7 +30,7 @@ const isValidSegmentName = (segment: string, isFile: boolean): boolean => {
   }
   if (baseName.startsWith('_') || baseName.startsWith('-')) {
     const stripped = baseName.slice(1)
-    return stripped.length > 0 && isKebabCase(stripped)
+    return Boolean(stripped.length) && isKebabCase(stripped)
   }
   return isKebabCase(baseName)
 }
@@ -88,7 +88,8 @@ const resolveSrcImportPath = (currentSrcRel: string, source: string): string | n
 const getModuleOwnerPrefix = (srcRelPath: string): string | null => {
   const parts = srcRelPath.split('/')
   for (let i = 0; i < parts.length; i += 1) {
-    if (SLICE_DIRS.has(parts[i])) {
+    const part = parts[i]
+    if (part !== undefined && SLICE_DIRS.has(part)) {
       return parts.slice(0, i).join('/')
     }
   }
@@ -106,7 +107,7 @@ const getRouteOwnerPrefix = (srcRelPath: string, isFilePath: boolean): string | 
   const routeParts: string[] = []
   for (let i = 0; i < limit; i += 1) {
     const part = parts[i]
-    if (part.startsWith('-')) {
+    if (part === undefined || part.startsWith('-')) {
       break
     }
     if (!isFilePath && i === parts.length - 1) {
@@ -148,6 +149,9 @@ export const fractalStructureRule = defineRule({
 
       for (let i = 0; i < segments.length; i += 1) {
         const segment = segments[i]
+        if (segment === undefined) {
+          continue
+        }
         const isFile = i === segments.length - 1
         if (!isValidSegmentName(segment, isFile)) {
           context.report({
@@ -187,7 +191,7 @@ export const fractalStructureRule = defineRule({
         return
       }
       const source = node.source.value
-      const isDomainAgnosticFile = !rel.startsWith('routes/') && rel !== 'client.tsx'
+      const isDomainAgnosticFile = !rel.startsWith('routes/') && rel !== 'main.tsx'
       if (
         isDomainAgnosticFile &&
         (source === '#/api' || source.startsWith('#/api/') || source.includes('generated/api'))
@@ -200,7 +204,7 @@ export const fractalStructureRule = defineRule({
       }
 
       const targetPath = resolveSrcImportPath(rel, source)
-      if (!targetPath) {
+      if (!targetPath || rel === 'main.tsx') {
         return
       }
 

@@ -2,8 +2,8 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import { Button } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
-import { cn } from '#/utils/cn'
 
 import styles from './teacher-request-error.module.css'
 
@@ -16,11 +16,11 @@ export interface TeacherRequestErrorProps {
 }
 
 export const TeacherRequestError = ({
-  status,
-  message,
+  className,
   onRetry,
   isRetrying,
-  className,
+  status,
+  message,
 }: TeacherRequestErrorProps) => {
   const t = useTranslate()
 

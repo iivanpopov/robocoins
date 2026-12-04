@@ -2,8 +2,8 @@ import { useParams } from '@tanstack/react-router'
 
 import { useGetGroupsByCourseIdGroupCourseCourseIdGet } from '#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet'
 
-import type { CourseErrorKey } from '../../-types'
-import { getCourseErrorKey } from '../../-utils'
+import type { CourseErrorKey } from '../../-lib'
+import { getCourseErrorKey } from '../../-lib'
 import { useCourseRecord } from './use-course-record'
 
 export const useCourseDetailsPage = () => {

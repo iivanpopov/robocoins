@@ -6,11 +6,11 @@ import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import { useGroupRecord } from '../../-hooks'
-import type { GroupErrorKey } from '../../../-types'
-import { getGroupErrorKey } from '../../../-utils'
+import type { GroupErrorKey } from '../../../-lib'
+import { getGroupErrorKey } from '../../../-lib'
 import { useMembershipOperations } from '../../../../-hooks'
-import type { MembershipStudentCandidate } from '../../../../-types'
-import { combineCourseGroups, getResponseErrorStatus } from '../../../../-utils'
+import type { MembershipStudentCandidate } from '../../../../-lib'
+import { combineCourseGroups, getResponseErrorStatus } from '../../../../-lib'
 
 export const useGroupStudentsPage = () => {
   const navigate = useNavigate()
@@ -56,10 +56,10 @@ export const useGroupStudentsPage = () => {
     setSearch('')
   }
 
-  const handleCandidateToggle = (studentId: number, checked: boolean) => {
+  const handleCandidateToggle = (studentId: number, isChecked: boolean) => {
     if (membership.state.isOperating) return
 
-    if (checked) {
+    if (isChecked) {
       setSelectedCandidateIds((current) => {
         if (current.includes(studentId)) return current
         return [...current, studentId]
@@ -70,10 +70,10 @@ export const useGroupStudentsPage = () => {
     setSelectedCandidateIds((current) => current.filter((id) => id !== studentId))
   }
 
-  const handleMemberToggle = (studentId: number, checked: boolean) => {
+  const handleMemberToggle = (studentId: number, isChecked: boolean) => {
     if (membership.state.isOperating) return
 
-    if (checked) {
+    if (isChecked) {
       setSelectedMemberIds((current) => {
         if (current.includes(studentId)) return current
         return [...current, studentId]

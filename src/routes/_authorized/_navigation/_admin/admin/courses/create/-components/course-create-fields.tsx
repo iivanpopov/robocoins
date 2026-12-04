@@ -10,12 +10,12 @@ import { CourseCategoryChips } from '../../-components'
 export const CourseCreateFields = withForm({
   ...createCourseFormOptions,
   props: { isSubmitting: false },
-  render: function RenderCourseCreateFields(props) {
+  render: function RenderCourseCreateFields({ form, isSubmitting }) {
     const t = useTranslate()
 
     return (
       <>
-        <props.form.AppField name="category">
+        <form.AppField name="category">
           {(field) => (
             <Field>
               <Field.Label>{t('categories.label')}</Field.Label>
@@ -27,8 +27,8 @@ export const CourseCreateFields = withForm({
               />
             </Field>
           )}
-        </props.form.AppField>
-        <props.form.AppField name="name">
+        </form.AppField>
+        <form.AppField name="name">
           {(field) => (
             <field.Input
               id="course-create-name"
@@ -37,11 +37,11 @@ export const CourseCreateFields = withForm({
               input={{
                 placeholder: t('admin.courses.form.name-placeholder'),
                 autoComplete: 'off',
-                disabled: props.isSubmitting,
+                disabled: isSubmitting,
               }}
             />
           )}
-        </props.form.AppField>
+        </form.AppField>
       </>
     )
   },

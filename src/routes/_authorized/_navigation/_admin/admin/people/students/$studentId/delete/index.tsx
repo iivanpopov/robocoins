@@ -1,28 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  Field,
-  FieldError,
-  FieldLabel,
-  IconButton,
-  Input,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 
 import { StudentRequestError, StudentResultPanel } from '../-components'
-import { parseStudentIdParams } from '../-utils'
+import { parseStudentIdParams } from '../-lib'
 import { useStudentDeletePage } from './-hooks'
 
 import styles from './index.module.css'
@@ -48,7 +32,7 @@ const StudentDeletePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root bottomSpace>
+    <PageLayout.Root hasBottomSpace>
       <PageLayout.Header>
         <IconButton
           nativeButton={false}
@@ -101,9 +85,9 @@ const StudentDeletePage = () => {
           <section className={styles.card}>
             <form className={styles.form} onSubmit={functions.handleSubmit} noValidate>
               <Field>
-                <FieldLabel htmlFor="student-delete-confirmation">
+                <Field.Label htmlFor="student-delete-confirmation">
                   {t('students.delete.confirmation-label')}
-                </FieldLabel>
+                </Field.Label>
                 <Input
                   id="student-delete-confirmation"
                   name="confirmation"
@@ -113,15 +97,15 @@ const StudentDeletePage = () => {
                   placeholder={t('field.student-nickname.placeholder')}
                   aria-invalid={!!features.confirmationField.error}
                   aria-describedby={
-                    features.confirmationField.error ? 'student-delete-error' : undefined
+                    (features.confirmationField.error && 'student-delete-error') || undefined
                   }
                   onChange={(event) => features.confirmationField.handleChange(event.target.value)}
                   onBlur={features.confirmationField.handleBlur}
                 />
                 {!!features.confirmationField.error && (
-                  <FieldError id="student-delete-error">
+                  <Field.Error id="student-delete-error">
                     {t('students.delete.confirmation-error')}
-                  </FieldError>
+                  </Field.Error>
                 )}
               </Field>
 
@@ -172,22 +156,22 @@ const StudentDeletePage = () => {
       )}
 
       {!!state.student && (
-        <AlertDialog open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
-          <AlertDialogContent size="sm">
-            <AlertDialogHeader>
-              <AlertDialogTitle>{t('students.delete.dialog-title')}</AlertDialogTitle>
-              <AlertDialogDescription>
+        <AlertDialog.Root open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
+          <AlertDialog.Content size="sm">
+            <AlertDialog.Header>
+              <AlertDialog.Title>{t('students.delete.dialog-title')}</AlertDialog.Title>
+              <AlertDialog.Description>
                 {t('students.delete.dialog-description', { name: state.student.name })}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-              <AlertDialogAction data-variant="danger" onClick={functions.handleConfirmDelete}>
+              </AlertDialog.Description>
+            </AlertDialog.Header>
+            <AlertDialog.Footer>
+              <AlertDialog.Cancel>{t('action.cancel')}</AlertDialog.Cancel>
+              <AlertDialog.Action data-variant="danger" onClick={functions.handleConfirmDelete}>
                 {t('action.continue-locally')}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+              </AlertDialog.Action>
+            </AlertDialog.Footer>
+          </AlertDialog.Content>
+        </AlertDialog.Root>
       )}
     </PageLayout.Root>
   )

@@ -18,14 +18,20 @@ interface ControlProps {
 }
 
 interface FormBaseProps extends FormFieldProps {
-  children: (controlProps: ControlProps) => ReactNode
+  onRenderControl: (controlProps: ControlProps) => ReactNode
 }
 
-export const FormBase = (props: FormBaseProps) => {
+export const FormBase = ({
+  id: idProp,
+  error,
+  description,
+  label,
+  onRenderControl,
+}: FormBaseProps) => {
   const field = useFieldContext<unknown>()
   const generatedId = useId()
 
-  const id = props.id ?? generatedId
+  const id = idProp ?? generatedId
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
   const descriptionId = `${id}-description`
   const errorId = `${id}-error`
@@ -41,25 +47,23 @@ export const FormBase = (props: FormBaseProps) => {
     }
     return []
   })
-  const hasErrorMessage = isInvalid && (!!props.error || errors.some((error) => !!error.message))
-  const describedBy = [props.description && descriptionId, hasErrorMessage && errorId]
+  const hasErrorMessage = isInvalid && (!!error || errors.some((error) => !!error.message))
+  const describedBy = [description && descriptionId, hasErrorMessage && errorId]
     .filter(Boolean)
     .join(' ')
 
   return (
     <Field data-invalid={isInvalid || undefined}>
-      <Field.Label htmlFor={id}>{props.label}</Field.Label>
-      {props.children({
+      <Field.Label htmlFor={id}>{label}</Field.Label>
+      {onRenderControl({
         id,
         'aria-invalid': isInvalid,
         'aria-describedby': describedBy || undefined,
       })}
-      {props.description && (
-        <Field.Description id={descriptionId}>{props.description}</Field.Description>
-      )}
+      {description && <Field.Description id={descriptionId}>{description}</Field.Description>}
       {hasErrorMessage && (
         <Field.Error id={errorId} errors={errors} role={undefined}>
-          {props.error}
+          {error}
         </Field.Error>
       )}
     </Field>

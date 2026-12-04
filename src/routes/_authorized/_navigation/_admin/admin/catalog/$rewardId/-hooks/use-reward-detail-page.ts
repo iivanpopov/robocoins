@@ -3,8 +3,8 @@ import { useState } from 'react'
 
 import { useGetShopRewardShopRewardIdGet } from '#/api/hooks/useGetShopRewardShopRewardIdGet'
 
-import type { RewardActionNotice } from '../../-types'
-import { getRewardRequestErrorKey } from '../../-utils'
+import type { RewardActionNotice } from '../../-lib'
+import { getRewardRequestErrorKey } from '../../-lib'
 
 export const useRewardDetailPage = () => {
   const navigate = useNavigate()

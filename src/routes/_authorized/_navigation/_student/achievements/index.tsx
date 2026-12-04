@@ -18,7 +18,7 @@ const AchievementsPage = () => {
 
   return (
     <PageLayout.Root variant="comfortable" render={<main />}>
-      <PageLayout.Header align="end" centered>
+      <PageLayout.Header align="end" position="center">
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('achievements.back')}>
           <span className="i-ph:arrow-left-bold" aria-hidden="true" />
         </IconButton>
@@ -70,9 +70,9 @@ const AchievementsPage = () => {
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_student/achievements/')({
-  loader: async ({ context }) => {
-    const profile = context.user as StudentProfileResponse
-    await context.queryClient
+  loader: async (props) => {
+    const profile = props.context.user as StudentProfileResponse
+    await props.context.queryClient
       .query(
         getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions({
           path: { student_id: profile.id },

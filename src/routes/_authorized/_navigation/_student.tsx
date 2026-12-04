@@ -2,7 +2,7 @@ import { TranslateProvider } from '@kanjou/react'
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import messages from 'virtual:kanjou/uk/student'
 
-import { getHomePath } from '#/routes/-utils'
+import { getHomePath } from '#/routes/-lib'
 
 const StudentTranslationLayout = () => {
   return (
@@ -14,10 +14,10 @@ const StudentTranslationLayout = () => {
 
 export const Route = createFileRoute('/_authorized/_navigation/_student')({
   component: StudentTranslationLayout,
-  beforeLoad: ({ context }) => {
-    if (!context.user?.role) return
-    if (context.user.role === 'student') return
+  beforeLoad: (props) => {
+    if (!props.context.user?.role) return
+    if (props.context.user.role === 'student') return
 
-    throw redirect({ to: getHomePath(context.user.role) })
+    throw redirect({ to: getHomePath(props.context.user.role) })
   },
 })

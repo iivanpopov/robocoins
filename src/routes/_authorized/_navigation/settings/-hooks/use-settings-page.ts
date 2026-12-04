@@ -4,16 +4,16 @@ import { useState } from 'react'
 
 import { useGetStudentCredentialsAuthMeCredentialsGet } from '#/api/hooks/useGetStudentCredentialsAuthMeCredentialsGet'
 import { useLogoutAuthLogoutPost } from '#/api/hooks/useLogoutAuthLogoutPost'
-import { useMotionPreference } from '#/hooks/use-motion-preference'
+import { usePrefersReducedMotion } from '#/hooks/use-reduced-motion'
+import { setReducedMotion } from '#/lib/motion'
 import type { PageLayoutVariant } from '#/routes/-components/page-layout'
-import { setAnimationsDisabled } from '#/utils/motion'
 
 export const useSettingsPage = () => {
   const context = useRouteContext({ from: '/_authorized' })
   const search = useSearch({ from: '/_authorized/_navigation/settings/' })
 
   const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false)
-  const motionPreference = useMotionPreference(context.animationsDisabled)
+  const reducedMotion = usePrefersReducedMotion()
   const queryClient = useQueryClient()
   const isStudent = context.user?.role === 'student'
   const credentialsQuery = useGetStudentCredentialsAuthMeCredentialsGet({
@@ -35,20 +35,20 @@ export const useSettingsPage = () => {
     logoutMutation.mutate(undefined)
   }
 
-  const handleLogoutDialogOpenChange = (open: boolean) => {
+  const handleLogoutDialogOpenChange = (isOpen: boolean) => {
     if (logoutMutation.isPending) return
-    if (open) logoutMutation.reset()
-    setIsLogoutDialogOpen(open)
+    if (isOpen) logoutMutation.reset()
+    setIsLogoutDialogOpen(isOpen)
   }
 
   const handleRetryCredentials = () => {
     void credentialsQuery.refetch()
   }
 
-  const handleAnimationsChange = (checked: boolean) => {
-    if (motionPreference.systemReducedMotion) return
-    if (checked === motionPreference.disabled) return
-    setAnimationsDisabled(checked)
+  const handleAnimationsChange = (isChecked: boolean) => {
+    if (reducedMotion.isReducedBySystem) return
+    if (isChecked === reducedMotion.isReducedByUser) return
+    setReducedMotion(isChecked)
   }
 
   const pageLayoutVariant: PageLayoutVariant = isStudent ? 'comfortable' : 'compact'
@@ -60,8 +60,8 @@ export const useSettingsPage = () => {
       googleNotice: search.google,
       pageLayoutVariant,
       isLogoutDialogOpen,
-      animationsReduced: motionPreference.reducedMotion,
-      isSystemReducedMotion: motionPreference.systemReducedMotion,
+      animationsReduced: reducedMotion.isReduced,
+      isSystemReducedMotion: reducedMotion.isReducedBySystem,
       password: credentialsQuery.data?.access_code ?? '',
       isPasswordLoading: credentialsQuery.isPending,
     },
