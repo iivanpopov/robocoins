@@ -1,13 +1,13 @@
 import { Button as ButtonPrimitive } from '@base-ui/react'
 import { type ComponentProps } from 'react'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './navbar.module.css'
 
 export interface NavbarProps extends ComponentProps<'nav'> {}
 
-export const Navbar = ({ className, ...props }: NavbarProps) => {
+const Root = ({ className, ...props }: NavbarProps) => {
   return <nav {...props} className={cn(styles.navbar, className)} />
 }
 
@@ -15,7 +15,7 @@ export interface NavbarItemProps extends ButtonPrimitive.Props {
   active?: boolean
 }
 
-export const NavbarItem = ({ active = false, className, ...props }: NavbarItemProps) => {
+const Item = ({ active = false, className, ...props }: NavbarItemProps) => {
   return (
     <ButtonPrimitive
       aria-current={active && 'page'}
@@ -25,3 +25,5 @@ export const NavbarItem = ({ active = false, className, ...props }: NavbarItemPr
     />
   )
 }
+
+export const Navbar = { Root, Item }

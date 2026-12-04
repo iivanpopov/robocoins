@@ -5,7 +5,7 @@ import { useAssignGroupStudentGroupIdGroupIdStudentPut } from '#/api/hooks/useAs
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete } from '#/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
 
-import { invalidateMembershipCaches } from '../-actions'
+import { invalidateMembershipCaches } from '../-lib'
 import type {
   MembershipAdditionStatus,
   MembershipOperationInput,
@@ -13,8 +13,8 @@ import type {
   MembershipOperationResult,
   MembershipRemovalStatus,
   MembershipStudentCandidate,
-} from '../-types'
-import { getResponseErrorStatus } from '../-utils'
+} from '../-lib'
+import { getResponseErrorStatus } from '../-lib'
 
 type MembershipReadResult = 'member' | 'notMember' | 'unknown'
 
@@ -166,6 +166,7 @@ export const useMembershipOperations = () => {
       for (let index = 0; index < input.students.length; index += 1) {
         const student = input.students[index]
         let result = nextResults[index]
+        if (!student || !result) continue
 
         if (
           input.mode !== 'remove' &&

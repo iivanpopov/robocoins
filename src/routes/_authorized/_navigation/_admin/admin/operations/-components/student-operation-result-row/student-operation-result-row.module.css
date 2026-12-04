@@ -39,17 +39,17 @@
 
 .success {
   color: var(--success-text);
-  background: color-mix(in srgb, var(--success) 18%, var(--surface));
+  background: color-mix(in srgb, var(--success) 18%, var(--background));
 }
 
 .failure {
   color: var(--error-text);
-  background: color-mix(in srgb, var(--error) 12%, var(--surface));
+  background: color-mix(in srgb, var(--error) 12%, var(--background));
 }
 
 .unknown {
   color: var(--foreground);
-  background: color-mix(in srgb, var(--brand) 18%, var(--surface));
+  background: color-mix(in srgb, var(--brand) 18%, var(--background));
 }
 
 .pending {

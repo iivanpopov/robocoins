@@ -9,7 +9,7 @@ import {
 } from '#/api/hooks/useGetAchievementsAchievementsGet'
 import type { AchievementResponse } from '#/api/types'
 
-import { getAchievementRequestErrorKey } from '../-utils'
+import { getAchievementRequestErrorKey } from '../-lib'
 
 export const useDeleteAchievementPage = () => {
   const params = useParams({

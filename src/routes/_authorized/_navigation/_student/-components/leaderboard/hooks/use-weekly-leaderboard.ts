@@ -8,7 +8,7 @@ import {
   getWeeklyLeaderboardQueryOptions,
   getWeeklyLeaderboardRankQueryOptions,
 } from '../lib'
-import { findNeighborAbove } from '../utils'
+import { findNeighborAbove } from '../lib'
 
 export const useWeeklyLeaderboard = (pageSize: number) => {
   const context = useRouteContext({ from: '/_authorized' })

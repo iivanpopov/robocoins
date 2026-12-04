@@ -4,14 +4,14 @@ import { useState, type SyntheticEvent } from 'react'
 import { useGetShopRewardShopRewardIdGet } from '#/api/hooks/useGetShopRewardShopRewardIdGet'
 
 import { useRewardImagePicker } from '../../../-hooks'
-import type { RewardDraft } from '../../../-types'
+import type { RewardDraft } from '../../../-lib'
 import {
   createEmptyRewardDraft,
   getRewardDraftErrors,
   getRewardDraftFromReward,
   getRewardRequestErrorKey,
   haveRewardDraftsChanged,
-} from '../../../-utils'
+} from '../../../-lib'
 
 export const useRewardEditPage = () => {
   const navigate = useNavigate()

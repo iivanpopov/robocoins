@@ -1,0 +1,22 @@
+pre-commit:
+  piped: true
+  jobs:
+    - name: fmt
+      glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,md,mdx,css,yaml,yml,html}'
+      run: vp fmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
+    - name: lint
+      glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
+      run: vp lint --fix --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
+    - name: stylelint
+      glob: 'src/**/*.css'
+      run: stylelint --fix --allow-empty-input {staged_files}
+      stage_fixed: true
+
+prepare-commit-msg:
+  commands:
+    prepare:
+      run: node ./scripts/prepare-commit-msg.ts {1}

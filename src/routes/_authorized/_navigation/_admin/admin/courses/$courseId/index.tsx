@@ -5,7 +5,7 @@ import { Button, IconButton, Loader } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import { CourseEmptyState, CourseGroupRow, CourseRequestError } from '../-components'
-import { parseCourseIdParams } from '../-utils'
+import { parseCourseIdParams } from '../-lib'
 import { useCourseDetailsPage } from './-hooks'
 
 import styles from './index.module.css'
@@ -80,65 +80,6 @@ const CourseDetailsPage = () => {
               </div>
             )}
           </section>
-
-          {/* No API integration: rename, category change, and deletion only update local state.
-          <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('admin.courses.detail.manage')}</h2>
-            <div className={styles.actions}>
-              <Link
-                to="/admin/courses/$courseId/rename"
-                params={{ courseId: state.courseId }}
-                className={styles.action}
-              >
-                <span aria-hidden="true" className={styles['action-icon']} data-icon="rename">
-                  <span className="i-ph:pencil-simple-bold" />
-                </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('admin.courses.detail.rename')}</span>
-                  <span className={styles['action-description']}>
-                    {t('admin.courses.detail.rename-description')}
-                  </span>
-                </span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
-              </Link>
-              <Link
-                to="/admin/courses/$courseId/category"
-                params={{ courseId: state.courseId }}
-                className={styles.action}
-              >
-                <span aria-hidden="true" className={styles['action-icon']} data-icon="category">
-                  <span className="i-ph:shapes-bold" />
-                </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>
-                    {t('admin.courses.category.action')}
-                  </span>
-                  <span className={styles['action-description']}>
-                    {t('admin.courses.detail.change-category-description')}
-                  </span>
-                </span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
-              </Link>
-              <Link
-                to="/admin/courses/$courseId/delete"
-                params={{ courseId: state.courseId }}
-                className={styles.action}
-                data-tone="error"
-              >
-                <span aria-hidden="true" className={styles['action-icon']} data-icon="delete">
-                  <span className="i-ph:trash-bold" />
-                </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('admin.courses.delete.action')}</span>
-                  <span className={styles['action-description']}>
-                    {t('admin.courses.detail.delete-description')}
-                  </span>
-                </span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
-              </Link>
-            </div>
-          </section>
-          */}
         </>
       )}
     </PageLayout.Root>

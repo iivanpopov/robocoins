@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useField } from '#/hooks/use-field'
 
 import { useGroupWithCourse } from '../../-hooks'
+import type { GroupErrorKey } from '../../../-lib'
+import { getGroupErrorKey, getGroupErrorStatus } from '../../../-lib'
 import { ChangeGroupCourseStateSchema } from '../../../-schemas'
-import type { GroupErrorKey } from '../../../-types'
-import { getGroupErrorKey, getGroupErrorStatus } from '../../../-utils'
 
 export const useGroupCoursePage = () => {
   const params = useParams({

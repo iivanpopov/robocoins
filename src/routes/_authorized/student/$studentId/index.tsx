@@ -7,20 +7,8 @@ import { ResponseError } from '#/api/.kubb/client'
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  IconButton,
-  Loader,
-  Typography,
-} from '#/components/ui'
+import { AlertDialog, Button, IconButton, Loader, Typography } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 import { UserAvatar } from '#/routes/-components/user-avatar'
@@ -28,7 +16,6 @@ import { AchievementsPreview } from '#/routes/_authorized/-components/achievemen
 import { GroupCard } from '#/routes/_authorized/-components/group-card'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
 import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
-import { cn } from '#/utils/cn'
 
 import { ProfileEditor } from './-components'
 import { useStudentProfilePage } from './-hooks'
@@ -57,7 +44,7 @@ const StudentProfilePage = () => {
   return (
     <PageLayout.Root
       variant="comfortable"
-      bottomSpace
+      hasBottomSpace
       className={cn(styles.page, state.isEditing && styles['editing-page'])}
       style={{ '--keyboard-inset': `${state.keyboardInset}px` } as CSSProperties}
     >
@@ -66,7 +53,7 @@ const StudentProfilePage = () => {
           <SpaceBackground className={styles['sky-canvas']} variant="profile" />
         </div>
       )}
-      <PageLayout.Header centered>
+      <PageLayout.Header position="center">
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
@@ -195,23 +182,23 @@ const StudentProfilePage = () => {
           )}
         </>
       )}
-      <AlertDialog
+      <AlertDialog.Root
         open={state.isNavigationBlocked}
         onOpenChange={functions.handleNavigationDialogOpenChange}
       >
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('profile.edit.leave.title')}</AlertDialogTitle>
-            <AlertDialogDescription>{t('profile.edit.leave.description')}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t('profile.edit.leave.stay')}</AlertDialogCancel>
-            <AlertDialogAction onClick={functions.handleConfirmNavigation}>
+        <AlertDialog.Content size="sm">
+          <AlertDialog.Header>
+            <AlertDialog.Title>{t('profile.edit.leave.title')}</AlertDialog.Title>
+            <AlertDialog.Description>{t('profile.edit.leave.description')}</AlertDialog.Description>
+          </AlertDialog.Header>
+          <AlertDialog.Footer>
+            <AlertDialog.Cancel>{t('profile.edit.leave.stay')}</AlertDialog.Cancel>
+            <AlertDialog.Action onClick={functions.handleConfirmNavigation}>
               {t('profile.edit.leave.confirm')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+            </AlertDialog.Action>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog.Root>
     </PageLayout.Root>
   )
 }
@@ -228,12 +215,14 @@ export const Route = createFileRoute('/_authorized/student/$studentId/')({
     const result = v.safeParse(ProfileSearchSchema, search)
     return result.success ? result.output : {}
   },
-  loader: async ({ context, params }) => {
-    const user = context.user
+  loader: async (props) => {
+    const user = props.context.user
 
-    const student = await context.queryClient
+    const student = await props.context.queryClient
       .query(
-        getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
+        getStudentByIdStudentStudentIdGetQueryOptions({
+          path: { student_id: props.params.studentId },
+        }),
       )
       .catch((error) => {
         if (ResponseError.is(error) && error.status === 404) throw notFound({ data: error })
@@ -243,8 +232,8 @@ export const Route = createFileRoute('/_authorized/student/$studentId/')({
     if (user?.role === 'student') return student
 
     const [groups] = await Promise.all([
-      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
-      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+      props.context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
+      props.context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
     ])
     const isStudentAccessible = student.group_ids.some((groupId) =>
       groups.some((group) => group.id === groupId),

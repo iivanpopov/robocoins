@@ -1,8 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
-import { getPersonalRank } from '../../utils'
+import { getPersonalRank } from '../../lib'
 
 import styles from './own-place.module.css'
 
@@ -18,10 +18,10 @@ const CoinIcon = () => {
   return <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.coin)} />
 }
 
-export const OwnPlace = (props: OwnPlaceProps) => {
+export const OwnPlace = ({ rank, balance }: OwnPlaceProps) => {
   const t = useTranslate()
-  const isTopTen = props.rank <= TOP_VISIBLE_RANK
-  const personalRank = getPersonalRank(props.balance)
+  const isTopTen = rank <= TOP_VISIBLE_RANK
+  const personalRank = getPersonalRank(balance)
   const currentRankLabel = t(personalRank.currentKey)
   const nextRankLabel = personalRank.nextKey ? t(personalRank.nextKey) : null
 
@@ -31,7 +31,7 @@ export const OwnPlace = (props: OwnPlaceProps) => {
         <strong className={styles['rank-title']}>{currentRankLabel}</strong>
         {isTopTen && (
           <span className={styles.place}>
-            #{props.rank} {t('leaderboard.own.place')}
+            #{rank} {t('leaderboard.own.place')}
           </span>
         )}
       </div>

@@ -25,7 +25,7 @@
   overflow-y: auto;
   color: var(--foreground);
   outline: none;
-  background: var(--surface);
+  background: var(--background);
   border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);

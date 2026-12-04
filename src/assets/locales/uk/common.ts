@@ -40,9 +40,9 @@ export default {
   'balance.direction': 'Напрямок операції',
   'categories.label': 'Категорія',
   'categories.title': 'Категорії',
-  'coins.amount': '{$count :coins}',
+  'coins.amount': '{$count :number}',
   'coins.unit': `
-    .input {$count :coins}
+    .input {$count :number}
     .match $count
     one {{робокоїн}}
     few {{робокоїни}}
@@ -166,6 +166,7 @@ export default {
   'role.teacher': 'Викладач',
   'settings.password': 'Пароль',
   'settings.section.account': 'Обліковий запис',
+  'status.loading-app': 'Завантажуємо Robocoins…',
   'status.loading': 'Завантаження…',
   'step.avatar.title': 'Обери аватар',
   'step.success.profile': 'Перейти в профіль',

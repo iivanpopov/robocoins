@@ -8,13 +8,13 @@ import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGe
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import { StudentProfileResponse } from '#/api/types'
+import type { StudentProfileResponse } from '#/api/types'
 import { Loader } from '#/components/ui'
+import { readExpiringStorage, writeExpiringStorage } from '#/lib/storage'
 import { InlineError } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 import { LAST_LOG_ON_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants'
 import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
-import { readExpiringStorage, writeExpiringStorage } from '#/utils/storage'
 
 import {
   EarnWays,
@@ -30,7 +30,7 @@ import {
 } from './-components/leaderboard'
 import { HISTORY_TRANSACTION_FETCH_LIMIT } from './-constants'
 import { useStudentPage } from './-hooks'
-import { getSavedGoalProgressSnapshot, getStudentRewardCategoriesQueryOptions } from './-utils'
+import { getSavedGoalProgressSnapshot, getStudentRewardCategoriesQueryOptions } from './-lib'
 
 import styles from './index.module.css'
 
@@ -93,24 +93,24 @@ const StudentPage = () => {
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_student/')({
-  beforeLoad: ({ context }) => {
+  beforeLoad: (props) => {
     const renderedAt = Date.now()
-    const studentId = (context.user as StudentProfileResponse).id
+    const studentId = (props.context.user as StudentProfileResponse).id
     const lastLogOn = getSavedLastLogOn() ?? renderedAt
     const goalProgressSnapshot = getSavedGoalProgressSnapshot(studentId)
     return { lastLogOn, renderedAt, goalProgressSnapshot }
   },
-  loader: async ({ context }) => {
-    const profile = context.user as StudentProfileResponse
+  loader: async (props) => {
+    const profile = props.context.user as StudentProfileResponse
     return Promise.allSettled([
-      context.queryClient
+      props.context.queryClient
         .query(
           getStudentByIdStudentStudentIdGetQueryOptions({
             path: { student_id: profile.id },
           }),
         )
         .catch(() => undefined),
-      context.queryClient
+      props.context.queryClient
         .query({
           ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({
             path: { student_id: profile.id },
@@ -119,7 +119,7 @@ export const Route = createFileRoute('/_authorized/_navigation/_student/')({
           staleTime: 0,
         })
         .catch(() => undefined),
-      context.queryClient
+      props.context.queryClient
         .query({
           ...getStudentStreakStudentStudentIdStreakGetQueryOptions({
             path: { student_id: profile.id },
@@ -128,32 +128,34 @@ export const Route = createFileRoute('/_authorized/_navigation/_student/')({
           staleTime: 0,
         })
         .catch(() => undefined),
-      context.queryClient.query(
+      props.context.queryClient.query(
         getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions({
           path: { student_id: profile.id },
           query: { limit: HISTORY_TRANSACTION_FETCH_LIMIT },
         }),
       ),
-      context.queryClient.query(
+      props.context.queryClient.query(
         getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions(),
       ),
-      context.queryClient.query(
+      props.context.queryClient.query(
         getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({
           path: { student_id: profile.id },
         }),
       ),
-      context.queryClient
+      props.context.queryClient
         .query(
           getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions({
             path: { student_id: profile.id },
           }),
         )
         .catch(() => undefined),
-      context.queryClient
-        .query(getStudentRewardCategoriesQueryOptions(context.queryClient, profile))
+      props.context.queryClient
+        .query(getStudentRewardCategoriesQueryOptions(props.context.queryClient, profile))
         .catch(() => undefined),
-      context.queryClient.infiniteQuery(getWeeklyLeaderboardQueryOptions(3)).catch(() => undefined),
-      context.queryClient
+      props.context.queryClient
+        .infiniteQuery(getWeeklyLeaderboardQueryOptions(3))
+        .catch(() => undefined),
+      props.context.queryClient
         .query(getWeeklyLeaderboardRankQueryOptions(profile.id))
         .catch(() => undefined),
     ])

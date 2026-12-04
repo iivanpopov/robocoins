@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import { Button, IconButton, Loader, Select } from '#/components/ui'
+import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
 import { CategoryIcon } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 
@@ -117,61 +117,61 @@ const CreateGroupPage = () => {
             submitLabel={t('admin.groups.create.submit')}
             isSubmitting={state.isSubmitting}
           >
-            <features.form.AppField name="name">
-              {(field) => (
-                <field.Input
-                  id="group-create-name"
-                  label={t('groups.name')}
-                  error={t('admin.groups.create.name-error')}
-                  input={{
-                    placeholder: t('admin.groups.create.name-placeholder'),
-                    autoComplete: 'off',
-                    disabled: state.isSubmitting,
-                  }}
-                />
+            <Field.Root data-invalid={Boolean(features.form.errors.name) || undefined}>
+              <Field.Label htmlFor="group-create-name">{t('groups.name')}</Field.Label>
+              <Input
+                id="group-create-name"
+                placeholder={t('admin.groups.create.name-placeholder')}
+                autoComplete="off"
+                disabled={state.isSubmitting}
+                value={features.form.values.name}
+                onChange={(event) => features.form.setValue('name', event.currentTarget.value)}
+                aria-invalid={Boolean(features.form.errors.name)}
+              />
+              {features.form.errors.name && (
+                <Field.Error>{t('admin.groups.create.name-error')}</Field.Error>
               )}
-            </features.form.AppField>
+            </Field.Root>
 
-            <features.form.AppField name="courseId">
-              {(field) => (
-                <field.Select
-                  id="group-create-course"
-                  label={t('courses.label')}
-                  error={t('admin.groups.create.course-error')}
-                  placeholder={t('admin.groups.create.course-placeholder')}
-                  items={courseItems}
-                  disabled={state.isSubmitting}
-                >
+            <Field.Root data-invalid={Boolean(features.form.errors.courseId) || undefined}>
+              <Field.Label htmlFor="group-create-course">{t('courses.label')}</Field.Label>
+              <Select.Root
+                id="group-create-course"
+                value={features.form.values.courseId}
+                onValueChange={(value) => features.form.setValue('courseId', value ?? '')}
+                disabled={state.isSubmitting}
+                items={courseItems}
+              >
+                <Select.Trigger>
+                  <Select.Value placeholder={t('admin.groups.create.course-placeholder')} />
+                </Select.Trigger>
+                <Select.Content>
                   {courseItems.map((item) => (
                     <Select.Item key={item.value} value={item.value}>
                       {item.label}
                     </Select.Item>
                   ))}
-                </field.Select>
+                </Select.Content>
+              </Select.Root>
+              {features.form.errors.courseId && (
+                <Field.Error>{t('admin.groups.create.course-error')}</Field.Error>
               )}
-            </features.form.AppField>
+            </Field.Root>
 
-            <features.form.AppField name="teacherIds">
-              {(field) => (
-                <TeacherPicker
-                  label={t('teachers.title')}
-                  options={state.teacherOptions}
-                  selectedIds={field.state.value}
-                  onChange={(teacherIds) => field.handleChange(teacherIds)}
-                  disabled={state.isSubmitting}
-                  isPending={state.isTeachersPending}
-                  isError={state.isTeachersError}
-                  isRetrying={state.isTeachersFetching}
-                  onRetry={functions.handleRetryTeachers}
-                  isInvalid={field.state.meta.isTouched && !field.state.meta.isValid}
-                />
-              )}
-            </features.form.AppField>
+            <TeacherPicker
+              label={t('teachers.title')}
+              options={state.teacherOptions}
+              selectedIds={features.form.values.teacherIds}
+              onChange={(teacherIds) => features.form.setValue('teacherIds', teacherIds)}
+              isDisabled={state.isSubmitting}
+              isPending={state.isTeachersPending}
+              isError={state.isTeachersError}
+              isRetrying={state.isTeachersFetching}
+              onRetry={functions.handleRetryTeachers}
+              isInvalid={Boolean(features.form.errors.teacherIds)}
+            />
 
             {state.errorKey && <GroupRequestError message={state.errorKey} />}
-            <features.form.AppForm>
-              <features.form.ValidationSummary />
-            </features.form.AppForm>
           </GroupForm>
         )}
     </PageLayout.Root>

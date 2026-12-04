@@ -17,7 +17,7 @@
   align-items: flex-start;
   width: 100%;
   padding: var(--spacing-md);
-  background: var(--surface);
+  background: var(--background);
   border-radius: var(--rounded-lg);
 }
 
@@ -55,7 +55,7 @@
   font-size: 0.875rem;
   color: var(--muted-foreground);
   text-align: center;
-  background: var(--surface);
+  background: var(--background);
   border-radius: var(--rounded-md);
 }
 

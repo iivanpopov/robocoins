@@ -15,11 +15,11 @@ import {
 } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import { useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete } from '#/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
 import { toast } from '#/components/ui'
-import { parseGroupSchedule } from '#/routes/-utils'
+import { parseGroupSchedule } from '#/routes/-lib'
 import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
 
+import type { GroupOptions, GroupSelection } from '../lib'
 import type { StudentGroupAssignmentProps } from '../student-group-assignment'
-import type { GroupOptions, GroupSelection } from '../types'
 
 type GroupAction =
   | { kind: 'add'; target: GroupCardData }

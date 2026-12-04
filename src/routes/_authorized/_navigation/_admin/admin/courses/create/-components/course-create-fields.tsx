@@ -1,48 +1,45 @@
 import { useTranslate } from '@kanjou/react'
 
+import { Input } from '#/components/ui'
 import { Field } from '#/components/ui/field'
-import { withForm } from '#/lib/form'
+import type { UseFormReturn } from '#/hooks'
 import { ALL_COURSE_CATEGORIES } from '#/routes/-constants'
 
-import { createCourseFormOptions } from '../-lib'
+import type { CreateCourseFormValues } from '../-lib'
 import { CourseCategoryChips } from '../../-components'
 
-export const CourseCreateFields = withForm({
-  ...createCourseFormOptions,
-  props: { isSubmitting: false },
-  render: function RenderCourseCreateFields(props) {
-    const t = useTranslate()
+interface CourseCreateFieldsProps {
+  form: UseFormReturn<CreateCourseFormValues>
+  isSubmitting: boolean
+}
 
-    return (
-      <>
-        <props.form.AppField name="category">
-          {(field) => (
-            <Field>
-              <Field.Label>{t('categories.label')}</Field.Label>
-              <CourseCategoryChips
-                value={field.state.value}
-                onSelect={(category) =>
-                  category !== ALL_COURSE_CATEGORIES && field.handleChange(category)
-                }
-              />
-            </Field>
-          )}
-        </props.form.AppField>
-        <props.form.AppField name="name">
-          {(field) => (
-            <field.Input
-              id="course-create-name"
-              label={t('courses.name')}
-              error={t('admin.courses.form.name-error')}
-              input={{
-                placeholder: t('admin.courses.form.name-placeholder'),
-                autoComplete: 'off',
-                disabled: props.isSubmitting,
-              }}
-            />
-          )}
-        </props.form.AppField>
-      </>
-    )
-  },
-})
+export const CourseCreateFields = ({ form, isSubmitting }: CourseCreateFieldsProps) => {
+  const t = useTranslate()
+
+  return (
+    <>
+      <Field.Root>
+        <Field.Label>{t('categories.label')}</Field.Label>
+        <CourseCategoryChips
+          value={form.values.category}
+          onSelect={(category) =>
+            category !== ALL_COURSE_CATEGORIES && form.setValue('category', category)
+          }
+        />
+      </Field.Root>
+      <Field.Root data-invalid={Boolean(form.errors.name) || undefined}>
+        <Field.Label htmlFor="course-create-name">{t('courses.name')}</Field.Label>
+        <Input
+          id="course-create-name"
+          placeholder={t('admin.courses.form.name-placeholder')}
+          autoComplete="off"
+          disabled={isSubmitting}
+          value={form.values.name}
+          onChange={(event) => form.setValue('name', event.currentTarget.value)}
+          aria-invalid={Boolean(form.errors.name)}
+        />
+        {form.errors.name && <Field.Error>{t('admin.courses.form.name-error')}</Field.Error>}
+      </Field.Root>
+    </>
+  )
+}

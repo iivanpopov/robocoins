@@ -12,7 +12,7 @@ import {
   TeacherCompositionLabel,
   TeacherPicker,
 } from '../../-components'
-import { parseGroupIdParams } from '../../-utils'
+import { parseGroupIdParams } from '../../-lib'
 import { useGroupTeachersPage } from './-hooks'
 
 const GroupTeachersRoute = () => {
@@ -79,7 +79,7 @@ const GroupTeachersPage = () => {
         <GroupForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('admin.groups.teachers.submit')}
-          submitDisabled={!state.isReady}
+          isSubmitDisabled={!state.isReady}
           isSubmitting={state.isSubmitting}
           note={t('admin.groups.teachers.note')}
         >
@@ -88,7 +88,7 @@ const GroupTeachersPage = () => {
             options={state.pickerOptions}
             selectedIds={features.teachersField.value}
             onChange={features.teachersField.handleChange}
-            disabled={state.isSubmitting}
+            isDisabled={state.isSubmitting}
             isPending={state.isPending}
             isError={state.isError}
             isRetrying={state.isTeachersFetching}

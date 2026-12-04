@@ -14,10 +14,10 @@ export const getWeeklyLeaderboardQueryOptions = (pageSize: number) => {
     ],
     initialPageParam: 0,
     staleTime: 30_000,
-    queryFn: ({ pageParam, signal }) =>
+    queryFn: (props) =>
       getBalanceLeaderboardStudentLeaderboardBalanceGet({
-        query: { limit: pageSize, offset: pageParam },
-        signal,
+        query: { limit: pageSize, offset: props.pageParam },
+        signal: props.signal,
         throwOnError: true,
       }).unwrap(),
     getNextPageParam: (lastPage) => {
@@ -50,10 +50,10 @@ export const getWeeklyLeaderboardNeighborQueryOptions = (
     ],
     enabled: rank !== null && rank > 3,
     staleTime: 30_000,
-    queryFn: ({ signal }) =>
+    queryFn: (props) =>
       getBalanceLeaderboardStudentLeaderboardBalanceGet({
         query: { limit: 5, offset: Math.max(0, (rank ?? 1) - 4) },
-        signal,
+        signal: props.signal,
         throwOnError: true,
       }).unwrap(),
   })

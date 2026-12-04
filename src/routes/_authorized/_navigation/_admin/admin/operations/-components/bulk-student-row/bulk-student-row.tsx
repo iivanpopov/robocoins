@@ -11,23 +11,28 @@ export interface BulkStudentRowData {
 
 export interface BulkStudentRowProps {
   student: BulkStudentRowData
-  selected: boolean
-  disabled: boolean
+  isSelected: boolean
+  isDisabled: boolean
   onToggle: (studentId: number, selected: boolean) => void
 }
 
-export const BulkStudentRow = ({ student, selected, disabled, onToggle }: BulkStudentRowProps) => {
+export const BulkStudentRow = ({
+  student,
+  isSelected,
+  isDisabled,
+  onToggle,
+}: BulkStudentRowProps) => {
   const t = useTranslate()
 
   const checkboxId = `operations-student-${student.id}`
 
   return (
-    <UserCard.Root selected={selected}>
+    <UserCard.Root isSelected={isSelected}>
       <Checkbox
         id={checkboxId}
         size="lg"
-        checked={selected}
-        disabled={disabled}
+        checked={isSelected}
+        disabled={isDisabled}
         onCheckedChange={(checked) => onToggle(student.id, checked)}
       />
       <UserCard.Avatar name={student.name} />

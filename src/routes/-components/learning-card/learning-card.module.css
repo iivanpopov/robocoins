@@ -3,7 +3,7 @@
   width: 100%;
   min-width: 0;
   color: var(--foreground);
-  background: var(--surface);
+  background: var(--background);
   border: var(--border);
   border-radius: var(--control-radius);
 }
@@ -78,11 +78,11 @@
 }
 
 .icon[data-category='game dev'] {
-  background: color-mix(in srgb, var(--category-game-dev) 65%, var(--surface));
+  background: color-mix(in srgb, var(--category-game-dev) 65%, var(--background));
 }
 
 .icon[data-category='embedded'] {
-  background: color-mix(in srgb, var(--category-embedded) 65%, var(--surface));
+  background: color-mix(in srgb, var(--category-embedded) 65%, var(--background));
 }
 
 .content {

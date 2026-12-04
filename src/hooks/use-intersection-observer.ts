@@ -3,7 +3,7 @@ import { useEffect, useEffectEvent } from 'react'
 import { useRefState } from './use-ref-state'
 
 interface UseIntersectionObserverOptions extends IntersectionObserverInit {
-  enabled?: boolean
+  isEnabled?: boolean
   onChange: IntersectionObserverCallback
 }
 
@@ -14,7 +14,7 @@ export const useIntersectionObserver = <Target extends Element>(
   const handleChange = useEffectEvent(options.onChange)
 
   useEffect(() => {
-    if (options.enabled === false || !ref.state || typeof IntersectionObserver === 'undefined')
+    if (options.isEnabled === false || !ref.state || typeof IntersectionObserver === 'undefined')
       return
 
     const observer = new IntersectionObserver(handleChange, {
@@ -24,7 +24,7 @@ export const useIntersectionObserver = <Target extends Element>(
     })
     observer.observe(ref.state)
     return () => observer.disconnect()
-  }, [ref.state, options.enabled, options.root, options.rootMargin, options.threshold])
+  }, [ref.state, options.isEnabled, options.root, options.rootMargin, options.threshold])
 
   return { ref }
 }

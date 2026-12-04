@@ -8,22 +8,9 @@ import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/a
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { BalanceChangeType } from '#/api/types'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  Chip,
-  IconButton,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, Button, Chip, IconButton, Loader } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-hooks'
+import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
 import { ApiErrorNotice } from '../../../../-components'
 import { CancelTransactionDialog, TransactionRow } from './-components'
@@ -60,27 +47,27 @@ export const Route = createFileRoute(
       return result.output
     },
   },
-  loader: async ({ context, params }) => {
-    const path = { student_id: params.studentId }
+  loader: async (props) => {
+    const path = { student_id: props.params.studentId }
 
     await Promise.all([
-      context.queryClient
+      props.context.queryClient
         .query(getStudentByIdStudentStudentIdGetQueryOptions({ path }))
         .catch(() => undefined),
-      context.queryClient
+      props.context.queryClient
         .query(getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions({ path }))
         .catch(() => undefined),
-      context.queryClient
+      props.context.queryClient
         .query(getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({ path }))
         .catch(() => undefined),
-      context.queryClient
+      props.context.queryClient
         .query(getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions({ path }))
         .catch(() => undefined),
-      context.queryClient
+      props.context.queryClient
         .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
         .catch(() => undefined),
-      context.queryClient
-        .infiniteQuery(getStudentTransactionsQueryOptions(params.studentId))
+      props.context.queryClient
+        .infiniteQuery(getStudentTransactionsQueryOptions(props.params.studentId))
         .catch(() => undefined),
     ])
   },
@@ -91,14 +78,14 @@ interface StudentBalanceContentProps {
   studentId: number
 }
 
-const StudentBalanceContent = (props: StudentBalanceContentProps) => {
-  const { state, queries, mutations, functions } = useStudentBalancePage(props.studentId)
+const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
+  const { state, queries, mutations, functions } = useStudentBalancePage(studentId)
 
   const t = useTranslate()
 
   return (
     <PageLayout.Root>
-      <PageLayout.Header centered>
+      <PageLayout.Header position="center">
         <IconButton onClick={functions.handleBack} title={t('admin.balance.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
@@ -384,7 +371,7 @@ const StudentBalanceContent = (props: StudentBalanceContentProps) => {
               <TransactionRow
                 key={transaction.id}
                 transaction={transaction}
-                cancelDisabled={state.isCancelling || !!state.unknownResult}
+                isCancelDisabled={state.isCancelling || !!state.unknownResult}
                 onCancel={functions.handleRequestCancel}
               />
             ))}
@@ -415,7 +402,7 @@ const StudentBalanceContent = (props: StudentBalanceContentProps) => {
       </article>
 
       <CancelTransactionDialog
-        open={!!state.pendingCancelTransaction}
+        isOpen={!!state.pendingCancelTransaction}
         transaction={state.pendingCancelTransaction}
         isPending={state.isCancelling}
         errorKind={state.cancelErrorKind}
@@ -423,28 +410,28 @@ const StudentBalanceContent = (props: StudentBalanceContentProps) => {
         onConfirm={functions.handleConfirmCancel}
       />
 
-      <AlertDialog
+      <AlertDialog.Root
         open={!!state.pendingDeductionReasons}
         onOpenChange={functions.handleDeductionDialogOpenChange}
       >
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('balance.deduct.confirm-title')}</AlertDialogTitle>
+        <AlertDialog.Content size="sm">
+          <AlertDialog.Header>
+            <AlertDialog.Title>{t('balance.deduct.confirm-title')}</AlertDialog.Title>
             {!!state.pendingDeductionReasons && (
-              <AlertDialogDescription>
+              <AlertDialog.Description>
                 {t('admin.balance.operation.confirm.description', {
                   reasons: state.pendingDeductionReasons
                     .map((reason) => t.unsafe(`reason.${reason}`))
                     .join(', '),
                 })}
-              </AlertDialogDescription>
+              </AlertDialog.Description>
             )}
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={mutations.changeBalance.isPending}>
+          </AlertDialog.Header>
+          <AlertDialog.Footer>
+            <AlertDialog.Cancel disabled={mutations.changeBalance.isPending}>
               {t('action.cancel')}
-            </AlertDialogCancel>
-            <AlertDialogAction
+            </AlertDialog.Cancel>
+            <AlertDialog.Action
               data-variant="danger"
               onClick={functions.handleConfirmDeduction}
               disabled={mutations.changeBalance.isPending}
@@ -452,10 +439,10 @@ const StudentBalanceContent = (props: StudentBalanceContentProps) => {
             >
               {mutations.changeBalance.isPending && <Loader />}
               {t('action.deduct')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+            </AlertDialog.Action>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog.Root>
     </PageLayout.Root>
   )
 }

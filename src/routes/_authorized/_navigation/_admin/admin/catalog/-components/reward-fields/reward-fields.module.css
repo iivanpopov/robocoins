@@ -11,7 +11,7 @@
   line-height: 1.45;
   color: var(--foreground);
   resize: vertical;
-  background: var(--surface);
+  background: var(--background);
 }
 
 .textarea::placeholder {

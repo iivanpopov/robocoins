@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { GROUP_NAME_PATTERN } from '#/routes/-utils'
+import { GROUP_NAME_PATTERN } from '#/routes/-lib'
 
 import { TEACHER_ASSIGNMENT_MAX } from '../../-constants'
 

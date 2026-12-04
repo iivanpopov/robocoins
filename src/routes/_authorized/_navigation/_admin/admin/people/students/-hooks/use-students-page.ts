@@ -6,7 +6,7 @@ import { type CourseCategoryKey } from '#/api/types'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import type { StudentRowData } from '../-components'
-import { combineCourseGroups, getApiErrorKind, getStudentCourseNames } from '../-utils'
+import { combineCourseGroups, getApiErrorKind, getStudentCourseNames } from '../-lib'
 import { GROUP_FILTER_ALL } from '../../../-constants'
 
 export const useStudentsPage = () => {

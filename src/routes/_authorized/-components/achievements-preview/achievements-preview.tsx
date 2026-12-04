@@ -5,14 +5,14 @@ import type { ComponentProps } from 'react'
 
 import { useGetStudentAchievementProgressStudentStudentIdAchievementsGet } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
 import { Button, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
 import {
   clampAchievementProgress,
   findNearestUnearnedAchievement,
   sortAchievementsForShowcase,
-} from '#/routes/_authorized/-utils'
-import { cn } from '#/utils/cn'
+} from '#/routes/_authorized/-lib'
 
 import styles from './achievements-preview.module.css'
 
@@ -25,17 +25,13 @@ export interface AchievementsPreviewContentProps {
   limit?: number
 }
 
-const Root = (props: AchievementsPreviewRootProps) => {
-  const elementProps = { ...props }
-  delete elementProps.variant
-  delete elementProps.render
-
+const Root = ({ variant, className, render, ...props }: AchievementsPreviewRootProps) => {
   return useRender({
     defaultTagName: 'section',
-    render: props.render,
+    render,
     props: {
-      ...elementProps,
-      className: cn(styles.preview, props.variant === 'profile' && styles.profile, props.className),
+      ...props,
+      className: cn(styles.preview, variant === 'profile' && styles.profile, className),
     },
   })
 }
@@ -64,11 +60,15 @@ const AllLink = () => {
   )
 }
 
-const Content = (props: AchievementsPreviewContentProps & { layout: 'preview' | 'collection' }) => {
+const Content = ({
+  studentId,
+  layout,
+  limit,
+}: AchievementsPreviewContentProps & { layout: 'preview' | 'collection' }) => {
   const t = useTranslate()
 
   const achievementsQuery = useGetStudentAchievementProgressStudentStudentIdAchievementsGet(
-    { path: { student_id: props.studentId } },
+    { path: { student_id: studentId } },
     { query: { retry: false } },
   )
 
@@ -83,7 +83,7 @@ const Content = (props: AchievementsPreviewContentProps & { layout: 'preview' | 
     ? clampAchievementProgress(nextAchievement.progress_percent)
     : 0
   const visibleAchievements =
-    props.layout === 'collection' ? achievements : earnedAchievements.slice(0, props.limit)
+    layout === 'collection' ? achievements : earnedAchievements.slice(0, limit)
 
   return (
     <>
@@ -116,12 +116,12 @@ const Content = (props: AchievementsPreviewContentProps & { layout: 'preview' | 
                 <li
                   key={achievement.id}
                   className={styles.badge}
-                  data-earned={achievement.earned}
+                  data-isEarned={achievement.earned}
                   title={achievement.description}
                 >
                   <AchievementArtwork
                     requiredCoins={achievement.required_coins}
-                    earned={achievement.earned}
+                    isEarned={achievement.earned}
                     size="md"
                   />
                   <span className={styles['badge-name']}>{achievement.name}</span>
@@ -134,11 +134,11 @@ const Content = (props: AchievementsPreviewContentProps & { layout: 'preview' | 
             </ul>
           )}
 
-          {!earnedAchievements.length && props.layout === 'preview' && nextAchievement && (
+          {!earnedAchievements.length && layout === 'preview' && nextAchievement && (
             <div className={styles.next}>
               <AchievementArtwork
                 requiredCoins={nextAchievement.required_coins}
-                earned={false}
+                isEarned={false}
                 size="md"
               />
               <div className={styles['next-body']}>
@@ -171,12 +171,12 @@ const Content = (props: AchievementsPreviewContentProps & { layout: 'preview' | 
   )
 }
 
-const Preview = (props: AchievementsPreviewContentProps) => {
-  return <Content studentId={props.studentId} limit={props.limit} layout="preview" />
+const Preview = ({ studentId, limit }: AchievementsPreviewContentProps) => {
+  return <Content studentId={studentId} limit={limit} layout="preview" />
 }
 
-const Collection = (props: Pick<AchievementsPreviewContentProps, 'studentId'>) => {
-  return <Content studentId={props.studentId} layout="collection" />
+const Collection = ({ studentId }: Pick<AchievementsPreviewContentProps, 'studentId'>) => {
+  return <Content studentId={studentId} layout="collection" />
 }
 
 export const AchievementsPreview = { Root, Header, Title, AllLink, Preview, Collection }

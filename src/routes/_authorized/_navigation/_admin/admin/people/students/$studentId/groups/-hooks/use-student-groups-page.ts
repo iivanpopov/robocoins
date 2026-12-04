@@ -4,10 +4,10 @@ import { useState } from 'react'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 
-import { getApiErrorKind } from '../../../-utils'
+import { getApiErrorKind } from '../../../-lib'
 import { useMembershipOperations } from '../../../../../-hooks'
-import type { MembershipStudentCandidate } from '../../../../../-types'
-import { combineCourseGroups } from '../../../../../-utils'
+import type { MembershipStudentCandidate } from '../../../../../-lib'
+import { combineCourseGroups } from '../../../../../-lib'
 
 export const useStudentGroupsPage = () => {
   const navigate = useNavigate()

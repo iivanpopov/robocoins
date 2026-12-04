@@ -6,7 +6,7 @@ import type { CourseCategoryKey } from '#/api/types'
 
 import { RegisterStep } from '../../../../-constants'
 import { useRegisterCategoryStep } from '../../../../-hooks'
-import { filterGroupIdsByCourses, getSelectedCoursesOutsideCategory } from '../../../../-utils'
+import { filterGroupIdsByCourses, getSelectedCoursesOutsideCategory } from '../../../../-lib'
 import { useRegisterDraft } from '../../../register-provider'
 
 export const useStepCourse = () => {
@@ -71,8 +71,8 @@ export const useStepCourse = () => {
     })
   }
 
-  const handleDrawerOpenChange = (open: boolean) => {
-    if (open) return
+  const handleDrawerOpenChange = (isOpen: boolean) => {
+    if (isOpen) return
     void navigate({
       search: { step: RegisterStep.Course, category: navigation.category },
       replace: true,

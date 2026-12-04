@@ -4,7 +4,7 @@ import { useNavigate, useRouteContext, type NavigateOptions } from '@tanstack/re
 
 import type { UserRoleKey } from '#/api/types'
 import { useResolvedPathname } from '#/routes/-hooks'
-import { getTabViewTransition } from '#/routes/-utils'
+import { getTabViewTransition } from '#/routes/-lib'
 
 interface NavigationItem {
   to: NonNullable<NavigateOptions['to']>

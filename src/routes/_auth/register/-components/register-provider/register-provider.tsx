@@ -1,7 +1,7 @@
-import { ReactNode, use, useMemo, useState } from 'react'
+import { type ReactNode, useMemo, useState } from 'react'
 
+import { registerDraft } from '../../-lib/register-draft'
 import type { RegisterDraft } from '../../-schemas'
-import { registerDraft } from '../../-utils/register-draft'
 import { RegisterContext } from './lib'
 
 export interface RegisterProviderProps {
@@ -25,11 +25,4 @@ export const RegisterProvider = ({ initialState, children }: RegisterProviderPro
   )
 
   return <RegisterContext value={contextValue}>{children}</RegisterContext>
-}
-
-export const useRegisterDraft = () => {
-  const register = use(RegisterContext)
-
-  if (!register) throw new Error('Registration draft provider is unavailable')
-  return register
 }

@@ -18,79 +18,58 @@ export const StepName = () => {
           <RegisterStepHeader step={1} title={t('step.name.title')} />
           <Field.Root>
             <Field.Group>
-              <features.form.AppField name="first">
-                {(field) => {
-                  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
-
-                  return (
-                    <Field.Root data-invalid={isInvalid || undefined}>
-                      <Field.Label htmlFor="given-name">{t('field.first-name.label')}</Field.Label>
-                      <InputGroup.Root size="lg">
-                        <InputGroup.Input
-                          id="given-name"
-                          name={field.name}
-                          autoComplete="given-name"
-                          value={field.state.value}
-                          onChange={(event) => field.handleChange(event.currentTarget.value)}
-                          onBlur={field.handleBlur}
-                          required
-                          aria-invalid={isInvalid}
-                          aria-describedby={
-                            (isInvalid && 'given-name-error name-hint') || 'name-hint'
-                          }
-                        />
-                      </InputGroup.Root>
-                      {isInvalid && (
-                        <Field.Error id="given-name-error" role={undefined}>
-                          <span aria-hidden="true" className="i-ph:warning-circle-bold" />
-                          {t('error.first-name-required')}
-                        </Field.Error>
-                      )}
-                    </Field.Root>
-                  )
-                }}
-              </features.form.AppField>
-              <features.form.AppField name="last">
-                {(field) => {
-                  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
-
-                  return (
-                    <Field.Root data-invalid={isInvalid || undefined}>
-                      <Field.Label htmlFor="family-name">{t('field.last-name.label')}</Field.Label>
-                      <InputGroup.Root size="lg">
-                        <InputGroup.Input
-                          id="family-name"
-                          name={field.name}
-                          autoComplete="family-name"
-                          value={field.state.value}
-                          onChange={(event) => field.handleChange(event.currentTarget.value)}
-                          onBlur={field.handleBlur}
-                          required
-                          aria-invalid={isInvalid}
-                          aria-describedby={
-                            (isInvalid && 'family-name-error name-hint') || 'name-hint'
-                          }
-                        />
-                      </InputGroup.Root>
-                      {isInvalid && (
-                        <Field.Error id="family-name-error" role={undefined}>
-                          <span aria-hidden="true" className="i-ph:warning-circle-bold" />
-                          {t('error.last-name-required')}
-                        </Field.Error>
-                      )}
-                    </Field.Root>
-                  )
-                }}
-              </features.form.AppField>
+              <Field.Root data-invalid={Boolean(features.form.errors.first) || undefined}>
+                <Field.Label htmlFor="given-name">{t('field.first-name.label')}</Field.Label>
+                <InputGroup.Root size="lg">
+                  <InputGroup.Input
+                    id="given-name"
+                    name="first"
+                    autoComplete="given-name"
+                    value={features.form.values.first}
+                    onChange={(event) => features.form.setValue('first', event.currentTarget.value)}
+                    required
+                    aria-invalid={Boolean(features.form.errors.first)}
+                    aria-describedby={
+                      (features.form.errors.first && 'given-name-error name-hint') || 'name-hint'
+                    }
+                  />
+                </InputGroup.Root>
+                {features.form.errors.first && (
+                  <Field.Error id="given-name-error" role={undefined}>
+                    <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+                    {t('error.first-name-required')}
+                  </Field.Error>
+                )}
+              </Field.Root>
+              <Field.Root data-invalid={Boolean(features.form.errors.last) || undefined}>
+                <Field.Label htmlFor="family-name">{t('field.last-name.label')}</Field.Label>
+                <InputGroup.Root size="lg">
+                  <InputGroup.Input
+                    id="family-name"
+                    name="last"
+                    autoComplete="family-name"
+                    value={features.form.values.last}
+                    onChange={(event) => features.form.setValue('last', event.currentTarget.value)}
+                    required
+                    aria-invalid={Boolean(features.form.errors.last)}
+                    aria-describedby={
+                      (features.form.errors.last && 'family-name-error name-hint') || 'name-hint'
+                    }
+                  />
+                </InputGroup.Root>
+                {features.form.errors.last && (
+                  <Field.Error id="family-name-error" role={undefined}>
+                    <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+                    {t('error.last-name-required')}
+                  </Field.Error>
+                )}
+              </Field.Root>
             </Field.Group>
             <Field.Description id="name-hint">{t('step.name.description')}</Field.Description>
           </Field.Root>
         </AuthLayout.Top>
 
         <AuthLayout.Bottom>
-          <features.form.AppForm>
-            <features.form.ValidationSummary />
-          </features.form.AppForm>
           <Button
             size="lg"
             type="submit"

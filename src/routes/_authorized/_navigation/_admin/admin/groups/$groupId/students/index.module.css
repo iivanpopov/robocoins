@@ -74,7 +74,7 @@
   line-height: 1.45;
   color: var(--muted-foreground);
   text-align: center;
-  background: var(--surface);
+  background: var(--background);
   border-radius: var(--rounded-md);
 }
 

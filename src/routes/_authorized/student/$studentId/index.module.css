@@ -113,6 +113,6 @@
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--foreground);
-  background: var(--surface);
+  background: var(--background);
   border-radius: var(--rounded-full);
 }

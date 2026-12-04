@@ -1,7 +1,7 @@
 import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
-import type { TeacherOption } from '../-types'
+import type { TeacherOption } from '../-lib'
 
 export const useTeacherOptions = () => {
   const usersQuery = useGetUsersUsersGet()

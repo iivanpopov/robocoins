@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 import type { ComponentProps } from 'react'
 
 import { Typography } from '#/components/ui/typography'
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import { TOTAL_REGISTER_STEPS } from '../../-constants'
 import type { RegisterStepSearch } from '../../-hooks'
@@ -18,20 +18,23 @@ interface RegisterStepHeaderProps {
   viewTransition?: ComponentProps<typeof Link>['viewTransition']
 }
 
-export const RegisterStepHeader = (props: RegisterStepHeaderProps) => {
+export const RegisterStepHeader = ({
+  viewTransition = { types: ['slide-backward'] },
+  step,
+  backSearch,
+  title,
+  description,
+}: RegisterStepHeaderProps) => {
   const t = useTranslate()
-  const viewTransition = props.viewTransition ?? { types: ['slide-backward'] }
 
   return (
     <header className={styles.root}>
-      {props.step === 1 && (
-        <span className={cn('i-ph:coin-bold', styles.coin)} aria-hidden="true" />
-      )}
+      {step === 1 && <span className={cn('i-ph:coin-bold', styles.coin)} aria-hidden="true" />}
       <div className={styles.row}>
-        {props.backSearch && (
+        {backSearch && (
           <Link
             to="/register"
-            search={props.backSearch}
+            search={backSearch}
             className={styles.back}
             aria-label={t('history.back')}
             viewTransition={viewTransition}
@@ -39,7 +42,7 @@ export const RegisterStepHeader = (props: RegisterStepHeaderProps) => {
             <span className="i-ph:caret-left-bold" aria-hidden="true" />
           </Link>
         )}
-        {props.step === 1 && (
+        {step === 1 && (
           <Link
             to="/login"
             className={styles.back}
@@ -50,17 +53,17 @@ export const RegisterStepHeader = (props: RegisterStepHeaderProps) => {
           </Link>
         )}
         <div className={styles.heading}>
-          {props.step && (
+          {step && (
             <p className={styles.step}>
-              {t('step.progress', { current: props.step, total: TOTAL_REGISTER_STEPS })}
+              {t('step.progress', { current: step, total: TOTAL_REGISTER_STEPS })}
             </p>
           )}
-          <h1 className={styles.title}>{props.title}</h1>
+          <h1 className={styles.title}>{title}</h1>
         </div>
       </div>
-      {props.description && (
+      {description && (
         <Typography variant="caption" className={styles.description}>
-          {props.description}
+          {description}
         </Typography>
       )}
     </header>

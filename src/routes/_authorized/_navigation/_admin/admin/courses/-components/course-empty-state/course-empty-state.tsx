@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './course-empty-state.module.css'
 
@@ -13,11 +13,11 @@ export interface CourseEmptyStateProps {
 }
 
 export const CourseEmptyState = ({
+  className,
   icon,
   title,
   description,
   children,
-  className,
 }: CourseEmptyStateProps) => {
   return (
     <div className={cn(styles.empty, className)}>

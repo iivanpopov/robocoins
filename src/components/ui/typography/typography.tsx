@@ -1,6 +1,6 @@
 import { useRender } from '@base-ui/react/use-render'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './typography.module.css'
 
@@ -8,15 +8,13 @@ export interface TypographyProps extends useRender.ComponentProps<'div'> {
   variant: 'title' | 'subtitle' | 'accent' | 'caption'
 }
 
-export const Typography = (props: TypographyProps) => {
-  const elementProps = { ...props, render: undefined, variant: undefined }
-
+export const Typography = ({ variant, className, render, ...props }: TypographyProps) => {
   return useRender({
     defaultTagName: 'div',
-    render: props.render,
+    render,
     props: {
-      ...elementProps,
-      className: cn(styles[props.variant], props.className),
+      ...props,
+      className: cn(styles[variant], className),
     },
   })
 }

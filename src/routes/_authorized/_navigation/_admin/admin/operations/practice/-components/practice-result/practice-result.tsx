@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import type { GroupPracticeAwardResponse } from '#/api/types'
 import { Button, Loader } from '#/components/ui'
-import { formatSignedAmount } from '#/routes/-utils'
+import { formatSignedAmount } from '#/routes/-lib'
 
 import styles from './practice-result.module.css'
 
@@ -17,21 +17,13 @@ export interface PracticeResultProps {
   result: GroupPracticeAwardResponse
   studentNames: Map<number, string>
   groupStudentsCount: number
-  refreshError: boolean
+  hasRefreshError: boolean
   isRefreshing: boolean
   onReset: () => void
   onRefreshData: () => void
 }
 
-export const PracticeResult = ({
-  result,
-  studentNames,
-  groupStudentsCount,
-  refreshError,
-  isRefreshing,
-  onReset,
-  onRefreshData,
-}: PracticeResultProps) => {
+export const PracticeResult = (props: PracticeResultProps) => {
   const t = useTranslate()
 
   return (
@@ -43,40 +35,42 @@ export const PracticeResult = ({
         <div className={styles.heading}>
           <h2 className={styles.title}>{t('admin.operations.practice.result.title')}</h2>
           <p className={styles.description}>
-            {t('admin.operations.practice.result.affected', { count: result.affected_students })}
+            {t('admin.operations.practice.result.affected', {
+              count: props.result.affected_students,
+            })}
           </p>
         </div>
       </header>
 
-      {result.affected_students !== result.students.length && (
+      {props.result.affected_students !== props.result.students.length && (
         <p className={styles.note}>
-          {t('admin.operations.practice.result.returned', { count: result.students.length })}
+          {t('admin.operations.practice.result.returned', { count: props.result.students.length })}
         </p>
       )}
 
-      {groupStudentsCount > result.affected_students && (
+      {props.groupStudentsCount > props.result.affected_students && (
         <p className={styles.note}>
           {t('admin.operations.practice.result.partial', {
-            affected: result.affected_students,
-            total: groupStudentsCount,
+            affected: props.result.affected_students,
+            total: props.groupStudentsCount,
           })}
         </p>
       )}
 
-      {!result.students.length && (
+      {!props.result.students.length && (
         <p className={styles.empty}>{t('admin.operations.practice.result.empty')}</p>
       )}
 
-      {!!result.students.length && (
+      {!!props.result.students.length && (
         <ol className={styles.list}>
-          {result.students.map((student) => (
+          {props.result.students.map((student) => (
             <li key={student.student_id} className={styles.item}>
               <span className={styles.name}>
-                {studentNames.get(student.student_id) ??
+                {props.studentNames.get(student.student_id) ??
                   t('admin.operations.student-fallback', { id: student.student_id })}
               </span>
               <span className={styles.amount}>
-                {formatSignedAmount(getSignedAmount(student.transaction), true)}
+                {formatSignedAmount(getSignedAmount(student.transaction))}
               </span>
               <span className={styles.balance}>
                 {t('admin.operations.result.new-balance', { count: student.balance })}
@@ -86,22 +80,22 @@ export const PracticeResult = ({
         </ol>
       )}
 
-      {refreshError && (
+      {props.hasRefreshError && (
         <div className={styles.refresh} role="alert">
           <p>{t('admin.operations.result.refresh-error')}</p>
           <Button
             variant="ghost"
-            onClick={onRefreshData}
-            disabled={isRefreshing}
-            aria-busy={isRefreshing}
+            onClick={props.onRefreshData}
+            disabled={props.isRefreshing}
+            aria-busy={props.isRefreshing}
           >
-            {isRefreshing && <Loader />}
+            {props.isRefreshing && <Loader />}
             {t('admin.balance.refresh.action')}
           </Button>
         </div>
       )}
 
-      <Button variant="ghost" onClick={onReset}>
+      <Button variant="ghost" onClick={props.onReset}>
         {t('admin.operations.practice.result.new')}
       </Button>
     </div>

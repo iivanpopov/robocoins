@@ -10,8 +10,7 @@
 }
 
 :root {
-  --surface: #fff;
-  --background: var(--surface);
+  --background: #fff;
   --foreground: #010101;
   --brand: #f5d81a;
   --brand-hover: color-mix(in srgb, var(--brand), var(--foreground) 8%);
@@ -21,16 +20,16 @@
   --error-hover: color-mix(in srgb, var(--error), var(--foreground) 8%);
   --error-foreground: var(--foreground);
   --error-text: color-mix(in srgb, var(--error), var(--foreground) 25%);
-  --error-surface: color-mix(in srgb, var(--surface), var(--error) 12%);
+  --error-surface: color-mix(in srgb, var(--background), var(--error) 12%);
   --success: #0dd76f;
   --success-text: color-mix(in srgb, var(--success), var(--foreground) 55%);
-  --success-surface: color-mix(in srgb, var(--surface), var(--success) 16%);
+  --success-surface: color-mix(in srgb, var(--background), var(--success) 16%);
   --accent: #0386b6;
   --violet: #6c3be0;
-  --muted: color-mix(in srgb, var(--surface), var(--foreground) 6%);
+  --muted: color-mix(in srgb, var(--background), var(--foreground) 6%);
   --muted-foreground: #666;
   --meta-foreground: #404040;
-  --divider: color-mix(in srgb, var(--surface), var(--foreground) 20%);
+  --divider: color-mix(in srgb, var(--background), var(--foreground) 20%);
   --category-web: var(--error);
   --category-game-dev: var(--violet);
   --category-embedded: var(--accent);

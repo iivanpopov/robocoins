@@ -1,9 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 
 import type { CourseCategoryKey } from '#/api/types'
+import { cn } from '#/lib/cn'
 import { ThemedChip } from '#/routes/-components'
 import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
-import { cn } from '#/utils/cn'
 
 import { COURSE_CATEGORIES } from '../../-constants'
 
@@ -14,7 +14,7 @@ export interface CourseCategoryChipsProps {
   onSelect: (category: CourseCategoryFilter) => void
   counts?: Record<CourseCategoryKey, number>
   allCount?: number
-  showAll?: boolean
+  shouldShowAll?: boolean
   className?: string
 }
 
@@ -23,16 +23,16 @@ export const CourseCategoryChips = ({
   onSelect,
   counts,
   allCount = 0,
-  showAll = false,
+  shouldShowAll = false,
   className,
 }: CourseCategoryChipsProps) => {
   const t = useTranslate()
 
   return (
     <div className={cn(styles.chips, className)}>
-      {showAll && (
+      {shouldShowAll && (
         <ThemedChip
-          icon={false}
+          hasIcon={false}
           selected={value === ALL_COURSE_CATEGORIES}
           onClick={() => onSelect(ALL_COURSE_CATEGORIES)}
         >

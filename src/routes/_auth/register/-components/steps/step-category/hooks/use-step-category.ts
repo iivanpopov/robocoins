@@ -6,7 +6,7 @@ import { useGetCoursesCourseGet } from '#/api/hooks'
 import type { CourseCategoryKey } from '#/api/types'
 
 import { RegisterStep } from '../../../../-constants'
-import { filterGroupIdsByCourses } from '../../../../-utils'
+import { filterGroupIdsByCourses } from '../../../../-lib'
 import { useRegisterDraft } from '../../../register-provider'
 import { StepCategorySchema } from '../schemas'
 

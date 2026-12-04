@@ -1,4 +1,4 @@
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './section-placeholder.module.css'
 
@@ -8,7 +8,7 @@ export interface SectionPlaceholderProps {
   className?: string
 }
 
-export const SectionPlaceholder = ({ title, description, className }: SectionPlaceholderProps) => {
+export const SectionPlaceholder = ({ className, title, description }: SectionPlaceholderProps) => {
   return (
     <section className={cn(styles.page, className)}>
       <span aria-hidden="true" className="i-ph:hammer-bold" />

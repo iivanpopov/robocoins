@@ -1,2 +1,2 @@
-export { getRewardHistoryQueryOptions } from './hooks'
+export { getRewardHistoryQueryOptions } from './lib'
 export { RewardHistory } from './reward-history'

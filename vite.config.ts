@@ -1,4 +1,5 @@
 import kanjou from '@kanjou/plugin/vite'
+import { robocoinsConfig } from '@robocoins/oxlint-plugin'
 import { sentryVitePlugin } from '@sentry/bundler-plugins/vite'
 import { redact } from '@tanstack/redact/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
@@ -8,9 +9,9 @@ import unocss from 'unocss/vite'
 import { loadEnv } from 'vite'
 import { defineConfig } from 'vite-plus'
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
-  const isProduction = mode === 'production'
+export default defineConfig((configEnv) => {
+  const env = loadEnv(configEnv.mode, process.cwd(), '')
+  const isProduction = configEnv.mode === 'production'
 
   return {
     fmt: {
@@ -20,6 +21,7 @@ export default defineConfig(({ mode }) => {
       ignorePatterns: ['generated/**', '.agents/**'],
     },
     lint: {
+      extends: [robocoinsConfig],
       ignorePatterns: ['generated/**', '.agents/**'],
       options: {
         typeAware: true,
@@ -27,13 +29,9 @@ export default defineConfig(({ mode }) => {
       },
       plugins: ['react'],
       rules: {
-        'func-style': ['warn', 'expression', { overrides: { namedExports: 'expression' } }],
         'react/exhaustive-deps': 'off',
         'react/refs': 'off',
       },
-    },
-    staged: {
-      '*': 'vp check --fix',
     },
     resolve: {
       tsconfigPaths: true,
@@ -57,7 +55,7 @@ export default defineConfig(({ mode }) => {
         },
       }),
       unocss(),
-      ...(mode === 'analyze'
+      ...(configEnv.mode === 'analyze'
         ? [
             visualizer({
               filename: './dist/bundle-analysis.html',

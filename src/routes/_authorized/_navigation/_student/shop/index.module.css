@@ -57,7 +57,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--foreground);
-  background: var(--surface);
+  background: var(--background);
   border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
@@ -110,7 +110,7 @@
   color: var(--foreground);
   text-align: left;
   cursor: pointer;
-  background: var(--surface);
+  background: var(--background);
   border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
@@ -161,7 +161,7 @@
 }
 
 .star-field {
-  --map-foreground: var(--surface);
+  --map-foreground: var(--background);
 
   pointer-events: auto;
   touch-action: none;
@@ -211,7 +211,7 @@
   height: calc(var(--star-size, 26px) * 1.45);
   font-size: calc(var(--star-size, 26px) * 0.8);
   color: var(--foreground);
-  background: var(--surface);
+  background: var(--background);
   border: 2px solid var(--foreground);
   border-radius: var(--rounded-full);
   box-shadow: 3px 3px 0 var(--brand);
@@ -237,7 +237,7 @@
 .star:hover .star-visual,
 .star:focus-visible .star-visual {
   background: var(--brand);
-  box-shadow: 3px 3px 0 var(--surface);
+  box-shadow: 3px 3px 0 var(--background);
 }
 
 .star[data-near='true'] .star-point {
@@ -268,7 +268,7 @@
   font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.25;
-  color: var(--surface);
+  color: var(--background);
   text-align: center;
   white-space: nowrap;
   pointer-events: none;
@@ -355,7 +355,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 18px 24px max(20px, env(safe-area-inset-bottom));
-  background: var(--surface);
+  background: var(--background);
 }
 
 @keyframes reward-screen-in {
@@ -455,14 +455,11 @@
 }
 
 .goal-status {
-  padding: var(--spacing-sm);
   margin-top: 18px;
   font-size: 15px;
-  font-weight: 550;
+  font-weight: 600;
   line-height: 1.45;
-  background: var(--success);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  color: var(--success-text);
 }
 
 .goal-error {

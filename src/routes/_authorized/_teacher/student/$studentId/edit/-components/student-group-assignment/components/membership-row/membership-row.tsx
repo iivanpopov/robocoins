@@ -7,32 +7,28 @@ import styles from './membership-row.module.css'
 
 interface MembershipRowProps {
   group: GroupCardData
-  disabled: boolean
+  isDisabled: boolean
   onTransfer: (group: GroupCardData) => void
   onRemove: (group: GroupCardData) => void
 }
 
-export const MembershipRow = (props: MembershipRowProps) => {
+export const MembershipRow = ({ group, onTransfer, isDisabled, onRemove }: MembershipRowProps) => {
   const t = useTranslate()
 
   return (
     <GroupCard
-      group={props.group}
+      group={group}
       actions={
         <>
-          <Button
-            variant="ghost"
-            onClick={() => props.onTransfer(props.group)}
-            disabled={props.disabled}
-          >
+          <Button variant="ghost" onClick={() => onTransfer(group)} disabled={isDisabled}>
             <span aria-hidden="true" className="i-ph:arrows-left-right-bold" />
             {t('student.edit.groups.transfer-action')}
           </Button>
           <Button
             variant="ghost"
             className={styles.remove}
-            onClick={() => props.onRemove(props.group)}
-            disabled={props.disabled}
+            onClick={() => onRemove(group)}
+            disabled={isDisabled}
           >
             <span aria-hidden="true" className="i-ph:sign-out-bold" />
             {t('student.edit.groups.remove-action')}

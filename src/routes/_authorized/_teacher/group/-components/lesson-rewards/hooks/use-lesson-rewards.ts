@@ -5,7 +5,7 @@ import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/a
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import type { BalanceTransactionResponse } from '#/api/types'
 
-import { getLessonRewards } from '../../../-utils'
+import { getLessonRewards } from '../../../-lib'
 
 const RECENT_REWARD_IN_MILLISECONDS = 60_000
 const WARM_REWARD_IN_MILLISECONDS = 2 * 60_000
@@ -28,7 +28,7 @@ export const useLessonRewards = (props: UseLessonRewardsProps) => {
       }),
       { rewardHistory: true },
     ],
-    queryFn: async ({ signal }) => {
+    queryFn: async (input) => {
       const transactions: BalanceTransactionResponse[] = []
       let offset = 0
 
@@ -36,7 +36,7 @@ export const useLessonRewards = (props: UseLessonRewardsProps) => {
         const history = await getStudentTransactionHistoryStudentStudentIdTransactionsGet({
           path: { student_id: props.studentId },
           query: { limit: PAGE_SIZE, offset },
-          signal,
+          signal: input.signal,
         }).unwrap()
         transactions.push(...history.transactions)
         if (history.transactions.length < PAGE_SIZE) break

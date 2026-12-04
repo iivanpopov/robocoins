@@ -1,7 +1,7 @@
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 
-import type { CourseErrorKey } from '../../-types'
-import { getCourseErrorKey, summarizeCategories } from '../../-utils'
+import type { CourseErrorKey } from '../../-lib'
+import { getCourseErrorKey, summarizeCategories } from '../../-lib'
 
 export const useCourseCategoriesPage = () => {
   const coursesQuery = useGetCoursesCourseGet({

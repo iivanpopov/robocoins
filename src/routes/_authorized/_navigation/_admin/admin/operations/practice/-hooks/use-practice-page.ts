@@ -10,15 +10,15 @@ import { getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions } from '#/api/hoo
 import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
 import type { GroupPracticeAwardResponse } from '#/api/types'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-actions'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-hooks'
+import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
+import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 import {
   getApiErrorKind,
   isUnknownResultError,
   runWithTimeout,
-} from '#/routes/_authorized/_navigation/_admin/admin/-utils'
+} from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
-import { getOperationErrorKey } from '../../-utils'
+import { getOperationErrorKey } from '../../-lib'
 import { GROUP_FILTER_ALL } from '../../../-constants'
 
 export const usePracticePage = () => {
@@ -127,8 +127,8 @@ export const usePracticePage = () => {
     setIsConfirmOpen(true)
   }
 
-  const handleConfirmOpenChange = (open: boolean) => {
-    if (open || isAwardingReference.current || isAwarding) return
+  const handleConfirmOpenChange = (isOpen: boolean) => {
+    if (isOpen || isAwardingReference.current || isAwarding) return
     setIsConfirmOpen(false)
   }
 
@@ -164,8 +164,8 @@ export const usePracticePage = () => {
       const studentIds = result.students.map((student) => student.student_id)
       try {
         await invalidateStudentsBalanceCaches(queryClient, studentIds, {
-          throwOnError: true,
-          cancelRefetch: false,
+          shouldThrowOnError: true,
+          shouldCancelRefetch: false,
         })
         setRefreshError(false)
       } catch {
@@ -210,8 +210,8 @@ export const usePracticePage = () => {
         }),
       )
       await invalidateStudentsBalanceCaches(queryClient, studentIds, {
-        throwOnError: false,
-        cancelRefetch: false,
+        shouldThrowOnError: false,
+        shouldCancelRefetch: false,
       })
       setUnknownHistoryChecked(true)
     } catch {
@@ -245,8 +245,8 @@ export const usePracticePage = () => {
         ? awardResult.students.map((student) => student.student_id)
         : (groupQuery.data?.students ?? []).map((student) => student.id)
       await invalidateStudentsBalanceCaches(queryClient, studentIds, {
-        throwOnError: true,
-        cancelRefetch: false,
+        shouldThrowOnError: true,
+        shouldCancelRefetch: false,
       })
       setRefreshError(false)
     } catch {

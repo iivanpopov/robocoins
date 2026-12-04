@@ -5,8 +5,8 @@ import { type SyntheticEvent, useState } from 'react'
 import { useLoginAuthLoginPost } from '#/api/hooks/useLoginAuthLoginPost'
 import { useField } from '#/hooks/use-field'
 import { useKeyboardInset } from '#/hooks/use-keyboard-inset'
-import { startGoogleOAuth } from '#/lib/google-oauth'
-import { getHomePath } from '#/routes/-utils'
+import { getHomePath } from '#/routes/-lib'
+import { startGoogleOAuth } from '#/routes/-lib/google-oauth'
 
 import { LoginStateSchema } from '../-schemas'
 

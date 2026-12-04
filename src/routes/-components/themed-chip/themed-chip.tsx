@@ -7,14 +7,14 @@ export type ThemedChipType = 'default' | 'category' | 'course' | 'reward' | 'pri
 
 export interface ThemedChipProps extends Omit<ChipProps, 'type'> {
   type?: ThemedChipType
-  icon?: boolean
+  hasIcon?: boolean
   category?: CourseCategoryKey
   value?: string | number
 }
 
 export const ThemedChip = ({
   type = 'default',
-  icon = true,
+  hasIcon = true,
   category,
   value,
   children,
@@ -26,9 +26,11 @@ export const ThemedChip = ({
 
   return (
     <Chip {...props} type="button">
-      {icon && !!resolvedCategory && <CategoryIcon category={resolvedCategory} />}
-      {icon && type === 'reward' && <span aria-hidden="true" className="i-ph:cube-bold" />}
-      {icon && type === 'privilege' && <span aria-hidden="true" className="i-ph:star-four-bold" />}
+      {hasIcon && !!resolvedCategory && <CategoryIcon category={resolvedCategory} />}
+      {hasIcon && type === 'reward' && <span aria-hidden="true" className="i-ph:cube-bold" />}
+      {hasIcon && type === 'privilege' && (
+        <span aria-hidden="true" className="i-ph:star-four-bold" />
+      )}
       {children}
     </Chip>
   )

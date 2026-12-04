@@ -7,27 +7,11 @@ import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourse
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import { showStudentCredentialsStudentStudentIdCredentialsGetQueryOptions } from '#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  Button,
-  Field,
-  FieldLabel,
-  IconButton,
-  Input,
-  InputGroup,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, Button, Field, IconButton, Input, InputGroup, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError, PageLayout } from '#/routes/-components'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
-import { cn } from '#/utils/cn'
 
 import { AvatarPicker, StudentGroupAssignment } from './-components'
 import { useStudentEditPage } from './-hooks'
@@ -54,8 +38,8 @@ const StudentEditPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root bottomSpace className={styles.page}>
-      <PageLayout.Header align="end" centered>
+    <PageLayout.Root hasBottomSpace className={styles.page}>
+      <PageLayout.Header align="end" position="center">
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
@@ -79,7 +63,7 @@ const StudentEditPage = () => {
           <section className={styles.section}>
             <h2 className={styles['section-title']}>{t('settings.section.account')}</h2>
             <Field>
-              <FieldLabel htmlFor="student-edit-nickname">{t('field.nickname.label')}</FieldLabel>
+              <Field.Label htmlFor="student-edit-nickname">{t('field.nickname.label')}</Field.Label>
               <div className={styles['nickname-row']}>
                 <Input
                   id="student-edit-nickname"
@@ -107,7 +91,7 @@ const StudentEditPage = () => {
               )}
             </Field>
             <Field>
-              <FieldLabel htmlFor="student-edit-password">{t('settings.password')}</FieldLabel>
+              <Field.Label htmlFor="student-edit-password">{t('settings.password')}</Field.Label>
               <div className={styles['password-row']}>
                 <InputGroup.Root>
                   <InputGroup.Input
@@ -166,7 +150,7 @@ const StudentEditPage = () => {
               )}
             </Field>
             <Field>
-              <FieldLabel>{t('field.avatar.label')}</FieldLabel>
+              <Field.Label>{t('field.avatar.label')}</Field.Label>
               <div className={styles['avatar-field']}>
                 <UserAvatar
                   name={state.name}
@@ -180,7 +164,7 @@ const StudentEditPage = () => {
               </div>
             </Field>
             <AvatarPicker
-              open={state.isAvatarPickerOpen}
+              isOpen={state.isAvatarPickerOpen}
               onOpenChange={functions.handleAvatarPickerOpenChange}
               value={state.pickerAvatar}
               name={state.name}
@@ -190,30 +174,30 @@ const StudentEditPage = () => {
               isError={mutations.avatar.isError}
               onRetry={functions.handleRetryAvatar}
             />
-            <AlertDialog
+            <AlertDialog.Root
               open={state.isPasswordDialogOpen}
               onOpenChange={functions.handlePasswordDialogOpenChange}
             >
-              <AlertDialogContent size="sm">
-                <AlertDialogHeader>
-                  <AlertDialogTitle>
+              <AlertDialog.Content size="sm">
+                <AlertDialog.Header>
+                  <AlertDialog.Title>
                     {t('student.password.regenerate.confirm.title')}
-                  </AlertDialogTitle>
-                  <AlertDialogDescription>
+                  </AlertDialog.Title>
+                  <AlertDialog.Description>
                     {t('student.password.regenerate.confirm.description', { student: state.name })}
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>{t('action.cancel')}</AlertDialogCancel>
-                  <AlertDialogAction
+                  </AlertDialog.Description>
+                </AlertDialog.Header>
+                <AlertDialog.Footer>
+                  <AlertDialog.Cancel>{t('action.cancel')}</AlertDialog.Cancel>
+                  <AlertDialog.Action
                     data-variant="danger"
                     onClick={functions.handleConfirmPasswordRegeneration}
                   >
                     {t('student.password.regenerate.confirm.action')}
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
+                  </AlertDialog.Action>
+                </AlertDialog.Footer>
+              </AlertDialog.Content>
+            </AlertDialog.Root>
           </section>
           <section className={styles.section}>
             <h2 className={styles['section-title']}>{t('groups.title')}</h2>
@@ -244,11 +228,13 @@ export const Route = createFileRoute('/_authorized/_teacher/student/$studentId/e
     const result = v.safeParse(EditSearchSchema, search)
     return result.success ? result.output : {}
   },
-  remountDeps: ({ params }) => params.studentId,
-  loader: async ({ context, params }) => {
-    const student = await context.queryClient
+  remountDeps: (props) => props.params.studentId,
+  loader: async (props) => {
+    const student = await props.context.queryClient
       .query(
-        getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: params.studentId } }),
+        getStudentByIdStudentStudentIdGetQueryOptions({
+          path: { student_id: props.params.studentId },
+        }),
       )
       .catch((error) => {
         if (ResponseError.is(error) && error.status === 404) throw notFound({ data: error })
@@ -257,18 +243,18 @@ export const Route = createFileRoute('/_authorized/_teacher/student/$studentId/e
     if (!student) throw notFound()
 
     const [groups] = await Promise.all([
-      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
-      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+      props.context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
+      props.context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
     ])
     const isStudentAccessible = student.group_ids.some((groupId) =>
       groups.some((group) => group.id === groupId),
     )
     if (!isStudentAccessible) throw notFound()
 
-    await context.queryClient
+    await props.context.queryClient
       .query(
         showStudentCredentialsStudentStudentIdCredentialsGetQueryOptions({
-          path: { student_id: params.studentId },
+          path: { student_id: props.params.studentId },
         }),
       )
       .catch(() => undefined)

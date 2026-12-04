@@ -7,15 +7,15 @@ import { getGroupByIdGroupIdGroupIdGetQueryKey } from '#/api/hooks/useGetGroupBy
 import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import { useGetStudentTransactionHistoryStudentStudentIdTransactionsGet } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import { BalanceHistoryResponse, GroupResponse } from '#/api/types'
+import type { BalanceHistoryResponse, GroupResponse } from '#/api/types'
 import { toast } from '#/components/ui'
-import { compareTransactionsByNewest } from '#/routes/-utils'
-import { isTransactionCancellable } from '#/routes/_authorized/-utils'
+import { compareTransactionsByNewest } from '#/routes/-lib'
+import { isTransactionCancellable } from '#/routes/_authorized/-lib'
 
 interface UseRecentTransactionsProps {
   studentId: number
   groupId: number
-  enabled: boolean
+  isEnabled: boolean
 }
 
 export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
@@ -27,7 +27,7 @@ export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
 
   const transactionsQuery = useGetStudentTransactionHistoryStudentStudentIdTransactionsGet(
     { path: { student_id: props.studentId } },
-    { query: { enabled: props.enabled } },
+    { query: { enabled: props.isEnabled } },
   )
   const cancelTransactionMutation =
     useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost<{
@@ -150,7 +150,7 @@ export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
 
   const handleCancel = (transactionId: number) => {
     if (
-      !props.enabled ||
+      !props.isEnabled ||
       cancellingReference.current ||
       cancelTransactionMutation.isPending ||
       exitingTransactionId !== null
@@ -163,7 +163,7 @@ export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
     if (
       !transaction ||
       transaction.student_id !== props.studentId ||
-      !isTransactionCancellable(transaction, props.enabled)
+      !isTransactionCancellable(transaction, props.isEnabled)
     )
       return
 

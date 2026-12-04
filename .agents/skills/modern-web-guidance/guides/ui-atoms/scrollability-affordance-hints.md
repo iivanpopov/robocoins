@@ -209,12 +209,12 @@ At either end of the content its cover sits on top of its shadow and hides it; o
   .scroller {
     background:
       /* Covers: scroll with the content. Must use the scroller's own background color. */
-      linear-gradient(var(--surface) 30%, transparent) top / 100% 2.5rem no-repeat local,
-      linear-gradient(transparent, var(--surface) 70%) bottom / 100% 2.5rem no-repeat local,
+      linear-gradient(var(--background) 30%, transparent) top / 100% 2.5rem no-repeat local,
+      linear-gradient(transparent, var(--background) 70%) bottom / 100% 2.5rem no-repeat local,
       /* Shadows: stay at the edges of the scrollport */
       radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / .15), transparent) top / 100% .75rem no-repeat,
       radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / .15), transparent) bottom / 100% .75rem no-repeat,
-      var(--surface);
+      var(--background);
   }
 }
 ```

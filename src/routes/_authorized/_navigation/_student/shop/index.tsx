@@ -6,11 +6,11 @@ import { getShopRewardsShopGetQueryOptions } from '#/api/hooks/useGetShopRewards
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import type { StudentProfileResponse } from '#/api/types'
 import { Button, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
-import { cn } from '#/utils/cn'
 
-import { getStudentRewardCategoriesQueryOptions } from '../-utils'
+import { getStudentRewardCategoriesQueryOptions } from '../-lib'
 import { RewardArtwork, RewardSymbol } from './-components'
 import { useShopPage } from './-hooks'
 
@@ -139,7 +139,7 @@ const ShopPage = () => {
                   onClick={(event) => functions.handleOpenListReward(reward, event)}
                 >
                   <div className={styles['card-artwork']}>
-                    <RewardArtwork reward={reward} compact />
+                    <RewardArtwork reward={reward} isCompact />
                   </div>
                   <span className={styles['card-content']}>
                     <span className={styles['card-name']}>{reward.name}</span>
@@ -226,7 +226,7 @@ const ShopPage = () => {
               <Button
                 type="button"
                 onClick={functions.handleChangeGoal}
-                disabled={state.isGoalBusy || state.isCurrentGoal}
+                disabled={state.isGoalBusy}
                 aria-busy={state.isGoalSaving}
               >
                 {state.goalAction === 'loading' && t('shop.reward.goal.loading')}
@@ -244,14 +244,14 @@ const ShopPage = () => {
 
 export const Route = createFileRoute('/_authorized/_navigation/_student/shop/')({
   validateSearch: ShopSearchSchema,
-  loader: async ({ context }) => {
-    const profile = context.user as StudentProfileResponse
+  loader: async (props) => {
+    const profile = props.context.user as StudentProfileResponse
     await Promise.allSettled([
-      context.queryClient.query(getShopRewardsShopGetQueryOptions()),
-      context.queryClient.query(
-        getStudentRewardCategoriesQueryOptions(context.queryClient, profile),
+      props.context.queryClient.query(getShopRewardsShopGetQueryOptions()),
+      props.context.queryClient.query(
+        getStudentRewardCategoriesQueryOptions(props.context.queryClient, profile),
       ),
-      context.queryClient
+      props.context.queryClient
         .query(
           getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({
             path: { student_id: profile.id },

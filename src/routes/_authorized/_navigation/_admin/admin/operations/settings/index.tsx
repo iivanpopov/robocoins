@@ -3,7 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { Button, IconButton, Input, Loader, Select } from '#/components/ui'
+import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
 import { PageLayout } from '#/routes/-components/page-layout'
 
 import {
@@ -24,7 +24,7 @@ const LocalSettingsPage = () => {
 
   return (
     <PageLayout.Root className={styles.page}>
-      <PageLayout.Header centered>
+      <PageLayout.Header position="center">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/operations" />}
@@ -67,68 +67,93 @@ const LocalSettingsPage = () => {
               <p className={styles.empty}>{t('admin.operations.settings.correction.empty')}</p>
             )}
 
-            <features.correctionForm.AppField name="studentId">
-              {(field) => (
-                <field.Select
-                  id="operations-correction-student"
-                  label={t('role.student')}
-                  error={t('admin.operations.settings.correction.student-error')}
-                  description={
-                    !!state.selectedStudent &&
-                    t('admin.operations.settings.correction.current-balance', {
-                      count: state.selectedStudent.balance,
-                    })
-                  }
-                  placeholder={t('admin.operations.settings.correction.student-placeholder')}
-                  items={state.studentItems}
-                  disabled={!state.students.length}
-                >
+            <Field.Root
+              data-invalid={Boolean(features.correctionForm.errors.studentId) || undefined}
+            >
+              <Field.Label htmlFor="operations-correction-student">{t('role.student')}</Field.Label>
+              <Select.Root
+                id="operations-correction-student"
+                value={features.correctionForm.values.studentId}
+                onValueChange={(value) =>
+                  features.correctionForm.setValue('studentId', value ?? '')
+                }
+                disabled={!state.students.length}
+                items={state.studentItems}
+              >
+                <Select.Trigger>
+                  <Select.Value
+                    placeholder={t('admin.operations.settings.correction.student-placeholder')}
+                  />
+                </Select.Trigger>
+                <Select.Content>
                   {state.studentItems.map((item) => (
                     <Select.Item key={item.value} value={item.value}>
                       {item.label}
                     </Select.Item>
                   ))}
-                </field.Select>
-              )}
-            </features.correctionForm.AppField>
-
-            <features.correctionForm.AppField name="amount">
-              {(field) => (
-                <field.Input
-                  id="operations-correction-amount"
-                  label={t('admin.operations.settings.correction.amount')}
-                  error={t('admin.operations.settings.correction.amount-error')}
-                  input={{
-                    inputMode: 'decimal',
-                    maxLength: AMOUNT_INPUT_MAX_LENGTH,
-                    placeholder: t('admin.operations.settings.correction.amount-placeholder'),
-                  }}
-                />
-              )}
-            </features.correctionForm.AppField>
-
-            <features.correctionForm.AppField name="explanation">
-              {(field) => (
-                <field.Textarea
-                  id="operations-correction-explanation"
-                  label={t('admin.operations.settings.correction.explanation')}
-                  error={t('admin.operations.settings.correction.explanation-error')}
-                  description={t('admin.operations.settings.correction.explanation-hint', {
-                    count: EXPLANATION_MAX_LENGTH,
+                </Select.Content>
+              </Select.Root>
+              {!!state.selectedStudent && (
+                <Field.Description>
+                  {t('admin.operations.settings.correction.current-balance', {
+                    count: state.selectedStudent.balance,
                   })}
-                  textarea={{
-                    className: styles.textarea,
-                    maxLength: EXPLANATION_MAX_LENGTH,
-                    rows: 4,
-                    placeholder: t('admin.operations.settings.correction.explanation-placeholder'),
-                  }}
-                />
+                </Field.Description>
               )}
-            </features.correctionForm.AppField>
+              {features.correctionForm.errors.studentId && (
+                <Field.Error>{t('admin.operations.settings.correction.student-error')}</Field.Error>
+              )}
+            </Field.Root>
 
-            <features.correctionForm.AppForm>
-              <features.correctionForm.ValidationSummary />
-            </features.correctionForm.AppForm>
+            <Field.Root data-invalid={Boolean(features.correctionForm.errors.amount) || undefined}>
+              <Field.Label htmlFor="operations-correction-amount">
+                {t('admin.operations.settings.correction.amount')}
+              </Field.Label>
+              <Input
+                id="operations-correction-amount"
+                inputMode="decimal"
+                maxLength={AMOUNT_INPUT_MAX_LENGTH}
+                placeholder={t('admin.operations.settings.correction.amount-placeholder')}
+                value={features.correctionForm.values.amount}
+                onChange={(event) =>
+                  features.correctionForm.setValue('amount', event.currentTarget.value)
+                }
+                aria-invalid={Boolean(features.correctionForm.errors.amount)}
+              />
+              {features.correctionForm.errors.amount && (
+                <Field.Error>{t('admin.operations.settings.correction.amount-error')}</Field.Error>
+              )}
+            </Field.Root>
+
+            <Field.Root
+              data-invalid={Boolean(features.correctionForm.errors.explanation) || undefined}
+            >
+              <Field.Label htmlFor="operations-correction-explanation">
+                {t('admin.operations.settings.correction.explanation')}
+              </Field.Label>
+              <textarea
+                id="operations-correction-explanation"
+                className={styles.textarea}
+                maxLength={EXPLANATION_MAX_LENGTH}
+                rows={4}
+                placeholder={t('admin.operations.settings.correction.explanation-placeholder')}
+                value={features.correctionForm.values.explanation}
+                onChange={(event) =>
+                  features.correctionForm.setValue('explanation', event.currentTarget.value)
+                }
+                aria-invalid={Boolean(features.correctionForm.errors.explanation)}
+              />
+              <Field.Description>
+                {t('admin.operations.settings.correction.explanation-hint', {
+                  count: EXPLANATION_MAX_LENGTH,
+                })}
+              </Field.Description>
+              {features.correctionForm.errors.explanation && (
+                <Field.Error>
+                  {t('admin.operations.settings.correction.explanation-error')}
+                </Field.Error>
+              )}
+            </Field.Root>
             <div className={styles.actions}>
               <Button type="submit" disabled={!state.students.length}>
                 {t('admin.operations.settings.correction.submit')}
@@ -189,56 +214,49 @@ const LocalSettingsPage = () => {
             )}
             {!!state.reasons.length && (
               <form className={styles.form} onSubmit={functions.handleTariffSubmit} noValidate>
-                <features.tariffForm.AppField name="tariffs">
-                  {(field) => (
-                    <div className={styles.reasons}>
-                      {state.reasons.map((reason) => {
-                        const isInvalidTariff = state.invalidTariffReasonKeys.includes(
-                          reason.reason,
-                        )
-                        const errorId = `tariff-${encodeURIComponent(reason.reason)}-error`
+                <div className={styles.reasons}>
+                  {state.reasons.map((reason) => {
+                    const isInvalidTariff = state.invalidTariffReasonKeys.includes(reason.reason)
+                    const errorId = `tariff-${encodeURIComponent(reason.reason)}-error`
 
-                        return (
-                          <div key={reason.reason} className={styles.reason}>
-                            <div className={styles['reason-copy']}>
-                              <span className={styles['reason-name']}>
-                                {t.unsafe(`reason.${reason.reason}`)}
-                              </span>
-                              <span className={styles['reason-type']}>
-                                {t.unsafe(`admin.operations.direction.${reason.type}`)}
-                              </span>
-                            </div>
-                            <div className={styles['reason-field']}>
-                              <Input
-                                value={field.state.value[reason.reason] ?? ''}
-                                inputMode="decimal"
-                                maxLength={TARIFF_INPUT_MAX_LENGTH}
-                                placeholder={t('admin.operations.settings.tariffs.placeholder')}
-                                aria-label={t('admin.operations.settings.tariffs.input-label', {
-                                  reason: t.unsafe(`reason.${reason.reason}`),
-                                })}
-                                aria-invalid={isInvalidTariff}
-                                aria-describedby={isInvalidTariff ? errorId : undefined}
-                                onChange={(event) =>
-                                  field.handleChange({
-                                    ...field.state.value,
-                                    [reason.reason]: event.target.value,
-                                  })
-                                }
-                                onBlur={field.handleBlur}
-                              />
-                              {isInvalidTariff && (
-                                <p id={errorId} className={styles.validation}>
-                                  {t('admin.operations.settings.tariffs.validation')}
-                                </p>
-                              )}
-                            </div>
-                          </div>
-                        )
-                      })}
-                    </div>
-                  )}
-                </features.tariffForm.AppField>
+                    return (
+                      <div key={reason.reason} className={styles.reason}>
+                        <div className={styles['reason-copy']}>
+                          <span className={styles['reason-name']}>
+                            {t.unsafe(`reason.${reason.reason}`)}
+                          </span>
+                          <span className={styles['reason-type']}>
+                            {t.unsafe(`admin.operations.direction.${reason.type}`)}
+                          </span>
+                        </div>
+                        <div className={styles['reason-field']}>
+                          <Input
+                            value={features.tariffForm.values.tariffs[reason.reason] ?? ''}
+                            inputMode="decimal"
+                            maxLength={TARIFF_INPUT_MAX_LENGTH}
+                            placeholder={t('admin.operations.settings.tariffs.placeholder')}
+                            aria-label={t('admin.operations.settings.tariffs.input-label', {
+                              reason: t.unsafe(`reason.${reason.reason}`),
+                            })}
+                            aria-invalid={isInvalidTariff}
+                            aria-describedby={(isInvalidTariff && errorId) || undefined}
+                            onChange={(event) =>
+                              features.tariffForm.setValue('tariffs', {
+                                ...features.tariffForm.values.tariffs,
+                                [reason.reason]: event.target.value,
+                              })
+                            }
+                          />
+                          {isInvalidTariff && (
+                            <p id={errorId} className={styles.validation}>
+                              {t('admin.operations.settings.tariffs.validation')}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
 
                 {!!state.configuredTariffCount && (
                   <p className={styles.note}>
@@ -248,9 +266,6 @@ const LocalSettingsPage = () => {
                   </p>
                 )}
 
-                <features.tariffForm.AppForm>
-                  <features.tariffForm.ValidationSummary />
-                </features.tariffForm.AppForm>
                 <div className={styles.actions}>
                   <Button type="submit" disabled={!state.configuredTariffCount}>
                     {t('admin.operations.settings.tariffs.submit')}
@@ -279,10 +294,12 @@ const LocalSettingsPage = () => {
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/operations/settings/')({
-  loader: async ({ context }) => {
+  loader: async (props) => {
     await Promise.all([
-      context.queryClient.query(getAllStudentsStudentGetQueryOptions()).catch(() => undefined),
-      context.queryClient
+      props.context.queryClient
+        .query(getAllStudentsStudentGetQueryOptions())
+        .catch(() => undefined),
+      props.context.queryClient
         .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
         .catch(() => undefined),
     ])

@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
-  background: var(--surface);
+  background: var(--background);
   border-radius: var(--rounded-lg);
 }
 
@@ -108,7 +108,7 @@
 
 .stage[data-status='pending'],
 .stage[data-status='waiting'] {
-  background: color-mix(in srgb, var(--surface), var(--brand) 16%);
+  background: color-mix(in srgb, var(--background), var(--brand) 16%);
 }
 
 .stage[data-status='pending'] .stage-value,
@@ -117,7 +117,7 @@
 }
 
 .stage[data-status='unknown'] {
-  background: color-mix(in srgb, var(--surface), var(--brand) 16%);
+  background: color-mix(in srgb, var(--background), var(--brand) 16%);
 }
 
 .stage[data-status='unknown'] .stage-value {

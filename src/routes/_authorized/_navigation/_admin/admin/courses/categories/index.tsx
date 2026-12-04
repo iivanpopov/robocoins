@@ -2,7 +2,6 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Loader } from '#/components/ui'
-// import { Button } from '#/components/ui'
 import { LearningCard } from '#/routes/-components'
 import { PageLayout } from '#/routes/-components/page-layout'
 
@@ -22,14 +21,6 @@ const CourseCategoriesPage = () => {
         <PageLayout.Heading>
           <PageLayout.Title>{t('categories.title')}</PageLayout.Title>
         </PageLayout.Heading>
-        {/* No API integration: category creation only updates local state.
-      <PageLayout.Actions>
-        <Button nativeButton={false} render={<Link to="/admin/courses/categories/create" />}>
-          <span aria-hidden="true" className="i-ph:plus-bold" />
-          {t('admin.learning.create')}
-        </Button>
-      </PageLayout.Actions>
-      */}
       </PageLayout.Header>
       {state.isPending && <Loader grow />}
       {state.isError && state.errorKey && (
@@ -55,21 +46,6 @@ const CourseCategoriesPage = () => {
                   <LearningCard.Indicator kind="expand" />
                 </LearningCard.Row>
                 <div className={styles.body}>
-                  {/* No API integration: category renaming only updates local state.
-                  <div className={styles['category-actions']}>
-                    <Link
-                      to="/admin/courses/categories/$category/rename"
-                      params={{ category: summary.category }}
-                      className={styles['category-action']}
-                      aria-label={t('admin.courses.categories.rename-label', {
-                        category: t('course.category', { category: summary.category }),
-                      })}
-                    >
-                      <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
-                      {t('action.rename')}
-                    </Link>
-                  </div>
-                  */}
                   {!summary.courses.length && (
                     <p className={styles.empty}>{t('admin.courses.categories.empty')}</p>
                   )}
@@ -92,19 +68,6 @@ const CourseCategoriesPage = () => {
                               <LearningCard.Indicator kind="navigate" />
                             </LearningCard.Row>
                           </LearningCard.Root>
-                          {/* No API integration: course category changes only update local state.
-                          <Link
-                            to="/admin/courses/$courseId/category"
-                            params={{ courseId: course.id }}
-                            search={{ from: 'categories' }}
-                            className={styles['change-link']}
-                            aria-label={t('admin.courses.categories.change', {
-                              course: course.name,
-                            })}
-                          >
-                            <span aria-hidden="true" className="i-ph:arrows-left-right-bold" />
-                          </Link>
-                          */}
                         </li>
                       ))}
                     </ul>

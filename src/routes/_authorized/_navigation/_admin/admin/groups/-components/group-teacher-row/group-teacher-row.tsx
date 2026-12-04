@@ -9,7 +9,7 @@ export interface GroupTeacherRowProps {
   className?: string
 }
 
-export const GroupTeacherRow = ({ userId, name, className }: GroupTeacherRowProps) => {
+export const GroupTeacherRow = ({ name, userId, className }: GroupTeacherRowProps) => {
   const t = useTranslate()
 
   const content = (
@@ -39,8 +39,8 @@ export const GroupTeacherRow = ({ userId, name, className }: GroupTeacherRowProp
       render={
         <Link
           to="/admin/people/teachers/$userId"
-          params={{ userId }}
-          aria-label={t('profile.open-label', { name })}
+          params={{ userId: userId }}
+          aria-label={t('profile.open-label', { name: name })}
         />
       }
     >

@@ -1,9 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 
 import { Button, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
-import { formatSignedAmount } from '#/routes/-utils'
-import { cn } from '#/utils/cn'
+import { formatSignedAmount } from '#/routes/-lib'
 
 import { ReasonIcon } from '../reason-icon'
 
@@ -109,7 +109,7 @@ export const HistoryPreview = (props: HistoryPreviewProps) => {
                   item.transaction.isDeposit && styles['amount-deposit'],
                 )}
               >
-                {formatSignedAmount(item.transaction.signedAmount, true)}
+                {formatSignedAmount(item.transaction.signedAmount)}
                 <span aria-hidden="true" className={cn('i-ph:coin-bold', styles['amount-coin'])} />
               </span>
             </li>

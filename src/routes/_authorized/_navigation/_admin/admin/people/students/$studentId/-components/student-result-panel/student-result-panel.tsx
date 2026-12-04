@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './student-result-panel.module.css'
 
@@ -18,11 +18,11 @@ export interface StudentResultPanelProps {
 }
 
 export const StudentResultPanel = ({
+  className,
   title,
   description,
   details,
   children,
-  className,
 }: StudentResultPanelProps) => {
   return (
     <section className={cn(styles.panel, className)}>

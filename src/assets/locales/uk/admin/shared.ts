@@ -2,11 +2,11 @@ export default {
   'admin.balance.back': 'Назад до профілю',
   'admin.balance.cancel.already': 'Транзакцію вже скасовано. Історію оновлено.',
   'admin.balance.cancel.confirm.description':
-    'Операцію на суму {$amount :coins} буде скасовано, а баланс перераховано.',
+    'Операцію на суму {$amount :number} буде скасовано, а баланс перераховано.',
   'admin.balance.cancel.confirm.title': 'Скасувати транзакцію?',
   'admin.balance.cancel.error': 'Не вдалося скасувати транзакцію.',
   'admin.balance.cancel.success': 'Транзакцію скасовано.',
-  'admin.balance.cancel.trigger': 'Скасувати транзакцію на суму {$amount :coins}',
+  'admin.balance.cancel.trigger': 'Скасувати транзакцію на суму {$amount :number}',
   'admin.balance.history.description': 'Останні нарахування та списання цього учня.',
   'admin.balance.history.empty': 'Транзакцій поки немає.',
   'admin.balance.history.end': 'Це вся історія.',
@@ -34,8 +34,8 @@ export default {
   'admin.balance.summary.reward': 'Прогрес нагороди',
   'admin.balance.summary.reward-none': 'Нагороду не обрано',
   'admin.balance.summary.reward-progress': `
-    .input {$saved :coins}
-    .input {$price :coins}
+    .input {$saved :number}
+    .input {$price :number}
     .match $price
     one {{{$saved} з {$price} робокоїна}}
     few {{{$saved} з {$price} робокоїнів}}
@@ -43,7 +43,7 @@ export default {
     * {{{$saved} з {$price} робокоїна}}`,
   'admin.balance.summary.reward-ready': 'Достатньо робокоїнів для нагороди',
   'admin.balance.summary.reward-remaining': `
-    .input {$count :coins}
+    .input {$count :number}
     .match $count
     one {{Залишився {$count} робокоїн}}
     few {{Залишилося {$count} робокоїни}}

@@ -1,13 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 
-import { Button, Drawer, DrawerContent, DrawerHeader, DrawerTitle, Loader } from '#/components/ui'
+import { Button, Drawer, Loader } from '#/components/ui'
 import { AvatarPicker as TiledAvatarPicker, InlineError } from '#/routes/-components'
 import { type Avatar as AvatarName } from '#/routes/-constants'
 
 import styles from './avatar-picker.module.css'
 
 export interface AvatarPickerProps {
-  open: boolean
+  isOpen: boolean
   onOpenChange: (open: boolean) => void
   value: AvatarName
   name: string
@@ -22,17 +22,17 @@ export const AvatarPicker = (props: AvatarPickerProps) => {
   const t = useTranslate()
 
   return (
-    <Drawer open={props.open} onOpenChange={props.onOpenChange} showSwipeHandle>
-      <DrawerContent>
+    <Drawer.Root open={props.isOpen} onOpenChange={props.onOpenChange} showSwipeHandle>
+      <Drawer.Content>
         <div className={styles.layout}>
-          <DrawerHeader>
-            <DrawerTitle>{t('step.avatar.title')}</DrawerTitle>
-          </DrawerHeader>
+          <Drawer.Header>
+            <Drawer.Title>{t('step.avatar.title')}</Drawer.Title>
+          </Drawer.Header>
           <TiledAvatarPicker
             value={props.value}
             onChange={props.onSelect}
             name={props.name}
-            disabled={props.isSaving}
+            isDisabled={props.isSaving}
           />
           {props.isError && (
             <InlineError onRetry={props.onRetry} isRetrying={props.isSaving}>
@@ -49,7 +49,7 @@ export const AvatarPicker = (props: AvatarPickerProps) => {
             {t('action.save-avatar')}
           </Button>
         </div>
-      </DrawerContent>
-    </Drawer>
+      </Drawer.Content>
+    </Drawer.Root>
   )
 }

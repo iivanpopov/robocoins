@@ -4,5 +4,5 @@ export {
   getAchievementArtworkIcon,
   getAchievementArtworkTier,
   getAchievementArtworkUrl,
-} from './utils'
+} from './lib'
 export * from './components'

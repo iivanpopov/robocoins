@@ -1,32 +1,23 @@
 import { useTranslate } from '@kanjou/react'
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-  Button,
-  Loader,
-} from '#/components/ui'
+import { AlertDialog, Button, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
-import type { GoogleSettingsNotice } from '#/routes/-utils'
-import { cn } from '#/utils/cn'
+import type { GoogleSettingsNotice } from '#/routes/-lib'
 
 import { MaskedReadOnlyField } from '../masked-read-only-field'
 import { useGoogleAccountSettings } from './hooks'
 
 import styles from './google-account-settings.module.css'
 
-export const GoogleAccountSettings = (props: {
+export const GoogleAccountSettings = ({
+  userId,
+  googleNotice,
+}: {
   userId: number
   googleNotice?: GoogleSettingsNotice
 }) => {
-  const settings = useGoogleAccountSettings(props.userId)
+  const settings = useGoogleAccountSettings(userId)
   const t = useTranslate()
 
   const link = settings.googleLink.data
@@ -34,10 +25,10 @@ export const GoogleAccountSettings = (props: {
 
   return (
     <>
-      {settings.showNotice && props.googleNotice === 'already_linked' && (
+      {settings.showNotice && googleNotice === 'already_linked' && (
         <InlineError>{t('settings.google.already-linked')}</InlineError>
       )}
-      {((settings.showNotice && props.googleNotice === 'error') ||
+      {((settings.showNotice && googleNotice === 'error') ||
         settings.startLinkMutation.isError) && (
         <InlineError>{t('settings.google.link-error')}</InlineError>
       )}
@@ -86,25 +77,28 @@ export const GoogleAccountSettings = (props: {
             />
           )}
           {!link.email && <p>{t('settings.google.connected')}</p>}
-          <AlertDialog open={settings.isUnlinkOpen} onOpenChange={settings.handleUnlinkOpenChange}>
-            <AlertDialogTrigger render={<Button variant="ghost" />}>
+          <AlertDialog.Root
+            open={settings.isUnlinkOpen}
+            onOpenChange={settings.handleUnlinkOpenChange}
+          >
+            <AlertDialog.Trigger render={<Button variant="ghost" />}>
               {t('settings.google.unlink')}
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>{t('settings.google.unlink-title')}</AlertDialogTitle>
-                <AlertDialogDescription>
+            </AlertDialog.Trigger>
+            <AlertDialog.Content>
+              <AlertDialog.Header>
+                <AlertDialog.Title>{t('settings.google.unlink-title')}</AlertDialog.Title>
+                <AlertDialog.Description>
                   {t('settings.google.unlink-description')}
-                </AlertDialogDescription>
-              </AlertDialogHeader>
+                </AlertDialog.Description>
+              </AlertDialog.Header>
               {settings.unlink.isError && (
                 <InlineError>{t('settings.google.unlink-error')}</InlineError>
               )}
-              <AlertDialogFooter>
-                <AlertDialogCancel disabled={settings.unlink.isPending}>
+              <AlertDialog.Footer>
+                <AlertDialog.Cancel disabled={settings.unlink.isPending}>
                   {t('action.cancel')}
-                </AlertDialogCancel>
-                <AlertDialogAction
+                </AlertDialog.Cancel>
+                <AlertDialog.Action
                   data-variant="danger"
                   onClick={settings.handleUnlink}
                   disabled={settings.unlink.isPending}
@@ -112,10 +106,10 @@ export const GoogleAccountSettings = (props: {
                 >
                   {settings.unlink.isPending && <Loader />}
                   {t('settings.google.unlink-confirm')}
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+                </AlertDialog.Action>
+              </AlertDialog.Footer>
+            </AlertDialog.Content>
+          </AlertDialog.Root>
         </>
       )}
     </>

@@ -2,11 +2,11 @@ import { useTranslate } from '@kanjou/react'
 import { type ReactNode } from 'react'
 
 import { Button, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { InlineError, PageLayout } from '#/routes/-components'
 import type { PageLayoutVariant } from '#/routes/-components'
-import { formatSignedAmount } from '#/routes/-utils'
-import { isTransactionCancellable } from '#/routes/_authorized/-utils'
-import { cn } from '#/utils/cn'
+import { formatSignedAmount } from '#/routes/-lib'
+import { isTransactionCancellable } from '#/routes/_authorized/-lib'
 
 import { useRewardHistory } from './hooks'
 
@@ -17,7 +17,6 @@ interface RewardHistoryProps {
   studentName?: string
   backLink: ReactNode
   isCancelling?: boolean
-  omitLeadingCoinZero?: boolean
   onCancel?: (transactionId: number) => void
   variant?: PageLayoutVariant
 }
@@ -28,7 +27,7 @@ export const RewardHistory = (props: RewardHistoryProps) => {
 
   return (
     <PageLayout.Root variant={props.variant} aria-label={t('history.title')}>
-      <PageLayout.Header align="end" centered>
+      <PageLayout.Header align="end" position="center">
         {props.backLink}
         <PageLayout.Heading>
           <PageLayout.Title>{t('history.title')}</PageLayout.Title>
@@ -63,10 +62,8 @@ export const RewardHistory = (props: RewardHistoryProps) => {
                 !!transaction.cancelled_at && styles.cancelled,
               )}
             >
-              {transaction.operation === 'deposit' &&
-                formatSignedAmount(transaction.amount, props.omitLeadingCoinZero)}
-              {transaction.operation !== 'deposit' &&
-                formatSignedAmount(-transaction.amount, props.omitLeadingCoinZero)}
+              {transaction.operation === 'deposit' && formatSignedAmount(transaction.amount)}
+              {transaction.operation !== 'deposit' && formatSignedAmount(-transaction.amount)}
             </strong>
             <ul className={styles.reasons}>
               {(transaction.reason ?? []).map((reason, i) => (

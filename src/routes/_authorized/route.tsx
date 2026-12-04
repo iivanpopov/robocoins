@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
 
-import { querySession } from '#/routes/-actions/get-session'
-import { readExpiringStorage } from '#/utils/storage'
+import { readExpiringStorage } from '#/lib/storage'
+import { querySession } from '#/routes/-lib'
 
 import { DID_REGISTER_STORAGE_KEY } from '../-constants'
 

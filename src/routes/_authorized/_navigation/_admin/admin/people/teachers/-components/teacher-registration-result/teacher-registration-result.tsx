@@ -15,8 +15,8 @@ export interface TeacherRegistrationResultProps {
 }
 
 export const TeacherRegistrationResult = ({
-  result,
   isCopied,
+  result,
   onCopy,
   onRegisterAnother,
 }: TeacherRegistrationResultProps) => {
@@ -26,7 +26,7 @@ export const TeacherRegistrationResult = ({
   if (isCopied) copyLabel = t('access.code.copied')
 
   return (
-    <PageLayout.Root bottomSpace className={styles.page}>
+    <PageLayout.Root hasBottomSpace className={styles.page}>
       <PageLayout.Header align="end">
         <IconButton
           nativeButton={false}

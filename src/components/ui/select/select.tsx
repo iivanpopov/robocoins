@@ -1,7 +1,7 @@
 import { Select as SelectPrimitive } from '@base-ui/react/select'
 import type { ReactNode } from 'react'
 
-import { cn } from '#/utils/cn'
+import { cn } from '#/lib/cn'
 
 import styles from './select.module.css'
 
@@ -17,17 +17,14 @@ interface SelectTriggerProps extends SelectPrimitive.Trigger.Props {
   size?: 'sm' | 'md' | 'lg'
 }
 
-const SelectTrigger = (props: SelectTriggerProps) => {
-  const triggerProps = { ...props }
-  delete triggerProps.size
-
+const SelectTrigger = ({ size = 'md', className, children, ...props }: SelectTriggerProps) => {
   return (
     <SelectPrimitive.Trigger
-      {...triggerProps}
-      data-ui-size={props.size ?? 'md'}
-      className={cn(styles.trigger, props.className)}
+      {...props}
+      data-ui-size={size}
+      className={cn(styles.trigger, className)}
     >
-      {props.children}
+      {children}
       <SelectPrimitive.Icon
         className={styles.icon}
         render={<span className="i-ph:caret-down-bold" />}
@@ -43,21 +40,18 @@ interface SelectContentProps extends SelectPrimitive.Popup.Props {
   >
 }
 
-const SelectContent = (props: SelectContentProps) => {
-  const popupProps = { ...props }
-  delete popupProps.positioner
-
+const SelectContent = ({ positioner, className, ...props }: SelectContentProps) => {
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
-        side={props.positioner?.side ?? 'bottom'}
-        sideOffset={props.positioner?.sideOffset ?? 6}
-        align={props.positioner?.align ?? 'center'}
-        alignOffset={props.positioner?.alignOffset ?? 0}
+        side={positioner?.side ?? 'bottom'}
+        sideOffset={positioner?.sideOffset ?? 6}
+        align={positioner?.align ?? 'center'}
+        alignOffset={positioner?.alignOffset ?? 0}
         alignItemWithTrigger={false}
         className={styles.positioner}
       >
-        <SelectPrimitive.Popup {...popupProps} className={cn(styles.content, props.className)}>
+        <SelectPrimitive.Popup {...props} className={cn(styles.content, className)}>
           <SelectPrimitive.List>{props.children}</SelectPrimitive.List>
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
@@ -88,13 +82,13 @@ interface SelectOptionLabelProps {
   children: ReactNode
 }
 
-const SelectOptionLabel = (props: SelectOptionLabelProps) => {
+const SelectOptionLabel = ({ icon, children }: SelectOptionLabelProps) => {
   return (
     <span className={styles['option-label']}>
       <span className={styles['option-icon']} aria-hidden="true">
-        {props.icon}
+        {icon}
       </span>
-      <span className={styles['item-text']}>{props.children}</span>
+      <span className={styles['item-text']}>{children}</span>
     </span>
   )
 }

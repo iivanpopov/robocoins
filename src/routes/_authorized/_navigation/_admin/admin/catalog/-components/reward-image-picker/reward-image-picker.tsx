@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { useId } from 'react'
 
-import { Button, FieldLabel, Input } from '#/components/ui'
+import { Field, Button, Input } from '#/components/ui'
 
 import type { RewardImagePickerModel } from '../../-hooks/use-reward-image-picker'
 
@@ -9,15 +9,14 @@ import styles from './reward-image-picker.module.css'
 
 export interface RewardImagePickerProps {
   picker: RewardImagePickerModel
-  disabled?: boolean
+  isDisabled?: boolean
 }
 
-export const RewardImagePicker = (props: RewardImagePickerProps) => {
+export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps) => {
   const t = useTranslate()
   const id = useId()
 
-  const picker = props.picker
-  const disabled = props.disabled
+  const disabled = isDisabled
   const fileActionLabel =
     picker.state.selection?.kind === 'file'
       ? t('admin.catalog.image.file.replace')
@@ -62,7 +61,7 @@ export const RewardImagePicker = (props: RewardImagePickerProps) => {
 
       {picker.state.mode === 'link' && (
         <div className={styles.panel}>
-          <FieldLabel htmlFor={`${id}-url`}>{t('admin.catalog.image.link.label')}</FieldLabel>
+          <Field.Label htmlFor={`${id}-url`}>{t('admin.catalog.image.link.label')}</Field.Label>
           <div className={styles['link-row']}>
             <Input
               id={`${id}-url`}

@@ -26,7 +26,7 @@ export interface GroupCardProps {
   render?: LearningCardRowProps['render']
 }
 
-export const GroupCard = ({ group, className, actions, render }: GroupCardProps) => {
+export const GroupCard = ({ className, render, group, actions }: GroupCardProps) => {
   const t = useTranslate()
 
   return (

@@ -1,10 +1,10 @@
 import { useTranslate } from '@kanjou/react'
 
-import { Button, Field, FieldLabel, Input, Loader } from '#/components/ui'
+import { Button, Field, Input, Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { AvatarPicker, EffectPicker, InlineError } from '#/routes/-components'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 import { type AvailableAvatarRing, type Avatar, type AvatarRing } from '#/routes/-constants'
-import { cn } from '#/utils/cn'
 
 import {
   PROFILE_FIELDS,
@@ -12,7 +12,7 @@ import {
   type ProfileField,
   type ProfileFieldSaveState,
   type ProfileSaveOutcome,
-} from '../../-types'
+} from '../../-lib'
 
 import styles from './profile-editor.module.css'
 
@@ -70,7 +70,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
         />
         <div className={styles['identity-info']}>
           <Field>
-            <FieldLabel htmlFor="profile-nickname">{t('profile.edit.nickname.label')}</FieldLabel>
+            <Field.Label htmlFor="profile-nickname">{t('profile.edit.nickname.label')}</Field.Label>
             <Input
               id="profile-nickname"
               value={props.nicknameDraft}
@@ -98,7 +98,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
             className={cn(styles.tab, hasAvatarError && styles['tab-error'])}
             data-error={hasAvatarError || undefined}
             aria-pressed={props.activeTab === 'avatar'}
-            aria-describedby={hasAvatarError ? saveFeedbackId : undefined}
+            aria-describedby={(hasAvatarError && saveFeedbackId) || undefined}
             onClick={() => props.onTabChange('avatar')}
             disabled={props.isSaving}
           >
@@ -115,7 +115,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
             className={cn(styles.tab, hasRingError && styles['tab-error'])}
             data-error={hasRingError || undefined}
             aria-pressed={props.activeTab === 'ring'}
-            aria-describedby={hasRingError ? saveFeedbackId : undefined}
+            aria-describedby={(hasRingError && saveFeedbackId) || undefined}
             onClick={() => props.onTabChange('ring')}
             disabled={props.isSaving}
           >
@@ -134,7 +134,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
             value={props.avatarDraft}
             onChange={props.onAvatarSelect}
             name={props.nicknameDraft || props.name}
-            disabled={props.isSaving}
+            isDisabled={props.isSaving}
           />
         )}
 
@@ -149,7 +149,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
             value={props.ringDraft}
             persistedValue={props.persistedRing}
             onChange={props.onRingSelect}
-            disabled={props.isSaving}
+            isDisabled={props.isSaving}
           />
         )}
 
@@ -183,7 +183,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
           <Button
             variant="contain"
             onClick={props.onSave}
-            disabled={props.isSaving || !props.hasUnsavedChanges}
+            disabled={props.isSaving}
             aria-busy={props.isSaving}
           >
             {props.isSaving && <Loader />}
