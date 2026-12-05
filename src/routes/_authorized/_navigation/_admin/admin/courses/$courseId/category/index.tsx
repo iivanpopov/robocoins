@@ -3,8 +3,7 @@ import { createFileRoute, Link, useParams, useSearch } from '@tanstack/react-rou
 import * as v from 'valibot'
 
 import { Button, Field, IconButton, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
-import { ALL_COURSE_CATEGORIES } from '#/routes/-constants'
+import { Page } from '#/routes/-components/page'
 
 import {
   CourseCategoryChips,
@@ -72,19 +71,19 @@ const CourseCategoryPage = () => {
   }
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         {backButton}
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.courses.category.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.courses.category.title')}</Page.Title>
+          <Page.Description>
             <>
               {!state.course && t('admin.courses.category.description-empty')}
               {!!state.course && <>{state.course.name}</>}
             </>
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {state.isError && !!state.errorMessage && (
         <CourseRequestError
@@ -113,13 +112,12 @@ const CourseCategoryPage = () => {
         >
           <Field>
             <Field.Label>{t('categories.label')}</Field.Label>
-            <CourseCategoryChips
+            <CourseCategoryChips.Root
               value={features.categoryField.value}
-              onSelect={(category) => {
-                if (category === ALL_COURSE_CATEGORIES) return
-                features.categoryField.handleChange(category)
-              }}
-            />
+              onSelect={features.categoryField.handleChange}
+            >
+              <CourseCategoryChips.Categories />
+            </CourseCategoryChips.Root>
             {state.isUnchanged && (
               <Field.Description>{t('admin.courses.category.same')}</Field.Description>
             )}
@@ -165,6 +163,6 @@ const CourseCategoryPage = () => {
           </div>
         </ResultPanel>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

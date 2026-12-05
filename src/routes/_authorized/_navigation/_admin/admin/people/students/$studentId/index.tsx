@@ -6,7 +6,7 @@ import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourse
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { IconButton, Loader } from '#/components/ui'
 import { LearningCard } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { ApiErrorNotice } from '../../../-components'
 import { useStudentProfilePage } from './-hooks'
@@ -29,18 +29,18 @@ const StudentProfilePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton onClick={functions.handleBack} title={t('students.profile.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title className={styles.title}>
+        <Page.Heading>
+          <Page.Title className={styles.title}>
             {state.student?.name ?? t('students.profile.title')}
-          </PageLayout.Title>
-          {!!state.student && <PageLayout.Description>{t('role.student')}</PageLayout.Description>}
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Title>
+          {!!state.student && <Page.Description>{t('role.student')}</Page.Description>}
+        </Page.Heading>
+      </Page.Header>
 
       {state.isPending && <Loader grow />}
       {state.isError && (
@@ -156,7 +156,7 @@ const StudentProfilePage = () => {
           </section>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

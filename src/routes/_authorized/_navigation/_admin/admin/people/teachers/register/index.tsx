@@ -3,7 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { TeacherRegistrationResult } from '../-components'
 import { useTeacherRegistrationPage } from '../-hooks'
@@ -27,8 +27,8 @@ const TeacherRegistrationPage = () => {
   }
 
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header align="end" className={styles.header}>
+    <Page.Root className={styles.page}>
+      <Page.Header align="end" className={styles.header}>
         <IconButton
           onClick={functions.handleBack}
           title={t('admin.teachers.profile.back')}
@@ -37,10 +37,10 @@ const TeacherRegistrationPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.teachers.register.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('admin.teachers.register.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
 
       <form className={styles.form} onSubmit={functions.handleSubmit}>
         <Field>
@@ -80,7 +80,7 @@ const TeacherRegistrationPage = () => {
           {t('action.register')}
         </Button>
       </form>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

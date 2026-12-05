@@ -39,21 +39,6 @@
   color: var(--muted-foreground);
 }
 
-.chips {
-  display: flex;
-  gap: var(--spacing-xs);
-}
-
-.scroll {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.scroll::-webkit-scrollbar {
-  display: none;
-}
-
 .groups {
   display: flex;
   flex-direction: column;

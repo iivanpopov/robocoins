@@ -8,8 +8,8 @@ import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/a
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { BalanceChangeType } from '#/api/types'
-import { AlertDialog, Button, Chip, IconButton, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { AlertDialog, Button, ChipGroup, IconButton, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
 import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
 import { ApiErrorNotice } from '../../../../-components'
@@ -84,20 +84,18 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header position="center">
+    <Page.Root>
+      <Page.Header position="center">
         <IconButton onClick={functions.handleBack} title={t('admin.balance.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading className={styles.heading}>
-          <PageLayout.Title>{t('admin.balance.title')}</PageLayout.Title>
+        <Page.Heading className={styles.heading}>
+          <Page.Title>{t('admin.balance.title')}</Page.Title>
           {!!state.studentName && (
-            <PageLayout.Description className={styles.student}>
-              {state.studentName}
-            </PageLayout.Description>
+            <Page.Description className={styles.student}>{state.studentName}</Page.Description>
           )}
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        </Page.Heading>
+      </Page.Header>
 
       {!!state.unknownResult && (
         <section className={styles.unknown} role="alert">
@@ -260,22 +258,22 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
           <p className={styles.cardDescription}>{t('admin.balance.operation.description')}</p>
         </header>
 
-        <div className={styles.directions} role="group" aria-label={t('balance.direction')}>
-          <Chip
+        <ChipGroup.Root className={styles.directions} aria-label={t('balance.direction')}>
+          <ChipGroup.Item
             selected={state.direction === BalanceChangeType.Reward}
             disabled={mutations.changeBalance.isPending || !!state.unknownResult}
             onClick={() => functions.handleDirectionChange(BalanceChangeType.Reward)}
           >
             {t('action.award')}
-          </Chip>
-          <Chip
+          </ChipGroup.Item>
+          <ChipGroup.Item
             selected={state.direction === BalanceChangeType.Punish}
             disabled={mutations.changeBalance.isPending || !!state.unknownResult}
             onClick={() => functions.handleDirectionChange(BalanceChangeType.Punish)}
           >
             {t('action.deduct')}
-          </Chip>
-        </div>
+          </ChipGroup.Item>
+        </ChipGroup.Root>
 
         {queries.reasons.isPending && <Loader grow />}
         {queries.reasons.isError && !!state.reasonsErrorKind && (
@@ -291,13 +289,9 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
         {!queries.reasons.isPending && !queries.reasons.isError && (
           <>
             {!!state.reasons.length && (
-              <div
-                className={styles.reasons}
-                role="group"
-                aria-label={t('admin.balance.operation.reasons')}
-              >
+              <ChipGroup.Root wrap aria-label={t('admin.balance.operation.reasons')}>
                 {state.reasons.map((reason) => (
-                  <Chip
+                  <ChipGroup.Item
                     key={reason}
                     selected={state.selectedReasons.includes(reason)}
                     disabled={
@@ -308,9 +302,9 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
                     onClick={() => functions.handleReasonToggle(reason)}
                   >
                     {t.unsafe(`reason.${reason}`)}
-                  </Chip>
+                  </ChipGroup.Item>
                 ))}
-              </div>
+              </ChipGroup.Root>
             )}
             {!state.reasons.length && (
               <p className={styles.empty}>{t('admin.balance.operation.reasons-empty')}</p>
@@ -443,6 +437,6 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

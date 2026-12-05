@@ -3,7 +3,7 @@ import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 
 import { StudentRequestError } from '../-components'
@@ -33,8 +33,8 @@ const StudentAccessPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header>
+    <Page.Root>
+      <Page.Header>
         <IconButton
           nativeButton={false}
           render={
@@ -44,14 +44,14 @@ const StudentAccessPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('students.access.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('students.access.title')}</Page.Title>
+          <Page.Description>
             {!state.student && t('students.access.description-empty')}
             {!!state.student && t('students.access.description', { name: state.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.student && (
         <StudentRequestError
@@ -171,6 +171,6 @@ const StudentAccessPage = () => {
           </AlertDialog.Root>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

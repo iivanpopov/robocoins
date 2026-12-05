@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
 import { parseGroupIdParams } from '../../-lib'
@@ -29,8 +29,8 @@ const GroupRenamePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
@@ -38,14 +38,14 @@ const GroupRenamePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.groups.rename.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.groups.rename.title')}</Page.Title>
+          <Page.Description>
             {!state.group && t('admin.groups.rename.description-empty')}
             {!!state.group && t('admin.groups.rename.description', { group: state.group.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {state.isError && !!state.errorMessage && (
         <GroupRequestError
@@ -122,6 +122,6 @@ const GroupRenamePage = () => {
           </Button>
         </GroupResultPanel>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

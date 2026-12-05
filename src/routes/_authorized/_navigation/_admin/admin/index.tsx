@@ -4,7 +4,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { CourseCategory } from '#/api/types'
 import { Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { AdminGroupRow } from './-components'
 import { GROUP_FILTER_ALL } from './-constants'
@@ -18,18 +18,18 @@ const AdminGroupsPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('groups.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-        <PageLayout.Actions>
+    <Page.Root>
+      <Page.Header>
+        <Page.Heading>
+          <Page.Title>{t('groups.title')}</Page.Title>
+        </Page.Heading>
+        <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/groups/create" />}>
             <span aria-hidden="true" className="i-ph:plus-bold" />
             {t('admin.learning.create')}
           </Button>
-        </PageLayout.Actions>
-      </PageLayout.Header>
+        </Page.Actions>
+      </Page.Header>
 
       <div className={styles.controls}>
         <div className={styles.searchRow}>
@@ -174,7 +174,7 @@ const AdminGroupsPage = () => {
           ))}
         </div>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

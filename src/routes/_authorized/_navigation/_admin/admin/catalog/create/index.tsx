@@ -4,7 +4,7 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { Button, IconButton, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { RewardCategoryName, RewardFields } from '../-components'
 import { focusResultHeading } from '../../-lib'
@@ -18,10 +18,10 @@ const CreateRewardPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
+    <Page.Root className={styles.page}>
       {!state.createdReward && (
         <>
-          <PageLayout.Header align="end">
+          <Page.Header align="end">
             <IconButton
               nativeButton={false}
               render={<Link to="/admin/catalog" />}
@@ -29,10 +29,10 @@ const CreateRewardPage = () => {
             >
               <span aria-hidden="true" className="i-ph:arrow-left-bold" />
             </IconButton>
-            <PageLayout.Heading>
-              <PageLayout.Title>{t('admin.catalog.create.title')}</PageLayout.Title>
-            </PageLayout.Heading>
-          </PageLayout.Header>
+            <Page.Heading>
+              <Page.Title>{t('admin.catalog.create.title')}</Page.Title>
+            </Page.Heading>
+          </Page.Header>
 
           <form className={styles.form} noValidate onSubmit={functions.handleSubmit}>
             <RewardFields
@@ -59,14 +59,12 @@ const CreateRewardPage = () => {
       {!!state.createdReward && (
         <section className={styles.success}>
           <span className={cn('i-ph:check-circle-bold', styles.successIcon)} aria-hidden="true" />
-          <PageLayout.Heading>
-            <PageLayout.Title ref={focusResultHeading} tabIndex={-1}>
+          <Page.Heading>
+            <Page.Title ref={focusResultHeading} tabIndex={-1}>
               {t('admin.catalog.create.success.title')}
-            </PageLayout.Title>
-            <PageLayout.Description>
-              {t('admin.catalog.create.success.description')}
-            </PageLayout.Description>
-          </PageLayout.Heading>
+            </Page.Title>
+            <Page.Description>{t('admin.catalog.create.success.description')}</Page.Description>
+          </Page.Heading>
 
           <dl className={styles.summary}>
             <div className={styles.summaryRow}>
@@ -113,7 +111,7 @@ const CreateRewardPage = () => {
           </div>
         </section>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

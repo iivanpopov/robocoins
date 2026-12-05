@@ -3,7 +3,7 @@ import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, IconButton, InputGroup, Loader, Select } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { GroupEmptyState, GroupRequestError } from '../../-components'
 import { parseGroupIdParams } from '../../-lib'
@@ -42,8 +42,8 @@ const GroupStudentsPage = () => {
   }))
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
@@ -51,14 +51,14 @@ const GroupStudentsPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.groups.membership.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.groups.membership.title')}</Page.Title>
+          <Page.Description>
             {!state.group && t('admin.groups.membership.description-empty')}
             {!!state.group && t('admin.groups.membership.description', { group: state.group.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {state.isError && !!state.groupErrorKey && (
         <GroupRequestError
@@ -360,6 +360,6 @@ const GroupStudentsPage = () => {
           </AlertDialog.Root>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

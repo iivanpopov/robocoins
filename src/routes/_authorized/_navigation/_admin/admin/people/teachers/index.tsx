@@ -3,7 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Button, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { TeacherRow, TeacherSearch } from './-components'
 import { useTeachersPage } from './-hooks'
@@ -16,18 +16,18 @@ const TeachersPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header className={styles.header}>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('teachers.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-        <PageLayout.Actions>
+    <Page.Root>
+      <Page.Header className={styles.header}>
+        <Page.Heading>
+          <Page.Title>{t('teachers.title')}</Page.Title>
+        </Page.Heading>
+        <Page.Actions>
           <Button type="button" onClick={functions.handleRegister}>
             <span aria-hidden="true" className="i-ph:plus-bold" />
             {t('action.register')}
           </Button>
-        </PageLayout.Actions>
-      </PageLayout.Header>
+        </Page.Actions>
+      </Page.Header>
 
       <TeacherSearch
         searchQuery={state.searchQuery}
@@ -58,7 +58,7 @@ const TeachersPage = () => {
           ))}
         </div>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

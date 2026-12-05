@@ -6,7 +6,7 @@ import type { StudentProfileResponse } from '#/api/types'
 import { Button, IconButton, Input, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 import { getHomePath } from '#/routes/-lib'
 
 import { useDailyMissionPage } from './-hooks'
@@ -19,15 +19,15 @@ const DailyMissionPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root variant="comfortable" render={<main />} className={styles.page}>
-      <PageLayout.Header align="end" position="center" className={styles.header}>
+    <Page.Root render={<main />} className={styles.page}>
+      <Page.Header align="end" position="center" className={styles.header}>
         <IconButton onClick={functions.handleHome} title={t('navigation.home')}>
           <span className="i-ph:arrow-left-bold" aria-hidden="true" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('daily-mission.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('daily-mission.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
       <div className={styles.scene}>
         <div className={styles.content}>
           {queries.task.isPending && (
@@ -132,7 +132,7 @@ const DailyMissionPage = () => {
           )}
         </div>
       </div>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

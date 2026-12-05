@@ -4,7 +4,7 @@
 - Use descriptive names and full entity names in callbacks (e.g. `items.map((item) => ...)`, `boxes.forEach((box) => ...)`); `char`, `i`, and `j` are allowed.
 - Prefer domain names over representation suffixes (e.g. name a calendar date `date` regardless of type or grouping use).
 - Name event handlers `handleX`, callback props and callback options `onX`, and booleans (variables, state, fields, predicates, and domain props) with positive `is`/`has`/`can`/`should` prefixes; module-level boolean constants use `SCREAMING_SNAKE_CASE`. UI primitives in `src/components/ui/` may match HTML/Base UI prop names (e.g. `disabled`, `open`, `selected`).
-- Access objects through properties, including events, non-component function parameters, and object-valued hook results (e.g. `query.data`, `mutation.isPending`). Destructure tuple hook results, component props, and top-level groups of model hooks (`refs`, `state`, `queries`, `mutations`, `functions`, `features`). TanStack Router's `beforeLoad` and `loader` callbacks may destructure their first parameter.
+- Do not destructure objects in parameters, callbacks, local variables, or object-valued hook results; access properties directly (e.g. `query.data`, `mutation.isPending`, `event.target`, `item.id`). Destructure objects only for: (1) used top-level groups of model hooks (`refs`, `state`, `queries`, `mutations`, `functions`, `features`), (2) component props when destructuring at most 5 named props (including before `...props` when forwarding rest attributes), and (3) the first parameter of TanStack Router's `beforeLoad` and `loader` callbacks. Avoid returning tuples from custom functions or hooks (return objects instead); array destructuring is only for external/built-in tuple APIs (e.g. `useState`, `Object.entries`).
 - Write code without comments. Exception: start non-`.tsx` files containing UnoCSS icons with `// @unocss-include`.
 
 ## JSX and UI
@@ -18,7 +18,7 @@
 ## Components and hooks
 
 - Define one React component per file and export only that component (plus its prop types if needed). A compound component may define several parts in one file and must export a single namespace exposing them as `.Root`, `.Trigger`, and other named parts.
-- When a component grows past 4–5 props, group cohesive domain fields into an entity prop (e.g. `student`), split multi-slot UI into compound components, or take a single `props` parameter without destructuring.
+- When a component has more than 5 props, group cohesive domain fields into an entity prop (e.g. `student`), split multi-slot UI into compound components, or take a single `props` parameter without destructuring.
 
 For page components, call and destructure the page model first, then call Kanjou hooks such as `useTranslate()`. Use this order for the rest of the page and for other components and custom hooks:
 

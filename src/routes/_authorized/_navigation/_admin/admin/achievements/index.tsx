@@ -3,7 +3,7 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { Button, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { AchievementRow } from './-components'
 import { useAdminAchievementsPage } from './-hooks'
@@ -16,18 +16,18 @@ const AdminAchievementsPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header position="center">
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.achievements.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-        <PageLayout.Actions>
+    <Page.Root className={styles.page}>
+      <Page.Header position="center">
+        <Page.Heading>
+          <Page.Title>{t('admin.achievements.title')}</Page.Title>
+        </Page.Heading>
+        <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/achievements/create" />}>
             <span className="i-ph:plus-bold" aria-hidden="true" />
             {t('admin.achievements.add')}
           </Button>
-        </PageLayout.Actions>
-      </PageLayout.Header>
+        </Page.Actions>
+      </Page.Header>
 
       {state.isPending && <Loader grow />}
 
@@ -56,7 +56,7 @@ const AdminAchievementsPage = () => {
           ))}
         </ul>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

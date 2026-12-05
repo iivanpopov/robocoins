@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Checkbox, Field, Loader } from '#/components/ui'
-import { InlineError, PageLayout } from '#/routes/-components'
+import { InlineError, Page } from '#/routes/-components'
 import { validateGoogleSettingsSearch } from '#/routes/-lib'
 
 import { GoogleAccountSettings, MaskedReadOnlyField } from './-components'
@@ -16,12 +16,12 @@ const SettingsPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root variant={state.pageLayoutVariant} className={styles.page}>
-      <PageLayout.Header>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('navbar.settings')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+    <Page.Root className={styles.page}>
+      <Page.Header>
+        <Page.Heading>
+          <Page.Title>{t('navbar.settings')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
 
       {!!state.user && (
         <section className={styles.section}>
@@ -116,7 +116,7 @@ const SettingsPage = () => {
           </AlertDialog.Content>
         </AlertDialog.Root>
       </section>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

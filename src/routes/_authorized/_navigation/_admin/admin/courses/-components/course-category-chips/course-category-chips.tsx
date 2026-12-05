@@ -1,6 +1,8 @@
 import { useTranslate } from '@kanjou/react'
+import { type ReactNode, createContext, use, useMemo } from 'react'
 
 import type { CourseCategoryKey } from '#/api/types'
+import { ChipGroup } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { ThemedChip } from '#/routes/-components'
 import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
@@ -9,49 +11,95 @@ import { COURSE_CATEGORIES } from '../../-constants'
 
 import styles from './course-category-chips.module.css'
 
-export interface CourseCategoryChipsProps {
+interface CourseCategoryChipsContextValue {
   value: CourseCategoryFilter
   onSelect: (category: CourseCategoryFilter) => void
-  counts?: Record<CourseCategoryKey, number>
-  allCount?: number
-  shouldShowAll?: boolean
-  className?: string
 }
 
-export const CourseCategoryChips = ({
+const CourseCategoryChipsContext = createContext<CourseCategoryChipsContextValue>(null!)
+
+const useCourseCategoryChipsContext = () => {
+  return use(CourseCategoryChipsContext)
+}
+
+export interface CourseCategoryChipsRootProps<
+  TValue extends CourseCategoryFilter = CourseCategoryKey,
+> {
+  value: TValue
+  onSelect: (category: TValue) => void
+  className?: string
+  children: ReactNode
+}
+
+const Root = <TValue extends CourseCategoryFilter = CourseCategoryKey>({
   value,
   onSelect,
-  counts,
-  allCount = 0,
-  shouldShowAll = false,
   className,
-}: CourseCategoryChipsProps) => {
-  const t = useTranslate()
+  children,
+}: CourseCategoryChipsRootProps<TValue>) => {
+  const contextValue = useMemo<CourseCategoryChipsContextValue>(
+    () => ({
+      value,
+      onSelect: (category) => onSelect(category as TValue),
+    }),
+    [value, onSelect],
+  )
 
   return (
-    <div className={cn(styles.chips, className)}>
-      {shouldShowAll && (
-        <ThemedChip
-          hasIcon={false}
-          selected={value === ALL_COURSE_CATEGORIES}
-          onClick={() => onSelect(ALL_COURSE_CATEGORIES)}
-        >
-          {t('admin.courses.filter.all', { count: allCount })}
-        </ThemedChip>
-      )}
+    <CourseCategoryChipsContext.Provider value={contextValue}>
+      <ChipGroup.Root className={cn(styles.chips, className)}>{children}</ChipGroup.Root>
+    </CourseCategoryChipsContext.Provider>
+  )
+}
+
+export interface CourseCategoryChipsAllProps {
+  count?: number
+}
+
+const All = ({ count = 0 }: CourseCategoryChipsAllProps) => {
+  const t = useTranslate()
+  const context = useCourseCategoryChipsContext()
+
+  return (
+    <ChipGroup.Item
+      type="button"
+      selected={context.value === ALL_COURSE_CATEGORIES}
+      onClick={() => context.onSelect(ALL_COURSE_CATEGORIES)}
+    >
+      {t('admin.courses.filter.all', { count })}
+    </ChipGroup.Item>
+  )
+}
+
+export interface CourseCategoryChipsCategoriesProps {
+  counts?: Record<CourseCategoryKey, number>
+}
+
+const Categories = ({ counts }: CourseCategoryChipsCategoriesProps) => {
+  const t = useTranslate()
+  const context = useCourseCategoryChipsContext()
+
+  return (
+    <>
       {COURSE_CATEGORIES.map((category) => (
         <ThemedChip
           key={category}
           type="category"
           value={category}
           className={styles.chip}
-          selected={value === category}
-          onClick={() => onSelect(category)}
+          selected={context.value === category}
+          onClick={() => context.onSelect(category)}
         >
           {t('course.category', { category })}
           {!!counts && <span className={styles.count}>({counts[category]})</span>}
         </ThemedChip>
       ))}
-    </div>
+    </>
   )
+}
+
+export const CourseCategoryChips = {
+  Root,
+  All,
+  Categories,
 }

@@ -12,7 +12,7 @@ import type { StudentProfileResponse } from '#/api/types'
 import { Loader } from '#/components/ui'
 import { writeExpiringStorage } from '#/lib/storage'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 import { LAST_LOG_ON_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants'
 import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
 
@@ -46,7 +46,7 @@ const StudentPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root variant="comfortable" render={<main />} className={styles.root}>
+    <Page.Root render={<main />} className={styles.root}>
       <StudentHeader
         name={state.profile.name}
         avatar={state.avatar}
@@ -94,7 +94,7 @@ const StudentPage = () => {
       />
       {STUDENT_WINTER && <WinterScene />}
       {STUDENT_WINTER && <Snowfall />}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

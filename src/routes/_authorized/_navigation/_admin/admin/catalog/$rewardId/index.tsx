@@ -4,7 +4,7 @@ import * as v from 'valibot'
 
 import { IconButton, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { RewardCategoryName } from '../-components'
 import { RewardParamsSchema } from '../-schemas'
@@ -35,8 +35,8 @@ const RewardDetailContent = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header align="end">
+    <Page.Root className={styles.page}>
+      <Page.Header align="end">
         <IconButton
           onClick={functions.handleBack}
           title={t('navigation.catalog')}
@@ -44,10 +44,10 @@ const RewardDetailContent = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title className={styles.title}>
+        <Page.Heading>
+          <Page.Title className={styles.title}>
             {state.reward?.name ?? t('admin.catalog.details.title')}
-          </PageLayout.Title>
+          </Page.Title>
           {!!state.reward && (
             <p className={styles.meta}>
               <span>{t(`admin.catalog.type.${state.reward.type}`)},</span>
@@ -60,8 +60,8 @@ const RewardDetailContent = () => {
               <span className="i-ph:coin-bold" aria-hidden="true" />
             </p>
           )}
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        </Page.Heading>
+      </Page.Header>
 
       {state.isPending && <Loader grow />}
 
@@ -81,6 +81,6 @@ const RewardDetailContent = () => {
           )}
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

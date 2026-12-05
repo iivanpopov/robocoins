@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import type { ChangeEvent } from 'react'
 
-import { Field, Input, InputGroup } from '#/components/ui'
+import { ChipGroup, Field, Input, InputGroup } from '#/components/ui'
 import { ThemedChip } from '#/routes/-components'
 
 import { REWARD_FORM_CATEGORY_OPTIONS, REWARD_TYPE_OPTIONS } from '../../-constants'
@@ -93,7 +93,7 @@ export const RewardFields = ({
 
       <Field>
         <Field.Label>{t('admin.catalog.type.label')}</Field.Label>
-        <div className={styles.choices} role="group" aria-label={t('admin.catalog.type.label')}>
+        <ChipGroup.Root aria-label={t('admin.catalog.type.label')}>
           {REWARD_TYPE_OPTIONS.map((type) => (
             <ThemedChip
               key={type}
@@ -105,21 +105,21 @@ export const RewardFields = ({
               {t(`admin.catalog.type.${type}`)}
             </ThemedChip>
           ))}
-        </div>
+        </ChipGroup.Root>
         {!!errors.type && <Field.Error>{t(errors.type)}</Field.Error>}
       </Field>
 
       <Field>
         <Field.Label>{t('categories.label')}</Field.Label>
-        <div className={styles.choices} role="group" aria-label={t('categories.label')}>
-          <ThemedChip
-            hasIcon={false}
+        <ChipGroup.Root aria-label={t('categories.label')}>
+          <ChipGroup.Item
+            type="button"
             selected={!draft.courseCategory}
             disabled={isDisabled}
             onClick={() => onChange({ ...draft, courseCategory: null })}
           >
             {t('admin.catalog.category.none')}
-          </ThemedChip>
+          </ChipGroup.Item>
           {REWARD_FORM_CATEGORY_OPTIONS.map((category) => (
             <ThemedChip
               key={category}
@@ -132,7 +132,7 @@ export const RewardFields = ({
               {t('course.category', { category })}
             </ThemedChip>
           ))}
-        </div>
+        </ChipGroup.Root>
         {!!errors.courseCategory && <Field.Error>{t(errors.courseCategory)}</Field.Error>}
       </Field>
     </Field.Group>

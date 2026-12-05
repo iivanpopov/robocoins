@@ -6,7 +6,7 @@ import { getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions } f
 import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { ApiErrorNotice } from '../../../../-components'
 import { useStudentStreakPage } from './-hooks'
@@ -60,8 +60,8 @@ const StudentStreakPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header>
+    <Page.Root className={styles.page}>
+      <Page.Header>
         <IconButton
           nativeButton={false}
           render={
@@ -71,13 +71,13 @@ const StudentStreakPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.streak.title')}</PageLayout.Title>
-          <PageLayout.Description className={styles.description}>
+        <Page.Heading>
+          <Page.Title>{t('admin.streak.title')}</Page.Title>
+          <Page.Description className={styles.description}>
             {t('admin.streak.description')}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
 
       {state.isPending && <Loader grow />}
 
@@ -264,6 +264,6 @@ const StudentStreakPage = () => {
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

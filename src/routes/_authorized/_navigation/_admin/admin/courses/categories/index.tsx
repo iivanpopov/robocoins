@@ -3,7 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Loader } from '#/components/ui'
 import { LearningCard } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { CourseRequestError } from '../-components'
 import { useCourseCategoriesPage } from './-hooks'
@@ -16,12 +16,12 @@ const CourseCategoriesPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('categories.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+    <Page.Root>
+      <Page.Header>
+        <Page.Heading>
+          <Page.Title>{t('categories.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {state.isError && !!state.errorMessage && (
         <CourseRequestError
@@ -78,7 +78,7 @@ const CourseCategoriesPage = () => {
           </div>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

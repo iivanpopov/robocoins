@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import type { ReactNode } from 'react'
 
-import { Button, Chip, Loader } from '#/components/ui'
+import { Button, ChipGroup, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
 import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants'
@@ -37,9 +37,9 @@ export const BalanceChange = (props: BalanceChangeProps) => {
               {t('group.error')}
             </InlineError>
           )}
-          <div key={state.direction} className={styles.reasonsList}>
+          <ChipGroup.Root key={state.direction} wrap className={styles.reasonsList}>
             {state.reasons.map((reason) => (
-              <Chip
+              <ChipGroup.Item
                 key={reason}
                 tone={state.reasonTone}
                 disabled={mutations.createAwardMutation.isPending}
@@ -47,9 +47,9 @@ export const BalanceChange = (props: BalanceChangeProps) => {
                 onClick={() => functions.handleReasonClick(reason)}
               >
                 {t.unsafe(`reason.${reason}`)}
-              </Chip>
+              </ChipGroup.Item>
             ))}
-          </div>
+          </ChipGroup.Root>
         </div>
       </div>
       <div className={styles.directionToggle}>

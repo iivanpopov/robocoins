@@ -3,6 +3,7 @@ import { defineRule, type ESTree } from 'vite-plus/lint/plugins'
 import { isComponentFunction } from '../lib/component'
 
 const MODEL_GROUPS = new Set(['refs', 'state', 'queries', 'mutations', 'functions', 'features'])
+const MAX_DESTRUCTURED_PROPS = 5
 
 const ROUTE_FACTORIES = new Set(['createRoute', 'createRootRoute'])
 const CURRIED_ROUTE_FACTORIES = new Set(['createFileRoute', 'createRootRouteWithContext'])
@@ -30,32 +31,6 @@ const isAllowedModelHookPattern = (pattern: ESTree.ObjectPattern): boolean => {
       return false
     }
     if (prop.value.type !== 'Identifier') {
-      return false
-    }
-  }
-  return true
-}
-
-const isAllowedFactoryExportPattern = (pattern: ESTree.ObjectPattern): boolean => {
-  const parent = pattern.parent
-  if (!parent || parent.type !== 'VariableDeclarator' || parent.id !== pattern) {
-    return false
-  }
-  if (!parent.init || parent.init.type !== 'CallExpression') {
-    return false
-  }
-  const declaration = parent.parent
-  if (!declaration || declaration.type !== 'VariableDeclaration') {
-    return false
-  }
-  if (!declaration.parent || declaration.parent.type !== 'ExportNamedDeclaration') {
-    return false
-  }
-  for (const prop of pattern.properties) {
-    if (prop.type !== 'Property') {
-      return false
-    }
-    if (prop.key.type !== 'Identifier' || prop.value.type !== 'Identifier') {
       return false
     }
   }
@@ -93,7 +68,20 @@ const isRouteLoader = (callback: ESTree.Node): boolean => {
   )
 }
 
-const isAllowedParameterPattern = (pattern: ESTree.ObjectPattern, filename: string): boolean => {
+const countNamedProps = (pattern: ESTree.ObjectPattern): number => {
+  let count = 0
+  for (const prop of pattern.properties) {
+    if (prop.type === 'Property') {
+      count += 1
+    }
+  }
+  return count
+}
+
+const isAllowedParameterPattern = (
+  pattern: ESTree.ObjectPattern,
+  filename: string,
+): 'allowed' | 'too-many-props' | 'disallowed' => {
   const paramNode: ESTree.Node =
     pattern.parent?.type === 'AssignmentPattern' && pattern.parent.left === pattern
       ? pattern.parent
@@ -106,14 +94,22 @@ const isAllowedParameterPattern = (pattern: ESTree.ObjectPattern, filename: stri
       fn.type !== 'FunctionExpression' &&
       fn.type !== 'FunctionDeclaration')
   ) {
-    return false
+    return 'disallowed'
   }
 
   if (fn.params[0] !== paramNode) {
-    return false
+    return 'disallowed'
   }
 
-  return isRouteLoader(fn) || (/\.[jt]sx$/.test(filename) && isComponentFunction(fn))
+  if (isRouteLoader(fn)) {
+    return 'allowed'
+  }
+
+  if (/\.[jt]sx$/.test(filename) && isComponentFunction(fn)) {
+    return countNamedProps(pattern) <= MAX_DESTRUCTURED_PROPS ? 'allowed' : 'too-many-props'
+  }
+
+  return 'disallowed'
 }
 
 export const noObjectDestructuringRule = defineRule({
@@ -121,23 +117,31 @@ export const noObjectDestructuringRule = defineRule({
     type: 'suggestion',
     docs: {
       description:
-        'Disallow object destructuring except component props, route loader parameters, top-level model hook groups, and module factory exports',
+        'Disallow object destructuring except component props (up to 5), route loader parameters, and top-level model hook groups',
     },
     schema: [],
   },
   createOnce: (context) => ({
     ObjectPattern: (node) => {
-      if (
-        isAllowedParameterPattern(node, context.filename) ||
-        isAllowedModelHookPattern(node) ||
-        isAllowedFactoryExportPattern(node)
-      ) {
+      if (isAllowedModelHookPattern(node)) {
+        return
+      }
+      const paramStatus = isAllowedParameterPattern(node, context.filename)
+      if (paramStatus === 'allowed') {
+        return
+      }
+      if (paramStatus === 'too-many-props') {
+        context.report({
+          node,
+          message:
+            'Destructure at most 5 component props. Group cohesive fields into an entity prop, split into compound components, or take a single `props` parameter.',
+        })
         return
       }
       context.report({
         node,
         message:
-          'Access object properties directly. Destructuring is allowed for component props, route loader parameters, top-level model hook groups, and module factory exports.',
+          'Access object properties directly. Destructuring is allowed for component props (up to 5), route loader parameters, and top-level model hook groups.',
       })
     },
   }),

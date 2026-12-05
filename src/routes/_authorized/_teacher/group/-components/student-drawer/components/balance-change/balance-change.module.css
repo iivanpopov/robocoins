@@ -45,8 +45,6 @@
 .reasonsList {
   --chip-background: var(--muted);
 
-  display: flex;
-  flex-wrap: wrap;
   gap: var(--spacing-sm);
   animation: reasons-appear 0.16s ease-out;
 }

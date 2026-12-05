@@ -4,7 +4,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import {
   AMOUNT_INPUT_MAX_LENGTH,
@@ -23,8 +23,8 @@ const LocalSettingsPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header position="center">
+    <Page.Root className={styles.page}>
+      <Page.Header position="center">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/operations" />}
@@ -32,13 +32,11 @@ const LocalSettingsPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading className={styles.heading}>
-          <PageLayout.Title>{t('admin.operations.settings.title')}</PageLayout.Title>
-          <PageLayout.Description>
-            {t('admin.operations.settings.description')}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading className={styles.heading}>
+          <Page.Title>{t('admin.operations.settings.title')}</Page.Title>
+          <Page.Description>{t('admin.operations.settings.description')}</Page.Description>
+        </Page.Heading>
+      </Page.Header>
 
       <article className={styles.card}>
         <header className={styles.cardHeader}>
@@ -283,7 +281,7 @@ const LocalSettingsPage = () => {
           />
         )}
       </article>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

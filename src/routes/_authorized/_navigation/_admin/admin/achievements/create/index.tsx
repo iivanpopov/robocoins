@@ -3,7 +3,7 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { Button, IconButton, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
 
 import { AchievementFields } from '../-components'
@@ -18,10 +18,10 @@ const CreateAchievementPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
+    <Page.Root className={styles.page}>
       {!state.createdAchievement && (
         <>
-          <PageLayout.Header align="end">
+          <Page.Header align="end">
             <IconButton
               nativeButton={false}
               render={<Link to="/admin/achievements" />}
@@ -29,10 +29,10 @@ const CreateAchievementPage = () => {
             >
               <span aria-hidden="true" className="i-ph:arrow-left-bold" />
             </IconButton>
-            <PageLayout.Heading>
-              <PageLayout.Title>{t('admin.achievements.create.title')}</PageLayout.Title>
-            </PageLayout.Heading>
-          </PageLayout.Header>
+            <Page.Heading>
+              <Page.Title>{t('admin.achievements.create.title')}</Page.Title>
+            </Page.Heading>
+          </Page.Header>
 
           <form className={styles.form} noValidate onSubmit={functions.handleSubmit}>
             <AchievementFields
@@ -60,14 +60,14 @@ const CreateAchievementPage = () => {
       {!!state.createdAchievement && (
         <section className={styles.success}>
           <AchievementArtwork requiredCoins={state.createdAchievement.required_coins} size="lg" />
-          <PageLayout.Heading>
-            <PageLayout.Title ref={focusResultHeading} tabIndex={-1}>
+          <Page.Heading>
+            <Page.Title ref={focusResultHeading} tabIndex={-1}>
               {t('admin.achievements.create.success.title')}
-            </PageLayout.Title>
-            <PageLayout.Description>
+            </Page.Title>
+            <Page.Description>
               {t('admin.achievements.create.success.description')}
-            </PageLayout.Description>
-          </PageLayout.Heading>
+            </Page.Description>
+          </Page.Heading>
 
           <dl className={styles.summary}>
             <div className={styles.summaryRow}>
@@ -100,7 +100,7 @@ const CreateAchievementPage = () => {
           </div>
         </section>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

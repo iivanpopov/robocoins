@@ -54,12 +54,6 @@
   gap: var(--spacing-xs);
 }
 
-.reasons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-xs);
-}
-
 .submit {
   width: 100%;
 }

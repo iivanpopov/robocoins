@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 
 import { StudentRequestError, StudentResultPanel } from '../-components'
@@ -32,8 +32,8 @@ const StudentDeletePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header>
+    <Page.Root>
+      <Page.Header>
         <IconButton
           nativeButton={false}
           render={
@@ -43,14 +43,14 @@ const StudentDeletePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('students.delete.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('students.delete.title')}</Page.Title>
+          <Page.Description>
             {!state.student && t('students.delete.description-empty')}
             {!!state.student && t('students.delete.description', { name: state.student.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.student && (
         <StudentRequestError
@@ -173,6 +173,6 @@ const StudentDeletePage = () => {
           </AlertDialog.Content>
         </AlertDialog.Root>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

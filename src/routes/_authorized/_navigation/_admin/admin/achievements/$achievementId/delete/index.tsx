@@ -3,7 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
 
 import { useDeleteAchievementPage } from '../../-hooks'
@@ -17,8 +17,8 @@ const DeleteAchievementPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header align="end">
+    <Page.Root className={styles.page}>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/achievements" />}
@@ -26,10 +26,10 @@ const DeleteAchievementPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.achievements.delete.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('admin.achievements.delete.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
 
       {state.isPending && <Loader grow />}
 
@@ -84,12 +84,10 @@ const DeleteAchievementPage = () => {
           <span aria-hidden="true" className={styles.successIcon}>
             <span className="i-ph:check-circle-bold" />
           </span>
-          <PageLayout.Heading>
-            <PageLayout.Title>{t('admin.achievements.delete.result.title')}</PageLayout.Title>
-            <PageLayout.Description>
-              {t('admin.achievements.delete.result.description')}
-            </PageLayout.Description>
-          </PageLayout.Heading>
+          <Page.Heading>
+            <Page.Title>{t('admin.achievements.delete.result.title')}</Page.Title>
+            <Page.Description>{t('admin.achievements.delete.result.description')}</Page.Description>
+          </Page.Heading>
           <p className={styles.deletedName}>{state.deletedAchievement.name}</p>
           <div className={styles.actions}>
             <Button nativeButton={false} render={<Link to="/admin/achievements" />}>
@@ -123,7 +121,7 @@ const DeleteAchievementPage = () => {
           </AlertDialog.Content>
         </AlertDialog.Root>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

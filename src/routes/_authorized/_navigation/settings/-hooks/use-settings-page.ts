@@ -6,7 +6,6 @@ import { useGetStudentCredentialsAuthMeCredentialsGet } from '#/api/hooks/useGet
 import { useLogoutAuthLogoutPost } from '#/api/hooks/useLogoutAuthLogoutPost'
 import { usePrefersReducedMotion } from '#/hooks/use-reduced-motion'
 import { setReducedMotion } from '#/lib/motion'
-import type { PageLayoutVariant } from '#/routes/-components/page-layout'
 
 export const useSettingsPage = () => {
   const context = useRouteContext({ from: '/_authorized' })
@@ -51,14 +50,11 @@ export const useSettingsPage = () => {
     setReducedMotion(isChecked)
   }
 
-  const pageLayoutVariant: PageLayoutVariant = isStudent ? 'comfortable' : 'compact'
-
   return {
     state: {
       user: context.user,
       isStudent,
       googleNotice: search.google,
-      pageLayoutVariant,
       isLogoutDialogOpen,
       animationsReduced: reducedMotion.isReduced,
       isSystemReducedMotion: reducedMotion.isReducedBySystem,

@@ -3,7 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { IconButton, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { InlineError, PageLayout } from '#/routes/-components'
+import { InlineError, Page } from '#/routes/-components'
 
 import { LeaderboardRow, OwnPlace, Podium } from '../-components/leaderboard'
 import { useLeaderboardPage } from './-hooks'
@@ -22,16 +22,16 @@ const LeaderboardPage = () => {
   )
 
   return (
-    <PageLayout.Root variant="comfortable" render={<main />} className={styles.page}>
-      <PageLayout.Header align="end" position="center">
+    <Page.Root render={<main />} className={styles.page}>
+      <Page.Header align="end" position="center">
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('navigation.home')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('leaderboard.title')}</PageLayout.Title>
-          <PageLayout.Description>{t('leaderboard.description')}</PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('leaderboard.title')}</Page.Title>
+          <Page.Description>{t('leaderboard.description')}</Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {queries.rank.isPending && (
         <Loader grow role="status" aria-label={t('leaderboard.loading')} />
       )}
@@ -76,7 +76,7 @@ const LeaderboardPage = () => {
           {t('leaderboard.error')}
         </InlineError>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 
