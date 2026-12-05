@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { IconButton, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import {
   GroupEmptyState,
@@ -23,8 +23,8 @@ const GroupDetailsPage = () => {
   const groupName = state.group?.name ?? t('groups.label')
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin" />}
@@ -32,17 +32,17 @@ const GroupDetailsPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{groupName}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{groupName}</Page.Title>
+          <Page.Description>
             {!!state.course && state.course.name}
             {!state.course &&
               !!state.group &&
               t('admin.groups.detail.course-fallback', { id: state.group.course_id })}
             {!state.group && t('admin.groups.detail.description-empty')}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {state.isError && !!state.errorMessage && (
         <GroupRequestError
@@ -143,7 +143,7 @@ const GroupDetailsPage = () => {
           </section>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

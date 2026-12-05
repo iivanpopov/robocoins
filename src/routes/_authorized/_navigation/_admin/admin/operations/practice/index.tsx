@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useSearch } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { ApiErrorNotice } from '../../-components'
 import { GROUP_FILTER_ALL } from '../../-constants'
@@ -31,8 +31,8 @@ const PracticeContent = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header position="center">
+    <Page.Root className={styles.page}>
+      <Page.Header position="center">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/operations" />}
@@ -40,13 +40,11 @@ const PracticeContent = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading className={styles.heading}>
-          <PageLayout.Title>{t('group.practice.title')}</PageLayout.Title>
-          <PageLayout.Description>
-            {t('admin.operations.practice.description')}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading className={styles.heading}>
+          <Page.Title>{t('group.practice.title')}</Page.Title>
+          <Page.Description>{t('admin.operations.practice.description')}</Page.Description>
+        </Page.Heading>
+      </Page.Header>
 
       <article className={styles.card}>
         <header className={styles.cardHeader}>
@@ -284,6 +282,6 @@ const PracticeContent = () => {
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

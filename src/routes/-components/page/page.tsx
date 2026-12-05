@@ -3,28 +3,23 @@ import type { ComponentProps } from 'react'
 
 import { cn } from '#/lib/cn'
 
-import styles from './page-layout.module.css'
+import styles from './page.module.css'
 
-export type PageLayoutVariant = 'compact' | 'comfortable'
+export type PageRootProps = useRender.ComponentProps<'section'>
 
-export interface PageLayoutRootProps extends useRender.ComponentProps<'section'> {
-  variant?: PageLayoutVariant
-}
-
-export interface PageLayoutHeaderProps extends ComponentProps<'header'> {
+export interface PageHeaderProps extends ComponentProps<'header'> {
   align?: 'start' | 'end'
   position?: 'default' | 'center'
   size?: 'default' | 'compact'
 }
 
-const Root = ({ variant = 'compact', className, render, ...props }: PageLayoutRootProps) => {
+const Root = ({ className, render, ...props }: PageRootProps) => {
   return useRender({
     defaultTagName: 'section',
     render,
     props: {
       ...props,
       className: cn(styles.page, className),
-      'data-variant': variant,
     },
   })
 }
@@ -35,7 +30,7 @@ const Header = ({
   size = 'default',
   className,
   ...props
-}: PageLayoutHeaderProps) => {
+}: PageHeaderProps) => {
   return (
     <header
       className={cn(styles.header, className)}
@@ -56,11 +51,11 @@ const Title = (props: ComponentProps<'h1'>) => {
 }
 
 const Description = ({ className, ...props }: ComponentProps<'p'>) => {
-  return <p className={cn(styles.description, className)} {...props} />
+  return <p {...props} className={cn(styles.description, className)} />
 }
 
 const Actions = ({ className, ...props }: ComponentProps<'div'>) => {
   return <div className={cn(styles.actions, className)} {...props} />
 }
 
-export const PageLayout = { Root, Header, Heading, Title, Description, Actions }
+export const Page = { Root, Header, Heading, Title, Description, Actions }

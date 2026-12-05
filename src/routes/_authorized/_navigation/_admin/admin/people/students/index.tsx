@@ -3,7 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { ApiErrorNotice } from '../../-components'
 import { GROUP_FILTER_ALL } from '../../-constants'
@@ -18,18 +18,18 @@ const StudentsPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header className={styles.header}>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('students.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-        <PageLayout.Actions>
+    <Page.Root>
+      <Page.Header className={styles.header}>
+        <Page.Heading>
+          <Page.Title>{t('students.title')}</Page.Title>
+        </Page.Heading>
+        <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/people/students/register" />}>
             <span aria-hidden="true" className="i-ph:plus-bold" />
             {t('students.register.action')}
           </Button>
-        </PageLayout.Actions>
-      </PageLayout.Header>
+        </Page.Actions>
+      </Page.Header>
 
       <div className={styles.controls}>
         <div className={styles.searchRow}>
@@ -161,7 +161,7 @@ const StudentsPage = () => {
           ))}
         </div>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

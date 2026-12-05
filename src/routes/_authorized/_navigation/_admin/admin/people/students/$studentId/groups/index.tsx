@@ -3,7 +3,7 @@ import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, IconButton, Loader, Select } from '#/components/ui'
 import { LearningCard } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 
 import { parseStudentIdParams } from '../-lib'
@@ -55,8 +55,8 @@ const StudentGroupsPage = () => {
   }))
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header>
+    <Page.Root>
+      <Page.Header>
         <IconButton
           nativeButton={false}
           render={
@@ -66,15 +66,15 @@ const StudentGroupsPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.students.groups.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.students.groups.title')}</Page.Title>
+          <Page.Description>
             {!state.student && t('admin.students.groups.description-empty')}
             {!!state.student &&
               t('admin.students.groups.description', { name: state.student.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {state.isError && (
         <ApiErrorNotice
@@ -322,6 +322,6 @@ const StudentGroupsPage = () => {
           </AlertDialog.Root>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

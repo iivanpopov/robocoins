@@ -9,7 +9,7 @@ import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGet
 import { showStudentCredentialsStudentStudentIdCredentialsGetQueryOptions } from '#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet'
 import { AlertDialog, Button, Field, IconButton, Input, InputGroup, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { InlineError, PageLayout } from '#/routes/-components'
+import { InlineError, Page } from '#/routes/-components'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
 
@@ -38,20 +38,20 @@ const StudentEditPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header align="end" position="center">
+    <Page.Root className={styles.page}>
+      <Page.Header align="end" position="center">
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         {!queries.student.isPending && !queries.student.isError && (
-          <PageLayout.Heading>
+          <Page.Heading>
             <div className={styles.headerIdentity}>
               <span className={styles.headerName}>{state.name}</span>
               <UserAvatar name={state.name} avatar={state.avatar} avatarRing={state.avatarRing} />
             </div>
-          </PageLayout.Heading>
+          </Page.Heading>
         )}
-      </PageLayout.Header>
+      </Page.Header>
       {queries.student.isPending && <Loader grow className={styles.loader} />}
       {queries.student.isError && (
         <InlineError onRetry={functions.handleRetryStudent} isRetrying={queries.student.isFetching}>
@@ -212,7 +212,7 @@ const StudentEditPage = () => {
           </section>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

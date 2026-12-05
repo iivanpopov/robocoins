@@ -5,7 +5,8 @@ import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } 
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getGroupByIdGroupIdGroupIdGetQueryOptions } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
 import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
-import { InlineError, PageLayout, UserCard } from '#/routes/-components'
+import { InlineError, Page, UserCard } from '#/routes/-components'
+import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
 
 import { LessonRewards, RewardsGuide, StudentDrawer, StudentSearchBar } from './-components'
 import { useGroupStudentsPage } from './-hooks'
@@ -18,23 +19,23 @@ const GroupStudentsPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header align="end" position="center" size="compact">
-        <PageLayout.Actions>
+    <Page.Root className={styles.page}>
+      <Page.Header align="end" position="center" size="compact">
+        <Page.Actions>
           <IconButton nativeButton={false} render={<Link to="/group" />} title={t('group.back')}>
             <span aria-hidden="true" className="i-ph:arrow-left-bold" />
           </IconButton>
           <RewardsGuide />
-        </PageLayout.Actions>
-        <PageLayout.Heading>
-          <PageLayout.Title title={state.courseName}>{state.courseName}</PageLayout.Title>
-          <PageLayout.Description>
-            {!!state.schedule.weekday && t.unsafe(`weekday.${state.schedule.weekday}`)}
+        </Page.Actions>
+        <Page.Heading>
+          <Page.Title title={state.courseName}>{state.courseName}</Page.Title>
+          <Page.Description>
+            {!!state.schedule.weekday && t(WEEKDAY_TRANSLATION_KEYS[state.schedule.weekday])}
             {!!state.schedule.weekday && !!state.schedule.time && ', '}
             {state.schedule.time}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
 
       <StudentSearchBar
         searchQuery={state.searchQuery}
@@ -131,7 +132,7 @@ const GroupStudentsPage = () => {
         onOpenChange={functions.handleDrawerOpenChange}
         onOpenChangeComplete={functions.handleDrawerOpenChangeComplete}
       />
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

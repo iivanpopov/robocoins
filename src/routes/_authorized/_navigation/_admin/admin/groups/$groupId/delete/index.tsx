@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
 import { getGroupError, parseGroupIdParams } from '../../-lib'
@@ -19,8 +19,8 @@ const GroupDeletePage = () => {
   const confirmationErrorId = features.confirmationField.error ? 'group-delete-error' : undefined
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
@@ -28,14 +28,14 @@ const GroupDeletePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.groups.delete.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.groups.delete.title')}</Page.Title>
+          <Page.Description>
             {!state.group && t('admin.groups.delete.description-empty')}
             {!!state.group && t('admin.groups.delete.description', { group: state.group.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {!!state.error && (
         <GroupRequestError
@@ -120,7 +120,7 @@ const GroupDeletePage = () => {
           </Button>
         </GroupResultPanel>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, InputGroup, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { CourseCategoryChips, CourseEmptyState, CourseRequestError, CourseRow } from './-components'
 import { useCoursesPage } from './-hooks'
@@ -15,18 +15,18 @@ const CoursesPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('courses.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-        <PageLayout.Actions>
+    <Page.Root>
+      <Page.Header>
+        <Page.Heading>
+          <Page.Title>{t('courses.title')}</Page.Title>
+        </Page.Heading>
+        <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/courses/create" />}>
             <span aria-hidden="true" className="i-ph:plus-bold" />
             {t('admin.learning.create')}
           </Button>
-        </PageLayout.Actions>
-      </PageLayout.Header>
+        </Page.Actions>
+      </Page.Header>
       <div className={styles.controls}>
         <InputGroup.Root>
           <InputGroup.Addon aria-hidden="true">
@@ -41,13 +41,10 @@ const CoursesPage = () => {
             autoComplete="off"
           />
         </InputGroup.Root>
-        <CourseCategoryChips
-          value={state.category}
-          onSelect={functions.handleCategorySelect}
-          counts={state.categoryCounts}
-          allCount={state.totalCount}
-          shouldShowAll
-        />
+        <CourseCategoryChips.Root value={state.category} onSelect={functions.handleCategorySelect}>
+          <CourseCategoryChips.All count={state.totalCount} />
+          <CourseCategoryChips.Categories counts={state.categoryCounts} />
+        </CourseCategoryChips.Root>
       </div>
 
       {state.isPending && <Loader grow />}
@@ -83,7 +80,7 @@ const CoursesPage = () => {
           ))}
         </div>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

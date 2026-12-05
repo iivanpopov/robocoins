@@ -3,8 +3,8 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
-import { Loader } from '#/components/ui'
-import { LearningCard, InlineError, PageLayout, ThemedChip } from '#/routes/-components'
+import { ChipGroup, Loader } from '#/components/ui'
+import { LearningCard, InlineError, Page, ThemedChip } from '#/routes/-components'
 import { ALL_COURSE_CATEGORIES, WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
 
 import { useGroupPage } from './-hooks'
@@ -17,21 +17,21 @@ const GroupPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('group.select.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+    <Page.Root>
+      <Page.Header>
+        <Page.Heading>
+          <Page.Title>{t('group.select.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
 
-      <div className={styles.themesBar}>
-        <ThemedChip
-          hasIcon={false}
+      <ChipGroup.Root className={styles.themesBar}>
+        <ChipGroup.Item
+          type="button"
           selected={state.selectedTheme === ALL_COURSE_CATEGORIES}
           onClick={() => functions.handleThemeSelect(ALL_COURSE_CATEGORIES)}
         >
           {t('group.filter.all', { count: state.allGroupsCount })}
-        </ThemedChip>
+        </ChipGroup.Item>
         {state.categories.map((category) => (
           <ThemedChip
             key={category}
@@ -43,7 +43,7 @@ const GroupPage = () => {
             {t('course.category', { category })}
           </ThemedChip>
         ))}
-      </div>
+      </ChipGroup.Root>
 
       {state.isPending && <Loader grow label={t('status.loading')} />}
       {state.isError && (
@@ -91,7 +91,7 @@ const GroupPage = () => {
           })}
         </div>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

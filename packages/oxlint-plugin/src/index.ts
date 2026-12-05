@@ -8,6 +8,7 @@ import { noCommentsRule } from './rules/no-comments'
 import { noJsxTernaryRule } from './rules/no-jsx-ternary'
 import { noObjectDestructuringRule } from './rules/no-object-destructuring'
 import { noStringClassConcatRule } from './rules/no-string-class-concat'
+import { noTupleReturnRule } from './rules/no-tuple-return'
 import { oneComponentPerFileRule } from './rules/one-component-per-file'
 import { pageHookOrderRule } from './rules/page-hook-order'
 import { pageModelContractRule } from './rules/page-model-contract'
@@ -28,6 +29,7 @@ const plugin = definePlugin({
     'no-jsx-ternary': noJsxTernaryRule,
     'no-object-destructuring': noObjectDestructuringRule,
     'no-string-class-concat': noStringClassConcatRule,
+    'no-tuple-return': noTupleReturnRule,
     'one-component-per-file': oneComponentPerFileRule,
     'page-hook-order': pageHookOrderRule,
     'page-model-contract': pageModelContractRule,
@@ -50,6 +52,7 @@ export const robocoinsConfig: OxlintConfig = {
     'robocoins/no-jsx-ternary': 'error',
     'robocoins/no-object-destructuring': 'error',
     'robocoins/no-string-class-concat': 'error',
+    'robocoins/no-tuple-return': 'error',
     'robocoins/one-component-per-file': 'error',
     'robocoins/page-hook-order': 'error',
     'robocoins/page-model-contract': 'error',

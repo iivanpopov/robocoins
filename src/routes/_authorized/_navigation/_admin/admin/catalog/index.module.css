@@ -21,23 +21,6 @@
   color: var(--muted-foreground);
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-sm);
-}
-
-.scroll {
-  flex-wrap: nowrap;
-  padding-bottom: var(--spacing-xs);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.scroll::-webkit-scrollbar {
-  display: none;
-}
-
 .list {
   display: flex;
   flex-direction: column;

@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, Drawer, IconButton, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { TeacherRequestError, TeacherResultPanel, TeacherUnavailable } from '../../-components'
 import { TeacherAccessAction } from '../../-constants'
@@ -90,8 +90,8 @@ const TeacherAccessPage = () => {
   )
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header>
+    <Page.Root>
+      <Page.Header>
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/people/teachers/$userId" params={{ userId: state.teacherId }} />}
@@ -99,14 +99,14 @@ const TeacherAccessPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.teachers.access.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.teachers.access.title')}</Page.Title>
+          <Page.Description>
             {!state.isAvailable && t('admin.teachers.access.description-empty')}
             {state.isAvailable && t('admin.teachers.access.description', { name: state.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.notFound && (
         <TeacherRequestError
@@ -205,6 +205,6 @@ const TeacherAccessPage = () => {
           )}
         </Drawer.Content>
       </Drawer.Root>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

@@ -74,7 +74,6 @@ interface ComboboxContentProps
     > {}
 
 const ComboboxContent = ({
-  className,
   side = 'bottom',
   sideOffset = 6,
   align = 'start',
@@ -95,7 +94,7 @@ const ComboboxContent = ({
         <ComboboxPrimitive.Popup
           {...props}
           data-chips={!!anchor}
-          className={cn(styles.content, className)}
+          className={cn(styles.content, props.className)}
         />
       </ComboboxPrimitive.Positioner>
     </ComboboxPrimitive.Portal>

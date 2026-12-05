@@ -2,10 +2,10 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
-import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { Button, ChipGroup, Field, IconButton, Input, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { AvatarPicker, LearningCard, ThemedChip } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { ApiErrorNotice } from '../../../-components'
 import { focusResultHeading } from '../../../-lib'
@@ -19,15 +19,15 @@ const RegisterStudentPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header align="end" position="center">
+    <Page.Root className={styles.page}>
+      <Page.Header align="end" position="center">
         <IconButton onClick={functions.handleBack} title={t('students.profile.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('students.register.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('students.register.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
 
       {!!state.created && (
         <article className={styles.success}>
@@ -134,14 +134,14 @@ const RegisterStudentPage = () => {
                 <div className={styles.filters}>
                   <div className={styles.filterGroup}>
                     <span className={styles.filterLabel}>{t('categories.label')}</span>
-                    <div className={cn(styles.chips, styles.scroll)}>
-                      <ThemedChip
-                        hasIcon={false}
+                    <ChipGroup.Root aria-label={t('categories.label')}>
+                      <ChipGroup.Item
+                        type="button"
                         selected={state.categoryFilter === 'all'}
                         onClick={() => functions.handleCategoryChange('all')}
                       >
                         {t('filters.all-catalog-categories')}
-                      </ThemedChip>
+                      </ChipGroup.Item>
                       {state.categories.map((category) => (
                         <ThemedChip
                           key={category}
@@ -153,11 +153,11 @@ const RegisterStudentPage = () => {
                           {t('course.category', { category })}
                         </ThemedChip>
                       ))}
-                    </div>
+                    </ChipGroup.Root>
                   </div>
                   <div className={styles.filterGroup}>
                     <span className={styles.filterLabel}>{t('courses.title')}</span>
-                    <div className={cn(styles.chips, styles.scroll)}>
+                    <ChipGroup.Root aria-label={t('courses.title')}>
                       {state.courses.map((course) => (
                         <ThemedChip
                           key={course.id}
@@ -169,7 +169,7 @@ const RegisterStudentPage = () => {
                           {course.name}
                         </ThemedChip>
                       ))}
-                    </div>
+                    </ChipGroup.Root>
                   </div>
                 </div>
                 <div className={styles.groups} role="group" aria-label={t('groups.title')}>
@@ -232,7 +232,7 @@ const RegisterStudentPage = () => {
           </Button>
         </form>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

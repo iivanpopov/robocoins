@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, IconButton } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { CourseForm, CourseRequestError, ResultPanel } from '../-components'
 import { CourseCreateFields } from './-components'
@@ -16,8 +16,8 @@ const CreateCoursePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/courses" />}
@@ -25,10 +25,10 @@ const CreateCoursePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.courses.create.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('admin.courses.create.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
       {!!state.createdCourse && (
         <ResultPanel
           tone="success"
@@ -70,7 +70,7 @@ const CreateCoursePage = () => {
           {!!state.errorMessage && <CourseRequestError message={state.errorMessage} />}
         </CourseForm>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

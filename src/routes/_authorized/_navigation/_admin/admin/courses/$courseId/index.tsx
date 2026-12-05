@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, IconButton, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { CourseEmptyState, CourseGroupRow, CourseRequestError } from '../-components'
 import { parseCourseIdParams } from '../-lib'
@@ -16,8 +16,8 @@ const CourseDetailsPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/courses" />}
@@ -25,18 +25,18 @@ const CourseDetailsPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>
+        <Page.Heading>
+          <Page.Title>
             {!state.course && t('courses.label')}
             {!!state.course && state.course.name}
-          </PageLayout.Title>
+          </Page.Title>
           {!!state.course && (
-            <PageLayout.Description>
+            <Page.Description>
               {t('course.category', { category: state.course.category })}
-            </PageLayout.Description>
+            </Page.Description>
           )}
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        </Page.Heading>
+      </Page.Header>
       {state.isCoursesPending && <Loader grow />}
       {state.isCoursesError && !!state.coursesErrorKey && (
         <CourseRequestError
@@ -82,7 +82,7 @@ const CourseDetailsPage = () => {
           </section>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

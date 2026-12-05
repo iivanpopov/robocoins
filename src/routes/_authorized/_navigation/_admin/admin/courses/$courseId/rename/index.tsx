@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { CourseEmptyState, CourseForm, CourseRequestError, ResultPanel } from '../../-components'
 import { parseCourseIdParams } from '../../-lib'
@@ -31,8 +31,8 @@ const CourseRenamePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/courses/$courseId" params={{ courseId: state.courseId }} />}
@@ -40,14 +40,14 @@ const CourseRenamePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.courses.rename.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.courses.rename.title')}</Page.Title>
+          <Page.Description>
             {!state.course && t('admin.courses.rename.description-empty')}
             {!!state.course && t('admin.courses.rename.description', { course: state.course.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {state.isError && !!state.errorMessage && (
         <CourseRequestError
@@ -125,6 +125,6 @@ const CourseRenamePage = () => {
           </div>
         </ResultPanel>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

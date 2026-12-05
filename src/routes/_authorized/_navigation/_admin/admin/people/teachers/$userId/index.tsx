@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { IconButton, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { TeacherGroupRow, TeacherRequestError, TeacherUnavailable } from '../-components'
 import { useTeacherProfilePage } from '../-hooks'
@@ -16,8 +16,8 @@ const TeacherProfilePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header>
+    <Page.Root>
+      <Page.Header>
         <IconButton
           onClick={functions.handleBack}
           title={t('admin.teachers.profile.back')}
@@ -25,11 +25,11 @@ const TeacherProfilePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{state.name ?? t('role.teacher')}</PageLayout.Title>
-          {!!state.profile && <PageLayout.Description>{t('role.teacher')}</PageLayout.Description>}
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{state.name ?? t('role.teacher')}</Page.Title>
+          {!!state.profile && <Page.Description>{t('role.teacher')}</Page.Description>}
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.notFound && (
         <TeacherRequestError
@@ -62,7 +62,7 @@ const TeacherProfilePage = () => {
           </section>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

@@ -1,0 +1,21 @@
+.group {
+  display: flex;
+  gap: var(--spacing-xs);
+  padding-bottom: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.group::-webkit-scrollbar {
+  display: none;
+}
+
+.wrap {
+  flex-wrap: wrap;
+  padding-bottom: 0;
+  overflow-x: visible;
+}
+
+.item {
+  flex-shrink: 0;
+}

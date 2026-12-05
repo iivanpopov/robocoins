@@ -4,9 +4,9 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { BalanceChangeType } from '#/api/types'
-import { AlertDialog, Button, Chip, IconButton, InputGroup, Loader } from '#/components/ui'
+import { AlertDialog, Button, ChipGroup, IconButton, InputGroup, Loader } from '#/components/ui'
 import { VisuallyHidden } from '#/components/ui/visually-hidden'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { ApiErrorNotice } from '../-components'
 import {
@@ -26,7 +26,7 @@ const OperationsPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
+    <Page.Root className={styles.page}>
       <VisuallyHidden role="status">
         {!!state.results.length && !state.isRunning && !state.pendingCount && (
           <>
@@ -37,7 +37,7 @@ const OperationsPage = () => {
           </>
         )}
       </VisuallyHidden>
-      <PageLayout.Header align="end">
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin" />}
@@ -45,10 +45,10 @@ const OperationsPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.operations.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('admin.operations.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
 
       <OperationsLinks />
 
@@ -134,22 +134,22 @@ const OperationsPage = () => {
           </>
         )}
 
-        <div className={styles.directions} role="group" aria-label={t('balance.direction')}>
-          <Chip
+        <ChipGroup.Root className={styles.directions} aria-label={t('balance.direction')}>
+          <ChipGroup.Item
             selected={state.direction === BalanceChangeType.Reward}
             disabled={state.isRunning}
             onClick={() => functions.handleDirectionChange(BalanceChangeType.Reward)}
           >
             {t('action.award')}
-          </Chip>
-          <Chip
+          </ChipGroup.Item>
+          <ChipGroup.Item
             selected={state.direction === BalanceChangeType.Punish}
             disabled={state.isRunning}
             onClick={() => functions.handleDirectionChange(BalanceChangeType.Punish)}
           >
             {t('action.deduct')}
-          </Chip>
-        </div>
+          </ChipGroup.Item>
+        </ChipGroup.Root>
 
         {state.reasonsIsPending && <Loader grow label={t('status.loading')} />}
         {state.reasonsIsError && !!state.reasonsErrorKind && (
@@ -165,22 +165,18 @@ const OperationsPage = () => {
         {!state.reasonsIsPending && !state.reasonsIsError && (
           <>
             {!!state.reasons.length && (
-              <div
-                className={styles.reasons}
-                role="group"
-                aria-label={t('admin.balance.operation.reasons')}
-              >
+              <ChipGroup.Root wrap aria-label={t('admin.balance.operation.reasons')}>
                 {state.reasons.map((reason) => (
-                  <Chip
+                  <ChipGroup.Item
                     key={reason}
                     selected={state.selectedReasons.includes(reason)}
                     disabled={state.isRunning}
                     onClick={() => functions.handleReasonToggle(reason)}
                   >
                     {t.unsafe(`reason.${reason}`)}
-                  </Chip>
+                  </ChipGroup.Item>
                 ))}
-              </div>
+              </ChipGroup.Root>
             )}
             {!state.reasons.length && (
               <p className={styles.empty}>{t('admin.balance.operation.reasons-empty')}</p>
@@ -309,7 +305,7 @@ const OperationsPage = () => {
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

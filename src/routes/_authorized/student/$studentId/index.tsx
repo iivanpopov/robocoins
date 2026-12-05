@@ -10,7 +10,7 @@ import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGet
 import { AlertDialog, Button, IconButton, Loader, Typography } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
 import { GroupCard } from '#/routes/_authorized/-components/group-card'
@@ -42,8 +42,7 @@ const StudentProfilePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root
-      variant="comfortable"
+    <Page.Root
       className={styles.page}
       data-editing={state.isEditing || undefined}
       style={{ '--keyboard-inset': `${state.keyboardInset}px` } as CSSProperties}
@@ -53,12 +52,12 @@ const StudentProfilePage = () => {
           <SpaceBackground className={styles.skyCanvas} variant="profile" />
         </div>
       )}
-      <PageLayout.Header position="center">
+      <Page.Header position="center">
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         {state.isTeacher && (
-          <PageLayout.Actions>
+          <Page.Actions>
             <Button
               variant="ghost"
               onClick={functions.handleEdit}
@@ -67,10 +66,10 @@ const StudentProfilePage = () => {
               <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
               {t('student.profile.edit')}
             </Button>
-          </PageLayout.Actions>
+          </Page.Actions>
         )}
         {state.isOwnProfile && !state.isEditing && (
-          <PageLayout.Actions>
+          <Page.Actions>
             <IconButton
               variant="ghost"
               onClick={functions.handleStartEditing}
@@ -79,9 +78,9 @@ const StudentProfilePage = () => {
             >
               <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
             </IconButton>
-          </PageLayout.Actions>
+          </Page.Actions>
         )}
-      </PageLayout.Header>
+      </Page.Header>
       {queries.student.isPending && <Loader grow className={styles.loader} />}
       {queries.student.isError && (
         <InlineError onRetry={functions.handleRetry} isRetrying={queries.student.isFetching}>
@@ -199,7 +198,7 @@ const StudentProfilePage = () => {
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 
