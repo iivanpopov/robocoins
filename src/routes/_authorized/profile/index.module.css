@@ -1,0 +1,9 @@
+.loader {
+  align-items: center;
+}
+
+@media (width < 640px) {
+  .root[data-editing] {
+    --page-bottom-inset: calc(9rem + var(--keyboard-inset, 0px) + env(safe-area-inset-bottom, 0px));
+  }
+}

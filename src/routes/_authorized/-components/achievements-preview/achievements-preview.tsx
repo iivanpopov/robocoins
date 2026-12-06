@@ -4,6 +4,7 @@ import { Link } from '@tanstack/react-router'
 import type { ComponentProps } from 'react'
 
 import { useGetStudentAchievementProgressStudentStudentIdAchievementsGet } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
+import { useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet } from '#/api/hooks/useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet'
 import { Button, Loader, Progress, SectionHeader } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
@@ -11,6 +12,7 @@ import { AchievementArtwork } from '#/routes/_authorized/-components/achievement
 import {
   clampAchievementProgress,
   findNearestUnearnedAchievement,
+  sortAchievementsByThreshold,
   sortAchievementsForShowcase,
 } from '#/routes/_authorized/-lib'
 
@@ -176,4 +178,54 @@ const Collection = ({ studentId }: Pick<AchievementsPreviewContentProps, 'studen
   return <Content studentId={studentId} layout="collection" />
 }
 
-export const AchievementsPreview = { Root, Header, Title, AllLink, Preview, Collection }
+const Earned = ({ studentId }: Pick<AchievementsPreviewContentProps, 'studentId'>) => {
+  const t = useTranslate()
+
+  const earnedQuery = useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet(
+    { path: { student_id: studentId } },
+    { query: { retry: false } },
+  )
+
+  const handleRetry = () => {
+    void earnedQuery.refetch()
+  }
+
+  const achievements = sortAchievementsByThreshold(earnedQuery.data ?? [])
+
+  return (
+    <>
+      {earnedQuery.isPending && (
+        <Loader grow role="status" aria-label={t('achievements.loading')} />
+      )}
+
+      {earnedQuery.isError && (
+        <InlineError onRetry={handleRetry} isRetrying={earnedQuery.isFetching}>
+          {t('achievements.error')}
+        </InlineError>
+      )}
+
+      {earnedQuery.isSuccess && !achievements.length && (
+        <p className={styles.empty}>{t('achievements.earned.empty')}</p>
+      )}
+
+      {earnedQuery.isSuccess && !!achievements.length && (
+        <ul className={styles.earned}>
+          {achievements.map((achievement) => (
+            <li
+              key={achievement.id}
+              className={styles.badge}
+              data-earned="true"
+              title={achievement.description}
+            >
+              <AchievementArtwork requiredCoins={achievement.required_coins} isEarned size="md" />
+              <span className={styles.badgeName}>{achievement.name}</span>
+              <span className={styles.badgeStatus}>{t('achievements.earned')}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  )
+}
+
+export const AchievementsPreview = { Root, Header, Title, AllLink, Preview, Collection, Earned }

@@ -10,6 +10,7 @@ export default {
   'achievements.description': 'Отримуй робокоїни, відкривай нові звання та збирай повну колекцію.',
   'achievements.earned': 'Отримано',
   'achievements.earned-count': 'Отримано {$earned :number} з {$total :number}',
+  'achievements.earned.empty': 'Поки що немає отриманих досягнень.',
   'achievements.empty': 'Каталог досягнень поки порожній.',
   'achievements.error': 'Не вдалося завантажити досягнення.',
   'achievements.locked': 'Ще не отримано',

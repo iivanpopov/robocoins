@@ -1,0 +1,25 @@
+.loader {
+  align-items: center;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.title {
+  font-size: 1.125rem;
+  color: var(--foreground);
+}
+
+.groupList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.empty {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
