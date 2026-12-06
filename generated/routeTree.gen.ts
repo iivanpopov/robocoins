@@ -15,7 +15,7 @@ import { Route as AuthRegisterRouteRouteImport } from './../src/routes/_auth/reg
 import { Route as AuthorizedNavigationRouteImport } from './../src/routes/_authorized/_navigation'
 import { Route as AuthorizedTeacherRouteImport } from './../src/routes/_authorized/_teacher'
 import { Route as AuthorizedDailyMissionRouteRouteImport } from './../src/routes/_authorized/daily-mission/route'
-import { Route as AuthorizedStudentRouteRouteImport } from './../src/routes/_authorized/student/route'
+import { Route as AuthorizedProfileRouteRouteImport } from './../src/routes/_authorized/profile/route'
 import { Route as AuthLoginIndexRouteImport } from './../src/routes/_auth/login/index'
 import { Route as AuthRegisterIndexRouteImport } from './../src/routes/_auth/register/index'
 import { Route as AuthorizedNavigationAdminRouteImport } from './../src/routes/_authorized/_navigation/_admin'
@@ -23,11 +23,12 @@ import { Route as AuthorizedNavigationStudentRouteImport } from './../src/routes
 import { Route as AuthorizedNavigationTeacherRouteImport } from './../src/routes/_authorized/_navigation/_teacher'
 import { Route as AuthorizedNavigationSettingsRouteRouteImport } from './../src/routes/_authorized/_navigation/settings/route'
 import { Route as AuthorizedDailyMissionIndexRouteImport } from './../src/routes/_authorized/daily-mission/index'
+import { Route as AuthorizedProfileIndexRouteImport } from './../src/routes/_authorized/profile/index'
 import { Route as AuthorizedNavigationAdminAdminRouteRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/route'
 import { Route as AuthorizedNavigationStudentIndexRouteImport } from './../src/routes/_authorized/_navigation/_student/index'
 import { Route as AuthorizedNavigationSettingsIndexRouteImport } from './../src/routes/_authorized/_navigation/settings/index'
 import { Route as AuthorizedTeacherGroupGroupIdRouteImport } from './../src/routes/_authorized/_teacher/group/$groupId'
-import { Route as AuthorizedStudentStudentIdIndexRouteImport } from './../src/routes/_authorized/student/$studentId/index'
+import { Route as AuthorizedProfileStudentIdIndexRouteImport } from './../src/routes/_authorized/profile/$studentId/index'
 import { Route as AuthGoogleCallbackIndexRouteImport } from './../src/routes/auth/google/callback/index'
 import { Route as AuthorizedNavigationAdminAdminIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/index'
 import { Route as AuthorizedNavigationAdminAdminCatalogRouteRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/catalog/route'
@@ -36,6 +37,7 @@ import { Route as AuthorizedNavigationStudentHistoryIndexRouteImport } from './.
 import { Route as AuthorizedNavigationStudentLeaderboardIndexRouteImport } from './../src/routes/_authorized/_navigation/_student/leaderboard/index'
 import { Route as AuthorizedNavigationStudentShopIndexRouteImport } from './../src/routes/_authorized/_navigation/_student/shop/index'
 import { Route as AuthorizedNavigationTeacherGroupIndexRouteImport } from './../src/routes/_authorized/_navigation/_teacher/group/index'
+import { Route as AuthorizedTeacherStudentStudentIdIndexRouteImport } from './../src/routes/_authorized/_teacher/student/$studentId/index'
 import { Route as AuthorizedNavigationAdminAdminAchievementsIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/achievements/index'
 import { Route as AuthorizedNavigationAdminAdminCatalogIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/catalog/index'
 import { Route as AuthorizedNavigationAdminAdminCoursesIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/courses/index'
@@ -109,9 +111,9 @@ const AuthorizedDailyMissionRouteRoute =
     path: '/daily-mission',
     getParentRoute: () => AuthorizedRouteRoute,
   } as any)
-const AuthorizedStudentRouteRoute = AuthorizedStudentRouteRouteImport.update({
-  id: '/student',
-  path: '/student',
+const AuthorizedProfileRouteRoute = AuthorizedProfileRouteRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => AuthorizedRouteRoute,
 } as any)
 const AuthLoginIndexRoute = AuthLoginIndexRouteImport.update({
@@ -151,6 +153,11 @@ const AuthorizedDailyMissionIndexRoute =
     path: '/',
     getParentRoute: () => AuthorizedDailyMissionRouteRoute,
   } as any)
+const AuthorizedProfileIndexRoute = AuthorizedProfileIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthorizedProfileRouteRoute,
+} as any)
 const AuthorizedNavigationAdminAdminRouteRoute =
   AuthorizedNavigationAdminAdminRouteRouteImport.update({
     id: '/admin',
@@ -175,11 +182,11 @@ const AuthorizedTeacherGroupGroupIdRoute =
     path: '/group/$groupId',
     getParentRoute: () => AuthorizedTeacherRoute,
   } as any)
-const AuthorizedStudentStudentIdIndexRoute =
-  AuthorizedStudentStudentIdIndexRouteImport.update({
+const AuthorizedProfileStudentIdIndexRoute =
+  AuthorizedProfileStudentIdIndexRouteImport.update({
     id: '/$studentId/',
     path: '/$studentId/',
-    getParentRoute: () => AuthorizedStudentRouteRoute,
+    getParentRoute: () => AuthorizedProfileRouteRoute,
   } as any)
 const AuthGoogleCallbackIndexRoute = AuthGoogleCallbackIndexRouteImport.update({
   id: '/auth/google/callback/',
@@ -227,6 +234,12 @@ const AuthorizedNavigationTeacherGroupIndexRoute =
     id: '/group/',
     path: '/group/',
     getParentRoute: () => AuthorizedNavigationTeacherRoute,
+  } as any)
+const AuthorizedTeacherStudentStudentIdIndexRoute =
+  AuthorizedTeacherStudentStudentIdIndexRouteImport.update({
+    id: '/student/$studentId/',
+    path: '/student/$studentId/',
+    getParentRoute: () => AuthorizedTeacherRoute,
   } as any)
 const AuthorizedNavigationAdminAdminAchievementsIndexRoute =
   AuthorizedNavigationAdminAdminAchievementsIndexRouteImport.update({
@@ -525,15 +538,16 @@ export interface FileRoutesByFullPath {
   '/': typeof AuthorizedNavigationStudentIndexRoute
   '/register': typeof AuthRegisterRouteRouteWithChildren
   '/daily-mission': typeof AuthorizedDailyMissionRouteRouteWithChildren
-  '/student': typeof AuthorizedStudentRouteRouteWithChildren
+  '/profile': typeof AuthorizedProfileRouteRouteWithChildren
   '/settings': typeof AuthorizedNavigationSettingsRouteRouteWithChildren
   '/login/': typeof AuthLoginIndexRoute
   '/register/': typeof AuthRegisterIndexRoute
   '/daily-mission/': typeof AuthorizedDailyMissionIndexRoute
+  '/profile/': typeof AuthorizedProfileIndexRoute
   '/admin': typeof AuthorizedNavigationAdminAdminRouteRouteWithChildren
   '/group/$groupId': typeof AuthorizedTeacherGroupGroupIdRoute
   '/settings/': typeof AuthorizedNavigationSettingsIndexRoute
-  '/student/$studentId/': typeof AuthorizedStudentStudentIdIndexRoute
+  '/profile/$studentId/': typeof AuthorizedProfileStudentIdIndexRoute
   '/auth/google/callback/': typeof AuthGoogleCallbackIndexRoute
   '/admin/catalog': typeof AuthorizedNavigationAdminAdminCatalogRouteRouteWithChildren
   '/admin/': typeof AuthorizedNavigationAdminAdminIndexRoute
@@ -542,6 +556,7 @@ export interface FileRoutesByFullPath {
   '/leaderboard/': typeof AuthorizedNavigationStudentLeaderboardIndexRoute
   '/shop/': typeof AuthorizedNavigationStudentShopIndexRoute
   '/group/': typeof AuthorizedNavigationTeacherGroupIndexRoute
+  '/student/$studentId/': typeof AuthorizedTeacherStudentStudentIdIndexRoute
   '/admin/achievements/': typeof AuthorizedNavigationAdminAdminAchievementsIndexRoute
   '/admin/catalog/': typeof AuthorizedNavigationAdminAdminCatalogIndexRoute
   '/admin/courses/': typeof AuthorizedNavigationAdminAdminCoursesIndexRoute
@@ -590,13 +605,13 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof AuthorizedNavigationStudentIndexRoute
-  '/student': typeof AuthorizedStudentRouteRouteWithChildren
   '/login': typeof AuthLoginIndexRoute
   '/register': typeof AuthRegisterIndexRoute
   '/daily-mission': typeof AuthorizedDailyMissionIndexRoute
+  '/profile': typeof AuthorizedProfileIndexRoute
   '/group/$groupId': typeof AuthorizedTeacherGroupGroupIdRoute
   '/settings': typeof AuthorizedNavigationSettingsIndexRoute
-  '/student/$studentId': typeof AuthorizedStudentStudentIdIndexRoute
+  '/profile/$studentId': typeof AuthorizedProfileStudentIdIndexRoute
   '/auth/google/callback': typeof AuthGoogleCallbackIndexRoute
   '/admin': typeof AuthorizedNavigationAdminAdminIndexRoute
   '/achievements': typeof AuthorizedNavigationStudentAchievementsIndexRoute
@@ -604,6 +619,7 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof AuthorizedNavigationStudentLeaderboardIndexRoute
   '/shop': typeof AuthorizedNavigationStudentShopIndexRoute
   '/group': typeof AuthorizedNavigationTeacherGroupIndexRoute
+  '/student/$studentId': typeof AuthorizedTeacherStudentStudentIdIndexRoute
   '/admin/achievements': typeof AuthorizedNavigationAdminAdminAchievementsIndexRoute
   '/admin/catalog': typeof AuthorizedNavigationAdminAdminCatalogIndexRoute
   '/admin/courses': typeof AuthorizedNavigationAdminAdminCoursesIndexRoute
@@ -656,7 +672,7 @@ export interface FileRoutesById {
   '/_authorized': typeof AuthorizedRouteRouteWithChildren
   '/_auth/register': typeof AuthRegisterRouteRouteWithChildren
   '/_authorized/daily-mission': typeof AuthorizedDailyMissionRouteRouteWithChildren
-  '/_authorized/student': typeof AuthorizedStudentRouteRouteWithChildren
+  '/_authorized/profile': typeof AuthorizedProfileRouteRouteWithChildren
   '/_authorized/_navigation': typeof AuthorizedNavigationRouteWithChildren
   '/_authorized/_teacher': typeof AuthorizedTeacherRouteWithChildren
   '/_authorized/_navigation/settings': typeof AuthorizedNavigationSettingsRouteRouteWithChildren
@@ -666,11 +682,12 @@ export interface FileRoutesById {
   '/_auth/login/': typeof AuthLoginIndexRoute
   '/_auth/register/': typeof AuthRegisterIndexRoute
   '/_authorized/daily-mission/': typeof AuthorizedDailyMissionIndexRoute
+  '/_authorized/profile/': typeof AuthorizedProfileIndexRoute
   '/_authorized/_navigation/_admin/admin': typeof AuthorizedNavigationAdminAdminRouteRouteWithChildren
   '/_authorized/_teacher/group/$groupId': typeof AuthorizedTeacherGroupGroupIdRoute
   '/_authorized/_navigation/_student/': typeof AuthorizedNavigationStudentIndexRoute
   '/_authorized/_navigation/settings/': typeof AuthorizedNavigationSettingsIndexRoute
-  '/_authorized/student/$studentId/': typeof AuthorizedStudentStudentIdIndexRoute
+  '/_authorized/profile/$studentId/': typeof AuthorizedProfileStudentIdIndexRoute
   '/auth/google/callback/': typeof AuthGoogleCallbackIndexRoute
   '/_authorized/_navigation/_admin/admin/catalog': typeof AuthorizedNavigationAdminAdminCatalogRouteRouteWithChildren
   '/_authorized/_navigation/_admin/admin/': typeof AuthorizedNavigationAdminAdminIndexRoute
@@ -679,6 +696,7 @@ export interface FileRoutesById {
   '/_authorized/_navigation/_student/leaderboard/': typeof AuthorizedNavigationStudentLeaderboardIndexRoute
   '/_authorized/_navigation/_student/shop/': typeof AuthorizedNavigationStudentShopIndexRoute
   '/_authorized/_navigation/_teacher/group/': typeof AuthorizedNavigationTeacherGroupIndexRoute
+  '/_authorized/_teacher/student/$studentId/': typeof AuthorizedTeacherStudentStudentIdIndexRoute
   '/_authorized/_navigation/_admin/admin/achievements/': typeof AuthorizedNavigationAdminAdminAchievementsIndexRoute
   '/_authorized/_navigation/_admin/admin/catalog/': typeof AuthorizedNavigationAdminAdminCatalogIndexRoute
   '/_authorized/_navigation/_admin/admin/courses/': typeof AuthorizedNavigationAdminAdminCoursesIndexRoute
@@ -731,15 +749,16 @@ export interface FileRouteTypes {
     | '/'
     | '/register'
     | '/daily-mission'
-    | '/student'
+    | '/profile'
     | '/settings'
     | '/login/'
     | '/register/'
     | '/daily-mission/'
+    | '/profile/'
     | '/admin'
     | '/group/$groupId'
     | '/settings/'
-    | '/student/$studentId/'
+    | '/profile/$studentId/'
     | '/auth/google/callback/'
     | '/admin/catalog'
     | '/admin/'
@@ -748,6 +767,7 @@ export interface FileRouteTypes {
     | '/leaderboard/'
     | '/shop/'
     | '/group/'
+    | '/student/$studentId/'
     | '/admin/achievements/'
     | '/admin/catalog/'
     | '/admin/courses/'
@@ -796,13 +816,13 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/student'
     | '/login'
     | '/register'
     | '/daily-mission'
+    | '/profile'
     | '/group/$groupId'
     | '/settings'
-    | '/student/$studentId'
+    | '/profile/$studentId'
     | '/auth/google/callback'
     | '/admin'
     | '/achievements'
@@ -810,6 +830,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/shop'
     | '/group'
+    | '/student/$studentId'
     | '/admin/achievements'
     | '/admin/catalog'
     | '/admin/courses'
@@ -861,7 +882,7 @@ export interface FileRouteTypes {
     | '/_authorized'
     | '/_auth/register'
     | '/_authorized/daily-mission'
-    | '/_authorized/student'
+    | '/_authorized/profile'
     | '/_authorized/_navigation'
     | '/_authorized/_teacher'
     | '/_authorized/_navigation/settings'
@@ -871,11 +892,12 @@ export interface FileRouteTypes {
     | '/_auth/login/'
     | '/_auth/register/'
     | '/_authorized/daily-mission/'
+    | '/_authorized/profile/'
     | '/_authorized/_navigation/_admin/admin'
     | '/_authorized/_teacher/group/$groupId'
     | '/_authorized/_navigation/_student/'
     | '/_authorized/_navigation/settings/'
-    | '/_authorized/student/$studentId/'
+    | '/_authorized/profile/$studentId/'
     | '/auth/google/callback/'
     | '/_authorized/_navigation/_admin/admin/catalog'
     | '/_authorized/_navigation/_admin/admin/'
@@ -884,6 +906,7 @@ export interface FileRouteTypes {
     | '/_authorized/_navigation/_student/leaderboard/'
     | '/_authorized/_navigation/_student/shop/'
     | '/_authorized/_navigation/_teacher/group/'
+    | '/_authorized/_teacher/student/$studentId/'
     | '/_authorized/_navigation/_admin/admin/achievements/'
     | '/_authorized/_navigation/_admin/admin/catalog/'
     | '/_authorized/_navigation/_admin/admin/courses/'
@@ -981,11 +1004,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthorizedDailyMissionRouteRouteImport
       parentRoute: typeof AuthorizedRouteRoute
     }
-    '/_authorized/student': {
-      id: '/_authorized/student'
-      path: '/student'
-      fullPath: '/student'
-      preLoaderRoute: typeof AuthorizedStudentRouteRouteImport
+    '/_authorized/profile': {
+      id: '/_authorized/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthorizedProfileRouteRouteImport
       parentRoute: typeof AuthorizedRouteRoute
     }
     '/_auth/login/': {
@@ -1037,6 +1060,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthorizedDailyMissionIndexRouteImport
       parentRoute: typeof AuthorizedDailyMissionRouteRoute
     }
+    '/_authorized/profile/': {
+      id: '/_authorized/profile/'
+      path: '/'
+      fullPath: '/profile/'
+      preLoaderRoute: typeof AuthorizedProfileIndexRouteImport
+      parentRoute: typeof AuthorizedProfileRouteRoute
+    }
     '/_authorized/_navigation/_admin/admin': {
       id: '/_authorized/_navigation/_admin/admin'
       path: '/admin'
@@ -1065,12 +1095,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthorizedTeacherGroupGroupIdRouteImport
       parentRoute: typeof AuthorizedTeacherRoute
     }
-    '/_authorized/student/$studentId/': {
-      id: '/_authorized/student/$studentId/'
+    '/_authorized/profile/$studentId/': {
+      id: '/_authorized/profile/$studentId/'
       path: '/$studentId'
-      fullPath: '/student/$studentId/'
-      preLoaderRoute: typeof AuthorizedStudentStudentIdIndexRouteImport
-      parentRoute: typeof AuthorizedStudentRouteRoute
+      fullPath: '/profile/$studentId/'
+      preLoaderRoute: typeof AuthorizedProfileStudentIdIndexRouteImport
+      parentRoute: typeof AuthorizedProfileRouteRoute
     }
     '/auth/google/callback/': {
       id: '/auth/google/callback/'
@@ -1127,6 +1157,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/group/'
       preLoaderRoute: typeof AuthorizedNavigationTeacherGroupIndexRouteImport
       parentRoute: typeof AuthorizedNavigationTeacherRoute
+    }
+    '/_authorized/_teacher/student/$studentId/': {
+      id: '/_authorized/_teacher/student/$studentId/'
+      path: '/student/$studentId'
+      fullPath: '/student/$studentId/'
+      preLoaderRoute: typeof AuthorizedTeacherStudentStudentIdIndexRouteImport
+      parentRoute: typeof AuthorizedTeacherRoute
     }
     '/_authorized/_navigation/_admin/admin/achievements/': {
       id: '/_authorized/_navigation/_admin/admin/achievements/'
@@ -1485,18 +1522,20 @@ const AuthorizedDailyMissionRouteRouteWithChildren =
     AuthorizedDailyMissionRouteRouteChildren,
   )
 
-interface AuthorizedStudentRouteRouteChildren {
-  AuthorizedStudentStudentIdIndexRoute: typeof AuthorizedStudentStudentIdIndexRoute
+interface AuthorizedProfileRouteRouteChildren {
+  AuthorizedProfileIndexRoute: typeof AuthorizedProfileIndexRoute
+  AuthorizedProfileStudentIdIndexRoute: typeof AuthorizedProfileStudentIdIndexRoute
 }
 
-const AuthorizedStudentRouteRouteChildren: AuthorizedStudentRouteRouteChildren =
+const AuthorizedProfileRouteRouteChildren: AuthorizedProfileRouteRouteChildren =
   {
-    AuthorizedStudentStudentIdIndexRoute: AuthorizedStudentStudentIdIndexRoute,
+    AuthorizedProfileIndexRoute: AuthorizedProfileIndexRoute,
+    AuthorizedProfileStudentIdIndexRoute: AuthorizedProfileStudentIdIndexRoute,
   }
 
-const AuthorizedStudentRouteRouteWithChildren =
-  AuthorizedStudentRouteRoute._addFileChildren(
-    AuthorizedStudentRouteRouteChildren,
+const AuthorizedProfileRouteRouteWithChildren =
+  AuthorizedProfileRouteRoute._addFileChildren(
+    AuthorizedProfileRouteRouteChildren,
   )
 
 interface AuthorizedNavigationSettingsRouteRouteChildren {
@@ -1752,12 +1791,15 @@ const AuthorizedNavigationRouteWithChildren =
 
 interface AuthorizedTeacherRouteChildren {
   AuthorizedTeacherGroupGroupIdRoute: typeof AuthorizedTeacherGroupGroupIdRoute
+  AuthorizedTeacherStudentStudentIdIndexRoute: typeof AuthorizedTeacherStudentStudentIdIndexRoute
   AuthorizedTeacherStudentStudentIdEditIndexRoute: typeof AuthorizedTeacherStudentStudentIdEditIndexRoute
   AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRoute: typeof AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRoute
 }
 
 const AuthorizedTeacherRouteChildren: AuthorizedTeacherRouteChildren = {
   AuthorizedTeacherGroupGroupIdRoute: AuthorizedTeacherGroupGroupIdRoute,
+  AuthorizedTeacherStudentStudentIdIndexRoute:
+    AuthorizedTeacherStudentStudentIdIndexRoute,
   AuthorizedTeacherStudentStudentIdEditIndexRoute:
     AuthorizedTeacherStudentStudentIdEditIndexRoute,
   AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRoute:
@@ -1769,7 +1811,7 @@ const AuthorizedTeacherRouteWithChildren =
 
 interface AuthorizedRouteRouteChildren {
   AuthorizedDailyMissionRouteRoute: typeof AuthorizedDailyMissionRouteRouteWithChildren
-  AuthorizedStudentRouteRoute: typeof AuthorizedStudentRouteRouteWithChildren
+  AuthorizedProfileRouteRoute: typeof AuthorizedProfileRouteRouteWithChildren
   AuthorizedNavigationRoute: typeof AuthorizedNavigationRouteWithChildren
   AuthorizedTeacherRoute: typeof AuthorizedTeacherRouteWithChildren
 }
@@ -1777,7 +1819,7 @@ interface AuthorizedRouteRouteChildren {
 const AuthorizedRouteRouteChildren: AuthorizedRouteRouteChildren = {
   AuthorizedDailyMissionRouteRoute:
     AuthorizedDailyMissionRouteRouteWithChildren,
-  AuthorizedStudentRouteRoute: AuthorizedStudentRouteRouteWithChildren,
+  AuthorizedProfileRouteRoute: AuthorizedProfileRouteRouteWithChildren,
   AuthorizedNavigationRoute: AuthorizedNavigationRouteWithChildren,
   AuthorizedTeacherRoute: AuthorizedTeacherRouteWithChildren,
 }

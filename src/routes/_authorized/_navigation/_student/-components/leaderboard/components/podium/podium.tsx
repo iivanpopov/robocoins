@@ -33,7 +33,7 @@ export const Podium = ({ entries, studentId }: PodiumProps) => {
           <span className={styles.figure}>
             <Link
               className={styles.avatarLink}
-              to="/student/$studentId"
+              to="/profile/$studentId"
               params={{ studentId: entry.student_id }}
               aria-label={t('profile.open-label', { name: entry.name })}
             >

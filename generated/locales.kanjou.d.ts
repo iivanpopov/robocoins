@@ -28,6 +28,7 @@ declare module '@kanjou/react' {
         earned: { __fn: 'number' }
         total: { __fn: 'number' }
       }
+      'achievements.earned.empty': {}
       'achievements.empty': {}
       'achievements.error': {}
       'achievements.locked': {}
