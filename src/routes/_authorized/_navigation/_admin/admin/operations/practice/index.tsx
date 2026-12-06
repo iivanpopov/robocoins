@@ -2,9 +2,10 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useSearch } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
-import { ApiErrorNotice } from '../../-components'
+import { getOperationError } from '../-lib'
 import { GROUP_FILTER_ALL } from '../../-constants'
 import { PracticeGroupOption, PracticeResult } from './-components'
 import { usePracticePage } from './-hooks'
@@ -26,9 +27,12 @@ export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/oper
 })
 
 const PracticeContent = () => {
-  const { state, functions } = usePracticePage()
+  const { state, queries, mutations, functions } = usePracticePage()
 
   const t = useTranslate()
+
+  const awardError = mutations.award.isError ? getOperationError(mutations.award.error, '') : ''
+  const awardErrorMessage = awardError ? t.unsafe(awardError) : undefined
 
   return (
     <Page.Root className={styles.page}>
@@ -55,13 +59,12 @@ const PracticeContent = () => {
         </header>
 
         {state.coursesIsPending && <Loader grow />}
-        {state.coursesIsError && !!state.coursesErrorKind && (
-          <ApiErrorNotice
-            kind={state.coursesErrorKind}
+        {state.coursesIsError && (
+          <RequestError
+            error={queries.courses.error}
             fallback={t('courses.error.load')}
             onRetry={functions.handleRetryCourses}
             isRetrying={state.coursesIsFetching}
-            onLogin={functions.handleLogin}
           />
         )}
 
@@ -105,13 +108,12 @@ const PracticeContent = () => {
             </div>
 
             {state.groupsIsPending && <Loader grow />}
-            {state.groupsIsError && !!state.groupsErrorKind && (
-              <ApiErrorNotice
-                kind={state.groupsErrorKind}
+            {state.groupsIsError && (
+              <RequestError
+                error={state.groupsError}
                 fallback={t('groups.error.load')}
                 onRetry={functions.handleRetryGroups}
                 isRetrying={state.groupsIsFetching}
-                onLogin={functions.handleLogin}
               />
             )}
 
@@ -166,13 +168,12 @@ const PracticeContent = () => {
               <p className={styles.selectedCourse}>{state.selectedGroup.courseName}</p>
             </div>
             {state.groupIsPending && <Loader grow />}
-            {state.groupIsError && !!state.groupErrorKind && (
-              <ApiErrorNotice
-                kind={state.groupErrorKind}
+            {state.groupIsError && (
+              <RequestError
+                error={queries.group.error}
                 fallback={t('admin.operations.practice.group-error')}
                 onRetry={functions.handleRetryGroup}
                 isRetrying={state.groupIsFetching}
-                onLogin={functions.handleLogin}
               />
             )}
             {!state.groupIsPending && !state.groupIsError && (
@@ -193,11 +194,11 @@ const PracticeContent = () => {
           </section>
         )}
 
-        {!!state.awardErrorKey && !!state.awardErrorKind && (
-          <ApiErrorNotice
-            kind={state.awardErrorKind}
-            fallback={t.unsafe(state.awardErrorKey)}
-            onLogin={functions.handleLogin}
+        {mutations.award.isError && !state.unknownResult && (
+          <RequestError
+            error={mutations.award.error}
+            fallback={t('admin.operations.practice.error')}
+            message={awardErrorMessage}
           />
         )}
 
@@ -255,7 +256,7 @@ const PracticeContent = () => {
       )}
 
       <AlertDialog.Root open={state.isConfirmOpen} onOpenChange={functions.handleConfirmOpenChange}>
-        <AlertDialog.Content size="sm">
+        <AlertDialog.Content>
           <AlertDialog.Header>
             <AlertDialog.Title>{t('admin.operations.practice.confirm.title')}</AlertDialog.Title>
             {!!state.selectedGroup && (

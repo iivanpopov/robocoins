@@ -5,16 +5,12 @@ import { useEffect, useRef, useState } from 'react'
 
 import { useAssignGroupTeachersGroupIdGroupIdTeachersPut } from '#/api/hooks/useAssignGroupTeachersGroupIdGroupIdTeachersPut'
 import { useField } from '#/hooks/use-field'
+import { isNotFoundError } from '#/routes/-lib'
 
 import { useGroupRecord } from '../../-hooks'
 import { useTeacherOptions } from '../../../-hooks'
-import type { GroupError, TeacherOption } from '../../../-lib'
-import {
-  getGroupError,
-  getGroupErrorStatus,
-  getTeacherAssignmentErrorKey,
-  invalidateGroupCaches,
-} from '../../../-lib'
+import type { TeacherOption } from '../../../-lib'
+import { invalidateGroupCaches } from '../../../-lib'
 import { GroupTeacherAssignmentStateSchema } from '../../../-schemas'
 
 export const useGroupTeachersPage = () => {
@@ -90,24 +86,17 @@ export const useGroupTeachersPage = () => {
     (userId) => teacherNameById.get(userId) ?? null,
   )
 
-  const isNotFound = getGroupErrorStatus(groupData.groupQuery.error) === 404
-  const hasReadError = (groupData.groupQuery.isError && !isNotFound) || teacherOptions.isError
-
-  let errorMessage: GroupError | null = null
-  if (groupData.groupQuery.isError && !isNotFound) {
-    errorMessage = getGroupError(groupData.groupQuery.error, 'admin.groups.detail.error')
-  }
-  if (teacherOptions.isError) {
-    errorMessage = getGroupError(teacherOptions.usersQuery.error, 'admin.groups.teachers.read')
-  }
-
-  let mutationErrorKey: GroupError | null = null
-  if (assignTeachersMutation.isError) {
-    mutationErrorKey = getTeacherAssignmentErrorKey(
-      assignTeachersMutation.error,
-      'admin.groups.teachers.error',
-    )
-  }
+  const isNotFound = isNotFoundError(groupData.groupQuery.error)
+  const hasGroupError = groupData.groupQuery.isError && !isNotFound
+  const hasReadError = hasGroupError || teacherOptions.isError
+  const readError = teacherOptions.isError
+    ? teacherOptions.usersQuery.error
+    : hasGroupError
+      ? groupData.groupQuery.error
+      : null
+  const readErrorFallback = teacherOptions.isError
+    ? ('admin.groups.teachers.read' as const)
+    : ('admin.groups.detail.error' as const)
 
   return {
     state: {
@@ -116,8 +105,8 @@ export const useGroupTeachersPage = () => {
       pickerOptions,
       savedTeacherIds,
       savedTeacherNames,
-      errorMessage,
-      mutationErrorKey,
+      readError,
+      readErrorFallback,
       isNotFound,
       hasReadError,
       isPending: groupData.groupQuery.isPending || teacherOptions.isPending,

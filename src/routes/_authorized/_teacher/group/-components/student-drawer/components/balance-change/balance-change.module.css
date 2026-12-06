@@ -1,23 +1,13 @@
-.scrollArea {
-  display: flex;
-  flex: 0 1 auto;
-  flex-direction: column;
-  gap: var(--spacing-lg);
-  min-height: 0;
-  overflow: hidden auto;
-  overscroll-behavior: contain;
-}
-
-.scrollArea > * {
-  flex-shrink: 0;
-}
-
 .directionToggle {
   display: grid;
   flex-shrink: 0;
   grid-template-columns: 1fr 1fr;
   gap: var(--spacing-sm);
   width: 100%;
+}
+
+.directionToggle > button {
+  padding-block: 0.625rem;
 }
 
 .coinIcon {
@@ -43,20 +33,9 @@
 }
 
 .reasonsList {
-  --chip-background: var(--muted);
-
   gap: var(--spacing-sm);
-  animation: reasons-appear 0.16s ease-out;
 }
 
-@keyframes reasons-appear {
-  from {
-    opacity: 0;
-    transform: translateX(0.25rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.reasonsList > button {
+  font-size: 0.9375rem;
 }

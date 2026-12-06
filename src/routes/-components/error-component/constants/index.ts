@@ -4,5 +4,6 @@ export {
   DEFAULT_ERROR_CONTENT,
   SERVER_ERROR_CONTENT,
   STATUS_ERROR_CONTENT,
+  TIMEOUT_ERROR_CONTENT,
   type ErrorContent,
 } from './constants'

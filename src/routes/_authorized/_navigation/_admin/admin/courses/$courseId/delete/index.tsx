@@ -2,9 +2,10 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
-import { CourseEmptyState, CourseForm, CourseRequestError, ResultPanel } from '../../-components'
+import { CourseEmptyState, CourseForm, ResultPanel } from '../../-components'
 import { parseCourseIdParams } from '../../-lib'
 import { useCourseDeletePage } from './-hooks'
 
@@ -26,7 +27,7 @@ export const Route = createFileRoute(
 })
 
 const CourseDeletePage = () => {
-  const { state, functions, features } = useCourseDeletePage()
+  const { state, queries, functions, features } = useCourseDeletePage()
 
   const t = useTranslate()
 
@@ -49,9 +50,10 @@ const CourseDeletePage = () => {
         </Page.Heading>
       </Page.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && !!state.errorMessage && (
-        <CourseRequestError
-          message={state.errorMessage}
+      {state.isError && (
+        <RequestError
+          error={queries.courses.error}
+          fallback={t('courses.error.load')}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -102,7 +104,7 @@ const CourseDeletePage = () => {
 
       {!!state.course && (
         <AlertDialog.Root open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
-          <AlertDialog.Content size="sm">
+          <AlertDialog.Content>
             <AlertDialog.Header>
               <AlertDialog.Title>{t('action.delete.confirm-title')}</AlertDialog.Title>
               <AlertDialog.Description>

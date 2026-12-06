@@ -2,12 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
 import {
   TeacherForm,
   TeacherGroupRow,
-  TeacherRequestError,
   TeacherResultPanel,
   TeacherUnavailable,
 } from '../../-components'
@@ -36,6 +37,10 @@ const TeacherDeletePage = () => {
 
   const t = useTranslate()
 
+  const errorMessage = isForbiddenError(state.error)
+    ? t('admin.teachers.error.forbidden')
+    : undefined
+
   return (
     <Page.Root>
       <Page.Header>
@@ -56,9 +61,10 @@ const TeacherDeletePage = () => {
       </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.notFound && (
-        <TeacherRequestError
-          status={state.errorStatus}
-          message={t('admin.teachers.profile.error')}
+        <RequestError
+          error={state.error}
+          fallback={t('admin.teachers.profile.error')}
+          message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -122,7 +128,7 @@ const TeacherDeletePage = () => {
 
       {state.isAvailable && (
         <AlertDialog.Root open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
-          <AlertDialog.Content size="sm">
+          <AlertDialog.Content>
             <AlertDialog.Header>
               <AlertDialog.Title>{t('action.delete.confirm-title')}</AlertDialog.Title>
               <AlertDialog.Description>

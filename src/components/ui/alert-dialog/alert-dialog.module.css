@@ -34,10 +34,6 @@
     opacity 150ms ease,
     scale 150ms ease;
 
-  &[data-size='sm'] {
-    max-width: 20rem;
-  }
-
   &[data-starting-style],
   &[data-ending-style] {
     opacity: 0;
@@ -62,9 +58,11 @@
 }
 
 .footer {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--spacing-lg);
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .media {

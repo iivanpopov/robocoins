@@ -91,7 +91,7 @@ const SettingsPage = () => {
             <span aria-hidden="true" className="i-ph:sign-out-bold" />
             {t('settings.logout')}
           </AlertDialog.Trigger>
-          <AlertDialog.Content size="sm">
+          <AlertDialog.Content>
             <AlertDialog.Header>
               <AlertDialog.Title>{t('settings.logout.confirm.title')}</AlertDialog.Title>
               <AlertDialog.Description>

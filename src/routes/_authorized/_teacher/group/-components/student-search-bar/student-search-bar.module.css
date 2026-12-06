@@ -1,6 +1,6 @@
 .row {
   display: flex;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-md);
   align-items: center;
   width: 100%;
 }
@@ -21,8 +21,8 @@
   min-height: var(--control-md);
   padding: 0 0.625rem;
   font-family: inherit;
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--foreground);
   text-align: left;
   cursor: pointer;

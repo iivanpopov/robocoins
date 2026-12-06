@@ -2,22 +2,25 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
-import { CategoryIcon } from '#/routes/-components'
+import { CategoryIcon, RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { getHttpStatus, isForbiddenError } from '#/routes/-lib'
 
-import {
-  GroupEmptyState,
-  GroupForm,
-  GroupRequestError,
-  GroupResultPanel,
-  TeacherPicker,
-} from '../-components'
+import { GroupEmptyState, GroupForm, GroupResultPanel, TeacherPicker } from '../-components'
 import { useCreateGroupPage } from './-hooks'
 
 const CreateGroupPage = () => {
-  const { state, functions, features } = useCreateGroupPage()
+  const { state, queries, mutations, functions, features } = useCreateGroupPage()
 
   const t = useTranslate()
+
+  const coursesErrorMessage = isForbiddenError(queries.courses.error)
+    ? t('admin.groups.error.forbidden')
+    : undefined
+  const createErrorStatus = getHttpStatus(mutations.createGroup.error)
+  let createErrorMessage: string | undefined
+  if (createErrorStatus === 403) createErrorMessage = t('admin.groups.error.forbidden')
+  if (createErrorStatus === 422) createErrorMessage = t('admin.groups.create.error.validation')
 
   const courseItems = state.courseItems.map((item) => ({
     value: item.value,
@@ -87,9 +90,11 @@ const CreateGroupPage = () => {
       )}
 
       {!state.createdGroup && state.isCoursesPending && <Loader grow />}
-      {!state.createdGroup && state.isCoursesError && !!state.coursesErrorKey && (
-        <GroupRequestError
-          message={state.coursesErrorKey}
+      {!state.createdGroup && state.isCoursesError && (
+        <RequestError
+          error={queries.courses.error}
+          fallback={t('admin.groups.detail.error')}
+          message={coursesErrorMessage}
           onRetry={functions.handleRetryCourses}
           isRetrying={state.isCoursesFetching}
         />
@@ -171,7 +176,13 @@ const CreateGroupPage = () => {
               isInvalid={!!features.form.errors.teacherIds}
             />
 
-            {!!state.errorMessage && <GroupRequestError message={state.errorMessage} />}
+            {mutations.createGroup.isError && (
+              <RequestError
+                error={mutations.createGroup.error}
+                fallback={t('admin.groups.create.error')}
+                message={createErrorMessage}
+              />
+            )}
           </GroupForm>
         )}
     </Page.Root>

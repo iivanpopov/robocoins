@@ -2,7 +2,7 @@
 
 - Write new functions, components, hooks, and handlers as `const` arrow functions (`export const` for named exports).
 - Use descriptive names and full entity names in callbacks (e.g. `items.map((item) => ...)`, `boxes.forEach((box) => ...)`); `char`, `i`, and `j` are allowed.
-- Prefer domain names over representation suffixes (e.g. name a calendar date `date` regardless of type or grouping use).
+- Prefer domain names over representation suffixes (e.g. name a calendar date `date` regardless of type or grouping use; omit the `Key` suffix on translation-key helpers, types, fields, and variables like `getRewardError`, `label`, `error`).
 - Name event handlers `handleX`, callback props and callback options `onX`, and booleans (variables, state, fields, predicates, and domain props) with positive `is`/`has`/`can`/`should` prefixes; module-level boolean constants use `SCREAMING_SNAKE_CASE`. UI primitives in `src/components/ui/` may match HTML/Base UI prop names (e.g. `disabled`, `open`, `selected`).
 - Do not destructure objects in parameters, callbacks, local variables, or object-valued hook results; access properties directly (e.g. `query.data`, `mutation.isPending`, `event.target`, `item.id`). Destructure objects only for: (1) used top-level groups of model hooks (`refs`, `state`, `queries`, `mutations`, `functions`, `features`), (2) component props when destructuring at most 5 named props (including before `...props` when forwarding rest attributes), and (3) the first parameter of TanStack Router's `beforeLoad` and `loader` callbacks. Avoid returning tuples from custom functions or hooks (return objects instead); array destructuring is only for external/built-in tuple APIs (e.g. `useState`, `Object.entries`).
 - Write code without comments. Exception: start non-`.tsx` files containing UnoCSS icons with `// @unocss-include`.
@@ -36,7 +36,7 @@ Omit unused sections and separate the rest with blank lines. Move dependencies b
 ## Files and ownership
 
 - Split the codebase into two layers:
-  - `src/*` (outside `src/routes/` and `src/main.tsx`): domain-agnostic code reusable across apps (UI kit, generic hooks/helpers, domain-agnostic adapters like `src/lib/form`). Never import from `#/routes/*` or `#/api/*` here.
+  - `src/*` (outside `src/routes/` and `src/main.tsx`): domain-agnostic code reusable across apps (UI kit, generic hooks/helpers, domain-agnostic wrappers like `src/lib/motion.ts`). Never import from `#/routes/*` or `#/api/*` here.
   - `src/routes/*`: all application and domain logic, including app-specific library setup and env constants in `src/routes/-lib/` and `src/routes/-constants/`.
 - Structure features and complex units as fractal modules. Each module uses only these five slices (directories with an `index.ts` barrel): `components`, `hooks`, `lib`, `constants`, and `schemas`. Any item inside `components/`, `hooks/`, or `lib/` may itself be a nested module with its own `index.ts` and slices. Prefix a slice with `-` only if TanStack Router would otherwise discover it as a route.
 - Name files and directories in `kebab-case`, preserving TanStack Router segments (`$param`, `_layout`, `__root.tsx`).
@@ -72,10 +72,10 @@ Omit unused sections and separate the rest with blank lines. Move dependencies b
 
 ## Forms and mutations
 
-- Use the local `useField` for standalone controlled fields. For forms, use `useAppForm` from `src/lib/form`, infer types from typed `defaultValues`, and pass Valibot schemas to `validators`.
-- Use `form.AppField` with `FormBase`-backed controls and a regular UI `Button` with `type="submit"`. Connect feature-specific pickers to the field’s `value` and `handleChange`.
-- Define `const handleSubmit = …` in the model hook: call `event.preventDefault()`, stop propagation if needed, then call `form.handleSubmit()`. Pass handlers by reference for multi-step clicks and submits.
-- In `onSubmit`, start requests with `mutation.mutate(...)`. Put lifecycle work in TanStack Query callbacks and read pending state from `mutation.isPending`.
+- Use `useField` from `src/hooks/use-field.ts` for a single controlled field and `useForm` from `src/hooks/use-form.ts` for multi-field forms. Both validate with a Valibot schema passed as `schema`.
+- Define `const handleSubmit = …` in the model hook and pass it by reference for multi-step clicks and submits. `useForm` provides the submit handler via `form.handleSubmit(onValid)`; for `useField`, the handler calls `event.preventDefault()` and then `field.handleSubmit()`.
+- Wire controls to the field API — `form.values`/`form.setValue`/`form.errors` or `field.value`/`field.handleChange`/`field.error`, including feature-specific pickers — wrap fields in `Field.Root`/`Field.Label`/`Field.Error` from `src/components/ui/field`, and submit with a regular UI `Button` with `type="submit"` inside `<form noValidate>`.
+- In the submit handler, start requests with `mutation.mutate(...)`. Put lifecycle work in TanStack Query callbacks and read pending state from `mutation.isPending`.
 
 ## Verification
 

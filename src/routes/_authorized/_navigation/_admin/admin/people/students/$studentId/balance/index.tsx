@@ -8,11 +8,11 @@ import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/a
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { BalanceChangeType } from '#/api/types'
-import { AlertDialog, Button, ChipGroup, IconButton, Loader } from '#/components/ui'
+import { AlertDialog, Button, ChipGroup, IconButton, Loader, Progress } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
-import { ApiErrorNotice } from '../../../../-components'
 import { CancelTransactionDialog, TransactionRow } from './-components'
 import { BalanceMutationKind } from './-constants'
 import { useStudentBalancePage } from './-hooks'
@@ -166,13 +166,12 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
         </header>
 
         {state.summaryIsPending && !state.summaryIsError && <Loader grow />}
-        {state.summaryIsError && !!state.summaryErrorKind && (
-          <ApiErrorNotice
-            kind={state.summaryErrorKind}
+        {state.summaryIsError && (
+          <RequestError
+            error={state.summaryError}
             fallback={t('admin.balance.summary.error')}
             onRetry={functions.handleRetrySummary}
             isRetrying={state.summaryIsRetrying}
-            onLogin={functions.handleLogin}
           />
         )}
 
@@ -196,20 +195,11 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
                     {state.rewardProgress.current_goal.name}
                   </span>
                   {state.rewardProgressPercent !== null && (
-                    <div
-                      className={styles.progress}
-                      role="progressbar"
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-valuenow={state.rewardProgressPercent}
+                    <Progress
+                      max={100}
+                      value={state.rewardProgressPercent}
                       aria-label={t('admin.balance.summary.reward')}
-                    >
-                      <div
-                        className={styles.progressFill}
-                        data-active={state.rewardProgressPercent > 0 || undefined}
-                        style={{ width: `${state.rewardProgressPercent}%` }}
-                      />
-                    </div>
+                    />
                   )}
                   <span className={styles.caption}>
                     {t('admin.balance.summary.reward-progress', {
@@ -276,13 +266,12 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
         </ChipGroup.Root>
 
         {queries.reasons.isPending && <Loader grow />}
-        {queries.reasons.isError && !!state.reasonsErrorKind && (
-          <ApiErrorNotice
-            kind={state.reasonsErrorKind}
+        {queries.reasons.isError && (
+          <RequestError
+            error={queries.reasons.error}
             fallback={t('reasons.error.load')}
             onRetry={functions.handleRetryReasons}
             isRetrying={queries.reasons.isFetching}
-            onLogin={functions.handleLogin}
           />
         )}
 
@@ -325,11 +314,10 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
           </>
         )}
 
-        {!!state.changeErrorKind && !state.unknownResult && (
-          <ApiErrorNotice
-            kind={state.changeErrorKind}
+        {mutations.changeBalance.isError && !state.unknownResult && (
+          <RequestError
+            error={mutations.changeBalance.error}
             fallback={t('admin.balance.operation.error')}
-            onLogin={functions.handleLogin}
           />
         )}
       </article>
@@ -345,13 +333,12 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
             <Loader grow />
           </div>
         )}
-        {queries.history.isError && !!state.historyErrorKind && (
-          <ApiErrorNotice
-            kind={state.historyErrorKind}
+        {queries.history.isError && (
+          <RequestError
+            error={queries.history.error}
             fallback={t('admin.balance.history.error')}
             onRetry={functions.handleRetryHistory}
             isRetrying={queries.history.isFetching}
-            onLogin={functions.handleLogin}
           />
         )}
         {queries.history.isSuccess && !state.transactions.length && (
@@ -399,7 +386,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
         isOpen={!!state.pendingCancelTransaction}
         transaction={state.pendingCancelTransaction}
         isPending={state.isCancelling}
-        errorKind={state.cancelErrorKind}
+        error={mutations.cancelTransaction.error}
         onOpenChange={functions.handleCancelDialogOpenChange}
         onConfirm={functions.handleConfirmCancel}
       />
@@ -408,7 +395,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
         open={!!state.pendingDeductionReasons}
         onOpenChange={functions.handleDeductionDialogOpenChange}
       >
-        <AlertDialog.Content size="sm">
+        <AlertDialog.Content>
           <AlertDialog.Header>
             <AlertDialog.Title>{t('balance.deduct.confirm-title')}</AlertDialog.Title>
             {!!state.pendingDeductionReasons && (

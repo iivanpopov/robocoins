@@ -1,5 +1,4 @@
 import type { BalanceChangeReasonsKey, BalanceChangeTypeKey } from '#/api/types'
-import type { ApiErrorKind } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
 import type { OperationBatchKind } from '../-constants'
 
@@ -18,7 +17,7 @@ export interface StudentOperationResult {
   status: StudentOperationStatus
   balance: number | null
   transactionAmount: number | null
-  errorKind: ApiErrorKind | null
+  isSessionError: boolean
   errorMessage: string | null
   isRetryable: boolean
   historyCheck: HistoryCheckStatus

@@ -53,7 +53,7 @@ const StudentHistoryPage = () => {
         }
       />
       <AlertDialog.Root open={!!state.transaction} onOpenChange={functions.handleCancelOpenChange}>
-        <AlertDialog.Content size="sm">
+        <AlertDialog.Content>
           <AlertDialog.Header>
             <AlertDialog.Title>{t('balance.cancel.action')}</AlertDialog.Title>
             {!!state.transaction && (

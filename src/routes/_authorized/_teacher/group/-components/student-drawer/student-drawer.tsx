@@ -33,7 +33,7 @@ export const StudentDrawer = (props: StudentDrawerProps) => {
     >
       <Drawer.Content>
         {!!props.student && (
-          <div className={styles.layout}>
+          <>
             <Drawer.Header>
               <Drawer.Title className={styles.titleRow}>
                 <button
@@ -90,7 +90,7 @@ export const StudentDrawer = (props: StudentDrawerProps) => {
                 onViewAll={studentDrawer.handleViewHistory}
               />
             </BalanceChange>
-          </div>
+          </>
         )}
       </Drawer.Content>
     </Drawer.Root>

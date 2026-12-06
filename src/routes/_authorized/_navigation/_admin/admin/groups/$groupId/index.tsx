@@ -1,15 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import { IconButton, Loader } from '#/components/ui'
+import { IconButton, Loader, SectionHeader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
-import {
-  GroupEmptyState,
-  GroupRequestError,
-  GroupStudentRow,
-  GroupTeacherRow,
-} from '../-components'
+import { GroupEmptyState, GroupStudentRow, GroupTeacherRow } from '../-components'
 import { parseGroupIdParams } from '../-lib'
 import { useGroupDetailsPage } from './-hooks'
 
@@ -21,6 +18,7 @@ const GroupDetailsPage = () => {
   const t = useTranslate()
 
   const groupName = state.group?.name ?? t('groups.label')
+  const errorMessage = isForbiddenError(state.error) ? t('admin.groups.error.forbidden') : undefined
 
   return (
     <Page.Root>
@@ -44,9 +42,11 @@ const GroupDetailsPage = () => {
         </Page.Heading>
       </Page.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && !!state.errorMessage && (
-        <GroupRequestError
-          message={state.errorMessage}
+      {state.isError && (
+        <RequestError
+          error={state.error}
+          fallback={t('admin.groups.detail.error')}
+          message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -66,17 +66,19 @@ const GroupDetailsPage = () => {
       {!!state.group && (
         <>
           <section className={styles.section}>
-            <div className={styles.sectionHeader}>
-              <h2 className={styles.sectionTitle}>{t('admin.groups.teachers.title')}</h2>
-              <Link
-                to="/admin/groups/$groupId/teachers"
-                params={{ groupId: state.groupId }}
-                className={styles.manageLink}
-              >
-                <span>{t('admin.groups.teachers.entry')}</span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
-              </Link>
-            </div>
+            <SectionHeader.Root>
+              <SectionHeader.Title>{t('admin.groups.teachers.title')}</SectionHeader.Title>
+              <SectionHeader.Action>
+                <Link
+                  to="/admin/groups/$groupId/teachers"
+                  params={{ groupId: state.groupId }}
+                  className={styles.manageLink}
+                >
+                  <span>{t('admin.groups.teachers.entry')}</span>
+                  <span aria-hidden="true" className="i-ph:caret-right-bold" />
+                </Link>
+              </SectionHeader.Action>
+            </SectionHeader.Root>
             {!state.teachers.length && (
               <p className={styles.empty}>{t('admin.groups.detail.teachers-empty')}</p>
             )}
@@ -94,17 +96,19 @@ const GroupDetailsPage = () => {
           </section>
 
           <section className={styles.section}>
-            <div className={styles.sectionHeader}>
-              <h2 className={styles.sectionTitle}>{t('admin.groups.detail.students')}</h2>
-              <Link
-                to="/admin/groups/$groupId/students"
-                params={{ groupId: state.groupId }}
-                className={styles.manageLink}
-              >
-                <span>{t('admin.groups.detail.students-manage')}</span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
-              </Link>
-            </div>
+            <SectionHeader.Root>
+              <SectionHeader.Title>{t('admin.groups.detail.students')}</SectionHeader.Title>
+              <SectionHeader.Action>
+                <Link
+                  to="/admin/groups/$groupId/students"
+                  params={{ groupId: state.groupId }}
+                  className={styles.manageLink}
+                >
+                  <span>{t('admin.groups.detail.students-manage')}</span>
+                  <span aria-hidden="true" className="i-ph:caret-right-bold" />
+                </Link>
+              </SectionHeader.Action>
+            </SectionHeader.Root>
             {!state.students.length && !state.studentsCount && (
               <p className={styles.empty}>{t('admin.groups.detail.students-empty')}</p>
             )}

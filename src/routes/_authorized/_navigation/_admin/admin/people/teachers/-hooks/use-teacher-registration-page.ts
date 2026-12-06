@@ -9,7 +9,6 @@ import { useRegisterTeacherTeacherRegisterPost } from '#/api/hooks/useRegisterTe
 import { toast } from '#/components/ui'
 import { useField } from '#/hooks/use-field'
 
-import { getRequestErrorStatus } from '../-lib'
 import { TeacherRegistrationSchema } from '../-schemas'
 
 export const useTeacherRegistrationPage = () => {
@@ -83,7 +82,6 @@ export const useTeacherRegistrationPage = () => {
     state: {
       result: registerMutation.data ?? null,
       isCopied,
-      errorStatus: getRequestErrorStatus(registerMutation.error),
     },
     mutations: { register: registerMutation },
     functions: {

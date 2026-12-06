@@ -41,7 +41,7 @@ export const StepGroup = () => {
         {state.course?.groups?.map((group) => {
           const schedule = parseGroupSchedule(group.name)
           return (
-            <LearningCard.Root key={group.id} size="lg" selection="check">
+            <LearningCard.Root key={group.id} size="lg">
               <LearningCard.Row
                 render={
                   <button

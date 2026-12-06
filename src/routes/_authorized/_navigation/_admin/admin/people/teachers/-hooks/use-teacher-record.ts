@@ -1,7 +1,6 @@
 import { useGetTeacherProfileTeacherTeacherIdGet } from '#/api/hooks/useGetTeacherProfileTeacherTeacherIdGet'
 import { useGetUserByIdUsersUserIdGet } from '#/api/hooks/useGetUserByIdUsersUserIdGet'
-
-import { getRequestErrorStatus } from '../-lib'
+import { isNotFoundError } from '#/routes/-lib'
 
 export const useTeacherRecord = (teacherId: number) => {
   const accountQuery = useGetUserByIdUsersUserIdGet(
@@ -26,14 +25,13 @@ export const useTeacherRecord = (teacherId: number) => {
     if (profileQuery.isError && !profileQuery.isFetching) void profileQuery.refetch()
   }
 
-  const accountErrorStatus = getRequestErrorStatus(accountQuery.error)
-  const profileErrorStatus = getRequestErrorStatus(profileQuery.error)
+  const error = accountQuery.error ?? profileQuery.error ?? null
   const profile = profileQuery.data ?? null
   const isMapped =
     !!profile && profile.user_id === teacherId && (!profile.role || profile.role === 'teacher')
   const isPending = accountQuery.isPending || (canLoadProfile && profileQuery.isPending)
   const isError = accountQuery.isError || profileQuery.isError
-  const notFound = accountErrorStatus === 404 || profileErrorStatus === 404
+  const notFound = isNotFoundError(accountQuery.error) || isNotFoundError(profileQuery.error)
   const notTeacher = accountQuery.isSuccess && accountQuery.data.role !== 'teacher'
   const isMismatch = profileQuery.isSuccess && !isMapped
 
@@ -48,7 +46,7 @@ export const useTeacherRecord = (teacherId: number) => {
       isError,
       isFetching: accountQuery.isFetching || profileQuery.isFetching,
       isAvailable: isMapped && !isPending && !isError,
-      errorStatus: accountErrorStatus ?? profileErrorStatus,
+      error,
       notFound,
       notTeacher,
       isMismatch,

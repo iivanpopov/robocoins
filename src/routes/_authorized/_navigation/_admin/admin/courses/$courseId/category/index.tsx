@@ -3,15 +3,10 @@ import { createFileRoute, Link, useParams, useSearch } from '@tanstack/react-rou
 import * as v from 'valibot'
 
 import { Button, Field, IconButton, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
-import {
-  CourseCategoryChips,
-  CourseEmptyState,
-  CourseForm,
-  CourseRequestError,
-  ResultPanel,
-} from '../../-components'
+import { CourseCategoryChips, CourseEmptyState, CourseForm, ResultPanel } from '../../-components'
 import { parseCourseIdParams } from '../../-lib'
 import { useCourseCategoryPage } from './-hooks'
 
@@ -38,7 +33,7 @@ export const Route = createFileRoute(
 })
 
 const CourseCategoryPage = () => {
-  const { state, functions, features } = useCourseCategoryPage()
+  const { state, queries, functions, features } = useCourseCategoryPage()
 
   const t = useTranslate()
 
@@ -85,9 +80,10 @@ const CourseCategoryPage = () => {
         </Page.Heading>
       </Page.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && !!state.errorMessage && (
-        <CourseRequestError
-          message={state.errorMessage}
+      {state.isError && (
+        <RequestError
+          error={queries.courses.error}
+          fallback={t('courses.error.load')}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />

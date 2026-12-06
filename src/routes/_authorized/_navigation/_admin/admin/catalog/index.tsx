@@ -2,19 +2,23 @@ import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { Button, ChipGroup, Field, InputGroup, Loader } from '#/components/ui'
-import { InlineError, ThemedChip } from '#/routes/-components'
+import { RequestError, ThemedChip } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
 import { RewardRow } from './-components'
 import { ALL_FILTER, REWARD_FILTER_CATEGORY_OPTIONS, REWARD_TYPE_OPTIONS } from './-constants'
 import { useCatalogPage } from './-hooks'
+import { getRewardError } from './-lib'
 
 import styles from './index.module.css'
 
 const CatalogPage = () => {
-  const { state, functions } = useCatalogPage()
+  const { state, queries, functions } = useCatalogPage()
 
   const t = useTranslate()
+
+  const error = getRewardError(queries.rewards.error)
+  const errorMessage = error ? t(error) : undefined
 
   return (
     <Page.Root className={styles.page}>
@@ -110,9 +114,13 @@ const CatalogPage = () => {
       {state.isPending && <Loader grow />}
 
       {state.isError && (
-        <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t(state.errorMessage ?? 'admin.catalog.error.load')}
-        </InlineError>
+        <RequestError
+          error={queries.rewards.error}
+          fallback={t('admin.catalog.error.load')}
+          message={errorMessage}
+          onRetry={functions.handleRetry}
+          isRetrying={state.isFetching}
+        />
       )}
 
       {!state.isPending && !state.isError && !state.rewards.length && (

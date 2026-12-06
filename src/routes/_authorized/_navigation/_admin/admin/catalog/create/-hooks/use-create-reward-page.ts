@@ -6,12 +6,7 @@ import { getAllRewardsRewardsGetQueryKey } from '#/api/hooks/useGetAllRewardsRew
 
 import { useRewardImagePicker } from '../../-hooks'
 import type { RewardDraft } from '../../-lib'
-import {
-  createEmptyRewardDraft,
-  getRewardDraftErrors,
-  getRewardRequestError,
-  toCreateRewardRequest,
-} from '../../-lib'
+import { createEmptyRewardDraft, getRewardDraftErrors, toCreateRewardRequest } from '../../-lib'
 
 export const useCreateRewardPage = () => {
   const queryClient = useQueryClient()
@@ -68,9 +63,6 @@ export const useCreateRewardPage = () => {
 
   const errors = isSubmitted ? getRewardDraftErrors(draft) : {}
   const createdReward = createMutation.data?.reward ?? null
-  const errorMessage = createMutation.isError
-    ? getRewardRequestError(createMutation.error, 'admin.catalog.create.error')
-    : null
 
   return {
     state: {
@@ -78,7 +70,6 @@ export const useCreateRewardPage = () => {
       errors,
       isSubmitted,
       createdReward,
-      errorMessage,
     },
     mutations: {
       create: createMutation,

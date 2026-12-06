@@ -2,8 +2,9 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { Button, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
 import { TeacherRow, TeacherSearch } from './-components'
 import { useTeachersPage } from './-hooks'
@@ -11,9 +12,13 @@ import { useTeachersPage } from './-hooks'
 import styles from './index.module.css'
 
 const TeachersPage = () => {
-  const { state, functions } = useTeachersPage()
+  const { state, queries, functions } = useTeachersPage()
 
   const t = useTranslate()
+
+  const errorMessage = isForbiddenError(queries.users.error)
+    ? t('admin.teachers.error.forbidden')
+    : undefined
 
   return (
     <Page.Root>
@@ -36,11 +41,13 @@ const TeachersPage = () => {
 
       {state.isPending && <Loader grow />}
       {state.isError && (
-        <InlineError onRetry={functions.handleRetry} isRetrying={state.isRetrying}>
-          {state.errorStatus === 401 && t('error.session')}
-          {state.errorStatus === 403 && t('admin.teachers.error.forbidden')}
-          {state.errorStatus !== 401 && state.errorStatus !== 403 && t('admin.teachers.error')}
-        </InlineError>
+        <RequestError
+          error={queries.users.error}
+          fallback={t('admin.teachers.error')}
+          message={errorMessage}
+          onRetry={functions.handleRetry}
+          isRetrying={state.isRetrying}
+        />
       )}
       {state.isReady && !state.teachers.length && (
         <div className={styles.empty}>

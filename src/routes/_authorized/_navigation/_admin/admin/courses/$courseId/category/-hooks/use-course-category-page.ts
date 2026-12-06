@@ -6,8 +6,6 @@ import type { CourseCategoryKey } from '#/api/types'
 import { useField } from '#/hooks/use-field'
 
 import { useCourseRecord } from '../../-hooks/use-course-record'
-import type { CourseError } from '../../../-lib'
-import { getCourseError } from '../../../-lib'
 import { ChangeCourseCategoryStateSchema } from '../../../-schemas'
 
 export const useCourseCategoryPage = () => {
@@ -52,11 +50,6 @@ export const useCourseCategoryPage = () => {
 
   const isUnchanged = !!courseData.course && categoryField.value === courseData.course.category
 
-  let errorMessage: CourseError | null = null
-  if (courseData.coursesQuery.isError) {
-    errorMessage = getCourseError(courseData.coursesQuery.error, 'courses.error.load')
-  }
-
   const isPending = courseData.coursesQuery.isPending
   const isError = courseData.coursesQuery.isError
   const isFetching = courseData.coursesQuery.isFetching
@@ -68,7 +61,6 @@ export const useCourseCategoryPage = () => {
       course: courseData.course,
       selectedCategory,
       isUnchanged,
-      errorMessage,
       isPending,
       isError,
       isFetching,

@@ -3,10 +3,11 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
 import { Button, IconButton, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
 import { RewardActionNotice, RewardFields, RewardImagePicker } from '../../-components'
+import { getRewardError } from '../../-lib'
 import { RewardParamsSchema } from '../../-schemas'
 import { useRewardEditPage } from './-hooks'
 
@@ -32,9 +33,12 @@ export const Route = createFileRoute(
 })
 
 const RewardEditContent = () => {
-  const { state, functions, features } = useRewardEditPage()
+  const { state, queries, functions, features } = useRewardEditPage()
 
   const t = useTranslate()
+
+  const error = getRewardError(queries.reward.error)
+  const errorMessage = error ? t(error) : undefined
 
   return (
     <Page.Root className={styles.page}>
@@ -55,9 +59,13 @@ const RewardEditContent = () => {
       {state.isPending && <Loader grow />}
 
       {state.isError && (
-        <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t(state.errorMessage ?? 'admin.catalog.error.load')}
-        </InlineError>
+        <RequestError
+          error={queries.reward.error}
+          fallback={t('admin.catalog.error.load')}
+          message={errorMessage}
+          onRetry={functions.handleRetry}
+          isRetrying={state.isFetching}
+        />
       )}
 
       {!!state.reward && (

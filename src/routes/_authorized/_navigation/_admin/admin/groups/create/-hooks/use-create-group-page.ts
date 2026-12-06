@@ -7,8 +7,7 @@ import type { GroupCreateRequest, GroupResponse } from '#/api/types'
 import { useForm } from '#/hooks'
 
 import { useTeacherOptions } from '../../-hooks'
-import type { GroupError } from '../../-lib'
-import { getGroupError, invalidateGroupCaches } from '../../-lib'
+import { invalidateGroupCaches } from '../../-lib'
 import { CreateGroupStateSchema } from '../../-schemas'
 
 export const useCreateGroupPage = () => {
@@ -75,20 +74,6 @@ export const useCreateGroupPage = () => {
   }))
   const createdCourse = courses.find((course) => course.id === createdGroup?.course_id) ?? null
 
-  let coursesErrorKey: GroupError | null = null
-  if (coursesQuery.isError) {
-    coursesErrorKey = getGroupError(coursesQuery.error, 'admin.groups.detail.error')
-  }
-
-  let errorMessage: GroupError | null = null
-  if (createGroupMutation.isError) {
-    if (createGroupMutation.error.status === 422) {
-      errorMessage = 'admin.groups.create.error.validation'
-    } else {
-      errorMessage = getGroupError(createGroupMutation.error, 'admin.groups.create.error')
-    }
-  }
-
   return {
     state: {
       createdGroup,
@@ -97,8 +82,6 @@ export const useCreateGroupPage = () => {
       courseItems,
       teacherOptions: teacherOptions.options,
       hasCourses: !!courses.length,
-      coursesErrorKey,
-      errorMessage,
       isCoursesPending: coursesQuery.isPending,
       isCoursesError: coursesQuery.isError,
       isCoursesFetching: coursesQuery.isFetching,

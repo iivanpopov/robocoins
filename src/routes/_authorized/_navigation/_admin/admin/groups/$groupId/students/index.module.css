@@ -54,17 +54,10 @@
   color: var(--muted-foreground);
 }
 
-.error {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-xs) var(--spacing-sm);
-  align-items: center;
-}
-
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-md);
 }
 
 .empty {

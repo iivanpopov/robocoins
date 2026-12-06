@@ -2,15 +2,16 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, InputGroup, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
-import { CourseCategoryChips, CourseEmptyState, CourseRequestError, CourseRow } from './-components'
+import { CourseCategoryChips, CourseEmptyState, CourseRow } from './-components'
 import { useCoursesPage } from './-hooks'
 
 import styles from './index.module.css'
 
 const CoursesPage = () => {
-  const { state, functions } = useCoursesPage()
+  const { state, queries, functions } = useCoursesPage()
 
   const t = useTranslate()
 
@@ -48,9 +49,10 @@ const CoursesPage = () => {
       </div>
 
       {state.isPending && <Loader grow />}
-      {state.isError && !!state.errorMessage && (
-        <CourseRequestError
-          message={state.errorMessage}
+      {state.isError && (
+        <RequestError
+          error={queries.courses.error}
+          fallback={t('courses.error.load')}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />

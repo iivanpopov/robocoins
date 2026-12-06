@@ -2,19 +2,24 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
 
 import { useDeleteAchievementPage } from '../../-hooks'
-import { parseAchievementIdParams } from '../../-lib'
+import { getAchievementError, parseAchievementIdParams } from '../../-lib'
 
 import styles from './index.module.css'
 
 const DeleteAchievementPage = () => {
-  const { state, mutations, functions } = useDeleteAchievementPage()
+  const { state, queries, mutations, functions } = useDeleteAchievementPage()
 
   const t = useTranslate()
+
+  const loadError = getAchievementError(queries.achievements.error)
+  const loadErrorMessage = loadError ? t(loadError) : undefined
+  const deleteError = getAchievementError(mutations.delete.error)
+  const deleteErrorMessage = deleteError ? t(deleteError) : undefined
 
   return (
     <Page.Root className={styles.page}>
@@ -34,9 +39,13 @@ const DeleteAchievementPage = () => {
       {state.isPending && <Loader grow />}
 
       {state.isError && (
-        <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t(state.errorMessage ?? 'admin.achievements.error.load')}
-        </InlineError>
+        <RequestError
+          error={queries.achievements.error}
+          fallback={t('admin.achievements.error.load')}
+          message={loadErrorMessage}
+          onRetry={functions.handleRetry}
+          isRetrying={state.isFetching}
+        />
       )}
 
       {state.isNotFound && (
@@ -59,12 +68,13 @@ const DeleteAchievementPage = () => {
           </div>
 
           {mutations.delete.isError && (
-            <InlineError
+            <RequestError
+              error={mutations.delete.error}
+              fallback={t('admin.achievements.delete.error')}
+              message={deleteErrorMessage}
               onRetry={functions.handleConfirmDelete}
               isRetrying={mutations.delete.isPending}
-            >
-              {t(state.deleteErrorKey ?? 'admin.achievements.delete.error')}
-            </InlineError>
+            />
           )}
 
           <Button
@@ -99,7 +109,7 @@ const DeleteAchievementPage = () => {
 
       {!!state.achievement && (
         <AlertDialog.Root open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
-          <AlertDialog.Content size="sm">
+          <AlertDialog.Content>
             <AlertDialog.Header>
               <AlertDialog.Title>{t('admin.achievements.delete.confirm.title')}</AlertDialog.Title>
               <AlertDialog.Description>

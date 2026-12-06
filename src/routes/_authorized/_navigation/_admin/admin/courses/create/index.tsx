@@ -2,18 +2,25 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, IconButton } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { getHttpStatus } from '#/routes/-lib'
 
-import { CourseForm, CourseRequestError, ResultPanel } from '../-components'
+import { CourseForm, ResultPanel } from '../-components'
 import { CourseCreateFields } from './-components'
 import { useCreateCoursePage } from './-hooks'
 
 import styles from './index.module.css'
 
 const CreateCoursePage = () => {
-  const { state, functions, features } = useCreateCoursePage()
+  const { state, mutations, functions, features } = useCreateCoursePage()
 
   const t = useTranslate()
+
+  const errorMessage =
+    getHttpStatus(mutations.createCourse.error) === 422
+      ? t('admin.courses.create.error.validation')
+      : undefined
 
   return (
     <Page.Root>
@@ -67,7 +74,13 @@ const CreateCoursePage = () => {
         >
           <CourseCreateFields form={features.form} isSubmitting={state.isSubmitting} />
 
-          {!!state.errorMessage && <CourseRequestError message={state.errorMessage} />}
+          {mutations.createCourse.isError && (
+            <RequestError
+              error={mutations.createCourse.error}
+              fallback={t('admin.courses.create.error')}
+              message={errorMessage}
+            />
+          )}
         </CourseForm>
       )}
     </Page.Root>

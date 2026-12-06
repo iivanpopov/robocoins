@@ -51,7 +51,7 @@ export const StepCourse = () => {
             <Typography variant="caption">{t('step.selection.empty')}</Typography>
           )}
           {state.courses.map((course) => (
-            <LearningCard.Root key={course.id} size="lg" selection="check">
+            <LearningCard.Root key={course.id} size="lg">
               <LearningCard.Row
                 render={
                   <button

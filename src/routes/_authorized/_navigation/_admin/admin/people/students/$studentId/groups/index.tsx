@@ -1,13 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { AlertDialog, Button, IconButton, Loader, Select } from '#/components/ui'
-import { LearningCard } from '#/routes/-components'
+import { AlertDialog, Button, IconButton, Loader, SectionHeader, Select } from '#/components/ui'
+import { LearningCard, RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 
 import { parseStudentIdParams } from '../-lib'
-import { ApiErrorNotice, MembershipResultPanel } from '../../../../-components'
+import { MembershipResultPanel } from '../../../../-components'
 import { useStudentGroupsPage } from './-hooks'
 
 import styles from './index.module.css'
@@ -77,12 +77,11 @@ const StudentGroupsPage = () => {
       </Page.Header>
       {state.isPending && <Loader grow />}
       {state.isError && (
-        <ApiErrorNotice
-          kind={state.errorKind}
+        <RequestError
+          error={state.error}
           fallback={t('admin.students.groups.error')}
           onRetry={functions.handleRetry}
           isRetrying={state.isRetrying}
-          onLogin={functions.handleLogin}
         />
       )}
 
@@ -118,10 +117,14 @@ const StudentGroupsPage = () => {
           )}
 
           <section className={styles.section}>
-            <header className={styles.sectionHeader}>
-              <h2 className={styles.sectionTitle}>{t('groups.add.action')}</h2>
-              <p className={styles.note}>{t('admin.students.groups.add.description')}</p>
-            </header>
+            <SectionHeader.Root>
+              <SectionHeader.Heading>
+                <SectionHeader.Title>{t('groups.add.action')}</SectionHeader.Title>
+                <SectionHeader.Description>
+                  {t('admin.students.groups.add.description')}
+                </SectionHeader.Description>
+              </SectionHeader.Heading>
+            </SectionHeader.Root>
 
             {!!state.targetGroups.length && (
               <div className={styles.controls}>
@@ -158,10 +161,16 @@ const StudentGroupsPage = () => {
           </section>
 
           <section className={styles.section}>
-            <header className={styles.sectionHeader}>
-              <h2 className={styles.sectionTitle}>{t('admin.students.groups.transfer.title')}</h2>
-              <p className={styles.note}>{t('admin.students.groups.transfer.description')}</p>
-            </header>
+            <SectionHeader.Root>
+              <SectionHeader.Heading>
+                <SectionHeader.Title>
+                  {t('admin.students.groups.transfer.title')}
+                </SectionHeader.Title>
+                <SectionHeader.Description>
+                  {t('admin.students.groups.transfer.description')}
+                </SectionHeader.Description>
+              </SectionHeader.Heading>
+            </SectionHeader.Root>
 
             {!state.memberships.length && (
               <p className={styles.empty}>{t('students.groups.empty')}</p>
@@ -220,12 +229,16 @@ const StudentGroupsPage = () => {
           </section>
 
           <section className={styles.section}>
-            <header className={styles.sectionHeader}>
-              <h2 className={styles.sectionTitle}>
-                {t('admin.students.groups.memberships.title')}
-              </h2>
-              <p className={styles.note}>{t('admin.students.groups.memberships.description')}</p>
-            </header>
+            <SectionHeader.Root>
+              <SectionHeader.Heading>
+                <SectionHeader.Title>
+                  {t('admin.students.groups.memberships.title')}
+                </SectionHeader.Title>
+                <SectionHeader.Description>
+                  {t('admin.students.groups.memberships.description')}
+                </SectionHeader.Description>
+              </SectionHeader.Heading>
+            </SectionHeader.Root>
 
             {!state.memberships.length && (
               <p className={styles.empty}>{t('students.groups.empty')}</p>
@@ -262,7 +275,7 @@ const StudentGroupsPage = () => {
             open={state.isRemoveDialogOpen}
             onOpenChange={functions.handleRemoveDialogOpenChange}
           >
-            <AlertDialog.Content size="sm">
+            <AlertDialog.Content>
               <AlertDialog.Header>
                 <AlertDialog.Title>
                   {t('admin.students.groups.remove.dialog-title')}
@@ -293,7 +306,7 @@ const StudentGroupsPage = () => {
             open={state.isTransferDialogOpen}
             onOpenChange={functions.handleTransferDialogOpenChange}
           >
-            <AlertDialog.Content size="sm">
+            <AlertDialog.Content>
               <AlertDialog.Header>
                 <AlertDialog.Title>
                   {t('admin.students.groups.transfer.dialog-title')}

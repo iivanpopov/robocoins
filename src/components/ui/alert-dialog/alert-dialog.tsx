@@ -25,19 +25,11 @@ const Overlay = (props: AlertDialogPrimitive.Backdrop.Props) => {
   )
 }
 
-const Content = ({
-  size = 'default',
-  className,
-  ...popupProps
-}: AlertDialogPrimitive.Popup.Props & { size?: 'default' | 'sm' }) => {
+const Content = ({ className, ...popupProps }: AlertDialogPrimitive.Popup.Props) => {
   return (
     <Portal>
       <Overlay />
-      <AlertDialogPrimitive.Popup
-        {...popupProps}
-        data-size={size}
-        className={cn(styles.content, className)}
-      />
+      <AlertDialogPrimitive.Popup {...popupProps} className={cn(styles.content, className)} />
     </Portal>
   )
 }

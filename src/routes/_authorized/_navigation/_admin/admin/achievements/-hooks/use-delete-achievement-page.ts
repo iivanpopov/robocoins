@@ -9,8 +9,6 @@ import {
 } from '#/api/hooks/useGetAchievementsAchievementsGet'
 import type { AchievementResponse } from '#/api/types'
 
-import { getAchievementRequestError } from '../-lib'
-
 export const useDeleteAchievementPage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/',
@@ -62,12 +60,6 @@ export const useDeleteAchievementPage = () => {
 
   const achievement =
     achievementsQuery.data?.find((candidate) => candidate.id === params.achievementId) ?? null
-  const errorMessage = achievementsQuery.isError
-    ? getAchievementRequestError(achievementsQuery.error, 'admin.achievements.error.load')
-    : null
-  const deleteErrorKey = deleteMutation.isError
-    ? getAchievementRequestError(deleteMutation.error, 'admin.achievements.delete.error')
-    : null
 
   return {
     state: {
@@ -79,8 +71,6 @@ export const useDeleteAchievementPage = () => {
       isError: achievementsQuery.isError,
       isFetching: achievementsQuery.isFetching,
       isNotFound: achievementsQuery.isSuccess && !achievement && !deleteMutation.isSuccess,
-      errorMessage,
-      deleteErrorKey,
     },
     queries: { achievements: achievementsQuery },
     mutations: { delete: deleteMutation },

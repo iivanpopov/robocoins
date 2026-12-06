@@ -4,6 +4,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
 import {
@@ -11,14 +12,13 @@ import {
   EXPLANATION_MAX_LENGTH,
   TARIFF_INPUT_MAX_LENGTH,
 } from '../-constants'
-import { ApiErrorNotice } from '../../-components'
 import { LocalDraftNotice } from './-components'
 import { useLocalSettingsPage } from './-hooks'
 
 import styles from './index.module.css'
 
 const LocalSettingsPage = () => {
-  const { state, functions, features } = useLocalSettingsPage()
+  const { state, queries, functions, features } = useLocalSettingsPage()
 
   const t = useTranslate()
 
@@ -47,13 +47,12 @@ const LocalSettingsPage = () => {
         </header>
 
         {state.studentsIsPending && <Loader grow />}
-        {state.studentsIsError && !!state.studentsErrorKind && (
-          <ApiErrorNotice
-            kind={state.studentsErrorKind}
+        {state.studentsIsError && (
+          <RequestError
+            error={queries.students.error}
             fallback={t('students.error.load')}
             onRetry={functions.handleRetryStudents}
             isRetrying={state.studentsIsFetching}
-            onLogin={functions.handleLogin}
           />
         )}
 
@@ -189,13 +188,12 @@ const LocalSettingsPage = () => {
         </header>
 
         {state.reasonsIsPending && <Loader grow />}
-        {state.reasonsIsError && !!state.reasonsErrorKind && (
-          <ApiErrorNotice
-            kind={state.reasonsErrorKind}
+        {state.reasonsIsError && (
+          <RequestError
+            error={queries.reasons.error}
             fallback={t('reasons.error.load')}
             onRetry={functions.handleRetryReasons}
             isRetrying={state.reasonsIsFetching}
-            onLogin={functions.handleLogin}
           />
         )}
 

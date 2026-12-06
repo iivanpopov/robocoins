@@ -6,7 +6,6 @@ import * as v from 'valibot'
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useField } from '#/hooks/use-field'
 
-import { getRequestErrorStatus } from '../../-lib'
 import { DeleteStudentStateSchema } from '../../-schemas'
 
 export const useStudentDeletePage = () => {
@@ -91,7 +90,6 @@ export const useStudentDeletePage = () => {
       isPending: studentQuery.isPending,
       isError: studentQuery.isError,
       isFetching: studentQuery.isFetching,
-      errorStatus: getRequestErrorStatus(studentQuery.error),
     },
     queries: { student: studentQuery },
     functions: {

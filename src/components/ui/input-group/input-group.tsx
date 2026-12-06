@@ -58,7 +58,7 @@ export interface InputGroupButtonProps extends ComponentProps<'button'> {
 }
 
 const InputGroupButton = ({
-  size = 'xs',
+  size = 'md',
   type = 'button',
   className,
   ...props

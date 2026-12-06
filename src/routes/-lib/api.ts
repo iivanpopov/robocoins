@@ -26,7 +26,7 @@ export const getRequestId = (error: unknown) => {
 
 export const initApi = () => {
   client.setConfig({
-    baseURL: import.meta.env.VITE_API_URL,
+    baseURL: import.meta.env.DEV ? '/api' : import.meta.env.VITE_API_URL,
     credentials: 'include',
     transport: async (request) => {
       const timeoutSignal = AbortSignal.timeout(REQUEST_TIMEOUT_MS)

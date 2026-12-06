@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { useGetShopRewardShopRewardIdGet } from '#/api/hooks/useGetShopRewardShopRewardIdGet'
 
 import type { RewardActionNotice } from '../../-lib'
-import { getRewardRequestError } from '../../-lib'
 
 export const useRewardDetailPage = () => {
   const navigate = useNavigate()
@@ -83,10 +82,6 @@ export const useRewardDetailPage = () => {
     })
   }
 
-  const errorMessage = rewardQuery.isError
-    ? getRewardRequestError(rewardQuery.error, 'admin.catalog.error.load')
-    : null
-
   return {
     state: {
       rewardId: params.rewardId,
@@ -94,7 +89,6 @@ export const useRewardDetailPage = () => {
       isPending: rewardQuery.isPending,
       isError: rewardQuery.isError,
       isFetching: rewardQuery.isFetching,
-      errorMessage,
       isHideOpen,
       isShowOpen,
       isDeleteOpen,

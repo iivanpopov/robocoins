@@ -3,9 +3,9 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
-import { ApiErrorNotice } from '../../-components'
 import { GROUP_FILTER_ALL } from '../../-constants'
 import { StudentRow } from './-components'
 import { useStudentsPage } from './-hooks'
@@ -134,12 +134,11 @@ const StudentsPage = () => {
 
       {state.isPending && <Loader grow />}
       {state.isError && (
-        <ApiErrorNotice
-          kind={state.errorKind}
+        <RequestError
+          error={state.error}
           fallback={t('students.error.load')}
           onRetry={functions.handleRetry}
           isRetrying={state.isRetrying}
-          onLogin={functions.handleLogin}
         />
       )}
       {!state.isPending && !state.isError && !state.allCount && (

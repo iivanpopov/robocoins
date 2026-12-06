@@ -1,7 +1,6 @@
 export * from './teacher-form'
 export * from './teacher-group-row'
 export * from './teacher-registration-result'
-export * from './teacher-request-error'
 export * from './teacher-result-panel'
 export * from './teacher-row'
 export * from './teacher-search'

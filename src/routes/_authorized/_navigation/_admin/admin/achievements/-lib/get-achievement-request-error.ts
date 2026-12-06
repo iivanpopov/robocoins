@@ -1,16 +1,9 @@
-import { ResponseError } from '#/api/.kubb/client'
+import { getHttpStatus } from '#/routes/-lib'
 
-import type { AchievementErrorKey } from '../-lib'
-
-export const getAchievementRequestError = (
-  error: unknown,
-  fallbackKey: AchievementErrorKey = 'admin.achievements.error.request',
-): AchievementErrorKey => {
-  if (!ResponseError.is(error)) return fallbackKey
-  if (error.status === 401) return 'error.session'
-  if (error.status === 403) return 'admin.achievements.error.forbidden'
-  if (error.status === 404) return 'admin.achievements.error.not-found'
-  if (error.status === 422) return 'admin.achievements.error.validation'
-
-  return fallbackKey
+export const getAchievementError = (error: unknown) => {
+  const status = getHttpStatus(error)
+  if (status === 403) return 'admin.achievements.error.forbidden' as const
+  if (status === 404) return 'admin.achievements.error.not-found' as const
+  if (status === 422) return 'admin.achievements.error.validation' as const
+  return null
 }

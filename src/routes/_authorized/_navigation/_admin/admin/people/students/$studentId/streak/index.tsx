@@ -6,11 +6,11 @@ import { getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions } f
 import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { getHttpStatus, isNotFoundError } from '#/routes/-lib'
 
-import { ApiErrorNotice } from '../../../../-components'
 import { useStudentStreakPage } from './-hooks'
-import { isMissingStreakResponse } from './-lib'
 import { StudentIdParamsSchema } from './-schemas'
 
 import styles from './index.module.css'
@@ -41,7 +41,7 @@ export const Route = createFileRoute(
           retry: false,
         })
         .catch((error: unknown) => {
-          if (!isMissingStreakResponse(error)) throw error
+          if (!isNotFoundError(error)) throw error
         }),
       props.context.queryClient.query({
         ...getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions({
@@ -58,6 +58,12 @@ const StudentStreakPage = () => {
   const { state, mutations, functions, features } = useStudentStreakPage()
 
   const t = useTranslate()
+
+  const actionErrorStatus = getHttpStatus(state.actionError)
+  let actionErrorMessage: string | undefined
+  if (actionErrorStatus === 403) actionErrorMessage = t('admin.streak.error.forbidden')
+  if (actionErrorStatus === 404) actionErrorMessage = t('admin.streak.error.not-found')
+  if (actionErrorStatus === 422) actionErrorMessage = t('admin.streak.error.validation')
 
   return (
     <Page.Root className={styles.page}>
@@ -197,11 +203,11 @@ const StudentStreakPage = () => {
               </p>
             )}
 
-            {!!state.actionErrorKey && (
-              <ApiErrorNotice
-                kind={state.actionErrorKind}
-                fallback={t(state.actionErrorKey)}
-                onLogin={functions.handleLogin}
+            {!!state.actionError && (
+              <RequestError
+                error={state.actionError}
+                fallback={t('admin.streak.error.action')}
+                message={actionErrorMessage}
               />
             )}
 
@@ -245,7 +251,7 @@ const StudentStreakPage = () => {
       )}
 
       <AlertDialog.Root open={state.isEndOpen} onOpenChange={functions.handleEndOpenChange}>
-        <AlertDialog.Content size="sm">
+        <AlertDialog.Content>
           <AlertDialog.Header>
             <AlertDialog.Title>{t('admin.streak.end.confirm.title')}</AlertDialog.Title>
             <AlertDialog.Description>

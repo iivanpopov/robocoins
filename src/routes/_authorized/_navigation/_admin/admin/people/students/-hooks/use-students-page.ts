@@ -6,7 +6,7 @@ import { type CourseCategoryKey } from '#/api/types'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import type { StudentRowData } from '../-components'
-import { combineCourseGroups, getApiErrorKind, getStudentCourseNames } from '../-lib'
+import { combineCourseGroups, getStudentCourseNames } from '../-lib'
 import { GROUP_FILTER_ALL } from '../../../-constants'
 
 export const useStudentsPage = () => {
@@ -62,10 +62,6 @@ export const useStudentsPage = () => {
   const handleRetry = () => {
     if (studentsQuery.isError && !studentsQuery.isFetching) void studentsQuery.refetch()
     if (coursesQuery.isError && !coursesQuery.isFetching) void coursesQuery.refetch()
-  }
-
-  const handleLogin = () => {
-    window.location.assign('/login')
   }
 
   const groups = combineCourseGroups(coursesQuery.data)
@@ -142,7 +138,7 @@ export const useStudentsPage = () => {
       groupsForSelect,
       students,
       allCount: allStudents.length,
-      errorKind: getApiErrorKind(error),
+      error,
       isPending: studentsQuery.isPending || coursesQuery.isPending,
       isError: studentsQuery.isError || coursesQuery.isError,
       isRetrying: studentsQuery.isFetching || coursesQuery.isFetching,
@@ -156,7 +152,6 @@ export const useStudentsPage = () => {
       handleCourseSelect,
       handleGroupSelect,
       handleRetry,
-      handleLogin,
     },
   }
 }

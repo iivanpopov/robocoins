@@ -2,8 +2,6 @@ import { useParams } from '@tanstack/react-router'
 
 import { useGetGroupsByCourseIdGroupCourseCourseIdGet } from '#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet'
 
-import type { CourseError } from '../../-lib'
-import { getCourseError } from '../../-lib'
 import { useCourseRecord } from './use-course-record'
 
 export const useCourseDetailsPage = () => {
@@ -32,16 +30,6 @@ export const useCourseDetailsPage = () => {
   const groups = groupsQuery.data ?? courseData.course?.groups ?? []
   const groupsCount = groupsQuery.data?.length ?? courseData.course?.groups_count ?? groups.length
 
-  let coursesErrorKey: CourseError | null = null
-  if (courseData.coursesQuery.isError) {
-    coursesErrorKey = getCourseError(courseData.coursesQuery.error, 'courses.error.load')
-  }
-
-  let groupsErrorKey: CourseError | null = null
-  if (groupsQuery.isError) {
-    groupsErrorKey = getCourseError(groupsQuery.error, 'admin.courses.error.groups')
-  }
-
   const isCoursesPending = courseData.coursesQuery.isPending
   const isCoursesError = courseData.coursesQuery.isError
   const isNotFound = courseData.coursesQuery.isSuccess && !courseData.course
@@ -56,8 +44,6 @@ export const useCourseDetailsPage = () => {
       course: courseData.course,
       groups,
       groupsCount,
-      coursesErrorKey,
-      groupsErrorKey,
       isCoursesPending,
       isCoursesError,
       isCoursesFetching,

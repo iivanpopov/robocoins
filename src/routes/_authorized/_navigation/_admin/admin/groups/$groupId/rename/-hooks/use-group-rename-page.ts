@@ -3,10 +3,9 @@ import type { SyntheticEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'
 
 import { useField } from '#/hooks/use-field'
+import { isNotFoundError } from '#/routes/-lib'
 
 import { useGroupRecord } from '../../-hooks'
-import type { GroupError } from '../../../-lib'
-import { getGroupError, getGroupErrorStatus } from '../../../-lib'
 import { RenameGroupStateSchema } from '../../../-schemas'
 
 export const useGroupRenamePage = () => {
@@ -50,12 +49,8 @@ export const useGroupRenamePage = () => {
 
   const name = nameField.value
   const isUnchanged = !!groupData.group && name.trim() === groupData.group.name
-  const isNotFound = getGroupErrorStatus(groupData.groupQuery.error) === 404
-
-  let errorMessage: GroupError | null = null
-  if (!isNotFound && groupData.groupQuery.isError) {
-    errorMessage = getGroupError(groupData.groupQuery.error, 'admin.groups.detail.error')
-  }
+  const isNotFound = isNotFoundError(groupData.groupQuery.error)
+  const error = !isNotFound && groupData.groupQuery.isError ? groupData.groupQuery.error : null
 
   return {
     state: {
@@ -63,10 +58,10 @@ export const useGroupRenamePage = () => {
       group: groupData.group,
       renamedName,
       isUnchanged,
-      errorMessage,
+      error,
       isNotFound,
       isPending: groupData.groupQuery.isPending,
-      isError: !!errorMessage,
+      isError: !!error,
       isFetching: groupData.groupQuery.isFetching,
     },
     queries: { group: groupData.groupQuery },

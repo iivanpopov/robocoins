@@ -2,9 +2,11 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { IconButton, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
-import { TeacherGroupRow, TeacherRequestError, TeacherUnavailable } from '../-components'
+import { TeacherGroupRow, TeacherUnavailable } from '../-components'
 import { useTeacherProfilePage } from '../-hooks'
 import { parseTeacherIdParams } from '../-lib'
 
@@ -14,6 +16,10 @@ const TeacherProfilePage = () => {
   const { state, functions } = useTeacherProfilePage()
 
   const t = useTranslate()
+
+  const errorMessage = isForbiddenError(state.error)
+    ? t('admin.teachers.error.forbidden')
+    : undefined
 
   return (
     <Page.Root>
@@ -32,9 +38,10 @@ const TeacherProfilePage = () => {
       </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.notFound && (
-        <TeacherRequestError
-          status={state.errorStatus}
-          message={t('admin.teachers.profile.error')}
+        <RequestError
+          error={state.error}
+          fallback={t('admin.teachers.profile.error')}
+          message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
