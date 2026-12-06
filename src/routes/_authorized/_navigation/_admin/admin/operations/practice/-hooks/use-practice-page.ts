@@ -300,11 +300,15 @@ export const usePracticePage = () => {
     !awardResult &&
     !unknownResult
 
+  const courses = coursesQuery.data ?? []
+  const selectedCourse = courses.find((course) => String(course.id) === courseFilter) ?? null
+
   return {
     state: {
       query,
       courseFilter,
-      courses: coursesQuery.data ?? [],
+      courses,
+      selectedCourse,
       groups: filteredGroups,
       totalGroupCount: allGroups.length,
       selectedGroupId,

@@ -27,7 +27,8 @@ export const AdminLearningNav = () => {
   if (isCategories) currentIndex = 2
 
   return (
-    <nav className={styles.nav} aria-label={t('navbar.learning')}>
+    <nav className={styles.nav} data-section="learning" aria-label={t('navbar.learning')}>
+      <span className={styles.backdrop} aria-hidden="true" />
       {LEARNING_TABS.map((tab, index) => (
         <Link
           key={tab.to}
@@ -36,7 +37,8 @@ export const AdminLearningNav = () => {
           data-active={index === currentIndex}
           viewTransition={getTabViewTransition(currentIndex, index)}
         >
-          {t(tab.label)}
+          {index === currentIndex && <span className={styles.indicator} aria-hidden="true" />}
+          <span className={styles.label}>{t(tab.label)}</span>
         </Link>
       ))}
     </nav>

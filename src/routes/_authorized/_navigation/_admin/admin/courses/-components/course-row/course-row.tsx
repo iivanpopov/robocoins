@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 
 import type { CourseResponse } from '#/api/types'
 import { LearningCard } from '#/routes/-components'
+import { formatGroupSchedule } from '#/routes/-lib'
 
 export interface CourseRowProps {
   course: CourseResponse
@@ -13,7 +14,9 @@ export const CourseRow = ({ course, className }: CourseRowProps) => {
   const t = useTranslate()
 
   const groupsCount = course.groups_count ?? course.groups?.length ?? 0
-  const groupNames = (course.groups ?? []).map((group) => group.name).join(', ')
+  const groupNames = (course.groups ?? [])
+    .map((group) => formatGroupSchedule(group.name, t))
+    .join(' · ')
 
   return (
     <LearningCard.Root className={className}>

@@ -85,23 +85,26 @@ const PracticeContent = () => {
                 />
               </InputGroup.Root>
               <Combobox.Root
-                value={state.courseFilter}
-                onValueChange={(value) => functions.handleCourseFilterChange(value ?? '')}
+                items={state.courses}
+                value={state.selectedCourse}
+                onValueChange={(course) =>
+                  functions.handleCourseFilterChange(course ? String(course.id) : GROUP_FILTER_ALL)
+                }
+                itemToStringLabel={(course) => course.name}
+                isItemEqualToValue={(course, value) => course.id === value.id}
               >
                 <Combobox.Input
                   placeholder={t('filters.all-courses')}
                   aria-label={t('filters.course')}
+                  showClear={!!state.selectedCourse}
                 />
                 <Combobox.Content>
                   <Combobox.List>
-                    <Combobox.Item value={GROUP_FILTER_ALL}>
-                      {t('filters.all-courses')}
-                    </Combobox.Item>
-                    {state.courses.map((course) => (
-                      <Combobox.Item key={course.id} value={String(course.id)}>
+                    {(course: (typeof state.courses)[number]) => (
+                      <Combobox.Item key={course.id} value={course}>
                         {course.name}
                       </Combobox.Item>
-                    ))}
+                    )}
                   </Combobox.List>
                 </Combobox.Content>
               </Combobox.Root>

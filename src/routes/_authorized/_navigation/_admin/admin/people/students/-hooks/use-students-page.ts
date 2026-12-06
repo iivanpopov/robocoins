@@ -125,13 +125,19 @@ export const useStudentsPage = () => {
   )
   const error = studentsQuery.error ?? coursesQuery.error ?? null
 
+  const selectedCategoryOption = selectedCategory === GROUP_FILTER_ALL ? null : selectedCategory
+  const selectedGroup = groupsForSelect.find((group) => group.id === selectedGroupId) ?? null
+
   return {
     state: {
       search,
       isFiltersOpen,
       selectedCategory,
+      selectedCategoryOption,
       selectedCourseId,
+      selectedCourse,
       selectedGroupId,
+      selectedGroup,
       categories: [...new Set((coursesQuery.data ?? []).map((course) => course.category))],
       courses,
       groupsForCourse,

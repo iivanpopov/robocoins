@@ -1,13 +1,9 @@
-.meta {
+.coins {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-sm);
-  margin: var(--spacing-xs) 0 0;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--muted-foreground);
-}
-
-.threshold {
+  flex: 0 0 auto;
+  gap: var(--spacing-xs);
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 700;
   color: var(--foreground);
 }

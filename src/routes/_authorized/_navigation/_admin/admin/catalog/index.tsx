@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
-import { Button, ChipGroup, Field, InputGroup, Loader } from '#/components/ui'
+import { Button, ChipGroup, InputGroup, Loader } from '#/components/ui'
 import { RequestError, ThemedChip } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
@@ -35,32 +35,30 @@ const CatalogPage = () => {
       </Page.Header>
 
       <div className={styles.filters}>
-        <Field>
-          <Field.Label htmlFor="catalog-search">{t('admin.catalog.search.label')}</Field.Label>
-          <InputGroup.Root>
-            <InputGroup.Addon align="inline-start">
-              <span className="i-ph:magnifying-glass-bold" aria-hidden="true" />
+        <InputGroup.Root>
+          <InputGroup.Addon align="inline-start">
+            <span className="i-ph:magnifying-glass-bold" aria-hidden="true" />
+          </InputGroup.Addon>
+          <InputGroup.Input
+            id="catalog-search"
+            type="search"
+            autoComplete="off"
+            value={state.searchQuery}
+            placeholder={t('admin.catalog.search.placeholder')}
+            aria-label={t('admin.catalog.search.placeholder')}
+            onChange={(event) => functions.handleSearchChange(event.target.value)}
+          />
+          {!!state.searchQuery && (
+            <InputGroup.Addon align="inline-end">
+              <InputGroup.Button
+                onClick={functions.handleClearSearch}
+                title={t('action.clear-search.title')}
+              >
+                <span className="i-ph:x-bold" aria-hidden="true" />
+              </InputGroup.Button>
             </InputGroup.Addon>
-            <InputGroup.Input
-              id="catalog-search"
-              type="search"
-              autoComplete="off"
-              value={state.searchQuery}
-              placeholder={t('admin.catalog.search.placeholder')}
-              onChange={(event) => functions.handleSearchChange(event.target.value)}
-            />
-            {!!state.searchQuery && (
-              <InputGroup.Addon align="inline-end">
-                <InputGroup.Button
-                  onClick={functions.handleClearSearch}
-                  title={t('action.clear-search.title')}
-                >
-                  <span className="i-ph:x-bold" aria-hidden="true" />
-                </InputGroup.Button>
-              </InputGroup.Addon>
-            )}
-          </InputGroup.Root>
-        </Field>
+          )}
+        </InputGroup.Root>
 
         <div className={styles.filterGroup}>
           <span className={styles.filterLabel}>{t('admin.catalog.type.label')}</span>

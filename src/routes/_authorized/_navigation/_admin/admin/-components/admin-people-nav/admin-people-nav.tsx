@@ -20,7 +20,8 @@ export const AdminPeopleNav = () => {
   if (isTeachers) currentIndex = 1
 
   return (
-    <nav className={styles.nav} aria-label={t('people.title')}>
+    <nav className={styles.nav} data-section="people" aria-label={t('people.title')}>
+      <span className={styles.backdrop} aria-hidden="true" />
       {PEOPLE_TABS.map((tab, index) => (
         <Link
           key={tab.to}
@@ -29,7 +30,8 @@ export const AdminPeopleNav = () => {
           data-active={index === currentIndex}
           viewTransition={getTabViewTransition(currentIndex, index)}
         >
-          {t(tab.label)}
+          {index === currentIndex && <span className={styles.indicator} aria-hidden="true" />}
+          <span className={styles.label}>{t(tab.label)}</span>
         </Link>
       ))}
     </nav>

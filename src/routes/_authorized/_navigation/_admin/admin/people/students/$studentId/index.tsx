@@ -7,6 +7,7 @@ import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGe
 import { IconButton, Loader, SectionHeader } from '#/components/ui'
 import { LearningCard, RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { formatGroupSchedule } from '#/routes/-lib'
 
 import { useStudentProfilePage } from './-hooks'
 
@@ -143,7 +144,9 @@ const StudentProfilePage = () => {
                       <LearningCard.Icon category={group.category} />
                       <LearningCard.Content>
                         <LearningCard.Title>{group.courseName}</LearningCard.Title>
-                        <LearningCard.Description>{group.name}</LearningCard.Description>
+                        <LearningCard.Description>
+                          {formatGroupSchedule(group.name, t)}
+                        </LearningCard.Description>
                       </LearningCard.Content>
                     </LearningCard.Row>
                   </LearningCard.Root>

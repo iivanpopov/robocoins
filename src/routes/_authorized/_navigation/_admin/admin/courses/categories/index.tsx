@@ -2,6 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Loader } from '#/components/ui'
+import { cn } from '#/lib/cn'
 import { LearningCard, RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
@@ -53,21 +54,17 @@ const CourseCategoriesPage = () => {
                     <ul className={styles.courses}>
                       {summary.courses.map((course) => (
                         <li key={course.id} className={styles.course}>
-                          <LearningCard.Root>
-                            <LearningCard.Row
-                              render={
-                                <Link
-                                  to="/admin/courses/$courseId"
-                                  params={{ courseId: course.id }}
-                                />
-                              }
-                            >
-                              <LearningCard.Content>
-                                <LearningCard.Title>{course.name}</LearningCard.Title>
-                              </LearningCard.Content>
-                              <LearningCard.Indicator kind="navigate" />
-                            </LearningCard.Row>
-                          </LearningCard.Root>
+                          <Link
+                            to="/admin/courses/$courseId"
+                            params={{ courseId: course.id }}
+                            className={styles.courseLink}
+                          >
+                            <span className={styles.courseName}>{course.name}</span>
+                            <span
+                              aria-hidden="true"
+                              className={cn('i-ph:caret-right-bold', styles.courseIndicator)}
+                            />
+                          </Link>
                         </li>
                       ))}
                     </ul>

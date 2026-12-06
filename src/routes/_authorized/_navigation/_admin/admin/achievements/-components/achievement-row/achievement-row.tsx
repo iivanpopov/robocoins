@@ -2,11 +2,8 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import type { AchievementResponse } from '#/api/types'
-import { Button, Card } from '#/components/ui'
-import {
-  AchievementArtwork,
-  getAchievementArtworkTier,
-} from '#/routes/_authorized/-components/achievements'
+import { Card, IconButton } from '#/components/ui'
+import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
 
 import styles from './achievement-row.module.css'
 
@@ -16,39 +13,41 @@ export interface AchievementRowProps {
 
 export const AchievementRow = ({ achievement }: AchievementRowProps) => {
   const t = useTranslate()
-  const tier = getAchievementArtworkTier(achievement.required_coins)
 
   return (
     <Card.Root render={<article />}>
-      <Card.Row align="start">
+      <Card.Row>
         <Card.Media>
           <AchievementArtwork requiredCoins={achievement.required_coins} size="md" />
         </Card.Media>
         <Card.Content>
           <Card.Title render={<h2 />}>{achievement.name}</Card.Title>
-          <Card.Description>{achievement.description}</Card.Description>
-          <p className={styles.meta}>
-            <span>{t(`admin.achievements.form.type.${achievement.type}`)}</span>
-            {achievement.required_coins !== null && <span>{t(tier.label)}</span>}
-            {achievement.required_coins !== null && (
-              <span className={styles.threshold}>
-                {t('achievements.required', { count: achievement.required_coins })}
-              </span>
-            )}
-          </p>
+          {!!achievement.description && (
+            <Card.Description>{achievement.description}</Card.Description>
+          )}
         </Card.Content>
-        <Button
-          variant="ghost"
-          nativeButton={false}
-          render={
-            <Link
-              to="/admin/achievements/$achievementId/delete"
-              params={{ achievementId: achievement.id }}
-            />
-          }
-        >
-          {t('admin.achievements.list.delete')}
-        </Button>
+        <Card.Meta>
+          {achievement.required_coins !== null && (
+            <span className={styles.coins}>
+              {t('coins.amount', { count: achievement.required_coins })}
+              <span className="i-ph:coin-bold" aria-hidden="true" />
+            </span>
+          )}
+          <IconButton
+            variant="ghost"
+            nativeButton={false}
+            aria-label={t('admin.achievements.list.delete')}
+            title={t('admin.achievements.list.delete')}
+            render={
+              <Link
+                to="/admin/achievements/$achievementId/delete"
+                params={{ achievementId: achievement.id }}
+              />
+            }
+          >
+            <span className="i-ph:trash-bold" aria-hidden="true" />
+          </IconButton>
+        </Card.Meta>
       </Card.Row>
     </Card.Root>
   )

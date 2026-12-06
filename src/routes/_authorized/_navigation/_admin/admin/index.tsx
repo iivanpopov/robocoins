@@ -62,63 +62,77 @@ const AdminGroupsPage = () => {
         {state.isFiltersOpen && (
           <div className={styles.filters}>
             <Combobox.Root
-              value={state.courseFilter}
-              onValueChange={(value) => functions.handleCourseFilterChange(value ?? '')}
+              items={state.courses}
+              value={state.selectedCourse}
+              onValueChange={(course) =>
+                functions.handleCourseFilterChange(course ? String(course.id) : GROUP_FILTER_ALL)
+              }
+              itemToStringLabel={(course) => course.name}
+              isItemEqualToValue={(course, value) => course.id === value.id}
             >
               <Combobox.Input
                 placeholder={t('filters.all-courses')}
                 aria-label={t('filters.course')}
+                showClear={!!state.selectedCourse}
               />
               <Combobox.Content>
                 <Combobox.List>
-                  <Combobox.Item value={GROUP_FILTER_ALL}>{t('filters.all-courses')}</Combobox.Item>
-                  {state.courses.map((course) => (
-                    <Combobox.Item key={course.id} value={String(course.id)}>
+                  {(course: (typeof state.courses)[number]) => (
+                    <Combobox.Item key={course.id} value={course}>
                       {course.name}
                     </Combobox.Item>
-                  ))}
+                  )}
                 </Combobox.List>
               </Combobox.Content>
             </Combobox.Root>
             <Combobox.Root
-              value={state.categoryFilter}
-              onValueChange={(value) => functions.handleCategoryFilterChange(value ?? '')}
+              items={Object.values(CourseCategory)}
+              value={state.selectedCategory}
+              onValueChange={(category) =>
+                functions.handleCategoryFilterChange(category ?? GROUP_FILTER_ALL)
+              }
+              itemToStringLabel={(category) => t('course.category', { category })}
             >
               <Combobox.Input
                 placeholder={t('filters.all-categories')}
                 aria-label={t('filters.category')}
+                showClear={!!state.selectedCategory}
               />
               <Combobox.Content>
                 <Combobox.List>
-                  <Combobox.Item value={GROUP_FILTER_ALL}>
-                    {t('filters.all-categories')}
-                  </Combobox.Item>
-                  {Object.values(CourseCategory).map((category) => (
+                  {(category: (typeof CourseCategory)[keyof typeof CourseCategory]) => (
                     <Combobox.Item key={category} value={category}>
                       {t('course.category', { category })}
                     </Combobox.Item>
-                  ))}
+                  )}
                 </Combobox.List>
               </Combobox.Content>
             </Combobox.Root>
             <Combobox.Root
-              value={state.teacherFilter}
-              onValueChange={(value) => functions.handleTeacherFilterChange(value ?? '')}
+              items={state.teacherOptions}
+              value={state.selectedTeacher}
+              onValueChange={(teacher) =>
+                functions.handleTeacherFilterChange(
+                  teacher ? String(teacher.userId) : GROUP_FILTER_ALL,
+                )
+              }
+              itemToStringLabel={(teacher) =>
+                teacher.name ?? t('admin.groups.teacher-unknown', { id: teacher.userId })
+              }
+              isItemEqualToValue={(teacher, value) => teacher.userId === value.userId}
             >
               <Combobox.Input
                 placeholder={t('filters.all-teachers')}
                 aria-label={t('filters.teacher')}
+                showClear={!!state.selectedTeacher}
               />
               <Combobox.Content>
                 <Combobox.List>
-                  <Combobox.Item value={GROUP_FILTER_ALL}>
-                    {t('filters.all-teachers')}
-                  </Combobox.Item>
-                  {state.teacherOptions.map((teacher) => (
-                    <Combobox.Item key={teacher.userId} value={String(teacher.userId)}>
+                  {(teacher: (typeof state.teacherOptions)[number]) => (
+                    <Combobox.Item key={teacher.userId} value={teacher}>
                       {teacher.name ?? t('admin.groups.teacher-unknown', { id: teacher.userId })}
                     </Combobox.Item>
-                  ))}
+                  )}
                 </Combobox.List>
               </Combobox.Content>
             </Combobox.Root>

@@ -4,7 +4,7 @@ import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 import { Button, Field, IconButton, Loader, Select } from '#/components/ui'
 import { CategoryIcon, RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import { formatGroupSchedule, isForbiddenError } from '#/routes/-lib'
 
 import { GroupEmptyState, GroupForm, GroupResultPanel } from '../../-components'
 import { parseGroupIdParams } from '../../-lib'
@@ -56,7 +56,9 @@ const GroupCoursePage = () => {
           <Page.Description>
             {!state.group && t('admin.groups.change-course.description-empty')}
             {!!state.group &&
-              t('admin.groups.change-course.description', { group: state.group.name })}
+              t('admin.groups.change-course.description', {
+                group: formatGroupSchedule(state.group.name, t),
+              })}
           </Page.Description>
         </Page.Heading>
       </Page.Header>

@@ -4,7 +4,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { IconButton, Loader, SectionHeader } from '#/components/ui'
 import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import { formatGroupSchedule, isForbiddenError } from '#/routes/-lib'
 
 import { GroupEmptyState, GroupStudentRow, GroupTeacherRow } from '../-components'
 import { parseGroupIdParams } from '../-lib'
@@ -17,7 +17,7 @@ const GroupDetailsPage = () => {
 
   const t = useTranslate()
 
-  const groupName = state.group?.name ?? t('groups.label')
+  const groupName = state.group ? formatGroupSchedule(state.group.name, t) : t('groups.label')
   const errorMessage = isForbiddenError(state.error) ? t('admin.groups.error.forbidden') : undefined
 
   return (

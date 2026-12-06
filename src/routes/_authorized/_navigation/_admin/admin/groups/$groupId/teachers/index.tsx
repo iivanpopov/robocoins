@@ -4,7 +4,7 @@ import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 import { Button, IconButton, Loader } from '#/components/ui'
 import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { getHttpStatus, isForbiddenError } from '#/routes/-lib'
+import { formatGroupSchedule, getHttpStatus, isForbiddenError } from '#/routes/-lib'
 
 import {
   GroupEmptyState,
@@ -63,7 +63,10 @@ const GroupTeachersPage = () => {
           <Page.Title>{t('admin.groups.teachers.title')}</Page.Title>
           <Page.Description>
             {!state.group && t('admin.groups.teachers.description-empty')}
-            {!!state.group && t('admin.groups.teachers.description', { group: state.group.name })}
+            {!!state.group &&
+              t('admin.groups.teachers.description', {
+                group: formatGroupSchedule(state.group.name, t),
+              })}
           </Page.Description>
         </Page.Heading>
       </Page.Header>
@@ -125,12 +128,12 @@ const GroupTeachersPage = () => {
           tone="success"
           title={t('admin.groups.teachers.success-title')}
           description={t('admin.groups.teachers.success-description', {
-            group: state.group.name,
+            group: formatGroupSchedule(state.group.name, t),
           })}
           details={[
             {
               label: t('groups.label'),
-              value: state.group.name,
+              value: formatGroupSchedule(state.group.name, t),
             },
             {
               label: t('admin.groups.teachers.result-new'),
