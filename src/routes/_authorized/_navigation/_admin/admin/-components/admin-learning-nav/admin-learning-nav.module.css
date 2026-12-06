@@ -46,26 +46,26 @@
   z-index: 1;
 }
 
-.nav[data-section='learning'] {
+:root:active-view-transition-type(admin-learning-nav) .nav[data-section='learning'] {
   view-transition-name: admin-learning-nav;
 }
 
-.nav[data-section='learning'] .backdrop {
+:root:active-view-transition-type(admin-learning-nav) .nav[data-section='learning'] .backdrop {
   view-transition-name: admin-learning-nav-bg;
 }
 
-.nav[data-section='learning'] .indicator {
+:root:active-view-transition-type(admin-learning-nav) .nav[data-section='learning'] .indicator {
   view-transition-name: admin-learning-nav-indicator;
 }
 
-.nav[data-section='people'] {
+:root:active-view-transition-type(admin-people-nav) .nav[data-section='people'] {
   view-transition-name: admin-people-nav;
 }
 
-.nav[data-section='people'] .backdrop {
+:root:active-view-transition-type(admin-people-nav) .nav[data-section='people'] .backdrop {
   view-transition-name: admin-people-nav-bg;
 }
 
-.nav[data-section='people'] .indicator {
+:root:active-view-transition-type(admin-people-nav) .nav[data-section='people'] .indicator {
   view-transition-name: admin-people-nav-indicator;
 }

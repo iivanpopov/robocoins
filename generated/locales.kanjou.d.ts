@@ -241,6 +241,9 @@ declare module '@kanjou/react' {
       'step.group.description': { course: DefaultMessageValue }
       'step.group.title': {}
       'step.name.description': {}
+      'step.name.meme.action': {}
+      'step.name.meme.description': {}
+      'step.name.meme.title': {}
       'step.name.report.action': {}
       'step.name.report.cooldown': { seconds: { __fn: 'number' } }
       'step.name.report.sending': {}

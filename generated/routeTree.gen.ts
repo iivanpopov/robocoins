@@ -17,6 +17,7 @@ import { Route as AuthorizedTeacherRouteImport } from './../src/routes/_authoriz
 import { Route as AuthorizedDailyMissionRouteRouteImport } from './../src/routes/_authorized/daily-mission/route'
 import { Route as AuthorizedProfileRouteRouteImport } from './../src/routes/_authorized/profile/route'
 import { Route as AuthLoginIndexRouteImport } from './../src/routes/_auth/login/index'
+import { Route as AuthRealNameIndexRouteImport } from './../src/routes/_auth/real-name/index'
 import { Route as AuthRegisterIndexRouteImport } from './../src/routes/_auth/register/index'
 import { Route as AuthReportIndexRouteImport } from './../src/routes/_auth/report/index'
 import { Route as AuthorizedNavigationAdminRouteImport } from './../src/routes/_authorized/_navigation/_admin'
@@ -120,6 +121,11 @@ const AuthorizedProfileRouteRoute = AuthorizedProfileRouteRouteImport.update({
 const AuthLoginIndexRoute = AuthLoginIndexRouteImport.update({
   id: '/login/',
   path: '/login/',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const AuthRealNameIndexRoute = AuthRealNameIndexRouteImport.update({
+  id: '/real-name/',
+  path: '/real-name/',
   getParentRoute: () => AuthRouteRoute,
 } as any)
 const AuthRegisterIndexRoute = AuthRegisterIndexRouteImport.update({
@@ -547,6 +553,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthorizedProfileRouteRouteWithChildren
   '/settings': typeof AuthorizedNavigationSettingsRouteRouteWithChildren
   '/login/': typeof AuthLoginIndexRoute
+  '/real-name/': typeof AuthRealNameIndexRoute
   '/register/': typeof AuthRegisterIndexRoute
   '/report/': typeof AuthReportIndexRoute
   '/daily-mission/': typeof AuthorizedDailyMissionIndexRoute
@@ -613,6 +620,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AuthorizedNavigationStudentIndexRoute
   '/login': typeof AuthLoginIndexRoute
+  '/real-name': typeof AuthRealNameIndexRoute
   '/register': typeof AuthRegisterIndexRoute
   '/report': typeof AuthReportIndexRoute
   '/daily-mission': typeof AuthorizedDailyMissionIndexRoute
@@ -688,6 +696,7 @@ export interface FileRoutesById {
   '/_authorized/_navigation/_student': typeof AuthorizedNavigationStudentRouteWithChildren
   '/_authorized/_navigation/_teacher': typeof AuthorizedNavigationTeacherRouteWithChildren
   '/_auth/login/': typeof AuthLoginIndexRoute
+  '/_auth/real-name/': typeof AuthRealNameIndexRoute
   '/_auth/register/': typeof AuthRegisterIndexRoute
   '/_auth/report/': typeof AuthReportIndexRoute
   '/_authorized/daily-mission/': typeof AuthorizedDailyMissionIndexRoute
@@ -761,6 +770,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/settings'
     | '/login/'
+    | '/real-name/'
     | '/register/'
     | '/report/'
     | '/daily-mission/'
@@ -827,6 +837,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/login'
+    | '/real-name'
     | '/register'
     | '/report'
     | '/daily-mission'
@@ -901,6 +912,7 @@ export interface FileRouteTypes {
     | '/_authorized/_navigation/_student'
     | '/_authorized/_navigation/_teacher'
     | '/_auth/login/'
+    | '/_auth/real-name/'
     | '/_auth/register/'
     | '/_auth/report/'
     | '/_authorized/daily-mission/'
@@ -1028,6 +1040,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login/'
       preLoaderRoute: typeof AuthLoginIndexRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/_auth/real-name/': {
+      id: '/_auth/real-name/'
+      path: '/real-name'
+      fullPath: '/real-name/'
+      preLoaderRoute: typeof AuthRealNameIndexRouteImport
       parentRoute: typeof AuthRouteRoute
     }
     '/_auth/register/': {
@@ -1516,12 +1535,14 @@ const AuthRegisterRouteRouteWithChildren =
 interface AuthRouteRouteChildren {
   AuthRegisterRouteRoute: typeof AuthRegisterRouteRouteWithChildren
   AuthLoginIndexRoute: typeof AuthLoginIndexRoute
+  AuthRealNameIndexRoute: typeof AuthRealNameIndexRoute
   AuthReportIndexRoute: typeof AuthReportIndexRoute
 }
 
 const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthRegisterRouteRoute: AuthRegisterRouteRouteWithChildren,
   AuthLoginIndexRoute: AuthLoginIndexRoute,
+  AuthRealNameIndexRoute: AuthRealNameIndexRoute,
   AuthReportIndexRoute: AuthReportIndexRoute,
 }
 

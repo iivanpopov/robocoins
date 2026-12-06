@@ -1,4 +1,4 @@
-import { hasProfanity } from '@robocoins/profanity-filter'
+import { BlockedReason, getBlockedReason } from '@robocoins/profanity-filter'
 import { useNavigate } from '@tanstack/react-router'
 
 import { useForm } from '#/hooks'
@@ -6,6 +6,31 @@ import { useForm } from '#/hooks'
 import { RegisterStep } from '../../../../-constants'
 import { RegisterNameSchema } from '../../../../-schemas'
 import { useRegisterDraft } from '../../../register-provider'
+
+const resolveNameReason = (first: string, last: string) => {
+  const firstReason = getBlockedReason(first)
+  const lastReason = getBlockedReason(last)
+  const forwardReason = getBlockedReason(`${first} ${last}`)
+  const reverseReason = getBlockedReason(`${last} ${first}`)
+
+  const reasons = [firstReason, lastReason, forwardReason, reverseReason]
+  const reason = reasons.includes(BlockedReason.Profanity)
+    ? BlockedReason.Profanity
+    : reasons.includes(BlockedReason.Meme)
+      ? BlockedReason.Meme
+      : null
+
+  if (!reason) {
+    return null
+  }
+
+  return {
+    reason,
+    isPairBlocked: firstReason === null && lastReason === null,
+    isFirstBlocked: firstReason !== null,
+    isLastBlocked: lastReason !== null,
+  }
+}
 
 export const useStepName = () => {
   const navigate = useNavigate({ from: '/register' })
@@ -19,16 +44,17 @@ export const useStepName = () => {
   const handleSubmit = form.handleSubmit(async (values) => {
     const first = values.first.trim()
     const last = values.last.trim()
+    const blocked = resolveNameReason(first, last)
 
-    if (hasProfanity(first) || hasProfanity(last)) {
+    if (blocked) {
       await register.setState({
         name: {
-          first: hasProfanity(first) ? '' : first,
-          last: hasProfanity(last) ? '' : last,
+          first: blocked.isFirstBlocked || blocked.isPairBlocked ? '' : first,
+          last: blocked.isLastBlocked || blocked.isPairBlocked ? '' : last,
         },
       })
       await navigate({
-        to: '/report',
+        to: blocked.reason === BlockedReason.Profanity ? '/report' : '/real-name',
         viewTransition: { types: ['slide-forward'] },
       })
       return
