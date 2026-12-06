@@ -68,7 +68,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
           avatarRing={props.ringDraft}
           className={styles.preview}
         />
-        <div className={styles['identity-info']}>
+        <div className={styles.identityInfo}>
           <Field>
             <Field.Label htmlFor="profile-nickname">{t('profile.edit.nickname.label')}</Field.Label>
             <Input
@@ -95,7 +95,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
         <div className={styles.tabs} role="group" aria-label={t('profile.edit.personalization')}>
           <Button
             type="button"
-            className={cn(styles.tab, hasAvatarError && styles['tab-error'])}
+            className={cn(styles.tab, hasAvatarError && styles.tabError)}
             data-error={hasAvatarError || undefined}
             aria-pressed={props.activeTab === 'avatar'}
             aria-describedby={(hasAvatarError && saveFeedbackId) || undefined}
@@ -103,16 +103,13 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
             disabled={props.isSaving}
           >
             {hasAvatarError && (
-              <span
-                aria-hidden="true"
-                className={cn('i-ph:warning-circle-bold', styles['tab-icon'])}
-              />
+              <span aria-hidden="true" className={cn('i-ph:warning-circle-bold', styles.tabIcon)} />
             )}
             {t('profile.edit.tab.avatar')}
           </Button>
           <Button
             type="button"
-            className={cn(styles.tab, hasRingError && styles['tab-error'])}
+            className={cn(styles.tab, hasRingError && styles.tabError)}
             data-error={hasRingError || undefined}
             aria-pressed={props.activeTab === 'ring'}
             aria-describedby={(hasRingError && saveFeedbackId) || undefined}
@@ -120,10 +117,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
             disabled={props.isSaving}
           >
             {hasRingError && (
-              <span
-                aria-hidden="true"
-                className={cn('i-ph:warning-circle-bold', styles['tab-icon'])}
-              />
+              <span aria-hidden="true" className={cn('i-ph:warning-circle-bold', styles.tabIcon)} />
             )}
             {t('profile.edit.tab.ring')}
           </Button>

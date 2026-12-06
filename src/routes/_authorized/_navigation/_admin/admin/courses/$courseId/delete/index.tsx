@@ -2,9 +2,10 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
 
-import { CourseEmptyState, CourseForm, CourseRequestError, ResultPanel } from '../../-components'
+import { CourseEmptyState, CourseForm, ResultPanel } from '../../-components'
 import { parseCourseIdParams } from '../../-lib'
 import { useCourseDeletePage } from './-hooks'
 
@@ -26,13 +27,13 @@ export const Route = createFileRoute(
 })
 
 const CourseDeletePage = () => {
-  const { state, functions, features } = useCourseDeletePage()
+  const { state, queries, functions, features } = useCourseDeletePage()
 
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/courses/$courseId" params={{ courseId: state.courseId }} />}
@@ -40,18 +41,19 @@ const CourseDeletePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.courses.delete.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.courses.delete.title')}</Page.Title>
+          <Page.Description>
             {!state.course && t('admin.courses.delete.description-empty')}
-            {state.course && t('admin.courses.delete.description', { course: state.course.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+            {!!state.course && t('admin.courses.delete.description', { course: state.course.name })}
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && state.errorKey && (
-        <CourseRequestError
-          messageKey={state.errorKey}
+      {state.isError && (
+        <RequestError
+          error={queries.courses.error}
+          fallback={t('courses.error.load')}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -68,7 +70,7 @@ const CourseDeletePage = () => {
         </CourseEmptyState>
       )}
 
-      {state.course && !state.isDeletedLocally && (
+      {!!state.course && !state.isDeletedLocally && (
         <CourseForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('admin.courses.delete.action')}
@@ -86,12 +88,12 @@ const CourseDeletePage = () => {
               autoComplete="off"
               aria-invalid={!!features.confirmationField.error}
               aria-describedby={
-                (features.confirmationField.error && 'course-delete-error') || undefined
+                (!!features.confirmationField.error && 'course-delete-error') || undefined
               }
               onChange={(event) => features.confirmationField.handleChange(event.target.value)}
               onBlur={features.confirmationField.handleBlur}
             />
-            {features.confirmationField.error && (
+            {!!features.confirmationField.error && (
               <Field.Error id="course-delete-error">
                 {t('admin.courses.delete.confirm-error')}
               </Field.Error>
@@ -100,9 +102,9 @@ const CourseDeletePage = () => {
         </CourseForm>
       )}
 
-      {state.course && (
+      {!!state.course && (
         <AlertDialog.Root open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
-          <AlertDialog.Content size="sm">
+          <AlertDialog.Content>
             <AlertDialog.Header>
               <AlertDialog.Title>{t('action.delete.confirm-title')}</AlertDialog.Title>
               <AlertDialog.Description>
@@ -119,7 +121,7 @@ const CourseDeletePage = () => {
         </AlertDialog.Root>
       )}
 
-      {state.course && state.isDeletedLocally && (
+      {!!state.course && state.isDeletedLocally && (
         <ResultPanel
           tone="local"
           title={t('admin.shared.local-result')}
@@ -144,6 +146,6 @@ const CourseDeletePage = () => {
           </div>
         </ResultPanel>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

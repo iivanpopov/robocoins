@@ -62,7 +62,7 @@ const Overlay = ({ className, ...props }: DrawerOverlayProps) => {
 export interface DrawerSwipeHandleProps extends ComponentProps<'div'> {}
 
 const SwipeHandle = ({ className, ...props }: DrawerSwipeHandleProps) => {
-  return <div aria-hidden="true" {...props} className={cn(styles['swipe-handle'], className)} />
+  return <div aria-hidden="true" {...props} className={cn(styles.swipeHandle, className)} />
 }
 
 export interface DrawerContentProps extends DrawerPrimitive.Popup.Props {}
@@ -88,6 +88,12 @@ export interface DrawerHeaderProps extends ComponentProps<'div'> {}
 
 const Header = ({ className, ...props }: DrawerHeaderProps) => {
   return <div {...props} className={cn(styles.header, className)} />
+}
+
+export interface DrawerBodyProps extends ComponentProps<'div'> {}
+
+const Body = ({ className, ...props }: DrawerBodyProps) => {
+  return <div {...props} className={cn(styles.body, className)} />
 }
 
 export interface DrawerFooterProps extends ComponentProps<'div'> {}
@@ -117,6 +123,7 @@ export const Drawer = {
   SwipeHandle,
   Content,
   Header,
+  Body,
   Footer,
   Title,
   Description,

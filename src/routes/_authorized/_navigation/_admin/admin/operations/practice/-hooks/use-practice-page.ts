@@ -13,12 +13,10 @@ import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 import {
-  getApiErrorKind,
   isUnknownResultError,
   runWithTimeout,
 } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
-import { getOperationErrorKey } from '../../-lib'
 import { GROUP_FILTER_ALL } from '../../../-constants'
 
 export const usePracticePage = () => {
@@ -256,10 +254,6 @@ export const usePracticePage = () => {
     }
   }
 
-  const handleLogin = () => {
-    window.location.assign('/login')
-  }
-
   const allGroups = groupsQueries.flatMap((groupsQuery, index) => {
     const course = coursesQuery.data?.[index]
     if (!course) return []
@@ -299,14 +293,6 @@ export const usePracticePage = () => {
   const groupsIsError = groupsQueries.some((groupsQuery) => groupsQuery.isError)
   const groupsError = groupsQueries.find((groupsQuery) => groupsQuery.isError)?.error ?? null
   const groupsIsFetching = groupsQueries.some((groupsQuery) => groupsQuery.isFetching)
-  const coursesErrorKind = coursesQuery.error ? getApiErrorKind(coursesQuery.error) : null
-  const groupsErrorKind = groupsError ? getApiErrorKind(groupsError) : null
-  const groupErrorKind = groupQuery.error ? getApiErrorKind(groupQuery.error) : null
-  const awardErrorKind = awardMutation.error ? getApiErrorKind(awardMutation.error) : null
-  const awardErrorKey =
-    awardMutation.error && !unknownResult
-      ? getOperationErrorKey(awardMutation.error, 'admin.operations.practice.error')
-      : null
   const canAward =
     !!selectedGroup &&
     !!selectedGroup.studentsCount &&
@@ -339,18 +325,14 @@ export const usePracticePage = () => {
       canAward,
       coursesIsPending: coursesQuery.isPending,
       coursesIsError: coursesQuery.isError,
-      coursesErrorKind,
       coursesIsFetching: coursesQuery.isFetching,
       groupsIsPending,
       groupsIsError,
-      groupsErrorKind,
+      groupsError,
       groupsIsFetching,
       groupIsPending: groupQuery.isPending,
       groupIsError: groupQuery.isError,
-      groupErrorKind,
       groupIsFetching: groupQuery.isFetching,
-      awardErrorKind,
-      awardErrorKey,
     },
     queries: {
       courses: coursesQuery,
@@ -373,7 +355,6 @@ export const usePracticePage = () => {
       handleAcknowledgeUnknown,
       handleResetAward,
       handleRefreshData,
-      handleLogin,
     },
   }
 }

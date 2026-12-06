@@ -1,7 +1,6 @@
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 
-import type { CourseErrorKey } from '../../-lib'
-import { getCourseErrorKey, summarizeCategories } from '../../-lib'
+import { summarizeCategories } from '../../-lib'
 
 export const useCourseCategoriesPage = () => {
   const coursesQuery = useGetCoursesCourseGet({
@@ -16,15 +15,9 @@ export const useCourseCategoriesPage = () => {
   const courses = coursesQuery.data ?? []
   const summaries = summarizeCategories(courses)
 
-  let errorKey: CourseErrorKey | null = null
-  if (coursesQuery.isError) {
-    errorKey = getCourseErrorKey(coursesQuery.error, 'courses.error.load')
-  }
-
   return {
     state: {
       summaries,
-      errorKey,
       isPending: coursesQuery.isPending,
       isError: coursesQuery.isError,
       isFetching: coursesQuery.isFetching,

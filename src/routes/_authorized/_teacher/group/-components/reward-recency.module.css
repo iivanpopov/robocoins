@@ -18,9 +18,6 @@
   display: inline-flex;
   gap: var(--spacing-xs);
   align-items: center;
-  padding: 0.125rem var(--spacing-xs);
-  color: var(--foreground);
-  background: var(--recency-color);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  font-weight: 700;
+  color: var(--recency-color);
 }

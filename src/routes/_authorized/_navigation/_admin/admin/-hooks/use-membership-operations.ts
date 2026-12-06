@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { useAssignGroupStudentGroupIdGroupIdStudentPut } from '#/api/hooks/useAssignGroupStudentGroupIdGroupIdStudentPut'
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete } from '#/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
+import { getHttpStatus } from '#/routes/-lib'
 
 import { invalidateMembershipCaches } from '../-lib'
 import type {
@@ -14,7 +15,6 @@ import type {
   MembershipRemovalStatus,
   MembershipStudentCandidate,
 } from '../-lib'
-import { getResponseErrorStatus } from '../-lib'
 
 type MembershipReadResult = 'member' | 'notMember' | 'unknown'
 
@@ -104,10 +104,10 @@ export const useMembershipOperations = () => {
       if (membership === 'unknown') {
         return {
           addition: 'unknown' as const,
-          errorStatus: getResponseErrorStatus(error),
+          errorStatus: getHttpStatus(error),
         }
       }
-      return { addition: 'failed' as const, errorStatus: getResponseErrorStatus(error) }
+      return { addition: 'failed' as const, errorStatus: getHttpStatus(error) }
     }
   }
 
@@ -137,10 +137,10 @@ export const useMembershipOperations = () => {
       if (membership === 'unknown') {
         return {
           removal: 'unknown' as const,
-          errorStatus: getResponseErrorStatus(error),
+          errorStatus: getHttpStatus(error),
         }
       }
-      return { removal: 'failed' as const, errorStatus: getResponseErrorStatus(error) }
+      return { removal: 'failed' as const, errorStatus: getHttpStatus(error) }
     }
   }
 

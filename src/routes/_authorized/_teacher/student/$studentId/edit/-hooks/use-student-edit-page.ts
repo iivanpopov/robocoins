@@ -1,8 +1,9 @@
 import { useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { useNavigate, useParams, useSearch } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import * as v from 'valibot'
 
+import { useEditStudentAvatarRingStudentStudentIdAvatarRingPatch } from '#/api/hooks/useEditStudentAvatarRingStudentStudentIdAvatarRingPatch'
 import { useEditStudentAvatarStudentStudentIdAvatarPatch } from '#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch'
 import { useEditStudentNicknameStudentStudentIdNicknamePatch } from '#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch'
 import {
@@ -18,8 +19,16 @@ import {
   useShowStudentCredentialsStudentStudentIdCredentialsGet,
 } from '#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet'
 import type { StudentNicknameEditRequest } from '#/api/types'
-import { AVATARS, type Avatar } from '#/routes/-constants'
+import {
+  AVATARS,
+  type AvailableAvatarRing,
+  type Avatar,
+  type AvatarRing,
+} from '#/routes/-constants'
+import { isAvatarRing } from '#/routes/-lib'
 import { StudentNicknameSchema } from '#/routes/-schemas'
+
+const AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS = 400
 
 export const useStudentEditPage = () => {
   const navigate = useNavigate()
@@ -30,10 +39,13 @@ export const useStudentEditPage = () => {
   const fromGroupId = search.fromGroupId ?? null
 
   const [nicknameDraft, setNicknameDraft] = useState<string | null>(null)
-  const [pickerAvatar, setPickerAvatar] = useState<Avatar>(AVATARS[0])
-  const [isAvatarPickerOpen, setIsAvatarPickerOpen] = useState(false)
+  const [avatarDraft, setAvatarDraft] = useState<Avatar | null>(null)
+  const [avatarRingDraft, setAvatarRingDraft] = useState<AvatarRing | null>(null)
+  const [avatarTab, setAvatarTab] = useState<'avatar' | 'ring'>('avatar')
   const [isPasswordDialogOpen, setIsPasswordDialogOpen] = useState(false)
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)
+  const avatarTimeoutReference = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const avatarRingTimeoutReference = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   const queryClient = useQueryClient()
 
@@ -101,7 +113,26 @@ export const useStudentEditPage = () => {
           getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
           data,
         )
-        setIsAvatarPickerOpen(false)
+        setAvatarDraft(null)
+        await Promise.all([
+          queryClient.invalidateQueries({
+            queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
+          }),
+          invalidateStudentQueries(queryClient),
+        ])
+      },
+    },
+  })
+
+  const avatarRingMutation = useEditStudentAvatarRingStudentStudentIdAvatarRingPatch({
+    mutation: {
+      retry: false,
+      onSuccess: async (data, variables) => {
+        queryClient.setQueryData(
+          getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
+          data,
+        )
+        setAvatarRingDraft(null)
         await Promise.all([
           queryClient.invalidateQueries({
             queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
@@ -136,39 +167,68 @@ export const useStudentEditPage = () => {
     nicknameMutation.mutate({ path: { student_id: studentId }, body })
   }
 
-  const handleOpenAvatarPicker = () => {
-    if (avatarMutation.isPending) return
-    setPickerAvatar(avatar)
+  const handleAvatarTabChange = (tab: 'avatar' | 'ring') => {
+    setAvatarTab(tab)
+  }
+
+  const handleAvatarSelect = (nextAvatar: Avatar) => {
+    setAvatarDraft(nextAvatar)
     avatarMutation.reset()
-    setIsAvatarPickerOpen(true)
+    clearTimeout(avatarTimeoutReference.current)
+
+    if (nextAvatar === persistedAvatar) return
+
+    avatarTimeoutReference.current = setTimeout(() => {
+      avatarMutation.mutate({
+        path: { student_id: studentId },
+        body: { new_avatar: nextAvatar },
+      })
+    }, AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS)
   }
 
-  const handleAvatarPickerOpenChange = (isOpen: boolean) => {
-    if (avatarMutation.isPending) return
-    setIsAvatarPickerOpen(isOpen)
-  }
+  const handleAvatarRingSelect = (nextRing: AvailableAvatarRing) => {
+    setAvatarRingDraft(nextRing)
+    avatarRingMutation.reset()
+    clearTimeout(avatarRingTimeoutReference.current)
 
-  const handlePickerAvatarSelect = (avatar: Avatar) => {
-    if (avatarMutation.isPending) return
-    setPickerAvatar(avatar)
-  }
+    if (nextRing === persistedAvatarRing) return
 
-  const handleSaveAvatar = () => {
-    if (avatarMutation.isPending || avatar === pickerAvatar) {
-      setIsAvatarPickerOpen(false)
-      return
-    }
-    avatarMutation.mutate({
-      path: { student_id: studentId },
-      body: { new_avatar: pickerAvatar },
-    })
+    avatarRingTimeoutReference.current = setTimeout(() => {
+      avatarRingMutation.mutate({
+        path: { student_id: studentId },
+        body: { new_avatar: nextRing },
+      })
+    }, AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS)
   }
 
   const handleRetryAvatar = () => {
-    if (avatarMutation.isPending || avatar === pickerAvatar) return
+    if (avatarMutation.isPending) return
+    const nextAvatar = avatarDraft ?? persistedAvatar
     avatarMutation.reset()
-    handleSaveAvatar()
+    if (nextAvatar === persistedAvatar) return
+    avatarMutation.mutate({
+      path: { student_id: studentId },
+      body: { new_avatar: nextAvatar },
+    })
   }
+
+  const handleRetryAvatarRing = () => {
+    if (avatarRingMutation.isPending) return
+    const nextRing = avatarRingDraft ?? persistedAvatarRing
+    avatarRingMutation.reset()
+    if (nextRing === persistedAvatarRing) return
+    avatarRingMutation.mutate({
+      path: { student_id: studentId },
+      body: { new_avatar: nextRing },
+    })
+  }
+
+  useEffect(() => {
+    return () => {
+      clearTimeout(avatarTimeoutReference.current)
+      clearTimeout(avatarRingTimeoutReference.current)
+    }
+  }, [])
 
   const handlePasswordDialogOpenChange = (isOpen: boolean) => {
     setIsPasswordDialogOpen(isOpen)
@@ -212,8 +272,12 @@ export const useStudentEditPage = () => {
   }
 
   const profile = studentQuery.data
-  const avatar = AVATARS.find((candidate) => candidate === profile?.avatar) ?? AVATARS[0]
-  const avatarRing = profile?.avatar_ring ?? null
+  const persistedAvatar = AVATARS.find((candidate) => candidate === profile?.avatar) ?? AVATARS[0]
+  const persistedAvatarRing: AvatarRing = isAvatarRing(profile?.avatar_ring)
+    ? profile.avatar_ring
+    : 'none'
+  const avatar = avatarDraft ?? persistedAvatar
+  const avatarRing = avatarRingDraft ?? persistedAvatarRing
   const nickname = nicknameDraft ?? profile?.name ?? ''
   const password = credentialsQuery.data?.access_code ?? ''
   const passwordInputType = isPasswordVisible ? 'text' : 'password'
@@ -226,11 +290,11 @@ export const useStudentEditPage = () => {
       name: profile?.name ?? '',
       avatar,
       avatarRing,
-      pickerAvatar,
+      persistedAvatarRing,
+      avatarTab,
       groupIds: profile?.group_ids ?? [],
       nickname,
       canSaveNickname: !!(nickname.trim() && nickname.trim() !== (profile?.name ?? '')),
-      isAvatarPickerOpen,
       isPasswordDialogOpen,
       isPasswordVisible,
       password,
@@ -240,16 +304,17 @@ export const useStudentEditPage = () => {
     mutations: {
       nickname: nicknameMutation,
       avatar: avatarMutation,
+      avatarRing: avatarRingMutation,
       passwordRegeneration: passwordRegenerationMutation,
     },
     functions: {
       handleNicknameChange,
       handleSaveNickname,
-      handleOpenAvatarPicker,
-      handleAvatarPickerOpenChange,
-      handlePickerAvatarSelect,
-      handleSaveAvatar,
+      handleAvatarTabChange,
+      handleAvatarSelect,
+      handleAvatarRingSelect,
       handleRetryAvatar,
+      handleRetryAvatarRing,
       handlePasswordDialogOpenChange,
       handleOpenPasswordDialog,
       handleTogglePassword,

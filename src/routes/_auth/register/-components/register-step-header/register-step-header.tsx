@@ -31,7 +31,7 @@ export const RegisterStepHeader = ({
     <header className={styles.root}>
       {step === 1 && <span className={cn('i-ph:coin-bold', styles.coin)} aria-hidden="true" />}
       <div className={styles.row}>
-        {backSearch && (
+        {!!backSearch && (
           <Link
             to="/register"
             search={backSearch}
@@ -53,7 +53,7 @@ export const RegisterStepHeader = ({
           </Link>
         )}
         <div className={styles.heading}>
-          {step && (
+          {!!step && (
             <p className={styles.step}>
               {t('step.progress', { current: step, total: TOTAL_REGISTER_STEPS })}
             </p>
@@ -61,7 +61,7 @@ export const RegisterStepHeader = ({
           <h1 className={styles.title}>{title}</h1>
         </div>
       </div>
-      {description && (
+      {!!description && (
         <Typography variant="caption" className={styles.description}>
           {description}
         </Typography>

@@ -2,22 +2,25 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
-import { CategoryIcon } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { CategoryIcon, RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
+import { getHttpStatus, isForbiddenError } from '#/routes/-lib'
 
-import {
-  GroupEmptyState,
-  GroupForm,
-  GroupRequestError,
-  GroupResultPanel,
-  TeacherPicker,
-} from '../-components'
+import { GroupEmptyState, GroupForm, GroupResultPanel, TeacherPicker } from '../-components'
 import { useCreateGroupPage } from './-hooks'
 
 const CreateGroupPage = () => {
-  const { state, functions, features } = useCreateGroupPage()
+  const { state, queries, mutations, functions, features } = useCreateGroupPage()
 
   const t = useTranslate()
+
+  const coursesErrorMessage = isForbiddenError(queries.courses.error)
+    ? t('admin.groups.error.forbidden')
+    : undefined
+  const createErrorStatus = getHttpStatus(mutations.createGroup.error)
+  let createErrorMessage: string | undefined
+  if (createErrorStatus === 403) createErrorMessage = t('admin.groups.error.forbidden')
+  if (createErrorStatus === 422) createErrorMessage = t('admin.groups.create.error.validation')
 
   const courseItems = state.courseItems.map((item) => ({
     value: item.value,
@@ -29,8 +32,8 @@ const CreateGroupPage = () => {
   }))
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin" />}
@@ -38,11 +41,11 @@ const CreateGroupPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.groups.create.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
-      {state.createdGroup && (
+        <Page.Heading>
+          <Page.Title>{t('admin.groups.create.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
+      {!!state.createdGroup && (
         <GroupResultPanel
           tone="success"
           title={t('admin.groups.create.success-title')}
@@ -87,9 +90,11 @@ const CreateGroupPage = () => {
       )}
 
       {!state.createdGroup && state.isCoursesPending && <Loader grow />}
-      {!state.createdGroup && state.isCoursesError && state.coursesErrorKey && (
-        <GroupRequestError
-          message={state.coursesErrorKey}
+      {!state.createdGroup && state.isCoursesError && (
+        <RequestError
+          error={queries.courses.error}
+          fallback={t('admin.groups.detail.error')}
+          message={coursesErrorMessage}
           onRetry={functions.handleRetryCourses}
           isRetrying={state.isCoursesFetching}
         />
@@ -117,7 +122,7 @@ const CreateGroupPage = () => {
             submitLabel={t('admin.groups.create.submit')}
             isSubmitting={state.isSubmitting}
           >
-            <Field.Root data-invalid={Boolean(features.form.errors.name) || undefined}>
+            <Field.Root data-invalid={!!features.form.errors.name || undefined}>
               <Field.Label htmlFor="group-create-name">{t('groups.name')}</Field.Label>
               <Input
                 id="group-create-name"
@@ -126,14 +131,14 @@ const CreateGroupPage = () => {
                 disabled={state.isSubmitting}
                 value={features.form.values.name}
                 onChange={(event) => features.form.setValue('name', event.currentTarget.value)}
-                aria-invalid={Boolean(features.form.errors.name)}
+                aria-invalid={!!features.form.errors.name}
               />
-              {features.form.errors.name && (
+              {!!features.form.errors.name && (
                 <Field.Error>{t('admin.groups.create.name-error')}</Field.Error>
               )}
             </Field.Root>
 
-            <Field.Root data-invalid={Boolean(features.form.errors.courseId) || undefined}>
+            <Field.Root data-invalid={!!features.form.errors.courseId || undefined}>
               <Field.Label htmlFor="group-create-course">{t('courses.label')}</Field.Label>
               <Select.Root
                 id="group-create-course"
@@ -153,7 +158,7 @@ const CreateGroupPage = () => {
                   ))}
                 </Select.Content>
               </Select.Root>
-              {features.form.errors.courseId && (
+              {!!features.form.errors.courseId && (
                 <Field.Error>{t('admin.groups.create.course-error')}</Field.Error>
               )}
             </Field.Root>
@@ -168,13 +173,19 @@ const CreateGroupPage = () => {
               isError={state.isTeachersError}
               isRetrying={state.isTeachersFetching}
               onRetry={functions.handleRetryTeachers}
-              isInvalid={Boolean(features.form.errors.teacherIds)}
+              isInvalid={!!features.form.errors.teacherIds}
             />
 
-            {state.errorKey && <GroupRequestError message={state.errorKey} />}
+            {mutations.createGroup.isError && (
+              <RequestError
+                error={mutations.createGroup.error}
+                fallback={t('admin.groups.create.error')}
+                message={createErrorMessage}
+              />
+            )}
           </GroupForm>
         )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

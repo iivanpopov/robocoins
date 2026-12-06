@@ -1,8 +1,9 @@
-import { ResponseError } from '#/api/.kubb/client'
+import { getHttpStatus } from '#/routes/-lib'
 
 export const isUnknownResultError = (error: unknown) => {
-  if (!ResponseError.is(error)) return true
-  if (error.status === 408) return true
-  if (error.status >= 400 && error.status <= 499) return false
+  const status = getHttpStatus(error)
+  if (status === null) return true
+  if (status === 408) return true
+  if (status >= 400 && status <= 499) return false
   return true
 }

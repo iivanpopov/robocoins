@@ -1,24 +1,11 @@
 import { defineRule, type ESTree } from 'vite-plus/lint/plugins'
 
-import { getSrcRelativePath } from '../lib/path'
-
-const isRouteIndexFile = (filename: string, cwd?: string): boolean => {
-  const rel = getSrcRelativePath(filename, cwd)
-  if (!rel) {
-    return false
-  }
-  return rel.startsWith('routes/') && rel.endsWith('/index.tsx')
-}
-
-const isHookCall = (expr: ESTree.Expression | null | undefined): string | null => {
-  if (!expr || expr.type !== 'CallExpression') {
-    return null
-  }
-  if (expr.callee.type === 'Identifier' && /^use[A-Z]/.test(expr.callee.name)) {
-    return expr.callee.name
-  }
-  return null
-}
+import {
+  getHookCallName,
+  getPageComponentBody,
+  isPageModelHookName,
+  isRouteIndexFile,
+} from '../lib/route-page'
 
 const collectTopLevelHookCalls = (
   body: ESTree.BlockStatement,
@@ -27,7 +14,7 @@ const collectTopLevelHookCalls = (
 
   for (const stmt of body.body) {
     if (stmt.type === 'ExpressionStatement') {
-      const hookName = isHookCall(stmt.expression)
+      const hookName = getHookCallName(stmt.expression)
       if (hookName && stmt.expression.type === 'CallExpression') {
         calls.push({ name: hookName, node: stmt.expression })
       }
@@ -35,7 +22,7 @@ const collectTopLevelHookCalls = (
     }
     if (stmt.type === 'VariableDeclaration') {
       for (const decl of stmt.declarations) {
-        const hookName = isHookCall(decl.init)
+        const hookName = getHookCallName(decl.init)
         if (hookName && decl.init && decl.init.type === 'CallExpression') {
           calls.push({ name: hookName, node: decl.init })
         }
@@ -45,8 +32,6 @@ const collectTopLevelHookCalls = (
 
   return calls
 }
-
-const isPageModelHookName = (name: string): boolean => /^use[A-Z].*Page$/.test(name)
 
 export const pageHookOrderRule = defineRule({
   meta: {
@@ -89,31 +74,16 @@ export const pageHookOrderRule = defineRule({
       }
     }
 
+    const checkPageComponent = (node: ESTree.Node) => {
+      if (!isRouteIndexFile(context.filename, context.cwd)) return
+
+      const body = getPageComponentBody(node)
+      if (body) checkComponentBody(body)
+    }
+
     return {
-      VariableDeclarator: (node) => {
-        if (!isRouteIndexFile(context.filename, context.cwd)) {
-          return
-        }
-        if (node.id.type !== 'Identifier' || !/^[A-Z]/.test(node.id.name) || !node.init) {
-          return
-        }
-        if (
-          (node.init.type === 'ArrowFunctionExpression' ||
-            node.init.type === 'FunctionExpression') &&
-          node.init.body?.type === 'BlockStatement'
-        ) {
-          checkComponentBody(node.init.body)
-        }
-      },
-      FunctionDeclaration: (node) => {
-        if (!isRouteIndexFile(context.filename, context.cwd)) {
-          return
-        }
-        if (!node.id || !/^[A-Z]/.test(node.id.name) || !node.body) {
-          return
-        }
-        checkComponentBody(node.body)
-      },
+      VariableDeclarator: checkPageComponent,
+      FunctionDeclaration: checkPageComponent,
     }
   },
 })

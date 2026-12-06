@@ -1,11 +1,4 @@
-.sheet {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
-  min-height: 0;
-}
-
-.sheet-title {
+.sheetTitle {
   text-align: left;
 }
 
@@ -19,9 +12,6 @@
 }
 
 .options {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
-  max-height: 55dvh;
-  overflow-y: auto;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xs);
 }

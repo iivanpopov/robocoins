@@ -20,7 +20,7 @@ export const RewardsGuide = () => {
           <Drawer.Title>{t('group.rewards.guide.title')}</Drawer.Title>
           <Drawer.Description>{t('group.rewards.guide.description')}</Drawer.Description>
         </Drawer.Header>
-        <div className={styles.body}>
+        <Drawer.Body className={styles.body}>
           <section className={styles.section}>
             <h3 className={styles.heading}>{t('group.rewards.guide.example')}</h3>
             <UserCard.Root className={styles.example}>
@@ -118,7 +118,7 @@ export const RewardsGuide = () => {
             </dl>
           </section>
           <p className={styles.note}>{t('group.rewards.guide.counts')}</p>
-        </div>
+        </Drawer.Body>
         <Drawer.Footer>
           <Drawer.Close render={<Button />}>{t('group.rewards.guide.close')}</Drawer.Close>
         </Drawer.Footer>

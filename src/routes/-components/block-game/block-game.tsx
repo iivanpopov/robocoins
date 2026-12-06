@@ -30,7 +30,7 @@ export const BlockGame = () => {
               isReducedMotion={state.reducedMotion}
             />
           ))}
-          {state.drag?.placement && (
+          {!!state.drag?.placement && (
             <svg
               className={styles.preview}
               viewBox="0 0 2 2"
@@ -44,10 +44,10 @@ export const BlockGame = () => {
               <polygon points={state.silhouettePoints} />
             </svg>
           )}
-          <svg className={styles['board-outline']} viewBox={`0 0 ${BOARD_SIZE} ${BOARD_SIZE}`}>
+          <svg className={styles.boardOutline} viewBox={`0 0 ${BOARD_SIZE} ${BOARD_SIZE}`}>
             <path d={state.boardOutline} />
           </svg>
-          {state.burst && (
+          {!!state.burst && (
             <div key={state.burst.id} className={styles.particles}>
               {state.burst.particles.map((particle, index) => (
                 <span
@@ -77,8 +77,8 @@ export const BlockGame = () => {
           preserveAspectRatio="none"
           ref={refs.pieceRef}
           className={styles.piece}
-          data-dragging={Boolean(state.drag) || undefined}
-          data-clearing={Boolean(state.clearingCells) || undefined}
+          data-dragging={!!state.drag || undefined}
+          data-clearing={!!state.clearingCells || undefined}
           style={{ ...state.figureSize, translate: state.pieceTranslation }}
         >
           <polygon points={state.silhouettePoints} />

@@ -4,7 +4,7 @@ import { Link } from '@tanstack/react-router'
 import type { ComponentProps } from 'react'
 
 import { useGetStudentAchievementProgressStudentStudentIdAchievementsGet } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
-import { Button, Loader } from '#/components/ui'
+import { Button, Loader, Progress, SectionHeader } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
@@ -37,11 +37,17 @@ const Root = ({ variant, className, render, ...props }: AchievementsPreviewRootP
 }
 
 const Header = (props: ComponentProps<'div'>) => {
-  return <div {...props} className={cn(styles.heading, props.className)} />
+  return (
+    <SectionHeader.Root
+      render={<div />}
+      {...props}
+      className={cn(styles.heading, props.className)}
+    />
+  )
 }
 
 const Title = (props: ComponentProps<'h2'>) => {
-  return <h2 {...props} className={cn(styles.title, props.className)} />
+  return <SectionHeader.Title {...props} className={cn(styles.title, props.className)} />
 }
 
 const AllLink = () => {
@@ -50,7 +56,7 @@ const AllLink = () => {
   return (
     <Button
       variant="link"
-      className={styles['all-button']}
+      className={styles.allButton}
       nativeButton={false}
       render={<Link to="/achievements" />}
     >
@@ -124,8 +130,8 @@ const Content = ({
                     isEarned={achievement.earned}
                     size="md"
                   />
-                  <span className={styles['badge-name']}>{achievement.name}</span>
-                  <span className={styles['badge-status']}>
+                  <span className={styles.badgeName}>{achievement.name}</span>
+                  <span className={styles.badgeStatus}>
                     {achievement.earned && t('achievements.earned')}
                     {!achievement.earned && t('achievements.locked')}
                   </span>
@@ -134,34 +140,25 @@ const Content = ({
             </ul>
           )}
 
-          {!earnedAchievements.length && layout === 'preview' && nextAchievement && (
+          {!earnedAchievements.length && layout === 'preview' && !!nextAchievement && (
             <div className={styles.next}>
               <AchievementArtwork
                 requiredCoins={nextAchievement.required_coins}
                 isEarned={false}
                 size="md"
               />
-              <div className={styles['next-body']}>
-                <div className={styles['next-header']}>
-                  <span className={styles['next-name']}>{nextAchievement.name}</span>
-                  <span className={styles['next-percent']}>
+              <div className={styles.nextBody}>
+                <div className={styles.nextHeader}>
+                  <span className={styles.nextName}>{nextAchievement.name}</span>
+                  <span className={styles.nextPercent}>
                     {t('achievements.progress', { percent: nextProgress })}
                   </span>
                 </div>
-                <div
-                  className={styles.track}
-                  role="progressbar"
-                  aria-valuenow={nextProgress}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
+                <Progress
+                  max={100}
+                  value={nextProgress}
                   aria-label={t('achievements.progress.label', { percent: nextProgress })}
-                >
-                  <span
-                    className={styles.fill}
-                    data-active={nextProgress > 0 || undefined}
-                    style={{ width: `${nextProgress}%` }}
-                  />
-                </div>
+                />
               </div>
             </div>
           )}

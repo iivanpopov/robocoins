@@ -2,52 +2,48 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
-import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { Button, ChipGroup, Field, IconButton, Input, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { AvatarPicker, LearningCard, ThemedChip } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { AvatarPicker, LearningCard, RequestError, ThemedChip } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
 
-import { ApiErrorNotice } from '../../../-components'
 import { focusResultHeading } from '../../../-lib'
 import { useRegisterStudentPage } from './-hooks'
 
 import styles from './index.module.css'
 
 const RegisterStudentPage = () => {
-  const { state, mutations, functions, features } = useRegisterStudentPage()
+  const { state, queries, mutations, functions, features } = useRegisterStudentPage()
 
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header align="end" position="center">
+    <Page.Root className={styles.page}>
+      <Page.Header align="end" position="center">
         <IconButton onClick={functions.handleBack} title={t('students.profile.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('students.register.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('students.register.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
 
-      {state.created && (
+      {!!state.created && (
         <article className={styles.success}>
-          <span
-            aria-hidden="true"
-            className={cn('i-ph:check-circle-bold', styles['success-icon'])}
-          />
-          <h2 ref={focusResultHeading} tabIndex={-1} className={styles['success-title']}>
+          <span aria-hidden="true" className={cn('i-ph:check-circle-bold', styles.successIcon)} />
+          <h2 ref={focusResultHeading} tabIndex={-1} className={styles.successTitle}>
             {t('students.register.success.title')}
           </h2>
-          <p className={styles['success-description']}>
+          <p className={styles.successDescription}>
             {t('students.register.success.description', { name: state.created.name })}
           </p>
-          <div className={styles['code-block']}>
-            <span className={styles['code-label']}>{t('access.code.label')}</span>
+          <div className={styles.codeBlock}>
+            <span className={styles.codeLabel}>{t('access.code.label')}</span>
             <span className={styles.code}>{state.created.accessCode}</span>
           </div>
           <Button
             variant="contain"
-            className={styles['copy-button']}
+            className={styles.copyButton}
             onClick={features.clipboard.functions.handleCopy}
           >
             {features.clipboard.state.isCopied && (
@@ -62,22 +58,22 @@ const RegisterStudentPage = () => {
             role="status"
             aria-live="polite"
             className={cn(
-              styles['copy-status'],
-              features.clipboard.state.isCopyError && styles['copy-status-error'],
+              styles.copyStatus,
+              features.clipboard.state.isCopyError && styles.copyStatusError,
             )}
           >
             {features.clipboard.state.isCopied && t('access.code.copied')}
             {features.clipboard.state.isCopyError && t('students.register.success.copy-error')}
           </p>
-          <div className={styles['success-actions']}>
+          <div className={styles.successActions}>
             <Link
               to="/admin/people/students/$studentId"
               params={{ studentId: state.created.id }}
-              className={styles['primary-link']}
+              className={styles.primaryLink}
             >
               {t('profile.open')}
             </Link>
-            <Link to="/admin/people/students" className={styles['secondary-link']}>
+            <Link to="/admin/people/students" className={styles.secondaryLink}>
               {t('students.register.success.list')}
             </Link>
           </div>
@@ -87,7 +83,7 @@ const RegisterStudentPage = () => {
       {!state.created && (
         <form className={styles.form} onSubmit={functions.handleSubmit} noValidate>
           <section className={styles.section}>
-            <Field.Root data-invalid={Boolean(features.form.errors.name) || undefined}>
+            <Field.Root data-invalid={!!features.form.errors.name || undefined}>
               <Field.Label htmlFor="student-register-name">
                 {t('students.register.name.label')}
               </Field.Label>
@@ -98,16 +94,16 @@ const RegisterStudentPage = () => {
                 maxLength={200}
                 value={features.form.values.name}
                 onChange={(event) => features.form.setValue('name', event.currentTarget.value)}
-                aria-invalid={Boolean(features.form.errors.name)}
+                aria-invalid={!!features.form.errors.name}
               />
-              {features.form.errors.name && (
+              {!!features.form.errors.name && (
                 <Field.Error>{t('students.register.name.error')}</Field.Error>
               )}
             </Field.Root>
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('field.avatar.label')}</h2>
+            <h2 className={styles.sectionTitle}>{t('field.avatar.label')}</h2>
             <AvatarPicker
               value={features.form.values.avatar}
               onChange={(avatar) => features.form.setValue('avatar', avatar)}
@@ -117,18 +113,15 @@ const RegisterStudentPage = () => {
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('groups.title')}</h2>
-            <p className={styles['section-description']}>
-              {t('students.register.groups.description')}
-            </p>
+            <h2 className={styles.sectionTitle}>{t('groups.title')}</h2>
+            <p className={styles.sectionDescription}>{t('students.register.groups.description')}</p>
             {state.isGroupsPending && <Loader grow />}
             {state.isGroupsError && (
-              <ApiErrorNotice
-                kind={state.groupsErrorKind}
+              <RequestError
+                error={queries.courses.error}
                 fallback={t('groups.error.load')}
                 onRetry={functions.handleRetryGroups}
                 isRetrying={state.isGroupsRetrying}
-                onLogin={functions.handleLogin}
               />
             )}
             {state.isGroupsEmpty && (
@@ -137,16 +130,16 @@ const RegisterStudentPage = () => {
             {!state.isGroupsPending && !state.isGroupsError && !!state.groups.length && (
               <>
                 <div className={styles.filters}>
-                  <div className={styles['filter-group']}>
-                    <span className={styles['filter-label']}>{t('categories.label')}</span>
-                    <div className={cn(styles.chips, styles.scroll)}>
-                      <ThemedChip
-                        hasIcon={false}
+                  <div className={styles.filterGroup}>
+                    <span className={styles.filterLabel}>{t('categories.label')}</span>
+                    <ChipGroup.Root aria-label={t('categories.label')}>
+                      <ChipGroup.Item
+                        type="button"
                         selected={state.categoryFilter === 'all'}
                         onClick={() => functions.handleCategoryChange('all')}
                       >
                         {t('filters.all-catalog-categories')}
-                      </ThemedChip>
+                      </ChipGroup.Item>
                       {state.categories.map((category) => (
                         <ThemedChip
                           key={category}
@@ -158,11 +151,11 @@ const RegisterStudentPage = () => {
                           {t('course.category', { category })}
                         </ThemedChip>
                       ))}
-                    </div>
+                    </ChipGroup.Root>
                   </div>
-                  <div className={styles['filter-group']}>
-                    <span className={styles['filter-label']}>{t('courses.title')}</span>
-                    <div className={cn(styles.chips, styles.scroll)}>
+                  <div className={styles.filterGroup}>
+                    <span className={styles.filterLabel}>{t('courses.title')}</span>
+                    <ChipGroup.Root aria-label={t('courses.title')}>
                       {state.courses.map((course) => (
                         <ThemedChip
                           key={course.id}
@@ -174,7 +167,7 @@ const RegisterStudentPage = () => {
                           {course.name}
                         </ThemedChip>
                       ))}
-                    </div>
+                    </ChipGroup.Root>
                   </div>
                 </div>
                 <div className={styles.groups} role="group" aria-label={t('groups.title')}>
@@ -203,7 +196,7 @@ const RegisterStudentPage = () => {
                     )
                   })}
                 </div>
-                {features.form.errors.groupIds && (
+                {!!features.form.errors.groupIds && (
                   <p className={styles.validation}>{t('students.register.groups.validation')}</p>
                 )}
               </>
@@ -211,12 +204,11 @@ const RegisterStudentPage = () => {
           </section>
 
           {mutations.create.isError && (
-            <ApiErrorNotice
-              kind={state.errorKind}
+            <RequestError
+              error={mutations.create.error}
               fallback={t('students.register.error')}
               onRetry={functions.handleRetrySubmit}
               isRetrying={mutations.create.isPending}
-              onLogin={functions.handleLogin}
             />
           )}
 
@@ -237,7 +229,7 @@ const RegisterStudentPage = () => {
           </Button>
         </form>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

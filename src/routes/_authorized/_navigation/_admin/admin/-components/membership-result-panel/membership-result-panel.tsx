@@ -99,22 +99,14 @@ export const MembershipResultPanel = (props: MembershipResultPanelProps) => {
             <span className={styles.stages}>
               {props.mode !== 'remove' && (
                 <span className={styles.stage} data-status={result.addition}>
-                  <span className={styles['stage-label']}>
-                    {t('admin.membership.status.addition')}
-                  </span>
-                  <strong className={styles['stage-value']}>
-                    {getAdditionLabel(result.addition)}
-                  </strong>
+                  <span className={styles.stageLabel}>{t('admin.membership.status.addition')}</span>
+                  <strong className={styles.stageValue}>{getAdditionLabel(result.addition)}</strong>
                 </span>
               )}
               {props.mode !== 'add' && (
                 <span className={styles.stage} data-status={result.removal}>
-                  <span className={styles['stage-label']}>
-                    {t('admin.membership.status.removal')}
-                  </span>
-                  <strong className={styles['stage-value']}>
-                    {getRemovalLabel(result.removal)}
-                  </strong>
+                  <span className={styles.stageLabel}>{t('admin.membership.status.removal')}</span>
+                  <strong className={styles.stageValue}>{getRemovalLabel(result.removal)}</strong>
                 </span>
               )}
             </span>

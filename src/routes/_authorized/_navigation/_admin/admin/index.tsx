@@ -2,9 +2,10 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { CourseCategory } from '#/api/types'
-import { Button, IconButton, InputGroup, Loader, Select } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
 import { AdminGroupRow } from './-components'
 import { GROUP_FILTER_ALL } from './-constants'
@@ -17,41 +18,24 @@ const AdminGroupsPage = () => {
 
   const t = useTranslate()
 
-  const courseItems = [
-    { value: GROUP_FILTER_ALL, label: t('filters.all-courses') },
-    ...state.courses.map((course) => ({ value: String(course.id), label: course.name })),
-  ]
-  const categoryItems = [
-    { value: GROUP_FILTER_ALL, label: t('filters.all-categories') },
-    ...Object.values(CourseCategory).map((category) => ({
-      value: category,
-      label: t('course.category', { category }),
-    })),
-  ]
-  const teacherItems = [
-    { value: GROUP_FILTER_ALL, label: t('filters.all-teachers') },
-    ...state.teacherOptions.map((teacher) => ({
-      value: String(teacher.userId),
-      label: teacher.name ?? t('admin.groups.teacher-unknown', { id: teacher.userId }),
-    })),
-  ]
+  const errorMessage = isForbiddenError(state.error) ? t('admin.groups.error.forbidden') : undefined
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('groups.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-        <PageLayout.Actions>
+    <Page.Root>
+      <Page.Header>
+        <Page.Heading>
+          <Page.Title>{t('groups.title')}</Page.Title>
+        </Page.Heading>
+        <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/groups/create" />}>
             <span aria-hidden="true" className="i-ph:plus-bold" />
             {t('admin.learning.create')}
           </Button>
-        </PageLayout.Actions>
-      </PageLayout.Header>
+        </Page.Actions>
+      </Page.Header>
 
       <div className={styles.controls}>
-        <div className={styles['search-row']}>
+        <div className={styles.searchRow}>
           <InputGroup.Root>
             <InputGroup.Addon aria-hidden="true">
               <span className="i-ph:magnifying-glass-bold" />
@@ -77,54 +61,67 @@ const AdminGroupsPage = () => {
         </div>
         {state.isFiltersOpen && (
           <div className={styles.filters}>
-            <Select.Root
+            <Combobox.Root
               value={state.courseFilter}
               onValueChange={(value) => functions.handleCourseFilterChange(value ?? '')}
-              items={courseItems}
             >
-              <Select.Trigger aria-label={t('filters.course')}>
-                <Select.Value placeholder={t('filters.all-courses')} />
-              </Select.Trigger>
-              <Select.Content>
-                {courseItems.map((item) => (
-                  <Select.Item key={item.value} value={item.value}>
-                    {item.label}
-                  </Select.Item>
-                ))}
-              </Select.Content>
-            </Select.Root>
-            <Select.Root
+              <Combobox.Input
+                placeholder={t('filters.all-courses')}
+                aria-label={t('filters.course')}
+              />
+              <Combobox.Content>
+                <Combobox.List>
+                  <Combobox.Item value={GROUP_FILTER_ALL}>{t('filters.all-courses')}</Combobox.Item>
+                  {state.courses.map((course) => (
+                    <Combobox.Item key={course.id} value={String(course.id)}>
+                      {course.name}
+                    </Combobox.Item>
+                  ))}
+                </Combobox.List>
+              </Combobox.Content>
+            </Combobox.Root>
+            <Combobox.Root
               value={state.categoryFilter}
               onValueChange={(value) => functions.handleCategoryFilterChange(value ?? '')}
-              items={categoryItems}
             >
-              <Select.Trigger aria-label={t('filters.category')}>
-                <Select.Value placeholder={t('filters.all-categories')} />
-              </Select.Trigger>
-              <Select.Content>
-                {categoryItems.map((item) => (
-                  <Select.Item key={item.value} value={item.value}>
-                    {item.label}
-                  </Select.Item>
-                ))}
-              </Select.Content>
-            </Select.Root>
-            <Select.Root
+              <Combobox.Input
+                placeholder={t('filters.all-categories')}
+                aria-label={t('filters.category')}
+              />
+              <Combobox.Content>
+                <Combobox.List>
+                  <Combobox.Item value={GROUP_FILTER_ALL}>
+                    {t('filters.all-categories')}
+                  </Combobox.Item>
+                  {Object.values(CourseCategory).map((category) => (
+                    <Combobox.Item key={category} value={category}>
+                      {t('course.category', { category })}
+                    </Combobox.Item>
+                  ))}
+                </Combobox.List>
+              </Combobox.Content>
+            </Combobox.Root>
+            <Combobox.Root
               value={state.teacherFilter}
               onValueChange={(value) => functions.handleTeacherFilterChange(value ?? '')}
-              items={teacherItems}
             >
-              <Select.Trigger aria-label={t('filters.teacher')}>
-                <Select.Value placeholder={t('filters.all-teachers')} />
-              </Select.Trigger>
-              <Select.Content>
-                {teacherItems.map((item) => (
-                  <Select.Item key={item.value} value={item.value}>
-                    {item.label}
-                  </Select.Item>
-                ))}
-              </Select.Content>
-            </Select.Root>
+              <Combobox.Input
+                placeholder={t('filters.all-teachers')}
+                aria-label={t('filters.teacher')}
+              />
+              <Combobox.Content>
+                <Combobox.List>
+                  <Combobox.Item value={GROUP_FILTER_ALL}>
+                    {t('filters.all-teachers')}
+                  </Combobox.Item>
+                  {state.teacherOptions.map((teacher) => (
+                    <Combobox.Item key={teacher.userId} value={String(teacher.userId)}>
+                      {teacher.name ?? t('admin.groups.teacher-unknown', { id: teacher.userId })}
+                    </Combobox.Item>
+                  ))}
+                </Combobox.List>
+              </Combobox.Content>
+            </Combobox.Root>
           </div>
         )}
         {state.hasFilters && (
@@ -138,22 +135,13 @@ const AdminGroupsPage = () => {
 
       {state.isPending && <Loader grow />}
       {state.isError && (
-        <div className={styles.error}>
-          <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-            {t(state.errorKey)}
-          </InlineError>
-          {state.errorKey === 'error.session' && (
-            <Button
-              variant="link"
-              nativeButton={false}
-              render={<Link to="/login" />}
-              className={styles.login}
-            >
-              <span aria-hidden="true" className="i-ph:sign-in-bold" />
-              {t('action.enter.title')}
-            </Button>
-          )}
-        </div>
+        <RequestError
+          error={state.error}
+          fallback={t('groups.error.load')}
+          message={errorMessage}
+          onRetry={functions.handleRetry}
+          isRetrying={state.isFetching}
+        />
       )}
       {!state.isPending && !state.isError && !state.totalCount && (
         <div className={styles.empty}>
@@ -180,7 +168,7 @@ const AdminGroupsPage = () => {
           ))}
         </div>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

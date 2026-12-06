@@ -49,7 +49,7 @@ const VisualPickerTile = (props: VisualPickerTileProps) => {
     <>
       <span className={styles.media}>{props.children}</span>
       {layout !== 'avatar' && <span className={styles.label}>{props.label}</span>}
-      {props.status && <span className={styles.status}>{props.status}</span>}
+      {!!props.status && <span className={styles.status}>{props.status}</span>}
     </>
   )
 

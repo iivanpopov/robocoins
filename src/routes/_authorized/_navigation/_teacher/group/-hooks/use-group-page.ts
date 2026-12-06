@@ -1,19 +1,16 @@
-import { useLoaderData } from '@tanstack/react-router'
 import { useState } from 'react'
 
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { useGetTeacherGroupsTeacherGroupsGet } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
-import { useCurrentTime } from '#/hooks'
 import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
 import { parseGroupSchedule } from '#/routes/-lib'
 
 import { isGroupScheduleActive } from '../-lib'
 
 export const useGroupPage = () => {
-  const loaderData = useLoaderData({ from: '/_authorized/_navigation/_teacher/group/' })
-
   const [selectedTheme, setSelectedTheme] = useState<CourseCategoryFilter>(ALL_COURSE_CATEGORIES)
-  const now = useCurrentTime(loaderData.now)
+
+  const [now] = useState(() => new Date())
 
   const coursesQuery = useGetCoursesCourseGet({
     query: { throwOnError: true },
@@ -41,7 +38,7 @@ export const useGroupPage = () => {
       {
         ...group,
         schedule,
-        isActive: isGroupScheduleActive(schedule, new Date(now)),
+        isActive: isGroupScheduleActive(schedule, now),
         course_name: course.name,
         category: course.category,
         students_count: group.students_count ?? 0,

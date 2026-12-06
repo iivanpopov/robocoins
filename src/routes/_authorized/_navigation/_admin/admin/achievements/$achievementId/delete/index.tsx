@@ -2,23 +2,28 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
 
 import { useDeleteAchievementPage } from '../../-hooks'
-import { parseAchievementIdParams } from '../../-lib'
+import { getAchievementError, parseAchievementIdParams } from '../../-lib'
 
 import styles from './index.module.css'
 
 const DeleteAchievementPage = () => {
-  const { state, mutations, functions } = useDeleteAchievementPage()
+  const { state, queries, mutations, functions } = useDeleteAchievementPage()
 
   const t = useTranslate()
 
+  const loadError = getAchievementError(queries.achievements.error)
+  const loadErrorMessage = loadError ? t(loadError) : undefined
+  const deleteError = getAchievementError(mutations.delete.error)
+  const deleteErrorMessage = deleteError ? t(deleteError) : undefined
+
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
-      <PageLayout.Header align="end">
+    <Page.Root className={styles.page}>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/achievements" />}
@@ -26,24 +31,28 @@ const DeleteAchievementPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.achievements.delete.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('admin.achievements.delete.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
 
       {state.isPending && <Loader grow />}
 
       {state.isError && (
-        <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t(state.errorKey ?? 'admin.achievements.error.load')}
-        </InlineError>
+        <RequestError
+          error={queries.achievements.error}
+          fallback={t('admin.achievements.error.load')}
+          message={loadErrorMessage}
+          onRetry={functions.handleRetry}
+          isRetrying={state.isFetching}
+        />
       )}
 
       {state.isNotFound && (
         <p className={styles.notice}>{t('admin.achievements.error.not-found')}</p>
       )}
 
-      {state.achievement && !mutations.delete.isSuccess && (
+      {!!state.achievement && !mutations.delete.isSuccess && (
         <section className={styles.section}>
           <div className={styles.achievement}>
             <AchievementArtwork requiredCoins={state.achievement.required_coins} size="lg" />
@@ -59,12 +68,13 @@ const DeleteAchievementPage = () => {
           </div>
 
           {mutations.delete.isError && (
-            <InlineError
+            <RequestError
+              error={mutations.delete.error}
+              fallback={t('admin.achievements.delete.error')}
+              message={deleteErrorMessage}
               onRetry={functions.handleConfirmDelete}
               isRetrying={mutations.delete.isPending}
-            >
-              {t(state.deleteErrorKey ?? 'admin.achievements.delete.error')}
-            </InlineError>
+            />
           )}
 
           <Button
@@ -79,18 +89,16 @@ const DeleteAchievementPage = () => {
         </section>
       )}
 
-      {mutations.delete.isSuccess && state.deletedAchievement && (
+      {mutations.delete.isSuccess && !!state.deletedAchievement && (
         <section className={styles.section} role="status">
-          <span aria-hidden="true" className={styles['success-icon']}>
+          <span aria-hidden="true" className={styles.successIcon}>
             <span className="i-ph:check-circle-bold" />
           </span>
-          <PageLayout.Heading>
-            <PageLayout.Title>{t('admin.achievements.delete.result.title')}</PageLayout.Title>
-            <PageLayout.Description>
-              {t('admin.achievements.delete.result.description')}
-            </PageLayout.Description>
-          </PageLayout.Heading>
-          <p className={styles['deleted-name']}>{state.deletedAchievement.name}</p>
+          <Page.Heading>
+            <Page.Title>{t('admin.achievements.delete.result.title')}</Page.Title>
+            <Page.Description>{t('admin.achievements.delete.result.description')}</Page.Description>
+          </Page.Heading>
+          <p className={styles.deletedName}>{state.deletedAchievement.name}</p>
           <div className={styles.actions}>
             <Button nativeButton={false} render={<Link to="/admin/achievements" />}>
               {t('admin.achievements.create.success.open')}
@@ -99,9 +107,9 @@ const DeleteAchievementPage = () => {
         </section>
       )}
 
-      {state.achievement && (
+      {!!state.achievement && (
         <AlertDialog.Root open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
-          <AlertDialog.Content size="sm">
+          <AlertDialog.Content>
             <AlertDialog.Header>
               <AlertDialog.Title>{t('admin.achievements.delete.confirm.title')}</AlertDialog.Title>
               <AlertDialog.Description>
@@ -123,13 +131,13 @@ const DeleteAchievementPage = () => {
           </AlertDialog.Content>
         </AlertDialog.Root>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/',
 )({
-  params: { parse: (params) => parseAchievementIdParams(params) },
+  params: { parse: parseAchievementIdParams },
   component: DeleteAchievementPage,
 })

@@ -2,6 +2,8 @@ export const GOAL_BALANCE = 200
 export const CURRENT_TARGET_PRODUCT = 'arduino-uno'
 export const HISTORY_TRANSACTION_FETCH_LIMIT = 50
 export const HISTORY_MINIMUM_TRANSACTIONS = 3
+export const DAY_DURATION_IN_MS = 86_400_000
+export const STUDENT_WINTER = true
 
 export const GREETING_PAIRS = [
   {

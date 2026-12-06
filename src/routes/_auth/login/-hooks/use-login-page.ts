@@ -31,7 +31,7 @@ export const useLoginPage = () => {
   })
 
   const isSignInDisabled = loginMutation.isPending || googleMutation.isPending
-  const hasPasswordError = Boolean(passwordField.error || loginMutation.isError)
+  const hasPasswordError = !!(passwordField.error || loginMutation.isError)
   const passwordType = isPasswordVisible ? 'text' : 'password'
 
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {

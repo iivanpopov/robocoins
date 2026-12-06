@@ -84,8 +84,12 @@ declare module '@kanjou/react' {
       'courses.label': {}
       'courses.name': {}
       'courses.title': {}
+      'error.connection': {}
       'error.description': {}
+      'error.forbidden': {}
       'error.retry': {}
+      'error.session': {}
+      'error.timeout': {}
       'google.callback.loading': {}
       'field.action.label': {}
       'field.avatar.label': {}
@@ -183,6 +187,16 @@ declare module '@kanjou/react' {
       'step.success.profile': {}
       'student.profile.edit': {}
       'teachers.empty': {}
+      'profile.edit.personalization': {}
+      'profile.edit.ring.current': {}
+      'profile.edit.ring.double': {}
+      'profile.edit.ring.none': {}
+      'profile.edit.ring.orbital': {}
+      'profile.edit.ring.outline': {}
+      'profile.edit.ring.soon': {}
+      'profile.edit.ring.star': {}
+      'profile.edit.tab.avatar': {}
+      'profile.edit.tab.ring': {}
       'teachers.name': {}
       'teachers.title': {}
       'validation.name-unchanged': {}
@@ -355,19 +369,11 @@ declare module '@kanjou/react' {
         saved: DefaultMessageValue
         failed: DefaultMessageValue
       }
-      'profile.edit.personalization': {}
-      'profile.edit.ring.current': {}
-      'profile.edit.ring.double': {}
       'profile.edit.ring.error': {}
-      'profile.edit.ring.none': {}
-      'profile.edit.ring.orbital': {}
-      'profile.edit.ring.outline': {}
-      'profile.edit.ring.soon': {}
-      'profile.edit.ring.star': {}
       'profile.edit.save': {}
-      'profile.edit.tab.avatar': {}
-      'profile.edit.tab.ring': {}
       'profile.goal.change': {}
+      'winter.snow.pause': {}
+      'winter.snow.resume': {}
       'profile.goal.choose': {}
       'profile.goal.claim': {}
       'profile.goal.completed': {}
@@ -419,6 +425,7 @@ declare module '@kanjou/react' {
       'shop.view.label': {}
       'shop.view.list': {}
       'student.profile.title': {}
+      'award.cancel.confirm.keep': {}
       'award.cancel.confirm.trigger': { amount: { __fn: 'number' } }
       'award.cancel.error': {}
       'award.cancel.locked': {}
@@ -482,6 +489,7 @@ declare module '@kanjou/react' {
       'student.edit.avatar.change': {}
       'student.edit.avatar.error': {}
       'student.edit.groups.add-action': {}
+      'student.edit.groups.add-confirm-action': {}
       'student.edit.groups.add-confirm-title': {}
       'student.edit.groups.add-picker-title': {}
       'student.edit.groups.confirm.add-description': {
@@ -502,13 +510,13 @@ declare module '@kanjou/react' {
         group: DefaultMessageValue
       }
       'student.edit.groups.remove-confirm-title': {}
-      'student.edit.groups.remove.description': { group: DefaultMessageValue }
       'student.edit.groups.source-empty': {}
       'student.edit.groups.success': {}
       'student.edit.groups.target-empty': {}
       'student.edit.groups.transfer-action': {}
       'student.edit.groups.transfer-confirm-title': {}
       'student.edit.groups.transfer-picker-title': {}
+      'student.edit.nickname.disabled-hint': {}
       'student.edit.nickname.error': {}
       'student.empty': {}
       'student.group-empty': {}
@@ -1254,8 +1262,6 @@ declare module '@kanjou/react' {
       'admin.streak.update.submit': {}
       'admin.streak.update.unavailable': {}
       'admin.streak.validation.days': {}
-      'error.forbidden': {}
-      'error.session': {}
       'group.practice.title': {}
     }
   }

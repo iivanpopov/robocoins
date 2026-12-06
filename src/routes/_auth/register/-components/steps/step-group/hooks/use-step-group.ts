@@ -16,7 +16,7 @@ export const useStepGroup = () => {
   const course = coursesQuery.data?.find(
     (item) =>
       item.category === navigation.category &&
-      item.groups?.length &&
+      !!item.groups?.length &&
       register.state.courseIds?.includes(item.id),
   )
   const group = course?.groups?.find((item) => register.state.groupIds?.includes(item.id))

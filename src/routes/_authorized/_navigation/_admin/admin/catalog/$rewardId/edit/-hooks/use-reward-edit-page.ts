@@ -9,7 +9,6 @@ import {
   createEmptyRewardDraft,
   getRewardDraftErrors,
   getRewardDraftFromReward,
-  getRewardRequestErrorKey,
   haveRewardDraftsChanged,
 } from '../../../-lib'
 
@@ -72,9 +71,6 @@ export const useRewardEditPage = () => {
   const errors = isSubmitted ? getRewardDraftErrors(draft) : {}
   const isDirty = savedDraft ? haveRewardDraftsChanged(draft, savedDraft) : false
   const canSubmit = isDirty || !!imagePicker.state.selection
-  const errorKey = rewardQuery.isError
-    ? getRewardRequestErrorKey(rewardQuery.error, 'admin.catalog.error.load')
-    : null
 
   return {
     state: {
@@ -87,7 +83,6 @@ export const useRewardEditPage = () => {
       isPending: rewardQuery.isPending,
       isError: rewardQuery.isError,
       isFetching: rewardQuery.isFetching,
-      errorKey,
       isDirty,
       canSubmit,
     },

@@ -1,6 +1,5 @@
 export * from './admin-group-row'
 export * from './admin-learning-nav'
 export * from './admin-people-nav'
-export * from './api-error-notice'
 export * from './membership-result-panel'
 export * from './section-placeholder'

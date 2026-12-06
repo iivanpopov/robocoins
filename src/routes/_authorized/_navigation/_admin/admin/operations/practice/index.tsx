@@ -1,10 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useSearch } from '@tanstack/react-router'
 
-import { AlertDialog, Button, IconButton, InputGroup, Loader, Select } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { AlertDialog, Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
 
-import { ApiErrorNotice } from '../../-components'
+import { getOperationError } from '../-lib'
 import { GROUP_FILTER_ALL } from '../../-constants'
 import { PracticeGroupOption, PracticeResult } from './-components'
 import { usePracticePage } from './-hooks'
@@ -26,18 +27,16 @@ export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/oper
 })
 
 const PracticeContent = () => {
-  const { state, functions } = usePracticePage()
+  const { state, queries, mutations, functions } = usePracticePage()
 
   const t = useTranslate()
 
-  const courseItems = [
-    { value: GROUP_FILTER_ALL, label: t('filters.all-courses') },
-    ...state.courses.map((course) => ({ value: String(course.id), label: course.name })),
-  ]
+  const awardError = mutations.award.isError ? getOperationError(mutations.award.error, '') : ''
+  const awardErrorMessage = awardError ? t.unsafe(awardError) : undefined
 
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header position="center">
+    <Page.Root className={styles.page}>
+      <Page.Header position="center">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/operations" />}
@@ -45,30 +44,27 @@ const PracticeContent = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading className={styles.heading}>
-          <PageLayout.Title>{t('group.practice.title')}</PageLayout.Title>
-          <PageLayout.Description>
-            {t('admin.operations.practice.description')}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading className={styles.heading}>
+          <Page.Title>{t('group.practice.title')}</Page.Title>
+          <Page.Description>{t('admin.operations.practice.description')}</Page.Description>
+        </Page.Heading>
+      </Page.Header>
 
       <article className={styles.card}>
-        <header className={styles['card-header']}>
-          <h2 className={styles['card-title']}>{t('groups.select.placeholder')}</h2>
-          <p className={styles['card-description']}>
+        <header className={styles.cardHeader}>
+          <h2 className={styles.cardTitle}>{t('groups.select.placeholder')}</h2>
+          <p className={styles.cardDescription}>
             {t('admin.operations.practice.select-description')}
           </p>
         </header>
 
         {state.coursesIsPending && <Loader grow />}
-        {state.coursesIsError && !!state.coursesErrorKind && (
-          <ApiErrorNotice
-            kind={state.coursesErrorKind}
+        {state.coursesIsError && (
+          <RequestError
+            error={queries.courses.error}
             fallback={t('courses.error.load')}
             onRetry={functions.handleRetryCourses}
             isRetrying={state.coursesIsFetching}
-            onLogin={functions.handleLogin}
           />
         )}
 
@@ -88,32 +84,36 @@ const PracticeContent = () => {
                   autoComplete="off"
                 />
               </InputGroup.Root>
-              <Select.Root
+              <Combobox.Root
                 value={state.courseFilter}
                 onValueChange={(value) => functions.handleCourseFilterChange(value ?? '')}
-                items={courseItems}
               >
-                <Select.Trigger aria-label={t('filters.course')}>
-                  <Select.Value placeholder={t('filters.all-courses')} />
-                </Select.Trigger>
-                <Select.Content>
-                  {courseItems.map((item) => (
-                    <Select.Item key={item.value} value={item.value}>
-                      {item.label}
-                    </Select.Item>
-                  ))}
-                </Select.Content>
-              </Select.Root>
+                <Combobox.Input
+                  placeholder={t('filters.all-courses')}
+                  aria-label={t('filters.course')}
+                />
+                <Combobox.Content>
+                  <Combobox.List>
+                    <Combobox.Item value={GROUP_FILTER_ALL}>
+                      {t('filters.all-courses')}
+                    </Combobox.Item>
+                    {state.courses.map((course) => (
+                      <Combobox.Item key={course.id} value={String(course.id)}>
+                        {course.name}
+                      </Combobox.Item>
+                    ))}
+                  </Combobox.List>
+                </Combobox.Content>
+              </Combobox.Root>
             </div>
 
             {state.groupsIsPending && <Loader grow />}
-            {state.groupsIsError && !!state.groupsErrorKind && (
-              <ApiErrorNotice
-                kind={state.groupsErrorKind}
+            {state.groupsIsError && (
+              <RequestError
+                error={state.groupsError}
                 fallback={t('groups.error.load')}
                 onRetry={functions.handleRetryGroups}
                 isRetrying={state.groupsIsFetching}
-                onLogin={functions.handleLogin}
               />
             )}
 
@@ -163,22 +163,21 @@ const PracticeContent = () => {
 
         {!!state.selectedGroup && (
           <section className={styles.selected}>
-            <div className={styles['selected-heading']}>
-              <h3 className={styles['selected-title']}>{state.selectedGroup.name}</h3>
-              <p className={styles['selected-course']}>{state.selectedGroup.courseName}</p>
+            <div className={styles.selectedHeading}>
+              <h3 className={styles.selectedTitle}>{state.selectedGroup.name}</h3>
+              <p className={styles.selectedCourse}>{state.selectedGroup.courseName}</p>
             </div>
             {state.groupIsPending && <Loader grow />}
-            {state.groupIsError && !!state.groupErrorKind && (
-              <ApiErrorNotice
-                kind={state.groupErrorKind}
+            {state.groupIsError && (
+              <RequestError
+                error={queries.group.error}
                 fallback={t('admin.operations.practice.group-error')}
                 onRetry={functions.handleRetryGroup}
                 isRetrying={state.groupIsFetching}
-                onLogin={functions.handleLogin}
               />
             )}
             {!state.groupIsPending && !state.groupIsError && (
-              <p className={styles['selected-count']}>
+              <p className={styles.selectedCount}>
                 {t('group.students-count', { count: state.groupStudentsCount })}
               </p>
             )}
@@ -195,29 +194,29 @@ const PracticeContent = () => {
           </section>
         )}
 
-        {!!state.awardErrorKey && !!state.awardErrorKind && (
-          <ApiErrorNotice
-            kind={state.awardErrorKind}
-            fallback={t.unsafe(state.awardErrorKey)}
-            onLogin={functions.handleLogin}
+        {mutations.award.isError && !state.unknownResult && (
+          <RequestError
+            error={mutations.award.error}
+            fallback={t('admin.operations.practice.error')}
+            message={awardErrorMessage}
           />
         )}
 
         {state.unknownResult && (
           <section className={styles.unknown} role="alert">
-            <span aria-hidden="true" className={styles['unknown-icon']}>
+            <span aria-hidden="true" className={styles.unknownIcon}>
               <span className="i-ph:warning-circle-bold" />
             </span>
-            <div className={styles['unknown-details']}>
-              <h2 className={styles['unknown-title']}>{t('admin.balance.unknown.title')}</h2>
-              <p className={styles['unknown-description']}>
+            <div className={styles.unknownDetails}>
+              <h2 className={styles.unknownTitle}>{t('admin.balance.unknown.title')}</h2>
+              <p className={styles.unknownDescription}>
                 {t('admin.operations.practice.unknown-description')}
               </p>
               {state.unknownHistoryChecked && (
-                <p className={styles['unknown-success']}>{t('admin.balance.unknown.checked')}</p>
+                <p className={styles.unknownSuccess}>{t('admin.balance.unknown.checked')}</p>
               )}
               {state.unknownReadError && (
-                <p className={styles['unknown-error']} role="status">
+                <p className={styles.unknownError} role="status">
                   {t('admin.operations.practice.unknown-verify-error')}
                 </p>
               )}
@@ -257,7 +256,7 @@ const PracticeContent = () => {
       )}
 
       <AlertDialog.Root open={state.isConfirmOpen} onOpenChange={functions.handleConfirmOpenChange}>
-        <AlertDialog.Content size="sm">
+        <AlertDialog.Content>
           <AlertDialog.Header>
             <AlertDialog.Title>{t('admin.operations.practice.confirm.title')}</AlertDialog.Title>
             {!!state.selectedGroup && (
@@ -284,6 +283,6 @@ const PracticeContent = () => {
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

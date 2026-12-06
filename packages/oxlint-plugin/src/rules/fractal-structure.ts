@@ -1,6 +1,7 @@
 import { defineRule, type ESTree } from 'vite-plus/lint/plugins'
 
-import { getSrcRelativePath, isKebabCase } from '../lib/path'
+import { isKebabCase } from '../lib/naming'
+import { getSrcRelativePath } from '../lib/path'
 
 const FORBIDDEN_SLICES = new Set(['utils', 'types', 'actions', '-utils', '-types', '-actions'])
 const SLICE_DIRS = new Set([
@@ -30,7 +31,7 @@ const isValidSegmentName = (segment: string, isFile: boolean): boolean => {
   }
   if (baseName.startsWith('_') || baseName.startsWith('-')) {
     const stripped = baseName.slice(1)
-    return Boolean(stripped.length) && isKebabCase(stripped)
+    return !!stripped.length && isKebabCase(stripped)
   }
   return isKebabCase(baseName)
 }

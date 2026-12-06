@@ -23,7 +23,7 @@
   border-radius: var(--rounded-lg);
 }
 
-.success-icon {
+.successIcon {
   font-size: 2.5rem;
   color: var(--foreground);
 }
@@ -37,20 +37,20 @@
   margin: 0;
 }
 
-.summary-row {
+.summaryRow {
   display: flex;
   gap: var(--spacing-md);
   align-items: baseline;
   justify-content: space-between;
 }
 
-.summary-row dt {
+.summaryRow dt {
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--muted-foreground);
 }
 
-.summary-row dd {
+.summaryRow dd {
   display: flex;
   gap: var(--spacing-xs);
   align-items: center;
@@ -60,7 +60,7 @@
   text-align: right;
 }
 
-.image-preview {
+.imagePreview {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
@@ -68,18 +68,18 @@
   border-top: 1px solid var(--divider);
 }
 
-.preview-title {
+.previewTitle {
   font-size: 0.875rem;
   color: var(--foreground);
 }
 
-.preview-body {
+.previewBody {
   display: flex;
   gap: var(--spacing-md);
   align-items: flex-start;
 }
 
-.preview-media {
+.previewMedia {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -93,13 +93,13 @@
   border-radius: var(--rounded-sm);
 }
 
-.preview-media img {
+.previewMedia img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.preview-description {
+.previewDescription {
   flex: 1;
   font-size: 0.8125rem;
   font-weight: 400;
@@ -107,13 +107,13 @@
   color: var(--muted-foreground);
 }
 
-.preview-error {
+.previewError {
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--error-text);
 }
 
-.image-empty {
+.imageEmpty {
   font-size: 0.8125rem;
   font-weight: 450;
   line-height: 1.45;
@@ -126,8 +126,8 @@
   gap: var(--spacing-sm);
 }
 
-.primary-action,
-.secondary-action {
+.primaryAction,
+.secondaryAction {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -142,26 +142,26 @@
   border-radius: var(--rounded-lg);
 }
 
-.primary-action {
+.primaryAction {
   color: var(--brand-foreground);
   background: var(--brand);
 }
 
-.primary-action:hover {
+.primaryAction:hover {
   background: var(--brand-hover);
 }
 
-.secondary-action {
+.secondaryAction {
   color: var(--foreground);
   background: var(--background);
 }
 
-.secondary-action:hover {
+.secondaryAction:hover {
   background: var(--muted);
 }
 
-.primary-action:focus-visible,
-.secondary-action:focus-visible {
+.primaryAction:focus-visible,
+.secondaryAction:focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
 }

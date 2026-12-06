@@ -21,7 +21,7 @@ export const useStepCourse = () => {
 
   const courses =
     coursesQuery.data?.filter(
-      (course) => course.category === navigation.category && course.groups?.length,
+      (course) => course.category === navigation.category && !!course.groups?.length,
     ) ?? []
   const selectedCourse = courses.find((course) => register.state.courseIds?.includes(course.id))
   const selectedGroup = selectedCourse?.groups?.find((group) =>

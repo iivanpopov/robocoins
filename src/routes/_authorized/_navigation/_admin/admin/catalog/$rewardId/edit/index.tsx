@@ -3,10 +3,11 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
 import { Button, IconButton, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
 
 import { RewardActionNotice, RewardFields, RewardImagePicker } from '../../-components'
+import { getRewardError } from '../../-lib'
 import { RewardParamsSchema } from '../../-schemas'
 import { useRewardEditPage } from './-hooks'
 
@@ -32,13 +33,16 @@ export const Route = createFileRoute(
 })
 
 const RewardEditContent = () => {
-  const { state, functions, features } = useRewardEditPage()
+  const { state, queries, functions, features } = useRewardEditPage()
 
   const t = useTranslate()
 
+  const error = getRewardError(queries.reward.error)
+  const errorMessage = error ? t(error) : undefined
+
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
-      <PageLayout.Header align="end">
+    <Page.Root className={styles.page}>
+      <Page.Header align="end">
         <IconButton
           onClick={functions.handleBack}
           title={t('admin.catalog.edit.back')}
@@ -46,21 +50,25 @@ const RewardEditContent = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.catalog.edit.title')}</PageLayout.Title>
-          <PageLayout.Description>{t('admin.catalog.edit.description')}</PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('admin.catalog.edit.title')}</Page.Title>
+          <Page.Description>{t('admin.catalog.edit.description')}</Page.Description>
+        </Page.Heading>
+      </Page.Header>
 
       {state.isPending && <Loader grow />}
 
       {state.isError && (
-        <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t(state.errorKey ?? 'admin.catalog.error.load')}
-        </InlineError>
+        <RequestError
+          error={queries.reward.error}
+          fallback={t('admin.catalog.error.load')}
+          message={errorMessage}
+          onRetry={functions.handleRetry}
+          isRetrying={state.isFetching}
+        />
       )}
 
-      {state.reward && (
+      {!!state.reward && (
         <>
           <form className={styles.form} noValidate onSubmit={functions.handleSubmit}>
             <RewardFields
@@ -93,6 +101,6 @@ const RewardEditContent = () => {
           </form>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

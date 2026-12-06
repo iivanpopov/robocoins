@@ -4,18 +4,18 @@
   gap: var(--spacing-md);
 }
 
-.card-header {
+.cardHeader {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
 }
 
-.card-title {
+.cardTitle {
   font-size: 1.125rem;
   color: var(--foreground);
 }
 
-.batch-summary {
+.batchSummary {
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.4;
@@ -33,7 +33,7 @@
   color: var(--muted-foreground);
 }
 
-.selection-actions {
+.selectionActions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-xs);
@@ -51,12 +51,6 @@
 .directions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spacing-xs);
-}
-
-.reasons {
-  display: flex;
-  flex-wrap: wrap;
   gap: var(--spacing-xs);
 }
 

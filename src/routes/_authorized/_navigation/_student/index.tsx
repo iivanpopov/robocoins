@@ -10,9 +10,9 @@ import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from '#/api/hoo
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import type { StudentProfileResponse } from '#/api/types'
 import { Loader } from '#/components/ui'
-import { readExpiringStorage, writeExpiringStorage } from '#/lib/storage'
+import { writeExpiringStorage } from '#/lib/storage'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 import { LAST_LOG_ON_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants'
 import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
 
@@ -21,31 +21,32 @@ import {
   GoalCard,
   HistoryPreview,
   LeaderboardPreview,
+  Snowfall,
   StudentHeader,
+  WinterScene,
 } from './-components'
 import { DailyMission } from './-components/daily-mission'
 import {
   getWeeklyLeaderboardQueryOptions,
   getWeeklyLeaderboardRankQueryOptions,
 } from './-components/leaderboard'
-import { HISTORY_TRANSACTION_FETCH_LIMIT } from './-constants'
+import { HISTORY_TRANSACTION_FETCH_LIMIT, STUDENT_WINTER } from './-constants'
 import { useStudentPage } from './-hooks'
-import { getSavedGoalProgressSnapshot, getStudentRewardCategoriesQueryOptions } from './-lib'
+import {
+  getSavedGoalProgressSnapshot,
+  getSavedLastLogOn,
+  getStudentRewardCategoriesQueryOptions,
+} from './-lib'
 
 import styles from './index.module.css'
 
-const getSavedLastLogOn = () => {
-  const saved = readExpiringStorage(LAST_LOG_ON_STORAGE_KEY)
-  if (typeof saved === 'number' && Number.isFinite(saved) && saved > 0) return saved
-  return null
-}
-
 const StudentPage = () => {
   const { state, queries, functions } = useStudentPage()
+
   const t = useTranslate()
 
   return (
-    <PageLayout.Root variant="comfortable" render={<main />} className={styles.page}>
+    <Page.Root render={<main />} className={styles.root}>
       <StudentHeader
         name={state.profile.name}
         avatar={state.avatar}
@@ -61,14 +62,17 @@ const StudentPage = () => {
         </InlineError>
       )}
       {!state.isGoalPending && !state.isGoalError && (
-        <GoalCard
-          goal={state.goal}
-          balance={state.profile.balance}
-          remainingBalance={state.remainingBalance}
-          progressPercent={state.goalProgressDisplay}
-          isCompleted={state.goalCompleted}
-          onOpenShop={functions.handleChangeGoal}
-        />
+        <GoalCard.Root>
+          <GoalCard.Content
+            goal={state.goal}
+            balance={state.profile.balance}
+            remainingBalance={state.remainingBalance}
+            progressPercent={state.goalProgressDisplay}
+            isCompleted={state.goalCompleted}
+            onOpenShop={functions.handleChangeGoal}
+          />
+          {STUDENT_WINTER && <GoalCard.Snow />}
+        </GoalCard.Root>
       )}
       <DailyMission studentId={state.profile.id} />
       <AchievementsPreview.Root>
@@ -88,29 +92,30 @@ const StudentPage = () => {
         onRetry={functions.handleRetryHistory}
         onViewAll={functions.handleViewHistory}
       />
-    </PageLayout.Root>
+      {STUDENT_WINTER && <WinterScene />}
+      {STUDENT_WINTER && <Snowfall />}
+    </Page.Root>
   )
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_student/')({
-  beforeLoad: (props) => {
-    const renderedAt = Date.now()
-    const studentId = (props.context.user as StudentProfileResponse).id
-    const lastLogOn = getSavedLastLogOn() ?? renderedAt
+  beforeLoad: ({ context }) => {
+    const studentId = (context.user as StudentProfileResponse).id
+    const lastLogOn = getSavedLastLogOn() ?? Date.now()
     const goalProgressSnapshot = getSavedGoalProgressSnapshot(studentId)
-    return { lastLogOn, renderedAt, goalProgressSnapshot }
+    return { lastLogOn, goalProgressSnapshot }
   },
-  loader: async (props) => {
-    const profile = props.context.user as StudentProfileResponse
+  loader: async ({ context }) => {
+    const profile = context.user as StudentProfileResponse
     return Promise.allSettled([
-      props.context.queryClient
+      context.queryClient
         .query(
           getStudentByIdStudentStudentIdGetQueryOptions({
             path: { student_id: profile.id },
           }),
         )
         .catch(() => undefined),
-      props.context.queryClient
+      context.queryClient
         .query({
           ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({
             path: { student_id: profile.id },
@@ -119,7 +124,7 @@ export const Route = createFileRoute('/_authorized/_navigation/_student/')({
           staleTime: 0,
         })
         .catch(() => undefined),
-      props.context.queryClient
+      context.queryClient
         .query({
           ...getStudentStreakStudentStudentIdStreakGetQueryOptions({
             path: { student_id: profile.id },
@@ -128,34 +133,32 @@ export const Route = createFileRoute('/_authorized/_navigation/_student/')({
           staleTime: 0,
         })
         .catch(() => undefined),
-      props.context.queryClient.query(
+      context.queryClient.query(
         getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions({
           path: { student_id: profile.id },
           query: { limit: HISTORY_TRANSACTION_FETCH_LIMIT },
         }),
       ),
-      props.context.queryClient.query(
+      context.queryClient.query(
         getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions(),
       ),
-      props.context.queryClient.query(
+      context.queryClient.query(
         getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({
           path: { student_id: profile.id },
         }),
       ),
-      props.context.queryClient
+      context.queryClient
         .query(
           getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions({
             path: { student_id: profile.id },
           }),
         )
         .catch(() => undefined),
-      props.context.queryClient
-        .query(getStudentRewardCategoriesQueryOptions(props.context.queryClient, profile))
+      context.queryClient
+        .query(getStudentRewardCategoriesQueryOptions(context.queryClient, profile))
         .catch(() => undefined),
-      props.context.queryClient
-        .infiniteQuery(getWeeklyLeaderboardQueryOptions(3))
-        .catch(() => undefined),
-      props.context.queryClient
+      context.queryClient.infiniteQuery(getWeeklyLeaderboardQueryOptions(3)).catch(() => undefined),
+      context.queryClient
         .query(getWeeklyLeaderboardRankQueryOptions(profile.id))
         .catch(() => undefined),
     ])

@@ -1,12 +1,12 @@
 import { useTranslate } from '@kanjou/react'
-import { type AnimationEvent, useEffect, useRef } from 'react'
+import { type AnimationEvent, useEffect, useRef, useState } from 'react'
 
 import type { BalanceTransactionResponse } from '#/api/types'
 import { cn } from '#/lib/cn'
 import { formatSignedAmount } from '#/routes/-lib'
 import { isTransactionCancellable } from '#/routes/_authorized/-lib'
 
-import { useTransactionSwipe, useTransactionTime } from '../hooks'
+import { useTransactionTime } from '../hooks'
 
 import styles from './transaction-item.module.css'
 
@@ -27,7 +27,7 @@ export const TransactionItem = ({
 }: TransactionItemProps) => {
   const t = useTranslate()
 
-  const elementReference = useRef<HTMLDivElement>(null)
+  const [isConfirming, setIsConfirming] = useState(false)
   const triggerReference = useRef<HTMLButtonElement>(null)
   const backReference = useRef<HTMLButtonElement>(null)
   const pendingFocus = useRef<'trigger' | 'confirmation' | null>(null)
@@ -35,35 +35,27 @@ export const TransactionItem = ({
 
   const isCancellable = isTransactionCancellable(transaction, true)
 
-  const swipe = useTransactionSwipe(
-    {
-      isEnabled: isEnabled && isCancellable,
-    },
-    elementReference,
-  )
-
   const isLocked = !transaction.cancelled_at && !isCancellable
   const isPlus = transaction.operation === 'deposit'
   const amountTone = isPlus ? 'positive' : 'negative'
   const cancelLabel = t('award.cancel.confirm.trigger', { amount: transaction.amount })
-  const confirmSurfaceTransform = swipe.isConfirming
-    ? 'translateX(0)'
-    : `translateX(calc(100% - ${swipe.offset}px))`
 
   const handleOpenConfirmation = () => {
+    if (!isEnabled || !isCancellable) return
+
     pendingFocus.current = 'confirmation'
-    swipe.handleOpenConfirmation()
+    setIsConfirming(true)
   }
 
   const handleCloseConfirmation = () => {
     pendingFocus.current = 'trigger'
-    swipe.handleCloseConfirmation()
+    setIsConfirming(false)
   }
 
   const handleConfirmCancel = () => {
-    if (!isEnabled || !isCancellable || !swipe.isConfirming) return
+    if (!isEnabled || !isCancellable || !isConfirming) return
 
-    swipe.handleCloseConfirmation()
+    setIsConfirming(false)
     onCancel(transaction.id)
   }
 
@@ -74,61 +66,45 @@ export const TransactionItem = ({
   }
 
   useEffect(() => {
-    if (swipe.isConfirming && pendingFocus.current === 'confirmation') {
+    if (isConfirming && pendingFocus.current === 'confirmation') {
       backReference.current?.focus({ preventScroll: true })
     }
-    if (!swipe.isConfirming && pendingFocus.current === 'trigger') {
+    if (!isConfirming && pendingFocus.current === 'trigger') {
       triggerReference.current?.focus({ preventScroll: true })
     }
     pendingFocus.current = null
-  }, [swipe.isConfirming])
+  }, [isConfirming])
 
   return (
     <div
-      ref={elementReference}
       className={styles.root}
-      data-ready={swipe.isReady || undefined}
-      data-confirming={swipe.isConfirming || undefined}
+      data-confirming={isConfirming || undefined}
       data-exiting={isExiting || undefined}
-      data-base-ui-swipe-ignore="x"
       onAnimationEnd={handleAnimationEnd}
     >
-      <div
-        className={styles.confirmation}
-        data-dragging={swipe.isDragging || undefined}
-        style={{ transform: confirmSurfaceTransform }}
-      >
-        <span aria-hidden="true" className={styles['confirm-indicator']}>
-          <span className="i-ph:arrow-counter-clockwise-bold" />
-        </span>
-        {swipe.isConfirming && (
-          <>
-            <button
-              type="button"
-              ref={backReference}
-              className={styles.action}
-              onClick={handleCloseConfirmation}
-              data-confirm-action=""
-            >
-              {t('action.back')}
-            </button>
-            <button
-              type="button"
-              className={styles.action}
-              disabled={!isEnabled || !isCancellable}
-              onClick={handleConfirmCancel}
-              data-confirm-action=""
-            >
-              {t('balance.cancel.action')}
-            </button>
-          </>
-        )}
-      </div>
-      <div
-        className={styles.item}
-        data-dragging={swipe.isDragging || undefined}
-        inert={swipe.isDragging || swipe.isConfirming || isExiting}
-      >
+      {isConfirming && (
+        <div className={styles.confirmation}>
+          <button
+            type="button"
+            ref={backReference}
+            className={styles.action}
+            data-variant="dismiss"
+            onClick={handleCloseConfirmation}
+          >
+            {t('award.cancel.confirm.keep')}
+          </button>
+          <button
+            type="button"
+            className={styles.action}
+            data-variant="confirm"
+            disabled={!isEnabled || !isCancellable}
+            onClick={handleConfirmCancel}
+          >
+            {t('action.cancel')}
+          </button>
+        </div>
+      )}
+      <div className={styles.item} inert={isConfirming || isExiting}>
         <span className={styles.amount} data-tone={amountTone}>
           {isPlus && formatSignedAmount(transaction.amount)}
           {!isPlus && formatSignedAmount(-transaction.amount)}
@@ -149,8 +125,10 @@ export const TransactionItem = ({
           <span
             aria-hidden="true"
             title={t('award.cancel.locked')}
-            className={cn('i-ph:lock-bold', styles['lock-indicator'])}
-          />
+            className={styles.lockIndicator}
+          >
+            <span className={cn('i-ph:lock-bold', styles.triggerIcon)} />
+          </span>
         )}
         {isCancellable && (
           <button
@@ -160,9 +138,12 @@ export const TransactionItem = ({
             disabled={!isEnabled}
             onClick={handleOpenConfirmation}
             aria-label={cancelLabel}
-            data-confirm-action=""
+            title={cancelLabel}
           >
-            {t('action.cancel')}
+            <span
+              aria-hidden="true"
+              className={cn('i-ph:arrow-counter-clockwise-bold', styles.triggerIcon)}
+            />
           </button>
         )}
       </div>

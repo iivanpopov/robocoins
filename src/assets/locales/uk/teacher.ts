@@ -1,4 +1,5 @@
 export default {
+  'award.cancel.confirm.keep': 'Залишити',
   'award.cancel.confirm.trigger': `
     .input {$amount :number}
     .match $amount
@@ -71,6 +72,7 @@ export default {
   'student.edit.avatar.change': 'Змінити аватар',
   'student.edit.avatar.error': 'Не вдалося зберегти аватар. Спробуйте ще раз.',
   'student.edit.groups.add-action': 'Додати в групу',
+  'student.edit.groups.add-confirm-action': 'Додати',
   'student.edit.groups.add-confirm-title': 'Додати учня в групу?',
   'student.edit.groups.add-picker-title': 'Додати в групу',
   'student.edit.groups.confirm.add-description': 'Учня {$student} буде додано в групу «{$group}».',
@@ -81,16 +83,15 @@ export default {
   'student.edit.groups.remove-action': 'Прибрати',
   'student.edit.groups.remove-confirm-action': 'Прибрати',
   'student.edit.groups.remove-confirm-description':
-    'Учень {$student} перестане складатися в групі «{$group}».',
+    'Учень {$student} перестане бути в групі «{$group}».',
   'student.edit.groups.remove-confirm-title': 'Прибрати учня з групи?',
-  'student.edit.groups.remove.description':
-    'Після переведення учень перестане складатися в групі «{$group}».',
-  'student.edit.groups.source-empty': 'Учень поки не складається в групах.',
+  'student.edit.groups.source-empty': 'Учень поки не входить до жодної групи.',
   'student.edit.groups.success': 'Групи учня оновлено.',
   'student.edit.groups.target-empty': 'Немає доступних груп для додавання.',
   'student.edit.groups.transfer-action': 'Перевести',
   'student.edit.groups.transfer-confirm-title': 'Перевести учня в іншу групу?',
   'student.edit.groups.transfer-picker-title': 'Перевести в групу',
+  'student.edit.nickname.disabled-hint': 'Змініть нікнейм, щоб зберегти',
   'student.edit.nickname.error': 'Не вдалося зберегти нікнейм. Спробуйте ще раз.',
   'student.empty': 'Учнів за вашим запитом не знайдено',
   'student.group-empty': 'У цій групі ще немає учнів',

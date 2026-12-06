@@ -12,7 +12,7 @@
   user-select: none;
 }
 
-.sky-canvas {
+.skyCanvas {
   width: 100%;
   height: 100%;
 }
@@ -29,8 +29,8 @@
 }
 
 @media (width < 640px) {
-  section.editing-page.editing-page {
-    padding-bottom: calc(9rem + var(--keyboard-inset, 0px) + env(safe-area-inset-bottom, 0px));
+  .page[data-editing] {
+    --page-bottom-inset: calc(9rem + var(--keyboard-inset, 0px) + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -58,7 +58,7 @@
   isolation: isolate;
 }
 
-.balance-icon {
+.balanceIcon {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -70,7 +70,7 @@
   transform: translate(-50%, -50%) rotate(-15deg);
 }
 
-.balance-amount {
+.balanceAmount {
   font-size: clamp(3rem, 18cqi, 6rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -86,12 +86,12 @@
   gap: var(--spacing-sm);
 }
 
-.section-title {
+.sectionTitle {
   font-size: 1.125rem;
   color: var(--foreground);
 }
 
-.group-list {
+.groupList {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
@@ -102,13 +102,13 @@
   color: var(--muted-foreground);
 }
 
-.course-list {
+.courseList {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-xs);
 }
 
-.course-chip {
+.courseChip {
   padding: 0.65rem 1.25rem;
   font-size: 1.125rem;
   font-weight: 600;

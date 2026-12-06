@@ -4,7 +4,6 @@ import { useGetAllRewardsRewardsGet } from '#/api/hooks/useGetAllRewardsRewardsG
 import type { CourseCategoryKey, RewardTypeKey } from '#/api/types'
 
 import { ALL_FILTER } from '../-constants'
-import { getRewardRequestErrorKey } from '../-lib'
 
 export const useCatalogPage = () => {
   const [searchQuery, setSearchQuery] = useState('')
@@ -53,9 +52,6 @@ export const useCatalogPage = () => {
   })
 
   const hasFilters = category !== ALL_FILTER || type !== ALL_FILTER || !!normalizedSearch
-  const errorKey = rewardsQuery.isError
-    ? getRewardRequestErrorKey(rewardsQuery.error, 'admin.catalog.error.load')
-    : null
 
   return {
     state: {
@@ -67,7 +63,6 @@ export const useCatalogPage = () => {
       isPending: rewardsQuery.isPending,
       isError: rewardsQuery.isError,
       isFetching: rewardsQuery.isFetching,
-      errorKey,
     },
     queries: {
       rewards: rewardsQuery,

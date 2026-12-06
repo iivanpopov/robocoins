@@ -4,7 +4,7 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
 import type { StudentProfileResponse } from '#/api/types'
 import { IconButton, Loader } from '#/components/ui'
-import { InlineError, PageLayout } from '#/routes/-components'
+import { InlineError, Page } from '#/routes/-components'
 import { AchievementShowcaseItem } from '#/routes/_authorized/-components'
 
 import { useAchievementsPage } from './-hooks'
@@ -17,16 +17,16 @@ const AchievementsPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root variant="comfortable" render={<main />}>
-      <PageLayout.Header align="end" position="center">
+    <Page.Root render={<main />}>
+      <Page.Header align="end" position="center">
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('achievements.back')}>
           <span className="i-ph:arrow-left-bold" aria-hidden="true" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('achievements.title')}</PageLayout.Title>
-          <PageLayout.Description>{t('achievements.description')}</PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('achievements.title')}</Page.Title>
+          <Page.Description>{t('achievements.description')}</Page.Description>
+        </Page.Heading>
+      </Page.Header>
 
       {state.isPending && <Loader grow role="status" aria-label={t('achievements.loading')} />}
 
@@ -65,7 +65,7 @@ const AchievementsPage = () => {
           </ul>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

@@ -32,13 +32,13 @@ export const StudentDrawer = (props: StudentDrawerProps) => {
       showSwipeHandle
     >
       <Drawer.Content>
-        {props.student && (
-          <div className={styles.layout}>
+        {!!props.student && (
+          <>
             <Drawer.Header>
-              <Drawer.Title className={styles['title-row']}>
+              <Drawer.Title className={styles.titleRow}>
                 <button
                   type="button"
-                  className={styles['student-wrap']}
+                  className={styles.studentWrap}
                   onClick={studentDrawer.handleViewProfile}
                   title={t('step.success.profile')}
                 >
@@ -48,10 +48,10 @@ export const StudentDrawer = (props: StudentDrawerProps) => {
                     avatarRing={props.student.avatar_ring}
                     className={styles.avatar}
                   />
-                  <span className={styles['student-details']}>
-                    <span className={styles['student-name']}>{props.student.name}</span>
+                  <span className={styles.studentDetails}>
+                    <span className={styles.studentName}>{props.student.name}</span>
                     <span
-                      className={styles['student-balance']}
+                      className={styles.studentBalance}
                       aria-label={`${t('coins.amount', { count: props.student.balance })} ${t('coins.unit', { count: props.student.balance })}`}
                     >
                       <span aria-hidden="true">
@@ -59,7 +59,7 @@ export const StudentDrawer = (props: StudentDrawerProps) => {
                       </span>
                       <span
                         aria-hidden="true"
-                        className={cn('i-ph:coin-bold', styles['balance-icon'])}
+                        className={cn('i-ph:coin-bold', styles.balanceIcon)}
                       />
                     </span>
                   </span>
@@ -90,7 +90,7 @@ export const StudentDrawer = (props: StudentDrawerProps) => {
                 onViewAll={studentDrawer.handleViewHistory}
               />
             </BalanceChange>
-          </div>
+          </>
         )}
       </Drawer.Content>
     </Drawer.Root>

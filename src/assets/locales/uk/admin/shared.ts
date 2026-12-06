@@ -137,7 +137,5 @@ export default {
   'admin.streak.update.submit': 'Зберегти',
   'admin.streak.update.unavailable': 'Спочатку запустіть стрик, щоб змінити кількість днів.',
   'admin.streak.validation.days': 'Вкажіть ціле число від 0.',
-  'error.forbidden': 'Недостатньо прав для цієї дії.',
-  'error.session': 'Сесія завершилася. Увійдіть знову, щоб продовжити.',
   'group.practice.title': 'Практика групи',
 }

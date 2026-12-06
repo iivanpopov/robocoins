@@ -13,7 +13,7 @@
   background: var(--background);
 }
 
-.shop-header {
+.shopHeader {
   position: relative;
   z-index: 2;
   display: flex;
@@ -27,11 +27,11 @@
   pointer-events: none;
 }
 
-.shop-header-solid {
+.shopHeaderSolid {
   background: var(--background);
 }
 
-.catalog-feedback {
+.catalogFeedback {
   position: absolute;
   inset: 88px var(--spacing-lg);
   z-index: 2;
@@ -41,7 +41,7 @@
   pointer-events: none;
 }
 
-.catalog-feedback > * {
+.catalogFeedback > * {
   pointer-events: auto;
 }
 
@@ -73,13 +73,13 @@
   color: var(--foreground);
 }
 
-.view-switch {
+.viewSwitch {
   display: flex;
   gap: var(--spacing-md);
   pointer-events: auto;
 }
 
-.view-switch button > [aria-hidden='true'] {
+.viewSwitch button > [aria-hidden='true'] {
   font-size: 1.125rem;
 }
 
@@ -93,7 +93,7 @@
   background: var(--background);
 }
 
-.reward-list {
+.rewardList {
   display: grid;
   gap: 16px;
   width: 100%;
@@ -102,7 +102,7 @@
   list-style: none;
 }
 
-.reward-card {
+.rewardCard {
   display: flex;
   align-items: center;
   width: 100%;
@@ -116,38 +116,38 @@
   box-shadow: var(--control-shadow);
 }
 
-.card-artwork {
+.cardArtwork {
   flex-shrink: 0;
   width: 100px;
 }
 
-.card-content {
+.cardContent {
   display: grid;
   gap: 8px;
   min-width: 0;
   padding: 8px;
 }
 
-.card-name {
+.cardName {
   font-size: 18px;
   font-weight: 550;
   overflow-wrap: anywhere;
 }
 
-.card-type {
+.cardType {
   font-size: 14px;
   color: var(--muted-foreground);
 }
 
-.card-price {
+.cardPrice {
   display: flex;
   gap: 6px;
   align-items: center;
 }
 
-.map-background,
-.star-background,
-.star-field {
+.mapBackground,
+.starBackground,
+.starField {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -155,12 +155,12 @@
   pointer-events: none;
 }
 
-.map-background {
+.mapBackground {
   overflow: clip;
   background: #12151e;
 }
 
-.star-field {
+.starField {
   --map-foreground: var(--background);
 
   pointer-events: auto;
@@ -173,12 +173,12 @@
   }
 }
 
-.star-field-hidden {
+.starFieldHidden {
   pointer-events: none;
   opacity: 0;
 }
 
-.star-background {
+.starBackground {
   inset: -100%;
   width: 300%;
   height: 300%;
@@ -203,7 +203,7 @@
   transform: translate(-50%, -50%);
 }
 
-.star-visual {
+.starVisual {
   position: relative;
   display: grid;
   place-items: center;
@@ -221,30 +221,30 @@
     box-shadow 160ms ease;
 }
 
-.star-point {
+.starPoint {
   position: absolute;
   width: 1em;
   height: 1em;
   color: var(--foreground);
 }
 
-.star-symbol {
+.starSymbol {
   position: absolute;
   visibility: hidden;
 }
 
-.star[data-near='true'] .star-visual,
-.star:hover .star-visual,
-.star:focus-visible .star-visual {
+.star[data-near='true'] .starVisual,
+.star:hover .starVisual,
+.star:focus-visible .starVisual {
   background: var(--brand);
   box-shadow: 3px 3px 0 var(--background);
 }
 
-.star[data-near='true'] .star-point {
+.star[data-near='true'] .starPoint {
   visibility: hidden;
 }
 
-.star[data-near='true'] .star-symbol {
+.star[data-near='true'] .starSymbol {
   visibility: visible;
 }
 
@@ -254,7 +254,7 @@
   border-radius: 50%;
 }
 
-.star-label {
+.starLabel {
   position: absolute;
   bottom: 50%;
   left: 50%;
@@ -279,7 +279,7 @@
     visibility 0s linear 240ms;
 }
 
-.star-name {
+.starName {
   display: block;
   max-width: 100%;
   overflow: hidden;
@@ -287,7 +287,7 @@
   text-shadow: 0 2px 0 var(--foreground);
 }
 
-.star-price {
+.starPrice {
   display: inline-flex;
   gap: 4px;
   align-items: center;
@@ -304,7 +304,7 @@
   box-shadow: 2px 2px 0 var(--foreground);
 }
 
-.star-label[aria-hidden='false'] {
+.starLabel[aria-hidden='false'] {
   visibility: visible;
   opacity: var(--label-opacity);
   transition-delay: 0s;
@@ -327,29 +327,29 @@
   animation: reward-screen-in 220ms ease-out both;
 }
 
-.detail-header,
-.detail-scroll,
-.detail-footer {
+.detailHeader,
+.detailScroll,
+.detailFooter {
   width: 100%;
   margin: 0 auto;
 }
 
-.detail-header {
+.detailHeader {
   padding: max(16px, env(safe-area-inset-top)) 120px 0 24px;
 }
 
-.detail-scroll {
+.detailScroll {
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
 }
 
-.detail-content {
+.detailContent {
   padding: 16px 24px 32px;
   animation: reward-content-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.detail-footer {
+.detailFooter {
   display: flex;
   gap: 24px;
   align-items: center;
@@ -380,7 +380,7 @@
   }
 }
 
-.detail-closing {
+.detailClosing {
   pointer-events: none;
   animation: reward-screen-out 260ms ease-in-out both;
 }
@@ -404,7 +404,7 @@
   flex-shrink: 0;
 }
 
-.reward-meta {
+.rewardMeta {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 16px;
@@ -413,7 +413,7 @@
   font-size: 14px;
 }
 
-.reward-type {
+.rewardType {
   display: flex;
   gap: 6px;
   align-items: center;
@@ -421,11 +421,11 @@
   letter-spacing: 0.02em;
 }
 
-.reward-category {
+.rewardCategory {
   color: var(--muted-foreground);
 }
 
-.detail-heading {
+.detailHeading {
   margin: 0;
   font-size: clamp(30px, 8.5vw, 36px);
   text-wrap: balance;
@@ -454,7 +454,7 @@
   font-size: 20px;
 }
 
-.goal-status {
+.goalStatus {
   margin-top: 18px;
   font-size: 15px;
   font-weight: 600;
@@ -462,11 +462,11 @@
   color: var(--success-text);
 }
 
-.goal-error {
+.goalError {
   margin-top: 18px;
 }
 
-.detail-actions {
+.detailActions {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -475,11 +475,11 @@
 }
 
 @media (width < 420px) {
-  .view-switch {
+  .viewSwitch {
     gap: var(--spacing-sm);
   }
 
-  .view-switch button {
+  .viewSwitch button {
     padding-inline: var(--spacing-sm);
   }
 
@@ -489,7 +489,7 @@
     font-size: 1rem;
   }
 
-  .detail-footer {
+  .detailFooter {
     gap: var(--spacing-md);
     padding-inline: var(--spacing-lg);
   }

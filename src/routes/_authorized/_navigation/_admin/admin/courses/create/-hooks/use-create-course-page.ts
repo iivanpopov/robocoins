@@ -7,8 +7,6 @@ import type { CourseResponse } from '#/api/types'
 import { useForm } from '#/hooks'
 
 import { createCourseFormOptions } from '../-lib'
-import type { CourseErrorKey } from '../../-lib'
-import { getCourseErrorKey } from '../../-lib'
 
 export const useCreateCoursePage = () => {
   const queryClient = useQueryClient()
@@ -42,21 +40,11 @@ export const useCreateCoursePage = () => {
     form.reset()
   }
 
-  let errorKey: CourseErrorKey | null = null
-  if (createCourseMutation.isError) {
-    if (createCourseMutation.error.status === 422) {
-      errorKey = 'admin.courses.create.error.validation'
-    } else {
-      errorKey = getCourseErrorKey(createCourseMutation.error, 'admin.courses.create.error')
-    }
-  }
-
   const isSubmitting = createCourseMutation.isPending || isFormSubmitting
 
   return {
     state: {
       createdCourse,
-      errorKey,
       isSubmitting,
     },
     mutations: { createCourse: createCourseMutation },

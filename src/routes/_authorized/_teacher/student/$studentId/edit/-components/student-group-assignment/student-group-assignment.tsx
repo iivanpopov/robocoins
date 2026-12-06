@@ -1,12 +1,13 @@
 import { useTranslate } from '@kanjou/react'
+import { useState } from 'react'
 
-import { AlertDialog, Button, Loader } from '#/components/ui'
+import { AlertDialog, Button, Loader, SectionHeader } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
-import { UserAvatar } from '#/routes/-components/user-avatar'
 import type { Avatar as AvatarName } from '#/routes/-constants'
 
 import { GroupPicker, MembershipRow } from './components'
+import { CONFIRM_LABELS } from './constants'
 import { useStudentGroupAssignment } from './hooks'
 
 import styles from './student-group-assignment.module.css'
@@ -20,12 +21,6 @@ export interface StudentGroupAssignmentProps {
   onSuccess: () => void
 }
 
-const CONFIRM_LABELS = {
-  add: 'student.edit.groups.add-action',
-  transfer: 'student.edit.groups.transfer-action',
-  remove: 'student.edit.groups.remove-confirm-action',
-} as const
-
 export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
   const assignment = useStudentGroupAssignment(props)
   const t = useTranslate()
@@ -34,22 +29,31 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
   const options = assignment.state.groupOptions
   const hasOptions = !options.isPending && !options.isError
   const confirmation = assignment.state.confirmation
+  const [lastConfirmation, setLastConfirmation] = useState(confirmation)
+
+  if (confirmation && confirmation !== lastConfirmation) {
+    setLastConfirmation(confirmation)
+  }
+
+  const displayedConfirmation = confirmation ?? lastConfirmation
 
   return (
     <div className={styles.layout}>
-      <div className={styles.toolbar}>
-        <span className={styles.hint}>
+      <SectionHeader.Root render={<div />}>
+        <SectionHeader.Title render={<span />} size="sm" className={styles.hint}>
           {t('groups.count', { count: assignment.state.memberships.length })}
-        </span>
-        <Button
-          variant="ghost"
-          onClick={assignment.functions.handleOpenAdd}
-          disabled={!options.groups.length || isBusy}
-        >
-          <span aria-hidden="true" className="i-ph:plus-bold" />
-          {t('student.edit.groups.add-action')}
-        </Button>
-      </div>
+        </SectionHeader.Title>
+        <SectionHeader.Action>
+          <Button
+            variant="ghost"
+            onClick={assignment.functions.handleOpenAdd}
+            disabled={!options.groups.length || isBusy}
+          >
+            <span aria-hidden="true" className="i-ph:plus-bold" />
+            {t('student.edit.groups.add-action')}
+          </Button>
+        </SectionHeader.Action>
+      </SectionHeader.Root>
 
       {options.isPending && <Loader className={styles.loader} />}
       {options.isError && (
@@ -77,84 +81,70 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
         </div>
       )}
 
-      {assignment.state.selection && (
-        <GroupPicker
-          mode={assignment.state.selection.kind}
-          options={options}
-          onClose={assignment.functions.handleCloseDialog}
-          onRetry={assignment.functions.handleRetryOptions}
-          onSelect={assignment.functions.handleSelectTarget}
-        />
-      )}
+      <GroupPicker
+        isOpen={!!assignment.state.selection}
+        mode={assignment.state.selection?.kind ?? 'add'}
+        options={options}
+        onClose={assignment.functions.handleCloseDialog}
+        onRetry={assignment.functions.handleRetryOptions}
+        onSelect={assignment.functions.handleSelectTarget}
+      />
 
-      {confirmation && (
-        <AlertDialog.Root
-          open
-          onOpenChange={(open) => {
-            if (!open) assignment.functions.handleCloseDialog()
-          }}
-        >
-          <AlertDialog.Content size="sm">
-            <AlertDialog.Header>
-              <div className={styles['confirm-identity']}>
-                <UserAvatar
-                  name={props.studentName}
-                  avatar={props.studentAvatar}
-                  avatarRing={props.studentAvatarRing}
-                  size="sm"
-                />
-                <span>{props.studentName}</span>
-              </div>
-              <AlertDialog.Title>
-                {t(`student.edit.groups.${confirmation.action.kind}-confirm-title`)}
-              </AlertDialog.Title>
-              <AlertDialog.Description>
-                {confirmation.action.kind === 'add' &&
-                  t('student.edit.groups.confirm.add-description', {
-                    student: props.studentName,
-                    group: confirmation.action.target.name,
-                  })}
-                {confirmation.action.kind === 'transfer' &&
-                  t('student.edit.groups.confirm.transfer-description', {
-                    student: props.studentName,
-                    source: confirmation.action.source.name,
-                    target: confirmation.action.target.name,
-                  })}
-                {confirmation.action.kind === 'remove' &&
-                  t('student.edit.groups.remove-confirm-description', {
-                    student: props.studentName,
-                    group: confirmation.action.source.name,
-                  })}
-              </AlertDialog.Description>
-            </AlertDialog.Header>
-            {confirmation.action.kind === 'transfer' && (
-              <p className={styles.note}>
-                {t('student.edit.groups.remove.description', {
-                  group: confirmation.action.source.name,
-                })}
-              </p>
-            )}
-            {confirmation.failure && (
-              <InlineError onRetry={assignment.functions.handleConfirm} isRetrying={isBusy}>
-                {confirmation.failure === 'partial' && t('student.edit.groups.partial-error')}
-                {confirmation.failure === 'error' && t('student.edit.groups.error')}
-              </InlineError>
-            )}
-            <AlertDialog.Footer>
-              <AlertDialog.Cancel disabled={isBusy}>{t('action.cancel')}</AlertDialog.Cancel>
-              <AlertDialog.Action
-                className={cn(confirmation.action.kind === 'remove' && styles.remove)}
-                onClick={assignment.functions.handleConfirm}
-                disabled={isBusy}
-                aria-busy={isBusy}
-              >
-                {isBusy && <Loader />}
-                {t(CONFIRM_LABELS[confirmation.action.kind])}
-              </AlertDialog.Action>
-            </AlertDialog.Footer>
-          </AlertDialog.Content>
-        </AlertDialog.Root>
-      )}
+      <AlertDialog.Root
+        open={!!confirmation}
+        onOpenChange={(open) => {
+          if (!open) assignment.functions.handleCloseDialog()
+        }}
+      >
+        <AlertDialog.Content>
+          {!!displayedConfirmation && (
+            <>
+              <AlertDialog.Header>
+                <AlertDialog.Title>
+                  {t(`student.edit.groups.${displayedConfirmation.action.kind}-confirm-title`)}
+                </AlertDialog.Title>
+                <AlertDialog.Description>
+                  {displayedConfirmation.action.kind === 'add' &&
+                    t('student.edit.groups.confirm.add-description', {
+                      student: props.studentName,
+                      group: displayedConfirmation.action.target.name,
+                    })}
+                  {displayedConfirmation.action.kind === 'transfer' &&
+                    t('student.edit.groups.confirm.transfer-description', {
+                      student: props.studentName,
+                      source: displayedConfirmation.action.source.name,
+                      target: displayedConfirmation.action.target.name,
+                    })}
+                  {displayedConfirmation.action.kind === 'remove' &&
+                    t('student.edit.groups.remove-confirm-description', {
+                      student: props.studentName,
+                      group: displayedConfirmation.action.source.name,
+                    })}
+                </AlertDialog.Description>
+              </AlertDialog.Header>
+              {!!displayedConfirmation.failure && (
+                <InlineError onRetry={assignment.functions.handleConfirm} isRetrying={isBusy}>
+                  {displayedConfirmation.failure === 'partial' &&
+                    t('student.edit.groups.partial-error')}
+                  {displayedConfirmation.failure === 'error' && t('student.edit.groups.error')}
+                </InlineError>
+              )}
+              <AlertDialog.Footer>
+                <AlertDialog.Cancel disabled={isBusy}>{t('action.cancel')}</AlertDialog.Cancel>
+                <AlertDialog.Action
+                  className={cn(displayedConfirmation.action.kind === 'remove' && styles.remove)}
+                  onClick={assignment.functions.handleConfirm}
+                  disabled={isBusy}
+                  aria-busy={isBusy}
+                >
+                  {isBusy && <Loader />}
+                  {t(CONFIRM_LABELS[displayedConfirmation.action.kind])}
+                </AlertDialog.Action>
+              </AlertDialog.Footer>
+            </>
+          )}
+        </AlertDialog.Content>
+      </AlertDialog.Root>
     </div>
   )
 }

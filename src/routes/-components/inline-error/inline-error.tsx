@@ -23,7 +23,7 @@ export const InlineError = ({
   return (
     <div {...props} className={cn(styles.error, className)}>
       <span role="alert">{children}</span>
-      {onRetry && (
+      {!!onRetry && (
         <Button
           type="button"
           className={styles.retry}

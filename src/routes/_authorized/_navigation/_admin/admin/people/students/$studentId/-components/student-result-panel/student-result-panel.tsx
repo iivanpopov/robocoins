@@ -30,7 +30,7 @@ export const StudentResultPanel = ({
         <span aria-hidden="true" className={cn(styles.icon, 'i-ph:info-bold')} />
         <h2 className={styles.title}>{title}</h2>
         <p className={styles.description}>{description}</p>
-        {!!details?.length && (
+        {details != null && !!details.length && (
           <dl className={styles.details}>
             {details.map((detail) => (
               <div key={detail.label} className={styles.detail}>
@@ -41,7 +41,7 @@ export const StudentResultPanel = ({
           </dl>
         )}
       </div>
-      {children && <div className={styles.actions}>{children}</div>}
+      {!!children && <div className={styles.actions}>{children}</div>}
     </section>
   )
 }

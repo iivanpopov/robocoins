@@ -14,7 +14,7 @@
 .group {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-xl);
   width: 100%;
 }
 
@@ -78,7 +78,7 @@
   }
 }
 
-.error-list {
+.errorList {
   padding-left: var(--spacing-lg);
   list-style: disc;
 }

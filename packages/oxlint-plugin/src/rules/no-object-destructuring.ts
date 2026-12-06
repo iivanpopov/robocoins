@@ -1,10 +1,12 @@
 import { defineRule, type ESTree } from 'vite-plus/lint/plugins'
 
+import { isComponentFunction } from '../lib/component'
+
 const MODEL_GROUPS = new Set(['refs', 'state', 'queries', 'mutations', 'functions', 'features'])
+const MAX_DESTRUCTURED_PROPS = 5
 
-const COMPONENT_WRAPPERS = new Set(['memo', 'forwardRef'])
-
-const isPascalCaseComponentName = (name: string): boolean => /^_?[A-Z][A-Za-z0-9]*$/.test(name)
+const ROUTE_FACTORIES = new Set(['createRoute', 'createRootRoute'])
+const CURRIED_ROUTE_FACTORIES = new Set(['createFileRoute', 'createRootRouteWithContext'])
 
 const isModelHookCall = (init: ESTree.Expression | null): boolean => {
   if (!init || init.type !== 'CallExpression') {
@@ -35,104 +37,51 @@ const isAllowedModelHookPattern = (pattern: ESTree.ObjectPattern): boolean => {
   return true
 }
 
-const isAllowedFactoryExportPattern = (pattern: ESTree.ObjectPattern): boolean => {
-  const parent = pattern.parent
-  if (!parent || parent.type !== 'VariableDeclarator' || parent.id !== pattern) {
+const isRouteLoader = (callback: ESTree.Node): boolean => {
+  const property = callback.parent
+  if (property?.type !== 'Property' || property.value !== callback || property.computed) {
     return false
   }
-  if (!parent.init || parent.init.type !== 'CallExpression') {
+  if (property.key.type !== 'Identifier' && property.key.type !== 'Literal') {
     return false
   }
-  const declaration = parent.parent
-  if (!declaration || declaration.type !== 'VariableDeclaration') {
+  const name = property.key.type === 'Identifier' ? property.key.name : property.key.value
+  if (name !== 'beforeLoad' && name !== 'loader') {
     return false
   }
-  if (!declaration.parent || declaration.parent.type !== 'ExportNamedDeclaration') {
+  const options = property.parent
+  const call = options?.parent
+  if (
+    options?.type !== 'ObjectExpression' ||
+    call?.type !== 'CallExpression' ||
+    call.arguments[0] !== options
+  ) {
     return false
   }
+  if (call.callee.type === 'Identifier') {
+    return ROUTE_FACTORIES.has(call.callee.name)
+  }
+  return (
+    call.callee.type === 'CallExpression' &&
+    call.callee.callee.type === 'Identifier' &&
+    CURRIED_ROUTE_FACTORIES.has(call.callee.callee.name)
+  )
+}
+
+const countNamedProps = (pattern: ESTree.ObjectPattern): number => {
+  let count = 0
   for (const prop of pattern.properties) {
-    if (prop.type !== 'Property') {
-      return false
-    }
-    if (prop.key.type !== 'Identifier' || prop.value.type !== 'Identifier') {
-      return false
+    if (prop.type === 'Property') {
+      count += 1
     }
   }
-  return true
+  return count
 }
 
-const isComponentWrapperCall = (node: ESTree.Node): boolean => {
-  if (node.type !== 'CallExpression') {
-    return false
-  }
-  if (node.callee.type === 'Identifier') {
-    return COMPONENT_WRAPPERS.has(node.callee.name)
-  }
-  if (node.callee.type === 'MemberExpression' && node.callee.property.type === 'Identifier') {
-    return COMPONENT_WRAPPERS.has(node.callee.property.name)
-  }
-  return false
-}
-
-const isComponentFunction = (fn: ESTree.ArrowFunctionExpression | ESTree.Function): boolean => {
-  if (
-    (fn.type === 'FunctionDeclaration' || fn.type === 'FunctionExpression') &&
-    fn.id &&
-    isPascalCaseComponentName(fn.id.name)
-  ) {
-    return true
-  }
-
-  let current: ESTree.Node = fn
-  let parent: ESTree.Node | null = current.parent
-
-  while (
-    parent &&
-    (isComponentWrapperCall(parent) ||
-      parent.type === 'TSAsExpression' ||
-      parent.type === 'TSSatisfiesExpression')
-  ) {
-    current = parent
-    parent = current.parent
-  }
-
-  if (!parent) {
-    return false
-  }
-
-  if (
-    parent.type === 'VariableDeclarator' &&
-    parent.init === current &&
-    parent.id.type === 'Identifier' &&
-    isPascalCaseComponentName(parent.id.name)
-  ) {
-    return true
-  }
-
-  if (
-    parent.type === 'Property' &&
-    parent.value === current &&
-    parent.key.type === 'Identifier' &&
-    isPascalCaseComponentName(parent.key.name)
-  ) {
-    return true
-  }
-
-  if (parent.type === 'ExportDefaultDeclaration' && parent.declaration === current) {
-    return true
-  }
-
-  return false
-}
-
-const isAllowedComponentPropsPattern = (
+const isAllowedParameterPattern = (
   pattern: ESTree.ObjectPattern,
   filename: string,
-): boolean => {
-  if (!/\.[jt]sx$/.test(filename)) {
-    return false
-  }
-
+): 'allowed' | 'too-many-props' | 'disallowed' => {
   const paramNode: ESTree.Node =
     pattern.parent?.type === 'AssignmentPattern' && pattern.parent.left === pattern
       ? pattern.parent
@@ -145,14 +94,22 @@ const isAllowedComponentPropsPattern = (
       fn.type !== 'FunctionExpression' &&
       fn.type !== 'FunctionDeclaration')
   ) {
-    return false
+    return 'disallowed'
   }
 
   if (fn.params[0] !== paramNode) {
-    return false
+    return 'disallowed'
   }
 
-  return isComponentFunction(fn)
+  if (isRouteLoader(fn)) {
+    return 'allowed'
+  }
+
+  if (/\.[jt]sx$/.test(filename) && isComponentFunction(fn)) {
+    return countNamedProps(pattern) <= MAX_DESTRUCTURED_PROPS ? 'allowed' : 'too-many-props'
+  }
+
+  return 'disallowed'
 }
 
 export const noObjectDestructuringRule = defineRule({
@@ -160,23 +117,31 @@ export const noObjectDestructuringRule = defineRule({
     type: 'suggestion',
     docs: {
       description:
-        'Disallow object destructuring except component props, top-level model hook groups, and module factory exports',
+        'Disallow object destructuring except component props (up to 5), route loader parameters, and top-level model hook groups',
     },
     schema: [],
   },
   createOnce: (context) => ({
     ObjectPattern: (node) => {
-      if (
-        isAllowedComponentPropsPattern(node, context.filename) ||
-        isAllowedModelHookPattern(node) ||
-        isAllowedFactoryExportPattern(node)
-      ) {
+      if (isAllowedModelHookPattern(node)) {
+        return
+      }
+      const paramStatus = isAllowedParameterPattern(node, context.filename)
+      if (paramStatus === 'allowed') {
+        return
+      }
+      if (paramStatus === 'too-many-props') {
+        context.report({
+          node,
+          message:
+            'Destructure at most 5 component props. Group cohesive fields into an entity prop, split into compound components, or take a single `props` parameter.',
+        })
         return
       }
       context.report({
         node,
         message:
-          'Avoid object destructuring. Access properties directly; only component props and top-level model hook groups may be destructured.',
+          'Access object properties directly. Destructuring is allowed for component props (up to 5), route loader parameters, and top-level model hook groups.',
       })
     },
   }),

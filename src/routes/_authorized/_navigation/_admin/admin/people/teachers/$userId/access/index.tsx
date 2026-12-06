@@ -1,10 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
+import { useState } from 'react'
 
 import { Button, Drawer, IconButton, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
-import { TeacherRequestError, TeacherResultPanel, TeacherUnavailable } from '../../-components'
+import { TeacherResultPanel, TeacherUnavailable } from '../../-components'
 import { TeacherAccessAction } from '../../-constants'
 import { useTeacherAccessPage } from '../../-hooks'
 import { parseTeacherIdParams } from '../../-lib'
@@ -85,13 +88,23 @@ const TeacherAccessPage = () => {
   const pendingActionItem = ACCESS_ACTIONS.find(
     (actionItem) => actionItem.value === state.pendingAction,
   )
+  const [lastPendingActionItem, setLastPendingActionItem] = useState(pendingActionItem)
+
+  if (pendingActionItem && pendingActionItem !== lastPendingActionItem) {
+    setLastPendingActionItem(pendingActionItem)
+  }
+
+  const displayedPendingActionItem = pendingActionItem ?? lastPendingActionItem
   const completedActionItem = ACCESS_ACTIONS.find(
     (actionItem) => actionItem.value === state.completedAction,
   )
+  const errorMessage = isForbiddenError(state.error)
+    ? t('admin.teachers.error.forbidden')
+    : undefined
 
   return (
-    <PageLayout.Root hasBottomSpace>
-      <PageLayout.Header>
+    <Page.Root>
+      <Page.Header>
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/people/teachers/$userId" params={{ userId: state.teacherId }} />}
@@ -99,19 +112,20 @@ const TeacherAccessPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.teachers.access.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.teachers.access.title')}</Page.Title>
+          <Page.Description>
             {!state.isAvailable && t('admin.teachers.access.description-empty')}
             {state.isAvailable && t('admin.teachers.access.description', { name: state.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.notFound && (
-        <TeacherRequestError
-          status={state.errorStatus}
-          message={t('admin.teachers.profile.error')}
+        <RequestError
+          error={state.error}
+          fallback={t('admin.teachers.profile.error')}
+          message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -125,7 +139,7 @@ const TeacherAccessPage = () => {
       {state.isAvailable && !state.completedAction && (
         <section className={styles.section}>
           <p className={styles.note}>{t('admin.teachers.access.note')}</p>
-          <h2 className={styles['section-title']}>{t('admin.teachers.access.actions')}</h2>
+          <h2 className={styles.sectionTitle}>{t('admin.teachers.access.actions')}</h2>
           <div className={styles.actions}>
             {ACCESS_ACTIONS.map((actionItem) => (
               <button
@@ -134,12 +148,12 @@ const TeacherAccessPage = () => {
                 className={styles.action}
                 onClick={() => functions.handleActionSelect(actionItem.value)}
               >
-                <span aria-hidden="true" className={styles['action-icon']}>
+                <span aria-hidden="true" className={styles.actionIcon}>
                   <span className={actionItem.icon} />
                 </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t(actionItem.title)}</span>
-                  <span className={styles['action-description']}>{t(actionItem.description)}</span>
+                <span className={styles.actionCopy}>
+                  <span className={styles.actionTitle}>{t(actionItem.title)}</span>
+                  <span className={styles.actionDescription}>{t(actionItem.description)}</span>
                 </span>
                 <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </button>
@@ -148,7 +162,7 @@ const TeacherAccessPage = () => {
         </section>
       )}
 
-      {state.isAvailable && completedActionItem && (
+      {state.isAvailable && !!completedActionItem && (
         <TeacherResultPanel
           title={t(completedActionItem.resultTitle)}
           description={t(completedActionItem.resultDescription)}
@@ -163,7 +177,7 @@ const TeacherAccessPage = () => {
             },
           ]}
         >
-          <div className={styles['result-actions']}>
+          <div className={styles.resultActions}>
             <Button
               nativeButton={false}
               render={
@@ -185,26 +199,26 @@ const TeacherAccessPage = () => {
         showSwipeHandle
       >
         <Drawer.Content>
-          {pendingActionItem && (
-            <div className={styles.sheet}>
+          {!!displayedPendingActionItem && (
+            <>
               <Drawer.Header>
-                <Drawer.Title>{t(pendingActionItem.confirmTitle)}</Drawer.Title>
+                <Drawer.Title>{t(displayedPendingActionItem.confirmTitle)}</Drawer.Title>
                 <Drawer.Description>
-                  {t(pendingActionItem.confirmDescription, { name: state.name })}
+                  {t(displayedPendingActionItem.confirmDescription, { name: state.name })}
                 </Drawer.Description>
               </Drawer.Header>
-              <div className={styles['sheet-actions']}>
+              <Drawer.Footer>
                 <Button type="button" onClick={functions.handleConfirm}>
-                  {t(pendingActionItem.confirmLabel)}
+                  {t(displayedPendingActionItem.confirmLabel)}
                 </Button>
                 <Button type="button" variant="ghost" onClick={functions.handleCancel}>
                   {t('action.cancel')}
                 </Button>
-              </div>
-            </div>
+              </Drawer.Footer>
+            </>
           )}
         </Drawer.Content>
       </Drawer.Root>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

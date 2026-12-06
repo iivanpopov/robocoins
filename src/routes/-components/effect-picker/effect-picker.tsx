@@ -28,7 +28,7 @@ export const EffectPicker = (props: EffectPickerProps) => {
           isDisabled={props.isDisabled}
           onClick={() => picker.functions.handleSelect(item.id)}
           status={
-            item.statusLabel && (
+            !!item.statusLabel && (
               <>
                 {item.isLocked && <span aria-hidden="true" className="i-ph:lock-simple-bold" />}
                 {item.statusLabel}

@@ -3,8 +3,8 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
-import { Loader } from '#/components/ui'
-import { LearningCard, InlineError, PageLayout, ThemedChip } from '#/routes/-components'
+import { ChipGroup, Loader } from '#/components/ui'
+import { LearningCard, InlineError, Page, ThemedChip } from '#/routes/-components'
 import { ALL_COURSE_CATEGORIES, WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
 
 import { useGroupPage } from './-hooks'
@@ -17,21 +17,21 @@ const GroupPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('group.select.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+    <Page.Root>
+      <Page.Header>
+        <Page.Heading>
+          <Page.Title>{t('group.select.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
 
-      <div className={styles['themes-bar']}>
-        <ThemedChip
-          hasIcon={false}
+      <ChipGroup.Root className={styles.themesBar}>
+        <ChipGroup.Item
+          type="button"
           selected={state.selectedTheme === ALL_COURSE_CATEGORIES}
           onClick={() => functions.handleThemeSelect(ALL_COURSE_CATEGORIES)}
         >
           {t('group.filter.all', { count: state.allGroupsCount })}
-        </ThemedChip>
+        </ChipGroup.Item>
         {state.categories.map((category) => (
           <ThemedChip
             key={category}
@@ -43,7 +43,7 @@ const GroupPage = () => {
             {t('course.category', { category })}
           </ThemedChip>
         ))}
-      </div>
+      </ChipGroup.Root>
 
       {state.isPending && <Loader grow label={t('status.loading')} />}
       {state.isError && (
@@ -57,11 +57,11 @@ const GroupPage = () => {
             return (
               <div
                 key={group.id}
-                className={styles['group-entry']}
+                className={styles.groupEntry}
                 data-current={group.isActive || undefined}
               >
                 {group.isActive && i === 0 && (
-                  <p className={styles['current-caption']}>
+                  <p className={styles.currentCaption}>
                     {!state.hasMultipleActiveGroups && t('group.current')}
                     {state.hasMultipleActiveGroups && t('group.current.multiple')}
                   </p>
@@ -74,7 +74,7 @@ const GroupPage = () => {
                     <LearningCard.Content>
                       <LearningCard.Title>{group.course_name}</LearningCard.Title>
                       <LearningCard.Description>
-                        {group.schedule.weekday && (
+                        {!!group.schedule.weekday && (
                           <>{t(WEEKDAY_TRANSLATION_KEYS[group.schedule.weekday])}, </>
                         )}
                         {group.schedule.time}
@@ -91,7 +91,7 @@ const GroupPage = () => {
           })}
         </div>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 
@@ -101,7 +101,6 @@ export const Route = createFileRoute('/_authorized/_navigation/_teacher/group/')
       props.context.queryClient.query(getCoursesCourseGetQueryOptions()),
       props.context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
     ])
-    return { now: Date.now() }
   },
   component: GroupPage,
 })

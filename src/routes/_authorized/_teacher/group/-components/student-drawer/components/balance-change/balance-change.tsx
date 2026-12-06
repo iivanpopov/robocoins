@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import type { ReactNode } from 'react'
 
-import { Button, Chip, Loader } from '#/components/ui'
+import { Button, ChipGroup, Drawer, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
 import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants'
@@ -20,14 +20,14 @@ interface BalanceChangeProps {
 
 export const BalanceChange = (props: BalanceChangeProps) => {
   const t = useTranslate()
-  const { refs, state, queries, mutations, functions } = useBalanceChange(props)
+  const { state, queries, mutations, functions } = useBalanceChange(props)
 
   return (
     <>
-      <div className={styles['scroll-area']}>
+      <Drawer.Body>
         {props.children}
-        <div ref={refs.swipe} className={styles['reasons-section']} data-base-ui-swipe-ignore="x">
-          <span className={styles['section-label']}>{t('award.reason.label')}</span>
+        <div className={styles.reasonsSection}>
+          <span className={styles.sectionLabel}>{t('award.reason.label')}</span>
           {queries.reasonsQuery.isPending && <Loader grow className={styles.loader} />}
           {queries.reasonsQuery.isError && (
             <InlineError
@@ -37,9 +37,9 @@ export const BalanceChange = (props: BalanceChangeProps) => {
               {t('group.error')}
             </InlineError>
           )}
-          <div key={state.direction} className={styles['reasons-list']}>
+          <ChipGroup.Root wrap className={styles.reasonsList}>
             {state.reasons.map((reason) => (
-              <Chip
+              <ChipGroup.Item
                 key={reason}
                 tone={state.reasonTone}
                 disabled={mutations.createAwardMutation.isPending}
@@ -47,40 +47,42 @@ export const BalanceChange = (props: BalanceChangeProps) => {
                 onClick={() => functions.handleReasonClick(reason)}
               >
                 {t.unsafe(`reason.${reason}`)}
-              </Chip>
+              </ChipGroup.Item>
             ))}
-          </div>
+          </ChipGroup.Root>
         </div>
-      </div>
-      <div className={styles['direction-toggle']}>
-        <Button
-          type="button"
-          disabled={mutations.createAwardMutation.isPending}
-          onClick={() => functions.handleDirectionSelect(AwardDirection.Reward)}
-          aria-label={t('award.reward')}
-          aria-pressed={state.isPlus}
-          title={t('award.reward')}
-        >
-          {mutations.createAwardMutation.isPending && state.isPlus && <Loader />}
-          {(!mutations.createAwardMutation.isPending || state.isMinus) && (
-            <span aria-hidden="true" className={cn('i-ph:star-bold', styles['coin-icon'])} />
-          )}
-        </Button>
-        <Button
-          type="button"
-          disabled={mutations.createAwardMutation.isPending}
-          data-variant={(state.isMinus && 'danger') || undefined}
-          onClick={() => functions.handleDirectionSelect(AwardDirection.Punish)}
-          aria-label={t('award.punish')}
-          aria-pressed={state.isMinus}
-          title={t('award.punish')}
-        >
-          {mutations.createAwardMutation.isPending && state.isMinus && <Loader />}
-          {(!mutations.createAwardMutation.isPending || state.isPlus) && (
-            <span aria-hidden="true" className={cn('i-ph:gavel-bold', styles['coin-icon'])} />
-          )}
-        </Button>
-      </div>
+      </Drawer.Body>
+      <Drawer.Footer>
+        <div className={styles.directionToggle}>
+          <Button
+            type="button"
+            disabled={mutations.createAwardMutation.isPending}
+            onClick={() => functions.handleDirectionSelect(AwardDirection.Reward)}
+            aria-label={t('award.reward')}
+            aria-pressed={state.isPlus}
+            title={t('award.reward')}
+          >
+            {mutations.createAwardMutation.isPending && state.isPlus && <Loader />}
+            {(!mutations.createAwardMutation.isPending || state.isMinus) && (
+              <span aria-hidden="true" className={cn('i-ph:star-bold', styles.coinIcon)} />
+            )}
+          </Button>
+          <Button
+            type="button"
+            disabled={mutations.createAwardMutation.isPending}
+            data-variant={(state.isMinus && 'danger') || undefined}
+            onClick={() => functions.handleDirectionSelect(AwardDirection.Punish)}
+            aria-label={t('award.punish')}
+            aria-pressed={state.isMinus}
+            title={t('award.punish')}
+          >
+            {mutations.createAwardMutation.isPending && state.isMinus && <Loader />}
+            {(!mutations.createAwardMutation.isPending || state.isPlus) && (
+              <span aria-hidden="true" className={cn('i-ph:gavel-bold', styles.coinIcon)} />
+            )}
+          </Button>
+        </div>
+      </Drawer.Footer>
     </>
   )
 }
