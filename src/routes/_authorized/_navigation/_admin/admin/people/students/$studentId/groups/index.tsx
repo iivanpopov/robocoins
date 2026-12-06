@@ -5,6 +5,7 @@ import { AlertDialog, Button, IconButton, Loader, SectionHeader, Select } from '
 import { LearningCard, RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
+import { formatGroupSchedule } from '#/routes/-lib'
 
 import { parseStudentIdParams } from '../-lib'
 import { MembershipResultPanel } from '../../../../-components'
@@ -36,21 +37,21 @@ const StudentGroupsPage = () => {
     value: String(group.id),
     label: t('admin.membership.group-option', {
       course: group.courseName,
-      group: group.name,
+      group: formatGroupSchedule(group.name, t),
     }),
   }))
   const transferSourceItems = state.memberships.map((group) => ({
     value: String(group.id),
     label: t('admin.membership.group-option', {
       course: group.courseName,
-      group: group.name,
+      group: formatGroupSchedule(group.name, t),
     }),
   }))
   const transferTargetItems = state.targetGroups.map((group) => ({
     value: String(group.id),
     label: t('admin.membership.group-option', {
       course: group.courseName,
-      group: group.name,
+      group: formatGroupSchedule(group.name, t),
     }),
   }))
 
@@ -250,7 +251,9 @@ const StudentGroupsPage = () => {
                     <LearningCard.Row>
                       <LearningCard.Content>
                         <LearningCard.Title>{group.courseName}</LearningCard.Title>
-                        <LearningCard.Description>{group.name}</LearningCard.Description>
+                        <LearningCard.Description>
+                          {formatGroupSchedule(group.name, t)}
+                        </LearningCard.Description>
                       </LearningCard.Content>
                     </LearningCard.Row>
                     <LearningCard.Actions>
@@ -259,7 +262,7 @@ const StudentGroupsPage = () => {
                         onClick={() => functions.handleOpenRemoveDialog(group.id)}
                         disabled={state.membership.isOperating}
                         aria-label={t('admin.students.groups.memberships.remove-label', {
-                          group: group.name,
+                          group: formatGroupSchedule(group.name, t),
                         })}
                       >
                         {t('admin.students.groups.memberships.remove')}

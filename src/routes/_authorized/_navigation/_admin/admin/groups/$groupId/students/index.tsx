@@ -12,7 +12,7 @@ import {
 } from '#/components/ui'
 import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import { formatGroupSchedule, isForbiddenError } from '#/routes/-lib'
 
 import { GroupEmptyState } from '../../-components'
 import { parseGroupIdParams } from '../../-lib'
@@ -50,9 +50,13 @@ const GroupStudentsPage = () => {
     value: String(group.id),
     label: t('admin.membership.group-option', {
       course: group.courseName,
-      group: group.name,
+      group: formatGroupSchedule(group.name, t),
     }),
   }))
+  const groupLabel = state.group ? formatGroupSchedule(state.group.name, t) : ''
+  const targetGroupLabel = state.targetGroupName
+    ? formatGroupSchedule(state.targetGroupName, t)
+    : ''
 
   return (
     <Page.Root>
@@ -68,7 +72,7 @@ const GroupStudentsPage = () => {
           <Page.Title>{t('admin.groups.membership.title')}</Page.Title>
           <Page.Description>
             {!state.group && t('admin.groups.membership.description-empty')}
-            {!!state.group && t('admin.groups.membership.description', { group: state.group.name })}
+            {!!state.group && t('admin.groups.membership.description', { group: groupLabel })}
           </Page.Description>
         </Page.Heading>
       </Page.Header>
@@ -318,7 +322,7 @@ const GroupStudentsPage = () => {
                 </AlertDialog.Title>
                 <AlertDialog.Description>
                   {t('admin.groups.membership.remove.dialog-description', {
-                    group: state.group.name,
+                    group: groupLabel,
                   })}
                 </AlertDialog.Description>
               </AlertDialog.Header>
@@ -348,8 +352,8 @@ const GroupStudentsPage = () => {
                 </AlertDialog.Title>
                 <AlertDialog.Description>
                   {t('admin.groups.membership.transfer.dialog-description', {
-                    source: state.group.name,
-                    target: state.targetGroupName ?? '',
+                    source: groupLabel,
+                    target: targetGroupLabel,
                   })}
                 </AlertDialog.Description>
               </AlertDialog.Header>

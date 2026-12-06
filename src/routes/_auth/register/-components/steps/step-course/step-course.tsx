@@ -2,8 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import { Button, Drawer, Loader, Typography } from '#/components/ui'
 import { LearningCard } from '#/routes/-components'
-import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-lib'
+import { formatGroupSchedule } from '#/routes/-lib'
 import { AuthLayout } from '#/routes/_auth/-components'
 
 import { RegisterStepHeader } from '../../register-step-header'
@@ -16,7 +15,6 @@ export const StepCourse = () => {
   const { state, queries, functions } = useStepCourse()
 
   const t = useTranslate()
-  const schedule = parseGroupSchedule(state.selectedGroup?.name ?? '')
 
   return (
     <AuthLayout.Root>
@@ -66,8 +64,7 @@ export const StepCourse = () => {
                   <LearningCard.Title>{course.name}</LearningCard.Title>
                   {state.selectedCourseId === course.id && !!state.selectedGroup && (
                     <LearningCard.Description>
-                      {!!schedule.weekday && t(WEEKDAY_TRANSLATION_KEYS[schedule.weekday])}{' '}
-                      {schedule.time}
+                      {formatGroupSchedule(state.selectedGroup.name, t)}
                     </LearningCard.Description>
                   )}
                 </LearningCard.Content>

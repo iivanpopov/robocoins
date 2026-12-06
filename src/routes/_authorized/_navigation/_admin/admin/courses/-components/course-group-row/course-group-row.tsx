@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 
 import type { CourseCategoryKey, CourseGroupResponse } from '#/api/types'
 import { LearningCard } from '#/routes/-components'
+import { formatGroupSchedule } from '#/routes/-lib'
 
 export interface CourseGroupRowProps {
   group: CourseGroupResponse
@@ -12,6 +13,7 @@ export interface CourseGroupRowProps {
 
 export const CourseGroupRow = ({ className, group, category }: CourseGroupRowProps) => {
   const t = useTranslate()
+  const groupLabel = formatGroupSchedule(group.name, t)
 
   return (
     <LearningCard.Root className={className}>
@@ -20,13 +22,13 @@ export const CourseGroupRow = ({ className, group, category }: CourseGroupRowPro
           <Link
             to="/admin/groups/$groupId"
             params={{ groupId: group.id }}
-            aria-label={t('admin.groups.open', { name: group.name })}
+            aria-label={t('admin.groups.open', { name: groupLabel })}
           />
         }
       >
         {!!category && <LearningCard.Icon category={category} />}
         <LearningCard.Content>
-          <LearningCard.Title>{group.name}</LearningCard.Title>
+          <LearningCard.Title>{groupLabel}</LearningCard.Title>
         </LearningCard.Content>
         <LearningCard.Indicator kind="navigate" />
       </LearningCard.Row>

@@ -4,11 +4,19 @@
   z-index: 5;
   display: flex;
   width: 100%;
-  padding: 0 var(--spacing-md);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
   background: var(--background);
 }
 
 .tab {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 1;
   align-items: center;
@@ -17,7 +25,7 @@
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--foreground);
-  transition: background-color 150ms ease;
+  text-decoration: none;
 }
 
 .tab:focus-visible {
@@ -25,7 +33,39 @@
   outline-offset: var(--focus-offset);
 }
 
-.tab[data-active='true'] {
+.indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
   background: var(--brand);
-  box-shadow: inset 0 -2px 0 var(--foreground);
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+}
+
+.nav[data-section='learning'] {
+  view-transition-name: admin-learning-nav;
+}
+
+.nav[data-section='learning'] .backdrop {
+  view-transition-name: admin-learning-nav-bg;
+}
+
+.nav[data-section='learning'] .indicator {
+  view-transition-name: admin-learning-nav-indicator;
+}
+
+.nav[data-section='people'] {
+  view-transition-name: admin-people-nav;
+}
+
+.nav[data-section='people'] .backdrop {
+  view-transition-name: admin-people-nav-bg;
+}
+
+.nav[data-section='people'] .indicator {
+  view-transition-name: admin-people-nav-indicator;
 }

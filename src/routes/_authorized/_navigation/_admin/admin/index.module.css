@@ -1,7 +1,7 @@
 .controls {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
 }
 
 .searchRow {
@@ -22,7 +22,7 @@
 .filters {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--spacing-xs);
+  gap: var(--spacing-md);
 }
 
 .summary {
@@ -38,7 +38,7 @@
 .groups {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
 }
 
 .empty {

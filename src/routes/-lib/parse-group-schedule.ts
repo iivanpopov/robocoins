@@ -1,4 +1,4 @@
-import { Weekday } from '../-constants'
+import { WEEKDAY_TRANSLATION_KEYS, Weekday } from '../-constants'
 
 const WEEKDAY_LABELS = {
   [Weekday.Monday]: 'ПН',
@@ -39,4 +39,13 @@ export const parseGroupSchedule = (value: string) => {
     startMinutes,
     durationMinutes: LESSON_DURATION_IN_MINUTES,
   }
+}
+
+export const formatGroupSchedule = (
+  value: string,
+  translateWeekday: (key: (typeof WEEKDAY_TRANSLATION_KEYS)[Weekday]) => string,
+) => {
+  const schedule = parseGroupSchedule(value)
+  if (!schedule.weekday) return schedule.time
+  return `${translateWeekday(WEEKDAY_TRANSLATION_KEYS[schedule.weekday])}, ${schedule.time}`
 }

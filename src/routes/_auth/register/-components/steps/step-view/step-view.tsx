@@ -2,8 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import { Avatar, Button, Loader } from '#/components/ui'
 import { LearningCard } from '#/routes/-components'
-import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
-import { getAvatarUrl, getInitial, parseGroupSchedule } from '#/routes/-lib'
+import { formatGroupSchedule, getAvatarUrl, getInitial } from '#/routes/-lib'
 import { AuthLayout } from '#/routes/_auth/-components'
 
 import { RegisterStep } from '../../../-constants'
@@ -51,23 +50,17 @@ export const StepView = () => {
             )}
             {!!state.groups.length && (
               <ul role="list" className={styles.groups}>
-                {state.groups.map((group) => {
-                  const schedule = parseGroupSchedule(group.name)
-                  return (
-                    <LearningCard.Row key={group.id} className={styles.course} render={<li />}>
-                      <LearningCard.Icon category={group.category} />
-                      <LearningCard.Content>
-                        <LearningCard.Title>{group.courseName}</LearningCard.Title>
-                        <LearningCard.Description>
-                          {!!schedule.weekday && (
-                            <>{t(WEEKDAY_TRANSLATION_KEYS[schedule.weekday])}, </>
-                          )}
-                          {schedule.time}
-                        </LearningCard.Description>
-                      </LearningCard.Content>
-                    </LearningCard.Row>
-                  )
-                })}
+                {state.groups.map((group) => (
+                  <LearningCard.Row key={group.id} className={styles.course} render={<li />}>
+                    <LearningCard.Icon category={group.category} />
+                    <LearningCard.Content>
+                      <LearningCard.Title>{group.courseName}</LearningCard.Title>
+                      <LearningCard.Description>
+                        {formatGroupSchedule(group.name, t)}
+                      </LearningCard.Description>
+                    </LearningCard.Content>
+                  </LearningCard.Row>
+                ))}
               </ul>
             )}
           </div>

@@ -18,6 +18,7 @@ import { Route as AuthorizedDailyMissionRouteRouteImport } from './../src/routes
 import { Route as AuthorizedProfileRouteRouteImport } from './../src/routes/_authorized/profile/route'
 import { Route as AuthLoginIndexRouteImport } from './../src/routes/_auth/login/index'
 import { Route as AuthRegisterIndexRouteImport } from './../src/routes/_auth/register/index'
+import { Route as AuthReportIndexRouteImport } from './../src/routes/_auth/report/index'
 import { Route as AuthorizedNavigationAdminRouteImport } from './../src/routes/_authorized/_navigation/_admin'
 import { Route as AuthorizedNavigationStudentRouteImport } from './../src/routes/_authorized/_navigation/_student'
 import { Route as AuthorizedNavigationTeacherRouteImport } from './../src/routes/_authorized/_navigation/_teacher'
@@ -125,6 +126,11 @@ const AuthRegisterIndexRoute = AuthRegisterIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AuthRegisterRouteRoute,
+} as any)
+const AuthReportIndexRoute = AuthReportIndexRouteImport.update({
+  id: '/report/',
+  path: '/report/',
+  getParentRoute: () => AuthRouteRoute,
 } as any)
 const AuthorizedNavigationAdminRoute =
   AuthorizedNavigationAdminRouteImport.update({
@@ -542,6 +548,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AuthorizedNavigationSettingsRouteRouteWithChildren
   '/login/': typeof AuthLoginIndexRoute
   '/register/': typeof AuthRegisterIndexRoute
+  '/report/': typeof AuthReportIndexRoute
   '/daily-mission/': typeof AuthorizedDailyMissionIndexRoute
   '/profile/': typeof AuthorizedProfileIndexRoute
   '/admin': typeof AuthorizedNavigationAdminAdminRouteRouteWithChildren
@@ -607,6 +614,7 @@ export interface FileRoutesByTo {
   '/': typeof AuthorizedNavigationStudentIndexRoute
   '/login': typeof AuthLoginIndexRoute
   '/register': typeof AuthRegisterIndexRoute
+  '/report': typeof AuthReportIndexRoute
   '/daily-mission': typeof AuthorizedDailyMissionIndexRoute
   '/profile': typeof AuthorizedProfileIndexRoute
   '/group/$groupId': typeof AuthorizedTeacherGroupGroupIdRoute
@@ -681,6 +689,7 @@ export interface FileRoutesById {
   '/_authorized/_navigation/_teacher': typeof AuthorizedNavigationTeacherRouteWithChildren
   '/_auth/login/': typeof AuthLoginIndexRoute
   '/_auth/register/': typeof AuthRegisterIndexRoute
+  '/_auth/report/': typeof AuthReportIndexRoute
   '/_authorized/daily-mission/': typeof AuthorizedDailyMissionIndexRoute
   '/_authorized/profile/': typeof AuthorizedProfileIndexRoute
   '/_authorized/_navigation/_admin/admin': typeof AuthorizedNavigationAdminAdminRouteRouteWithChildren
@@ -753,6 +762,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/login/'
     | '/register/'
+    | '/report/'
     | '/daily-mission/'
     | '/profile/'
     | '/admin'
@@ -818,6 +828,7 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/register'
+    | '/report'
     | '/daily-mission'
     | '/profile'
     | '/group/$groupId'
@@ -891,6 +902,7 @@ export interface FileRouteTypes {
     | '/_authorized/_navigation/_teacher'
     | '/_auth/login/'
     | '/_auth/register/'
+    | '/_auth/report/'
     | '/_authorized/daily-mission/'
     | '/_authorized/profile/'
     | '/_authorized/_navigation/_admin/admin'
@@ -1024,6 +1036,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/register/'
       preLoaderRoute: typeof AuthRegisterIndexRouteImport
       parentRoute: typeof AuthRegisterRouteRoute
+    }
+    '/_auth/report/': {
+      id: '/_auth/report/'
+      path: '/report'
+      fullPath: '/report/'
+      preLoaderRoute: typeof AuthReportIndexRouteImport
+      parentRoute: typeof AuthRouteRoute
     }
     '/_authorized/_navigation/_admin': {
       id: '/_authorized/_navigation/_admin'
@@ -1497,11 +1516,13 @@ const AuthRegisterRouteRouteWithChildren =
 interface AuthRouteRouteChildren {
   AuthRegisterRouteRoute: typeof AuthRegisterRouteRouteWithChildren
   AuthLoginIndexRoute: typeof AuthLoginIndexRoute
+  AuthReportIndexRoute: typeof AuthReportIndexRoute
 }
 
 const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthRegisterRouteRoute: AuthRegisterRouteRouteWithChildren,
   AuthLoginIndexRoute: AuthLoginIndexRoute,
+  AuthReportIndexRoute: AuthReportIndexRoute,
 }
 
 const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(

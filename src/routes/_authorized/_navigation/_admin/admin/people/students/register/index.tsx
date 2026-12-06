@@ -6,6 +6,7 @@ import { Button, ChipGroup, Field, IconButton, Input, Loader } from '#/component
 import { cn } from '#/lib/cn'
 import { AvatarPicker, LearningCard, RequestError, ThemedChip } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { formatGroupSchedule } from '#/routes/-lib'
 
 import { focusResultHeading } from '../../../-lib'
 import { useRegisterStudentPage } from './-hooks'
@@ -188,7 +189,9 @@ const RegisterStudentPage = () => {
                           <LearningCard.Icon category={group.category} />
                           <LearningCard.Content>
                             <LearningCard.Title>{group.courseName}</LearningCard.Title>
-                            <LearningCard.Description>{group.name}</LearningCard.Description>
+                            <LearningCard.Description>
+                              {formatGroupSchedule(group.name, t)}
+                            </LearningCard.Description>
                           </LearningCard.Content>
                           <LearningCard.Indicator kind="select" />
                         </LearningCard.Row>

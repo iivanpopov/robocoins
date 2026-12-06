@@ -165,15 +165,24 @@ export const useAdminGroupsPage = () => {
   if (firstGroupsQuery && groupsQueries.every((query) => query.isLoadingError))
     throw firstGroupsQuery.error
 
+  const courses = coursesQuery.data ?? []
+  const selectedCourse = courses.find((course) => String(course.id) === courseFilter) ?? null
+  const selectedCategory = categoryFilter === GROUP_FILTER_ALL ? null : categoryFilter
+  const selectedTeacher =
+    teacherOptions.find((teacher) => String(teacher.userId) === teacherFilter) ?? null
+
   return {
     state: {
       query,
       courseFilter,
       categoryFilter,
       teacherFilter,
+      selectedCourse,
+      selectedCategory,
+      selectedTeacher,
       isFiltersOpen,
       groups,
-      courses: coursesQuery.data ?? [],
+      courses,
       teacherOptions,
       totalCount: allGroups.length,
       foundCount: groups.length,

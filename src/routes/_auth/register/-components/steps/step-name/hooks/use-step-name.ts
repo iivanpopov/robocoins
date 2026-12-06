@@ -1,3 +1,4 @@
+import { hasProfanity } from '@robocoins/profanity-filter'
 import { useNavigate } from '@tanstack/react-router'
 
 import { useForm } from '#/hooks'
@@ -16,8 +17,25 @@ export const useStepName = () => {
   })
 
   const handleSubmit = form.handleSubmit(async (values) => {
+    const first = values.first.trim()
+    const last = values.last.trim()
+
+    if (hasProfanity(first) || hasProfanity(last)) {
+      await register.setState({
+        name: {
+          first: hasProfanity(first) ? '' : first,
+          last: hasProfanity(last) ? '' : last,
+        },
+      })
+      await navigate({
+        to: '/report',
+        viewTransition: { types: ['slide-forward'] },
+      })
+      return
+    }
+
     await register.setState({
-      name: { first: values.first.trim(), last: values.last.trim() },
+      name: { first, last },
     })
     await navigate({
       search: { step: RegisterStep.Category },

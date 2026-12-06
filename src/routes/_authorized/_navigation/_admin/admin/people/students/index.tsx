@@ -5,6 +5,7 @@ import { Button, Combobox, IconButton, InputGroup, Loader } from '#/components/u
 import { cn } from '#/lib/cn'
 import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { formatGroupSchedule } from '#/routes/-lib'
 
 import { GROUP_FILTER_ALL } from '../../-constants'
 import { StudentRow } from './-components'
@@ -70,61 +71,73 @@ const StudentsPage = () => {
         {state.isFiltersOpen && (
           <div className={styles.filters}>
             <Combobox.Root
-              value={state.selectedCategory}
-              onValueChange={(value) => functions.handleCategorySelect(value ?? '')}
+              items={state.categories}
+              value={state.selectedCategoryOption}
+              onValueChange={(category) =>
+                functions.handleCategorySelect(category ?? GROUP_FILTER_ALL)
+              }
+              itemToStringLabel={(category) => t('course.category', { category })}
             >
               <Combobox.Input
                 placeholder={t('filters.all-categories')}
                 aria-label={t('students.filters.category')}
+                showClear={!!state.selectedCategoryOption}
               />
               <Combobox.Content>
                 <Combobox.List>
-                  <Combobox.Item value={GROUP_FILTER_ALL}>
-                    {t('filters.all-categories')}
-                  </Combobox.Item>
-                  {state.categories.map((category) => (
+                  {(category: (typeof state.categories)[number]) => (
                     <Combobox.Item key={category} value={category}>
                       {t('course.category', { category })}
                     </Combobox.Item>
-                  ))}
+                  )}
                 </Combobox.List>
               </Combobox.Content>
             </Combobox.Root>
             <Combobox.Root
-              value={String(state.selectedCourseId ?? GROUP_FILTER_ALL)}
-              onValueChange={(value) => functions.handleCourseSelect(value ?? '')}
+              items={state.courses}
+              value={state.selectedCourse}
+              onValueChange={(course) =>
+                functions.handleCourseSelect(course ? String(course.id) : GROUP_FILTER_ALL)
+              }
+              itemToStringLabel={(course) => course.name}
+              isItemEqualToValue={(course, value) => course.id === value.id}
             >
               <Combobox.Input
                 placeholder={t('filters.all-courses')}
                 aria-label={t('courses.title')}
+                showClear={!!state.selectedCourse}
               />
               <Combobox.Content>
                 <Combobox.List>
-                  <Combobox.Item value={GROUP_FILTER_ALL}>{t('filters.all-courses')}</Combobox.Item>
-                  {state.courses.map((course) => (
-                    <Combobox.Item key={course.id} value={String(course.id)}>
+                  {(course: (typeof state.courses)[number]) => (
+                    <Combobox.Item key={course.id} value={course}>
                       {course.name}
                     </Combobox.Item>
-                  ))}
+                  )}
                 </Combobox.List>
               </Combobox.Content>
             </Combobox.Root>
             <Combobox.Root
-              value={String(state.selectedGroupId ?? GROUP_FILTER_ALL)}
-              onValueChange={(value) => functions.handleGroupSelect(value ?? '')}
+              items={state.groupsForSelect}
+              value={state.selectedGroup}
+              onValueChange={(group) =>
+                functions.handleGroupSelect(group ? String(group.id) : GROUP_FILTER_ALL)
+              }
+              itemToStringLabel={(group) => formatGroupSchedule(group.name, t)}
+              isItemEqualToValue={(group, value) => group.id === value.id}
             >
               <Combobox.Input
                 placeholder={t('filters.all-groups')}
                 aria-label={t('groups.title')}
+                showClear={!!state.selectedGroup}
               />
               <Combobox.Content>
                 <Combobox.List>
-                  <Combobox.Item value={GROUP_FILTER_ALL}>{t('filters.all-groups')}</Combobox.Item>
-                  {state.groupsForSelect.map((group) => (
-                    <Combobox.Item key={group.id} value={String(group.id)}>
-                      {group.name}
+                  {(group: (typeof state.groupsForSelect)[number]) => (
+                    <Combobox.Item key={group.id} value={group}>
+                      {formatGroupSchedule(group.name, t)}
                     </Combobox.Item>
-                  ))}
+                  )}
                 </Combobox.List>
               </Combobox.Content>
             </Combobox.Root>
