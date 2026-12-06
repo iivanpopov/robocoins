@@ -4,18 +4,18 @@
   gap: var(--spacing-sm);
 }
 
-.search-row {
+.searchRow {
   display: flex;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-md);
   align-items: center;
 }
 
-.search-row > :first-child {
+.searchRow > :first-child {
   flex: 1;
   min-width: 0;
 }
 
-.search-row > [aria-pressed='true'] {
+.searchRow > [aria-pressed='true'] {
   color: var(--foreground);
 }
 
@@ -33,17 +33,6 @@
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--muted-foreground);
-}
-
-.error {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
-  align-items: flex-start;
-}
-
-.login {
-  align-self: flex-start;
 }
 
 .groups {

@@ -2,12 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { Button, IconButton, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
 
 import { AchievementFields } from '../-components'
 import { useCreateAchievementPage } from '../-hooks'
+import { getAchievementError } from '../-lib'
 import { focusResultHeading } from '../../-lib'
 
 import styles from './index.module.css'
@@ -17,11 +18,14 @@ const CreateAchievementPage = () => {
 
   const t = useTranslate()
 
+  const error = getAchievementError(mutations.create.error)
+  const errorMessage = error ? t(error) : undefined
+
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
+    <Page.Root className={styles.page}>
       {!state.createdAchievement && (
         <>
-          <PageLayout.Header align="end">
+          <Page.Header align="end">
             <IconButton
               nativeButton={false}
               render={<Link to="/admin/achievements" />}
@@ -29,10 +33,10 @@ const CreateAchievementPage = () => {
             >
               <span aria-hidden="true" className="i-ph:arrow-left-bold" />
             </IconButton>
-            <PageLayout.Heading>
-              <PageLayout.Title>{t('admin.achievements.create.title')}</PageLayout.Title>
-            </PageLayout.Heading>
-          </PageLayout.Header>
+            <Page.Heading>
+              <Page.Title>{t('admin.achievements.create.title')}</Page.Title>
+            </Page.Heading>
+          </Page.Header>
 
           <form className={styles.form} noValidate onSubmit={functions.handleSubmit}>
             <AchievementFields
@@ -44,9 +48,13 @@ const CreateAchievementPage = () => {
             />
 
             {mutations.create.isError && (
-              <InlineError onRetry={functions.handleRetry} isRetrying={mutations.create.isPending}>
-                {t(state.errorKey ?? 'admin.achievements.create.error')}
-              </InlineError>
+              <RequestError
+                error={mutations.create.error}
+                fallback={t('admin.achievements.create.error')}
+                message={errorMessage}
+                onRetry={functions.handleRetry}
+                isRetrying={mutations.create.isPending}
+              />
             )}
 
             <Button type="submit" className={styles.submit} disabled={mutations.create.isPending}>
@@ -57,25 +65,25 @@ const CreateAchievementPage = () => {
         </>
       )}
 
-      {state.createdAchievement && (
+      {!!state.createdAchievement && (
         <section className={styles.success}>
           <AchievementArtwork requiredCoins={state.createdAchievement.required_coins} size="lg" />
-          <PageLayout.Heading>
-            <PageLayout.Title ref={focusResultHeading} tabIndex={-1}>
+          <Page.Heading>
+            <Page.Title ref={focusResultHeading} tabIndex={-1}>
               {t('admin.achievements.create.success.title')}
-            </PageLayout.Title>
-            <PageLayout.Description>
+            </Page.Title>
+            <Page.Description>
               {t('admin.achievements.create.success.description')}
-            </PageLayout.Description>
-          </PageLayout.Heading>
+            </Page.Description>
+          </Page.Heading>
 
           <dl className={styles.summary}>
-            <div className={styles['summary-row']}>
+            <div className={styles.summaryRow}>
               <dt>{t('admin.achievements.form.name')}</dt>
               <dd>{state.createdAchievement.name}</dd>
             </div>
             {state.createdAchievement.required_coins !== null && (
-              <div className={styles['summary-row']}>
+              <div className={styles.summaryRow}>
                 <dt>{t('admin.achievements.form.required')}</dt>
                 <dd>
                   {t('achievements.required', {
@@ -84,7 +92,7 @@ const CreateAchievementPage = () => {
                 </dd>
               </div>
             )}
-            <div className={styles['summary-row']}>
+            <div className={styles.summaryRow}>
               <dt>{t('admin.achievements.form.type')}</dt>
               <dd>{t(`admin.achievements.form.type.${state.createdAchievement.type}`)}</dd>
             </div>
@@ -100,7 +108,7 @@ const CreateAchievementPage = () => {
           </div>
         </section>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

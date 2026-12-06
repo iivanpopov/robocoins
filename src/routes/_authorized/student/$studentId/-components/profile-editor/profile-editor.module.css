@@ -18,7 +18,7 @@
   animation: preview-select 220ms ease-out;
 }
 
-.identity-info {
+.identityInfo {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -44,12 +44,12 @@
   font-size: 0.875rem;
 }
 
-.tab-icon {
+.tabIcon {
   flex-shrink: 0;
   font-size: 1rem;
 }
 
-.tab-error .tab-icon {
+.tabError .tabIcon {
   color: var(--error-text);
 }
 

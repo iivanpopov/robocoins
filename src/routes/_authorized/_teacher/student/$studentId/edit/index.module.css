@@ -2,7 +2,7 @@
   min-height: 100dvh;
 }
 
-.header-identity {
+.headerIdentity {
   display: flex;
   gap: var(--spacing-sm);
   align-items: center;
@@ -11,7 +11,7 @@
   min-width: 0;
 }
 
-.header-name {
+.headerName {
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: 600;
@@ -29,30 +29,53 @@
   gap: var(--spacing-md);
 }
 
-.section-title {
+.sectionTitle {
   font-size: 1.125rem;
   color: var(--foreground);
 }
 
-.nickname-row,
-.password-row {
-  display: flex;
-  gap: var(--spacing-sm);
-  align-items: center;
-}
-
-.nickname-row > :first-child,
-.password-row > :first-child {
-  flex: 1;
-}
-
-.nickname-save,
-.password-regenerate {
-  flex-shrink: 0;
-}
-
-.avatar-field {
+.nicknameRow,
+.passwordRow {
   display: flex;
   gap: var(--spacing-md);
   align-items: center;
+}
+
+.nicknameRow > :first-child,
+.passwordRow > :first-child {
+  flex: 1;
+}
+
+.nicknameSave,
+.passwordRegenerate {
+  flex-shrink: 0;
+}
+
+.personalization {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.tab {
+  width: 100%;
+}
+
+.hintPopover {
+  min-width: 0;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 2px solid var(--foreground);
+  border-radius: var(--rounded-sm);
+}
+
+.hintDescription {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
 }

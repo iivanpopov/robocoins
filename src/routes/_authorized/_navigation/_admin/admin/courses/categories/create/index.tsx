@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { CourseForm, ResultPanel } from '../../-components'
 import { useCategoryCreatePage } from './-hooks'
@@ -13,13 +13,14 @@ const CategoryCreatePage = () => {
   const { state, functions, features } = useCategoryCreatePage()
 
   const t = useTranslate()
+
   const nameDescription = features.nameField.error
     ? 'category-create-hint category-create-error'
     : 'category-create-hint'
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/courses/categories" />}
@@ -27,11 +28,11 @@ const CategoryCreatePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.courses.categories.create.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
-      {state.createdName && (
+        <Page.Heading>
+          <Page.Title>{t('admin.courses.categories.create.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
+      {!!state.createdName && (
         <ResultPanel
           tone="local"
           title={t('admin.shared.local-result')}
@@ -77,7 +78,7 @@ const CategoryCreatePage = () => {
             <Field.Description id="category-create-hint">
               {t('admin.courses.categories.create.description')}
             </Field.Description>
-            {features.nameField.error && (
+            {!!features.nameField.error && (
               <Field.Error id="category-create-error">
                 {t('admin.courses.categories.name-error')}
               </Field.Error>
@@ -85,7 +86,7 @@ const CategoryCreatePage = () => {
           </Field>
         </CourseForm>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

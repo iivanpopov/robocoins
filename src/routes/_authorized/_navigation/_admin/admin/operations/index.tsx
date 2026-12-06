@@ -4,11 +4,11 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { BalanceChangeType } from '#/api/types'
-import { AlertDialog, Button, Chip, IconButton, InputGroup, Loader } from '#/components/ui'
+import { AlertDialog, Button, ChipGroup, IconButton, InputGroup, Loader } from '#/components/ui'
 import { VisuallyHidden } from '#/components/ui/visually-hidden'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
 
-import { ApiErrorNotice } from '../-components'
 import {
   BulkStudentRow,
   OperationSummary,
@@ -21,31 +21,14 @@ import { useOperationsPage } from './-hooks'
 import styles from './index.module.css'
 
 const OperationsPage = () => {
-  const { state, functions } = useOperationsPage()
+  const { state, queries, functions } = useOperationsPage()
 
   const t = useTranslate()
 
-  const confirmStudentCount = state.pendingOperation?.studentIds.length ?? 0
-  const isRetry = state.pendingOperation?.kind === OperationBatchKind.Retry
-  const pendingReasonsLabel = (state.pendingOperation?.reasons ?? [])
-    .map((reason) => t.unsafe(`reason.${reason}`))
-    .join(', ')
-  const pendingDirectionLabel = state.pendingOperation
-    ? t.unsafe(`admin.operations.direction.${state.pendingOperation.direction}`)
-    : ''
-  const batchReasonsLabel = (state.batchSnapshot?.reasons ?? [])
-    .map((reason) => t.unsafe(`reason.${reason}`))
-    .join(', ')
-  const batchDirectionLabel = state.batchSnapshot
-    ? t.unsafe(`admin.operations.direction.${state.batchSnapshot.direction}`)
-    : ''
-
-  const shouldAnnounceResult = !!state.results.length && !state.isRunning && !state.pendingCount
-
   return (
-    <PageLayout.Root className={styles.page}>
+    <Page.Root className={styles.page}>
       <VisuallyHidden role="status">
-        {shouldAnnounceResult && (
+        {!!state.results.length && !state.isRunning && !state.pendingCount && (
           <>
             {t('admin.operations.result.success-count', { count: state.successCount })}.{' '}
             {t('admin.operations.result.failure-count', { count: state.failureCount })}.{' '}
@@ -54,7 +37,7 @@ const OperationsPage = () => {
           </>
         )}
       </VisuallyHidden>
-      <PageLayout.Header align="end">
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin" />}
@@ -62,26 +45,25 @@ const OperationsPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.operations.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('admin.operations.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
 
       <OperationsLinks />
 
       <article className={styles.card}>
-        <header className={styles['card-header']}>
-          <h2 className={styles['card-title']}>{t('admin.operations.bulk.title')}</h2>
+        <header className={styles.cardHeader}>
+          <h2 className={styles.cardTitle}>{t('admin.operations.bulk.title')}</h2>
         </header>
 
         {state.studentsIsPending && <Loader grow label={t('status.loading')} />}
-        {state.studentsIsError && !!state.studentsErrorKind && (
-          <ApiErrorNotice
-            kind={state.studentsErrorKind}
+        {state.studentsIsError && (
+          <RequestError
+            error={queries.students.error}
             fallback={t('students.error.load')}
             onRetry={functions.handleRetryStudents}
             isRetrying={state.studentsIsFetching}
-            onLogin={functions.handleLogin}
           />
         )}
 
@@ -111,7 +93,7 @@ const OperationsPage = () => {
                   </span>
                 </div>
 
-                <div className={styles['selection-actions']}>
+                <div className={styles.selectionActions}>
                   <Button
                     type="button"
                     variant="ghost"
@@ -151,53 +133,48 @@ const OperationsPage = () => {
           </>
         )}
 
-        <div className={styles.directions} role="group" aria-label={t('balance.direction')}>
-          <Chip
+        <ChipGroup.Root className={styles.directions} aria-label={t('balance.direction')}>
+          <ChipGroup.Item
             selected={state.direction === BalanceChangeType.Reward}
             disabled={state.isRunning}
             onClick={() => functions.handleDirectionChange(BalanceChangeType.Reward)}
           >
             {t('action.award')}
-          </Chip>
-          <Chip
+          </ChipGroup.Item>
+          <ChipGroup.Item
             selected={state.direction === BalanceChangeType.Punish}
             disabled={state.isRunning}
             onClick={() => functions.handleDirectionChange(BalanceChangeType.Punish)}
           >
             {t('action.deduct')}
-          </Chip>
-        </div>
+          </ChipGroup.Item>
+        </ChipGroup.Root>
 
         {state.reasonsIsPending && <Loader grow label={t('status.loading')} />}
-        {state.reasonsIsError && !!state.reasonsErrorKind && (
-          <ApiErrorNotice
-            kind={state.reasonsErrorKind}
+        {state.reasonsIsError && (
+          <RequestError
+            error={queries.reasons.error}
             fallback={t('reasons.error.load')}
             onRetry={functions.handleRetryReasons}
             isRetrying={state.reasonsIsFetching}
-            onLogin={functions.handleLogin}
           />
         )}
 
         {!state.reasonsIsPending && !state.reasonsIsError && (
           <>
             {!!state.reasons.length && (
-              <div
-                className={styles.reasons}
-                role="group"
-                aria-label={t('admin.balance.operation.reasons')}
-              >
+              <ChipGroup.Root wrap aria-label={t('admin.balance.operation.reasons')}>
                 {state.reasons.map((reason) => (
-                  <Chip
+                  <ChipGroup.Item
                     key={reason}
                     selected={state.selectedReasons.includes(reason)}
                     disabled={state.isRunning}
                     onClick={() => functions.handleReasonToggle(reason)}
                   >
                     {t.unsafe(`reason.${reason}`)}
-                  </Chip>
+                  </ChipGroup.Item>
                 ))}
-              </div>
+              </ChipGroup.Root>
             )}
             {!state.reasons.length && (
               <p className={styles.empty}>{t('admin.balance.operation.reasons-empty')}</p>
@@ -231,13 +208,17 @@ const OperationsPage = () => {
 
       {!!state.results.length && (
         <article className={styles.card}>
-          <header className={styles['card-header']}>
-            <h2 className={styles['card-title']}>{t('admin.operations.result.title')}</h2>
+          <header className={styles.cardHeader}>
+            <h2 className={styles.cardTitle}>{t('admin.operations.result.title')}</h2>
             {!!state.batchSnapshot && (
-              <p className={styles['batch-summary']}>
+              <p className={styles.batchSummary}>
                 {t('admin.operations.result.batch', {
-                  direction: batchDirectionLabel,
-                  reasons: batchReasonsLabel,
+                  direction: state.batchSnapshot
+                    ? t.unsafe(`admin.operations.direction.${state.batchSnapshot.direction}`)
+                    : '',
+                  reasons: (state.batchSnapshot?.reasons ?? [])
+                    .map((reason) => t.unsafe(`reason.${reason}`))
+                    .join(', '),
                 })}
               </p>
             )}
@@ -276,24 +257,32 @@ const OperationsPage = () => {
         open={!!state.pendingOperation}
         onOpenChange={functions.handleConfirmOpenChange}
       >
-        <AlertDialog.Content size="sm">
+        <AlertDialog.Content>
           <AlertDialog.Header>
             <AlertDialog.Title>{t('admin.operations.confirm.title')}</AlertDialog.Title>
-            {!isRetry && (
+            {state.pendingOperation?.kind !== OperationBatchKind.Retry && (
               <AlertDialog.Description>
                 {t('admin.operations.confirm.description', {
-                  count: confirmStudentCount,
-                  direction: pendingDirectionLabel,
-                  reasons: pendingReasonsLabel,
+                  count: state.pendingOperation?.studentIds.length ?? 0,
+                  direction: state.pendingOperation
+                    ? t.unsafe(`admin.operations.direction.${state.pendingOperation.direction}`)
+                    : '',
+                  reasons: (state.pendingOperation?.reasons ?? [])
+                    .map((reason) => t.unsafe(`reason.${reason}`))
+                    .join(', '),
                 })}
               </AlertDialog.Description>
             )}
-            {isRetry && (
+            {state.pendingOperation?.kind === OperationBatchKind.Retry && (
               <AlertDialog.Description>
                 {t('admin.operations.confirm.retry-description', {
-                  count: confirmStudentCount,
-                  direction: pendingDirectionLabel,
-                  reasons: pendingReasonsLabel,
+                  count: state.pendingOperation?.studentIds.length ?? 0,
+                  direction: state.pendingOperation
+                    ? t.unsafe(`admin.operations.direction.${state.pendingOperation.direction}`)
+                    : '',
+                  reasons: (state.pendingOperation?.reasons ?? [])
+                    .map((reason) => t.unsafe(`reason.${reason}`))
+                    .join(', '),
                 })}
               </AlertDialog.Description>
             )}
@@ -306,13 +295,15 @@ const OperationsPage = () => {
               aria-busy={state.isRunning}
             >
               {state.isRunning && <Loader />}
-              {!isRetry && t('admin.operations.confirm.action')}
-              {isRetry && t('admin.operations.confirm.retry-action')}
+              {state.pendingOperation?.kind !== OperationBatchKind.Retry &&
+                t('admin.operations.confirm.action')}
+              {state.pendingOperation?.kind === OperationBatchKind.Retry &&
+                t('admin.operations.confirm.retry-action')}
             </AlertDialog.Action>
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

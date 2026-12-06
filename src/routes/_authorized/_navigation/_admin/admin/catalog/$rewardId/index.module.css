@@ -36,7 +36,7 @@
   gap: var(--spacing-sm);
 }
 
-.section-title {
+.sectionTitle {
   font-size: 1.0625rem;
   color: var(--foreground);
 }
@@ -84,7 +84,7 @@
   outline-offset: var(--focus-offset);
 }
 
-.action-icon {
+.actionIcon {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -97,12 +97,12 @@
   border-radius: var(--rounded-sm);
 }
 
-.action[data-tone='error'] .action-icon {
+.action[data-tone='error'] .actionIcon {
   color: var(--error-text);
   background: color-mix(in srgb, var(--error) 12%, transparent);
 }
 
-.action-title {
+.actionTitle {
   flex: 1;
   min-width: 0;
   font-size: 0.9375rem;

@@ -4,27 +4,27 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
 
 import {
   AMOUNT_INPUT_MAX_LENGTH,
   EXPLANATION_MAX_LENGTH,
   TARIFF_INPUT_MAX_LENGTH,
 } from '../-constants'
-import { ApiErrorNotice } from '../../-components'
 import { LocalDraftNotice } from './-components'
 import { useLocalSettingsPage } from './-hooks'
 
 import styles from './index.module.css'
 
 const LocalSettingsPage = () => {
-  const { state, functions, features } = useLocalSettingsPage()
+  const { state, queries, functions, features } = useLocalSettingsPage()
 
   const t = useTranslate()
 
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header position="center">
+    <Page.Root className={styles.page}>
+      <Page.Header position="center">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/operations" />}
@@ -32,32 +32,27 @@ const LocalSettingsPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading className={styles.heading}>
-          <PageLayout.Title>{t('admin.operations.settings.title')}</PageLayout.Title>
-          <PageLayout.Description>
-            {t('admin.operations.settings.description')}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading className={styles.heading}>
+          <Page.Title>{t('admin.operations.settings.title')}</Page.Title>
+          <Page.Description>{t('admin.operations.settings.description')}</Page.Description>
+        </Page.Heading>
+      </Page.Header>
 
       <article className={styles.card}>
-        <header className={styles['card-header']}>
-          <h2 className={styles['card-title']}>
-            {t('admin.operations.settings.correction.title')}
-          </h2>
-          <p className={styles['card-description']}>
+        <header className={styles.cardHeader}>
+          <h2 className={styles.cardTitle}>{t('admin.operations.settings.correction.title')}</h2>
+          <p className={styles.cardDescription}>
             {t('admin.operations.settings.correction.description')}
           </p>
         </header>
 
         {state.studentsIsPending && <Loader grow />}
-        {state.studentsIsError && !!state.studentsErrorKind && (
-          <ApiErrorNotice
-            kind={state.studentsErrorKind}
+        {state.studentsIsError && (
+          <RequestError
+            error={queries.students.error}
             fallback={t('students.error.load')}
             onRetry={functions.handleRetryStudents}
             isRetrying={state.studentsIsFetching}
-            onLogin={functions.handleLogin}
           />
         )}
 
@@ -67,9 +62,7 @@ const LocalSettingsPage = () => {
               <p className={styles.empty}>{t('admin.operations.settings.correction.empty')}</p>
             )}
 
-            <Field.Root
-              data-invalid={Boolean(features.correctionForm.errors.studentId) || undefined}
-            >
+            <Field.Root data-invalid={!!features.correctionForm.errors.studentId || undefined}>
               <Field.Label htmlFor="operations-correction-student">{t('role.student')}</Field.Label>
               <Select.Root
                 id="operations-correction-student"
@@ -100,12 +93,12 @@ const LocalSettingsPage = () => {
                   })}
                 </Field.Description>
               )}
-              {features.correctionForm.errors.studentId && (
+              {!!features.correctionForm.errors.studentId && (
                 <Field.Error>{t('admin.operations.settings.correction.student-error')}</Field.Error>
               )}
             </Field.Root>
 
-            <Field.Root data-invalid={Boolean(features.correctionForm.errors.amount) || undefined}>
+            <Field.Root data-invalid={!!features.correctionForm.errors.amount || undefined}>
               <Field.Label htmlFor="operations-correction-amount">
                 {t('admin.operations.settings.correction.amount')}
               </Field.Label>
@@ -118,16 +111,14 @@ const LocalSettingsPage = () => {
                 onChange={(event) =>
                   features.correctionForm.setValue('amount', event.currentTarget.value)
                 }
-                aria-invalid={Boolean(features.correctionForm.errors.amount)}
+                aria-invalid={!!features.correctionForm.errors.amount}
               />
-              {features.correctionForm.errors.amount && (
+              {!!features.correctionForm.errors.amount && (
                 <Field.Error>{t('admin.operations.settings.correction.amount-error')}</Field.Error>
               )}
             </Field.Root>
 
-            <Field.Root
-              data-invalid={Boolean(features.correctionForm.errors.explanation) || undefined}
-            >
+            <Field.Root data-invalid={!!features.correctionForm.errors.explanation || undefined}>
               <Field.Label htmlFor="operations-correction-explanation">
                 {t('admin.operations.settings.correction.explanation')}
               </Field.Label>
@@ -141,14 +132,14 @@ const LocalSettingsPage = () => {
                 onChange={(event) =>
                   features.correctionForm.setValue('explanation', event.currentTarget.value)
                 }
-                aria-invalid={Boolean(features.correctionForm.errors.explanation)}
+                aria-invalid={!!features.correctionForm.errors.explanation}
               />
               <Field.Description>
                 {t('admin.operations.settings.correction.explanation-hint', {
                   count: EXPLANATION_MAX_LENGTH,
                 })}
               </Field.Description>
-              {features.correctionForm.errors.explanation && (
+              {!!features.correctionForm.errors.explanation && (
                 <Field.Error>
                   {t('admin.operations.settings.correction.explanation-error')}
                 </Field.Error>
@@ -171,15 +162,15 @@ const LocalSettingsPage = () => {
             description={t('admin.operations.settings.correction.result.description')}
           >
             <dl className={styles.draft}>
-              <div className={styles['draft-row']}>
+              <div className={styles.draftRow}>
                 <dt>{t('role.student')}</dt>
                 <dd>{state.correctionDraft.studentName}</dd>
               </div>
-              <div className={styles['draft-row']}>
+              <div className={styles.draftRow}>
                 <dt>{t('admin.operations.settings.correction.amount')}</dt>
                 <dd>{t('coins.unit', { count: state.correctionDraft.amount })}</dd>
               </div>
-              <div className={styles['draft-row']}>
+              <div className={styles.draftRow}>
                 <dt>{t('admin.operations.settings.correction.explanation')}</dt>
                 <dd>{state.correctionDraft.explanation}</dd>
               </div>
@@ -189,21 +180,20 @@ const LocalSettingsPage = () => {
       </article>
 
       <article className={styles.card}>
-        <header className={styles['card-header']}>
-          <h2 className={styles['card-title']}>{t('admin.operations.settings.tariffs.title')}</h2>
-          <p className={styles['card-description']}>
+        <header className={styles.cardHeader}>
+          <h2 className={styles.cardTitle}>{t('admin.operations.settings.tariffs.title')}</h2>
+          <p className={styles.cardDescription}>
             {t('admin.operations.settings.tariffs.description')}
           </p>
         </header>
 
         {state.reasonsIsPending && <Loader grow />}
-        {state.reasonsIsError && !!state.reasonsErrorKind && (
-          <ApiErrorNotice
-            kind={state.reasonsErrorKind}
+        {state.reasonsIsError && (
+          <RequestError
+            error={queries.reasons.error}
             fallback={t('reasons.error.load')}
             onRetry={functions.handleRetryReasons}
             isRetrying={state.reasonsIsFetching}
-            onLogin={functions.handleLogin}
           />
         )}
 
@@ -221,15 +211,15 @@ const LocalSettingsPage = () => {
 
                     return (
                       <div key={reason.reason} className={styles.reason}>
-                        <div className={styles['reason-copy']}>
-                          <span className={styles['reason-name']}>
+                        <div className={styles.reasonCopy}>
+                          <span className={styles.reasonName}>
                             {t.unsafe(`reason.${reason.reason}`)}
                           </span>
-                          <span className={styles['reason-type']}>
+                          <span className={styles.reasonType}>
                             {t.unsafe(`admin.operations.direction.${reason.type}`)}
                           </span>
                         </div>
-                        <div className={styles['reason-field']}>
+                        <div className={styles.reasonField}>
                           <Input
                             value={features.tariffForm.values.tariffs[reason.reason] ?? ''}
                             inputMode="decimal"
@@ -289,7 +279,7 @@ const LocalSettingsPage = () => {
           />
         )}
       </article>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

@@ -9,7 +9,6 @@ import {
   useShowStudentCredentialsStudentStudentIdCredentialsGet,
 } from '#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet'
 
-import { getRequestErrorStatus } from '../../-lib'
 import { useCopyAccessCode } from '../../../-hooks'
 
 export const useStudentAccessPage = () => {
@@ -18,7 +17,7 @@ export const useStudentAccessPage = () => {
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/access/',
   })
 
-  const studentId = Number(params.studentId)
+  const studentId = params.studentId
 
   const [isResetDialogOpen, setIsResetDialogOpen] = useState(false)
   const [isRevokeDialogOpen, setIsRevokeDialogOpen] = useState(false)
@@ -133,12 +132,9 @@ export const useStudentAccessPage = () => {
       isPending: studentQuery.isPending,
       isError: studentQuery.isError,
       isFetching: studentQuery.isFetching,
-      errorStatus: getRequestErrorStatus(studentQuery.error),
       isCredentialsPending: credentialsQuery.isPending,
       isCredentialsError: credentialsQuery.isError,
       isCredentialsFetching: credentialsQuery.isFetching,
-      credentialsErrorStatus: getRequestErrorStatus(credentialsQuery.error),
-      resetErrorStatus: getRequestErrorStatus(resetMutation.error),
     },
     queries: { student: studentQuery, credentials: credentialsQuery },
     mutations: { reset: resetMutation },

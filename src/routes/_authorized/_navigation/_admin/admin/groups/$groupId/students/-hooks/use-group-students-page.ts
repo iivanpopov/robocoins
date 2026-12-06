@@ -4,13 +4,12 @@ import { useState } from 'react'
 import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
+import { isNotFoundError } from '#/routes/-lib'
 
 import { useGroupRecord } from '../../-hooks'
-import type { GroupErrorKey } from '../../../-lib'
-import { getGroupErrorKey } from '../../../-lib'
 import { useMembershipOperations } from '../../../../-hooks'
 import type { MembershipStudentCandidate } from '../../../../-lib'
-import { combineCourseGroups, getResponseErrorStatus } from '../../../../-lib'
+import { combineCourseGroups } from '../../../../-lib'
 
 export const useGroupStudentsPage = () => {
   const navigate = useNavigate()
@@ -218,12 +217,8 @@ export const useGroupStudentsPage = () => {
   const selectedMembers = students.filter((student) => selectedMemberIds.includes(student.id))
   const resultSourceGroupName = getGroupName(membership.state.sourceGroupId)
   const resultTargetGroupName = getGroupName(membership.state.targetGroupId)
-  const isNotFound = getResponseErrorStatus(groupData.groupQuery.error) === 404
-
-  let groupErrorKey: GroupErrorKey | null = null
-  if (!isNotFound && groupData.groupQuery.isError) {
-    groupErrorKey = getGroupErrorKey(groupData.groupQuery.error, 'admin.groups.detail.error')
-  }
+  const isNotFound = isNotFoundError(groupData.groupQuery.error)
+  const isError = !isNotFound && groupData.groupQuery.isError
 
   return {
     state: {
@@ -246,19 +241,16 @@ export const useGroupStudentsPage = () => {
       targetGroupName: targetGroup?.name ?? null,
       isRemoveDialogOpen,
       isTransferDialogOpen,
-      groupErrorKey,
       isNotFound,
       isPending: groupData.groupQuery.isPending,
-      isError: !!groupErrorKey,
+      isError,
       isGroupFetching: groupData.groupQuery.isFetching,
       isStudentsPending: studentsQuery.isPending,
       isStudentsError: studentsQuery.isError,
       isStudentsFetching: studentsQuery.isFetching,
-      studentsErrorStatus: getResponseErrorStatus(studentsQuery.error),
       isCoursesPending: coursesQuery.isPending,
       isCoursesError: coursesQuery.isError,
       isCoursesFetching: coursesQuery.isFetching,
-      coursesErrorStatus: getResponseErrorStatus(coursesQuery.error),
       membership: membership.state,
       resultSourceGroupName,
       resultTargetGroupName,

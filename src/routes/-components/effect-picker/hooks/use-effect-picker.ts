@@ -25,21 +25,24 @@ export interface UseEffectPickerOptions {
 export const useEffectPicker = (options: UseEffectPickerOptions) => {
   const t = useTranslate()
 
-  const getStatusLabel = (isLocked: boolean, isCurrent: boolean) => {
+  const getStatusLabel = (isLocked: boolean) => {
     if (isLocked) return t('profile.edit.ring.soon')
-    if (isCurrent) return t('profile.edit.ring.current')
   }
 
-  const items = AVATAR_RING_CATALOGUE.map((option) => ({
+  const items = AVATAR_RING_CATALOGUE.filter((option) => option.id !== 'none').map((option) => ({
     id: option.id,
     label: t(RING_LABEL_KEYS[option.id]),
     isSelected: option.id === options.value,
     isLocked: option.isLocked,
-    statusLabel: getStatusLabel(option.isLocked, option.id === options.persistedValue),
+    statusLabel: getStatusLabel(option.isLocked),
   }))
 
   const handleSelect = (ring: AvatarRing) => {
-    if (options.isDisabled || !isAvatarRingAvailable(ring) || ring === options.value) return
+    if (options.isDisabled || !isAvatarRingAvailable(ring)) return
+    if (ring === options.value) {
+      options.onChange('none')
+      return
+    }
     options.onChange(ring)
   }
 

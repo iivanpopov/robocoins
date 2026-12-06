@@ -13,7 +13,7 @@ pre-commit:
 
     - name: stylelint
       glob: 'src/**/*.css'
-      run: stylelint --fix --allow-empty-input {staged_files}
+      run: vpx stylelint --fix --allow-empty-input {staged_files}
       stage_fixed: true
 
 prepare-commit-msg:

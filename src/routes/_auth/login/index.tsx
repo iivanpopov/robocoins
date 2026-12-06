@@ -92,21 +92,21 @@ const RouteComponent = () => {
             onClick={functions.handleGoogleLogin}
             aria-busy={mutations.google.isPending}
           >
-            <span aria-hidden="true" className={cn('i-logos:google-icon', styles['google-icon'])} />
+            <span aria-hidden="true" className={cn('i-logos:google-icon', styles.googleIcon)} />
             {t('auth.google.button')}
           </Button>
           {state.googleNotice === 'not_linked' && (
-            <AuthLayout.Error className={styles['google-error']}>
+            <AuthLayout.Error className={styles.googleError}>
               {t('auth.google.not-linked')}
             </AuthLayout.Error>
           )}
           {state.googleNotice === 'session_expired' && (
-            <AuthLayout.Error className={styles['google-error']}>
+            <AuthLayout.Error className={styles.googleError}>
               {t('auth.google.session-expired')}
             </AuthLayout.Error>
           )}
           {(state.googleNotice === 'error' || mutations.google.isError) && (
-            <AuthLayout.Error className={styles['google-error']}>
+            <AuthLayout.Error className={styles.googleError}>
               {t('auth.google.error')}
             </AuthLayout.Error>
           )}

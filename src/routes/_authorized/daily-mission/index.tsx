@@ -6,7 +6,7 @@ import type { StudentProfileResponse } from '#/api/types'
 import { Button, IconButton, Input, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 import { getHomePath } from '#/routes/-lib'
 
 import { useDailyMissionPage } from './-hooks'
@@ -15,18 +15,19 @@ import styles from './index.module.css'
 
 const DailyMissionPage = () => {
   const { state, queries, mutations, functions } = useDailyMissionPage()
+
   const t = useTranslate()
 
   return (
-    <PageLayout.Root variant="comfortable" render={<main />} className={styles.page}>
-      <PageLayout.Header align="end" position="center" className={styles.header}>
+    <Page.Root render={<main />} className={styles.page}>
+      <Page.Header align="end" position="center" className={styles.header}>
         <IconButton onClick={functions.handleHome} title={t('navigation.home')}>
           <span className="i-ph:arrow-left-bold" aria-hidden="true" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('daily-mission.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('daily-mission.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
       <div className={styles.scene}>
         <div className={styles.content}>
           {queries.task.isPending && (
@@ -43,7 +44,7 @@ const DailyMissionPage = () => {
               <Button onClick={functions.handleHome}>{t('navigation.home')}</Button>
             </section>
           )}
-          {state.task && !queries.task.isError && !state.isCompleted && (
+          {!!state.task && !queries.task.isError && !state.isCompleted && (
             <form
               className={styles.task}
               onSubmit={functions.handleSubmit}
@@ -52,7 +53,7 @@ const DailyMissionPage = () => {
               <h2 id="mission-question" className={styles.question}>
                 {state.task.question}
               </h2>
-              {state.task.image_url && (
+              {!!state.task.image_url && (
                 <img
                   src={state.task.image_url}
                   alt={t('daily-mission.task.image-alt')}
@@ -103,12 +104,12 @@ const DailyMissionPage = () => {
               )}
               <div className={styles.feedback} aria-live="polite">
                 {state.isAnswerMissing && (
-                  <p role="alert" className={styles['feedback-error']}>
+                  <p role="alert" className={styles.feedbackError}>
                     {state.task.type === 'text' && t('daily-mission.answer.required-text')}
                     {state.task.type !== 'text' && t('daily-mission.answer.required-choice')}
                   </p>
                 )}
-                {mutations.answer.data && !mutations.answer.data.correct && (
+                {!!mutations.answer.data && !mutations.answer.data.correct && (
                   <p>{t('daily-mission.answer.incorrect')}</p>
                 )}
                 {mutations.answer.isError && <p role="alert">{t('daily-mission.answer.error')}</p>}
@@ -131,7 +132,7 @@ const DailyMissionPage = () => {
           )}
         </div>
       </div>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

@@ -33,20 +33,20 @@
   margin: 0;
 }
 
-.summary-row {
+.summaryRow {
   display: flex;
   gap: var(--spacing-md);
   align-items: baseline;
   justify-content: space-between;
 }
 
-.summary-row dt {
+.summaryRow dt {
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--muted-foreground);
 }
 
-.summary-row dd {
+.summaryRow dd {
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 600;

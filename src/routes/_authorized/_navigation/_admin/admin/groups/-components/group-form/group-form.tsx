@@ -19,7 +19,7 @@ export interface GroupFormProps {
 export const GroupForm = (props: GroupFormProps) => {
   return (
     <form className={cn(styles.form, props.className)} onSubmit={props.onSubmit} noValidate>
-      {props.note && (
+      {!!props.note && (
         <p className={styles.note}>
           <span aria-hidden="true" className="i-ph:info-bold" />
           <span>{props.note}</span>
@@ -33,7 +33,7 @@ export const GroupForm = (props: GroupFormProps) => {
           disabled={props.isSubmitting || props.isSubmitDisabled}
           aria-busy={props.isSubmitting}
         >
-          {props.isSubmitting && <Loader />}
+          {!!props.isSubmitting && <Loader />}
           {props.submitLabel}
         </Button>
       </div>

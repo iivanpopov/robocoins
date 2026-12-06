@@ -16,7 +16,7 @@ export const GroupTeacherRow = ({ name, userId, className }: GroupTeacherRowProp
     <>
       <UserCard.Avatar name={name ?? String(userId)} />
       <UserCard.Content>
-        {name && <UserCard.Name>{name}</UserCard.Name>}
+        {!!name && <UserCard.Name>{name}</UserCard.Name>}
         {!name && (
           <UserCard.Name>{t('admin.groups.teacher-unknown', { id: userId })}</UserCard.Name>
         )}

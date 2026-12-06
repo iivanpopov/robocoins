@@ -51,7 +51,7 @@ export const StepCourse = () => {
             <Typography variant="caption">{t('step.selection.empty')}</Typography>
           )}
           {state.courses.map((course) => (
-            <LearningCard.Root key={course.id} size="lg" selection="check">
+            <LearningCard.Root key={course.id} size="lg">
               <LearningCard.Row
                 render={
                   <button
@@ -64,9 +64,9 @@ export const StepCourse = () => {
                 <LearningCard.Icon category={course.category} />
                 <LearningCard.Content>
                   <LearningCard.Title>{course.name}</LearningCard.Title>
-                  {state.selectedCourseId === course.id && state.selectedGroup && (
+                  {state.selectedCourseId === course.id && !!state.selectedGroup && (
                     <LearningCard.Description>
-                      {schedule.weekday && t(WEEKDAY_TRANSLATION_KEYS[schedule.weekday])}{' '}
+                      {!!schedule.weekday && t(WEEKDAY_TRANSLATION_KEYS[schedule.weekday])}{' '}
                       {schedule.time}
                     </LearningCard.Description>
                   )}
@@ -78,7 +78,7 @@ export const StepCourse = () => {
           {queries.courses.isSuccess && state.hasSelectionError && (
             <AuthLayout.Error>
               <span aria-hidden="true" className="i-ph:warning-circle-bold" />
-              {state.courses.length && t('error.course-required')}
+              {!!state.courses.length && t('error.course-required')}
               {!state.courses.length && t('error.course-unavailable')}
             </AuthLayout.Error>
           )}

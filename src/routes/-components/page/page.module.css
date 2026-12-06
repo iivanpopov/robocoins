@@ -1,0 +1,80 @@
+.page {
+  --page-padding-inline: var(--spacing-xl);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  width: 100%;
+  min-height: 100%;
+  padding: var(--spacing-xl) var(--page-padding-inline)
+    var(--page-bottom-inset, calc(var(--spacing-xl) + env(safe-area-inset-bottom, 0px)));
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  gap: var(--spacing-xl);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.header > :not(.heading) {
+  flex-shrink: 0;
+}
+
+.header[data-position='center'] {
+  align-items: center;
+}
+
+.header > :first-child:not(.heading) {
+  align-self: flex-start;
+}
+
+.heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.header[data-align='end'] .heading {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.title {
+  max-width: 100%;
+  font-size: 1.5rem;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.description {
+  max-width: 100%;
+  font-size: 0.875rem;
+  font-weight: 450;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+.header[data-size='compact'] .heading {
+  gap: 0;
+}
+
+.header[data-size='compact'] .title {
+  font-size: 1.125rem;
+}
+
+.header[data-size='compact'] .description {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}

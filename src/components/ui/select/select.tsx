@@ -66,7 +66,7 @@ const SelectLabel = (props: SelectPrimitive.GroupLabel.Props) => {
 const SelectItem = (props: SelectPrimitive.Item.Props) => {
   return (
     <SelectPrimitive.Item {...props} className={cn(styles.item, props.className)}>
-      <SelectPrimitive.ItemText className={styles['item-text']}>
+      <SelectPrimitive.ItemText className={styles.itemText}>
         {props.children}
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
@@ -84,11 +84,11 @@ interface SelectOptionLabelProps {
 
 const SelectOptionLabel = ({ icon, children }: SelectOptionLabelProps) => {
   return (
-    <span className={styles['option-label']}>
-      <span className={styles['option-icon']} aria-hidden="true">
+    <span className={styles.optionLabel}>
+      <span className={styles.optionIcon} aria-hidden="true">
         {icon}
       </span>
-      <span className={styles['item-text']}>{children}</span>
+      <span className={styles.itemText}>{children}</span>
     </span>
   )
 }

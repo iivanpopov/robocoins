@@ -6,8 +6,6 @@ import * as v from 'valibot'
 import { useField } from '#/hooks/use-field'
 
 import { useCourseRecord } from '../../-hooks/use-course-record'
-import type { CourseErrorKey } from '../../../-lib'
-import { getCourseErrorKey } from '../../../-lib'
 import { DeleteCourseStateSchema } from '../../../-schemas'
 
 export const useCourseDeletePage = () => {
@@ -58,11 +56,6 @@ export const useCourseDeletePage = () => {
     void courseData.coursesQuery.refetch()
   }
 
-  let errorKey: CourseErrorKey | null = null
-  if (courseData.coursesQuery.isError) {
-    errorKey = getCourseErrorKey(courseData.coursesQuery.error, 'courses.error.load')
-  }
-
   const isPending = courseData.coursesQuery.isPending
   const isError = courseData.coursesQuery.isError
   const isFetching = courseData.coursesQuery.isFetching
@@ -74,7 +67,6 @@ export const useCourseDeletePage = () => {
       course: courseData.course,
       isDialogOpen,
       isDeletedLocally,
-      errorKey,
       isPending,
       isError,
       isFetching,

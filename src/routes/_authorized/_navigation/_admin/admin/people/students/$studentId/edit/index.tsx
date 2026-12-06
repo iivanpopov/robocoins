@@ -2,11 +2,11 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { AvatarPicker } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { AvatarPicker, RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
+import { isNotFoundError } from '#/routes/-lib'
 
-import { StudentRequestError } from '../-components'
 import { parseStudentIdParams } from '../-lib'
 import { useStudentEditPage } from './-hooks'
 
@@ -28,9 +28,19 @@ export const Route = createFileRoute(
 })
 
 const StudentEditPage = () => {
-  const { state, mutations, functions, features } = useStudentEditPage()
+  const { state, queries, mutations, functions, features } = useStudentEditPage()
 
   const t = useTranslate()
+
+  const studentErrorMessage = isNotFoundError(queries.student.error)
+    ? t('students.not-found')
+    : undefined
+  const nicknameErrorMessage = isNotFoundError(mutations.nickname.error)
+    ? t('students.not-found')
+    : undefined
+  const avatarErrorMessage = isNotFoundError(mutations.avatar.error)
+    ? t('students.not-found')
+    : undefined
 
   const nicknameDescription =
     [
@@ -41,8 +51,8 @@ const StudentEditPage = () => {
       .join(' ') || undefined
 
   return (
-    <PageLayout.Root hasBottomSpace>
-      <PageLayout.Header>
+    <Page.Root>
+      <Page.Header>
         <IconButton
           nativeButton={false}
           render={
@@ -52,16 +62,17 @@ const StudentEditPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('students.edit.title')}</PageLayout.Title>
-          <PageLayout.Description>{t('students.edit.description')}</PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('students.edit.title')}</Page.Title>
+          <Page.Description>{t('students.edit.description')}</Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.student && (
-        <StudentRequestError
-          status={state.errorStatus}
-          message={t('students.profile.error')}
+        <RequestError
+          error={queries.student.error}
+          fallback={t('students.profile.error')}
+          message={studentErrorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -78,7 +89,7 @@ const StudentEditPage = () => {
                 size="lg"
                 className={styles.avatar}
               />
-              <div className={styles['identity-copy']}>
+              <div className={styles.identityCopy}>
                 <span className={styles.name}>{state.student.name}</span>
                 <span className={styles.hint}>{t('students.edit.nickname.description')}</span>
               </div>
@@ -86,7 +97,7 @@ const StudentEditPage = () => {
           </article>
 
           <section className={styles.card}>
-            <h2 className={styles['section-title']}>{t('field.nickname.label')}</h2>
+            <h2 className={styles.sectionTitle}>{t('field.nickname.label')}</h2>
             <form className={styles.form} onSubmit={functions.handleSubmitNickname} noValidate>
               <Field>
                 <Field.Label htmlFor="student-edit-nickname">
@@ -117,9 +128,10 @@ const StudentEditPage = () => {
               </Field>
 
               {mutations.nickname.isError && (
-                <StudentRequestError
-                  status={state.nicknameErrorStatus}
-                  message={t('students.edit.nickname.save-error')}
+                <RequestError
+                  error={mutations.nickname.error}
+                  fallback={t('students.edit.nickname.save-error')}
+                  message={nicknameErrorMessage}
                   onRetry={functions.handleRetryNickname}
                   isRetrying={mutations.nickname.isPending}
                 />
@@ -144,7 +156,7 @@ const StudentEditPage = () => {
           </section>
 
           <section className={styles.card}>
-            <h2 className={styles['section-title']}>{t('field.avatar.label')}</h2>
+            <h2 className={styles.sectionTitle}>{t('field.avatar.label')}</h2>
             <p className={styles.note}>{t('students.edit.avatar.description')}</p>
             <form className={styles.form} onSubmit={functions.handleSubmitAvatar} noValidate>
               <AvatarPicker
@@ -155,9 +167,10 @@ const StudentEditPage = () => {
               />
 
               {mutations.avatar.isError && (
-                <StudentRequestError
-                  status={state.avatarErrorStatus}
-                  message={t('students.edit.avatar.save-error')}
+                <RequestError
+                  error={mutations.avatar.error}
+                  fallback={t('students.edit.avatar.save-error')}
+                  message={avatarErrorMessage}
                   onRetry={functions.handleRetryAvatar}
                   isRetrying={mutations.avatar.isPending}
                 />
@@ -182,6 +195,6 @@ const StudentEditPage = () => {
           </section>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

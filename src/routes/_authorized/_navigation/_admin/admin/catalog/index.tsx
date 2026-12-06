@@ -1,35 +1,38 @@
 import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
-import { Button, Field, InputGroup, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { InlineError, ThemedChip } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Button, ChipGroup, Field, InputGroup, Loader } from '#/components/ui'
+import { RequestError, ThemedChip } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
 
 import { RewardRow } from './-components'
 import { ALL_FILTER, REWARD_FILTER_CATEGORY_OPTIONS, REWARD_TYPE_OPTIONS } from './-constants'
 import { useCatalogPage } from './-hooks'
+import { getRewardError } from './-lib'
 
 import styles from './index.module.css'
 
 const CatalogPage = () => {
-  const { state, functions } = useCatalogPage()
+  const { state, queries, functions } = useCatalogPage()
 
   const t = useTranslate()
 
+  const error = getRewardError(queries.rewards.error)
+  const errorMessage = error ? t(error) : undefined
+
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header position="center">
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.catalog.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-        <PageLayout.Actions>
+    <Page.Root className={styles.page}>
+      <Page.Header position="center">
+        <Page.Heading>
+          <Page.Title>{t('admin.catalog.title')}</Page.Title>
+        </Page.Heading>
+        <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/catalog/create" />}>
             <span className="i-ph:plus-bold" aria-hidden="true" />
             {t('admin.catalog.add')}
           </Button>
-        </PageLayout.Actions>
-      </PageLayout.Header>
+        </Page.Actions>
+      </Page.Header>
 
       <div className={styles.filters}>
         <Field>
@@ -59,16 +62,16 @@ const CatalogPage = () => {
           </InputGroup.Root>
         </Field>
 
-        <div className={styles['filter-group']}>
-          <span className={styles['filter-label']}>{t('admin.catalog.type.label')}</span>
-          <div className={styles.chips} role="group" aria-label={t('admin.catalog.type.label')}>
-            <ThemedChip
-              hasIcon={false}
+        <div className={styles.filterGroup}>
+          <span className={styles.filterLabel}>{t('admin.catalog.type.label')}</span>
+          <ChipGroup.Root wrap aria-label={t('admin.catalog.type.label')}>
+            <ChipGroup.Item
+              type="button"
               selected={state.type === ALL_FILTER}
               onClick={() => functions.handleTypeChange(ALL_FILTER)}
             >
               {t('filters.all-types')}
-            </ThemedChip>
+            </ChipGroup.Item>
             {REWARD_TYPE_OPTIONS.map((type) => (
               <ThemedChip
                 key={type}
@@ -79,19 +82,19 @@ const CatalogPage = () => {
                 {t(`admin.catalog.type.${type}`)}
               </ThemedChip>
             ))}
-          </div>
+          </ChipGroup.Root>
         </div>
 
-        <div className={styles['filter-group']}>
-          <span className={styles['filter-label']}>{t('categories.label')}</span>
-          <div className={cn(styles.chips, styles.scroll)}>
-            <ThemedChip
-              hasIcon={false}
+        <div className={styles.filterGroup}>
+          <span className={styles.filterLabel}>{t('categories.label')}</span>
+          <ChipGroup.Root aria-label={t('categories.label')}>
+            <ChipGroup.Item
+              type="button"
               selected={state.category === ALL_FILTER}
               onClick={() => functions.handleCategoryChange(ALL_FILTER)}
             >
               {t('filters.all-catalog-categories')}
-            </ThemedChip>
+            </ChipGroup.Item>
             {REWARD_FILTER_CATEGORY_OPTIONS.map((category) => (
               <ThemedChip
                 key={category}
@@ -104,16 +107,20 @@ const CatalogPage = () => {
                 {category !== 'no category' && t('course.category', { category })}
               </ThemedChip>
             ))}
-          </div>
+          </ChipGroup.Root>
         </div>
       </div>
 
       {state.isPending && <Loader grow />}
 
       {state.isError && (
-        <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t(state.errorKey ?? 'admin.catalog.error.load')}
-        </InlineError>
+        <RequestError
+          error={queries.rewards.error}
+          fallback={t('admin.catalog.error.load')}
+          message={errorMessage}
+          onRetry={functions.handleRetry}
+          isRetrying={state.isFetching}
+        />
       )}
 
       {!state.isPending && !state.isError && !state.rewards.length && (
@@ -124,7 +131,7 @@ const CatalogPage = () => {
           {state.hasFilters && (
             <button
               type="button"
-              className={styles['reset-button']}
+              className={styles.resetButton}
               onClick={functions.handleResetFilters}
             >
               {t('filters.clear')}
@@ -142,7 +149,7 @@ const CatalogPage = () => {
           ))}
         </ul>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

@@ -18,7 +18,7 @@ export const RewardActionNotice = ({ title, description, onDismiss }: RewardActi
         <h3 className={styles.title}>{title}</h3>
         <p className={styles.description}>{description}</p>
       </div>
-      {onDismiss && (
+      {!!onDismiss && (
         <button
           type="button"
           className={styles.close}

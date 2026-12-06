@@ -1,7 +1,5 @@
-export * from './course-error-key'
 export * from './count-courses-by-category'
 export * from './filter-courses'
-export * from './get-course-error-key'
 export * from './parse-category-params'
 export * from './parse-course-params'
 export * from './summarize-categories'

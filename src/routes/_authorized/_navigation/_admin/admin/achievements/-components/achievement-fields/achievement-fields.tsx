@@ -46,7 +46,7 @@ export const AchievementFields = ({
   const requiredCoinsErrorId = errors.requiredCoins ? 'achievement-required-coins-error' : undefined
 
   return (
-    <Field.Group className={styles.fields}>
+    <Field.Group>
       <Field>
         <Field.Label htmlFor="achievement-name">
           {t('admin.achievements.form.name')} <span aria-hidden="true">*</span>
@@ -64,7 +64,7 @@ export const AchievementFields = ({
           placeholder={t('admin.achievements.form.name.placeholder')}
           onChange={handleNameChange}
         />
-        {errors.name && <Field.Error id="achievement-name-error">{t(errors.name)}</Field.Error>}
+        {!!errors.name && <Field.Error id="achievement-name-error">{t(errors.name)}</Field.Error>}
       </Field>
 
       <Field>
@@ -85,7 +85,7 @@ export const AchievementFields = ({
           placeholder={t('admin.achievements.form.description.placeholder')}
           onChange={handleDescriptionChange}
         />
-        {errors.description && (
+        {!!errors.description && (
           <Field.Error id="achievement-description-error">{t(errors.description)}</Field.Error>
         )}
       </Field>
@@ -106,7 +106,7 @@ export const AchievementFields = ({
           placeholder={t('admin.achievements.form.required.placeholder')}
           onChange={handleRequiredCoinsChange}
         />
-        {errors.requiredCoins && (
+        {!!errors.requiredCoins && (
           <Field.Error id="achievement-required-coins-error">{t(errors.requiredCoins)}</Field.Error>
         )}
       </Field>
@@ -115,10 +115,8 @@ export const AchievementFields = ({
         <Field.Label>{t('admin.achievements.form.preview')}</Field.Label>
         <div className={styles.preview}>
           <AchievementArtwork requiredCoins={previewCoins} size="lg" />
-          <div className={styles['preview-body']}>
-            {previewCoins !== null && (
-              <span className={styles['preview-tier']}>{t(tier.labelKey)}</span>
-            )}
+          <div className={styles.previewBody}>
+            {previewCoins !== null && <span className={styles.previewTier}>{t(tier.label)}</span>}
             {previewCoins !== null && (
               <span>{t('achievements.required', { count: previewCoins })}</span>
             )}

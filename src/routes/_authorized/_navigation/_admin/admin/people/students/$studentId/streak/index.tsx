@@ -6,11 +6,11 @@ import { getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions } f
 import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
+import { getHttpStatus, isNotFoundError } from '#/routes/-lib'
 
-import { ApiErrorNotice } from '../../../../-components'
 import { useStudentStreakPage } from './-hooks'
-import { isMissingStreakResponse } from './-lib'
 import { StudentIdParamsSchema } from './-schemas'
 
 import styles from './index.module.css'
@@ -41,7 +41,7 @@ export const Route = createFileRoute(
           retry: false,
         })
         .catch((error: unknown) => {
-          if (!isMissingStreakResponse(error)) throw error
+          if (!isNotFoundError(error)) throw error
         }),
       props.context.queryClient.query({
         ...getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions({
@@ -59,9 +59,15 @@ const StudentStreakPage = () => {
 
   const t = useTranslate()
 
+  const actionErrorStatus = getHttpStatus(state.actionError)
+  let actionErrorMessage: string | undefined
+  if (actionErrorStatus === 403) actionErrorMessage = t('admin.streak.error.forbidden')
+  if (actionErrorStatus === 404) actionErrorMessage = t('admin.streak.error.not-found')
+  if (actionErrorStatus === 422) actionErrorMessage = t('admin.streak.error.validation')
+
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header>
+    <Page.Root className={styles.page}>
+      <Page.Header>
         <IconButton
           nativeButton={false}
           render={
@@ -71,13 +77,13 @@ const StudentStreakPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.streak.title')}</PageLayout.Title>
-          <PageLayout.Description className={styles.description}>
+        <Page.Heading>
+          <Page.Title>{t('admin.streak.title')}</Page.Title>
+          <Page.Description className={styles.description}>
             {t('admin.streak.description')}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
 
       {state.isPending && <Loader grow />}
 
@@ -86,20 +92,17 @@ const StudentStreakPage = () => {
           <article className={styles.summary}>
             <div className={styles.metrics}>
               <div className={styles.metric}>
-                <span className={styles['metric-heading']}>
-                  <span
-                    aria-hidden="true"
-                    className={cn('i-ph:flame-bold', styles['metric-icon'])}
-                  />
-                  <span className={styles['metric-label']}>{t('admin.streak.current.title')}</span>
+                <span className={styles.metricHeading}>
+                  <span aria-hidden="true" className={cn('i-ph:flame-bold', styles.metricIcon)} />
+                  <span className={styles.metricLabel}>{t('admin.streak.current.title')}</span>
                 </span>
-                <span className={styles['metric-value']}>
+                <span className={styles.metricValue}>
                   {state.isCurrentMissing && t('admin.streak.current.none-value')}
                   {!state.isCurrentMissing &&
                     !!state.currentStreak &&
                     t('admin.streak.days', { count: state.currentStreak.days })}
                 </span>
-                <span className={styles['metric-meta']}>
+                <span className={styles.metricMeta}>
                   {state.isActive && t('admin.streak.current.active')}
                   {!!state.currentStreak && !state.isActive && t('admin.streak.current.ended')}
                   {state.isCurrentMissing && t('admin.streak.current.none')}
@@ -107,17 +110,14 @@ const StudentStreakPage = () => {
               </div>
 
               <div className={styles.metric}>
-                <span className={styles['metric-heading']}>
-                  <span
-                    aria-hidden="true"
-                    className={cn('i-ph:trophy-bold', styles['metric-icon'])}
-                  />
-                  <span className={styles['metric-label']}>{t('admin.streak.longest.title')}</span>
+                <span className={styles.metricHeading}>
+                  <span aria-hidden="true" className={cn('i-ph:trophy-bold', styles.metricIcon)} />
+                  <span className={styles.metricLabel}>{t('admin.streak.longest.title')}</span>
                 </span>
-                <span className={styles['metric-value']}>
+                <span className={styles.metricValue}>
                   {t('admin.streak.days', { count: state.longestDays })}
                 </span>
-                <span className={styles['metric-meta']}>{t('admin.streak.longest.hint')}</span>
+                <span className={styles.metricMeta}>{t('admin.streak.longest.hint')}</span>
               </div>
             </div>
 
@@ -148,11 +148,9 @@ const StudentStreakPage = () => {
           </article>
 
           <section className={styles.manage}>
-            <div className={styles['manage-heading']}>
-              <h2 className={styles['manage-title']}>{t('admin.streak.actions.title')}</h2>
-              <p className={styles['manage-description']}>
-                {t('admin.streak.actions.description')}
-              </p>
+            <div className={styles.manageHeading}>
+              <h2 className={styles.manageTitle}>{t('admin.streak.actions.title')}</h2>
+              <p className={styles.manageDescription}>{t('admin.streak.actions.description')}</p>
             </div>
 
             <div className={styles.actions}>
@@ -205,11 +203,11 @@ const StudentStreakPage = () => {
               </p>
             )}
 
-            {!!state.actionErrorKey && (
-              <ApiErrorNotice
-                kind={state.actionErrorKind}
-                fallback={t(state.actionErrorKey)}
-                onLogin={functions.handleLogin}
+            {!!state.actionError && (
+              <RequestError
+                error={state.actionError}
+                fallback={t('admin.streak.error.action')}
+                message={actionErrorMessage}
               />
             )}
 
@@ -253,7 +251,7 @@ const StudentStreakPage = () => {
       )}
 
       <AlertDialog.Root open={state.isEndOpen} onOpenChange={functions.handleEndOpenChange}>
-        <AlertDialog.Content size="sm">
+        <AlertDialog.Content>
           <AlertDialog.Header>
             <AlertDialog.Title>{t('admin.streak.end.confirm.title')}</AlertDialog.Title>
             <AlertDialog.Description>
@@ -272,6 +270,6 @@ const StudentStreakPage = () => {
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

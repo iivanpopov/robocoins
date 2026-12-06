@@ -78,12 +78,12 @@
   border-radius: var(--rounded-full);
 }
 
-.stage-label {
+.stageLabel {
   font-weight: 450;
   color: var(--muted-foreground);
 }
 
-.stage-value {
+.stageValue {
   font-weight: 700;
   color: var(--muted-foreground);
 }
@@ -93,8 +93,8 @@
   background: var(--success-surface);
 }
 
-.stage[data-status='added'] .stage-value,
-.stage[data-status='removed'] .stage-value {
+.stage[data-status='added'] .stageValue,
+.stage[data-status='removed'] .stageValue {
   color: var(--success-text);
 }
 
@@ -102,7 +102,7 @@
   background: color-mix(in srgb, var(--error) 10%, transparent);
 }
 
-.stage[data-status='failed'] .stage-value {
+.stage[data-status='failed'] .stageValue {
   color: var(--error-text);
 }
 
@@ -111,8 +111,8 @@
   background: color-mix(in srgb, var(--background), var(--brand) 16%);
 }
 
-.stage[data-status='pending'] .stage-value,
-.stage[data-status='waiting'] .stage-value {
+.stage[data-status='pending'] .stageValue,
+.stage[data-status='waiting'] .stageValue {
   color: var(--foreground);
 }
 
@@ -120,7 +120,7 @@
   background: color-mix(in srgb, var(--background), var(--brand) 16%);
 }
 
-.stage[data-status='unknown'] .stage-value {
+.stage[data-status='unknown'] .stageValue {
   color: var(--foreground);
 }
 

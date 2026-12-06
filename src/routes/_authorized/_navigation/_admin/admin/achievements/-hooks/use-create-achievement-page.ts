@@ -9,7 +9,6 @@ import {
   createEmptyAchievementDraft,
   getAchievementDraftCoins,
   getAchievementDraftErrors,
-  getAchievementRequestErrorKey,
   toCreateAchievementRequest,
 } from '../-lib'
 
@@ -75,9 +74,6 @@ export const useCreateAchievementPage = () => {
   const errors = isSubmitted ? getAchievementDraftErrors(draft) : {}
   const previewCoins = getAchievementDraftCoins(draft)
   const createdAchievement = createMutation.data ?? null
-  const errorKey = createMutation.isError
-    ? getAchievementRequestErrorKey(createMutation.error, 'admin.achievements.create.error')
-    : null
 
   return {
     state: {
@@ -86,7 +82,6 @@ export const useCreateAchievementPage = () => {
       previewCoins,
       isSubmitted,
       createdAchievement,
-      errorKey,
     },
     mutations: { create: createMutation },
     functions: {

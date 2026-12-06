@@ -2,9 +2,11 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
-import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
+import { GroupEmptyState, GroupForm, GroupResultPanel } from '../../-components'
 import { parseGroupIdParams } from '../../-lib'
 import { useGroupRenamePage } from './-hooks'
 
@@ -28,9 +30,11 @@ const GroupRenamePage = () => {
 
   const t = useTranslate()
 
+  const errorMessage = isForbiddenError(state.error) ? t('admin.groups.error.forbidden') : undefined
+
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
@@ -38,18 +42,20 @@ const GroupRenamePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.groups.rename.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.groups.rename.title')}</Page.Title>
+          <Page.Description>
             {!state.group && t('admin.groups.rename.description-empty')}
-            {state.group && t('admin.groups.rename.description', { group: state.group.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+            {!!state.group && t('admin.groups.rename.description', { group: state.group.name })}
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && state.errorKey && (
-        <GroupRequestError
-          message={state.errorKey}
+      {state.isError && (
+        <RequestError
+          error={state.error}
+          fallback={t('admin.groups.detail.error')}
+          message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -66,7 +72,7 @@ const GroupRenamePage = () => {
         </GroupEmptyState>
       )}
 
-      {state.group && !state.renamedName && (
+      {!!state.group && !state.renamedName && (
         <GroupForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('action.rename')}
@@ -95,7 +101,7 @@ const GroupRenamePage = () => {
         </GroupForm>
       )}
 
-      {state.group && !!state.renamedName && (
+      {!!state.group && !!state.renamedName && (
         <GroupResultPanel
           tone="local"
           title={t('admin.shared.local-result')}
@@ -122,6 +128,6 @@ const GroupRenamePage = () => {
           </Button>
         </GroupResultPanel>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

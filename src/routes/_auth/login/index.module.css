@@ -24,11 +24,11 @@
   margin-top: var(--spacing-lg);
 }
 
-.google-error {
+.googleError {
   margin-top: var(--spacing-md);
 }
 
-.google-icon {
+.googleIcon {
   font-size: 1.25rem;
 }
 

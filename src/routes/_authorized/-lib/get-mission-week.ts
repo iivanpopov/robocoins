@@ -20,7 +20,7 @@ export const getMissionWeek = (task?: DailyTaskResponse, streak?: StreakResponse
     ? Date.parse(`${getKyivDate(streak.start_date)}T12:00:00Z`)
     : NaN
   const streakEnd = streak?.end_date ? Date.parse(`${getKyivDate(streak.end_date)}T12:00:00Z`) : NaN
-  const hasWeeklyProgress = Boolean(streak || task?.completed_at)
+  const hasWeeklyProgress = !!(streak || task?.completed_at)
 
   if (streakDays > 0 && Number.isFinite(streakStart)) {
     let lastCompletedDate = streakStart + (streakDays - 1) * DAY_DURATION
@@ -32,7 +32,7 @@ export const getMissionWeek = (task?: DailyTaskResponse, streak?: StreakResponse
     }
   }
 
-  completedDays[weekday] = Boolean(task?.completed_at)
+  completedDays[weekday] = !!task?.completed_at
 
   const weeklyCompleted = hasWeeklyProgress ? completedDays.filter(Boolean).length : undefined
 

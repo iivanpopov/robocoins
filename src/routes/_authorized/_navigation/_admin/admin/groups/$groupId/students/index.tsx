@@ -1,11 +1,20 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { AlertDialog, Button, IconButton, InputGroup, Loader, Select } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import {
+  AlertDialog,
+  Button,
+  IconButton,
+  InputGroup,
+  Loader,
+  SectionHeader,
+  Select,
+} from '#/components/ui'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
-import { GroupEmptyState, GroupRequestError } from '../../-components'
+import { GroupEmptyState } from '../../-components'
 import { parseGroupIdParams } from '../../-lib'
 import { MembershipResultPanel } from '../../../-components'
 import { MembershipStudentOption } from './-components'
@@ -29,9 +38,13 @@ export const Route = createFileRoute(
 })
 
 const GroupStudentsPage = () => {
-  const { state, functions } = useGroupStudentsPage()
+  const { state, queries, functions } = useGroupStudentsPage()
 
   const t = useTranslate()
+
+  const groupErrorMessage = isForbiddenError(queries.group.error)
+    ? t('admin.groups.error.forbidden')
+    : undefined
 
   const targetGroupItems = state.targetGroups.map((group) => ({
     value: String(group.id),
@@ -42,8 +55,8 @@ const GroupStudentsPage = () => {
   }))
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
@@ -51,18 +64,20 @@ const GroupStudentsPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.groups.membership.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.groups.membership.title')}</Page.Title>
+          <Page.Description>
             {!state.group && t('admin.groups.membership.description-empty')}
             {!!state.group && t('admin.groups.membership.description', { group: state.group.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && state.groupErrorKey && (
-        <GroupRequestError
-          message={state.groupErrorKey}
+      {state.isError && (
+        <RequestError
+          error={queries.group.error}
+          fallback={t('admin.groups.detail.error')}
+          message={groupErrorMessage}
           onRetry={functions.handleRetryGroup}
           isRetrying={state.isGroupFetching}
         />
@@ -83,16 +98,16 @@ const GroupStudentsPage = () => {
         <>
           <section className={styles.summary}>
             <div className={styles.stat}>
-              <span className={styles['stat-value']}>{state.studentsCount}</span>
-              <span className={styles['stat-label']}>{t('students.title')}</span>
+              <span className={styles.statValue}>{state.studentsCount}</span>
+              <span className={styles.statLabel}>{t('students.title')}</span>
             </div>
             <div className={styles.stat}>
-              <span className={styles['stat-value']}>{state.availableCount}</span>
-              <span className={styles['stat-label']}>{t('admin.groups.membership.available')}</span>
+              <span className={styles.statValue}>{state.availableCount}</span>
+              <span className={styles.statLabel}>{t('admin.groups.membership.available')}</span>
             </div>
           </section>
 
-          {!!state.membership.results.length && state.membership.mode && (
+          {!!state.membership.results.length && !!state.membership.mode && (
             <MembershipResultPanel
               mode={state.membership.mode}
               results={state.membership.results}
@@ -106,29 +121,26 @@ const GroupStudentsPage = () => {
           )}
 
           <section className={styles.section}>
-            <header className={styles['section-header']}>
-              <h2 className={styles['section-title']}>{t('admin.groups.membership.add.title')}</h2>
-              <p className={styles.note}>{t('admin.groups.membership.add.description')}</p>
-            </header>
+            <SectionHeader.Root>
+              <SectionHeader.Heading>
+                <SectionHeader.Title>{t('admin.groups.membership.add.title')}</SectionHeader.Title>
+                <SectionHeader.Description>
+                  {t('admin.groups.membership.add.description')}
+                </SectionHeader.Description>
+              </SectionHeader.Heading>
+            </SectionHeader.Root>
 
             {!state.hasStudentList && (
               <p className={styles.note}>{t('admin.groups.membership.add.list-unavailable')}</p>
             )}
             {state.hasStudentList && state.isStudentsPending && <Loader grow />}
             {state.hasStudentList && state.isStudentsError && (
-              <div className={styles.error}>
-                <InlineError
-                  onRetry={functions.handleRetryStudents}
-                  isRetrying={state.isStudentsFetching}
-                >
-                  {t('students.error.load')}
-                </InlineError>
-                {state.studentsErrorStatus === 401 && (
-                  <Button variant="ghost" onClick={functions.handleLogin}>
-                    {t('navigation.login')}
-                  </Button>
-                )}
-              </div>
+              <RequestError
+                error={queries.students.error}
+                fallback={t('students.error.load')}
+                onRetry={functions.handleRetryStudents}
+                isRetrying={state.isStudentsFetching}
+              />
             )}
             {state.hasStudentList && !state.isStudentsPending && !state.isStudentsError && (
               <>
@@ -185,12 +197,16 @@ const GroupStudentsPage = () => {
           </section>
 
           <section className={styles.section}>
-            <header className={styles['section-header']}>
-              <h2 className={styles['section-title']}>
-                {t('admin.groups.membership.students.title')}
-              </h2>
-              <p className={styles.note}>{t('admin.groups.membership.students.description')}</p>
-            </header>
+            <SectionHeader.Root>
+              <SectionHeader.Heading>
+                <SectionHeader.Title>
+                  {t('admin.groups.membership.students.title')}
+                </SectionHeader.Title>
+                <SectionHeader.Description>
+                  {t('admin.groups.membership.students.description')}
+                </SectionHeader.Description>
+              </SectionHeader.Heading>
+            </SectionHeader.Root>
 
             {!state.hasStudentList && (
               <p className={styles.note}>{t('admin.groups.detail.students-unavailable')}</p>
@@ -234,19 +250,12 @@ const GroupStudentsPage = () => {
                 <p className={styles.note}>{t('admin.groups.membership.transfer.description')}</p>
                 {state.isCoursesPending && <Loader grow />}
                 {state.isCoursesError && (
-                  <div className={styles.error}>
-                    <InlineError
-                      onRetry={functions.handleRetryCourses}
-                      isRetrying={state.isCoursesFetching}
-                    >
-                      {t('admin.groups.membership.transfer.groups-error')}
-                    </InlineError>
-                    {state.coursesErrorStatus === 401 && (
-                      <Button variant="ghost" onClick={functions.handleLogin}>
-                        {t('navigation.login')}
-                      </Button>
-                    )}
-                  </div>
+                  <RequestError
+                    error={queries.courses.error}
+                    fallback={t('admin.groups.membership.transfer.groups-error')}
+                    onRetry={functions.handleRetryCourses}
+                    isRetrying={state.isCoursesFetching}
+                  />
                 )}
                 {!state.isCoursesPending &&
                   !state.isCoursesError &&
@@ -302,7 +311,7 @@ const GroupStudentsPage = () => {
             open={state.isRemoveDialogOpen}
             onOpenChange={functions.handleRemoveDialogOpenChange}
           >
-            <AlertDialog.Content size="sm">
+            <AlertDialog.Content>
               <AlertDialog.Header>
                 <AlertDialog.Title>
                   {t('admin.groups.membership.remove.dialog-title')}
@@ -332,7 +341,7 @@ const GroupStudentsPage = () => {
             open={state.isTransferDialogOpen}
             onOpenChange={functions.handleTransferDialogOpenChange}
           >
-            <AlertDialog.Content size="sm">
+            <AlertDialog.Content>
               <AlertDialog.Header>
                 <AlertDialog.Title>
                   {t('admin.groups.membership.transfer.dialog-title')}
@@ -344,7 +353,7 @@ const GroupStudentsPage = () => {
                   })}
                 </AlertDialog.Description>
               </AlertDialog.Header>
-              <p className={styles['dialog-note']}>
+              <p className={styles.dialogNote}>
                 {t('admin.groups.membership.transfer.dialog-note')}
               </p>
               <AlertDialog.Footer>
@@ -362,6 +371,6 @@ const GroupStudentsPage = () => {
           </AlertDialog.Root>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

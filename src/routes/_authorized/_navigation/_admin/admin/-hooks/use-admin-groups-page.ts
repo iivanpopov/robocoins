@@ -9,8 +9,6 @@ import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import type { AdminGroupRowData } from '../-components'
 import { GROUP_FILTER_ALL } from '../-constants'
-import type { AdminGroupsErrorKey } from '../-lib'
-import { getAdminGroupsErrorKey } from '../-lib'
 
 export interface AdminGroupTeacherOption {
   userId: number
@@ -157,11 +155,11 @@ export const useAdminGroupsPage = () => {
   const isUsersError = usersQuery.isError
   const isGroupsError = groupsQueries.some((groupsQuery) => groupsQuery.isError)
 
-  let errorKey: AdminGroupsErrorKey = 'groups.error.load'
-  if (isCoursesError) errorKey = getAdminGroupsErrorKey(coursesQuery.error, 'groups.error.load')
-  if (isUsersError) errorKey = getAdminGroupsErrorKey(usersQuery.error, 'groups.error.load')
   const groupsQueryError = groupsQueries.find((groupsQuery) => groupsQuery.isError)?.error
-  if (isGroupsError) errorKey = getAdminGroupsErrorKey(groupsQueryError, 'groups.error.load')
+  const error =
+    (isGroupsError ? groupsQueryError : null) ??
+    (isUsersError ? usersQuery.error : null) ??
+    (isCoursesError ? coursesQuery.error : null)
 
   const firstGroupsQuery = groupsQueries[0]
   if (firstGroupsQuery && groupsQueries.every((query) => query.isLoadingError))
@@ -180,7 +178,7 @@ export const useAdminGroupsPage = () => {
       totalCount: allGroups.length,
       foundCount: groups.length,
       hasFilters,
-      errorKey,
+      error,
       isPending: isCoursesPending || isUsersPending || isGroupsPending,
       isError: isCoursesError || isUsersError || isGroupsError,
       isFetching:

@@ -19,7 +19,7 @@ export const GroupDeleteDialog = ({
 
   return (
     <AlertDialog.Root open={isOpen} onOpenChange={onOpenChange}>
-      <AlertDialog.Content size="sm">
+      <AlertDialog.Content>
         <AlertDialog.Header>
           <AlertDialog.Title>{t('action.delete.confirm-title')}</AlertDialog.Title>
           <AlertDialog.Description>

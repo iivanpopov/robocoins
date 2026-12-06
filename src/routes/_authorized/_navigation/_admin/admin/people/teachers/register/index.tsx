@@ -2,8 +2,9 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
 import { TeacherRegistrationResult } from '../-components'
 import { useTeacherRegistrationPage } from '../-hooks'
@@ -14,6 +15,10 @@ const TeacherRegistrationPage = () => {
   const { state, mutations, functions, features } = useTeacherRegistrationPage()
 
   const t = useTranslate()
+
+  const errorMessage = isForbiddenError(mutations.register.error)
+    ? t('admin.teachers.error.forbidden')
+    : undefined
 
   if (state.result) {
     return (
@@ -27,8 +32,8 @@ const TeacherRegistrationPage = () => {
   }
 
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
-      <PageLayout.Header align="end" className={styles.header}>
+    <Page.Root className={styles.page}>
+      <Page.Header align="end" className={styles.header}>
         <IconButton
           onClick={functions.handleBack}
           title={t('admin.teachers.profile.back')}
@@ -37,10 +42,10 @@ const TeacherRegistrationPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.teachers.register.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('admin.teachers.register.title')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
 
       <form className={styles.form} onSubmit={functions.handleSubmit}>
         <Field>
@@ -62,13 +67,11 @@ const TeacherRegistrationPage = () => {
         </Field>
 
         {mutations.register.isError && (
-          <InlineError>
-            {state.errorStatus === 401 && t('error.session')}
-            {state.errorStatus === 403 && t('admin.teachers.error.forbidden')}
-            {state.errorStatus !== 401 &&
-              state.errorStatus !== 403 &&
-              t('admin.teachers.register.error')}
-          </InlineError>
+          <RequestError
+            error={mutations.register.error}
+            fallback={t('admin.teachers.register.error')}
+            message={errorMessage}
+          />
         )}
 
         <Button
@@ -80,7 +83,7 @@ const TeacherRegistrationPage = () => {
           {t('action.register')}
         </Button>
       </form>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

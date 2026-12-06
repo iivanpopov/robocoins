@@ -20,8 +20,8 @@ export const StudentHeader = (props: StudentHeaderProps) => {
   return (
     <header className={styles.header}>
       <div className={styles.greeting}>
-        <span className={styles['greeting-title']}>{t.unsafe(props.greetingVariant)}</span>
-        <span className={styles['greeting-caption']}>{t.unsafe(props.captionVariant)}</span>
+        <span className={styles.greetingTitle}>{t.unsafe(props.greetingVariant)}</span>
+        <span className={styles.greetingCaption}>{t.unsafe(props.captionVariant)}</span>
       </div>
       <button
         type="button"

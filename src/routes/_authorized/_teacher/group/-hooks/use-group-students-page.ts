@@ -1,6 +1,6 @@
 import { useTranslate } from '@kanjou/react'
 import { useQueryClient } from '@tanstack/react-query'
-import { useLoaderData, useParams } from '@tanstack/react-router'
+import { useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 
 import { useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost } from '#/api/hooks/useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost'
@@ -15,7 +15,6 @@ import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey } fro
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import type { StudentProfileResponse } from '#/api/types'
 import { toast } from '#/components/ui'
-import { useCurrentTime } from '#/hooks'
 import { type Avatar, AVATARS } from '#/routes/-constants'
 import { parseGroupSchedule } from '#/routes/-lib'
 
@@ -23,7 +22,6 @@ import { StudentSortOrder } from '../-constants'
 
 export const useGroupStudentsPage = () => {
   const params = useParams({ from: '/_authorized/_teacher/group/$groupId' })
-  const loaderData = useLoaderData({ from: '/_authorized/_teacher/group/$groupId' })
 
   const [searchQuery, setSearchQuery] = useState('')
   const [sortOrder, setSortOrder] = useState<StudentSortOrder>(StudentSortOrder.NameAsc)
@@ -32,7 +30,7 @@ export const useGroupStudentsPage = () => {
   const [selectedStudent, setSelectedStudent] = useState<
     (StudentProfileResponse & { avatar: Avatar }) | null
   >(null)
-  const now = useCurrentTime(loaderData.now)
+  const [now] = useState(Date.now)
 
   const t = useTranslate()
   const queryClient = useQueryClient()

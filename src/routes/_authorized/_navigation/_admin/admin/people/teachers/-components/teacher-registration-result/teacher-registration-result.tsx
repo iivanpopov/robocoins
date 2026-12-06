@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 
 import type { TeacherRegistrationResponse } from '#/api/types'
 import { Button, IconButton } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import styles from './teacher-registration-result.module.css'
 
@@ -26,8 +26,8 @@ export const TeacherRegistrationResult = ({
   if (isCopied) copyLabel = t('access.code.copied')
 
   return (
-    <PageLayout.Root hasBottomSpace className={styles.page}>
-      <PageLayout.Header align="end">
+    <Page.Root className={styles.page}>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/people/teachers" />}
@@ -35,15 +35,15 @@ export const TeacherRegistrationResult = ({
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.teachers.result.title')}</PageLayout.Title>
-          <PageLayout.Description className={styles.name}>{result.name}</PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('admin.teachers.result.title')}</Page.Title>
+          <Page.Description className={styles.name}>{result.name}</Page.Description>
+        </Page.Heading>
+      </Page.Header>
 
       <div className={styles.credentials}>
         <span className={styles.label}>{t('access.code.label')}</span>
-        <div className={styles['code-row']}>
+        <div className={styles.codeRow}>
           <code className={styles.code}>{result.access_code}</code>
           <IconButton
             type="button"
@@ -74,6 +74,6 @@ export const TeacherRegistrationResult = ({
           {t('admin.teachers.result.another')}
         </Button>
       </div>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

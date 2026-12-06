@@ -2,10 +2,12 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
-import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
-import { getGroupErrorKey, parseGroupIdParams } from '../../-lib'
+import { GroupEmptyState, GroupForm, GroupResultPanel } from '../../-components'
+import { parseGroupIdParams } from '../../-lib'
 import { GroupDeleteDialog } from './-components'
 import { useGroupDeletePage } from './-hooks'
 
@@ -17,10 +19,11 @@ const GroupDeletePage = () => {
   const t = useTranslate()
 
   const confirmationErrorId = features.confirmationField.error ? 'group-delete-error' : undefined
+  const errorMessage = isForbiddenError(state.error) ? t('admin.groups.error.forbidden') : undefined
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
@@ -28,18 +31,20 @@ const GroupDeletePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.groups.delete.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.groups.delete.title')}</Page.Title>
+          <Page.Description>
             {!state.group && t('admin.groups.delete.description-empty')}
-            {state.group && t('admin.groups.delete.description', { group: state.group.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+            {!!state.group && t('admin.groups.delete.description', { group: state.group.name })}
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
-      {state.error && (
-        <GroupRequestError
-          message={getGroupErrorKey(state.error, 'admin.groups.detail.error')}
+      {!!state.error && (
+        <RequestError
+          error={state.error}
+          fallback={t('admin.groups.detail.error')}
+          message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -56,7 +61,7 @@ const GroupDeletePage = () => {
         </GroupEmptyState>
       )}
 
-      {state.group && !state.isDeletedLocally && (
+      {!!state.group && !state.isDeletedLocally && (
         <GroupForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('admin.groups.delete.action')}
@@ -79,7 +84,7 @@ const GroupDeletePage = () => {
               onChange={functions.handleConfirmationChange}
               onBlur={features.confirmationField.handleBlur}
             />
-            {confirmationErrorId && (
+            {!!confirmationErrorId && (
               <Field.Error id={confirmationErrorId}>
                 {t('admin.groups.delete.confirm-error')}
               </Field.Error>
@@ -88,7 +93,7 @@ const GroupDeletePage = () => {
         </GroupForm>
       )}
 
-      {state.group && (
+      {!!state.group && (
         <GroupDeleteDialog
           groupName={state.group.name}
           isOpen={state.isDialogOpen}
@@ -97,7 +102,7 @@ const GroupDeletePage = () => {
         />
       )}
 
-      {state.group && state.isDeletedLocally && (
+      {!!state.group && state.isDeletedLocally && (
         <GroupResultPanel
           tone="local"
           title={t('admin.shared.local-result')}
@@ -120,7 +125,7 @@ const GroupDeletePage = () => {
           </Button>
         </GroupResultPanel>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

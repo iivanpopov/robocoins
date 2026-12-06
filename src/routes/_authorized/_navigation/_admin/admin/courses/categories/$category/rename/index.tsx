@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 
 import { CourseForm, ResultPanel } from '../../../-components'
 import { parseCategoryKeyParams } from '../../../-lib'
@@ -29,11 +29,12 @@ const CategoryRenamePage = () => {
   const { state, functions, features } = useCategoryRenamePage()
 
   const t = useTranslate()
+
   const categoryLabel = t('course.category', { category: state.category })
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/courses/categories" />}
@@ -41,13 +42,13 @@ const CategoryRenamePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.courses.categories.rename.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.courses.categories.rename.title')}</Page.Title>
+          <Page.Description>
             {t('admin.courses.categories.rename.description', { category: categoryLabel })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {!state.renamedName && (
         <CourseForm onSubmit={functions.handleSubmit} submitLabel={t('action.rename')}>
           <Field>
@@ -64,7 +65,7 @@ const CategoryRenamePage = () => {
               onChange={(event) => features.nameField.handleChange(event.target.value)}
               onBlur={features.nameField.handleBlur}
             />
-            {features.nameField.error && (
+            {!!features.nameField.error && (
               <Field.Error>{t('admin.courses.categories.name-error')}</Field.Error>
             )}
           </Field>
@@ -94,6 +95,6 @@ const CategoryRenamePage = () => {
           </div>
         </ResultPanel>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

@@ -3,8 +3,7 @@ import { type ReactNode } from 'react'
 
 import { Button, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { InlineError, PageLayout } from '#/routes/-components'
-import type { PageLayoutVariant } from '#/routes/-components'
+import { InlineError, Page } from '#/routes/-components'
 import { formatSignedAmount } from '#/routes/-lib'
 import { isTransactionCancellable } from '#/routes/_authorized/-lib'
 
@@ -18,7 +17,6 @@ interface RewardHistoryProps {
   backLink: ReactNode
   isCancelling?: boolean
   onCancel?: (transactionId: number) => void
-  variant?: PageLayoutVariant
 }
 
 export const RewardHistory = (props: RewardHistoryProps) => {
@@ -26,16 +24,14 @@ export const RewardHistory = (props: RewardHistoryProps) => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root variant={props.variant} aria-label={t('history.title')}>
-      <PageLayout.Header align="end" position="center">
+    <Page.Root aria-label={t('history.title')}>
+      <Page.Header align="end" position="center">
         {props.backLink}
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('history.title')}</PageLayout.Title>
-          {props.studentName && (
-            <PageLayout.Description>{props.studentName}</PageLayout.Description>
-          )}
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{t('history.title')}</Page.Title>
+          {!!props.studentName && <Page.Description>{props.studentName}</Page.Description>}
+        </Page.Heading>
+      </Page.Header>
       {queries.history.isPending && (
         <div role="status" aria-label={t('history.loading')}>
           <Loader />
@@ -71,10 +67,10 @@ export const RewardHistory = (props: RewardHistoryProps) => {
               ))}
               {!transaction.reason?.length && <li>{t('history.no-reason')}</li>}
             </ul>
-            {transaction.cancelled_at && (
+            {!!transaction.cancelled_at && (
               <span className={styles.status}>{t('history.cancelled')}</span>
             )}
-            {props.onCancel && isTransactionCancellable(transaction, true) && (
+            {!!props.onCancel && isTransactionCancellable(transaction, true) && (
               <Button
                 variant="ghost"
                 className={styles.cancel}
@@ -109,6 +105,6 @@ export const RewardHistory = (props: RewardHistoryProps) => {
           {t('history.end')}
         </p>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

@@ -3,15 +3,15 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import type { CSSProperties } from 'react'
 import * as v from 'valibot'
 
-import { ResponseError } from '#/api/.kubb/client'
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import { AlertDialog, Button, IconButton, Loader, Typography } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { Page } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
+import { isNotFoundError } from '#/routes/-lib'
 import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
 import { GroupCard } from '#/routes/_authorized/-components/group-card'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
@@ -42,23 +42,22 @@ const StudentProfilePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root
-      variant="comfortable"
-      hasBottomSpace
-      className={cn(styles.page, state.isEditing && styles['editing-page'])}
+    <Page.Root
+      className={styles.page}
+      data-editing={state.isEditing || undefined}
       style={{ '--keyboard-inset': `${state.keyboardInset}px` } as CSSProperties}
     >
       {!state.isEditing && (
         <div aria-hidden="true" className={styles.sky}>
-          <SpaceBackground className={styles['sky-canvas']} variant="profile" />
+          <SpaceBackground className={styles.skyCanvas} variant="profile" />
         </div>
       )}
-      <PageLayout.Header position="center">
+      <Page.Header position="center">
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
         {state.isTeacher && (
-          <PageLayout.Actions>
+          <Page.Actions>
             <Button
               variant="ghost"
               onClick={functions.handleEdit}
@@ -67,10 +66,10 @@ const StudentProfilePage = () => {
               <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
               {t('student.profile.edit')}
             </Button>
-          </PageLayout.Actions>
+          </Page.Actions>
         )}
         {state.isOwnProfile && !state.isEditing && (
-          <PageLayout.Actions>
+          <Page.Actions>
             <IconButton
               variant="ghost"
               onClick={functions.handleStartEditing}
@@ -79,16 +78,16 @@ const StudentProfilePage = () => {
             >
               <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
             </IconButton>
-          </PageLayout.Actions>
+          </Page.Actions>
         )}
-      </PageLayout.Header>
+      </Page.Header>
       {queries.student.isPending && <Loader grow className={styles.loader} />}
       {queries.student.isError && (
         <InlineError onRetry={functions.handleRetry} isRetrying={queries.student.isFetching}>
           {t('group.error')}
         </InlineError>
       )}
-      {state.profile && (
+      {!!state.profile && (
         <>
           {state.isEditing && (
             <ProfileEditor
@@ -126,9 +125,9 @@ const StudentProfilePage = () => {
           )}
           {!state.isEditing && (
             <div className={styles.balance}>
-              <span aria-hidden="true" className={cn('i-ph:coin-bold', styles['balance-icon'])} />
+              <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.balanceIcon)} />
               <p
-                className={styles['balance-amount']}
+                className={styles.balanceAmount}
                 aria-label={`${t('coins.amount', { count: state.profile.balance })} ${t('coins.unit', { count: state.profile.balance })}`}
               >
                 <span aria-hidden="true">
@@ -150,7 +149,7 @@ const StudentProfilePage = () => {
           )}
           {state.isTeacher && (
             <section className={styles.section}>
-              <h2 className={styles['section-title']}>{t('groups.title')}</h2>
+              <h2 className={styles.sectionTitle}>{t('groups.title')}</h2>
               {state.isGroupsPending && <Loader />}
               {state.isGroupsError && (
                 <InlineError onRetry={functions.handleRetry} isRetrying={state.isGroupsFetching}>
@@ -158,7 +157,7 @@ const StudentProfilePage = () => {
                 </InlineError>
               )}
               {!!state.groupCards.length && (
-                <div className={styles['group-list']}>
+                <div className={styles.groupList}>
                   {state.groupCards.map((group) => (
                     <GroupCard key={group.id} group={group} />
                   ))}
@@ -171,9 +170,9 @@ const StudentProfilePage = () => {
           )}
           {!state.isTeacher && !state.isEditing && !!state.profile.course_names.length && (
             <section className={styles.section}>
-              <div className={styles['course-list']}>
+              <div className={styles.courseList}>
                 {state.profile.course_names.map((courseName) => (
-                  <span key={courseName} className={styles['course-chip']}>
+                  <span key={courseName} className={styles.courseChip}>
                     {courseName}
                   </span>
                 ))}
@@ -186,7 +185,7 @@ const StudentProfilePage = () => {
         open={state.isNavigationBlocked}
         onOpenChange={functions.handleNavigationDialogOpenChange}
       >
-        <AlertDialog.Content size="sm">
+        <AlertDialog.Content>
           <AlertDialog.Header>
             <AlertDialog.Title>{t('profile.edit.leave.title')}</AlertDialog.Title>
             <AlertDialog.Description>{t('profile.edit.leave.description')}</AlertDialog.Description>
@@ -199,7 +198,7 @@ const StudentProfilePage = () => {
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 
@@ -215,25 +214,25 @@ export const Route = createFileRoute('/_authorized/student/$studentId/')({
     const result = v.safeParse(ProfileSearchSchema, search)
     return result.success ? result.output : {}
   },
-  loader: async (props) => {
-    const user = props.context.user
+  loader: async ({ context, params }) => {
+    const user = context.user
 
-    const student = await props.context.queryClient
+    const student = await context.queryClient
       .query(
         getStudentByIdStudentStudentIdGetQueryOptions({
-          path: { student_id: props.params.studentId },
+          path: { student_id: params.studentId },
         }),
       )
       .catch((error) => {
-        if (ResponseError.is(error) && error.status === 404) throw notFound({ data: error })
+        if (isNotFoundError(error)) throw notFound({ data: error })
         throw error
       })
     if (!student) throw notFound()
     if (user?.role === 'student') return student
 
     const [groups] = await Promise.all([
-      props.context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
-      props.context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+      context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
+      context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
     ])
     const isStudentAccessible = student.group_ids.some((groupId) =>
       groups.some((group) => group.id === groupId),

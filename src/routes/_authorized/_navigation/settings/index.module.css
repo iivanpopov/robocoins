@@ -10,11 +10,11 @@
   width: 100%;
 }
 
-.section-title {
+.sectionTitle {
   font-size: 1.25rem;
 }
 
-.checkbox-label {
+.checkboxLabel {
   display: flex;
   flex: 1;
   align-items: center;

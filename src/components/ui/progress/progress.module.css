@@ -1,0 +1,42 @@
+.root {
+  --progress-fill: var(--brand);
+
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  overflow: clip;
+  appearance: none;
+  background: var(--muted);
+  border: 0 solid;
+  border-radius: var(--rounded-sm);
+
+  &[data-tone='success'] {
+    --progress-fill: var(--success);
+  }
+}
+
+.root::-webkit-progress-bar {
+  background: transparent;
+}
+
+.root::-webkit-progress-value {
+  background: var(--progress-fill);
+  border-radius: var(--rounded-sm);
+  transition: inline-size 280ms ease-out;
+}
+
+.root::-moz-progress-bar {
+  background: var(--progress-fill);
+  border-radius: var(--rounded-sm);
+  transition: inline-size 280ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root::-webkit-progress-value {
+    transition: none;
+  }
+
+  .root::-moz-progress-bar {
+    transition: none;
+  }
+}

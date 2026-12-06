@@ -2,22 +2,23 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, IconButton, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
 
-import { CourseEmptyState, CourseGroupRow, CourseRequestError } from '../-components'
+import { CourseEmptyState, CourseGroupRow } from '../-components'
 import { parseCourseIdParams } from '../-lib'
 import { useCourseDetailsPage } from './-hooks'
 
 import styles from './index.module.css'
 
 const CourseDetailsPage = () => {
-  const { state, functions } = useCourseDetailsPage()
+  const { state, queries, functions } = useCourseDetailsPage()
 
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/courses" />}
@@ -25,22 +26,23 @@ const CourseDetailsPage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>
+        <Page.Heading>
+          <Page.Title>
             {!state.course && t('courses.label')}
-            {state.course && state.course.name}
-          </PageLayout.Title>
-          {state.course && (
-            <PageLayout.Description>
+            {!!state.course && state.course.name}
+          </Page.Title>
+          {!!state.course && (
+            <Page.Description>
               {t('course.category', { category: state.course.category })}
-            </PageLayout.Description>
+            </Page.Description>
           )}
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        </Page.Heading>
+      </Page.Header>
       {state.isCoursesPending && <Loader grow />}
-      {state.isCoursesError && state.coursesErrorKey && (
-        <CourseRequestError
-          messageKey={state.coursesErrorKey}
+      {state.isCoursesError && (
+        <RequestError
+          error={queries.courses.error}
+          fallback={t('courses.error.load')}
           onRetry={functions.handleRetryCourses}
           isRetrying={state.isCoursesFetching}
         />
@@ -57,14 +59,15 @@ const CourseDetailsPage = () => {
         </CourseEmptyState>
       )}
 
-      {state.course && (
+      {!!state.course && (
         <>
           <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('groups.title')}</h2>
+            <h2 className={styles.sectionTitle}>{t('groups.title')}</h2>
             {state.isGroupsPending && <Loader />}
-            {state.isGroupsError && state.groupsErrorKey && (
-              <CourseRequestError
-                messageKey={state.groupsErrorKey}
+            {state.isGroupsError && (
+              <RequestError
+                error={queries.groups.error}
+                fallback={t('admin.courses.error.groups')}
                 onRetry={functions.handleRetryGroups}
                 isRetrying={state.isGroupsFetching}
               />
@@ -82,7 +85,7 @@ const CourseDetailsPage = () => {
           </section>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

@@ -2,9 +2,11 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { IconButton, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
-import { TeacherGroupRow, TeacherRequestError, TeacherUnavailable } from '../-components'
+import { TeacherGroupRow, TeacherUnavailable } from '../-components'
 import { useTeacherProfilePage } from '../-hooks'
 import { parseTeacherIdParams } from '../-lib'
 
@@ -15,9 +17,13 @@ const TeacherProfilePage = () => {
 
   const t = useTranslate()
 
+  const errorMessage = isForbiddenError(state.error)
+    ? t('admin.teachers.error.forbidden')
+    : undefined
+
   return (
-    <PageLayout.Root hasBottomSpace>
-      <PageLayout.Header>
+    <Page.Root>
+      <Page.Header>
         <IconButton
           onClick={functions.handleBack}
           title={t('admin.teachers.profile.back')}
@@ -25,16 +31,17 @@ const TeacherProfilePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{state.name ?? t('role.teacher')}</PageLayout.Title>
-          {state.profile && <PageLayout.Description>{t('role.teacher')}</PageLayout.Description>}
-        </PageLayout.Heading>
-      </PageLayout.Header>
+        <Page.Heading>
+          <Page.Title>{state.name ?? t('role.teacher')}</Page.Title>
+          {!!state.profile && <Page.Description>{t('role.teacher')}</Page.Description>}
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.notFound && (
-        <TeacherRequestError
-          status={state.errorStatus}
-          message={t('admin.teachers.profile.error')}
+        <RequestError
+          error={state.error}
+          fallback={t('admin.teachers.profile.error')}
+          message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -45,10 +52,10 @@ const TeacherProfilePage = () => {
         isMismatch={state.isMismatch}
       />
 
-      {state.profile && (
+      {!!state.profile && (
         <>
           <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('groups.title')}</h2>
+            <h2 className={styles.sectionTitle}>{t('groups.title')}</h2>
             {!!state.groups.length && (
               <div className={styles.groups}>
                 {state.groups.map((group) => (
@@ -57,12 +64,12 @@ const TeacherProfilePage = () => {
               </div>
             )}
             {!state.groups.length && (
-              <p className={styles['groups-empty']}>{t('admin.teachers.profile.groups.empty')}</p>
+              <p className={styles.groupsEmpty}>{t('admin.teachers.profile.groups.empty')}</p>
             )}
           </section>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

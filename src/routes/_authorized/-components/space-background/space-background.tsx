@@ -57,16 +57,14 @@ const NEBULAE = {
   ],
 }
 
+interface SpaceBackgroundProps {
+  className?: string
+  variant?: 'mission' | 'home' | 'shop' | 'profile'
+  ref?: Ref<SVGSVGElement>
+}
+
 export const SpaceBackground = memo(
-  ({
-    className,
-    variant = 'mission',
-    ref,
-  }: {
-    className?: string
-    variant?: 'mission' | 'home' | 'shop' | 'profile'
-    ref?: Ref<SVGSVGElement>
-  }) => {
+  ({ className, variant = 'mission', ref }: SpaceBackgroundProps) => {
     const id = useId()
 
     const seamless = variant !== 'mission'

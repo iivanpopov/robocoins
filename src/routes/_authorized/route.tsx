@@ -6,8 +6,8 @@ import { querySession } from '#/routes/-lib'
 import { DID_REGISTER_STORAGE_KEY } from '../-constants'
 
 export const Route = createFileRoute('/_authorized')({
-  beforeLoad: async (match) => {
-    const user = await querySession(match.context.queryClient)
+  beforeLoad: async ({ context }) => {
+    const user = await querySession(context.queryClient)
     if (user) return { user }
 
     let to: '/login' | '/register' = '/register'

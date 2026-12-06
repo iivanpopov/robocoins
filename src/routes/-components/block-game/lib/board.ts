@@ -145,7 +145,7 @@ export const getNextPiece = (board: ReadonlySet<number>): Piece => {
         getPlacement(board, piece, index % BOARD_SIZE, Math.floor(index / BOARD_SIZE)),
       ),
     ),
-  ).filter((orientations) => orientations.length)
+  ).filter((orientations) => !!orientations.length)
 
   const choiceGroup = pick(choices)
   const nextPiece = choiceGroup ? pick(choiceGroup) : undefined

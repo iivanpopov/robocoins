@@ -5,13 +5,12 @@ import { RewardSymbol } from '../reward-symbol'
 
 import styles from './reward-artwork.module.css'
 
-export const RewardArtwork = ({
-  reward,
-  isCompact,
-}: {
+interface RewardArtworkProps {
   reward: RewardResponse
   isCompact?: boolean
-}) => {
+}
+
+export const RewardArtwork = ({ reward, isCompact }: RewardArtworkProps) => {
   return (
     <div
       className={cn(

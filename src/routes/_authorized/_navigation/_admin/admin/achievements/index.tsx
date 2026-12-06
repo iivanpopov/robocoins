@@ -2,39 +2,47 @@ import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { Button, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
 
 import { AchievementRow } from './-components'
 import { useAdminAchievementsPage } from './-hooks'
+import { getAchievementError } from './-lib'
 
 import styles from './index.module.css'
 
 const AdminAchievementsPage = () => {
-  const { state, functions } = useAdminAchievementsPage()
+  const { state, queries, functions } = useAdminAchievementsPage()
 
   const t = useTranslate()
 
+  const error = getAchievementError(queries.achievements.error)
+  const errorMessage = error ? t(error) : undefined
+
   return (
-    <PageLayout.Root className={styles.page}>
-      <PageLayout.Header position="center">
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.achievements.title')}</PageLayout.Title>
-        </PageLayout.Heading>
-        <PageLayout.Actions>
+    <Page.Root className={styles.page}>
+      <Page.Header position="center">
+        <Page.Heading>
+          <Page.Title>{t('admin.achievements.title')}</Page.Title>
+        </Page.Heading>
+        <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/achievements/create" />}>
             <span className="i-ph:plus-bold" aria-hidden="true" />
             {t('admin.achievements.add')}
           </Button>
-        </PageLayout.Actions>
-      </PageLayout.Header>
+        </Page.Actions>
+      </Page.Header>
 
       {state.isPending && <Loader grow />}
 
       {state.isError && (
-        <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t(state.errorKey ?? 'admin.achievements.error.load')}
-        </InlineError>
+        <RequestError
+          error={queries.achievements.error}
+          fallback={t('admin.achievements.error.load')}
+          message={errorMessage}
+          onRetry={functions.handleRetry}
+          isRetrying={state.isFetching}
+        />
       )}
 
       {!state.isPending && !state.isError && !state.achievements.length && (
@@ -56,7 +64,7 @@ const AdminAchievementsPage = () => {
           ))}
         </ul>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

@@ -2,10 +2,11 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Loader, Select } from '#/components/ui'
-import { CategoryIcon } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { CategoryIcon, RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
-import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
+import { GroupEmptyState, GroupForm, GroupResultPanel } from '../../-components'
 import { parseGroupIdParams } from '../../-lib'
 import { useGroupCoursePage } from './-hooks'
 
@@ -29,6 +30,8 @@ const GroupCoursePage = () => {
 
   const t = useTranslate()
 
+  const errorMessage = isForbiddenError(state.error) ? t('admin.groups.error.forbidden') : undefined
+
   const courseItems = state.courseItems.map((item) => ({
     value: item.value,
     label: (
@@ -39,8 +42,8 @@ const GroupCoursePage = () => {
   }))
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
@@ -48,19 +51,21 @@ const GroupCoursePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.groups.change-course.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.groups.change-course.title')}</Page.Title>
+          <Page.Description>
             {!state.group && t('admin.groups.change-course.description-empty')}
-            {state.group &&
+            {!!state.group &&
               t('admin.groups.change-course.description', { group: state.group.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && state.errorKey && (
-        <GroupRequestError
-          message={state.errorKey}
+      {state.isError && (
+        <RequestError
+          error={state.error}
+          fallback={t('admin.groups.detail.error')}
+          message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -77,7 +82,7 @@ const GroupCoursePage = () => {
         </GroupEmptyState>
       )}
 
-      {state.group && !state.errorKey && !state.courses.length && (
+      {!!state.group && !state.isError && !state.courses.length && (
         <GroupEmptyState
           icon="i-ph:books-bold"
           title={t('admin.groups.change-course.courses-empty-title')}
@@ -89,7 +94,7 @@ const GroupCoursePage = () => {
         </GroupEmptyState>
       )}
 
-      {state.group && !state.errorKey && !!state.courses.length && !state.selectedCourseId && (
+      {!!state.group && !state.isError && !!state.courses.length && !state.selectedCourseId && (
         <GroupForm
           onSubmit={functions.handleSubmit}
           submitLabel={t('admin.groups.change-course.action')}
@@ -125,7 +130,7 @@ const GroupCoursePage = () => {
         </GroupForm>
       )}
 
-      {state.group && !!state.selectedCourseId && (
+      {!!state.group && !!state.selectedCourseId && (
         <GroupResultPanel
           tone="local"
           title={t('admin.shared.local-result')}
@@ -135,9 +140,9 @@ const GroupCoursePage = () => {
               label: t('admin.groups.change-course.current'),
               value: (
                 <>
-                  {state.course && state.course.name}
+                  {!!state.course && state.course.name}
                   {!state.course &&
-                    state.group &&
+                    !!state.group &&
                     t('admin.groups.detail.course-fallback', { id: state.group.course_id })}
                 </>
               ),
@@ -146,7 +151,7 @@ const GroupCoursePage = () => {
               label: t('admin.groups.change-course.proposed'),
               value: (
                 <>
-                  {state.selectedCourse && state.selectedCourse.name}
+                  {!!state.selectedCourse && state.selectedCourse.name}
                   {!state.selectedCourse &&
                     !!state.selectedCourseFallbackId &&
                     t('admin.groups.detail.course-fallback', {
@@ -168,6 +173,6 @@ const GroupCoursePage = () => {
           </Button>
         </GroupResultPanel>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

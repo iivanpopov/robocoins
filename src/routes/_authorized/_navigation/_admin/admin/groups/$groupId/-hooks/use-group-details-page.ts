@@ -1,9 +1,8 @@
 import { useNavigate, useParams } from '@tanstack/react-router'
 
 import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
+import { isNotFoundError } from '#/routes/-lib'
 
-import type { GroupErrorKey } from '../../-lib'
-import { getGroupErrorKey, getGroupErrorStatus } from '../../-lib'
 import { useGroupWithCourse } from './use-group-with-course'
 
 export const useGroupDetailsPage = () => {
@@ -41,16 +40,11 @@ export const useGroupDetailsPage = () => {
   const students = groupData.group?.students ?? []
   const studentsCount = groupData.group?.students_count ?? students.length
 
-  const isNotFound = getGroupErrorStatus(groupData.groupQuery.error) === 404
-  const error =
+  const isNotFound = isNotFoundError(groupData.groupQuery.error)
+  const rawError =
     groupData.groupQuery.error ?? groupData.coursesQuery.error ?? usersQuery.error ?? null
-
-  let errorKey: GroupErrorKey | null = null
-  if (!isNotFound && error) {
-    errorKey = getGroupErrorKey(error, 'admin.groups.detail.error')
-  }
-
-  const isError = !!errorKey
+  const error = !isNotFound ? rawError : null
+  const isError = !!error
 
   return {
     state: {
@@ -61,7 +55,7 @@ export const useGroupDetailsPage = () => {
       students,
       studentsCount,
       teachersCount: teachers.length,
-      errorKey,
+      error,
       isNotFound,
       isPending:
         groupData.groupQuery.isPending || groupData.coursesQuery.isPending || usersQuery.isPending,

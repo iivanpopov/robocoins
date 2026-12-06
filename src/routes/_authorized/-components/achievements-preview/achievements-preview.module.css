@@ -21,7 +21,7 @@
   letter-spacing: -0.02em;
 }
 
-.all-button {
+.allButton {
   gap: 0.125rem;
   font-size: 0.8125rem;
   font-weight: 500;
@@ -61,7 +61,7 @@
   text-align: center;
 }
 
-.badge-status {
+.badgeStatus {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -71,7 +71,7 @@
   clip-path: inset(50%);
 }
 
-.badge-name {
+.badgeName {
   display: -webkit-box;
   overflow: hidden;
   -webkit-line-clamp: 2;
@@ -91,7 +91,7 @@
   margin: 0;
 }
 
-.badge[data-earned='false'] .badge-name {
+.badge[data-earned='false'] .badgeName {
   color: var(--muted-foreground);
 }
 
@@ -102,7 +102,7 @@
   padding-block: var(--spacing-xs);
 }
 
-.next-body {
+.nextBody {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -110,14 +110,14 @@
   min-width: 0;
 }
 
-.next-header {
+.nextHeader {
   display: flex;
   gap: var(--spacing-sm);
   align-items: baseline;
   justify-content: space-between;
 }
 
-.next-name {
+.nextName {
   min-width: 0;
   font-size: 0.9375rem;
   font-weight: 700;
@@ -126,7 +126,7 @@
   overflow-wrap: anywhere;
 }
 
-.next-percent {
+.nextPercent {
   flex-shrink: 0;
   font-size: 0.8125rem;
   font-weight: 500;

@@ -2,12 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
 import {
   TeacherForm,
   TeacherGroupRow,
-  TeacherRequestError,
   TeacherResultPanel,
   TeacherUnavailable,
 } from '../../-components'
@@ -36,9 +37,13 @@ const TeacherDeletePage = () => {
 
   const t = useTranslate()
 
+  const errorMessage = isForbiddenError(state.error)
+    ? t('admin.teachers.error.forbidden')
+    : undefined
+
   return (
-    <PageLayout.Root hasBottomSpace>
-      <PageLayout.Header>
+    <Page.Root>
+      <Page.Header>
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/people/teachers/$userId" params={{ userId: state.teacherId }} />}
@@ -46,19 +51,20 @@ const TeacherDeletePage = () => {
         >
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('admin.teachers.delete.title')}</PageLayout.Title>
-          <PageLayout.Description>
+        <Page.Heading>
+          <Page.Title>{t('admin.teachers.delete.title')}</Page.Title>
+          <Page.Description>
             {!state.isAvailable && t('admin.teachers.delete.description-empty')}
             {state.isAvailable && t('admin.teachers.delete.description', { name: state.name })}
-          </PageLayout.Description>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Description>
+        </Page.Heading>
+      </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.notFound && (
-        <TeacherRequestError
-          status={state.errorStatus}
-          message={t('admin.teachers.profile.error')}
+        <RequestError
+          error={state.error}
+          fallback={t('admin.teachers.profile.error')}
+          message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -72,7 +78,7 @@ const TeacherDeletePage = () => {
       {state.isAvailable && !state.isDeletedLocally && (
         <>
           <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('admin.teachers.delete.groups')}</h2>
+            <h2 className={styles.sectionTitle}>{t('admin.teachers.delete.groups')}</h2>
             {!!state.groups.length && (
               <div className={styles.groups}>
                 {state.groups.map((group) => (
@@ -81,7 +87,7 @@ const TeacherDeletePage = () => {
               </div>
             )}
             {!state.groups.length && (
-              <p className={styles['groups-empty']}>{t('admin.teachers.delete.groups-empty')}</p>
+              <p className={styles.groupsEmpty}>{t('admin.teachers.delete.groups-empty')}</p>
             )}
             <p className={styles.note}>{t('admin.teachers.delete.reassign-note')}</p>
           </section>
@@ -105,7 +111,7 @@ const TeacherDeletePage = () => {
                 placeholder={t('teachers.name')}
                 aria-invalid={!!features.confirmationField.error}
                 aria-describedby={
-                  (features.confirmationField.error && 'teacher-delete-error') || undefined
+                  (!!features.confirmationField.error && 'teacher-delete-error') || undefined
                 }
                 onChange={(event) => features.confirmationField.handleChange(event.target.value)}
                 onBlur={features.confirmationField.handleBlur}
@@ -122,7 +128,7 @@ const TeacherDeletePage = () => {
 
       {state.isAvailable && (
         <AlertDialog.Root open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
-          <AlertDialog.Content size="sm">
+          <AlertDialog.Content>
             <AlertDialog.Header>
               <AlertDialog.Title>{t('action.delete.confirm-title')}</AlertDialog.Title>
               <AlertDialog.Description>
@@ -173,6 +179,6 @@ const TeacherDeletePage = () => {
           </div>
         </TeacherResultPanel>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }

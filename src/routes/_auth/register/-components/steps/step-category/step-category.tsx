@@ -39,7 +39,7 @@ export const StepCategory = () => {
               <Typography variant="caption">{t('step.selection.empty')}</Typography>
             )}
             {state.categories.map((item) => (
-              <LearningCard.Root key={item.category} size="lg" selection="check">
+              <LearningCard.Root key={item.category} size="lg">
                 <LearningCard.Row
                   render={
                     <button

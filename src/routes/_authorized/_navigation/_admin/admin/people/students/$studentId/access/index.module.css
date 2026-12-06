@@ -13,7 +13,7 @@
   --avatar-fallback-font-size: 1.125rem;
 }
 
-.identity-copy {
+.identityCopy {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -49,7 +49,7 @@
   box-shadow: var(--control-shadow);
 }
 
-.section-title {
+.sectionTitle {
   font-size: 1.0625rem;
   color: var(--foreground);
 }
@@ -82,13 +82,13 @@
   gap: var(--spacing-sm);
 }
 
-.copy-status {
+.copyStatus {
   min-height: 1.25rem;
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--success-text);
 }
 
-.copy-status-error {
+.copyStatusError {
   color: var(--error-text);
 }

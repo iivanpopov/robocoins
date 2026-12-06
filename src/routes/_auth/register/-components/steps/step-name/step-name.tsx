@@ -18,7 +18,7 @@ export const StepName = () => {
           <RegisterStepHeader step={1} title={t('step.name.title')} />
           <Field.Root>
             <Field.Group>
-              <Field.Root data-invalid={Boolean(features.form.errors.first) || undefined}>
+              <Field.Root data-invalid={!!features.form.errors.first || undefined}>
                 <Field.Label htmlFor="given-name">{t('field.first-name.label')}</Field.Label>
                 <InputGroup.Root size="lg">
                   <InputGroup.Input
@@ -28,20 +28,20 @@ export const StepName = () => {
                     value={features.form.values.first}
                     onChange={(event) => features.form.setValue('first', event.currentTarget.value)}
                     required
-                    aria-invalid={Boolean(features.form.errors.first)}
+                    aria-invalid={!!features.form.errors.first}
                     aria-describedby={
-                      (features.form.errors.first && 'given-name-error name-hint') || 'name-hint'
+                      (!!features.form.errors.first && 'given-name-error name-hint') || 'name-hint'
                     }
                   />
                 </InputGroup.Root>
-                {features.form.errors.first && (
+                {!!features.form.errors.first && (
                   <Field.Error id="given-name-error" role={undefined}>
                     <span aria-hidden="true" className="i-ph:warning-circle-bold" />
                     {t('error.first-name-required')}
                   </Field.Error>
                 )}
               </Field.Root>
-              <Field.Root data-invalid={Boolean(features.form.errors.last) || undefined}>
+              <Field.Root data-invalid={!!features.form.errors.last || undefined}>
                 <Field.Label htmlFor="family-name">{t('field.last-name.label')}</Field.Label>
                 <InputGroup.Root size="lg">
                   <InputGroup.Input
@@ -51,13 +51,13 @@ export const StepName = () => {
                     value={features.form.values.last}
                     onChange={(event) => features.form.setValue('last', event.currentTarget.value)}
                     required
-                    aria-invalid={Boolean(features.form.errors.last)}
+                    aria-invalid={!!features.form.errors.last}
                     aria-describedby={
-                      (features.form.errors.last && 'family-name-error name-hint') || 'name-hint'
+                      (!!features.form.errors.last && 'family-name-error name-hint') || 'name-hint'
                     }
                   />
                 </InputGroup.Root>
-                {features.form.errors.last && (
+                {!!features.form.errors.last && (
                   <Field.Error id="family-name-error" role={undefined}>
                     <span aria-hidden="true" className="i-ph:warning-circle-bold" />
                     {t('error.last-name-required')}

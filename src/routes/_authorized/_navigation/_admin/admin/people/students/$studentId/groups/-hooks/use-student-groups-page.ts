@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 
-import { getApiErrorKind } from '../../../-lib'
 import { useMembershipOperations } from '../../../../../-hooks'
 import type { MembershipStudentCandidate } from '../../../../../-lib'
 import { combineCourseGroups } from '../../../../../-lib'
@@ -15,7 +14,7 @@ export const useStudentGroupsPage = () => {
     from: '/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/',
   })
 
-  const studentId = Number(params.studentId)
+  const studentId = params.studentId
 
   const [addTargetValue, setAddTargetValue] = useState('')
   const [transferSourceValue, setTransferSourceValue] = useState('')
@@ -187,7 +186,7 @@ export const useStudentGroupsPage = () => {
       membership: membership.state,
       resultSourceGroupName,
       resultTargetGroupName,
-      errorKind: getApiErrorKind(error),
+      error,
       isPending: studentQuery.isPending || coursesQuery.isPending,
       isError: studentQuery.isError || coursesQuery.isError,
       isRetrying: studentQuery.isFetching || coursesQuery.isFetching,

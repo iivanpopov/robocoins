@@ -1,6 +1,6 @@
 import { useTranslate } from '@kanjou/react'
 
-import { Loader } from '#/components/ui'
+import { Loader, SectionHeader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 
 import { TransactionItem } from './components'
@@ -21,19 +21,23 @@ export const RecentTransactions = (props: RecentTransactionsProps) => {
   const { state, queries, mutations, functions } = useRecentTransactions(props)
 
   return (
-    <div className={styles['history-section']}>
-      <div className={styles['history-header']}>
-        <span className={styles['section-label']}>{t('award.history.title')}</span>
-        <button
-          type="button"
-          className={styles['history-all']}
-          onClick={props.onViewAll}
-          aria-label={t('history.title')}
-        >
-          {t('award.history.all')}
-          <span aria-hidden="true" className="i-ph:caret-right-bold" />
-        </button>
-      </div>
+    <div className={styles.historySection}>
+      <SectionHeader.Root render={<div />}>
+        <SectionHeader.Title render={<span />} size="sm">
+          {t('award.history.title')}
+        </SectionHeader.Title>
+        <SectionHeader.Action>
+          <button
+            type="button"
+            className={styles.historyAll}
+            onClick={props.onViewAll}
+            aria-label={t('history.title')}
+          >
+            {t('award.history.all')}
+            <span aria-hidden="true" className="i-ph:caret-right-bold" />
+          </button>
+        </SectionHeader.Action>
+      </SectionHeader.Root>
       {queries.transactionsQuery.isPending && (
         <Loader className={styles.loader} label={t('history.loading')} />
       )}
@@ -48,9 +52,9 @@ export const RecentTransactions = (props: RecentTransactionsProps) => {
       {!queries.transactionsQuery.isPending &&
         !queries.transactionsQuery.isError &&
         !state.transactions.length && (
-          <div className={styles['history-empty']}>{t('award.history.empty')}</div>
+          <div className={styles.historyEmpty}>{t('award.history.empty')}</div>
         )}
-      <div className={styles['history-list']}>
+      <div className={styles.historyList}>
         {state.transactions.map((transaction) => (
           <TransactionItem
             key={`${transaction.student_id}:${transaction.id}:${props.isEnabled}`}

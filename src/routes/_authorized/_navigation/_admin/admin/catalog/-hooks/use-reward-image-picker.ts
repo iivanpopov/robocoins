@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react'
 import * as v from 'valibot'
 
-import type { RewardImageErrorKey, RewardImageMode, RewardImageSelection } from '../-lib'
+import type { RewardImageError, RewardImageMode, RewardImageSelection } from '../-lib'
 import { RewardImageLinkSchema } from '../-schemas'
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024
@@ -15,8 +15,8 @@ export const useRewardImagePicker = () => {
   const [mode, setMode] = useState<RewardImageMode>('link')
   const [linkValue, setLinkValue] = useState('')
   const [selection, setSelection] = useState<RewardImageSelection | null>(null)
-  const [linkError, setLinkError] = useState<RewardImageErrorKey | null>(null)
-  const [fileError, setFileError] = useState<RewardImageErrorKey | null>(null)
+  const [linkError, setLinkError] = useState<RewardImageError | null>(null)
+  const [fileError, setFileError] = useState<RewardImageError | null>(null)
   const [isPreviewBroken, setIsPreviewBroken] = useState(false)
 
   useEffect(() => {

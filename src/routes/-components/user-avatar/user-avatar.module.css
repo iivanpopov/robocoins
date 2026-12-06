@@ -29,7 +29,7 @@
   animation: flame-flicker 2.4s ease-in-out infinite;
 }
 
-.flame-shape {
+.flameShape {
   display: block;
   width: 100%;
   height: 100%;
@@ -37,11 +37,11 @@
   filter: drop-shadow(0 0 0.2rem color-mix(in srgb, var(--error) 65%, transparent));
 }
 
-.flame-outer {
+.flameOuter {
   fill: var(--error);
 }
 
-.flame-inner {
+.flameInner {
   fill: var(--brand);
 }
 
@@ -75,7 +75,7 @@
   filter: blur(0.18rem);
 }
 
-.aurora-band {
+.auroraBand {
   position: absolute;
   left: 4%;
   width: 92%;
@@ -94,13 +94,13 @@
   mask-image: radial-gradient(ellipse at center, black 32%, rgb(0 0 0 / 62%) 60%, transparent 84%);
 }
 
-.band-top {
+.bandTop {
   top: 4%;
   rotate: -4deg;
   animation: aurora-drift 7s ease-in-out infinite alternate;
 }
 
-.band-bottom {
+.bandBottom {
   bottom: 4%;
   opacity: 0.78;
   rotate: 4deg;
@@ -148,35 +148,35 @@
   border: 1.5px solid var(--brand);
 }
 
-.star-top,
-.star-right,
-.star-bottom,
-.star-left {
+.starTop,
+.starRight,
+.starBottom,
+.starLeft {
   position: absolute;
   font-size: 0.8125rem;
   color: var(--brand);
   filter: drop-shadow(0 0 0.25rem var(--brand));
 }
 
-.star-top {
+.starTop {
   top: -0.4375rem;
   left: 50%;
   transform: translateX(-50%);
 }
 
-.star-right {
+.starRight {
   top: 50%;
   right: -0.4375rem;
   transform: translateY(-50%);
 }
 
-.star-bottom {
+.starBottom {
   bottom: -0.4375rem;
   left: 50%;
   transform: translateX(-50%);
 }
 
-.star-left {
+.starLeft {
   top: 50%;
   left: -0.4375rem;
   transform: translateY(-50%);
@@ -192,27 +192,27 @@
   border-width: 1px;
 }
 
-.avatar[data-size='sm'][data-avatar-ring='star'] .star-right,
-.avatar[data-size='sm'][data-avatar-ring='star'] .star-left,
-.avatar[data-size='md'][data-avatar-ring='star'] .star-right,
-.avatar[data-size='md'][data-avatar-ring='star'] .star-left {
+.avatar[data-size='sm'][data-avatar-ring='star'] .starRight,
+.avatar[data-size='sm'][data-avatar-ring='star'] .starLeft,
+.avatar[data-size='md'][data-avatar-ring='star'] .starRight,
+.avatar[data-size='md'][data-avatar-ring='star'] .starLeft {
   display: none;
 }
 
-.avatar[data-size='sm'][data-avatar-ring='star'] .star-top,
-.avatar[data-size='sm'][data-avatar-ring='star'] .star-bottom,
-.avatar[data-size='md'][data-avatar-ring='star'] .star-top,
-.avatar[data-size='md'][data-avatar-ring='star'] .star-bottom {
+.avatar[data-size='sm'][data-avatar-ring='star'] .starTop,
+.avatar[data-size='sm'][data-avatar-ring='star'] .starBottom,
+.avatar[data-size='md'][data-avatar-ring='star'] .starTop,
+.avatar[data-size='md'][data-avatar-ring='star'] .starBottom {
   font-size: 0.625rem;
 }
 
-.avatar[data-size='sm'][data-avatar-ring='star'] .star-top,
-.avatar[data-size='md'][data-avatar-ring='star'] .star-top {
+.avatar[data-size='sm'][data-avatar-ring='star'] .starTop,
+.avatar[data-size='md'][data-avatar-ring='star'] .starTop {
   top: -0.25rem;
 }
 
-.avatar[data-size='sm'][data-avatar-ring='star'] .star-bottom,
-.avatar[data-size='md'][data-avatar-ring='star'] .star-bottom {
+.avatar[data-size='sm'][data-avatar-ring='star'] .starBottom,
+.avatar[data-size='md'][data-avatar-ring='star'] .starBottom {
   bottom: -0.25rem;
 }
 
@@ -250,7 +250,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fire,
-  .aurora-band {
+  .auroraBand {
     animation: none;
   }
 }

@@ -2,16 +2,13 @@ import { useTranslate } from '@kanjou/react'
 
 import type { BalanceTransactionResponse } from '#/api/types'
 import { AlertDialog, Loader } from '#/components/ui'
-
-import type { ApiErrorKind } from '../../../../-lib'
-
-import styles from './cancel-transaction-dialog.module.css'
+import { RequestError } from '#/routes/-components'
 
 export interface CancelTransactionDialogProps {
   isOpen: boolean
   transaction: BalanceTransactionResponse | null
   isPending: boolean
-  errorKind: ApiErrorKind | null
+  error: unknown
   onOpenChange: (open: boolean) => void
   onConfirm: () => void
 }
@@ -21,7 +18,7 @@ export const CancelTransactionDialog = (props: CancelTransactionDialogProps) => 
 
   return (
     <AlertDialog.Root open={props.isOpen} onOpenChange={props.onOpenChange}>
-      <AlertDialog.Content size="sm">
+      <AlertDialog.Content>
         <AlertDialog.Header>
           <AlertDialog.Title>{t('admin.balance.cancel.confirm.title')}</AlertDialog.Title>
           {!!props.transaction && (
@@ -33,15 +30,9 @@ export const CancelTransactionDialog = (props: CancelTransactionDialogProps) => 
           )}
         </AlertDialog.Header>
 
-        <div role="alert">
-          {props.errorKind === 'session' && <p className={styles.error}>{t('error.session')}</p>}
-          {props.errorKind === 'forbidden' && (
-            <p className={styles.error}>{t('error.forbidden')}</p>
-          )}
-          {props.errorKind === 'other' && (
-            <p className={styles.error}>{t('admin.balance.cancel.error')}</p>
-          )}
-        </div>
+        {!!props.error && (
+          <RequestError error={props.error} fallback={t('admin.balance.cancel.error')} />
+        )}
 
         <AlertDialog.Footer>
           <AlertDialog.Cancel disabled={props.isPending}>{t('action.cancel')}</AlertDialog.Cancel>

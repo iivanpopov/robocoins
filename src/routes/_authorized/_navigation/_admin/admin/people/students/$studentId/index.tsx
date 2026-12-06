@@ -4,11 +4,10 @@ import * as v from 'valibot'
 
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { IconButton, Loader } from '#/components/ui'
-import { LearningCard } from '#/routes/-components'
-import { PageLayout } from '#/routes/-components/page-layout'
+import { IconButton, Loader, SectionHeader } from '#/components/ui'
+import { LearningCard, RequestError } from '#/routes/-components'
+import { Page } from '#/routes/-components/page'
 
-import { ApiErrorNotice } from '../../../-components'
 import { useStudentProfilePage } from './-hooks'
 
 import styles from './index.module.css'
@@ -29,47 +28,44 @@ const StudentProfilePage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root>
-      <PageLayout.Header align="end">
+    <Page.Root>
+      <Page.Header align="end">
         <IconButton onClick={functions.handleBack} title={t('students.profile.back')}>
           <span aria-hidden="true" className="i-ph:arrow-left-bold" />
         </IconButton>
-        <PageLayout.Heading>
-          <PageLayout.Title className={styles.title}>
+        <Page.Heading>
+          <Page.Title className={styles.title}>
             {state.student?.name ?? t('students.profile.title')}
-          </PageLayout.Title>
-          {!!state.student && <PageLayout.Description>{t('role.student')}</PageLayout.Description>}
-        </PageLayout.Heading>
-      </PageLayout.Header>
+          </Page.Title>
+          {!!state.student && <Page.Description>{t('role.student')}</Page.Description>}
+        </Page.Heading>
+      </Page.Header>
 
       {state.isPending && <Loader grow />}
       {state.isError && (
-        <ApiErrorNotice
-          kind={state.errorKind}
+        <RequestError
+          error={state.error}
           fallback={t('students.profile.error')}
           onRetry={functions.handleRetry}
           isRetrying={state.isRetrying}
-          onLogin={functions.handleLogin}
         />
       )}
       {!!state.student && !state.isError && (
         <>
           <section className={styles.section}>
-            <h2 className={styles['section-title']}>{t('students.profile.manage')}</h2>
+            <h2 className={styles.sectionTitle}>{t('students.profile.manage')}</h2>
             <div className={styles.actions}>
               <Link
                 to="/admin/people/students/$studentId/edit"
                 params={{ studentId: state.student.id }}
                 className={styles.action}
               >
-                <span aria-hidden="true" className={styles['action-icon']}>
+                <span aria-hidden="true" className={styles.actionIcon}>
                   <span className="i-ph:pencil-simple-bold" />
                 </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('students.edit.title')}</span>
-                  <span className={styles['action-description']}>
-                    {t('students.edit.description')}
-                  </span>
+                <span className={styles.actionCopy}>
+                  <span className={styles.actionTitle}>{t('students.edit.title')}</span>
+                  <span className={styles.actionDescription}>{t('students.edit.description')}</span>
                 </span>
                 <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
@@ -79,12 +75,12 @@ const StudentProfilePage = () => {
                 params={{ studentId: state.student.id }}
                 className={styles.action}
               >
-                <span aria-hidden="true" className={styles['action-icon']}>
+                <span aria-hidden="true" className={styles.actionIcon}>
                   <span className="i-ph:key-bold" />
                 </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('students.access.title')}</span>
-                  <span className={styles['action-description']}>
+                <span className={styles.actionCopy}>
+                  <span className={styles.actionTitle}>{t('students.access.title')}</span>
+                  <span className={styles.actionDescription}>
                     {t('students.access.description-empty')}
                   </span>
                 </span>
@@ -96,12 +92,12 @@ const StudentProfilePage = () => {
                 params={{ studentId: state.student.id }}
                 className={styles.action}
               >
-                <span aria-hidden="true" className={styles['action-icon']}>
+                <span aria-hidden="true" className={styles.actionIcon}>
                   <span className="i-ph:coin-bold" />
                 </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('admin.balance.profile.link')}</span>
-                  <span className={styles['action-description']}>
+                <span className={styles.actionCopy}>
+                  <span className={styles.actionTitle}>{t('admin.balance.profile.link')}</span>
+                  <span className={styles.actionDescription}>
                     {t('admin.balance.profile.description')}
                   </span>
                 </span>
@@ -113,14 +109,12 @@ const StudentProfilePage = () => {
                 params={{ studentId: state.student.id }}
                 className={styles.action}
               >
-                <span aria-hidden="true" className={styles['action-icon']}>
+                <span aria-hidden="true" className={styles.actionIcon}>
                   <span className="i-ph:flame-bold" />
                 </span>
-                <span className={styles['action-copy']}>
-                  <span className={styles['action-title']}>{t('admin.streak.title')}</span>
-                  <span className={styles['action-description']}>
-                    {t('admin.streak.description')}
-                  </span>
+                <span className={styles.actionCopy}>
+                  <span className={styles.actionTitle}>{t('admin.streak.title')}</span>
+                  <span className={styles.actionDescription}>{t('admin.streak.description')}</span>
                 </span>
                 <span aria-hidden="true" className="i-ph:caret-right-bold" />
               </Link>
@@ -128,17 +122,19 @@ const StudentProfilePage = () => {
           </section>
 
           <section className={styles.section}>
-            <div className={styles['section-header']}>
-              <h2 className={styles['section-title']}>{t('students.profile.memberships')}</h2>
-              <Link
-                to="/admin/people/students/$studentId/groups"
-                params={{ studentId: state.student.id }}
-                className={styles['manage-link']}
-              >
-                <span>{t('students.profile.memberships.manage')}</span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
-              </Link>
-            </div>
+            <SectionHeader.Root>
+              <SectionHeader.Title>{t('students.profile.memberships')}</SectionHeader.Title>
+              <SectionHeader.Action>
+                <Link
+                  to="/admin/people/students/$studentId/groups"
+                  params={{ studentId: state.student.id }}
+                  className={styles.manageLink}
+                >
+                  <span>{t('students.profile.memberships.manage')}</span>
+                  <span aria-hidden="true" className="i-ph:caret-right-bold" />
+                </Link>
+              </SectionHeader.Action>
+            </SectionHeader.Root>
             {!!state.memberships.length && (
               <div className={styles.memberships}>
                 {state.memberships.map((group) => (
@@ -160,7 +156,7 @@ const StudentProfilePage = () => {
           </section>
         </>
       )}
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 

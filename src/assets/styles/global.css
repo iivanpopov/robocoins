@@ -38,7 +38,7 @@
   --control-lg: 56px;
   --border: 3px solid var(--foreground);
   --control-radius: 6px;
-  --control-shadow: 3px 4px 0 var(--foreground);
+  --control-shadow: 2px 2px 0 var(--foreground);
   --focus-outline: 2px solid var(--foreground);
   --focus-offset: 2px;
   --heading-weight: 800;

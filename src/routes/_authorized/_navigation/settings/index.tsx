@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Checkbox, Field, Loader } from '#/components/ui'
-import { InlineError, PageLayout } from '#/routes/-components'
+import { InlineError, Page } from '#/routes/-components'
 import { validateGoogleSettingsSearch } from '#/routes/-lib'
 
 import { GoogleAccountSettings, MaskedReadOnlyField } from './-components'
@@ -16,26 +16,28 @@ const SettingsPage = () => {
   const t = useTranslate()
 
   return (
-    <PageLayout.Root variant={state.pageLayoutVariant} className={styles.page}>
-      <PageLayout.Header>
-        <PageLayout.Heading>
-          <PageLayout.Title>{t('navbar.settings')}</PageLayout.Title>
-        </PageLayout.Heading>
-      </PageLayout.Header>
+    <Page.Root className={styles.page}>
+      <Page.Header>
+        <Page.Heading>
+          <Page.Title>{t('navbar.settings')}</Page.Title>
+        </Page.Heading>
+      </Page.Header>
 
-      {state.user && (
+      {!!state.user && (
         <section className={styles.section}>
-          <h2 className={styles['section-title']}>{t('settings.section.sign-in')}</h2>
+          <h2 className={styles.sectionTitle}>{t('settings.section.sign-in')}</h2>
           {state.isStudent && (
-            <MaskedReadOnlyField
-              key={`code-${state.user.user_id}`}
-              id="settings-password"
-              label={t('settings.password')}
-              value={state.password}
-              showLabel={t('field.password.show')}
-              hideLabel={t('field.password.hide')}
-              placeholder={t('field.password.caption')}
-            >
+            <MaskedReadOnlyField.Root key={`code-${state.user.user_id}`}>
+              <MaskedReadOnlyField.Label htmlFor="settings-password">
+                {t('settings.password')}
+              </MaskedReadOnlyField.Label>
+              <MaskedReadOnlyField.Control
+                id="settings-password"
+                value={state.password}
+                showLabel={t('field.password.show')}
+                hideLabel={t('field.password.hide')}
+                placeholder={t('field.password.caption')}
+              />
               {queries.credentials.isError && (
                 <InlineError
                   onRetry={functions.handleRetryCredentials}
@@ -44,7 +46,7 @@ const SettingsPage = () => {
                   {t('settings.credentials.error')}
                 </InlineError>
               )}
-            </MaskedReadOnlyField>
+            </MaskedReadOnlyField.Root>
           )}
           <GoogleAccountSettings
             key={state.user.user_id}
@@ -55,7 +57,7 @@ const SettingsPage = () => {
       )}
 
       <section className={styles.section}>
-        <h2 className={styles['section-title']}>{t('settings.section.appearance')}</h2>
+        <h2 className={styles.sectionTitle}>{t('settings.section.appearance')}</h2>
         <Field orientation="horizontal">
           <Checkbox
             id="settings-animations"
@@ -65,7 +67,7 @@ const SettingsPage = () => {
             onCheckedChange={functions.handleAnimationsChange}
             aria-describedby="settings-animations-description"
           />
-          <Field.Label htmlFor="settings-animations" className={styles['checkbox-label']}>
+          <Field.Label htmlFor="settings-animations" className={styles.checkboxLabel}>
             {t('settings.animations.disable')}
           </Field.Label>
         </Field>
@@ -77,7 +79,7 @@ const SettingsPage = () => {
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles['section-title']}>{t('settings.section.session')}</h2>
+        <h2 className={styles.sectionTitle}>{t('settings.section.session')}</h2>
         <AlertDialog.Root
           open={state.isLogoutDialogOpen}
           onOpenChange={functions.handleLogoutDialogOpenChange}
@@ -89,7 +91,7 @@ const SettingsPage = () => {
             <span aria-hidden="true" className="i-ph:sign-out-bold" />
             {t('settings.logout')}
           </AlertDialog.Trigger>
-          <AlertDialog.Content size="sm">
+          <AlertDialog.Content>
             <AlertDialog.Header>
               <AlertDialog.Title>{t('settings.logout.confirm.title')}</AlertDialog.Title>
               <AlertDialog.Description>
@@ -114,7 +116,7 @@ const SettingsPage = () => {
           </AlertDialog.Content>
         </AlertDialog.Root>
       </section>
-    </PageLayout.Root>
+    </Page.Root>
   )
 }
 
