@@ -1,1 +1,2 @@
-export { hasProfanity, hashWord } from './lib'
+export { BlockedReason } from './constants'
+export { getBlockedReason, hasProfanity, hashWord } from './lib'

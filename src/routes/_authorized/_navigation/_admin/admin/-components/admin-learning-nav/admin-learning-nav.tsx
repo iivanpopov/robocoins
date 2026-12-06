@@ -35,7 +35,7 @@ export const AdminLearningNav = () => {
           to={tab.to}
           className={styles.tab}
           data-active={index === currentIndex}
-          viewTransition={getTabViewTransition(currentIndex, index)}
+          viewTransition={getTabViewTransition(currentIndex, index, 'admin-learning-nav')}
         >
           {index === currentIndex && <span className={styles.indicator} aria-hidden="true" />}
           <span className={styles.label}>{t(tab.label)}</span>

@@ -31,6 +31,10 @@ export default {
   'step.group.description': 'Коли ти відвідуєш курс «{$course}»?',
   'step.group.title': 'Обери день і час занять',
   'step.name.description': 'Вкажи ім’я та прізвище, щоб викладач міг тебе впізнати.',
+  'step.name.meme.action': 'Ввести справжнє ім’я',
+  'step.name.meme.description':
+    'Вкажи справжні ім’я та прізвище, щоб викладач знав, кому нараховувати робокоїни.',
+  'step.name.meme.title': 'Смішно, але потрібне справжнє ім’я',
   'step.name.report.action': 'Ввести справжнє ім’я',
   'step.name.report.cooldown': 'Подумай над своєю поведінкою ({$seconds :number})',
   'step.name.report.sending': 'Надсилання звіту батькам...',
