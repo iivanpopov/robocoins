@@ -1,12 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import {
-  useBlocker,
-  useNavigate,
-  useParams,
-  useRouteContext,
-  useRouter,
-  useSearch,
-} from '@tanstack/react-router'
+import { useBlocker, useNavigate, useRouteContext, useRouter } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import * as v from 'valibot'
 
@@ -14,13 +7,11 @@ import { useEditStudentAvatarRingStudentStudentIdAvatarRingPatch } from '#/api/h
 import { useEditStudentAvatarStudentStudentIdAvatarPatch } from '#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch'
 import { useEditStudentNicknameStudentStudentIdNicknamePatch } from '#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch'
 import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from '#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet'
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { getCurrentUserAuthMeGetQueryKey } from '#/api/hooks/useGetCurrentUserAuthMeGet'
 import {
   getStudentByIdStudentStudentIdGetQueryKey,
   useGetStudentByIdStudentStudentIdGet,
 } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { useGetTeacherGroupsTeacherGroupsGet } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import type { StudentProfileResponse } from '#/api/types'
 import { useKeyboardInset } from '#/hooks/use-keyboard-inset'
 import {
@@ -29,9 +20,8 @@ import {
   type Avatar,
   type AvatarRing,
 } from '#/routes/-constants'
-import { isAvatarRing, isAvatarRingAvailable, parseGroupSchedule } from '#/routes/-lib'
+import { isAvatarRing, isAvatarRingAvailable } from '#/routes/-lib'
 import { StudentNicknameSchema } from '#/routes/-schemas'
-import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
 
 import {
   PROFILE_FIELDS,
@@ -73,10 +63,8 @@ const hasProfileChanges = (
   )
 }
 
-export const useStudentProfilePage = () => {
+export const useProfilePage = () => {
   const navigate = useNavigate()
-  const params = useParams({ from: '/_authorized/student/$studentId/' })
-  const search = useSearch({ from: '/_authorized/student/$studentId/' })
   const context = useRouteContext({ from: '/_authorized' })
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -100,10 +88,7 @@ export const useStudentProfilePage = () => {
   const [fieldSaveStates, setFieldSaveStates] =
     useState<Record<ProfileField, ProfileFieldSaveState>>(INITIAL_FIELD_SAVE_STATES)
 
-  const user = context.user
-  const isTeacher = user?.role !== 'student'
-  const studentId = params.studentId
-  const fromGroupId = search.fromGroupId ?? null
+  const studentId = (context.user as StudentProfileResponse).id
 
   const studentQuery = useGetStudentByIdStudentStudentIdGet(
     {
@@ -112,12 +97,6 @@ export const useStudentProfilePage = () => {
     { query: { throwOnError: true } },
   )
   const profile = studentQuery.data ?? null
-  const coursesQuery = useGetCoursesCourseGet({
-    query: { enabled: isTeacher },
-  })
-  const teacherGroupsQuery = useGetTeacherGroupsTeacherGroupsGet({
-    query: { enabled: isTeacher },
-  })
 
   const nicknameMutation = useEditStudentNicknameStudentStudentIdNicknamePatch({
     mutation: { retry: false },
@@ -153,30 +132,11 @@ export const useStudentProfilePage = () => {
       handleCancelEditing()
       return
     }
-    if (!isTeacher) {
-      void navigate({ to: '/' })
-      return
-    }
-    if (fromGroupId) {
-      void navigate({ to: '/group/$groupId', params: { groupId: String(fromGroupId) } })
-      return
-    }
-    void navigate({ to: '/group' })
-  }
-
-  const handleEdit = () => {
-    void navigate({
-      to: '/student/$studentId/edit',
-      params: { studentId: studentId },
-      search: { fromGroupId: fromGroupId ?? undefined },
-    })
+    void navigate({ to: '/' })
   }
 
   const handleRetry = () => {
     if (studentQuery.isError && !studentQuery.isFetching) void studentQuery.refetch()
-    if (coursesQuery.isError && !coursesQuery.isFetching) void coursesQuery.refetch()
-    if (teacherGroupsQuery.isError && !teacherGroupsQuery.isFetching)
-      void teacherGroupsQuery.refetch()
   }
 
   const handleStartEditing = () => {
@@ -388,24 +348,6 @@ export const useStudentProfilePage = () => {
   const persistedAvatar = getPersistedAvatar(profile)
   const persistedRing = getPersistedRing(profile)
   const avatarRing = profile?.avatar_ring ?? null
-  const isOwnProfile = user?.role === 'student' && studentId === user.id && profile?.id === user.id
-  const groupCards = isTeacher
-    ? (profile?.group_ids ?? []).flatMap((groupId) => {
-        const group = teacherGroupsQuery.data?.find((candidate) => candidate.id === groupId)
-        const course = coursesQuery.data?.find((candidate) => candidate.id === group?.course_id)
-        if (!group || !course) return []
-        return [
-          {
-            id: group.id,
-            name: group.name,
-            courseName: course.name,
-            category: course.category,
-            schedule: parseGroupSchedule(group.name),
-            studentsCount: group.students_count ?? 0,
-          } satisfies GroupCardData,
-        ]
-      })
-    : []
   const isSaving = PROFILE_FIELDS.some((field) => fieldSaveStates[field] === 'pending')
   const hasSavedFields = PROFILE_FIELDS.some((field) => fieldSaveStates[field] === 'saved')
   const hasErrorFields = PROFILE_FIELDS.some((field) => fieldSaveStates[field] === 'error')
@@ -426,15 +368,9 @@ export const useStudentProfilePage = () => {
 
   return {
     state: {
-      isTeacher,
-      isOwnProfile,
       profile,
       avatar: persistedAvatar,
       avatarRing,
-      groupCards,
-      isGroupsPending: coursesQuery.isPending || teacherGroupsQuery.isPending,
-      isGroupsError: coursesQuery.isError || teacherGroupsQuery.isError,
-      isGroupsFetching: coursesQuery.isFetching || teacherGroupsQuery.isFetching,
       isEditing,
       activeTab,
       nicknameDraft,
@@ -452,7 +388,6 @@ export const useStudentProfilePage = () => {
     queries: { student: studentQuery },
     functions: {
       handleBack,
-      handleEdit,
       handleRetry,
       handleStartEditing,
       handleCancelEditing,

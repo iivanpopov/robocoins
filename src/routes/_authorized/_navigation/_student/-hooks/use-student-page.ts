@@ -76,10 +76,7 @@ export const useStudentPage = () => {
   }
 
   const handleOpenProfile = () => {
-    void navigate({
-      to: '/student/$studentId',
-      params: { studentId: profile.id },
-    })
+    void navigate({ to: '/profile' })
   }
 
   const today = Date.parse(getKyivDate(now))
