@@ -1,6 +1,6 @@
 import { useTranslate } from '@kanjou/react'
 
-import { Loader } from '#/components/ui'
+import { Loader, SectionHeader } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 
 import { TransactionItem } from './components'
@@ -22,18 +22,22 @@ export const RecentTransactions = (props: RecentTransactionsProps) => {
 
   return (
     <div className={styles.historySection}>
-      <div className={styles.historyHeader}>
-        <span className={styles.sectionLabel}>{t('award.history.title')}</span>
-        <button
-          type="button"
-          className={styles.historyAll}
-          onClick={props.onViewAll}
-          aria-label={t('history.title')}
-        >
-          {t('award.history.all')}
-          <span aria-hidden="true" className="i-ph:caret-right-bold" />
-        </button>
-      </div>
+      <SectionHeader.Root render={<div />}>
+        <SectionHeader.Title render={<span />} size="sm">
+          {t('award.history.title')}
+        </SectionHeader.Title>
+        <SectionHeader.Action>
+          <button
+            type="button"
+            className={styles.historyAll}
+            onClick={props.onViewAll}
+            aria-label={t('history.title')}
+          >
+            {t('award.history.all')}
+            <span aria-hidden="true" className="i-ph:caret-right-bold" />
+          </button>
+        </SectionHeader.Action>
+      </SectionHeader.Root>
       {queries.transactionsQuery.isPending && (
         <Loader className={styles.loader} label={t('history.loading')} />
       )}

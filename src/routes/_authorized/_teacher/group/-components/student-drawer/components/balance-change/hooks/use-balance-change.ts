@@ -11,8 +11,6 @@ import type { BalanceChangeReasonsKey } from '#/api/types'
 import { toast } from '#/components/ui'
 import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants'
 
-import { useDirectionSwipe } from './use-direction-swipe'
-
 const REASON_DEBOUNCE_IN_MILLISECONDS = 800
 
 interface UseBalanceChangeProps {
@@ -73,12 +71,6 @@ export const useBalanceChange = (props: UseBalanceChangeProps) => {
     setDirection(selectedDirection)
   }
 
-  const swipeRef = useDirectionSwipe({
-    direction,
-    isEnabled: props.isEnabled && !createAwardMutation.isPending,
-    onDirectionChange: handleDirectionSelect,
-  })
-
   useEffect(() => {
     activeReference.current = props.isEnabled
 
@@ -128,7 +120,6 @@ export const useBalanceChange = (props: UseBalanceChangeProps) => {
   if (isMinus) reasonTone = 'error'
 
   return {
-    refs: { swipe: swipeRef },
     state: { direction, selectedReasons, reasons, isPlus, isMinus, reasonTone },
     queries: { reasonsQuery },
     mutations: { createAwardMutation },

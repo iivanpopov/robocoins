@@ -24,8 +24,8 @@ export const getPersonalRank = (balance: number) => {
       : 100
 
   return {
-    currentKey: current.key,
-    nextKey: next?.key ?? null,
+    current: current.key,
+    next: next?.key ?? null,
     remaining,
     progressPercent,
   }

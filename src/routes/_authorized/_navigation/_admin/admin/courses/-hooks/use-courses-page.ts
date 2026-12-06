@@ -3,8 +3,7 @@ import { useState } from 'react'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
 
-import type { CourseError } from '../-lib'
-import { countCoursesByCategory, filterCourses, getCourseError } from '../-lib'
+import { countCoursesByCategory, filterCourses } from '../-lib'
 
 export const useCoursesPage = () => {
   const [query, setQuery] = useState('')
@@ -31,11 +30,6 @@ export const useCoursesPage = () => {
   const categoryCounts = countCoursesByCategory(courses)
   const filteredCourses = filterCourses(courses, { query, category })
 
-  let errorMessage: CourseError | null = null
-  if (coursesQuery.isError) {
-    errorMessage = getCourseError(coursesQuery.error, 'courses.error.load')
-  }
-
   return {
     state: {
       query,
@@ -43,7 +37,6 @@ export const useCoursesPage = () => {
       courses: filteredCourses,
       categoryCounts,
       totalCount: courses.length,
-      errorMessage,
       isPending: coursesQuery.isPending,
       isError: coursesQuery.isError,
       isFetching: coursesQuery.isFetching,

@@ -2,9 +2,11 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
-import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
+import { GroupEmptyState, GroupForm, GroupResultPanel } from '../../-components'
 import { parseGroupIdParams } from '../../-lib'
 import { useGroupRenamePage } from './-hooks'
 
@@ -28,6 +30,8 @@ const GroupRenamePage = () => {
 
   const t = useTranslate()
 
+  const errorMessage = isForbiddenError(state.error) ? t('admin.groups.error.forbidden') : undefined
+
   return (
     <Page.Root>
       <Page.Header align="end">
@@ -47,9 +51,11 @@ const GroupRenamePage = () => {
         </Page.Heading>
       </Page.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && !!state.errorMessage && (
-        <GroupRequestError
-          message={state.errorMessage}
+      {state.isError && (
+        <RequestError
+          error={state.error}
+          fallback={t('admin.groups.detail.error')}
+          message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />

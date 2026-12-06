@@ -1,5 +1,5 @@
 import { TranslateProvider } from '@kanjou/react'
-import { captureException, init as initSentry } from '@sentry/react'
+import { init as initSentry } from '@sentry/react'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { DraftFunctions } from 'messageformat/functions'
@@ -11,7 +11,7 @@ import { Toaster } from '#/components/ui/toast'
 import { ErrorComponent, NotFoundComponent, PendingComponent } from '#/routes/-components'
 import { AppLink } from '#/routes/-components/app-link'
 import { initApi } from '#/routes/-lib/api'
-import { createQueryClient, isExpectedRequestError } from '#/routes/-lib/query'
+import { createQueryClient, reportRequestError } from '#/routes/-lib/query'
 
 import { routeTree } from '../generated/routeTree.gen'
 
@@ -40,8 +40,7 @@ const router = createRouter({
   defaultErrorComponent: ErrorComponent,
   defaultPendingComponent: PendingComponent,
   defaultOnCatch: (error) => {
-    if (isExpectedRequestError(error)) return
-    captureException(error)
+    reportRequestError(error, 'router')
   },
 })
 

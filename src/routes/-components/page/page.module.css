@@ -1,10 +1,12 @@
 .page {
+  --page-padding-inline: var(--spacing-xl);
+
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xl);
   width: 100%;
   min-height: 100%;
-  padding: var(--spacing-xl) var(--spacing-xl)
+  padding: var(--spacing-xl) var(--page-padding-inline)
     var(--page-bottom-inset, calc(var(--spacing-xl) + env(safe-area-inset-bottom, 0px)));
   margin: 0 auto;
 }
@@ -74,5 +76,5 @@
   display: flex;
   flex-shrink: 0;
   flex-wrap: wrap;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
 }

@@ -3,7 +3,6 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import type { CSSProperties } from 'react'
 import * as v from 'valibot'
 
-import { ResponseError } from '#/api/.kubb/client'
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
@@ -12,6 +11,7 @@ import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
+import { isNotFoundError } from '#/routes/-lib'
 import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
 import { GroupCard } from '#/routes/_authorized/-components/group-card'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
@@ -185,7 +185,7 @@ const StudentProfilePage = () => {
         open={state.isNavigationBlocked}
         onOpenChange={functions.handleNavigationDialogOpenChange}
       >
-        <AlertDialog.Content size="sm">
+        <AlertDialog.Content>
           <AlertDialog.Header>
             <AlertDialog.Title>{t('profile.edit.leave.title')}</AlertDialog.Title>
             <AlertDialog.Description>{t('profile.edit.leave.description')}</AlertDialog.Description>
@@ -224,7 +224,7 @@ export const Route = createFileRoute('/_authorized/student/$studentId/')({
         }),
       )
       .catch((error) => {
-        if (ResponseError.is(error) && error.status === 404) throw notFound({ data: error })
+        if (isNotFoundError(error)) throw notFound({ data: error })
         throw error
       })
     if (!student) throw notFound()

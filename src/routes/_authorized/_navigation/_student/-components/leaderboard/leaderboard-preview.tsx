@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
-import { Button, Loader, Typography } from '#/components/ui'
+import { Button, Loader, SectionHeader, Typography } from '#/components/ui'
 import { InlineError } from '#/routes/-components'
 
 import { OwnPlace, Podium } from './components'
@@ -15,20 +15,22 @@ export const LeaderboardPreview = () => {
 
   return (
     <section className={styles.preview} aria-labelledby="leaderboard-preview-title">
-      <div className={styles.heading}>
+      <SectionHeader.Root render={<div />} className={styles.heading}>
         <Typography id="leaderboard-preview-title" className={styles.title} variant="subtitle">
           {t('leaderboard.title')}
         </Typography>
-        <Button
-          className={styles.allButton}
-          variant="link"
-          nativeButton={false}
-          render={<Link to="/leaderboard" />}
-        >
-          {t('leaderboard.all')}
-          <span aria-hidden="true" className="i-ph:caret-right-bold" />
-        </Button>
-      </div>
+        <SectionHeader.Action>
+          <Button
+            className={styles.allButton}
+            variant="link"
+            nativeButton={false}
+            render={<Link to="/leaderboard" />}
+          >
+            {t('leaderboard.all')}
+            <span aria-hidden="true" className="i-ph:caret-right-bold" />
+          </Button>
+        </SectionHeader.Action>
+      </SectionHeader.Root>
       <p className={styles.description}>{t('leaderboard.description')}</p>
       {queries.leaderboard.isPending && (
         <Loader grow role="status" aria-label={t('leaderboard.loading')} />

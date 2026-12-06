@@ -46,7 +46,7 @@ export const AchievementFields = ({
   const requiredCoinsErrorId = errors.requiredCoins ? 'achievement-required-coins-error' : undefined
 
   return (
-    <Field.Group className={styles.fields}>
+    <Field.Group>
       <Field>
         <Field.Label htmlFor="achievement-name">
           {t('admin.achievements.form.name')} <span aria-hidden="true">*</span>
@@ -116,9 +116,7 @@ export const AchievementFields = ({
         <div className={styles.preview}>
           <AchievementArtwork requiredCoins={previewCoins} size="lg" />
           <div className={styles.previewBody}>
-            {previewCoins !== null && (
-              <span className={styles.previewTier}>{t(tier.labelKey)}</span>
-            )}
+            {previewCoins !== null && <span className={styles.previewTier}>{t(tier.label)}</span>}
             {previewCoins !== null && (
               <span>{t('achievements.required', { count: previewCoins })}</span>
             )}

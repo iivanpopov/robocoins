@@ -37,7 +37,7 @@ export const RewardFields = ({
   }
 
   return (
-    <Field.Group className={styles.fields}>
+    <Field.Group>
       <Field>
         <Field.Label htmlFor="reward-name">
           {t('admin.catalog.form.name')} <span aria-hidden="true">*</span>

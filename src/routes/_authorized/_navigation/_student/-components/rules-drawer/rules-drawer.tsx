@@ -47,7 +47,7 @@ export const RulesDrawer = ({ className }: RulesDrawerProps) => {
             {t('profile.rules.description')}
           </Drawer.Description>
         </Drawer.Header>
-        <div className={styles.body}>
+        <Drawer.Body className={styles.body}>
           {reasonsQuery.isPending && (
             <div className={styles.loading} role="status" aria-label={t('profile.rules.loading')}>
               <Loader />
@@ -76,10 +76,12 @@ export const RulesDrawer = ({ className }: RulesDrawerProps) => {
                 </ul>
               </section>
             ))}
+        </Drawer.Body>
+        <Drawer.Footer>
           <Drawer.Close render={<Button variant="contain" />} className={styles.close}>
             {t('profile.rules.close')}
           </Drawer.Close>
-        </div>
+        </Drawer.Footer>
       </Drawer.Content>
     </Drawer.Root>
   )

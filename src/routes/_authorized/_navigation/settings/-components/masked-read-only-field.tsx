@@ -23,6 +23,9 @@ const Control = (props: MaskedReadOnlyFieldControlProps) => {
 
   return (
     <InputGroup.Root>
+      <InputGroup.Addon align="inline-start">
+        <span aria-hidden="true" className="i-ph:lock-simple-bold" />
+      </InputGroup.Addon>
       <InputGroup.Input
         id={props.id}
         type={inputType}

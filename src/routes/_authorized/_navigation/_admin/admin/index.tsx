@@ -3,8 +3,9 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { CourseCategory } from '#/api/types'
 import { Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
 import { AdminGroupRow } from './-components'
 import { GROUP_FILTER_ALL } from './-constants'
@@ -16,6 +17,8 @@ const AdminGroupsPage = () => {
   const { state, functions } = useAdminGroupsPage()
 
   const t = useTranslate()
+
+  const errorMessage = isForbiddenError(state.error) ? t('admin.groups.error.forbidden') : undefined
 
   return (
     <Page.Root>
@@ -132,22 +135,13 @@ const AdminGroupsPage = () => {
 
       {state.isPending && <Loader grow />}
       {state.isError && (
-        <div className={styles.error}>
-          <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-            {t(state.errorMessage)}
-          </InlineError>
-          {state.errorMessage === 'error.session' && (
-            <Button
-              variant="link"
-              nativeButton={false}
-              render={<Link to="/login" />}
-              className={styles.login}
-            >
-              <span aria-hidden="true" className="i-ph:sign-in-bold" />
-              {t('action.enter.title')}
-            </Button>
-          )}
-        </div>
+        <RequestError
+          error={state.error}
+          fallback={t('groups.error.load')}
+          message={errorMessage}
+          onRetry={functions.handleRetry}
+          isRetrying={state.isFetching}
+        />
       )}
       {!state.isPending && !state.isError && !state.totalCount && (
         <div className={styles.empty}>

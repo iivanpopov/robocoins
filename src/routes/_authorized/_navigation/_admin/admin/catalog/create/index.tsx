@@ -3,10 +3,11 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { Button, IconButton, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
 import { RewardCategoryName, RewardFields } from '../-components'
+import { getRewardError } from '../-lib'
 import { focusResultHeading } from '../../-lib'
 import { useCreateRewardPage } from './-hooks'
 
@@ -16,6 +17,9 @@ const CreateRewardPage = () => {
   const { state, mutations, functions } = useCreateRewardPage()
 
   const t = useTranslate()
+
+  const error = getRewardError(mutations.create.error)
+  const errorMessage = error ? t(error) : undefined
 
   return (
     <Page.Root className={styles.page}>
@@ -43,9 +47,13 @@ const CreateRewardPage = () => {
             />
 
             {mutations.create.isError && (
-              <InlineError onRetry={functions.handleRetry} isRetrying={mutations.create.isPending}>
-                {t(state.errorMessage ?? 'admin.catalog.create.error')}
-              </InlineError>
+              <RequestError
+                error={mutations.create.error}
+                fallback={t('admin.catalog.create.error')}
+                message={errorMessage}
+                onRetry={functions.handleRetry}
+                isRetrying={mutations.create.isPending}
+              />
             )}
 
             <Button type="submit" className={styles.submit} disabled={mutations.create.isPending}>

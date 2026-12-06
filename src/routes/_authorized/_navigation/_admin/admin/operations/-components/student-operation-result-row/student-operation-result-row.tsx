@@ -79,10 +79,10 @@ export const StudentOperationResultRow = ({
           {result.isRetryable && (
             <span className={styles.note}>{t('admin.operations.result.retryable')}</span>
           )}
-          {result.errorKind === 'session' && (
-            <Link to="/login" className={styles.link}>
+          {result.isSessionError && (
+            <a href="/login" className={styles.link}>
               {t('navigation.login')}
-            </Link>
+            </a>
           )}
         </div>
       )}

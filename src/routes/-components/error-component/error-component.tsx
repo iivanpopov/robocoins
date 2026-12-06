@@ -1,9 +1,7 @@
 import { Link, type ErrorComponentProps } from '@tanstack/react-router'
 
-import { ResponseError } from '#/api/.kubb/client'
-import { ValidationError } from '#/api/.kubb/standardSchema'
 import { Button } from '#/components/ui/button'
-import { ConnectionError, getRequestId } from '#/routes/-lib/api'
+import { getHttpStatus, getRequestId, isConnectionError, isTimeoutError } from '#/routes/-lib'
 
 import { ErrorPage } from '../error-page'
 import {
@@ -13,15 +11,16 @@ import {
   type ErrorContent,
   SERVER_ERROR_CONTENT,
   STATUS_ERROR_CONTENT,
+  TIMEOUT_ERROR_CONTENT,
 } from './constants'
 
 const getErrorContent = (error: unknown): ErrorContent => {
-  if (error instanceof ConnectionError) return CONNECTION_ERROR_CONTENT
+  if (isConnectionError(error)) return CONNECTION_ERROR_CONTENT
+  if (isTimeoutError(error)) return TIMEOUT_ERROR_CONTENT
 
-  const status =
-    ResponseError.is(error) || error instanceof ValidationError ? error.status : undefined
+  const status = getHttpStatus(error)
 
-  if (!status) return DEFAULT_ERROR_CONTENT
+  if (status === null) return DEFAULT_ERROR_CONTENT
   const statusContent = STATUS_ERROR_CONTENT[status]
   if (statusContent) return statusContent
   if (status >= 500) return SERVER_ERROR_CONTENT
@@ -41,7 +40,7 @@ export const ErrorComponent = ({ error }: ErrorComponentProps) => {
       <ErrorPage.Title>{content.title}</ErrorPage.Title>
       <ErrorPage.Description>{content.description}</ErrorPage.Description>
       {content.action === 'login' && (
-        <Button nativeButton={false} render={<Link to="/login" />}>
+        <Button nativeButton={false} render={<a href="/login" />}>
           Увійти
         </Button>
       )}

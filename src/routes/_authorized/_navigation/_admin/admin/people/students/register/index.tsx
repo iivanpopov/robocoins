@@ -4,17 +4,16 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { Button, ChipGroup, Field, IconButton, Input, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { AvatarPicker, LearningCard, ThemedChip } from '#/routes/-components'
+import { AvatarPicker, LearningCard, RequestError, ThemedChip } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
-import { ApiErrorNotice } from '../../../-components'
 import { focusResultHeading } from '../../../-lib'
 import { useRegisterStudentPage } from './-hooks'
 
 import styles from './index.module.css'
 
 const RegisterStudentPage = () => {
-  const { state, mutations, functions, features } = useRegisterStudentPage()
+  const { state, queries, mutations, functions, features } = useRegisterStudentPage()
 
   const t = useTranslate()
 
@@ -118,12 +117,11 @@ const RegisterStudentPage = () => {
             <p className={styles.sectionDescription}>{t('students.register.groups.description')}</p>
             {state.isGroupsPending && <Loader grow />}
             {state.isGroupsError && (
-              <ApiErrorNotice
-                kind={state.groupsErrorKind}
+              <RequestError
+                error={queries.courses.error}
                 fallback={t('groups.error.load')}
                 onRetry={functions.handleRetryGroups}
                 isRetrying={state.isGroupsRetrying}
-                onLogin={functions.handleLogin}
               />
             )}
             {state.isGroupsEmpty && (
@@ -206,12 +204,11 @@ const RegisterStudentPage = () => {
           </section>
 
           {mutations.create.isError && (
-            <ApiErrorNotice
-              kind={state.errorKind}
+            <RequestError
+              error={mutations.create.error}
               fallback={t('students.register.error')}
               onRetry={functions.handleRetrySubmit}
               isRetrying={mutations.create.isPending}
-              onLogin={functions.handleLogin}
             />
           )}
 

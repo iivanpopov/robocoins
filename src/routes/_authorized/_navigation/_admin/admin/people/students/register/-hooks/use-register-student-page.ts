@@ -12,7 +12,7 @@ import { AVATARS, UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import { RegisterStudentFormSchema, type RegisterStudentFormValues } from '../-schemas'
 import { useCopyAccessCode } from '../../-hooks'
-import { combineCourseGroups, getApiErrorKind, invalidateStudentCaches } from '../../-lib'
+import { combineCourseGroups, invalidateStudentCaches } from '../../-lib'
 
 interface CreatedStudent {
   id: number
@@ -94,10 +94,6 @@ export const useRegisterStudentPage = () => {
     void navigate({ to: '/admin/people/students' })
   }
 
-  const handleLogin = () => {
-    window.location.assign('/login')
-  }
-
   const handleRetryGroups = () => {
     if (coursesQuery.isError && !coursesQuery.isFetching) void coursesQuery.refetch()
   }
@@ -124,7 +120,6 @@ export const useRegisterStudentPage = () => {
   const isGroupsPending = coursesQuery.isPending
   const isGroupsError = coursesQuery.isError
   const isGroupsRetrying = coursesQuery.isFetching
-  const groupsError = coursesQuery.error ?? null
 
   return {
     state: {
@@ -140,8 +135,6 @@ export const useRegisterStudentPage = () => {
       isGroupsError,
       isGroupsRetrying,
       isGroupsEmpty: !isGroupsPending && !isGroupsError && !groups.length,
-      groupsErrorKind: getApiErrorKind(groupsError),
-      errorKind: getApiErrorKind(createMutation.error),
     },
     queries: { courses: coursesQuery },
     mutations: { create: createMutation },
@@ -160,7 +153,6 @@ export const useRegisterStudentPage = () => {
         })
       },
       handleBack,
-      handleLogin,
       handleRetryGroups,
     },
     features: { form, clipboard },

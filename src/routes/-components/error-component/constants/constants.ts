@@ -10,7 +10,7 @@ export const CONNECTION_ERROR_CONTENT: ErrorContent = {
   description: 'Перевір, чи є інтернет, і спробуй ще раз.',
 }
 
-const TIMEOUT_ERROR_CONTENT: ErrorContent = {
+export const TIMEOUT_ERROR_CONTENT: ErrorContent = {
   action: 'retry',
   title: 'Відповідь затримується',
   description: 'Сторінка не встигла завантажитися. Спробуй ще раз.',

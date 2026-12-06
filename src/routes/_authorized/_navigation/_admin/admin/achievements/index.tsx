@@ -2,18 +2,22 @@ import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { Button, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
 import { AchievementRow } from './-components'
 import { useAdminAchievementsPage } from './-hooks'
+import { getAchievementError } from './-lib'
 
 import styles from './index.module.css'
 
 const AdminAchievementsPage = () => {
-  const { state, functions } = useAdminAchievementsPage()
+  const { state, queries, functions } = useAdminAchievementsPage()
 
   const t = useTranslate()
+
+  const error = getAchievementError(queries.achievements.error)
+  const errorMessage = error ? t(error) : undefined
 
   return (
     <Page.Root className={styles.page}>
@@ -32,9 +36,13 @@ const AdminAchievementsPage = () => {
       {state.isPending && <Loader grow />}
 
       {state.isError && (
-        <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t(state.errorMessage ?? 'admin.achievements.error.load')}
-        </InlineError>
+        <RequestError
+          error={queries.achievements.error}
+          fallback={t('admin.achievements.error.load')}
+          message={errorMessage}
+          onRetry={functions.handleRetry}
+          isRetrying={state.isFetching}
+        />
       )}
 
       {!state.isPending && !state.isError && !state.achievements.length && (

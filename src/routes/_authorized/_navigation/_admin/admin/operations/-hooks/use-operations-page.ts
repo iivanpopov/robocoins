@@ -15,7 +15,7 @@ import {
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
-import { getApiErrorKind, runWithTimeout } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
+import { runWithTimeout } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
 import { OperationBatchKind } from '../-constants'
 import type { OperationBatchSnapshot, PendingOperation, StudentOperationResult } from '../-lib'
@@ -225,10 +225,6 @@ export const useOperationsPage = () => {
     }
   }
 
-  const handleLogin = () => {
-    window.location.assign('/login')
-  }
-
   const runBatch = async (
     studentIds: number[],
     kind: PendingOperation['kind'],
@@ -270,7 +266,7 @@ export const useOperationsPage = () => {
             status: 'pending',
             balance: null,
             transactionAmount: null,
-            errorKind: null,
+            isSessionError: false,
             errorMessage: null,
             isRetryable: false,
             historyCheck: 'idle',
@@ -296,7 +292,7 @@ export const useOperationsPage = () => {
             response.transaction.operation === 'deposit'
               ? response.transaction.amount
               : -response.transaction.amount,
-          errorKind: null,
+          isSessionError: false,
           errorMessage: null,
           isRetryable: false,
           historyCheck: 'idle',
@@ -308,7 +304,7 @@ export const useOperationsPage = () => {
           status: outcome.isUnknown ? 'unknown' : 'failure',
           balance: null,
           transactionAmount: null,
-          errorKind: outcome.errorKind,
+          isSessionError: outcome.isSessionError,
           errorMessage: outcome.errorMessage,
           isRetryable: outcome.isRetryable,
           historyCheck: 'idle',
@@ -372,8 +368,6 @@ export const useOperationsPage = () => {
     !!unacknowledgedUnknownResults.length &&
     unacknowledgedUnknownResults.every((result) => result.historyCheck === 'checked')
   const pendingCount = results.filter((result) => result.status === 'pending').length
-  const studentsErrorKind = studentsQuery.error ? getApiErrorKind(studentsQuery.error) : null
-  const reasonsErrorKind = reasonsQuery.error ? getApiErrorKind(reasonsQuery.error) : null
 
   return {
     state: {
@@ -403,11 +397,9 @@ export const useOperationsPage = () => {
       isRefreshing,
       studentsIsPending: studentsQuery.isPending,
       studentsIsError: studentsQuery.isError,
-      studentsErrorKind,
       studentsIsFetching: studentsQuery.isFetching,
       reasonsIsPending: reasonsQuery.isPending,
       reasonsIsError: reasonsQuery.isError,
-      reasonsErrorKind,
       reasonsIsFetching: reasonsQuery.isFetching,
     },
     queries: { students: studentsQuery, reasons: reasonsQuery },
@@ -428,7 +420,6 @@ export const useOperationsPage = () => {
       handleCheckHistory,
       handleAcknowledgeUnknownResults,
       handleRefreshData,
-      handleLogin,
     },
   }
 }
@@ -440,7 +431,7 @@ const createPendingResult = (studentId: number, studentName: string): StudentOpe
     status: 'pending',
     balance: null,
     transactionAmount: null,
-    errorKind: null,
+    isSessionError: false,
     errorMessage: null,
     isRetryable: false,
     historyCheck: 'idle',

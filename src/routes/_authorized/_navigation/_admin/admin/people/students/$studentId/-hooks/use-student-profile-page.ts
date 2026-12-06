@@ -4,7 +4,7 @@ import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
-import { combineCourseGroups, getApiErrorKind } from '../../-lib'
+import { combineCourseGroups } from '../../-lib'
 
 export const useStudentProfilePage = () => {
   const navigate = useNavigate()
@@ -29,10 +29,6 @@ export const useStudentProfilePage = () => {
     if (coursesQuery.isError && !coursesQuery.isFetching) void coursesQuery.refetch()
   }
 
-  const handleLogin = () => {
-    window.location.assign('/login')
-  }
-
   const student = studentQuery.data ?? null
   const groups = combineCourseGroups(coursesQuery.data)
   const memberships = student
@@ -48,12 +44,12 @@ export const useStudentProfilePage = () => {
     state: {
       student,
       memberships,
-      errorKind: getApiErrorKind(error),
+      error,
       isPending: studentQuery.isPending || coursesQuery.isPending,
       isError: studentQuery.isError || coursesQuery.isError,
       isRetrying: studentQuery.isFetching || coursesQuery.isFetching,
     },
     queries: { student: studentQuery, courses: coursesQuery },
-    functions: { handleBack, handleRetry, handleLogin },
+    functions: { handleBack, handleRetry },
   }
 }

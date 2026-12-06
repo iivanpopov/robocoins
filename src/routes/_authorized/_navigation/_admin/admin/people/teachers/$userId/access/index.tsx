@@ -1,10 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
+import { useState } from 'react'
 
 import { Button, Drawer, IconButton, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
-import { TeacherRequestError, TeacherResultPanel, TeacherUnavailable } from '../../-components'
+import { TeacherResultPanel, TeacherUnavailable } from '../../-components'
 import { TeacherAccessAction } from '../../-constants'
 import { useTeacherAccessPage } from '../../-hooks'
 import { parseTeacherIdParams } from '../../-lib'
@@ -85,9 +88,19 @@ const TeacherAccessPage = () => {
   const pendingActionItem = ACCESS_ACTIONS.find(
     (actionItem) => actionItem.value === state.pendingAction,
   )
+  const [lastPendingActionItem, setLastPendingActionItem] = useState(pendingActionItem)
+
+  if (pendingActionItem && pendingActionItem !== lastPendingActionItem) {
+    setLastPendingActionItem(pendingActionItem)
+  }
+
+  const displayedPendingActionItem = pendingActionItem ?? lastPendingActionItem
   const completedActionItem = ACCESS_ACTIONS.find(
     (actionItem) => actionItem.value === state.completedAction,
   )
+  const errorMessage = isForbiddenError(state.error)
+    ? t('admin.teachers.error.forbidden')
+    : undefined
 
   return (
     <Page.Root>
@@ -109,9 +122,10 @@ const TeacherAccessPage = () => {
       </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.notFound && (
-        <TeacherRequestError
-          status={state.errorStatus}
-          message={t('admin.teachers.profile.error')}
+        <RequestError
+          error={state.error}
+          fallback={t('admin.teachers.profile.error')}
+          message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -185,23 +199,23 @@ const TeacherAccessPage = () => {
         showSwipeHandle
       >
         <Drawer.Content>
-          {!!pendingActionItem && (
-            <div className={styles.sheet}>
+          {!!displayedPendingActionItem && (
+            <>
               <Drawer.Header>
-                <Drawer.Title>{t(pendingActionItem.confirmTitle)}</Drawer.Title>
+                <Drawer.Title>{t(displayedPendingActionItem.confirmTitle)}</Drawer.Title>
                 <Drawer.Description>
-                  {t(pendingActionItem.confirmDescription, { name: state.name })}
+                  {t(displayedPendingActionItem.confirmDescription, { name: state.name })}
                 </Drawer.Description>
               </Drawer.Header>
-              <div className={styles.sheetActions}>
+              <Drawer.Footer>
                 <Button type="button" onClick={functions.handleConfirm}>
-                  {t(pendingActionItem.confirmLabel)}
+                  {t(displayedPendingActionItem.confirmLabel)}
                 </Button>
                 <Button type="button" variant="ghost" onClick={functions.handleCancel}>
                   {t('action.cancel')}
                 </Button>
-              </div>
-            </div>
+              </Drawer.Footer>
+            </>
           )}
         </Drawer.Content>
       </Drawer.Root>

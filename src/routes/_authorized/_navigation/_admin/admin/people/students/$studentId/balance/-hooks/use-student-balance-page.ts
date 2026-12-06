@@ -28,7 +28,6 @@ import {
 } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
 import { BalanceMutationKind } from '../-constants'
-import { getApiErrorKind } from '../../../-lib'
 
 export const useStudentBalancePage = (studentId: number) => {
   const navigate = useNavigate()
@@ -153,10 +152,6 @@ export const useStudentBalancePage = (studentId: number) => {
       to: '/admin/people/students/$studentId',
       params: { studentId },
     })
-  }
-
-  const handleLogin = () => {
-    window.location.assign('/login')
   }
 
   const handleRetrySummary = () => {
@@ -375,7 +370,7 @@ export const useStudentBalancePage = (studentId: number) => {
       summaryIsPending:
         balanceQuery.isPending || rewardProgressQuery.isPending || rankQuery.isPending,
       summaryIsError: balanceQuery.isError || rewardProgressQuery.isError || rankQuery.isError,
-      summaryErrorKind: summaryError ? getApiErrorKind(summaryError) : null,
+      summaryError,
       summaryIsRetrying:
         balanceQuery.isFetching || rewardProgressQuery.isFetching || rankQuery.isFetching,
       transactions,
@@ -391,14 +386,6 @@ export const useStudentBalancePage = (studentId: number) => {
       isVerifyingUnknown,
       isRefreshingRead,
       isCancelling,
-      historyErrorKind: historyQuery.error ? getApiErrorKind(historyQuery.error) : null,
-      reasonsErrorKind: reasonsQuery.error ? getApiErrorKind(reasonsQuery.error) : null,
-      changeErrorKind: changeBalanceMutation.error
-        ? getApiErrorKind(changeBalanceMutation.error)
-        : null,
-      cancelErrorKind: cancelTransactionMutation.error
-        ? getApiErrorKind(cancelTransactionMutation.error)
-        : null,
     },
     queries: {
       student: studentQuery,
@@ -414,7 +401,6 @@ export const useStudentBalancePage = (studentId: number) => {
     },
     functions: {
       handleBack,
-      handleLogin,
       handleRetrySummary,
       handleRetryReasons,
       handleRefreshReadData,

@@ -1,109 +1,115 @@
 .root {
   position: relative;
   width: 100%;
-  overflow: hidden;
-  touch-action: pan-y;
 }
 
 .confirmation {
   position: absolute;
   inset: 0;
   z-index: 1;
-  display: flex;
-  gap: var(--spacing-sm);
-  align-items: center;
-  justify-content: flex-start;
-  padding-left: var(--spacing-lg);
-  color: oklch(from var(--background) l c h / 60%);
-  background: var(--error);
-  border-radius: var(--rounded-md);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.confirmation[data-dragging] {
-  transition: none;
-}
-
-.root[data-ready] .confirmation {
-  color: var(--background);
-}
-
-.confirmIndicator {
-  display: flex;
-  font-size: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: var(--background);
+  border: var(--border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow);
 }
 
 .action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 2.75rem;
-  padding: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--background);
   text-align: center;
   cursor: pointer;
-  background: transparent;
   border: 0;
-}
+  transition: background-color 0.15s ease;
 
-.root[data-confirming] .confirmation {
-  justify-content: center;
-  padding-inline: var(--spacing-xs);
-  color: var(--background);
-}
+  &:first-child {
+    border-right: var(--border);
+  }
 
-.root[data-confirming] .confirmIndicator {
-  display: none;
-}
+  &:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: -2px;
+  }
 
-.action:disabled {
-  cursor: default;
-  opacity: 0.6;
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  &[data-variant='dismiss'] {
+    color: var(--foreground);
+    background: var(--background);
+
+    &:hover:not(:disabled) {
+      background: var(--muted);
+    }
+  }
+
+  &[data-variant='confirm'] {
+    color: var(--background);
+    background: var(--error);
+
+    &:hover:not(:disabled) {
+      background: var(--error-hover);
+    }
+  }
 }
 
 .item {
   position: relative;
   display: flex;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
   align-items: center;
   width: 100%;
-  padding: var(--spacing-sm);
-  overflow: hidden;
+  padding: var(--spacing-md) var(--spacing-lg);
   font-family: inherit;
   text-align: left;
-  cursor: grab;
-  user-select: none;
-  background: var(--muted);
-  border: 1.5px solid transparent;
-  border-radius: var(--rounded-md);
-}
-
-.item[data-dragging] {
-  cursor: grabbing;
+  background: var(--background);
+  border: var(--border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow);
 }
 
 .trigger {
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding-inline: var(--spacing-sm);
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
   margin-left: auto;
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 700;
   color: var(--error-text);
   cursor: pointer;
-  background: var(--background);
-  border: 0;
-  border-radius: var(--rounded-sm);
+  background: transparent;
+  border: none;
+  border-radius: var(--control-radius);
+  transition: background-color 0.15s ease;
+
+  &:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+  }
 
   &:disabled {
     cursor: default;
     opacity: 0.6;
   }
+
+  &:hover:not(:disabled) {
+    background: var(--error-surface);
+  }
+}
+
+.triggerIcon {
+  font-size: 1.125rem;
 }
 
 .root[data-exiting] {
@@ -128,21 +134,18 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  font-size: 0.8125rem;
+  min-width: 1.75rem;
+  font-size: 0.9375rem;
   font-weight: 800;
-  border-radius: var(--rounded-full);
+  font-variant-numeric: tabular-nums;
 }
 
 .amount[data-tone='positive'] {
   color: var(--foreground);
-  background: oklch(from var(--brand) l c h / 14%);
 }
 
 .amount[data-tone='negative'] {
   color: var(--error-text);
-  background: oklch(from var(--error) l c h / 14%);
 }
 
 .details {
@@ -154,19 +157,24 @@
 }
 
 .reason {
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
   color: var(--foreground);
 }
 
 .time {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
+  font-weight: 500;
   color: var(--muted-foreground);
 }
 
 .lockIndicator {
+  display: grid;
   flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
   margin-left: auto;
-  font-size: 1rem;
+  font-size: 1.125rem;
   color: var(--muted-foreground);
 }

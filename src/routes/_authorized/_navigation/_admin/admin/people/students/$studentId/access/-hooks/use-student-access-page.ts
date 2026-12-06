@@ -9,7 +9,6 @@ import {
   useShowStudentCredentialsStudentStudentIdCredentialsGet,
 } from '#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet'
 
-import { getRequestErrorStatus } from '../../-lib'
 import { useCopyAccessCode } from '../../../-hooks'
 
 export const useStudentAccessPage = () => {
@@ -133,12 +132,9 @@ export const useStudentAccessPage = () => {
       isPending: studentQuery.isPending,
       isError: studentQuery.isError,
       isFetching: studentQuery.isFetching,
-      errorStatus: getRequestErrorStatus(studentQuery.error),
       isCredentialsPending: credentialsQuery.isPending,
       isCredentialsError: credentialsQuery.isError,
       isCredentialsFetching: credentialsQuery.isFetching,
-      credentialsErrorStatus: getRequestErrorStatus(credentialsQuery.error),
-      resetErrorStatus: getRequestErrorStatus(resetMutation.error),
     },
     queries: { student: studentQuery, credentials: credentialsQuery },
     mutations: { reset: resetMutation },

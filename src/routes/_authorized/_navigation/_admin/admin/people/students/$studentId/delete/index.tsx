@@ -2,10 +2,12 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
+import { isNotFoundError } from '#/routes/-lib'
 
-import { StudentRequestError, StudentResultPanel } from '../-components'
+import { StudentResultPanel } from '../-components'
 import { parseStudentIdParams } from '../-lib'
 import { useStudentDeletePage } from './-hooks'
 
@@ -27,9 +29,11 @@ export const Route = createFileRoute(
 })
 
 const StudentDeletePage = () => {
-  const { state, functions, features } = useStudentDeletePage()
+  const { state, queries, functions, features } = useStudentDeletePage()
 
   const t = useTranslate()
+
+  const errorMessage = isNotFoundError(queries.student.error) ? t('students.not-found') : undefined
 
   return (
     <Page.Root>
@@ -53,9 +57,10 @@ const StudentDeletePage = () => {
       </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.student && (
-        <StudentRequestError
-          status={state.errorStatus}
-          message={t('students.profile.error')}
+        <RequestError
+          error={queries.student.error}
+          fallback={t('students.profile.error')}
+          message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -157,7 +162,7 @@ const StudentDeletePage = () => {
 
       {!!state.student && (
         <AlertDialog.Root open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
-          <AlertDialog.Content size="sm">
+          <AlertDialog.Content>
             <AlertDialog.Header>
               <AlertDialog.Title>{t('students.delete.dialog-title')}</AlertDialog.Title>
               <AlertDialog.Description>

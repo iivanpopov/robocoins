@@ -3,10 +3,11 @@ import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
+import { getHttpStatus, isNotFoundError } from '#/routes/-lib'
 
-import { StudentRequestError } from '../-components'
 import { parseStudentIdParams } from '../-lib'
 import { useStudentAccessPage } from './-hooks'
 
@@ -28,9 +29,21 @@ export const Route = createFileRoute(
 })
 
 const StudentAccessPage = () => {
-  const { state, mutations, functions, features } = useStudentAccessPage()
+  const { state, queries, mutations, functions, features } = useStudentAccessPage()
 
   const t = useTranslate()
+
+  const studentErrorMessage = isNotFoundError(queries.student.error)
+    ? t('students.not-found')
+    : undefined
+  const credentialsErrorStatus = getHttpStatus(queries.credentials.error)
+  let credentialsErrorMessage: string | undefined
+  if (credentialsErrorStatus === 403) credentialsErrorMessage = t('students.access.code.forbidden')
+  if (credentialsErrorStatus === 404) credentialsErrorMessage = t('students.not-found')
+  const resetErrorStatus = getHttpStatus(mutations.reset.error)
+  let resetErrorMessage: string | undefined
+  if (resetErrorStatus === 403) resetErrorMessage = t('students.access.code.reset-forbidden')
+  if (resetErrorStatus === 404) resetErrorMessage = t('students.not-found')
 
   return (
     <Page.Root>
@@ -54,9 +67,10 @@ const StudentAccessPage = () => {
       </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.student && (
-        <StudentRequestError
-          status={state.errorStatus}
-          message={t('students.profile.error')}
+        <RequestError
+          error={queries.student.error}
+          fallback={t('students.profile.error')}
+          message={studentErrorMessage}
           onRetry={functions.handleRetryStudent}
           isRetrying={state.isFetching}
         />
@@ -83,10 +97,10 @@ const StudentAccessPage = () => {
 
             {state.isCredentialsPending && <Loader grow />}
             {!state.isCredentialsPending && state.isCredentialsError && (
-              <StudentRequestError
-                status={state.credentialsErrorStatus}
-                message={t('students.access.code.error')}
-                forbiddenMessage={t('students.access.code.forbidden')}
+              <RequestError
+                error={queries.credentials.error}
+                fallback={t('students.access.code.error')}
+                message={credentialsErrorMessage}
                 onRetry={functions.handleRetryCredentials}
                 isRetrying={state.isCredentialsFetching}
               />
@@ -137,10 +151,10 @@ const StudentAccessPage = () => {
             )}
 
             {mutations.reset.isError && (
-              <StudentRequestError
-                status={state.resetErrorStatus}
-                message={t('students.access.code.reset-error')}
-                forbiddenMessage={t('students.access.code.reset-forbidden')}
+              <RequestError
+                error={mutations.reset.error}
+                fallback={t('students.access.code.reset-error')}
+                message={resetErrorMessage}
                 onRetry={functions.handleRetryReset}
                 isRetrying={mutations.reset.isPending}
               />
@@ -151,7 +165,7 @@ const StudentAccessPage = () => {
             open={state.isResetDialogOpen}
             onOpenChange={functions.handleResetDialogOpenChange}
           >
-            <AlertDialog.Content size="sm">
+            <AlertDialog.Content>
               <AlertDialog.Header>
                 <AlertDialog.Title>{t('access.code.reset-confirm-title')}</AlertDialog.Title>
                 <AlertDialog.Description>

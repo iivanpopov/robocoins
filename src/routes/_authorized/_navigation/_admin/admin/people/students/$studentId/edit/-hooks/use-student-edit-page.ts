@@ -12,7 +12,7 @@ import {
 import { useField } from '#/hooks/use-field'
 import { AVATARS, type Avatar } from '#/routes/-constants'
 
-import { getRequestErrorStatus, invalidateStudentProfileCaches } from '../../-lib'
+import { invalidateStudentProfileCaches } from '../../-lib'
 import { EditStudentAvatarStateSchema, EditStudentNicknameStateSchema } from '../../-schemas'
 
 export const useStudentEditPage = () => {
@@ -167,9 +167,6 @@ export const useStudentEditPage = () => {
       isPending: studentQuery.isPending,
       isError: studentQuery.isError,
       isFetching: studentQuery.isFetching,
-      errorStatus: getRequestErrorStatus(studentQuery.error),
-      nicknameErrorStatus: getRequestErrorStatus(nicknameMutation.error),
-      avatarErrorStatus: getRequestErrorStatus(avatarMutation.error),
     },
     queries: { student: studentQuery },
     mutations: { nickname: nicknameMutation, avatar: avatarMutation },

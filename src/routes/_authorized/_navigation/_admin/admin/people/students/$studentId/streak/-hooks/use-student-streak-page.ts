@@ -16,11 +16,11 @@ import { useStartStudentStreakStudentStudentIdStreakStartPost } from '#/api/hook
 import { useUpdateStudentStreakStudentStudentIdStreakPatch } from '#/api/hooks/useUpdateStudentStreakStudentStudentIdStreakPatch'
 import type { StreakResponse } from '#/api/types'
 import { useField } from '#/hooks/use-field'
+import { isNotFoundError } from '#/routes/-lib'
 
 import type { StreakActionResult } from '../-lib'
-import { getStreakError, isMissingStreakResponse, parseStreakDays } from '../-lib'
+import { parseStreakDays } from '../-lib'
 import { StreakDaysFormSchema } from '../-schemas'
-import { getApiErrorKind } from '../../../-lib'
 
 export const useStudentStreakPage = () => {
   const params = useParams({
@@ -43,7 +43,7 @@ export const useStudentStreakPage = () => {
     { path: { student_id: params.studentId } },
     {
       query: {
-        throwOnError: (error) => !isMissingStreakResponse(error),
+        throwOnError: (error) => !isNotFoundError(error),
         retry: false,
       },
     },
@@ -104,7 +104,7 @@ export const useStudentStreakPage = () => {
 
   useEffect(() => {
     const streak = currentQuery.data
-    if (!streak || isMissingStreakResponse(currentQuery.error)) {
+    if (!streak || isNotFoundError(currentQuery.error)) {
       syncedStreakIdReference.current = null
       daysField.reset('')
       return
@@ -159,17 +159,13 @@ export const useStudentStreakPage = () => {
     void daysField.handleSubmit()
   }
 
-  const handleLogin = () => {
-    window.location.assign('/login')
-  }
-
   const isFormSubmitting = updateMutation.isPending
   const isCurrentMissing =
-    isMissingStreakResponse(currentQuery.error) || (currentQuery.isSuccess && !currentQuery.data)
+    isNotFoundError(currentQuery.error) || (currentQuery.isSuccess && !currentQuery.data)
   const currentStreak = isCurrentMissing ? null : (currentQuery.data ?? null)
   const isActive = !!currentStreak && !currentStreak.end_date
   const isBusy = startMutation.isPending || endMutation.isPending || updateMutation.isPending
-  const actionError = startMutation.error ?? endMutation.error ?? updateMutation.error
+  const actionError = startMutation.error ?? endMutation.error ?? updateMutation.error ?? null
 
   return {
     state: {
@@ -183,8 +179,7 @@ export const useStudentStreakPage = () => {
       isPending: currentQuery.isPending || longestQuery.isPending,
       isBusy,
       isFormSubmitting,
-      actionErrorKind: getApiErrorKind(actionError),
-      actionErrorKey: actionError ? getStreakError(actionError, 'admin.streak.error.action') : null,
+      actionError,
     },
     queries: {
       current: currentQuery,
@@ -201,7 +196,6 @@ export const useStudentStreakPage = () => {
       handleOpenEnd,
       handleConfirmEnd,
       handleUpdateSubmit,
-      handleLogin,
     },
     features: { daysField },
   }

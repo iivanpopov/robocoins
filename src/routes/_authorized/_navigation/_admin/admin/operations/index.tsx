@@ -6,9 +6,9 @@ import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } 
 import { BalanceChangeType } from '#/api/types'
 import { AlertDialog, Button, ChipGroup, IconButton, InputGroup, Loader } from '#/components/ui'
 import { VisuallyHidden } from '#/components/ui/visually-hidden'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
-import { ApiErrorNotice } from '../-components'
 import {
   BulkStudentRow,
   OperationSummary,
@@ -21,7 +21,7 @@ import { useOperationsPage } from './-hooks'
 import styles from './index.module.css'
 
 const OperationsPage = () => {
-  const { state, functions } = useOperationsPage()
+  const { state, queries, functions } = useOperationsPage()
 
   const t = useTranslate()
 
@@ -58,13 +58,12 @@ const OperationsPage = () => {
         </header>
 
         {state.studentsIsPending && <Loader grow label={t('status.loading')} />}
-        {state.studentsIsError && !!state.studentsErrorKind && (
-          <ApiErrorNotice
-            kind={state.studentsErrorKind}
+        {state.studentsIsError && (
+          <RequestError
+            error={queries.students.error}
             fallback={t('students.error.load')}
             onRetry={functions.handleRetryStudents}
             isRetrying={state.studentsIsFetching}
-            onLogin={functions.handleLogin}
           />
         )}
 
@@ -152,13 +151,12 @@ const OperationsPage = () => {
         </ChipGroup.Root>
 
         {state.reasonsIsPending && <Loader grow label={t('status.loading')} />}
-        {state.reasonsIsError && !!state.reasonsErrorKind && (
-          <ApiErrorNotice
-            kind={state.reasonsErrorKind}
+        {state.reasonsIsError && (
+          <RequestError
+            error={queries.reasons.error}
             fallback={t('reasons.error.load')}
             onRetry={functions.handleRetryReasons}
             isRetrying={state.reasonsIsFetching}
-            onLogin={functions.handleLogin}
           />
         )}
 
@@ -259,7 +257,7 @@ const OperationsPage = () => {
         open={!!state.pendingOperation}
         onOpenChange={functions.handleConfirmOpenChange}
       >
-        <AlertDialog.Content size="sm">
+        <AlertDialog.Content>
           <AlertDialog.Header>
             <AlertDialog.Title>{t('admin.operations.confirm.title')}</AlertDialog.Title>
             {state.pendingOperation?.kind !== OperationBatchKind.Retry && (

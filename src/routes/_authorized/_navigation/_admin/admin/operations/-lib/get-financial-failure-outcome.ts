@@ -1,5 +1,5 @@
+import { isSessionError } from '#/routes/-lib'
 import {
-  getApiErrorKind,
   isRetryableFinancialError,
   isUnknownResultError,
 } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
@@ -12,7 +12,7 @@ export const getFinancialFailureOutcome = (error: unknown) => {
   return {
     isUnknown,
     isRetryable: isRetryableFinancialError(error),
-    errorKind: getApiErrorKind(error),
+    isSessionError: isSessionError(error),
     errorMessage: getOperationError(error, 'admin.operations.result.error'),
   }
 }

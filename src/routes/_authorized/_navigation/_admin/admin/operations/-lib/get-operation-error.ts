@@ -1,11 +1,11 @@
-import { ResponseError } from '#/api/.kubb/client'
+import { getHttpStatus } from '#/routes/-lib'
 
 export const getOperationError = (error: unknown, fallback: string) => {
-  if (!ResponseError.is(error)) return fallback
-  if (error.status === 401) return 'error.session'
-  if (error.status === 403) return 'admin.operations.result.error.forbidden'
-  if (error.status === 404) return 'students.not-found'
-  if (error.status === 409) return 'admin.operations.result.error.conflict'
-  if (error.status === 422) return 'admin.operations.result.error.validation'
+  const status = getHttpStatus(error)
+  if (status === 401) return 'error.session'
+  if (status === 403) return 'admin.operations.result.error.forbidden'
+  if (status === 404) return 'students.not-found'
+  if (status === 409) return 'admin.operations.result.error.conflict'
+  if (status === 422) return 'admin.operations.result.error.validation'
   return fallback
 }

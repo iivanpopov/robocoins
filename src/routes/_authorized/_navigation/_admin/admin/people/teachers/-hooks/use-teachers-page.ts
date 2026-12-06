@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
 
 import type { TeacherRowData } from '../-components'
-import { getRequestErrorStatus } from '../-lib'
 
 export const useTeachersPage = () => {
   const navigate = useNavigate()
@@ -46,7 +45,6 @@ export const useTeachersPage = () => {
       teachers: filteredTeachers,
       searchQuery,
       hasSearch: !!normalizedQuery,
-      errorStatus: getRequestErrorStatus(usersQuery.error),
       isPending,
       isError,
       isRetrying: usersQuery.isFetching,

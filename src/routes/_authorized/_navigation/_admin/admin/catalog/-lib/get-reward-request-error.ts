@@ -1,16 +1,9 @@
-import { ResponseError } from '#/api/.kubb/client'
+import { getHttpStatus } from '#/routes/-lib'
 
-import type { CatalogErrorKey } from '../-lib'
-
-export const getRewardRequestError = (
-  error: unknown,
-  fallbackKey: CatalogErrorKey = 'admin.catalog.error.request',
-): CatalogErrorKey => {
-  if (!ResponseError.is(error)) return fallbackKey
-  if (error.status === 401) return 'error.session'
-  if (error.status === 403) return 'admin.catalog.error.forbidden'
-  if (error.status === 404) return 'admin.catalog.error.not-found'
-  if (error.status === 422) return 'admin.catalog.error.validation'
-
-  return fallbackKey
+export const getRewardError = (error: unknown) => {
+  const status = getHttpStatus(error)
+  if (status === 403) return 'admin.catalog.error.forbidden' as const
+  if (status === 404) return 'admin.catalog.error.not-found' as const
+  if (status === 422) return 'admin.catalog.error.validation' as const
+  return null
 }

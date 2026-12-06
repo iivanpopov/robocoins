@@ -1,8 +1,13 @@
 .group {
+  --bleed: var(--chip-group-bleed, var(--page-padding-inline, 0px));
+
   display: flex;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-sm);
+  padding-inline: var(--bleed);
   padding-bottom: 0.25rem;
+  margin-inline: calc(var(--bleed) * -1);
   overflow-x: auto;
+  scroll-padding-inline: var(--bleed);
   scrollbar-width: none;
 }
 
@@ -12,8 +17,11 @@
 
 .wrap {
   flex-wrap: wrap;
+  padding-inline: 0;
   padding-bottom: 0;
+  margin-inline: 0;
   overflow-x: visible;
+  scroll-padding-inline: 0;
 }
 
 .item {

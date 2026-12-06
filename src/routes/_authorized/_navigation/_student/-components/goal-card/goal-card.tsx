@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import type { ReactNode } from 'react'
 
 import type { RewardResponse } from '#/api/types'
-import { Button } from '#/components/ui'
+import { Button, Progress } from '#/components/ui'
 import { cn } from '#/lib/cn'
 
 import styles from './goal-card.module.css'
@@ -41,6 +41,7 @@ const Content = (props: GoalCardProps) => {
   }
 
   const progress = Math.min(100, Math.max(0, props.progressPercent))
+  const progressTone = props.isCompleted ? 'success' : 'brand'
 
   return (
     <div className={styles.content}>
@@ -57,21 +58,13 @@ const Content = (props: GoalCardProps) => {
         </strong>
         <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.coin)} />
       </p>
-      <div
+      <Progress
         className={styles.track}
-        role="progressbar"
+        max={100}
+        value={Math.round(progress)}
+        tone={progressTone}
         aria-label={props.goal.name}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(progress)}
-      >
-        <span
-          className={styles.fill}
-          data-active={progress > 0 || undefined}
-          data-completed={props.isCompleted || undefined}
-          style={{ width: `${progress}%` }}
-        />
-      </div>
+      />
       {!props.isCompleted && (
         <p className={styles.remaining}>
           {t('profile.goal.remaining', { count: props.remainingBalance })}

@@ -5,7 +5,6 @@ import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStuden
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { useForm } from '#/hooks'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { getApiErrorKind } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
 
 import { getInvalidTariffReasonKeys } from '../-lib'
 import { CorrectionStateSchema, TariffStateSchema } from '../-schemas'
@@ -86,10 +85,6 @@ export const useLocalSettingsPage = () => {
     void reasonsQuery.refetch()
   }
 
-  const handleLogin = () => {
-    window.location.assign('/login')
-  }
-
   const students = (studentsQuery.data ?? []).toSorted((first, second) =>
     first.name.localeCompare(second.name, UKRAINIAN_LOCALE),
   )
@@ -101,8 +96,6 @@ export const useLocalSettingsPage = () => {
   const reasons = reasonsQuery.data?.reasons ?? []
   const configuredTariffCount = Object.values(tariffValues).filter((tariff) => !!tariff).length
   const invalidTariffReasonKeys = getInvalidTariffReasonKeys(tariffValues)
-  const studentsErrorKind = studentsQuery.error ? getApiErrorKind(studentsQuery.error) : null
-  const reasonsErrorKind = reasonsQuery.error ? getApiErrorKind(reasonsQuery.error) : null
 
   return {
     state: {
@@ -116,11 +109,9 @@ export const useLocalSettingsPage = () => {
       invalidTariffReasonKeys,
       studentsIsPending: studentsQuery.isPending,
       studentsIsError: studentsQuery.isError,
-      studentsErrorKind,
       studentsIsFetching: studentsQuery.isFetching,
       reasonsIsPending: reasonsQuery.isPending,
       reasonsIsError: reasonsQuery.isError,
-      reasonsErrorKind,
       reasonsIsFetching: reasonsQuery.isFetching,
     },
     queries: { students: studentsQuery, reasons: reasonsQuery },
@@ -131,7 +122,6 @@ export const useLocalSettingsPage = () => {
       handleTariffReset,
       handleRetryStudents,
       handleRetryReasons,
-      handleLogin,
     },
     features: { correctionForm, tariffForm },
   }

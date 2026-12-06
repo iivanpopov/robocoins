@@ -2,10 +2,12 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { isForbiddenError } from '#/routes/-lib'
 
-import { GroupEmptyState, GroupForm, GroupRequestError, GroupResultPanel } from '../../-components'
-import { getGroupError, parseGroupIdParams } from '../../-lib'
+import { GroupEmptyState, GroupForm, GroupResultPanel } from '../../-components'
+import { parseGroupIdParams } from '../../-lib'
 import { GroupDeleteDialog } from './-components'
 import { useGroupDeletePage } from './-hooks'
 
@@ -17,6 +19,7 @@ const GroupDeletePage = () => {
   const t = useTranslate()
 
   const confirmationErrorId = features.confirmationField.error ? 'group-delete-error' : undefined
+  const errorMessage = isForbiddenError(state.error) ? t('admin.groups.error.forbidden') : undefined
 
   return (
     <Page.Root>
@@ -38,8 +41,10 @@ const GroupDeletePage = () => {
       </Page.Header>
       {state.isPending && <Loader grow />}
       {!!state.error && (
-        <GroupRequestError
-          message={getGroupError(state.error, 'admin.groups.detail.error')}
+        <RequestError
+          error={state.error}
+          fallback={t('admin.groups.detail.error')}
+          message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />

@@ -4,10 +4,10 @@ import { useState } from 'react'
 
 import { useDisclosure } from '#/hooks/use-disclosure'
 import { useField } from '#/hooks/use-field'
+import { isNotFoundError } from '#/routes/-lib'
 
 import { DeleteGroupConfirmationSchema } from '../-schemas'
 import { useGroupRecord } from '../../-hooks'
-import { getGroupErrorStatus } from '../../../-lib'
 
 export const useGroupDeletePage = () => {
   const params = useParams({
@@ -26,7 +26,7 @@ export const useGroupDeletePage = () => {
     onSubmit: dialog.open,
   })
 
-  const isNotFound = getGroupErrorStatus(groupData.groupQuery.error) === 404
+  const isNotFound = isNotFoundError(groupData.groupQuery.error)
 
   const error = !isNotFound && groupData.groupQuery.isError ? groupData.groupQuery.error : null
 

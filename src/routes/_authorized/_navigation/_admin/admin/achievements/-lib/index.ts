@@ -6,29 +6,18 @@ export interface AchievementDraft {
 
 export type AchievementDraftField = 'name' | 'description' | 'requiredCoins'
 
-export type AchievementDraftErrorKey =
+export type AchievementDraftError =
   | 'admin.achievements.validation.name'
   | 'admin.achievements.validation.description'
   | 'admin.achievements.validation.required'
 
-export type AchievementDraftErrors = Partial<
-  Record<AchievementDraftField, AchievementDraftErrorKey>
->
+export type AchievementDraftErrors = Partial<Record<AchievementDraftField, AchievementDraftError>>
 
-export type AchievementErrorKey =
-  | 'admin.achievements.error.load'
-  | 'admin.achievements.error.request'
-  | 'admin.achievements.error.forbidden'
-  | 'admin.achievements.error.not-found'
-  | 'admin.achievements.error.validation'
-  | 'admin.achievements.create.error'
-  | 'admin.achievements.delete.error'
-  | 'error.session'
 export {
   createEmptyAchievementDraft,
   getAchievementDraftCoins,
   getAchievementDraftErrors,
   toCreateAchievementRequest,
 } from './achievement-draft'
-export { getAchievementRequestError } from './get-achievement-request-error'
+export { getAchievementError } from './get-achievement-request-error'
 export { parseAchievementIdParams } from './parse-achievement-id-params'

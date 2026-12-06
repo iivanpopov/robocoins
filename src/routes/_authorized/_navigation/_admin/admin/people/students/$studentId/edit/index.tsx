@@ -2,11 +2,11 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { AvatarPicker } from '#/routes/-components'
+import { AvatarPicker, RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
+import { isNotFoundError } from '#/routes/-lib'
 
-import { StudentRequestError } from '../-components'
 import { parseStudentIdParams } from '../-lib'
 import { useStudentEditPage } from './-hooks'
 
@@ -28,9 +28,19 @@ export const Route = createFileRoute(
 })
 
 const StudentEditPage = () => {
-  const { state, mutations, functions, features } = useStudentEditPage()
+  const { state, queries, mutations, functions, features } = useStudentEditPage()
 
   const t = useTranslate()
+
+  const studentErrorMessage = isNotFoundError(queries.student.error)
+    ? t('students.not-found')
+    : undefined
+  const nicknameErrorMessage = isNotFoundError(mutations.nickname.error)
+    ? t('students.not-found')
+    : undefined
+  const avatarErrorMessage = isNotFoundError(mutations.avatar.error)
+    ? t('students.not-found')
+    : undefined
 
   const nicknameDescription =
     [
@@ -59,9 +69,10 @@ const StudentEditPage = () => {
       </Page.Header>
       {state.isPending && <Loader grow />}
       {!state.isPending && state.isError && !state.student && (
-        <StudentRequestError
-          status={state.errorStatus}
-          message={t('students.profile.error')}
+        <RequestError
+          error={queries.student.error}
+          fallback={t('students.profile.error')}
+          message={studentErrorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -117,9 +128,10 @@ const StudentEditPage = () => {
               </Field>
 
               {mutations.nickname.isError && (
-                <StudentRequestError
-                  status={state.nicknameErrorStatus}
-                  message={t('students.edit.nickname.save-error')}
+                <RequestError
+                  error={mutations.nickname.error}
+                  fallback={t('students.edit.nickname.save-error')}
+                  message={nicknameErrorMessage}
                   onRetry={functions.handleRetryNickname}
                   isRetrying={mutations.nickname.isPending}
                 />
@@ -155,9 +167,10 @@ const StudentEditPage = () => {
               />
 
               {mutations.avatar.isError && (
-                <StudentRequestError
-                  status={state.avatarErrorStatus}
-                  message={t('students.edit.avatar.save-error')}
+                <RequestError
+                  error={mutations.avatar.error}
+                  fallback={t('students.edit.avatar.save-error')}
+                  message={avatarErrorMessage}
                   onRetry={functions.handleRetryAvatar}
                   isRetrying={mutations.avatar.isPending}
                 />

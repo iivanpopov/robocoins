@@ -37,7 +37,7 @@
 .nicknameRow,
 .passwordRow {
   display: flex;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
   align-items: center;
 }
 
@@ -51,8 +51,31 @@
   flex-shrink: 0;
 }
 
-.avatarField {
+.personalization {
   display: flex;
+  flex-direction: column;
   gap: var(--spacing-md);
-  align-items: center;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.tab {
+  width: 100%;
+}
+
+.hintPopover {
+  min-width: 0;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 2px solid var(--foreground);
+  border-radius: var(--rounded-sm);
+}
+
+.hintDescription {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
 }

@@ -2,16 +2,17 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, IconButton, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
-import { CourseEmptyState, CourseGroupRow, CourseRequestError } from '../-components'
+import { CourseEmptyState, CourseGroupRow } from '../-components'
 import { parseCourseIdParams } from '../-lib'
 import { useCourseDetailsPage } from './-hooks'
 
 import styles from './index.module.css'
 
 const CourseDetailsPage = () => {
-  const { state, functions } = useCourseDetailsPage()
+  const { state, queries, functions } = useCourseDetailsPage()
 
   const t = useTranslate()
 
@@ -38,9 +39,10 @@ const CourseDetailsPage = () => {
         </Page.Heading>
       </Page.Header>
       {state.isCoursesPending && <Loader grow />}
-      {state.isCoursesError && !!state.coursesErrorKey && (
-        <CourseRequestError
-          message={state.coursesErrorKey}
+      {state.isCoursesError && (
+        <RequestError
+          error={queries.courses.error}
+          fallback={t('courses.error.load')}
           onRetry={functions.handleRetryCourses}
           isRetrying={state.isCoursesFetching}
         />
@@ -62,9 +64,10 @@ const CourseDetailsPage = () => {
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>{t('groups.title')}</h2>
             {state.isGroupsPending && <Loader />}
-            {state.isGroupsError && !!state.groupsErrorKey && (
-              <CourseRequestError
-                message={state.groupsErrorKey}
+            {state.isGroupsError && (
+              <RequestError
+                error={queries.groups.error}
+                fallback={t('admin.courses.error.groups')}
                 onRetry={functions.handleRetryGroups}
                 isRetrying={state.isGroupsFetching}
               />

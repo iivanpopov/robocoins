@@ -90,6 +90,12 @@ const Header = ({ className, ...props }: DrawerHeaderProps) => {
   return <div {...props} className={cn(styles.header, className)} />
 }
 
+export interface DrawerBodyProps extends ComponentProps<'div'> {}
+
+const Body = ({ className, ...props }: DrawerBodyProps) => {
+  return <div {...props} className={cn(styles.body, className)} />
+}
+
 export interface DrawerFooterProps extends ComponentProps<'div'> {}
 
 const Footer = ({ className, ...props }: DrawerFooterProps) => {
@@ -117,6 +123,7 @@ export const Drawer = {
   SwipeHandle,
   Content,
   Header,
+  Body,
   Footer,
   Title,
   Description,

@@ -41,6 +41,8 @@ import {
   type ProfileSaveOutcome,
 } from '../-lib'
 
+const AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS = 400
+
 const INITIAL_FIELD_SAVE_STATES: Record<ProfileField, ProfileFieldSaveState> = {
   nickname: 'idle',
   avatar: 'idle',
@@ -81,6 +83,8 @@ export const useStudentProfilePage = () => {
 
   const dirtyReference = useRef(false)
   const saveLockReference = useRef(false)
+  const avatarTimeoutReference = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const ringTimeoutReference = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   const blocker = useBlocker({
     shouldBlockFn: () => dirtyReference.current,
@@ -137,6 +141,13 @@ export const useStudentProfilePage = () => {
     )
   }, [isEditing, nicknameDraft, avatarDraft, ringDraft, profile])
 
+  useEffect(() => {
+    return () => {
+      clearTimeout(avatarTimeoutReference.current)
+      clearTimeout(ringTimeoutReference.current)
+    }
+  }, [])
+
   const handleBack = () => {
     if (isEditing) {
       handleCancelEditing()
@@ -180,6 +191,8 @@ export const useStudentProfilePage = () => {
 
   const handleCancelEditing = () => {
     if (isSaving) return
+    clearTimeout(avatarTimeoutReference.current)
+    clearTimeout(ringTimeoutReference.current)
     setNicknameDraft(persistedNickname)
     setAvatarDraft(persistedAvatar)
     setRingDraft(persistedRing)
@@ -189,30 +202,68 @@ export const useStudentProfilePage = () => {
   }
 
   const handleNicknameChange = (value: string) => {
-    if (isSaving) return
+    if (saveLockReference.current) return
     setNicknameDraft(value)
     resetFieldSaveState('nickname')
   }
 
+  const savePersonalizationField = async (
+    field: 'avatar' | 'ring',
+    value: Avatar | AvailableAvatarRing,
+  ) => {
+    const path = { student_id: studentId }
+    setFieldSaveStates((current) => ({ ...current, [field]: 'pending' }))
+    try {
+      const data =
+        field === 'avatar'
+          ? await avatarMutation.mutateAsync({ path, body: { new_avatar: value } })
+          : await ringMutation.mutateAsync({ path, body: { new_avatar: value } })
+      queryClient.setQueryData(
+        getStudentByIdStudentStudentIdGetQueryKey({ path: { student_id: studentId } }),
+        data,
+      )
+      setFieldSaveStates((current) => ({ ...current, [field]: 'saved' }))
+      await syncProfileCaches()
+    } catch {
+      setFieldSaveStates((current) => ({ ...current, [field]: 'error' }))
+    }
+  }
+
   const handleAvatarSelect = (avatar: Avatar) => {
-    if (isSaving) return
+    if (saveLockReference.current) return
     setAvatarDraft(avatar)
     resetFieldSaveState('avatar')
+    clearTimeout(avatarTimeoutReference.current)
+
+    if (avatar === persistedAvatar) return
+
+    avatarTimeoutReference.current = setTimeout(() => {
+      void savePersonalizationField('avatar', avatar)
+    }, AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS)
   }
 
   const handleRingSelect = (ring: AvailableAvatarRing) => {
-    if (isSaving || !isAvatarRingAvailable(ring)) return
+    if (saveLockReference.current || !isAvatarRingAvailable(ring)) return
     setRingDraft(ring)
     resetFieldSaveState('ring')
+    clearTimeout(ringTimeoutReference.current)
+
+    if (ring === persistedRing) return
+
+    ringTimeoutReference.current = setTimeout(() => {
+      void savePersonalizationField('ring', ring)
+    }, AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS)
   }
 
   const handleTabChange = (tab: ProfileEditorTab) => {
-    if (isSaving) return
+    if (saveLockReference.current) return
     setActiveTab(tab)
   }
 
   const handleSave = () => {
     if (saveLockReference.current || !profile) return
+    clearTimeout(avatarTimeoutReference.current)
+    clearTimeout(ringTimeoutReference.current)
     const nickname = nicknameDraft.trim()
     const changedFields = PROFILE_FIELDS.filter((field) => {
       if (field === 'nickname') return nickname !== persistedNickname

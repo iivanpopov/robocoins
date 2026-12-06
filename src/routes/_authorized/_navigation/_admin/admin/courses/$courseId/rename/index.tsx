@@ -2,9 +2,10 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
 
-import { CourseEmptyState, CourseForm, CourseRequestError, ResultPanel } from '../../-components'
+import { CourseEmptyState, CourseForm, ResultPanel } from '../../-components'
 import { parseCourseIdParams } from '../../-lib'
 import { useCourseRenamePage } from './-hooks'
 
@@ -26,7 +27,7 @@ export const Route = createFileRoute(
 })
 
 const CourseRenamePage = () => {
-  const { state, functions, features } = useCourseRenamePage()
+  const { state, queries, functions, features } = useCourseRenamePage()
 
   const t = useTranslate()
 
@@ -49,9 +50,10 @@ const CourseRenamePage = () => {
         </Page.Heading>
       </Page.Header>
       {state.isPending && <Loader grow />}
-      {state.isError && !!state.errorMessage && (
-        <CourseRequestError
-          message={state.errorMessage}
+      {state.isError && (
+        <RequestError
+          error={queries.courses.error}
+          fallback={t('courses.error.load')}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />

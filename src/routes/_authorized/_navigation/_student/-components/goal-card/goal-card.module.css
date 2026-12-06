@@ -66,26 +66,7 @@
 }
 
 .track {
-  width: 100%;
-  height: 0.75rem;
   margin-block: var(--spacing-xs);
-  overflow: hidden;
-  background: #e5e5e5;
-  border-radius: var(--rounded-sm);
-}
-
-.fill {
-  display: block;
-  height: 100%;
-  background: var(--brand);
-}
-
-.fill[data-active] {
-  min-width: 0.5rem;
-}
-
-.fill[data-completed] {
-  background: var(--success);
 }
 
 .remaining {

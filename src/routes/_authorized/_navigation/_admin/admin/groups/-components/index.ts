@@ -1,6 +1,5 @@
 export * from './group-empty-state'
 export * from './group-form'
-export * from './group-request-error'
 export * from './group-result-panel'
 export * from './group-student-row'
 export * from './group-teacher-row'
