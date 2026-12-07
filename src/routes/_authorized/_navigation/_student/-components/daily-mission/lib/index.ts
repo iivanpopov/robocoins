@@ -1,1 +1,1 @@
-export { getWeeklyConstellation } from './weekly-constellation'
+export { getTodayLabelPosition, getWeeklyConstellation } from './weekly-constellation'

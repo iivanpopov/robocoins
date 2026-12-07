@@ -61,7 +61,6 @@
   border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
-  view-transition-name: student-balance;
 }
 
 .balance > [aria-hidden='true'] {

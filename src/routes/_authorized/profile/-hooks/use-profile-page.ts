@@ -13,7 +13,6 @@ import {
   useGetStudentByIdStudentStudentIdGet,
 } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import type { StudentProfileResponse } from '#/api/types'
-import { useKeyboardInset } from '#/hooks/use-keyboard-inset'
 import {
   AVATARS,
   type AvailableAvatarRing,
@@ -28,7 +27,6 @@ import {
   type ProfileEditorTab,
   type ProfileField,
   type ProfileFieldSaveState,
-  type ProfileSaveOutcome,
 } from '../-lib'
 
 const AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS = 400
@@ -70,7 +68,6 @@ export const useProfilePage = () => {
   const queryClient = useQueryClient()
 
   const dirtyReference = useRef(false)
-  const saveLockReference = useRef(false)
   const avatarTimeoutReference = useRef<ReturnType<typeof setTimeout>>(undefined)
   const ringTimeoutReference = useRef<ReturnType<typeof setTimeout>>(undefined)
 
@@ -107,8 +104,6 @@ export const useProfilePage = () => {
   const ringMutation = useEditStudentAvatarRingStudentStudentIdAvatarRingPatch({
     mutation: { retry: false },
   })
-
-  const keyboardInset = useKeyboardInset()
 
   useEffect(() => {
     dirtyReference.current = hasProfileChanges(
@@ -162,7 +157,7 @@ export const useProfilePage = () => {
   }
 
   const handleNicknameChange = (value: string) => {
-    if (saveLockReference.current) return
+    if (nicknameMutation.isPending) return
     setNicknameDraft(value)
     resetFieldSaveState('nickname')
   }
@@ -190,7 +185,6 @@ export const useProfilePage = () => {
   }
 
   const handleAvatarSelect = (avatar: Avatar) => {
-    if (saveLockReference.current) return
     setAvatarDraft(avatar)
     resetFieldSaveState('avatar')
     clearTimeout(avatarTimeoutReference.current)
@@ -203,7 +197,7 @@ export const useProfilePage = () => {
   }
 
   const handleRingSelect = (ring: AvailableAvatarRing) => {
-    if (saveLockReference.current || !isAvatarRingAvailable(ring)) return
+    if (!isAvatarRingAvailable(ring)) return
     setRingDraft(ring)
     resetFieldSaveState('ring')
     clearTimeout(ringTimeoutReference.current)
@@ -216,100 +210,41 @@ export const useProfilePage = () => {
   }
 
   const handleTabChange = (tab: ProfileEditorTab) => {
-    if (saveLockReference.current) return
     setActiveTab(tab)
   }
 
-  const handleSave = () => {
-    if (saveLockReference.current || !profile) return
-    clearTimeout(avatarTimeoutReference.current)
-    clearTimeout(ringTimeoutReference.current)
-    const nickname = nicknameDraft.trim()
-    const changedFields = PROFILE_FIELDS.filter((field) => {
-      if (field === 'nickname') return nickname !== persistedNickname
-      if (field === 'avatar') return avatarDraft !== persistedAvatar
-      return ringDraft !== persistedRing
-    })
-    if (!changedFields.length) {
-      setIsEditing(false)
+  const handleSaveNickname = () => {
+    if (nicknameMutation.isPending || !profile) return
+    const result = v.safeParse(StudentNicknameSchema, nicknameDraft)
+    if (!result.success) {
+      setFieldSaveStates((current) => ({ ...current, nickname: 'error' }))
       return
     }
-    const isNicknameChanged = changedFields.includes('nickname')
-    const hasNicknameValidationError =
-      isNicknameChanged && !v.safeParse(StudentNicknameSchema, nicknameDraft).success
-    const fieldsToSave = hasNicknameValidationError
-      ? changedFields.filter((field) => field !== 'nickname')
-      : changedFields
-    setFieldSaveStates((current) => {
-      const next = { ...current }
-      for (const field of PROFILE_FIELDS) {
-        if (fieldsToSave.includes(field)) continue
-        if (field === 'nickname' && hasNicknameValidationError) {
-          next[field] = 'error'
-          continue
-        }
-        if (next[field] === 'error') next[field] = 'idle'
-      }
-      return next
-    })
-    if (!fieldsToSave.length) {
+    if (result.output === persistedNickname) {
+      setNicknameDraft(persistedNickname)
+      resetFieldSaveState('nickname')
       return
     }
-    void saveFields(fieldsToSave, nickname, hasNicknameValidationError)
+    void saveNickname(result.output)
   }
 
-  const saveFields = async (
-    fields: ProfileField[],
-    nickname: string,
-    hasValidationFailure: boolean,
-  ) => {
-    saveLockReference.current = true
-    setFieldSaveStates((current) => {
-      const next = { ...current }
-      for (const field of fields) next[field] = 'pending'
-      return next
-    })
+  const saveNickname = async (nickname: string) => {
+    setFieldSaveStates((current) => ({ ...current, nickname: 'pending' }))
     try {
-      const results: { field: ProfileField; isSuccess: boolean }[] = []
-      for (const field of fields) {
-        try {
-          const data = await saveField(field, nickname)
-          queryClient.setQueryData(
-            getStudentByIdStudentStudentIdGetQueryKey({ path: { student_id: studentId } }),
-            data,
-          )
-          results.push({ field, isSuccess: true })
-        } catch {
-          results.push({ field, isSuccess: false })
-        }
-      }
-      const savedFields = results.filter((result) => result.isSuccess).map((result) => result.field)
-      const failedFields = results
-        .filter((result) => !result.isSuccess)
-        .map((result) => result.field)
-      setFieldSaveStates((current) => {
-        const next = { ...current }
-        for (const field of savedFields) next[field] = 'saved'
-        for (const field of failedFields) next[field] = 'error'
-        return next
+      const data = await nicknameMutation.mutateAsync({
+        path: { student_id: studentId },
+        body: { new_nickname: nickname },
       })
+      queryClient.setQueryData(
+        getStudentByIdStudentStudentIdGetQueryKey({ path: { student_id: studentId } }),
+        data,
+      )
+      setNicknameDraft(data.name)
+      setFieldSaveStates((current) => ({ ...current, nickname: 'saved' }))
       await syncProfileCaches()
-      if (failedFields.length || hasValidationFailure) return
-      setIsEditing(false)
-    } finally {
-      saveLockReference.current = false
+    } catch {
+      setFieldSaveStates((current) => ({ ...current, nickname: 'error' }))
     }
-  }
-
-  const saveField = (field: ProfileField, nickname: string) => {
-    const path = { student_id: studentId }
-    if (field === 'nickname') {
-      return nicknameMutation.mutateAsync({ path, body: { new_nickname: nickname } })
-    }
-    if (field === 'avatar') {
-      return avatarMutation.mutateAsync({ path, body: { new_avatar: avatarDraft } })
-    }
-    return ringMutation.mutateAsync({ path, body: { new_avatar: ringDraft } })
   }
 
   const syncProfileCaches = async () => {
@@ -349,21 +284,9 @@ export const useProfilePage = () => {
   const persistedRing = getPersistedRing(profile)
   const avatarRing = profile?.avatar_ring ?? null
   const isSaving = PROFILE_FIELDS.some((field) => fieldSaveStates[field] === 'pending')
-  const hasSavedFields = PROFILE_FIELDS.some((field) => fieldSaveStates[field] === 'saved')
-  const hasErrorFields = PROFILE_FIELDS.some((field) => fieldSaveStates[field] === 'error')
-  const saveOutcome: ProfileSaveOutcome = !hasErrorFields
-    ? 'idle'
-    : hasSavedFields
-      ? 'partial'
-      : 'error'
+  const isNicknameSaving = fieldSaveStates.nickname === 'pending'
   const isNicknameEmpty = !nicknameDraft.trim()
-  const hasUnsavedChanges = hasProfileChanges(
-    profile,
-    isEditing,
-    nicknameDraft,
-    avatarDraft,
-    ringDraft,
-  )
+  const hasNicknameChanges = nicknameDraft.trim() !== persistedNickname
   const isNavigationBlocked = blocker.status === 'blocked'
 
   return {
@@ -378,12 +301,10 @@ export const useProfilePage = () => {
       ringDraft,
       persistedRing,
       fieldSaveStates,
-      saveOutcome,
-      isSaving,
+      isNicknameSaving,
       isNicknameEmpty,
-      hasUnsavedChanges,
+      hasNicknameChanges,
       isNavigationBlocked,
-      keyboardInset,
     },
     queries: { student: studentQuery },
     functions: {
@@ -395,7 +316,7 @@ export const useProfilePage = () => {
       handleAvatarSelect,
       handleRingSelect,
       handleTabChange,
-      handleSave,
+      handleSaveNickname,
       handleNavigationDialogOpenChange,
       handleConfirmNavigation,
     },
