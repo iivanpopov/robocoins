@@ -101,6 +101,7 @@ export default {
   'profile.edit.leave.description': 'Незбережені зміни буде втрачено.',
   'profile.edit.leave.stay': 'Залишитися',
   'profile.edit.leave.title': 'Скасувати зміни?',
+  'profile.edit.nickname.disabled-hint': 'Зміни нікнейм, щоб зберегти',
   'profile.edit.nickname.error': 'Не вдалося зберегти нікнейм.',
   'profile.edit.nickname.label': 'Нікнейм',
   'profile.edit.nickname.placeholder': 'Твій нікнейм',

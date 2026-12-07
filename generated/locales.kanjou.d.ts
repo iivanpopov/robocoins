@@ -369,6 +369,7 @@ declare module '@kanjou/react' {
       'profile.edit.leave.description': {}
       'profile.edit.leave.stay': {}
       'profile.edit.leave.title': {}
+      'profile.edit.nickname.disabled-hint': {}
       'profile.edit.nickname.error': {}
       'profile.edit.nickname.label': {}
       'profile.edit.nickname.placeholder': {}
