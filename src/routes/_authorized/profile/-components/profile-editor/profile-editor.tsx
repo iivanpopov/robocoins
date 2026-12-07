@@ -1,6 +1,6 @@
 import { useTranslate } from '@kanjou/react'
 
-import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { Button, Field, IconButton, Input, Loader, Popover } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { AvatarPicker, EffectPicker, InlineError } from '#/routes/-components'
 import { UserAvatar } from '#/routes/-components/user-avatar'
@@ -33,6 +33,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
 
   const hasAvatarError = props.fieldSaveStates.avatar === 'error'
   const hasRingError = props.fieldSaveStates.ring === 'error'
+  const canSaveNickname = props.hasNicknameChanges && !props.isNicknameEmpty
 
   return (
     <div className={styles.root}>
@@ -66,17 +67,47 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
                 aria-invalid={props.fieldSaveStates.nickname === 'error'}
                 onChange={(event) => props.onNicknameChange(event.target.value)}
               />
-              <IconButton
-                type="submit"
-                className={styles.nicknameSave}
-                disabled={!props.hasNicknameChanges || props.isNicknameSaving}
-                aria-busy={props.isNicknameSaving}
-                aria-label={t('action.save-nickname')}
-                title={t('action.save-nickname')}
-              >
-                {props.isNicknameSaving && <Loader />}
-                {!props.isNicknameSaving && <span aria-hidden="true" className="i-ph:check-bold" />}
-              </IconButton>
+              {(canSaveNickname || props.isNicknameSaving) && (
+                <IconButton
+                  type="submit"
+                  className={styles.nicknameSave}
+                  disabled={props.isNicknameSaving}
+                  aria-busy={props.isNicknameSaving}
+                  aria-label={t('action.save-nickname')}
+                  title={t('action.save-nickname')}
+                >
+                  {props.isNicknameSaving && <Loader />}
+                  {!props.isNicknameSaving && (
+                    <span aria-hidden="true" className="i-ph:check-bold" />
+                  )}
+                </IconButton>
+              )}
+              {!canSaveNickname && !props.isNicknameSaving && (
+                <Popover.Root>
+                  <Popover.Trigger
+                    openOnHover
+                    delay={150}
+                    closeDelay={100}
+                    render={
+                      <IconButton
+                        type="button"
+                        className={styles.nicknameSave}
+                        data-disabled=""
+                        aria-disabled="true"
+                        aria-label={t('action.save-nickname')}
+                      />
+                    }
+                  >
+                    <span aria-hidden="true" className="i-ph:check-bold" />
+                  </Popover.Trigger>
+                  <Popover.Content side="top" align="end" className={styles.hintPopover}>
+                    <Popover.Description className={styles.hintDescription}>
+                      {props.isNicknameEmpty && t('profile.edit.nickname.required')}
+                      {!props.isNicknameEmpty && t('profile.edit.nickname.disabled-hint')}
+                    </Popover.Description>
+                  </Popover.Content>
+                </Popover.Root>
+              )}
             </div>
           </Field>
           {props.fieldSaveStates.nickname === 'error' && (

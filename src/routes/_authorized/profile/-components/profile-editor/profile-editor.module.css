@@ -41,6 +41,19 @@
   flex-shrink: 0;
 }
 
+.hintPopover {
+  min-width: 0;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 2px solid var(--foreground);
+  border-radius: var(--rounded-sm);
+}
+
+.hintDescription {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
 .personalization {
   display: flex;
   flex-direction: column;
