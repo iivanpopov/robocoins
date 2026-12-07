@@ -1,4 +1,4 @@
-.editor {
+.root {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-lg);
@@ -26,6 +26,21 @@
   min-width: 0;
 }
 
+.nicknameRow {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+
+  & > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.nicknameSave {
+  flex-shrink: 0;
+}
+
 .personalization {
   display: flex;
   flex-direction: column;
@@ -49,20 +64,8 @@
   font-size: 1rem;
 }
 
-.tabError .tabIcon {
+.tab[data-error] .tabIcon {
   color: var(--error-text);
-}
-
-.actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-}
-
-.buttons {
-  display: flex;
-  gap: var(--spacing-sm);
-  justify-content: flex-end;
 }
 
 @keyframes preview-select {
@@ -91,17 +94,5 @@
 
   .preview {
     --avatar-size: 6rem;
-  }
-
-  .actions {
-    position: fixed;
-    right: max(var(--spacing-md), env(safe-area-inset-right, 0px));
-    bottom: calc(var(--keyboard-inset, 0px) + var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
-    left: max(var(--spacing-md), env(safe-area-inset-left, 0px));
-    z-index: 9;
-  }
-
-  .buttons > button {
-    flex: 1;
   }
 }

@@ -1,6 +1,5 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
-import type { CSSProperties } from 'react'
 
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import type { StudentProfileResponse } from '#/api/types'
@@ -21,11 +20,7 @@ const ProfilePage = () => {
   const t = useTranslate()
 
   return (
-    <StudentProfile.Root
-      className={styles.root}
-      data-editing={state.isEditing || undefined}
-      style={{ '--keyboard-inset': `${state.keyboardInset}px` } as CSSProperties}
-    >
+    <StudentProfile.Root className={styles.root}>
       {!state.isEditing && <StudentProfile.Sky />}
       <Page.Header position="center">
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
@@ -61,16 +56,14 @@ const ProfilePage = () => {
               persistedRing={state.persistedRing}
               activeTab={state.activeTab}
               fieldSaveStates={state.fieldSaveStates}
-              saveOutcome={state.saveOutcome}
-              isSaving={state.isSaving}
+              isNicknameSaving={state.isNicknameSaving}
               isNicknameEmpty={state.isNicknameEmpty}
-              hasUnsavedChanges={state.hasUnsavedChanges}
+              hasNicknameChanges={state.hasNicknameChanges}
               onNicknameChange={functions.handleNicknameChange}
+              onSaveNickname={functions.handleSaveNickname}
               onAvatarSelect={functions.handleAvatarSelect}
               onRingSelect={functions.handleRingSelect}
               onTabChange={functions.handleTabChange}
-              onSave={functions.handleSave}
-              onCancel={functions.handleCancelEditing}
             />
           )}
           {!state.isEditing && (

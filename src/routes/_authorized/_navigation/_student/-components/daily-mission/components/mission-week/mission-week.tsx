@@ -7,7 +7,7 @@ import { WEEKDAYS } from '#/routes/-constants'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
 import { getMissionWeek } from '#/routes/_authorized/-lib'
 
-import { getWeeklyConstellation } from '../../lib'
+import { getTodayLabelPosition, getWeeklyConstellation } from '../../lib'
 
 import styles from '../../daily-mission.module.css'
 
@@ -23,8 +23,8 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
   const weekday = week.weekday
   const isCompleted = !!task?.completed_at
   const constellation = getWeeklyConstellation(task?.date)
-  const todayStar = weekday === undefined ? undefined : constellation.stars[weekday]
-  const todayLabelOffset = todayStar && todayStar.y > 340 ? -55 : 34
+  const todayLabel =
+    weekday === undefined ? undefined : getTodayLabelPosition(constellation, weekday)
 
   return (
     <div className={styles.week}>
@@ -36,12 +36,13 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
         }}
       >
         <SpaceBackground className={styles.portalSpace} variant="home" />
-        {!!todayStar && (
+        {!!todayLabel && (
           <span
             className={styles.todayLabel}
+            data-placement={todayLabel.placement}
             style={{
-              left: `${(todayStar.x / 600) * 100}%`,
-              top: `${((todayStar.y + todayLabelOffset * todayStar.scale) / 480) * 100}%`,
+              left: `${(todayLabel.x / 600) * 100}%`,
+              top: `${(todayLabel.y / 480) * 100}%`,
             }}
           >
             {t('daily-mission.today')}
