@@ -88,7 +88,7 @@ export const useRegisterStudentPage = () => {
     const nextGroupIds = groupIds.includes(groupId)
       ? groupIds.filter((candidate) => candidate !== groupId)
       : [...groupIds, groupId]
-    form.setValue('groupIds', nextGroupIds)
+    form.handleChange('groupIds', nextGroupIds)
   }
 
   const handleBack = () => {

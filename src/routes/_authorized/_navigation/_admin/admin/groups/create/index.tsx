@@ -134,7 +134,7 @@ const CreateGroupPage = () => {
                 autoComplete="off"
                 disabled={state.isSubmitting}
                 value={features.form.values.name}
-                onChange={(event) => features.form.setValue('name', event.currentTarget.value)}
+                onChange={(event) => features.form.handleChange('name', event.currentTarget.value)}
                 aria-invalid={!!features.form.errors.name}
               />
               {!!features.form.errors.name && (
@@ -147,7 +147,7 @@ const CreateGroupPage = () => {
               <Select.Root
                 id="group-create-course"
                 value={features.form.values.courseId}
-                onValueChange={(value) => features.form.setValue('courseId', value ?? '')}
+                onValueChange={(value) => features.form.handleChange('courseId', value ?? '')}
                 disabled={state.isSubmitting}
                 items={courseItems}
               >
@@ -171,7 +171,7 @@ const CreateGroupPage = () => {
               label={t('teachers.title')}
               options={state.teacherOptions}
               selectedIds={features.form.values.teacherIds}
-              onChange={(teacherIds) => features.form.setValue('teacherIds', teacherIds)}
+              onChange={(teacherIds) => features.form.handleChange('teacherIds', teacherIds)}
               isDisabled={state.isSubmitting}
               isPending={state.isTeachersPending}
               isError={state.isTeachersError}

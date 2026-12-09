@@ -10,7 +10,7 @@ import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from '#/api/hoo
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import type { StudentProfileResponse } from '#/api/types'
 import { Loader } from '#/components/ui'
-import { writeExpiringStorage } from '#/lib/storage'
+import { writeExpiringStorage } from '#/lib/local-storage'
 import { InlineError } from '#/routes/-components/inline-error'
 import { Page } from '#/routes/-components/page'
 import { LAST_LOG_ON_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants/constants'

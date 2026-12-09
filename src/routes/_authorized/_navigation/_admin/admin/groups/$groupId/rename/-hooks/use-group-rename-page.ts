@@ -1,8 +1,7 @@
 import { useParams } from '@tanstack/react-router'
-import type { SyntheticEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'
 
-import { useField } from '#/hooks/use-field'
+import { useForm } from '#/hooks/use-form'
 import { isNotFoundError } from '#/routes/-lib/request-error'
 
 import { useGroupRecord } from '../../-hooks/use-group-record'
@@ -20,12 +19,10 @@ export const useGroupRenamePage = () => {
 
   const groupData = useGroupRecord(groupId)
 
-  const nameField = useField(groupData.group?.name ?? '', {
-    schema: RenameGroupStateSchema.entries.name,
-    onSubmit: (value) => {
-      if (!groupData.group || renamedName) return
-      setRenamedName(value.trim())
-    },
+  const form = useForm({
+    initialValues: { name: groupData.group?.name ?? '' },
+    schema: RenameGroupStateSchema,
+    shouldValidateOnChange: true,
   })
 
   useEffect(() => {
@@ -33,21 +30,20 @@ export const useGroupRenamePage = () => {
     if (!group) return
     if (syncedGroupIdReference.current === group.id) return
     syncedGroupIdReference.current = group.id
-    nameField.setValue(group.name)
-  }, [groupData.group, nameField])
+    form.handleChange('name', group.name)
+  }, [groupData.group, form.handleChange])
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit((values) => {
     if (!groupData.group || renamedName) return
-    void nameField.handleSubmit()
-  }
+    setRenamedName(values.name.trim())
+  })
 
   const handleRetry = () => {
     if (groupData.groupQuery.isFetching) return
     void groupData.groupQuery.refetch()
   }
 
-  const name = nameField.value
+  const name = form.values.name
   const isUnchanged = !!groupData.group && name.trim() === groupData.group.name
   const isNotFound = isNotFoundError(groupData.groupQuery.error)
   const error = !isNotFound && groupData.groupQuery.isError ? groupData.groupQuery.error : null
@@ -66,6 +62,6 @@ export const useGroupRenamePage = () => {
     },
     queries: { group: groupData.groupQuery },
     functions: { handleSubmit, handleRetry },
-    features: { nameField },
+    features: { form },
   }
 }

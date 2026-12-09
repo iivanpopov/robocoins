@@ -53,15 +53,15 @@ const TeacherRegistrationPage = () => {
           <Input
             id="teacher-registration-name"
             name="name"
-            value={features.nameField.value}
+            value={features.form.values.name}
             maxLength={200}
             autoComplete="off"
             placeholder={t('field.full-name.placeholder')}
-            aria-invalid={!!features.nameField.error}
-            onBlur={features.nameField.handleBlur}
-            onChange={(event) => features.nameField.handleChange(event.target.value)}
+            aria-invalid={!!features.form.errors.name}
+            onBlur={() => features.form.handleBlur('name')}
+            onChange={(event) => features.form.handleChange('name', event.target.value)}
           />
-          {!!features.nameField.error && (
+          {!!features.form.errors.name && (
             <Field.Error>{t('admin.teachers.register.name.error')}</Field.Error>
           )}
         </Field>

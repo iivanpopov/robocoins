@@ -1,10 +1,9 @@
 import { useMutation } from '@tanstack/react-query'
 import { useSearch } from '@tanstack/react-router'
-import { type SyntheticEvent } from 'react'
 
 import { useLoginAuthLoginPost } from '#/api/hooks/useLoginAuthLoginPost'
 import { useDisclosure } from '#/hooks/use-disclosure'
-import { useField } from '#/hooks/use-field'
+import { useForm } from '#/hooks/use-form'
 import { useKeyboardInset } from '#/hooks/use-keyboard-inset'
 import { getHomePath } from '#/routes/-lib/get-home-path'
 import { startGoogleOAuth } from '#/routes/-lib/google-oauth'
@@ -25,21 +24,21 @@ export const useLoginPage = () => {
   })
   const googleMutation = useMutation({ mutationFn: () => startGoogleOAuth('login') })
 
-  const passwordField = useField('', {
-    schema: LoginStateSchema.entries.password,
+  const form = useForm({
+    initialValues: { password: '' },
+    schema: LoginStateSchema,
+    shouldValidateOnChange: true,
     onChange: () => loginMutation.reset(),
-    onSubmit: (value) => loginMutation.mutate({ body: { code: value } }),
   })
 
   const isSignInDisabled = loginMutation.isPending || googleMutation.isPending
-  const hasPasswordError = !!(passwordField.error || loginMutation.isError)
+  const hasPasswordError = !!(form.errors.password || loginMutation.isError)
   const passwordType = passwordVisibility.isOpen ? 'text' : 'password'
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit((values) => {
     if (isSignInDisabled) return
-    void passwordField.handleSubmit()
-  }
+    loginMutation.mutate({ body: { code: values.password } })
+  })
 
   const handleGoogleLogin = () => {
     if (googleMutation.isPending || loginMutation.isPending) return
@@ -70,7 +69,7 @@ export const useLoginPage = () => {
       handleTogglePassword,
     },
     features: {
-      passwordField,
+      form,
     },
   }
 }

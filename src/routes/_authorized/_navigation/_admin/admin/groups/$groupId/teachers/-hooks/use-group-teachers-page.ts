@@ -1,10 +1,9 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
-import type { SyntheticEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'
 
 import { useAssignGroupTeachersGroupIdGroupIdTeachersPut } from '#/api/hooks/useAssignGroupTeachersGroupIdGroupIdTeachersPut'
-import { useField } from '#/hooks/use-field'
+import { useForm } from '#/hooks/use-form'
 import { isNotFoundError } from '#/routes/-lib/request-error'
 
 import { useGroupRecord } from '../../-hooks/use-group-record'
@@ -37,16 +36,11 @@ export const useGroupTeachersPage = () => {
     },
   })
 
-  const teachersField = useField<number[]>([], {
-    schema: GroupTeacherAssignmentStateSchema.entries.teacherIds,
+  const form = useForm<{ teacherIds: number[] }>({
+    initialValues: { teacherIds: [] },
+    schema: GroupTeacherAssignmentStateSchema,
+    shouldValidateOnChange: true,
     onChange: () => assignTeachersMutation.reset(),
-    onSubmit: (teacherIds) => {
-      if (assignTeachersMutation.isPending || savedTeacherIds) return
-      assignTeachersMutation.mutate({
-        path: { group_id: groupId },
-        body: { teacher_ids: teacherIds },
-      })
-    },
   })
 
   useEffect(() => {
@@ -54,14 +48,16 @@ export const useGroupTeachersPage = () => {
     if (!group) return
     if (syncedGroupIdReference.current === group.id) return
     syncedGroupIdReference.current = group.id
-    teachersField.setValue(group.teacher_ids ?? [])
-  }, [groupData.group, teachersField])
+    form.handleChange('teacherIds', group.teacher_ids ?? [])
+  }, [groupData.group, form.handleChange])
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit((values) => {
     if (assignTeachersMutation.isPending || savedTeacherIds) return
-    void teachersField.handleSubmit()
-  }
+    assignTeachersMutation.mutate({
+      path: { group_id: groupId },
+      body: { teacher_ids: values.teacherIds },
+    })
+  })
 
   const handleRetry = () => {
     if (groupData.groupQuery.isFetching) return
@@ -113,7 +109,7 @@ export const useGroupTeachersPage = () => {
       isError: hasReadError,
       isFetching: groupData.groupQuery.isFetching || teacherOptions.isFetching,
       isTeachersFetching: teacherOptions.isFetching,
-      isSubmitting: assignTeachersMutation.isPending || teachersField.isSubmitting,
+      isSubmitting: assignTeachersMutation.isPending || form.isSubmitting,
       isReady: !!groupData.group && !hasReadError && !teacherOptions.isError,
     },
     queries: {
@@ -122,6 +118,6 @@ export const useGroupTeachersPage = () => {
     },
     mutations: { assignTeachers: assignTeachersMutation },
     functions: { handleSubmit, handleRetry, handleRetryTeachers },
-    features: { teachersField },
+    features: { form },
   }
 }

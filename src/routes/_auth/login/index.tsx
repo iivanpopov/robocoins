@@ -38,9 +38,9 @@ const RouteComponent = () => {
                 name="password"
                 autoComplete="current-password"
                 type={state.passwordType}
-                value={features.passwordField.value}
-                onChange={(event) => features.passwordField.handleChange(event.target.value)}
-                onBlur={features.passwordField.handleBlur}
+                value={features.form.values.password}
+                onChange={(event) => features.form.handleChange('password', event.target.value)}
+                onBlur={() => features.form.handleBlur('password')}
                 aria-invalid={state.hasPasswordError}
                 aria-describedby={
                   (state.hasPasswordError && 'password-error password-hint') || 'password-hint'
@@ -80,8 +80,8 @@ const RouteComponent = () => {
             className={styles.submit}
             disabled={state.isSignInDisabled}
           >
-            {features.passwordField.isSubmitting && <Loader />}
-            {!features.passwordField.isSubmitting && t('action.enter.title')}
+            {features.form.isSubmitting && <Loader />}
+            {!features.form.isSubmitting && t('action.enter.title')}
           </Button>
           <p className={styles.separator}>{t('auth.login.or')}</p>
           <Button

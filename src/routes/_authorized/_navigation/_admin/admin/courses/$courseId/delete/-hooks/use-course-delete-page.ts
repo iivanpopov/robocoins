@@ -1,10 +1,8 @@
 import { useParams } from '@tanstack/react-router'
-import type { SyntheticEvent } from 'react'
 import { useState } from 'react'
-import * as v from 'valibot'
 
 import { useDisclosure } from '#/hooks/use-disclosure'
-import { useField } from '#/hooks/use-field'
+import { useForm } from '#/hooks/use-form'
 
 import { useCourseRecord } from '../../-hooks/use-course-record'
 import { DeleteCourseStateSchema } from '../../../-schemas/schemas'
@@ -21,26 +19,20 @@ export const useCourseDeletePage = () => {
 
   const courseData = useCourseRecord(courseId)
 
-  const confirmationField = useField('', {
-    schema: v.pipe(
-      v.string('invalid'),
-      v.trim(),
-      v.check((value) => v.is(DeleteCourseStateSchema.entries.confirmation, value), 'invalid'),
-      v.check(() => !!courseData.course, 'unavailable'),
-      v.check((value) => value === courseData.course?.name, 'mismatch'),
-    ),
-    onSubmit: (value) => {
-      if (!courseData.course || isDeletedLocally) return
-      if (value.trim() !== courseData.course.name) return
-      dialog.open()
-    },
+  const form = useForm({
+    initialValues: { confirmation: '' },
+    schema: DeleteCourseStateSchema,
+    shouldValidateOnChange: true,
   })
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit((values) => {
     if (!courseData.course || isDeletedLocally) return
-    void confirmationField.handleSubmit()
-  }
+    if (values.confirmation !== courseData.course.name) {
+      form.setError('confirmation', 'mismatch')
+      return
+    }
+    dialog.open()
+  })
 
   const handleDialogOpenChange = (isOpen: boolean) => {
     dialog.toggle(isOpen)
@@ -80,6 +72,6 @@ export const useCourseDeletePage = () => {
       handleConfirmDelete,
       handleRetry,
     },
-    features: { confirmationField },
+    features: { form },
   }
 }

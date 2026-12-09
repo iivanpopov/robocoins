@@ -69,7 +69,7 @@ const LocalSettingsPage = () => {
                 id="operations-correction-student"
                 value={features.correctionForm.values.studentId}
                 onValueChange={(value) =>
-                  features.correctionForm.setValue('studentId', value ?? '')
+                  features.correctionForm.handleChange('studentId', value ?? '')
                 }
                 disabled={!state.students.length}
                 items={state.studentItems}
@@ -110,7 +110,7 @@ const LocalSettingsPage = () => {
                 placeholder={t('admin.operations.settings.correction.amount-placeholder')}
                 value={features.correctionForm.values.amount}
                 onChange={(event) =>
-                  features.correctionForm.setValue('amount', event.currentTarget.value)
+                  features.correctionForm.handleChange('amount', event.currentTarget.value)
                 }
                 aria-invalid={!!features.correctionForm.errors.amount}
               />
@@ -131,7 +131,7 @@ const LocalSettingsPage = () => {
                 placeholder={t('admin.operations.settings.correction.explanation-placeholder')}
                 value={features.correctionForm.values.explanation}
                 onChange={(event) =>
-                  features.correctionForm.setValue('explanation', event.currentTarget.value)
+                  features.correctionForm.handleChange('explanation', event.currentTarget.value)
                 }
                 aria-invalid={!!features.correctionForm.errors.explanation}
               />
@@ -232,7 +232,7 @@ const LocalSettingsPage = () => {
                             aria-invalid={isInvalidTariff}
                             aria-describedby={(isInvalidTariff && errorId) || undefined}
                             onChange={(event) =>
-                              features.tariffForm.setValue('tariffs', {
+                              features.tariffForm.handleChange('tariffs', {
                                 ...features.tariffForm.values.tariffs,
                                 [reason.reason]: event.target.value,
                               })

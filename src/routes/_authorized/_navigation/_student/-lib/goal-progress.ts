@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
 import type { RewardProgressResponse } from '#/api/types'
-import { readExpiringStorage, writeExpiringStorage } from '#/lib/storage'
+import { readExpiringStorage, writeExpiringStorage } from '#/lib/local-storage'
 import { STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants/constants'
 
 const GoalProgressSnapshotSchema = v.object({
@@ -32,11 +32,7 @@ export const getGoalProgressSnapshot = (data: RewardProgressResponse | undefined
 }
 
 export const getSavedGoalProgressSnapshot = (studentId: number) => {
-  const saved = readExpiringStorage(getGoalProgressStorageKey(studentId))
-  if (!saved) return null
-
-  const parsed = v.safeParse(GoalProgressSnapshotSchema, saved)
-  return parsed.success ? parsed.output : null
+  return readExpiringStorage(getGoalProgressStorageKey(studentId), GoalProgressSnapshotSchema)
 }
 
 export const getGoalProgressOrigin = (
