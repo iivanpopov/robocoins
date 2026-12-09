@@ -21,15 +21,15 @@
 .amount {
   grid-row: 1 / 3;
   grid-column: 2;
-}
 
-.deposit {
-  color: var(--foreground);
-}
+  &[data-operation='deposit'] {
+    color: var(--foreground);
+  }
 
-.cancelled {
-  color: var(--muted-foreground);
-  text-decoration: line-through;
+  &[data-cancelled] {
+    color: var(--muted-foreground);
+    text-decoration: line-through;
+  }
 }
 
 .reasons {

@@ -1,13 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 
 import { Button, Drawer, Loader, Typography } from '#/components/ui'
-import { LearningCard } from '#/routes/-components'
-import { formatGroupSchedule } from '#/routes/-lib'
-import { AuthLayout } from '#/routes/_auth/-components'
+import { LearningCard } from '#/routes/-components/learning-card'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
 import { RegisterStepHeader } from '../../register-step-header'
 import { StepGroup } from '../step-group'
-import { useStepCourse } from './hooks'
+import { useStepCourse } from './hooks/use-step-course'
 
 import styles from './step-course.module.css'
 

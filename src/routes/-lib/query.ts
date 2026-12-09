@@ -41,23 +41,21 @@ export const reportRequestError = (
   captureException(error, { tags: { source } })
 }
 
-export const createQueryClient = () => {
-  return new QueryClient({
-    defaultOptions: {
-      queries: {
-        staleTime: 60_000,
-        gcTime: 30 * 60_000,
-      },
+export const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60_000,
+      gcTime: 30 * 60_000,
     },
-    queryCache: new QueryCache({
-      onError: (error, query) => {
-        reportRequestError(error, 'query', query.meta)
-      },
-    }),
-    mutationCache: new MutationCache({
-      onError: (error, _variables, _context, mutation) => {
-        reportRequestError(error, 'mutation', mutation.meta)
-      },
-    }),
-  })
-}
+  },
+  queryCache: new QueryCache({
+    onError: (error, query) => {
+      reportRequestError(error, 'query', query.meta)
+    },
+  }),
+  mutationCache: new MutationCache({
+    onError: (error, _variables, _context, mutation) => {
+      reportRequestError(error, 'mutation', mutation.meta)
+    },
+  }),
+})

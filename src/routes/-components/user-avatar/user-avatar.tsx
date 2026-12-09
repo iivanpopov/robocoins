@@ -1,10 +1,11 @@
 import { Avatar, type AvatarProps } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { AVATARS } from '#/routes/-constants'
-import { isAvatarRing } from '#/routes/-lib'
-import { getAvatarUrl, getInitial } from '#/routes/-lib'
+import { AVATARS } from '#/routes/-constants/constants'
+import { isAvatarRing } from '#/routes/-lib/avatar-ring'
+import { getAvatarUrl } from '#/routes/-lib/get-image-url'
+import { getInitial } from '#/routes/-lib/get-initial'
 
-import { FLAME_PATH } from './constants'
+import { FLAME_PATH } from './constants/constants'
 
 import styles from './user-avatar.module.css'
 

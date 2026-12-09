@@ -15,10 +15,10 @@ import {
 } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import { useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete } from '#/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
 import { toast } from '#/components/ui'
-import { parseGroupSchedule } from '#/routes/-lib'
+import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
 
-import type { GroupOptions, GroupSelection } from '../lib'
+import type { GroupOptions, GroupSelection } from '../lib/group-assignment'
 import type { StudentGroupAssignmentProps } from '../student-group-assignment'
 
 type GroupAction =

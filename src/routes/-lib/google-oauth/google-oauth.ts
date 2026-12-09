@@ -2,7 +2,11 @@ import * as v from 'valibot'
 
 import { client, type RequestConfig } from '#/api/.kubb/client'
 
-import { GoogleOAuthCallbackSchema, GoogleOAuthStartSchema, GoogleLinkSchema } from './schemas'
+import {
+  GoogleOAuthCallbackSchema,
+  GoogleOAuthStartSchema,
+  GoogleLinkSchema,
+} from './schemas/schemas'
 
 const FLOW_STORAGE_KEY = 'robocoins.google-oauth'
 

@@ -4,10 +4,10 @@ import { useState } from 'react'
 
 import { useDisclosure } from '#/hooks/use-disclosure'
 import { useField } from '#/hooks/use-field'
-import { isNotFoundError } from '#/routes/-lib'
+import { isNotFoundError } from '#/routes/-lib/request-error'
 
-import { DeleteGroupConfirmationSchema } from '../-schemas'
-import { useGroupRecord } from '../../-hooks'
+import { DeleteGroupConfirmationSchema } from '../-schemas/delete-group-confirmation'
+import { useGroupRecord } from '../../-hooks/use-group-record'
 
 export const useGroupDeletePage = () => {
   const params = useParams({

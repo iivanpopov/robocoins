@@ -2,11 +2,11 @@ import { useTranslate } from '@kanjou/react'
 
 import { AlertDialog, Button, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components'
-import type { GoogleSettingsNotice } from '#/routes/-lib'
+import { InlineError } from '#/routes/-components/inline-error'
+import type { GoogleSettingsNotice } from '#/routes/-lib/google-oauth-notice'
 
 import { MaskedReadOnlyField } from '../masked-read-only-field'
-import { useGoogleAccountSettings } from './hooks'
+import { useGoogleAccountSettings } from './hooks/use-google-account-settings'
 
 import styles from './google-account-settings.module.css'
 

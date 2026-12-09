@@ -1,4 +1,4 @@
-import { BOARD_INDICES, BOARD_SIZE } from '../constants'
+import { BOARD_INDICES, BOARD_SIZE } from '../constants/constants'
 
 export const getBoardOutline = (board: ReadonlySet<number>) => {
   const segments = []

@@ -9,15 +9,14 @@ import { useGetGroupByIdGroupIdGroupIdGet } from '#/api/hooks/useGetGroupByIdGro
 import { getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions } from '#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet'
 import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
 import type { GroupPracticeAwardResponse } from '#/api/types'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
-import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
-import {
-  isUnknownResultError,
-  runWithTimeout,
-} from '#/routes/_authorized/_navigation/_admin/admin/-lib'
+import { useDisclosure } from '#/hooks/use-disclosure'
+import { UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
+import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib/get-student-transactions-query-options'
+import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib/invalidate-student-balance-caches'
+import { isUnknownResultError } from '#/routes/_authorized/_navigation/_admin/admin/-lib/is-unknown-result-error'
+import { runWithTimeout } from '#/routes/_authorized/_navigation/_admin/admin/-lib/run-with-timeout'
 
-import { GROUP_FILTER_ALL } from '../../../-constants'
+import { GROUP_FILTER_ALL } from '../../../-constants/constants'
 
 export const usePracticePage = () => {
   const search = useSearch({
@@ -27,7 +26,7 @@ export const usePracticePage = () => {
 
   const [query, setQuery] = useState('')
   const [courseFilter, setCourseFilter] = useState(GROUP_FILTER_ALL)
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false)
+  const confirmDialog = useDisclosure()
   const [awardResult, setAwardResult] = useState<GroupPracticeAwardResponse | null>(null)
   const [unknownResult, setUnknownResult] = useState(false)
   const [unknownHistoryChecked, setUnknownHistoryChecked] = useState(false)
@@ -122,12 +121,12 @@ export const usePracticePage = () => {
   const handleRequestAward = () => {
     if (!selectedGroup || isAwardingReference.current || isAwarding || awardResult || unknownResult)
       return
-    setIsConfirmOpen(true)
+    confirmDialog.open()
   }
 
   const handleConfirmOpenChange = (isOpen: boolean) => {
     if (isOpen || isAwardingReference.current || isAwarding) return
-    setIsConfirmOpen(false)
+    confirmDialog.close()
   }
 
   const handleConfirmAward = () => {
@@ -141,7 +140,7 @@ export const usePracticePage = () => {
       return
     }
 
-    setIsConfirmOpen(false)
+    confirmDialog.close()
     void runAward(selectedGroup.id)
   }
 
@@ -317,7 +316,7 @@ export const usePracticePage = () => {
       groupStudents,
       groupStudentNames,
       groupStudentsCount: groupQuery.data?.students_count ?? selectedGroup?.studentsCount ?? 0,
-      isConfirmOpen,
+      isConfirmOpen: confirmDialog.isOpen,
       awardResult,
       unknownResult,
       unknownHistoryChecked,

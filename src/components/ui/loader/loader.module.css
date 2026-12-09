@@ -1,11 +1,13 @@
-.icon {
-  animation: spin 1s linear infinite;
+.root {
+  &[data-grow] {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+  }
 }
 
-.grow {
-  display: flex;
-  flex: 1;
-  justify-content: center;
+.icon {
+  animation: spin 1s linear infinite;
 }
 
 @keyframes spin {

@@ -3,7 +3,16 @@ import { defineRule, type ESTree } from 'vite-plus/lint/plugins'
 import { isKebabCase } from '../lib/naming'
 import { getSrcRelativePath } from '../lib/path'
 
-const FORBIDDEN_SLICES = new Set(['utils', 'types', 'actions', '-utils', '-types', '-actions'])
+const FORBIDDEN_SLICES = new Set([
+  'utils',
+  'types',
+  'actions',
+  'helpers',
+  '-utils',
+  '-types',
+  '-actions',
+  '-helpers',
+])
 const SLICE_DIRS = new Set([
   'components',
   'hooks',
@@ -127,7 +136,7 @@ export const fractalStructureRule = defineRule({
     type: 'suggestion',
     docs: {
       description:
-        'Enforce kebab-case paths, allowed fractal slices, no *.test.* files, type-only src/types, and slice isolation',
+        'Enforce kebab-case paths, allowed fractal slices, type-only src/types, and slice isolation',
     },
     schema: [],
   },
@@ -139,14 +148,6 @@ export const fractalStructureRule = defineRule({
       }
 
       const segments = rel.split('/')
-      const fileName = segments.at(-1) ?? ''
-
-      if (/\.test\./.test(fileName)) {
-        context.report({
-          node: program,
-          message: 'Test files (`*.test.*`) are not allowed in this repository.',
-        })
-      }
 
       for (let i = 0; i < segments.length; i += 1) {
         const segment = segments[i]

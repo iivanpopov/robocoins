@@ -4,10 +4,10 @@ import type { CSSProperties } from 'react'
 
 import { Button, Field, InputGroup, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { validateGoogleLoginSearch } from '#/routes/-lib'
+import { validateGoogleLoginSearch } from '#/routes/-lib/google-oauth-notice'
 
-import { AuthLayout } from '../-components'
-import { useLoginPage } from './-hooks'
+import { AuthLayout } from '../-components/auth-layout'
+import { useLoginPage } from './-hooks/use-login-page'
 
 import styles from './index.module.css'
 

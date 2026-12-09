@@ -2,8 +2,8 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import type { CourseCategoryKey } from '#/api/types'
-import { LearningCard } from '#/routes/-components'
-import { formatGroupSchedule } from '#/routes/-lib'
+import { LearningCard } from '#/routes/-components/learning-card'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 
 export interface AdminGroupRowTeacher {
   userId: number

@@ -1,8 +1,8 @@
 import { type ReactNode, useMemo, useState } from 'react'
 
 import { registerDraft } from '../../-lib/register-draft'
-import type { RegisterDraft } from '../../-schemas'
-import { RegisterContext } from './lib'
+import type { RegisterDraft } from '../../-schemas/schemas'
+import { RegisterContext } from './lib/register-context'
 
 export interface RegisterProviderProps {
   initialState: RegisterDraft

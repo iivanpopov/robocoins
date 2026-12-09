@@ -1,6 +1,6 @@
 import type { CourseCategoryKey, CourseResponse } from '#/api/types'
 
-import { COURSE_CATEGORIES } from '../-constants'
+import { COURSE_CATEGORIES } from '../-constants/constants'
 
 export interface CourseCategorySummary {
   category: CourseCategoryKey

@@ -3,8 +3,8 @@
 import { useNavigate, useRouteContext, type NavigateOptions } from '@tanstack/react-router'
 
 import type { UserRoleKey } from '#/api/types'
-import { useResolvedPathname } from '#/routes/-hooks'
-import { getTabViewTransition } from '#/routes/-lib'
+import { useResolvedPathname } from '#/routes/-hooks/use-resolved-pathname'
+import { getTabViewTransition } from '#/routes/-lib/get-tab-view-transition'
 
 interface NavigationItem {
   to: NonNullable<NavigateOptions['to']>

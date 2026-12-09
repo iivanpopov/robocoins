@@ -1,6 +1,6 @@
 import { createContext } from 'react'
 
-import type { RegisterDraft } from '../../../-schemas'
+import type { RegisterDraft } from '../../../-schemas/schemas'
 
 interface RegisterContextValue {
   accessCode: string | undefined

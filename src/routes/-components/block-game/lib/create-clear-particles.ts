@@ -1,4 +1,4 @@
-import { BOARD_SIZE } from '../constants'
+import { BOARD_SIZE } from '../constants/constants'
 import type { getCompletedLines } from './board'
 
 export const createClearParticles = (lines: ReturnType<typeof getCompletedLines>) => {

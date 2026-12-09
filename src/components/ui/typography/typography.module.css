@@ -1,27 +1,29 @@
-.title,
-.subtitle,
-.accent {
-  font-weight: var(--heading-weight);
-  line-height: var(--heading-line-height);
-  letter-spacing: var(--heading-letter-spacing);
-}
+.root {
+  &[data-variant='title'],
+  &[data-variant='subtitle'],
+  &[data-variant='accent'] {
+    font-weight: var(--heading-weight);
+    line-height: var(--heading-line-height);
+    letter-spacing: var(--heading-letter-spacing);
+  }
 
-.title {
-  font-size: 2.5rem;
-}
+  &[data-variant='title'] {
+    font-size: 2.5rem;
+  }
 
-.subtitle {
-  font-size: 1.5rem;
-}
+  &[data-variant='subtitle'] {
+    font-size: 1.5rem;
+  }
 
-.accent {
-  font-size: 2.5rem;
-  color: var(--foreground);
-}
+  &[data-variant='accent'] {
+    font-size: 2.5rem;
+    color: var(--foreground);
+  }
 
-.caption {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: #404040;
+  &[data-variant='caption'] {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #404040;
+  }
 }

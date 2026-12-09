@@ -1,4 +1,4 @@
-import { DAY_DURATION_IN_MS } from '../../../-constants'
+import { DAY_DURATION_IN_MS } from '../../../-constants/constants'
 
 export const getHistoryDateMessage = (date: string, today: number) => {
   const daysAgo = (today - Date.parse(date)) / DAY_DURATION_IN_MS

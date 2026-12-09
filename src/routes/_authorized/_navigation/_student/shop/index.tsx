@@ -7,12 +7,14 @@ import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions }
 import type { StudentProfileResponse } from '#/api/types'
 import { Button, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
+import { queryClient } from '#/routes/-lib/query'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
 
-import { getStudentRewardCategoriesQueryOptions } from '../-lib'
-import { RewardArtwork, RewardSymbol } from './-components'
-import { useShopPage } from './-hooks'
+import { getStudentRewardCategoriesQueryOptions } from '../-lib/reward-eligibility'
+import { RewardArtwork } from './-components/reward-artwork'
+import { RewardSymbol } from './-components/reward-symbol'
+import { useShopPage } from './-hooks/use-shop-page'
 
 import styles from './index.module.css'
 
@@ -28,10 +30,8 @@ const ShopPage = () => {
   return (
     <main className={styles.shop} data-galaxy="" ref={refs.map}>
       <header
-        className={cn(
-          styles.shopHeader,
-          !state.isRewardActive && state.isListView && styles.shopHeaderSolid,
-        )}
+        className={styles.shopHeader}
+        data-solid={(!state.isRewardActive && state.isListView) || undefined}
       >
         {!state.isRewardActive && (
           <div className={styles.viewSwitch} role="group" aria-label={t('shop.view.label')}>
@@ -74,10 +74,8 @@ const ShopPage = () => {
         <SpaceBackground className={styles.starBackground} ref={refs.background} variant="shop" />
       </div>
       <div
-        className={cn(
-          styles.starField,
-          (state.isRewardVisible || state.isListView) && styles.starFieldHidden,
-        )}
+        className={styles.starField}
+        data-hidden={state.isRewardVisible || state.isListView || undefined}
         aria-hidden={state.isRewardActive || state.isListView}
         inert={state.isRewardActive || state.isListView}
         onPointerDown={functions.handlePointerDown}
@@ -154,7 +152,7 @@ const ShopPage = () => {
       )}
       {state.isRewardVisible && !!state.selectedReward && (
         <section
-          className={cn(styles.detail, state.isClosingReward && styles.detailClosing)}
+          className={styles.detail}
           data-shop-reward={state.isRewardOpen || undefined}
           data-shop-reward-closing={state.isClosingReward || undefined}
           onAnimationEnd={functions.handleRewardAnimationEnd}
@@ -242,11 +240,9 @@ export const Route = createFileRoute('/_authorized/_navigation/_student/shop/')(
   loader: async (props) => {
     const profile = props.context.user as StudentProfileResponse
     await Promise.allSettled([
-      props.context.queryClient.query(getShopRewardsShopGetQueryOptions()),
-      props.context.queryClient.query(
-        getStudentRewardCategoriesQueryOptions(props.context.queryClient, profile),
-      ),
-      props.context.queryClient
+      queryClient.query(getShopRewardsShopGetQueryOptions()),
+      queryClient.query(getStudentRewardCategoriesQueryOptions(queryClient, profile)),
+      queryClient
         .query(
           getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({
             path: { student_id: profile.id },

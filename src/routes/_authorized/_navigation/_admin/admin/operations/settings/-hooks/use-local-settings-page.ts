@@ -3,12 +3,12 @@ import { useState } from 'react'
 
 import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { useForm } from '#/hooks'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
+import { useForm } from '#/hooks/use-form'
+import { UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
 
-import { getInvalidTariffReasonKeys } from '../-lib'
-import { CorrectionStateSchema, TariffStateSchema } from '../-schemas'
-import type { LocalCorrectionDraft, LocalTariffDraft } from '../../-lib'
+import { getInvalidTariffReasonKeys } from '../-lib/tariff'
+import { CorrectionStateSchema, TariffStateSchema } from '../-schemas/schemas'
+import type { LocalCorrectionDraft, LocalTariffDraft } from '../../-lib/operations'
 
 interface CorrectionValues {
   studentId: string

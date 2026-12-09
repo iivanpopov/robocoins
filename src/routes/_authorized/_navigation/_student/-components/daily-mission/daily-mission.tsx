@@ -2,9 +2,9 @@ import { useTranslate } from '@kanjou/react'
 
 import { useGetDailyTaskDailyStudentIdDailyTaskGet } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
 import { useGetStudentStreakStudentStudentIdStreakGet } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
-import { getStreakDays } from '#/routes/_authorized/-lib'
+import { getStreakDays } from '#/routes/_authorized/-lib/get-streak-days'
 
-import { MissionWeek } from './components'
+import { MissionWeek } from './components/mission-week'
 
 import styles from './daily-mission.module.css'
 

@@ -3,13 +3,14 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { Button, IconButton, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 
-import { RewardCategoryName, RewardFields } from '../-components'
-import { getRewardError } from '../-lib'
-import { focusResultHeading } from '../../-lib'
-import { useCreateRewardPage } from './-hooks'
+import { RewardCategoryName } from '../-components/reward-category-name'
+import { RewardFields } from '../-components/reward-fields'
+import { getRewardError } from '../-lib/get-reward-request-error'
+import { focusResultHeading } from '../../-lib/focus-result-heading'
+import { useCreateRewardPage } from './-hooks/use-create-reward-page'
 
 import styles from './index.module.css'
 

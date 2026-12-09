@@ -9,7 +9,7 @@ import { useRegisterTeacherTeacherRegisterPost } from '#/api/hooks/useRegisterTe
 import { toast } from '#/components/ui'
 import { useField } from '#/hooks/use-field'
 
-import { TeacherRegistrationSchema } from '../-schemas'
+import { TeacherRegistrationSchema } from '../-schemas/teacher-registration'
 
 export const useTeacherRegistrationPage = () => {
   const navigate = useNavigate()

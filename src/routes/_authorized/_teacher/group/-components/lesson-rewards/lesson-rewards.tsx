@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import { cn } from '#/lib/cn'
 
-import { useLessonRewards } from './hooks'
+import { useLessonRewards } from './hooks/use-lesson-rewards'
 
 import recencyStyles from '../reward-recency.module.css'
 import styles from './lesson-rewards.module.css'

@@ -62,7 +62,11 @@ export const sliceExportsRule = defineRule({
       if (!sliceCtx) {
         return
       }
-      if (sliceCtx.fileName === 'index.ts' || sliceCtx.fileName === 'index.tsx') {
+      if (
+        sliceCtx.fileName === 'index.ts' ||
+        sliceCtx.fileName === 'index.tsx' ||
+        /\.(?:test|component|browser)\.tsx?$/.test(sliceCtx.fileName)
+      ) {
         return
       }
 

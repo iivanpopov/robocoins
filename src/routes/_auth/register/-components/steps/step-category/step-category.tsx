@@ -1,12 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 
 import { Button, Loader, Typography } from '#/components/ui'
-import { LearningCard } from '#/routes/-components'
-import { AuthLayout } from '#/routes/_auth/-components'
+import { LearningCard } from '#/routes/-components/learning-card'
+import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
-import { RegisterStep } from '../../../-constants'
+import { RegisterStep } from '../../../-constants/enum'
 import { RegisterStepHeader } from '../../register-step-header'
-import { useStepCategory } from './hooks'
+import { useStepCategory } from './hooks/use-step-category'
 
 import styles from './step-category.module.css'
 

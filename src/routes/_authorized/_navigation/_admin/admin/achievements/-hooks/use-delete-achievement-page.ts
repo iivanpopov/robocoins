@@ -8,13 +8,14 @@ import {
   useGetAchievementsAchievementsGet,
 } from '#/api/hooks/useGetAchievementsAchievementsGet'
 import type { AchievementResponse } from '#/api/types'
+import { useDisclosure } from '#/hooks/use-disclosure'
 
 export const useDeleteAchievementPage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/',
   })
 
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const dialog = useDisclosure()
   const [deletedAchievement, setDeletedAchievement] = useState<AchievementResponse | null>(null)
 
   const queryClient = useQueryClient()
@@ -43,14 +44,14 @@ export const useDeleteAchievementPage = () => {
   })
 
   const handleDialogOpenChange = (isOpen: boolean) => {
-    setIsDialogOpen(isOpen)
+    dialog.toggle(isOpen)
   }
 
   const handleConfirmDelete = () => {
     if (!achievement || deleteMutation.isPending) return
 
     setDeletedAchievement(achievement)
-    setIsDialogOpen(false)
+    dialog.close()
     deleteMutation.mutate({ path: { achievement_id: achievement.id } })
   }
 
@@ -66,7 +67,7 @@ export const useDeleteAchievementPage = () => {
       achievementId: params.achievementId,
       achievement,
       deletedAchievement,
-      isDialogOpen,
+      isDialogOpen: dialog.isOpen,
       isPending: achievementsQuery.isPending,
       isError: achievementsQuery.isError,
       isFetching: achievementsQuery.isFetching,

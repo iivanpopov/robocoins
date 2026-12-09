@@ -2,7 +2,7 @@ import { TranslateProvider } from '@kanjou/react'
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import messages from 'virtual:kanjou/uk/student'
 
-import { getHomePath } from '#/routes/-lib'
+import { getHomePath } from '#/routes/-lib/get-home-path'
 
 const StudentTranslationLayout = () => {
   return (

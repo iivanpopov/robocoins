@@ -4,7 +4,7 @@ import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/a
 
 import { ReasonIcon } from '../reason-icon'
 import { RulesDrawer } from '../rules-drawer'
-import { WAY_DESCRIPTIONS, WAYS_LIMIT } from './constants'
+import { WAY_DESCRIPTIONS, WAYS_LIMIT } from './constants/constants'
 
 import styles from './earn-ways.module.css'
 

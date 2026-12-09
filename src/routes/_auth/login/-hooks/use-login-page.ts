@@ -1,20 +1,21 @@
 import { useMutation } from '@tanstack/react-query'
 import { useSearch } from '@tanstack/react-router'
-import { type SyntheticEvent, useState } from 'react'
+import { type SyntheticEvent } from 'react'
 
 import { useLoginAuthLoginPost } from '#/api/hooks/useLoginAuthLoginPost'
+import { useDisclosure } from '#/hooks/use-disclosure'
 import { useField } from '#/hooks/use-field'
 import { useKeyboardInset } from '#/hooks/use-keyboard-inset'
-import { getHomePath } from '#/routes/-lib'
+import { getHomePath } from '#/routes/-lib/get-home-path'
 import { startGoogleOAuth } from '#/routes/-lib/google-oauth'
 
-import { LoginStateSchema } from '../-schemas'
+import { LoginStateSchema } from '../-schemas/schemas'
 
 export const useLoginPage = () => {
   const search = useSearch({ from: '/_auth/login/' })
 
-  const [showGoogleNotice, setShowGoogleNotice] = useState(true)
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false)
+  const googleNotice = useDisclosure(true)
+  const passwordVisibility = useDisclosure()
   const keyboardInset = useKeyboardInset()
 
   const loginMutation = useLoginAuthLoginPost({
@@ -32,7 +33,7 @@ export const useLoginPage = () => {
 
   const isSignInDisabled = loginMutation.isPending || googleMutation.isPending
   const hasPasswordError = !!(passwordField.error || loginMutation.isError)
-  const passwordType = isPasswordVisible ? 'text' : 'password'
+  const passwordType = passwordVisibility.isOpen ? 'text' : 'password'
 
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -42,19 +43,19 @@ export const useLoginPage = () => {
 
   const handleGoogleLogin = () => {
     if (googleMutation.isPending || loginMutation.isPending) return
-    setShowGoogleNotice(false)
+    googleNotice.close()
     googleMutation.mutate()
   }
 
   const handleTogglePassword = () => {
-    setIsPasswordVisible((isVisible) => !isVisible)
+    passwordVisibility.toggle()
   }
 
   return {
     state: {
       isSignInDisabled,
-      googleNotice: showGoogleNotice && search.google,
-      isPasswordVisible,
+      googleNotice: googleNotice.isOpen && search.google,
+      isPasswordVisible: passwordVisibility.isOpen,
       passwordType,
       hasPasswordError,
       keyboardInset,

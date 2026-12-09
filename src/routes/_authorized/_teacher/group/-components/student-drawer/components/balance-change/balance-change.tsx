@@ -3,10 +3,10 @@ import type { ReactNode } from 'react'
 
 import { Button, ChipGroup, Drawer, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components'
-import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants'
+import { InlineError } from '#/routes/-components/inline-error'
+import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants/enum'
 
-import { useBalanceChange } from './hooks'
+import { useBalanceChange } from './hooks/use-balance-change'
 
 import styles from './balance-change.module.css'
 

@@ -4,16 +4,17 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { queryClient } from '#/routes/-lib/query'
 
 import {
   AMOUNT_INPUT_MAX_LENGTH,
   EXPLANATION_MAX_LENGTH,
   TARIFF_INPUT_MAX_LENGTH,
-} from '../-constants'
-import { LocalDraftNotice } from './-components'
-import { useLocalSettingsPage } from './-hooks'
+} from '../-constants/constants'
+import { LocalDraftNotice } from './-components/local-draft-notice'
+import { useLocalSettingsPage } from './-hooks/use-local-settings-page'
 
 import styles from './index.module.css'
 
@@ -284,12 +285,10 @@ const LocalSettingsPage = () => {
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/operations/settings/')({
-  loader: async (props) => {
+  loader: async () => {
     await Promise.all([
-      props.context.queryClient
-        .query(getAllStudentsStudentGetQueryOptions())
-        .catch(() => undefined),
-      props.context.queryClient
+      queryClient.query(getAllStudentsStudentGetQueryOptions()).catch(() => undefined),
+      queryClient
         .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
         .catch(() => undefined),
     ])

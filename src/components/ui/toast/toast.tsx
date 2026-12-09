@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 
 import { Button } from '#/components/ui/button'
 
-import { toast } from './lib'
+import { toast } from './lib/toast-manager'
 
 import styles from './toast.module.css'
 

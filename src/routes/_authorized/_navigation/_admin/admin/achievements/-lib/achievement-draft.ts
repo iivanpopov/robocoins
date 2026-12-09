@@ -3,12 +3,26 @@ import * as v from 'valibot'
 import { AchievementType, type AchievementCreateRequest } from '#/api/types'
 import { getAchievementArtworkIcon } from '#/routes/_authorized/-components/achievements'
 
-import type { AchievementDraft, AchievementDraftErrors } from '../-lib'
 import {
   AchievementDescriptionSchema,
   AchievementNameSchema,
   AchievementRequiredCoinsSchema,
-} from '../-schemas'
+} from '../-schemas/schemas'
+
+export interface AchievementDraft {
+  name: string
+  description: string
+  requiredCoins: string
+}
+
+export type AchievementDraftField = 'name' | 'description' | 'requiredCoins'
+
+export type AchievementDraftError =
+  | 'admin.achievements.validation.name'
+  | 'admin.achievements.validation.description'
+  | 'admin.achievements.validation.required'
+
+export type AchievementDraftErrors = Partial<Record<AchievementDraftField, AchievementDraftError>>
 
 export const createEmptyAchievementDraft = (): AchievementDraft => {
   return { name: '', description: '', requiredCoins: '' }

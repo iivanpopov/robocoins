@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react'
 
-import { BoardCell } from './components'
-import { BOARD_INDICES, BOARD_SIZE } from './constants'
-import { useBlockGame } from './hooks'
+import { BoardCell } from './components/board-cell'
+import { BOARD_INDICES, BOARD_SIZE } from './constants/constants'
+import { useBlockGame } from './hooks/use-block-game'
 
 import styles from './block-game.module.css'
 

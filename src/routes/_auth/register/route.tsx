@@ -3,9 +3,10 @@ import * as v from 'valibot'
 
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { CourseCategory } from '#/api/types'
+import { queryClient } from '#/routes/-lib/query'
 
 import { RegisterProvider } from './-components/register-provider'
-import { RegisterStep } from './-constants'
+import { RegisterStep } from './-constants/enum'
 import { registerDraft } from './-lib/register-draft'
 
 const RouteSearchSchema = v.object({
@@ -27,8 +28,8 @@ const RouteComponent = () => {
 export const Route = createFileRoute('/_auth/register')({
   component: RouteComponent,
   validateSearch: RouteSearchSchema,
-  loader: async (props) => {
-    await props.context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
+  loader: async () => {
+    await queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
     return registerDraft.get()
   },
 })

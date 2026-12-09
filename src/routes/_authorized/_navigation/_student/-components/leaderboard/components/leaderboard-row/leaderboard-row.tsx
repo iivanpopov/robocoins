@@ -1,7 +1,6 @@
 import { useTranslate } from '@kanjou/react'
 
 import type { BalanceLeaderboardEntry } from '#/api/types'
-import { cn } from '#/lib/cn'
 import { UserAvatar } from '#/routes/-components/user-avatar'
 
 import styles from './leaderboard-row.module.css'
@@ -15,7 +14,7 @@ export const LeaderboardRow = ({ isCurrent, entry }: LeaderboardRowProps) => {
   const t = useTranslate()
 
   return (
-    <div className={cn(styles.row, isCurrent && styles.current)}>
+    <div className={styles.row} data-current={isCurrent || undefined}>
       <span className={styles.rank} aria-label={t('ranking.place', { rank: entry.rank })}>
         {entry.rank <= 3 && <span aria-hidden="true">{['🥇', '🥈', '🥉'][entry.rank - 1]}</span>}
         {entry.rank > 3 && <span aria-hidden="true">#{entry.rank}</span>}

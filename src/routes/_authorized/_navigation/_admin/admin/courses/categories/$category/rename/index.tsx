@@ -4,9 +4,10 @@ import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 import { Button, Field, IconButton, Input } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 
-import { CourseForm, ResultPanel } from '../../../-components'
-import { parseCategoryKeyParams } from '../../../-lib'
-import { useCategoryRenamePage } from './-hooks'
+import { CourseForm } from '../../../-components/course-form'
+import { ResultPanel } from '../../../-components/result-panel'
+import { parseCategoryKeyParams } from '../../../-lib/parse-category-params'
+import { useCategoryRenamePage } from './-hooks/use-category-rename-page'
 
 import styles from './index.module.css'
 

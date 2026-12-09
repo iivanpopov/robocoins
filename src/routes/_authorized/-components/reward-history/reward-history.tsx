@@ -2,12 +2,12 @@ import { useTranslate } from '@kanjou/react'
 import { type ReactNode } from 'react'
 
 import { Button, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { InlineError, Page } from '#/routes/-components'
-import { formatSignedAmount } from '#/routes/-lib'
-import { isTransactionCancellable } from '#/routes/_authorized/-lib'
+import { InlineError } from '#/routes/-components/inline-error'
+import { Page } from '#/routes/-components/page'
+import { formatSignedAmount } from '#/routes/-lib/format-signed-amount'
+import { isTransactionCancellable } from '#/routes/_authorized/-lib/is-transaction-cancellable'
 
-import { useRewardHistory } from './hooks'
+import { useRewardHistory } from './hooks/use-reward-history'
 
 import styles from './reward-history.module.css'
 
@@ -52,11 +52,9 @@ export const RewardHistory = (props: RewardHistoryProps) => {
               {t('history.date', { date: new Date(transaction.created_at) })}
             </time>
             <strong
-              className={cn(
-                styles.amount,
-                transaction.operation === 'deposit' && styles.deposit,
-                !!transaction.cancelled_at && styles.cancelled,
-              )}
+              className={styles.amount}
+              data-operation={transaction.operation}
+              data-cancelled={!!transaction.cancelled_at || undefined}
             >
               {transaction.operation === 'deposit' && formatSignedAmount(transaction.amount)}
               {transaction.operation !== 'deposit' && formatSignedAmount(-transaction.amount)}

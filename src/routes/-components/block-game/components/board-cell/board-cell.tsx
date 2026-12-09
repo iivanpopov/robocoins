@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-import { BOARD_INDICES, BOARD_SIZE } from '../../constants'
+import { BOARD_INDICES, BOARD_SIZE } from '../../constants/constants'
 
 import styles from './board-cell.module.css'
 

@@ -1,8 +1,8 @@
-import type { Avatar, AvailableAvatarRing, AvatarRing } from '#/routes/-constants'
+import type { Avatar, AvailableAvatarRing, AvatarRing } from '#/routes/-constants/constants'
 
 import { UserAvatar } from '../user-avatar'
 import { VisualPicker } from '../visual-picker'
-import { useEffectPicker } from './hooks'
+import { useEffectPicker } from './hooks/use-effect-picker'
 
 export interface EffectPickerProps {
   name: string

@@ -1,4 +1,4 @@
-import { getHttpStatus } from '#/routes/-lib'
+import { getHttpStatus } from '#/routes/-lib/request-error'
 
 export const getAchievementError = (error: unknown) => {
   const status = getHttpStatus(error)

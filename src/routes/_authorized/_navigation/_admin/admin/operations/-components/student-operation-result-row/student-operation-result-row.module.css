@@ -35,25 +35,25 @@
   color: var(--muted-foreground);
   background: var(--background);
   border-radius: var(--rounded-full);
-}
 
-.success {
-  color: var(--success-text);
-  background: color-mix(in srgb, var(--success) 18%, var(--background));
-}
+  &[data-status='success'] {
+    color: var(--success-text);
+    background: color-mix(in srgb, var(--success) 18%, var(--background));
+  }
 
-.failure {
-  color: var(--error-text);
-  background: color-mix(in srgb, var(--error) 12%, var(--background));
-}
+  &[data-status='failure'] {
+    color: var(--error-text);
+    background: color-mix(in srgb, var(--error) 12%, var(--background));
+  }
 
-.unknown {
-  color: var(--foreground);
-  background: color-mix(in srgb, var(--brand) 18%, var(--background));
-}
+  &[data-status='unknown'] {
+    color: var(--foreground);
+    background: color-mix(in srgb, var(--brand) 18%, var(--background));
+  }
 
-.pending {
-  color: var(--muted-foreground);
+  &[data-status='pending'] {
+    color: var(--muted-foreground);
+  }
 }
 
 .details {

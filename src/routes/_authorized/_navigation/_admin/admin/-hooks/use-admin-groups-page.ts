@@ -5,10 +5,11 @@ import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions } from '#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet'
 import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
 import type { CourseCategoryKey } from '#/api/types'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
+import { useDisclosure } from '#/hooks/use-disclosure'
+import { UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
 
-import type { AdminGroupRowData } from '../-components'
-import { GROUP_FILTER_ALL } from '../-constants'
+import type { AdminGroupRowData } from '../-components/admin-group-row'
+import { GROUP_FILTER_ALL } from '../-constants/constants'
 
 export interface AdminGroupTeacherOption {
   userId: number
@@ -20,7 +21,7 @@ export const useAdminGroupsPage = () => {
   const [courseFilter, setCourseFilter] = useState(GROUP_FILTER_ALL)
   const [categoryFilter, setCategoryFilter] = useState<string>(GROUP_FILTER_ALL)
   const [teacherFilter, setTeacherFilter] = useState(GROUP_FILTER_ALL)
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false)
+  const filters = useDisclosure()
 
   const coursesQuery = useGetCoursesCourseGet({
     query: { throwOnError: true },
@@ -50,7 +51,7 @@ export const useAdminGroupsPage = () => {
   }
 
   const handleFiltersToggle = () => {
-    setIsFiltersOpen((value) => !value)
+    filters.toggle()
   }
 
   const handleClearFilters = () => {
@@ -180,7 +181,7 @@ export const useAdminGroupsPage = () => {
       selectedCourse,
       selectedCategory,
       selectedTeacher,
-      isFiltersOpen,
+      isFiltersOpen: filters.isOpen,
       groups,
       courses,
       teacherOptions,

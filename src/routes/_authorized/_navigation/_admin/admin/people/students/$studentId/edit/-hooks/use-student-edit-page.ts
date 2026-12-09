@@ -10,10 +10,13 @@ import {
   useGetStudentByIdStudentStudentIdGet,
 } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useField } from '#/hooks/use-field'
-import { AVATARS, type Avatar } from '#/routes/-constants'
+import { AVATARS, type Avatar } from '#/routes/-constants/constants'
 
-import { invalidateStudentProfileCaches } from '../../-lib'
-import { EditStudentAvatarStateSchema, EditStudentNicknameStateSchema } from '../../-schemas'
+import { invalidateStudentProfileCaches } from '../../-lib/invalidate-student-profile-caches'
+import {
+  EditStudentAvatarStateSchema,
+  EditStudentNicknameStateSchema,
+} from '../../-schemas/schemas'
 
 export const useStudentEditPage = () => {
   const navigate = useNavigate()

@@ -8,7 +8,7 @@ import type {
   MembershipOperationMode,
   MembershipOperationResult,
   MembershipRemovalStatus,
-} from '../../-lib'
+} from '../../-lib/membership'
 
 import styles from './membership-result-panel.module.css'
 

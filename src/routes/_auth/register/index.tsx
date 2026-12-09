@@ -8,7 +8,7 @@ import StepCourse from './-components/steps/step-course'
 import { StepName } from './-components/steps/step-name'
 import StepSuccess from './-components/steps/step-success'
 import StepView from './-components/steps/step-view'
-import { RegisterStep } from './-constants'
+import { RegisterStep } from './-constants/enum'
 
 import styles from './index.module.css'
 

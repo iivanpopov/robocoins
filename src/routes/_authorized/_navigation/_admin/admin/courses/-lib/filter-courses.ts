@@ -1,5 +1,5 @@
 import type { CourseResponse } from '#/api/types'
-import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
+import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants/constants'
 
 export interface CourseFilter {
   query: string

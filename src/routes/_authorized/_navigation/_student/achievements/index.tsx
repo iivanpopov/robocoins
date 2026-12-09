@@ -4,10 +4,12 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
 import type { StudentProfileResponse } from '#/api/types'
 import { IconButton, Loader } from '#/components/ui'
-import { InlineError, Page } from '#/routes/-components'
-import { AchievementShowcaseItem } from '#/routes/_authorized/-components'
+import { InlineError } from '#/routes/-components/inline-error'
+import { Page } from '#/routes/-components/page'
+import { queryClient } from '#/routes/-lib/query'
+import { AchievementShowcaseItem } from '#/routes/_authorized/-components/achievements'
 
-import { useAchievementsPage } from './-hooks'
+import { useAchievementsPage } from './-hooks/use-achievements-page'
 
 import styles from './index.module.css'
 
@@ -72,7 +74,7 @@ const AchievementsPage = () => {
 export const Route = createFileRoute('/_authorized/_navigation/_student/achievements/')({
   loader: async (props) => {
     const profile = props.context.user as StudentProfileResponse
-    await props.context.queryClient
+    await queryClient
       .query(
         getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions({
           path: { student_id: profile.id },

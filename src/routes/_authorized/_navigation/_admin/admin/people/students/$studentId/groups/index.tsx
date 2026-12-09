@@ -2,14 +2,15 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, IconButton, Loader, SectionHeader, Select } from '#/components/ui'
-import { LearningCard, RequestError } from '#/routes/-components'
+import { LearningCard } from '#/routes/-components/learning-card'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import { formatGroupSchedule } from '#/routes/-lib'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 
-import { parseStudentIdParams } from '../-lib'
-import { MembershipResultPanel } from '../../../../-components'
-import { useStudentGroupsPage } from './-hooks'
+import { parseStudentIdParams } from '../-lib/parse-student-id-params'
+import { MembershipResultPanel } from '../../../../-components/membership-result-panel'
+import { useStudentGroupsPage } from './-hooks/use-student-groups-page'
 
 import styles from './index.module.css'
 

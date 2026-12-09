@@ -2,8 +2,9 @@ import { useNavigate, useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 
 import { useGetShopRewardShopRewardIdGet } from '#/api/hooks/useGetShopRewardShopRewardIdGet'
+import { useDisclosure } from '#/hooks/use-disclosure'
 
-import type { RewardActionNotice } from '../../-lib'
+import type { RewardActionNotice } from '../../-lib/reward-draft'
 
 export const useRewardDetailPage = () => {
   const navigate = useNavigate()
@@ -11,9 +12,9 @@ export const useRewardDetailPage = () => {
     from: '/_authorized/_navigation/_admin/admin/catalog/$rewardId/',
   })
 
-  const [isHideOpen, setIsHideOpen] = useState(false)
-  const [isShowOpen, setIsShowOpen] = useState(false)
-  const [isDeleteOpen, setIsDeleteOpen] = useState(false)
+  const hideDialog = useDisclosure()
+  const showDialog = useDisclosure()
+  const deleteDialog = useDisclosure()
   const [notice, setNotice] = useState<RewardActionNotice | null>(null)
 
   const rewardQuery = useGetShopRewardShopRewardIdGet(
@@ -22,44 +23,44 @@ export const useRewardDetailPage = () => {
   )
 
   const handleHideOpenChange = (isOpen: boolean) => {
-    setIsHideOpen(isOpen)
+    hideDialog.toggle(isOpen)
   }
 
   const handleShowOpenChange = (isOpen: boolean) => {
-    setIsShowOpen(isOpen)
+    showDialog.toggle(isOpen)
   }
 
   const handleDeleteOpenChange = (isOpen: boolean) => {
-    setIsDeleteOpen(isOpen)
+    deleteDialog.toggle(isOpen)
   }
 
   const handleOpenHide = () => {
     setNotice(null)
-    setIsHideOpen(true)
+    hideDialog.open()
   }
 
   const handleOpenShow = () => {
     setNotice(null)
-    setIsShowOpen(true)
+    showDialog.open()
   }
 
   const handleOpenDelete = () => {
     setNotice(null)
-    setIsDeleteOpen(true)
+    deleteDialog.open()
   }
 
   const handleConfirmHide = () => {
-    setIsHideOpen(false)
+    hideDialog.close()
     setNotice('hide')
   }
 
   const handleConfirmShow = () => {
-    setIsShowOpen(false)
+    showDialog.close()
     setNotice('show')
   }
 
   const handleConfirmDelete = () => {
-    setIsDeleteOpen(false)
+    deleteDialog.close()
     setNotice('delete')
   }
 
@@ -89,9 +90,9 @@ export const useRewardDetailPage = () => {
       isPending: rewardQuery.isPending,
       isError: rewardQuery.isError,
       isFetching: rewardQuery.isFetching,
-      isHideOpen,
-      isShowOpen,
-      isDeleteOpen,
+      isHideOpen: hideDialog.isOpen,
+      isShowOpen: showDialog.isOpen,
+      isDeleteOpen: deleteDialog.isOpen,
       notice,
     },
     queries: {

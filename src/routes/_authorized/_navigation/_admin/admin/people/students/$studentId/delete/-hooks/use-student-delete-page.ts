@@ -4,9 +4,10 @@ import { useState } from 'react'
 import * as v from 'valibot'
 
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
+import { useDisclosure } from '#/hooks/use-disclosure'
 import { useField } from '#/hooks/use-field'
 
-import { DeleteStudentStateSchema } from '../../-schemas'
+import { DeleteStudentStateSchema } from '../../-schemas/schemas'
 
 export const useStudentDeletePage = () => {
   const navigate = useNavigate()
@@ -16,7 +17,7 @@ export const useStudentDeletePage = () => {
 
   const studentId = params.studentId
 
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const dialog = useDisclosure()
   const [isDeletedLocally, setIsDeletedLocally] = useState(false)
 
   const studentQuery = useGetStudentByIdStudentStudentIdGet(
@@ -37,7 +38,7 @@ export const useStudentDeletePage = () => {
     onSubmit: (value) => {
       if (!studentQuery.data || isDeletedLocally) return
       if (value.trim() !== studentQuery.data.name) return
-      setIsDialogOpen(true)
+      dialog.open()
     },
   })
 
@@ -49,12 +50,12 @@ export const useStudentDeletePage = () => {
 
   const handleDialogOpenChange = (isOpen: boolean) => {
     if (isDeletedLocally) return
-    setIsDialogOpen(isOpen)
+    dialog.toggle(isOpen)
   }
 
   const handleConfirmDelete = () => {
     if (!studentQuery.data || isDeletedLocally) return
-    setIsDialogOpen(false)
+    dialog.close()
     setIsDeletedLocally(true)
   }
 
@@ -85,7 +86,7 @@ export const useStudentDeletePage = () => {
       student,
       confirmation,
       canConfirm,
-      isDialogOpen,
+      isDialogOpen: dialog.isOpen,
       isDeletedLocally,
       isPending: studentQuery.isPending,
       isError: studentQuery.isError,

@@ -1,4 +1,4 @@
-import type { parseGroupSchedule } from '#/routes/-lib'
+import type { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 
 import { getGroupLessonWindow } from './get-group-lesson-window'
 

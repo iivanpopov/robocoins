@@ -6,12 +6,13 @@ import { getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions } f
 import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { getHttpStatus, isNotFoundError } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { queryClient } from '#/routes/-lib/query'
+import { getHttpStatus, isNotFoundError } from '#/routes/-lib/request-error'
 
-import { useStudentStreakPage } from './-hooks'
-import { StudentIdParamsSchema } from './-schemas'
+import { useStudentStreakPage } from './-hooks/use-student-streak-page'
+import { StudentIdParamsSchema } from './-schemas/schemas'
 
 import styles from './index.module.css'
 
@@ -33,7 +34,7 @@ export const Route = createFileRoute(
   },
   loader: async (props) => {
     await Promise.all([
-      props.context.queryClient
+      queryClient
         .query({
           ...getStudentStreakStudentStudentIdStreakGetQueryOptions({
             path: { student_id: props.params.studentId },
@@ -43,7 +44,7 @@ export const Route = createFileRoute(
         .catch((error: unknown) => {
           if (!isNotFoundError(error)) throw error
         }),
-      props.context.queryClient.query({
+      queryClient.query({
         ...getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions({
           path: { student_id: props.params.studentId },
         }),

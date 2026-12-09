@@ -5,11 +5,17 @@ import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } 
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getGroupByIdGroupIdGroupIdGetQueryOptions } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
 import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
-import { InlineError, Page, UserCard } from '#/routes/-components'
-import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
+import { InlineError } from '#/routes/-components/inline-error'
+import { Page } from '#/routes/-components/page'
+import { UserCard } from '#/routes/-components/user-card'
+import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants/constants'
+import { queryClient } from '#/routes/-lib/query'
 
-import { LessonRewards, RewardsGuide, StudentDrawer, StudentSearchBar } from './-components'
-import { useGroupStudentsPage } from './-hooks'
+import { LessonRewards } from './-components/lesson-rewards'
+import { RewardsGuide } from './-components/rewards-guide'
+import { StudentDrawer } from './-components/student-drawer'
+import { StudentSearchBar } from './-components/student-search-bar'
+import { useGroupStudentsPage } from './-hooks/use-group-students-page'
 
 import styles from './$groupId.module.css'
 
@@ -139,15 +145,13 @@ const GroupStudentsPage = () => {
 export const Route = createFileRoute('/_authorized/_teacher/group/$groupId')({
   loader: async (props) => {
     await Promise.allSettled([
-      props.context.queryClient.query(
+      queryClient.query(
         getGroupByIdGroupIdGroupIdGetQueryOptions({
           path: { group_id: Number(props.params.groupId) },
         }),
       ),
-      props.context.queryClient.query(getCoursesCourseGetQueryOptions()),
-      props.context.queryClient.query(
-        getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions(),
-      ),
+      queryClient.query(getCoursesCourseGetQueryOptions()),
+      queryClient.query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions()),
     ])
   },
   component: GroupStudentsPage,

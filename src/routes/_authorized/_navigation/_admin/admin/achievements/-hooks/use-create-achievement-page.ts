@@ -4,13 +4,13 @@ import { useRef, useState, type SyntheticEvent } from 'react'
 import { useCreateCoinEarningAchievementAchievementsPost } from '#/api/hooks/useCreateCoinEarningAchievementAchievementsPost'
 import { getAchievementsAchievementsGetQueryKey } from '#/api/hooks/useGetAchievementsAchievementsGet'
 
-import type { AchievementDraft } from '../-lib'
+import type { AchievementDraft } from '../-lib/achievement-draft'
 import {
   createEmptyAchievementDraft,
   getAchievementDraftCoins,
   getAchievementDraftErrors,
   toCreateAchievementRequest,
-} from '../-lib'
+} from '../-lib/achievement-draft'
 
 export const useCreateAchievementPage = () => {
   const [draft, setDraft] = useState(createEmptyAchievementDraft)

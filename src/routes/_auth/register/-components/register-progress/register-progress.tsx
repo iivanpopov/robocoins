@@ -2,7 +2,8 @@ import { useTranslate } from '@kanjou/react'
 
 import { Progress } from '#/components/ui'
 
-import { RegisterStep, TOTAL_REGISTER_STEPS } from '../../-constants'
+import { TOTAL_REGISTER_STEPS } from '../../-constants/constants'
+import { RegisterStep } from '../../-constants/enum'
 
 import styles from './register-progress.module.css'
 

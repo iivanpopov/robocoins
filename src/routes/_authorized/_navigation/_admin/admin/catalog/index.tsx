@@ -2,13 +2,18 @@ import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { Button, ChipGroup, InputGroup, Loader } from '#/components/ui'
-import { RequestError, ThemedChip } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { ThemedChip } from '#/routes/-components/themed-chip'
 
-import { RewardRow } from './-components'
-import { ALL_FILTER, REWARD_FILTER_CATEGORY_OPTIONS, REWARD_TYPE_OPTIONS } from './-constants'
-import { useCatalogPage } from './-hooks'
-import { getRewardError } from './-lib'
+import { RewardRow } from './-components/reward-row'
+import {
+  ALL_FILTER,
+  REWARD_FILTER_CATEGORY_OPTIONS,
+  REWARD_TYPE_OPTIONS,
+} from './-constants/constants'
+import { useCatalogPage } from './-hooks/use-catalog-page'
+import { getRewardError } from './-lib/get-reward-request-error'
 
 import styles from './index.module.css'
 

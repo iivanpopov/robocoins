@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 
 import { prefersReducedMotion } from '#/lib/motion'
 
-import { getCameraProgress } from '../-lib'
+import { getCameraProgress } from '../-lib/map-motion'
 
 type Camera = { x: number; y: number; zoom: number }
 

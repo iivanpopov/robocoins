@@ -3,10 +3,10 @@ import type { SyntheticEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'
 
 import { useField } from '#/hooks/use-field'
-import { isNotFoundError } from '#/routes/-lib'
+import { isNotFoundError } from '#/routes/-lib/request-error'
 
-import { useGroupWithCourse } from '../../-hooks'
-import { ChangeGroupCourseStateSchema } from '../../../-schemas'
+import { useGroupWithCourse } from '../../-hooks/use-group-with-course'
+import { ChangeGroupCourseStateSchema } from '../../../-schemas/schemas'
 
 export const useGroupCoursePage = () => {
   const params = useParams({

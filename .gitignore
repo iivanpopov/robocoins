@@ -9,3 +9,7 @@ dist
 .tanstack/
 *.local*
 .wrangler
+.playwright-libs/
+playwright/.cache/
+playwright-report/
+test-results/

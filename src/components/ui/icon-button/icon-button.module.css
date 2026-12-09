@@ -31,26 +31,26 @@
 
     font-size: 1.25rem;
   }
-}
 
-.contain {
-  background: var(--background);
-  border: var(--border);
-  border-radius: var(--control-radius);
-  box-shadow: var(--control-shadow);
-}
+  &[data-variant='contain'] {
+    background: var(--background);
+    border: var(--border);
+    border-radius: var(--control-radius);
+    box-shadow: var(--control-shadow);
+  }
 
-.ghost {
-  background: transparent;
-  border: none;
-  border-radius: var(--control-radius);
-}
+  &[data-variant='ghost'] {
+    background: transparent;
+    border: none;
+    border-radius: var(--control-radius);
+  }
 
-.contain,
-.ghost {
-  &:hover:not(:disabled, [data-disabled]),
-  &[aria-pressed='true'],
-  &[data-popup-open] {
-    background: var(--brand);
+  &[data-variant='contain'],
+  &[data-variant='ghost'] {
+    &:hover:not(:disabled, [data-disabled]),
+    &[aria-pressed='true'],
+    &[data-popup-open] {
+      background: var(--brand);
+    }
   }
 }

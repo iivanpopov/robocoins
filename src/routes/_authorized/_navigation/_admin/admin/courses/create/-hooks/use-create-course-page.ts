@@ -4,9 +4,9 @@ import { useState } from 'react'
 import { useCreateCourseCoursePost } from '#/api/hooks/useCreateCourseCoursePost'
 import { getCoursesCourseGetQueryKey } from '#/api/hooks/useGetCoursesCourseGet'
 import type { CourseResponse } from '#/api/types'
-import { useForm } from '#/hooks'
+import { useForm } from '#/hooks/use-form'
 
-import { createCourseFormOptions } from '../-lib'
+import { createCourseFormOptions } from '../-lib/create-course-form-options'
 
 export const useCreateCoursePage = () => {
   const queryClient = useQueryClient()

@@ -4,8 +4,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Button, Typography } from '#/components/ui'
 import { cn } from '#/lib/cn'
 
-import { AuthLayout } from '../-components'
-import { useRealNamePage } from './-hooks'
+import { AuthLayout } from '../-components/auth-layout'
+import { useRealNamePage } from './-hooks/use-real-name-page'
 
 import styles from './index.module.css'
 

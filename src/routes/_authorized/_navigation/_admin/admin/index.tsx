@@ -3,13 +3,13 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { CourseCategory } from '#/api/types'
 import { Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { isForbiddenError } from '#/routes/-lib/request-error'
 
-import { AdminGroupRow } from './-components'
-import { GROUP_FILTER_ALL } from './-constants'
-import { useAdminGroupsPage } from './-hooks'
+import { AdminGroupRow } from './-components/admin-group-row'
+import { GROUP_FILTER_ALL } from './-constants/constants'
+import { useAdminGroupsPage } from './-hooks/use-admin-groups-page'
 
 import styles from './index.module.css'
 

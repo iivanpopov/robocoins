@@ -2,11 +2,11 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { IconButton, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { InlineError, Page } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
+import { Page } from '#/routes/-components/page'
 
 import { LeaderboardRow, OwnPlace, Podium } from '../-components/leaderboard'
-import { useLeaderboardPage } from './-hooks'
+import { useLeaderboardPage } from './-hooks/use-leaderboard-page'
 
 import styles from './index.module.css'
 
@@ -64,7 +64,7 @@ const LeaderboardPage = () => {
           {entries.map((entry) => (
             <li
               key={entry.student_id}
-              className={cn(entry.student_id === state.studentId && styles.current)}
+              data-current={entry.student_id === state.studentId || undefined}
             >
               <LeaderboardRow entry={entry} isCurrent={entry.student_id === state.studentId} />
             </li>

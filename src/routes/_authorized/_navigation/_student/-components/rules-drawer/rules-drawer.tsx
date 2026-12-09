@@ -1,10 +1,10 @@
 import { useTranslate } from '@kanjou/react'
-import { useState } from 'react'
 
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { Button, Drawer, Loader, Typography } from '#/components/ui'
+import { useDisclosure } from '#/hooks/use-disclosure'
 import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
 
 import styles from './rules-drawer.module.css'
 
@@ -18,22 +18,18 @@ interface RulesDrawerProps {
 }
 
 export const RulesDrawer = ({ className }: RulesDrawerProps) => {
-  const [open, setOpen] = useState(false)
+  const drawer = useDisclosure()
   const t = useTranslate()
   const reasonsQuery = useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet({
-    query: { enabled: open },
+    query: { enabled: drawer.isOpen },
   })
-
-  const handleOpenChange = (isOpen: boolean) => {
-    setOpen(isOpen)
-  }
 
   const handleRetry = () => {
     void reasonsQuery.refetch()
   }
 
   return (
-    <Drawer.Root open={open} onOpenChange={handleOpenChange} showSwipeHandle>
+    <Drawer.Root open={drawer.isOpen} onOpenChange={drawer.toggle} showSwipeHandle>
       <Drawer.Trigger render={<Button className={className} variant="link" />}>
         {t('profile.rules')}
         <span aria-hidden="true" className="i-ph:caret-right-bold" />

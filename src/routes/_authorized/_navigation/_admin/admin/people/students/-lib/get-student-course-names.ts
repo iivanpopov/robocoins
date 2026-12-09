@@ -1,4 +1,4 @@
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
+import { UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
 
 import type { StudentGroup } from './combine-course-groups'
 

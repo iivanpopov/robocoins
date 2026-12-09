@@ -2,13 +2,14 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, IconButton } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { getHttpStatus } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { getHttpStatus } from '#/routes/-lib/request-error'
 
-import { CourseForm, ResultPanel } from '../-components'
-import { CourseCreateFields } from './-components'
-import { useCreateCoursePage } from './-hooks'
+import { CourseForm } from '../-components/course-form'
+import { ResultPanel } from '../-components/result-panel'
+import { CourseCreateFields } from './-components/course-create-fields'
+import { useCreateCoursePage } from './-hooks/use-create-course-page'
 
 import styles from './index.module.css'
 

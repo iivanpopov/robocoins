@@ -5,8 +5,8 @@ import type { ComponentProps } from 'react'
 import { Typography } from '#/components/ui/typography'
 import { cn } from '#/lib/cn'
 
-import { TOTAL_REGISTER_STEPS } from '../../-constants'
-import type { RegisterStepSearch } from '../../-hooks'
+import { TOTAL_REGISTER_STEPS } from '../../-constants/constants'
+import type { RegisterStepSearch } from '../../-hooks/use-register-category-step'
 
 import styles from './register-step-header.module.css'
 

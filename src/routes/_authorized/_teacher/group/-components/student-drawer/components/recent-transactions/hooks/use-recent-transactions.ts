@@ -9,8 +9,8 @@ import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } f
 import { useGetStudentTransactionHistoryStudentStudentIdTransactionsGet } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import type { BalanceHistoryResponse, GroupResponse } from '#/api/types'
 import { toast } from '#/components/ui'
-import { compareTransactionsByNewest } from '#/routes/-lib'
-import { isTransactionCancellable } from '#/routes/_authorized/-lib'
+import { compareTransactionsByNewest } from '#/routes/-lib/compare-transactions'
+import { isTransactionCancellable } from '#/routes/_authorized/-lib/is-transaction-cancellable'
 
 interface UseRecentTransactionsProps {
   studentId: number

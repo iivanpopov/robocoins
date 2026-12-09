@@ -17,13 +17,17 @@ import {
   Popover,
 } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { AvatarPicker, EffectPicker, InlineError, Page } from '#/routes/-components'
+import { AvatarPicker } from '#/routes/-components/avatar-picker'
+import { EffectPicker } from '#/routes/-components/effect-picker'
+import { InlineError } from '#/routes/-components/inline-error'
+import { Page } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import { isNotFoundError } from '#/routes/-lib'
+import { queryClient } from '#/routes/-lib/query'
+import { isNotFoundError } from '#/routes/-lib/request-error'
 import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
 
-import { StudentGroupAssignment } from './-components'
-import { useStudentEditPage } from './-hooks'
+import { StudentGroupAssignment } from './-components/student-group-assignment'
+import { useStudentEditPage } from './-hooks/use-student-edit-page'
 
 import styles from './index.module.css'
 
@@ -306,7 +310,7 @@ export const Route = createFileRoute('/_authorized/_teacher/student/$studentId/e
   },
   remountDeps: (props) => props.params.studentId,
   loader: async (props) => {
-    const student = await props.context.queryClient
+    const student = await queryClient
       .query(
         getStudentByIdStudentStudentIdGetQueryOptions({
           path: { student_id: props.params.studentId },
@@ -319,15 +323,15 @@ export const Route = createFileRoute('/_authorized/_teacher/student/$studentId/e
     if (!student) throw notFound()
 
     const [groups] = await Promise.all([
-      props.context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
-      props.context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+      queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
+      queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
     ])
     const isStudentAccessible = student.group_ids.some((groupId) =>
       groups.some((group) => group.id === groupId),
     )
     if (!isStudentAccessible) throw notFound()
 
-    await props.context.queryClient
+    await queryClient
       .query(
         showStudentCredentialsStudentStudentIdCredentialsGetQueryOptions({
           path: { student_id: props.params.studentId },

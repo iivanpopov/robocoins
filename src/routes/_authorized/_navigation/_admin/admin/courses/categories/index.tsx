@@ -3,10 +3,11 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { LearningCard, RequestError } from '#/routes/-components'
+import { LearningCard } from '#/routes/-components/learning-card'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 
-import { useCourseCategoriesPage } from './-hooks'
+import { useCourseCategoriesPage } from './-hooks/use-course-categories-page'
 
 import styles from './index.module.css'
 

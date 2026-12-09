@@ -1,2 +1,2 @@
 export * from './carousel'
-export { useCarousel } from './hooks'
+export { useCarousel } from './hooks/use-carousel'

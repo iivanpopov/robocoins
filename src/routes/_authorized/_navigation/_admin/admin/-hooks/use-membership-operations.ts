@@ -4,9 +4,9 @@ import { useRef, useState } from 'react'
 import { useAssignGroupStudentGroupIdGroupIdStudentPut } from '#/api/hooks/useAssignGroupStudentGroupIdGroupIdStudentPut'
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete } from '#/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
-import { getHttpStatus } from '#/routes/-lib'
+import { getHttpStatus } from '#/routes/-lib/request-error'
 
-import { invalidateMembershipCaches } from '../-lib'
+import { invalidateMembershipCaches } from '../-lib/invalidate-membership-caches'
 import type {
   MembershipAdditionStatus,
   MembershipOperationInput,
@@ -14,7 +14,7 @@ import type {
   MembershipOperationResult,
   MembershipRemovalStatus,
   MembershipStudentCandidate,
-} from '../-lib'
+} from '../-lib/membership'
 
 type MembershipReadResult = 'member' | 'notMember' | 'unknown'
 

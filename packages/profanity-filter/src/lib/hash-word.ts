@@ -1,4 +1,4 @@
-import { FNV_MASK_64, FNV_OFFSET_BASIS, FNV_PRIME } from '../constants'
+import { FNV_MASK_64, FNV_OFFSET_BASIS, FNV_PRIME } from '../constants/constants'
 
 export const hashWord = (word: string) => {
   let hash = FNV_OFFSET_BASIS

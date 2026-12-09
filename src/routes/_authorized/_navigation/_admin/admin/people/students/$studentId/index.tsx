@@ -5,11 +5,13 @@ import * as v from 'valibot'
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { IconButton, Loader, SectionHeader } from '#/components/ui'
-import { LearningCard, RequestError } from '#/routes/-components'
+import { LearningCard } from '#/routes/-components/learning-card'
 import { Page } from '#/routes/-components/page'
-import { formatGroupSchedule } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { queryClient } from '#/routes/-lib/query'
 
-import { useStudentProfilePage } from './-hooks'
+import { useStudentProfilePage } from './-hooks/use-student-profile-page'
 
 import styles from './index.module.css'
 
@@ -175,8 +177,8 @@ export const Route = createFileRoute(
   },
   loader: async (props) => {
     await Promise.all([
-      props.context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
-      props.context.queryClient
+      queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+      queryClient
         .query(
           getStudentByIdStudentStudentIdGetQueryOptions({
             path: { student_id: props.params.studentId },

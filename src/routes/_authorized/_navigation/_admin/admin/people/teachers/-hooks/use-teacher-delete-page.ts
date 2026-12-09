@@ -3,9 +3,10 @@ import type { SyntheticEvent } from 'react'
 import { useState } from 'react'
 import * as v from 'valibot'
 
+import { useDisclosure } from '#/hooks/use-disclosure'
 import { useField } from '#/hooks/use-field'
 
-import { DeleteTeacherStateSchema } from '../-schemas'
+import { DeleteTeacherStateSchema } from '../-schemas/teacher-params'
 import { useTeacherRecord } from './use-teacher-record'
 
 export const useTeacherDeletePage = () => {
@@ -15,7 +16,7 @@ export const useTeacherDeletePage = () => {
 
   const teacherId = params.userId
 
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const dialog = useDisclosure()
   const [isDeletedLocally, setIsDeletedLocally] = useState(false)
 
   const teacherData = useTeacherRecord(teacherId)
@@ -31,7 +32,7 @@ export const useTeacherDeletePage = () => {
     onSubmit: (value) => {
       if (!teacherData.state.isAvailable || isDeletedLocally) return
       if (value.trim() !== teacherData.state.name) return
-      setIsDialogOpen(true)
+      dialog.open()
     },
   })
 
@@ -42,12 +43,12 @@ export const useTeacherDeletePage = () => {
   }
 
   const handleDialogOpenChange = (isOpen: boolean) => {
-    setIsDialogOpen(isOpen)
+    dialog.toggle(isOpen)
   }
 
   const handleConfirmDelete = () => {
     if (!teacherData.state.isAvailable || isDeletedLocally) return
-    setIsDialogOpen(false)
+    dialog.close()
     setIsDeletedLocally(true)
   }
 
@@ -57,7 +58,7 @@ export const useTeacherDeletePage = () => {
     state: {
       ...teacherData.state,
       confirmation,
-      isDialogOpen,
+      isDialogOpen: dialog.isOpen,
       isDeletedLocally,
     },
     queries: teacherData.queries,

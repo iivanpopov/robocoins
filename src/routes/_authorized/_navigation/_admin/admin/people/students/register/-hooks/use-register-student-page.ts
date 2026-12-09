@@ -7,12 +7,13 @@ import { getAllStudentsStudentGetQueryKey } from '#/api/hooks/useGetAllStudentsS
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import type { StudentProfileResponse } from '#/api/types'
 import type { CourseCategoryKey } from '#/api/types'
-import { useForm } from '#/hooks'
-import { AVATARS, UKRAINIAN_LOCALE } from '#/routes/-constants'
+import { useForm } from '#/hooks/use-form'
+import { AVATARS, UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
 
-import { RegisterStudentFormSchema, type RegisterStudentFormValues } from '../-schemas'
-import { useCopyAccessCode } from '../../-hooks'
-import { combineCourseGroups, invalidateStudentCaches } from '../../-lib'
+import { type RegisterStudentForm, RegisterStudentFormSchema } from '../-schemas/schemas'
+import { useCopyAccessCode } from '../../-hooks/use-copy-access-code'
+import { combineCourseGroups } from '../../-lib/combine-course-groups'
+import { invalidateStudentCaches } from '../../-lib/invalidate-student-caches'
 
 interface CreatedStudent {
   id: number
@@ -58,7 +59,7 @@ export const useRegisterStudentPage = () => {
     },
   })
 
-  const initialValues: RegisterStudentFormValues = { name: '', avatar: AVATARS[0], groupIds: [] }
+  const initialValues: RegisterStudentForm = { name: '', avatar: AVATARS[0], groupIds: [] }
   const form = useForm({
     initialValues,
     schema: RegisterStudentFormSchema,

@@ -2,12 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
 
-import { useDeleteAchievementPage } from '../../-hooks'
-import { getAchievementError, parseAchievementIdParams } from '../../-lib'
+import { useDeleteAchievementPage } from '../../-hooks/use-delete-achievement-page'
+import { getAchievementError } from '../../-lib/get-achievement-request-error'
+import { parseAchievementIdParams } from '../../-lib/parse-achievement-id-params'
 
 import styles from './index.module.css'
 

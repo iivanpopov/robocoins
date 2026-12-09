@@ -2,10 +2,10 @@ import { useTranslate } from '@kanjou/react'
 import type { ChangeEvent } from 'react'
 
 import { ChipGroup, Field, Input, InputGroup } from '#/components/ui'
-import { ThemedChip } from '#/routes/-components'
+import { ThemedChip } from '#/routes/-components/themed-chip'
 
-import { REWARD_FORM_CATEGORY_OPTIONS, REWARD_TYPE_OPTIONS } from '../../-constants'
-import type { RewardDraft, RewardDraftErrors } from '../../-lib'
+import { REWARD_FORM_CATEGORY_OPTIONS, REWARD_TYPE_OPTIONS } from '../../-constants/constants'
+import type { RewardDraft, RewardDraftErrors } from '../../-lib/reward-draft'
 
 import styles from './reward-fields.module.css'
 

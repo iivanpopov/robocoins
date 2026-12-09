@@ -5,8 +5,8 @@ import { usePrefersReducedMotion } from '#/hooks/use-reduced-motion'
 import { cn } from '#/lib/cn'
 import { prefersReducedMotion } from '#/lib/motion'
 
-import { useCarousel } from './hooks'
-import { type CarouselApi, CarouselContext } from './lib'
+import { useCarousel } from './hooks/use-carousel'
+import { type CarouselApi, CarouselContext } from './lib/carousel-context'
 
 import styles from './carousel.module.css'
 

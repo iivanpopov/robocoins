@@ -34,54 +34,57 @@
   &[data-ui-size='lg'] {
     --control-size: var(--control-lg);
   }
-}
 
-.contain {
-  background: var(--brand);
-  border: var(--border);
-  border-radius: var(--control-radius);
-  box-shadow: var(--control-shadow);
-
-  &:hover:not(:disabled, [data-disabled]) {
-    background: var(--brand-hover);
-  }
-
-  &[aria-pressed='false'],
-  &[aria-selected='false'],
-  &[data-variant='light'] {
-    background: var(--background);
-
-    &:hover:not(:disabled, [data-disabled]) {
-      background: var(--muted);
-    }
-  }
-
-  &[data-variant='info'] {
-    background: var(--info);
-
-    &:hover:not(:disabled, [data-disabled]) {
-      background: color-mix(in srgb, var(--info), var(--foreground) 8%);
-    }
-  }
-
+  &[data-variant='contain'],
+  &[data-variant='light'],
+  &[data-variant='info'],
   &[data-variant='danger'] {
-    background: var(--error);
+    background: var(--brand);
+    border: var(--border);
+    border-radius: var(--control-radius);
+    box-shadow: var(--control-shadow);
 
     &:hover:not(:disabled, [data-disabled]) {
-      background: var(--error-hover);
+      background: var(--brand-hover);
+    }
+
+    &[aria-pressed='false'],
+    &[aria-selected='false'],
+    &[data-variant='light'] {
+      background: var(--background);
+
+      &:hover:not(:disabled, [data-disabled]) {
+        background: var(--muted);
+      }
+    }
+
+    &[data-variant='info'] {
+      background: var(--info);
+
+      &:hover:not(:disabled, [data-disabled]) {
+        background: color-mix(in srgb, var(--info), var(--foreground) 8%);
+      }
+    }
+
+    &[data-variant='danger'] {
+      background: var(--error);
+
+      &:hover:not(:disabled, [data-disabled]) {
+        background: var(--error-hover);
+      }
     }
   }
-}
 
-.ghost,
-.link {
-  padding-inline: 0;
-  background: none;
-  border: none;
-}
+  &[data-variant='ghost'],
+  &[data-variant='link'] {
+    padding-inline: 0;
+    background: none;
+    border: none;
+  }
 
-.link,
-.ghost:is(a) {
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
+  &[data-variant='link'],
+  &[data-variant='ghost']:is(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
 }

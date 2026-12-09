@@ -19,15 +19,13 @@ import {
   type BalanceTransactionResponse,
 } from '#/api/types'
 import { toast } from '#/components/ui'
-import { compareTransactionsByNewest } from '#/routes/-lib'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
-import { invalidateStudentBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
-import {
-  isUnknownResultError,
-  runWithTimeout,
-} from '#/routes/_authorized/_navigation/_admin/admin/-lib'
+import { compareTransactionsByNewest } from '#/routes/-lib/compare-transactions'
+import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib/get-student-transactions-query-options'
+import { invalidateStudentBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib/invalidate-student-balance-caches'
+import { isUnknownResultError } from '#/routes/_authorized/_navigation/_admin/admin/-lib/is-unknown-result-error'
+import { runWithTimeout } from '#/routes/_authorized/_navigation/_admin/admin/-lib/run-with-timeout'
 
-import { BalanceMutationKind } from '../-constants'
+import { BalanceMutationKind } from '../-constants/enum'
 
 export const useStudentBalancePage = (studentId: number) => {
   const navigate = useNavigate()

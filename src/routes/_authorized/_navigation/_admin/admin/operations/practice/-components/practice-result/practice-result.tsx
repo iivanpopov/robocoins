@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import type { GroupPracticeAwardResponse } from '#/api/types'
 import { Button, Loader } from '#/components/ui'
-import { formatSignedAmount } from '#/routes/-lib'
+import { formatSignedAmount } from '#/routes/-lib/format-signed-amount'
 
 import styles from './practice-result.module.css'
 

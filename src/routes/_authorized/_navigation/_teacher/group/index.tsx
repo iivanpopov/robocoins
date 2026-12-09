@@ -4,10 +4,14 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import { ChipGroup, Loader } from '#/components/ui'
-import { LearningCard, InlineError, Page, ThemedChip } from '#/routes/-components'
-import { ALL_COURSE_CATEGORIES, WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
+import { InlineError } from '#/routes/-components/inline-error'
+import { LearningCard } from '#/routes/-components/learning-card'
+import { Page } from '#/routes/-components/page'
+import { ThemedChip } from '#/routes/-components/themed-chip'
+import { ALL_COURSE_CATEGORIES, WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants/constants'
+import { queryClient } from '#/routes/-lib/query'
 
-import { useGroupPage } from './-hooks'
+import { useGroupPage } from './-hooks/use-group-page'
 
 import styles from './index.module.css'
 
@@ -96,10 +100,10 @@ const GroupPage = () => {
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_teacher/group/')({
-  loader: async (props) => {
+  loader: async () => {
     await Promise.allSettled([
-      props.context.queryClient.query(getCoursesCourseGetQueryOptions()),
-      props.context.queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
+      queryClient.query(getCoursesCourseGetQueryOptions()),
+      queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
     ])
   },
   component: GroupPage,

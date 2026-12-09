@@ -1,4 +1,4 @@
-import { getHttpStatus } from '#/routes/-lib'
+import { getHttpStatus } from '#/routes/-lib/request-error'
 
 export const getOperationError = (error: unknown, fallback: string) => {
   const status = getHttpStatus(error)

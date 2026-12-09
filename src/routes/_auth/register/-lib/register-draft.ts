@@ -2,8 +2,8 @@ import * as v from 'valibot'
 
 import { readExpiringStorage, writeExpiringStorage } from '#/lib/storage'
 
-import { REGISTER_DRAFT_STORAGE_KEY, REGISTER_DRAFT_TTL_IN_MS } from '../-constants'
-import { RegisterDraftSchema, type RegisterDraft } from '../-schemas'
+import { REGISTER_DRAFT_STORAGE_KEY, REGISTER_DRAFT_TTL_IN_MS } from '../-constants/constants'
+import { RegisterDraftSchema, type RegisterDraft } from '../-schemas/schemas'
 
 const parseRegisterDraft = (value: unknown) => {
   const draft = v.safeParse(RegisterDraftSchema, value)

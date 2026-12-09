@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
 
+import { useDisclosure } from '#/hooks/use-disclosure'
 import { getGoogleLink, startGoogleOAuth, unlinkGoogleAccount } from '#/routes/-lib/google-oauth'
 
 export const useGoogleAccountSettings = (userId: number) => {
-  const [isUnlinkOpen, setIsUnlinkOpen] = useState(false)
-  const [showNotice, setShowNotice] = useState(true)
+  const unlinkDialog = useDisclosure()
+  const notice = useDisclosure(true)
 
   const queryClient = useQueryClient()
   const queryKey = ['google-account-link', userId] as const
@@ -21,8 +21,8 @@ export const useGoogleAccountSettings = (userId: number) => {
     onSuccess: async (link) => {
       await queryClient.cancelQueries({ queryKey })
       queryClient.setQueryData(queryKey, link)
-      setIsUnlinkOpen(false)
-      setShowNotice(false)
+      unlinkDialog.close()
+      notice.close()
     },
   })
 
@@ -32,14 +32,14 @@ export const useGoogleAccountSettings = (userId: number) => {
 
   const handleStartLink = () => {
     if (startLinkMutation.isPending) return
-    setShowNotice(false)
+    notice.close()
     startLinkMutation.mutate()
   }
 
   const handleUnlinkOpenChange = (isOpen: boolean) => {
     if (unlink.isPending) return
     if (isOpen) unlink.reset()
-    setIsUnlinkOpen(isOpen)
+    unlinkDialog.toggle(isOpen)
   }
 
   const handleUnlink = () => {
@@ -50,8 +50,8 @@ export const useGoogleAccountSettings = (userId: number) => {
     googleLink,
     startLinkMutation,
     unlink,
-    isUnlinkOpen,
-    showNotice,
+    isUnlinkOpen: unlinkDialog.isOpen,
+    showNotice: notice.isOpen,
     handleRetryStatus,
     handleStartLink,
     handleUnlinkOpenChange,

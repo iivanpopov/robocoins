@@ -8,7 +8,7 @@ import {
   getGoalProgressOrigin,
   getGoalProgressSnapshot,
   saveGoalProgressSnapshot,
-} from '../-lib'
+} from '../-lib/goal-progress'
 
 const ANIMATION_DURATION_IN_MS = 3000
 

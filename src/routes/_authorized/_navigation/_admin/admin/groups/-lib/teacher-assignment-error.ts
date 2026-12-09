@@ -1,4 +1,4 @@
-import { getHttpStatus } from '#/routes/-lib'
+import { getHttpStatus } from '#/routes/-lib/request-error'
 
 const UNKNOWN_RESULT_STATUSES = [408, 429, 500, 502, 503, 504]
 

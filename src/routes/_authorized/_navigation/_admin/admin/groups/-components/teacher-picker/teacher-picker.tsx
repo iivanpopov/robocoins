@@ -3,11 +3,12 @@ import { useId, useState } from 'react'
 
 import { Checkbox, Field, InputGroup, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { InlineError, UserCard } from '#/routes/-components'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
+import { InlineError } from '#/routes/-components/inline-error'
+import { UserCard } from '#/routes/-components/user-card'
+import { UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
 
-import type { TeacherOption } from '../../-lib'
-import { TEACHER_ASSIGNMENT_MAX } from '../../../-constants'
+import type { TeacherOption } from '../../-lib/teacher-option'
+import { TEACHER_ASSIGNMENT_MAX } from '../../../-constants/constants'
 
 import styles from './teacher-picker.module.css'
 

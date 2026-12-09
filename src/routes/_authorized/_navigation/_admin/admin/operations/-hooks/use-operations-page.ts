@@ -12,14 +12,18 @@ import {
   type BalanceChangeReasonsKey,
   type BalanceChangeTypeKey,
 } from '#/api/types'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
-import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
-import { runWithTimeout } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
+import { UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
+import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib/get-student-transactions-query-options'
+import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib/invalidate-student-balance-caches'
+import { runWithTimeout } from '#/routes/_authorized/_navigation/_admin/admin/-lib/run-with-timeout'
 
-import { OperationBatchKind } from '../-constants'
-import type { OperationBatchSnapshot, PendingOperation, StudentOperationResult } from '../-lib'
-import { getFinancialFailureOutcome } from '../-lib'
+import { OperationBatchKind } from '../-constants/enum'
+import { getFinancialFailureOutcome } from '../-lib/get-financial-failure-outcome'
+import type {
+  OperationBatchSnapshot,
+  PendingOperation,
+  StudentOperationResult,
+} from '../-lib/operations'
 
 export const useOperationsPage = () => {
   const [query, setQuery] = useState('')

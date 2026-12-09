@@ -2,14 +2,15 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useSearch } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 
-import { getOperationError } from '../-lib'
-import { GROUP_FILTER_ALL } from '../../-constants'
-import { PracticeGroupOption, PracticeResult } from './-components'
-import { usePracticePage } from './-hooks'
-import { PracticeSearchSchema } from './-schemas'
+import { getOperationError } from '../-lib/get-operation-error'
+import { GROUP_FILTER_ALL } from '../../-constants/constants'
+import { PracticeGroupOption } from './-components/practice-group-option'
+import { PracticeResult } from './-components/practice-result'
+import { usePracticePage } from './-hooks/use-practice-page'
+import { PracticeSearchSchema } from './-schemas/schemas'
 
 import styles from './index.module.css'
 

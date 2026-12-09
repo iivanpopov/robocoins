@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
 
-import { clampMapOffset, getMapBounds, getMapPosition, getStarPositions } from '../-lib'
+import { clampMapOffset, getMapBounds, getMapPosition } from '../-lib/map-motion'
+import { getStarPositions } from '../-lib/star-positions'
 
 type Star = ReturnType<typeof getStarPositions>[number] & { glow: number }
 

@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { useField } from '#/hooks/use-field'
 
-import { RenameCategoryStateSchema } from '../../../../-schemas'
+import { RenameCategoryStateSchema } from '../../../../-schemas/schemas'
 
 export const useCategoryRenamePage = () => {
   const params = useParams({

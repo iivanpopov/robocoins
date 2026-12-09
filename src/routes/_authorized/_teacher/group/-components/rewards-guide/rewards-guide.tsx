@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import { Button, Drawer, IconButton } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { UserCard } from '#/routes/-components'
+import { UserCard } from '#/routes/-components/user-card'
 
 import recencyStyles from '../reward-recency.module.css'
 import styles from './rewards-guide.module.css'

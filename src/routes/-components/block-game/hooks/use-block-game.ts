@@ -2,16 +2,16 @@ import { type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
 
 import { usePrefersReducedMotion } from '#/hooks/use-reduced-motion'
 
-import { BOARD_SIZE } from '../constants'
+import { BOARD_SIZE } from '../constants/constants'
 import {
-  createClearParticles,
   createRound,
   getBoardOutline,
   getCompletedLines,
   getNextPiece,
   getPieceSilhouette,
   getPlacement,
-} from '../lib'
+} from '../lib/board'
+import { createClearParticles } from '../lib/create-clear-particles'
 
 const DRAG_DISTANCE = 4
 const LIFT_IN_CELLS = 0.65

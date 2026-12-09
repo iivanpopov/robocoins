@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { useField } from '#/hooks/use-field'
 
-import { RenameTeacherStateSchema } from '../-schemas'
+import { RenameTeacherStateSchema } from '../-schemas/teacher-params'
 import { useTeacherRecord } from './use-teacher-record'
 
 export const useTeacherRenamePage = () => {

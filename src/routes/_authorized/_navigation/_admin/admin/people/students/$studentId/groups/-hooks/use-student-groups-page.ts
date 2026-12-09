@@ -3,10 +3,11 @@ import { useState } from 'react'
 
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
+import { useDisclosure } from '#/hooks/use-disclosure'
 
-import { useMembershipOperations } from '../../../../../-hooks'
-import type { MembershipStudentCandidate } from '../../../../../-lib'
-import { combineCourseGroups } from '../../../../../-lib'
+import { useMembershipOperations } from '../../../../../-hooks/use-membership-operations'
+import { combineCourseGroups } from '../../../../../-lib/combine-course-groups'
+import type { MembershipStudentCandidate } from '../../../../../-lib/membership'
 
 export const useStudentGroupsPage = () => {
   const navigate = useNavigate()
@@ -20,8 +21,8 @@ export const useStudentGroupsPage = () => {
   const [transferSourceValue, setTransferSourceValue] = useState('')
   const [transferTargetValue, setTransferTargetValue] = useState('')
   const [removalGroupId, setRemovalGroupId] = useState<number | null>(null)
-  const [isRemoveDialogOpen, setIsRemoveDialogOpen] = useState(false)
-  const [isTransferDialogOpen, setIsTransferDialogOpen] = useState(false)
+  const removeDialog = useDisclosure()
+  const transferDialog = useDisclosure()
 
   const studentQuery = useGetStudentByIdStudentStudentIdGet(
     {
@@ -62,18 +63,18 @@ export const useStudentGroupsPage = () => {
   const handleOpenRemoveDialog = (groupId: number) => {
     if (membership.state.isOperating) return
     setRemovalGroupId(groupId)
-    setIsRemoveDialogOpen(true)
+    removeDialog.open()
   }
 
   const handleRemoveDialogOpenChange = (isOpen: boolean) => {
     if (membership.state.isOperating) return
-    setIsRemoveDialogOpen(isOpen)
+    removeDialog.toggle(isOpen)
   }
 
   const handleConfirmRemove = () => {
     if (!studentCandidate || !removalGroup || membership.state.isOperating) return
 
-    setIsRemoveDialogOpen(false)
+    removeDialog.close()
     setRemovalGroupId(null)
     void membership.functions.handleRun({
       mode: 'remove',
@@ -87,12 +88,12 @@ export const useStudentGroupsPage = () => {
     if (membership.state.isOperating || !sourceGroup || !transferTargetGroup || !studentCandidate) {
       return
     }
-    setIsTransferDialogOpen(true)
+    transferDialog.open()
   }
 
   const handleTransferDialogOpenChange = (isOpen: boolean) => {
     if (membership.state.isOperating) return
-    setIsTransferDialogOpen(isOpen)
+    transferDialog.toggle(isOpen)
   }
 
   const handleConfirmTransfer = () => {
@@ -102,7 +103,7 @@ export const useStudentGroupsPage = () => {
 
     const sourceGroupId = sourceGroup.id
     const targetGroupId = transferTargetGroup.id
-    setIsTransferDialogOpen(false)
+    transferDialog.close()
     setTransferSourceValue('')
     setTransferTargetValue('')
     void membership.functions.handleRun({
@@ -181,8 +182,8 @@ export const useStudentGroupsPage = () => {
       removalGroupName: removalGroup?.name ?? null,
       canAdd,
       canTransfer,
-      isRemoveDialogOpen,
-      isTransferDialogOpen,
+      isRemoveDialogOpen: removeDialog.isOpen,
+      isTransferDialogOpen: transferDialog.isOpen,
       membership: membership.state,
       resultSourceGroupName,
       resultTargetGroupName,

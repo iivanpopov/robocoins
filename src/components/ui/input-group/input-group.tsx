@@ -3,7 +3,7 @@ import type { ComponentProps, MouseEvent } from 'react'
 
 import { cn } from '#/lib/cn'
 
-import { focusInputGroup } from '../lib'
+import { focusInputGroup } from '../lib/focus-input-group'
 
 import styles from './input-group.module.css'
 

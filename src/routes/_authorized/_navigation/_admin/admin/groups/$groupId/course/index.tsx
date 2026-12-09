@@ -2,13 +2,17 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Loader, Select } from '#/components/ui'
-import { CategoryIcon, RequestError } from '#/routes/-components'
+import { CategoryIcon } from '#/routes/-components/category-icon'
 import { Page } from '#/routes/-components/page'
-import { formatGroupSchedule, isForbiddenError } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { isForbiddenError } from '#/routes/-lib/request-error'
 
-import { GroupEmptyState, GroupForm, GroupResultPanel } from '../../-components'
-import { parseGroupIdParams } from '../../-lib'
-import { useGroupCoursePage } from './-hooks'
+import { GroupEmptyState } from '../../-components/group-empty-state'
+import { GroupForm } from '../../-components/group-form'
+import { GroupResultPanel } from '../../-components/group-result-panel'
+import { parseGroupIdParams } from '../../-lib/parse-group-params'
+import { useGroupCoursePage } from './-hooks/use-group-course-page'
 
 const GroupCourseRoute = () => {
   const params = useParams({

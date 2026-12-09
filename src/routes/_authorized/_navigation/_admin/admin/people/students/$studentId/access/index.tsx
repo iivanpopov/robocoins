@@ -2,14 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import { getHttpStatus, isNotFoundError } from '#/routes/-lib'
+import { getHttpStatus, isNotFoundError } from '#/routes/-lib/request-error'
 
-import { parseStudentIdParams } from '../-lib'
-import { useStudentAccessPage } from './-hooks'
+import { parseStudentIdParams } from '../-lib/parse-student-id-params'
+import { useStudentAccessPage } from './-hooks/use-student-access-page'
 
 import styles from './index.module.css'
 
@@ -138,10 +137,8 @@ const StudentAccessPage = () => {
                 <p
                   role="status"
                   aria-live="polite"
-                  className={cn(
-                    styles.copyStatus,
-                    features.clipboard.state.isCopyError && styles.copyStatusError,
-                  )}
+                  className={styles.copyStatus}
+                  data-tone={(features.clipboard.state.isCopyError && 'error') || undefined}
                 >
                   {features.clipboard.state.isCopied && t('access.code.copied')}
                   {features.clipboard.state.isCopyError &&

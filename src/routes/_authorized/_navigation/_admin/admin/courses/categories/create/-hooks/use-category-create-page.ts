@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 import { useField } from '#/hooks/use-field'
 
-import { CreateCategoryStateSchema } from '../../../-schemas'
+import { CreateCategoryStateSchema } from '../../../-schemas/schemas'
 
 export const useCategoryCreatePage = () => {
   const [createdName, setCreatedName] = useState<string | null>(null)

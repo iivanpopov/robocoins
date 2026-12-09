@@ -1,10 +1,10 @@
 import { BlockedReason, getBlockedReason } from '@robocoins/profanity-filter'
 import { useNavigate } from '@tanstack/react-router'
 
-import { useForm } from '#/hooks'
+import { useForm } from '#/hooks/use-form'
 
-import { RegisterStep } from '../../../../-constants'
-import { RegisterNameSchema } from '../../../../-schemas'
+import { RegisterStep } from '../../../../-constants/enum'
+import { RegisterNameSchema } from '../../../../-schemas/schemas'
 import { useRegisterDraft } from '../../../register-provider'
 
 const resolveNameReason = (first: string, last: string) => {

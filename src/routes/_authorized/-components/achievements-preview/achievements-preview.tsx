@@ -7,14 +7,14 @@ import { useGetStudentAchievementProgressStudentStudentIdAchievementsGet } from 
 import { useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet } from '#/api/hooks/useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet'
 import { Button, Loader, Progress, SectionHeader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
+import { clampAchievementProgress } from '#/routes/_authorized/-lib/clamp-achievement-progress'
 import {
-  clampAchievementProgress,
   findNearestUnearnedAchievement,
   sortAchievementsByThreshold,
   sortAchievementsForShowcase,
-} from '#/routes/_authorized/-lib'
+} from '#/routes/_authorized/-lib/sort-achievements-by-threshold'
 
 import styles from './achievements-preview.module.css'
 
@@ -32,8 +32,9 @@ const Root = ({ variant, className, render, ...props }: AchievementsPreviewRootP
     defaultTagName: 'section',
     render,
     props: {
+      'data-variant': variant,
       ...props,
-      className: cn(styles.preview, variant === 'profile' && styles.profile, className),
+      className: cn(styles.preview, className),
     },
   })
 }
