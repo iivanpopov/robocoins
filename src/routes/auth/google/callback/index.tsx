@@ -3,7 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Loader } from '#/components/ui'
 
-import { useGoogleCallbackPage } from './-hooks'
+import { useGoogleCallbackPage } from './-hooks/use-google-callback-page'
 
 import styles from './index.module.css'
 

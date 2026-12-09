@@ -1,6 +1,6 @@
 import { use } from 'react'
 
-import { CarouselContext } from '../lib'
+import { CarouselContext } from '../lib/carousel-context'
 
 export const useCarousel = () => {
   const context = use(CarouselContext)

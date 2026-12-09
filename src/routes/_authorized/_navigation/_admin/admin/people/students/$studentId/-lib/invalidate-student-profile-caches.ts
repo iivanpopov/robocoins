@@ -2,7 +2,7 @@ import type { QueryClient } from '@tanstack/react-query'
 
 import { getStudentByIdStudentStudentIdGetQueryKey } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 
-import { invalidateStudentCaches } from '../../-lib'
+import { invalidateStudentCaches } from '../../-lib/invalidate-student-caches'
 
 export const invalidateStudentProfileCaches = (queryClient: QueryClient, studentId: number) => {
   return Promise.all([

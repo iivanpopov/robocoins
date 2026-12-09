@@ -3,10 +3,10 @@ import type { SyntheticEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'
 
 import { useField } from '#/hooks/use-field'
-import { isNotFoundError } from '#/routes/-lib'
+import { isNotFoundError } from '#/routes/-lib/request-error'
 
-import { useGroupRecord } from '../../-hooks'
-import { RenameGroupStateSchema } from '../../../-schemas'
+import { useGroupRecord } from '../../-hooks/use-group-record'
+import { RenameGroupStateSchema } from '../../../-schemas/schemas'
 
 export const useGroupRenamePage = () => {
   const params = useParams({

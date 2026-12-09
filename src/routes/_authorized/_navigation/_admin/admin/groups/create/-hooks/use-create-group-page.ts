@@ -4,11 +4,11 @@ import { useState } from 'react'
 import { useCreateGroupGroupCreatePost } from '#/api/hooks/useCreateGroupGroupCreatePost'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import type { GroupCreateRequest, GroupResponse } from '#/api/types'
-import { useForm } from '#/hooks'
+import { useForm } from '#/hooks/use-form'
 
-import { useTeacherOptions } from '../../-hooks'
-import { invalidateGroupCaches } from '../../-lib'
-import { CreateGroupStateSchema } from '../../-schemas'
+import { useTeacherOptions } from '../../-hooks/use-teacher-options'
+import { invalidateGroupCaches } from '../../-lib/invalidate-group-caches'
+import { CreateGroupStateSchema } from '../../-schemas/schemas'
 
 export const useCreateGroupPage = () => {
   const [createdGroup, setCreatedGroup] = useState<GroupResponse | null>(null)

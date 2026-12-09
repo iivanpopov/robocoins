@@ -2,9 +2,14 @@
   "compilerOptions": {
     "paths": {
       "#/*": ["./src/*"],
-      "#/api/*": ["./generated/api/*"]
+      "#/api/*": ["./generated/api/*"],
+      "#/test/*": ["./test/*"]
     }
   },
-  "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.test.json" }
+  ],
   "files": []
 }

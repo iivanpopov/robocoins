@@ -2,10 +2,11 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import { Button, Loader, SectionHeader, Typography } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
 
-import { OwnPlace, Podium } from './components'
-import { useWeeklyLeaderboard } from './hooks'
+import { OwnPlace } from './components/own-place'
+import { Podium } from './components/podium'
+import { useWeeklyLeaderboard } from './hooks/use-weekly-leaderboard'
 
 import styles from './leaderboard.module.css'
 

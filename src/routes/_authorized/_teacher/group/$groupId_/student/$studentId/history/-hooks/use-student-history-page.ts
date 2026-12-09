@@ -10,7 +10,7 @@ import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } f
 import type { BalanceTransactionResponse } from '#/api/types'
 import { toast } from '#/components/ui'
 import { getRewardHistoryQueryOptions } from '#/routes/_authorized/-components/reward-history'
-import { isTransactionCancellable } from '#/routes/_authorized/-lib'
+import { isTransactionCancellable } from '#/routes/_authorized/-lib/is-transaction-cancellable'
 
 export const useStudentHistoryPage = () => {
   const params = useParams({

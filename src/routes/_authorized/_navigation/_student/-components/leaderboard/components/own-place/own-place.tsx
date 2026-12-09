@@ -3,7 +3,7 @@ import { useTranslate } from '@kanjou/react'
 import { Progress } from '#/components/ui'
 import { cn } from '#/lib/cn'
 
-import { getPersonalRank } from '../../lib'
+import { getPersonalRank } from '../../lib/personal-rank'
 
 import styles from './own-place.module.css'
 

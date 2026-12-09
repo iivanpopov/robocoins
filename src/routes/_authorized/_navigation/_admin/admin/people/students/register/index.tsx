@@ -4,12 +4,16 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { Button, ChipGroup, Field, IconButton, Input, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { AvatarPicker, LearningCard, RequestError, ThemedChip } from '#/routes/-components'
+import { AvatarPicker } from '#/routes/-components/avatar-picker'
+import { LearningCard } from '#/routes/-components/learning-card'
 import { Page } from '#/routes/-components/page'
-import { formatGroupSchedule } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { ThemedChip } from '#/routes/-components/themed-chip'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { queryClient } from '#/routes/-lib/query'
 
-import { focusResultHeading } from '../../../-lib'
-import { useRegisterStudentPage } from './-hooks'
+import { focusResultHeading } from '../../../-lib/focus-result-heading'
+import { useRegisterStudentPage } from './-hooks/use-register-student-page'
 
 import styles from './index.module.css'
 
@@ -58,10 +62,8 @@ const RegisterStudentPage = () => {
           <p
             role="status"
             aria-live="polite"
-            className={cn(
-              styles.copyStatus,
-              features.clipboard.state.isCopyError && styles.copyStatusError,
-            )}
+            className={styles.copyStatus}
+            data-tone={(features.clipboard.state.isCopyError && 'error') || undefined}
           >
             {features.clipboard.state.isCopied && t('access.code.copied')}
             {features.clipboard.state.isCopyError && t('students.register.success.copy-error')}
@@ -239,8 +241,8 @@ const RegisterStudentPage = () => {
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/people/students/register/',
 )({
-  loader: async (props) => {
-    await props.context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
+  loader: async () => {
+    await queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
   },
   component: RegisterStudentPage,
 })

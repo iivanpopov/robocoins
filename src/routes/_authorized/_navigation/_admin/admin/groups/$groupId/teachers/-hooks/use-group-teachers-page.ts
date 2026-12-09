@@ -5,13 +5,13 @@ import { useEffect, useRef, useState } from 'react'
 
 import { useAssignGroupTeachersGroupIdGroupIdTeachersPut } from '#/api/hooks/useAssignGroupTeachersGroupIdGroupIdTeachersPut'
 import { useField } from '#/hooks/use-field'
-import { isNotFoundError } from '#/routes/-lib'
+import { isNotFoundError } from '#/routes/-lib/request-error'
 
-import { useGroupRecord } from '../../-hooks'
-import { useTeacherOptions } from '../../../-hooks'
-import type { TeacherOption } from '../../../-lib'
-import { invalidateGroupCaches } from '../../../-lib'
-import { GroupTeacherAssignmentStateSchema } from '../../../-schemas'
+import { useGroupRecord } from '../../-hooks/use-group-record'
+import { useTeacherOptions } from '../../../-hooks/use-teacher-options'
+import { invalidateGroupCaches } from '../../../-lib/invalidate-group-caches'
+import type { TeacherOption } from '../../../-lib/teacher-option'
+import { GroupTeacherAssignmentStateSchema } from '../../../-schemas/schemas'
 
 export const useGroupTeachersPage = () => {
   const params = useParams({

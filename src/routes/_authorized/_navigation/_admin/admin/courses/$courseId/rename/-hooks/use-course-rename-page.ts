@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useField } from '#/hooks/use-field'
 
 import { useCourseRecord } from '../../-hooks/use-course-record'
-import { RenameCourseStateSchema } from '../../../-schemas'
+import { RenameCourseStateSchema } from '../../../-schemas/schemas'
 
 export const useCourseRenamePage = () => {
   const params = useParams({

@@ -1,6 +1,6 @@
 import { Outlet, createFileRoute } from '@tanstack/react-router'
 
-import { AppNavbar } from './-components'
+import { AppNavbar } from './-components/app-navbar'
 
 import styles from './_navigation.module.css'
 

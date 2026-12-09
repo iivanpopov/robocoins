@@ -4,10 +4,11 @@ import type { StudentProfileResponse } from '#/api/types'
 import { Drawer, IconButton } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import type { Avatar as AvatarName } from '#/routes/-constants'
+import type { Avatar as AvatarName } from '#/routes/-constants/constants'
 
-import { BalanceChange, RecentTransactions } from './components'
-import { useStudentDrawer } from './hooks'
+import { BalanceChange } from './components/balance-change'
+import { RecentTransactions } from './components/recent-transactions'
+import { useStudentDrawer } from './hooks/use-student-drawer'
 
 import styles from './student-drawer.module.css'
 

@@ -13,11 +13,9 @@ interface RewardArtworkProps {
 export const RewardArtwork = ({ reward, isCompact }: RewardArtworkProps) => {
   return (
     <div
-      className={cn(
-        styles.artwork,
-        reward.type === 'privilege' && styles.privilege,
-        isCompact && styles.compact,
-      )}
+      className={styles.artwork}
+      data-type={reward.type}
+      data-compact={isCompact || undefined}
       aria-hidden="true"
     >
       <div className={styles.core}>

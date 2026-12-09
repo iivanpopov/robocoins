@@ -2,19 +2,19 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, IconButton, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { formatGroupSchedule, getHttpStatus, isForbiddenError } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { getHttpStatus, isForbiddenError } from '#/routes/-lib/request-error'
 
-import {
-  GroupEmptyState,
-  GroupForm,
-  GroupResultPanel,
-  TeacherCompositionLabel,
-  TeacherPicker,
-} from '../../-components'
-import { isDefiniteTeacherAssignmentFailure, parseGroupIdParams } from '../../-lib'
-import { useGroupTeachersPage } from './-hooks'
+import { GroupEmptyState } from '../../-components/group-empty-state'
+import { GroupForm } from '../../-components/group-form'
+import { GroupResultPanel } from '../../-components/group-result-panel'
+import { TeacherCompositionLabel } from '../../-components/teacher-composition-label'
+import { TeacherPicker } from '../../-components/teacher-picker'
+import { parseGroupIdParams } from '../../-lib/parse-group-params'
+import { isDefiniteTeacherAssignmentFailure } from '../../-lib/teacher-assignment-error'
+import { useGroupTeachersPage } from './-hooks/use-group-teachers-page'
 
 const GroupTeachersRoute = () => {
   const params = useParams({

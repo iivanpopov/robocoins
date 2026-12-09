@@ -2,13 +2,14 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { AvatarPicker, RequestError } from '#/routes/-components'
+import { AvatarPicker } from '#/routes/-components/avatar-picker'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import { isNotFoundError } from '#/routes/-lib'
+import { isNotFoundError } from '#/routes/-lib/request-error'
 
-import { parseStudentIdParams } from '../-lib'
-import { useStudentEditPage } from './-hooks'
+import { parseStudentIdParams } from '../-lib/parse-student-id-params'
+import { useStudentEditPage } from './-hooks/use-student-edit-page'
 
 import styles from './index.module.css'
 

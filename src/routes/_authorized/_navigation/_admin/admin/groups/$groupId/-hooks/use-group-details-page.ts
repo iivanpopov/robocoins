@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from '@tanstack/react-router'
 
 import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
-import { isNotFoundError } from '#/routes/-lib'
+import { isNotFoundError } from '#/routes/-lib/request-error'
 
 import { useGroupWithCourse } from './use-group-with-course'
 

@@ -2,12 +2,16 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
-import { CategoryIcon, RequestError } from '#/routes/-components'
+import { CategoryIcon } from '#/routes/-components/category-icon'
 import { Page } from '#/routes/-components/page'
-import { getHttpStatus, isForbiddenError } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { getHttpStatus, isForbiddenError } from '#/routes/-lib/request-error'
 
-import { GroupEmptyState, GroupForm, GroupResultPanel, TeacherPicker } from '../-components'
-import { useCreateGroupPage } from './-hooks'
+import { GroupEmptyState } from '../-components/group-empty-state'
+import { GroupForm } from '../-components/group-form'
+import { GroupResultPanel } from '../-components/group-result-panel'
+import { TeacherPicker } from '../-components/teacher-picker'
+import { useCreateGroupPage } from './-hooks/use-create-group-page'
 
 const CreateGroupPage = () => {
   const { state, queries, mutations, functions, features } = useCreateGroupPage()

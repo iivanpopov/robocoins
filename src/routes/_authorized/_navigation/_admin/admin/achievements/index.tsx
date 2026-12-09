@@ -2,12 +2,12 @@ import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { Button, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 
-import { AchievementRow } from './-components'
-import { useAdminAchievementsPage } from './-hooks'
-import { getAchievementError } from './-lib'
+import { AchievementRow } from './-components/achievement-row'
+import { useAdminAchievementsPage } from './-hooks/use-admin-achievements-page'
+import { getAchievementError } from './-lib/get-achievement-request-error'
 
 import styles from './index.module.css'
 

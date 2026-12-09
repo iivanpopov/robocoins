@@ -2,11 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, InputGroup, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 
-import { CourseCategoryChips, CourseEmptyState, CourseRow } from './-components'
-import { useCoursesPage } from './-hooks'
+import { CourseCategoryChips } from './-components/course-category-chips'
+import { CourseEmptyState } from './-components/course-empty-state'
+import { CourseRow } from './-components/course-row'
+import { useCoursesPage } from './-hooks/use-courses-page'
 
 import styles from './index.module.css'
 

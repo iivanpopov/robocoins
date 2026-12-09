@@ -1,5 +1,5 @@
 import { useGetAchievementsAchievementsGet } from '#/api/hooks/useGetAchievementsAchievementsGet'
-import { sortAchievementsByThreshold } from '#/routes/_authorized/-lib'
+import { sortAchievementsByThreshold } from '#/routes/_authorized/-lib/sort-achievements-by-threshold'
 
 export const useAdminAchievementsPage = () => {
   const achievementsQuery = useGetAchievementsAchievementsGet({

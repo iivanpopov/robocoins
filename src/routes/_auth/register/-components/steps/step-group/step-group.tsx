@@ -1,12 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 
 import { Drawer, Button, Loader, Typography } from '#/components/ui'
-import { LearningCard } from '#/routes/-components'
-import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-lib'
-import { AuthLayout } from '#/routes/_auth/-components'
+import { LearningCard } from '#/routes/-components/learning-card'
+import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants/constants'
+import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
-import { useStepGroup } from './hooks'
+import { useStepGroup } from './hooks/use-step-group'
 
 import styles from './step-group.module.css'
 

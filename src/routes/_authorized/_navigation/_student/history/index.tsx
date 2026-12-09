@@ -2,12 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { IconButton } from '#/components/ui'
+import { queryClient } from '#/routes/-lib/query'
 import {
   getRewardHistoryQueryOptions,
   RewardHistory,
 } from '#/routes/_authorized/-components/reward-history'
 
-import { useHistoryPage } from './-hooks'
+import { useHistoryPage } from './-hooks/use-history-page'
 
 const HistoryPage = () => {
   const { state } = useHistoryPage()
@@ -28,7 +29,7 @@ const HistoryPage = () => {
 
 export const Route = createFileRoute('/_authorized/_navigation/_student/history/')({
   loader: async (props) => {
-    await props.context.queryClient
+    await queryClient
       .infiniteQuery(getRewardHistoryQueryOptions(props.context.user!.id))
       .catch(() => undefined)
   },

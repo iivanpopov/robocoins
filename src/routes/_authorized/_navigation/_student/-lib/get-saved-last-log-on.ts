@@ -1,5 +1,5 @@
 import { readExpiringStorage } from '#/lib/storage'
-import { LAST_LOG_ON_STORAGE_KEY } from '#/routes/-constants'
+import { LAST_LOG_ON_STORAGE_KEY } from '#/routes/-constants/constants'
 
 export const getSavedLastLogOn = (): number | null => {
   const saved = readExpiringStorage(LAST_LOG_ON_STORAGE_KEY)

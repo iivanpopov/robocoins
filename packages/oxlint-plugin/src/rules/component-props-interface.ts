@@ -12,7 +12,12 @@ export const componentPropsInterfaceRule = defineRule({
   },
   createOnce: (context) => {
     const checkComponent = (node: ESTree.ArrowFunctionExpression | ESTree.Function): void => {
-      if (!/\.[jt]sx$/.test(context.filename) || !isComponentFunction(node)) return
+      if (
+        !/\.[jt]sx$/.test(context.filename) ||
+        /\.(?:test|component|browser)\.[jt]sx$/.test(context.filename) ||
+        !isComponentFunction(node)
+      )
+        return
 
       const firstParam = node.params[0]
       const parameter = firstParam?.type === 'AssignmentPattern' ? firstParam.left : firstParam

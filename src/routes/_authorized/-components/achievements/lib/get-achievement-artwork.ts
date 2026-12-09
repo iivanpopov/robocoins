@@ -3,7 +3,7 @@ import {
   ACHIEVEMENT_ARTWORK_URLS,
   type AchievementArtworkId,
   type AchievementArtworkTier,
-} from '../constants'
+} from '../constants/constants'
 
 export const getAchievementArtworkTier = (requiredCoins: number | null): AchievementArtworkTier => {
   let tier: AchievementArtworkTier = ACHIEVEMENT_ARTWORK_TIERS[0]

@@ -18,14 +18,31 @@ export default defineConfig((configEnv) => {
       semi: false,
       singleQuote: true,
       sortImports: true,
-      ignorePatterns: ['generated/**', '.agents/**'],
+      ignorePatterns: [
+        'generated/**',
+        '.agents/**',
+        '.playwright-libs/**',
+        'playwright/.cache/**',
+        'playwright-report/**',
+        'test-results/**',
+      ],
     },
     lint: {
       extends: [robocoinsConfig],
-      ignorePatterns: ['generated/**', '.agents/**'],
+      ignorePatterns: [
+        'generated/**',
+        '.agents/**',
+        '.playwright-libs/**',
+        'playwright/.cache/**',
+        'playwright-report/**',
+        'test-results/**',
+      ],
       options: {
         typeAware: true,
         typeCheck: true,
+      },
+      categories: {
+        correctness: 'error',
       },
       plugins: ['react'],
       rules: {
@@ -88,6 +105,22 @@ export default defineConfig((configEnv) => {
       rolldownOptions: {
         checks: {
           moduleLevelDirective: false,
+        },
+      },
+    },
+    test: {
+      environment: 'happy-dom',
+      include: ['src/**/*.test.{ts,tsx}', 'packages/**/*.test.{ts,tsx}'],
+      setupFiles: ['./test/unit/setup.ts'],
+      clearMocks: true,
+      restoreMocks: true,
+      passWithNoTests: true,
+      alias: {
+        '@testing-library/react': '@testing-library/react/dist/@testing-library/react.esm.js',
+      },
+      server: {
+        deps: {
+          inline: true,
         },
       },
     },

@@ -4,13 +4,14 @@ import { createFileRoute } from '@tanstack/react-router'
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import type { StudentProfileResponse } from '#/api/types'
 import { AlertDialog, IconButton, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
 import { Page } from '#/routes/-components/page'
+import { queryClient } from '#/routes/-lib/query'
 import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
 import { StudentProfile } from '#/routes/_authorized/-components/student-profile'
 
-import { ProfileEditor } from './-components'
-import { useProfilePage } from './-hooks'
+import { ProfileEditor } from './-components/profile-editor'
+import { useProfilePage } from './-hooks/use-profile-page'
 
 import styles from './index.module.css'
 
@@ -112,7 +113,7 @@ const ProfilePage = () => {
 export const Route = createFileRoute('/_authorized/profile/')({
   loader: async ({ context }) => {
     const profile = context.user as StudentProfileResponse
-    await context.queryClient
+    await queryClient
       .query(
         getStudentByIdStudentStudentIdGetQueryOptions({
           path: { student_id: profile.id },

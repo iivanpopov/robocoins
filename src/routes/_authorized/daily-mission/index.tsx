@@ -5,11 +5,12 @@ import { getDailyTaskDailyStudentIdDailyTaskGetQueryOptions } from '#/api/hooks/
 import type { StudentProfileResponse } from '#/api/types'
 import { Button, IconButton, Input, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
 import { Page } from '#/routes/-components/page'
-import { getHomePath } from '#/routes/-lib'
+import { getHomePath } from '#/routes/-lib/get-home-path'
+import { queryClient } from '#/routes/-lib/query'
 
-import { useDailyMissionPage } from './-hooks'
+import { useDailyMissionPage } from './-hooks/use-daily-mission-page'
 
 import styles from './index.module.css'
 
@@ -84,7 +85,8 @@ const DailyMissionPage = () => {
                   {state.options.map((option) => (
                     <label
                       key={option}
-                      className={cn(styles.option, state.answer === option && styles.selected)}
+                      className={styles.option}
+                      data-selected={state.answer === option || undefined}
                     >
                       <input
                         type="radio"
@@ -144,7 +146,7 @@ export const Route = createFileRoute('/_authorized/daily-mission/')({
   },
   loader: async (props) => {
     const profile = props.context.user as StudentProfileResponse
-    return props.context.queryClient
+    return queryClient
       .query({
         ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({
           path: { student_id: profile.id },

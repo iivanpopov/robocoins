@@ -2,18 +2,16 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { isForbiddenError } from '#/routes/-lib/request-error'
 
-import {
-  TeacherForm,
-  TeacherGroupRow,
-  TeacherResultPanel,
-  TeacherUnavailable,
-} from '../../-components'
-import { useTeacherDeletePage } from '../../-hooks'
-import { parseTeacherIdParams } from '../../-lib'
+import { TeacherForm } from '../../-components/teacher-form'
+import { TeacherGroupRow } from '../../-components/teacher-group-row'
+import { TeacherResultPanel } from '../../-components/teacher-result-panel'
+import { TeacherUnavailable } from '../../-components/teacher-unavailable'
+import { useTeacherDeletePage } from '../../-hooks/use-teacher-delete-page'
+import { parseTeacherIdParams } from '../../-lib/parse-teacher-params'
 
 import styles from './index.module.css'
 

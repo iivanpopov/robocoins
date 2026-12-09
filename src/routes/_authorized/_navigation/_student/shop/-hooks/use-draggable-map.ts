@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 
 import { prefersReducedMotion } from '#/lib/motion'
 
-import { advanceMapInertia, clampMapOffset, getMapBounds } from '../-lib'
+import { advanceMapInertia, clampMapOffset, getMapBounds } from '../-lib/map-motion'
 
 export const useDraggableMap = (
   offsetRef: React.RefObject<{ x: number; y: number }>,

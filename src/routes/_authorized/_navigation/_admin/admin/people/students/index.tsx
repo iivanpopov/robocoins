@@ -3,13 +3,13 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { formatGroupSchedule } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 
-import { GROUP_FILTER_ALL } from '../../-constants'
-import { StudentRow } from './-components'
-import { useStudentsPage } from './-hooks'
+import { GROUP_FILTER_ALL } from '../../-constants/constants'
+import { StudentRow } from './-components/student-row'
+import { useStudentsPage } from './-hooks/use-students-page'
 
 import styles from './index.module.css'
 

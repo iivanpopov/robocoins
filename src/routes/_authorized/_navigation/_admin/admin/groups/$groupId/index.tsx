@@ -2,13 +2,16 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { IconButton, Loader, SectionHeader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { formatGroupSchedule, isForbiddenError } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { isForbiddenError } from '#/routes/-lib/request-error'
 
-import { GroupEmptyState, GroupStudentRow, GroupTeacherRow } from '../-components'
-import { parseGroupIdParams } from '../-lib'
-import { useGroupDetailsPage } from './-hooks'
+import { GroupEmptyState } from '../-components/group-empty-state'
+import { GroupStudentRow } from '../-components/group-student-row'
+import { GroupTeacherRow } from '../-components/group-teacher-row'
+import { parseGroupIdParams } from '../-lib/parse-group-params'
+import { useGroupDetailsPage } from './-hooks/use-group-details-page'
 
 import styles from './index.module.css'
 

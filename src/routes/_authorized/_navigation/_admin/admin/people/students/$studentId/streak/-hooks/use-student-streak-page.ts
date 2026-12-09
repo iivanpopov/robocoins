@@ -15,12 +15,13 @@ import {
 import { useStartStudentStreakStudentStudentIdStreakStartPost } from '#/api/hooks/useStartStudentStreakStudentStudentIdStreakStartPost'
 import { useUpdateStudentStreakStudentStudentIdStreakPatch } from '#/api/hooks/useUpdateStudentStreakStudentStudentIdStreakPatch'
 import type { StreakResponse } from '#/api/types'
+import { useDisclosure } from '#/hooks/use-disclosure'
 import { useField } from '#/hooks/use-field'
-import { isNotFoundError } from '#/routes/-lib'
+import { isNotFoundError } from '#/routes/-lib/request-error'
 
-import type { StreakActionResult } from '../-lib'
-import { parseStreakDays } from '../-lib'
-import { StreakDaysFormSchema } from '../-schemas'
+import type { StreakActionResult } from '../-lib/parse-streak-days'
+import { parseStreakDays } from '../-lib/parse-streak-days'
+import { StreakDaysFormSchema } from '../-schemas/schemas'
 
 export const useStudentStreakPage = () => {
   const params = useParams({
@@ -28,7 +29,7 @@ export const useStudentStreakPage = () => {
   })
 
   const [result, setResult] = useState<StreakActionResult | null>(null)
-  const [isEndOpen, setIsEndOpen] = useState(false)
+  const endDialog = useDisclosure()
   const syncedStreakIdReference = useRef<number | null>(null)
 
   const queryClient = useQueryClient()
@@ -130,7 +131,7 @@ export const useStudentStreakPage = () => {
   }
 
   const handleEndOpenChange = (isOpen: boolean) => {
-    setIsEndOpen(isOpen)
+    endDialog.toggle(isOpen)
   }
 
   const handleOpenEnd = () => {
@@ -138,11 +139,11 @@ export const useStudentStreakPage = () => {
     if (updateMutation.isPending) return
 
     setResult(null)
-    setIsEndOpen(true)
+    endDialog.open()
   }
 
   const handleConfirmEnd = () => {
-    setIsEndOpen(false)
+    endDialog.close()
     if (!isActive || startMutation.isPending || endMutation.isPending) return
     if (updateMutation.isPending) return
 
@@ -175,7 +176,7 @@ export const useStudentStreakPage = () => {
       isActive,
       isCurrentMissing,
       result,
-      isEndOpen,
+      isEndOpen: endDialog.isOpen,
       isPending: currentQuery.isPending || longestQuery.isPending,
       isBusy,
       isFormSubmitting,

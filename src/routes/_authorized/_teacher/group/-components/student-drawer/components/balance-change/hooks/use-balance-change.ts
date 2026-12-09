@@ -9,7 +9,7 @@ import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey } 
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import type { BalanceChangeReasonsKey } from '#/api/types'
 import { toast } from '#/components/ui'
-import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants'
+import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants/enum'
 
 const REASON_DEBOUNCE_IN_MILLISECONDS = 800
 

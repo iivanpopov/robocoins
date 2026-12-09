@@ -2,13 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { useState } from 'react'
 
 import { AlertDialog, Button, Loader, SectionHeader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components'
-import type { Avatar as AvatarName } from '#/routes/-constants'
+import { InlineError } from '#/routes/-components/inline-error'
+import type { Avatar as AvatarName } from '#/routes/-constants/constants'
 
-import { GroupPicker, MembershipRow } from './components'
-import { CONFIRM_LABELS } from './constants'
-import { useStudentGroupAssignment } from './hooks'
+import { GroupPicker } from './components/group-picker'
+import { MembershipRow } from './components/membership-row'
+import { CONFIRM_LABELS } from './constants/constants'
+import { useStudentGroupAssignment } from './hooks/use-student-group-assignment'
 
 import styles from './student-group-assignment.module.css'
 
@@ -132,7 +132,8 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
               <AlertDialog.Footer>
                 <AlertDialog.Cancel disabled={isBusy}>{t('action.cancel')}</AlertDialog.Cancel>
                 <AlertDialog.Action
-                  className={cn(displayedConfirmation.action.kind === 'remove' && styles.remove)}
+                  className={styles.action}
+                  data-kind={displayedConfirmation.action.kind}
                   onClick={assignment.functions.handleConfirm}
                   disabled={isBusy}
                   aria-busy={isBusy}

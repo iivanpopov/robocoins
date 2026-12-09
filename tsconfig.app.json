@@ -14,10 +14,11 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
-    "types": ["vite/client", "node"],
+    "types": ["vite/client", "node", "@testing-library/jest-dom/vitest"],
     "paths": {
       "#/*": ["./src/*"],
-      "#/api/*": ["./generated/api/*"]
+      "#/api/*": ["./generated/api/*"],
+      "#/test/*": ["./test/*"]
     }
   },
   "include": ["src", "generated"]

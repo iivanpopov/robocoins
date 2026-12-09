@@ -17,11 +17,11 @@
   font-size: 96px;
 }
 
-.compact {
+.artwork[data-compact] {
   height: 100px;
 }
 
-.compact .core {
+.artwork[data-compact] .core {
   width: 72px;
   height: 72px;
   font-size: 56px;

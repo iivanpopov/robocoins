@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import type { CoinAchievementProgressItem } from '#/api/types'
 import { cn } from '#/lib/cn'
-import { clampAchievementProgress } from '#/routes/_authorized/-lib'
+import { clampAchievementProgress } from '#/routes/_authorized/-lib/clamp-achievement-progress'
 
 import { AchievementArtwork } from '../achievement-artwork'
 import { AchievementStatus } from '../achievement-status'

@@ -294,19 +294,19 @@
   transform: translate(1px, 2px);
 }
 
-.constellationNode.pastUnknown {
+.constellationNode[data-past-unknown] {
   color: color-mix(in srgb, var(--background) 45%, transparent);
 }
 
-.constellationNode.today {
+.constellationNode[data-today] {
   color: var(--background);
 }
 
-.constellationNode.starCompleted {
+.constellationNode[data-completed] {
   color: var(--brand);
 }
 
-.starCompleted .subStar {
+.constellationNode[data-completed] .subStar {
   color: var(--background);
   opacity: 0.85;
 }

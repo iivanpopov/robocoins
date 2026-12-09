@@ -90,7 +90,7 @@
   outline-offset: var(--focus-offset);
 }
 
-.selected {
+.option[data-selected] {
   background: var(--brand);
 }
 

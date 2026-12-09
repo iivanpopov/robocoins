@@ -2,10 +2,10 @@ import {
   BLOCKED_MEME_PHRASE_HASHES,
   BLOCKED_MEME_WORD_HASHES,
   BLOCKED_WORD_HASHES,
-  BlockedReason,
   CYRILLIC_HOMOGLYPH_MAP,
   LATIN_HOMOGLYPH_MAP,
-} from '../constants'
+} from '../constants/constants'
+import { BlockedReason } from '../constants/enums'
 import { hashWord } from './hash-word'
 
 const MAX_PHRASE_WINDOW = 4

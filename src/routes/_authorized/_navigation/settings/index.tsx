@@ -2,11 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Checkbox, Field, Loader } from '#/components/ui'
-import { InlineError, Page } from '#/routes/-components'
-import { validateGoogleSettingsSearch } from '#/routes/-lib'
+import { InlineError } from '#/routes/-components/inline-error'
+import { Page } from '#/routes/-components/page'
+import { validateGoogleSettingsSearch } from '#/routes/-lib/google-oauth-notice'
 
-import { GoogleAccountSettings, MaskedReadOnlyField } from './-components'
-import { useSettingsPage } from './-hooks'
+import { GoogleAccountSettings } from './-components/google-account-settings/google-account-settings'
+import { MaskedReadOnlyField } from './-components/masked-read-only-field'
+import { useSettingsPage } from './-hooks/use-settings-page'
 
 import styles from './index.module.css'
 

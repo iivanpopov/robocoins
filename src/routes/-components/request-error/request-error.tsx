@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import { Button } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { getHttpStatus, isConnectionError, isTimeoutError } from '#/routes/-lib'
+import { getHttpStatus, isConnectionError, isTimeoutError } from '#/routes/-lib/request-error'
 
 import { InlineError } from '../inline-error'
 

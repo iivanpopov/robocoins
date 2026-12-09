@@ -3,13 +3,15 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
 import { Button, IconButton, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 
-import { RewardActionNotice, RewardFields, RewardImagePicker } from '../../-components'
-import { getRewardError } from '../../-lib'
-import { RewardParamsSchema } from '../../-schemas'
-import { useRewardEditPage } from './-hooks'
+import { RewardActionNotice } from '../../-components/reward-action-notice'
+import { RewardFields } from '../../-components/reward-fields'
+import { RewardImagePicker } from '../../-components/reward-image-picker'
+import { getRewardError } from '../../-lib/get-reward-request-error'
+import { RewardParamsSchema } from '../../-schemas/schemas'
+import { useRewardEditPage } from './-hooks/use-reward-edit-page'
 
 import styles from './index.module.css'
 

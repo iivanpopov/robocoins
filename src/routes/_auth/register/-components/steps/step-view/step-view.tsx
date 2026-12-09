@@ -1,13 +1,15 @@
 import { useTranslate } from '@kanjou/react'
 
 import { Avatar, Button, Loader } from '#/components/ui'
-import { LearningCard } from '#/routes/-components'
-import { formatGroupSchedule, getAvatarUrl, getInitial } from '#/routes/-lib'
-import { AuthLayout } from '#/routes/_auth/-components'
+import { LearningCard } from '#/routes/-components/learning-card'
+import { getAvatarUrl } from '#/routes/-lib/get-image-url'
+import { getInitial } from '#/routes/-lib/get-initial'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
-import { RegisterStep } from '../../../-constants'
+import { RegisterStep } from '../../../-constants/enum'
 import { RegisterStepHeader } from '../../register-step-header'
-import { useStepView } from './hooks'
+import { useStepView } from './hooks/use-step-view'
 
 import styles from './step-view.module.css'
 

@@ -34,7 +34,7 @@
   border-top: 1px solid var(--divider);
 }
 
-.list li.current,
-.list li.current + li {
+.list li[data-current],
+.list li[data-current] + li {
   border-top-color: transparent;
 }

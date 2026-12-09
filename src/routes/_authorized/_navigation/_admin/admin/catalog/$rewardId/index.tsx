@@ -3,13 +3,13 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
 import { IconButton, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 
-import { RewardCategoryName } from '../-components'
-import { getRewardError } from '../-lib'
-import { RewardParamsSchema } from '../-schemas'
-import { useRewardDetailPage } from './-hooks'
+import { RewardCategoryName } from '../-components/reward-category-name'
+import { getRewardError } from '../-lib/get-reward-request-error'
+import { RewardParamsSchema } from '../-schemas/schemas'
+import { useRewardDetailPage } from './-hooks/use-reward-detail-page'
 
 import styles from './index.module.css'
 

@@ -13,8 +13,9 @@ export const Typography = ({ variant, className, render, ...props }: TypographyP
     defaultTagName: 'div',
     render,
     props: {
+      'data-variant': variant,
       ...props,
-      className: cn(styles[variant], className),
+      className: cn(styles.root, className),
     },
   })
 }

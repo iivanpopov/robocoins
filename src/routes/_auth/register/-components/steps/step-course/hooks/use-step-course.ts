@@ -4,9 +4,10 @@ import { useState } from 'react'
 import { useGetCoursesCourseGet } from '#/api/hooks'
 import type { CourseCategoryKey } from '#/api/types'
 
-import { RegisterStep } from '../../../../-constants'
-import { useRegisterCategoryStep } from '../../../../-hooks'
-import { filterGroupIdsByCourses, getSelectedCoursesOutsideCategory } from '../../../../-lib'
+import { RegisterStep } from '../../../../-constants/enum'
+import { useRegisterCategoryStep } from '../../../../-hooks/use-register-category-step'
+import { filterGroupIdsByCourses } from '../../../../-lib/filter-group-ids'
+import { getSelectedCoursesOutsideCategory } from '../../../../-lib/get-selected-courses-outside-category'
 import { useRegisterDraft } from '../../../register-provider'
 
 export const useStepCourse = () => {

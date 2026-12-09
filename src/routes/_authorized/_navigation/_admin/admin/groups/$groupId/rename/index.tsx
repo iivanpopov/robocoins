@@ -2,13 +2,15 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { isForbiddenError } from '#/routes/-lib/request-error'
 
-import { GroupEmptyState, GroupForm, GroupResultPanel } from '../../-components'
-import { parseGroupIdParams } from '../../-lib'
-import { useGroupRenamePage } from './-hooks'
+import { GroupEmptyState } from '../../-components/group-empty-state'
+import { GroupForm } from '../../-components/group-form'
+import { GroupResultPanel } from '../../-components/group-result-panel'
+import { parseGroupIdParams } from '../../-lib/parse-group-params'
+import { useGroupRenamePage } from './-hooks/use-group-rename-page'
 
 const GroupRenameRoute = () => {
   const params = useParams({

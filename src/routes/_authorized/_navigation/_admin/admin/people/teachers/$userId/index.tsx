@@ -2,13 +2,14 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { IconButton, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { isForbiddenError } from '#/routes/-lib/request-error'
 
-import { TeacherGroupRow, TeacherUnavailable } from '../-components'
-import { useTeacherProfilePage } from '../-hooks'
-import { parseTeacherIdParams } from '../-lib'
+import { TeacherGroupRow } from '../-components/teacher-group-row'
+import { TeacherUnavailable } from '../-components/teacher-unavailable'
+import { useTeacherProfilePage } from '../-hooks/use-teacher-profile-page'
+import { parseTeacherIdParams } from '../-lib/parse-teacher-params'
 
 import styles from './index.module.css'
 

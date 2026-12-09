@@ -4,7 +4,7 @@ import { Typography } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { Page, type PageRootProps } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import type { Avatar } from '#/routes/-constants'
+import type { Avatar } from '#/routes/-constants/constants'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
 
 import styles from './student-profile.module.css'

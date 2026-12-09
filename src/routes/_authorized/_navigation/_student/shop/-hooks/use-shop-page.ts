@@ -14,8 +14,11 @@ import type { RewardResponse } from '#/api/types/RewardResponse'
 import type { StudentProfileResponse } from '#/api/types/StudentProfileResponse'
 
 import { Route } from '..'
-import { getStarPositions } from '../-lib'
-import { getStudentRewardCategoriesQueryOptions, isRewardEligible } from '../../-lib'
+import { getStarPositions } from '../-lib/star-positions'
+import {
+  getStudentRewardCategoriesQueryOptions,
+  isRewardEligible,
+} from '../../-lib/reward-eligibility'
 import { useCamera } from './use-camera'
 import { useDraggableMap } from './use-draggable-map'
 import { useMapAnimation } from './use-map-animation'

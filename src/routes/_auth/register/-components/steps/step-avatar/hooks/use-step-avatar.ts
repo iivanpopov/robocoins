@@ -3,8 +3,8 @@ import { useEffect, useEffectEvent, useState } from 'react'
 import type { SyntheticEvent } from 'react'
 
 import type { CarouselApi } from '#/components/ui'
-import { AVATARS } from '#/routes/-constants'
-import { RegisterStep } from '#/routes/_auth/register/-constants'
+import { AVATARS } from '#/routes/-constants/constants'
+import { RegisterStep } from '#/routes/_auth/register/-constants/enum'
 
 import { useRegisterDraft } from '../../../register-provider'
 

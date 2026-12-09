@@ -3,7 +3,7 @@ import { useNavigate, useSearch } from '@tanstack/react-router'
 import type { CourseCategoryKey } from '#/api/types'
 
 import { useRegisterDraft } from '../-components/register-provider'
-import { RegisterStep } from '../-constants'
+import { RegisterStep } from '../-constants/enum'
 
 export interface RegisterStepSearch {
   step: RegisterStep

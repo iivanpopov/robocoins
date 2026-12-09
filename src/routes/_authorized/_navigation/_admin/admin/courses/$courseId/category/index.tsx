@@ -3,12 +3,15 @@ import { createFileRoute, Link, useParams, useSearch } from '@tanstack/react-rou
 import * as v from 'valibot'
 
 import { Button, Field, IconButton, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 
-import { CourseCategoryChips, CourseEmptyState, CourseForm, ResultPanel } from '../../-components'
-import { parseCourseIdParams } from '../../-lib'
-import { useCourseCategoryPage } from './-hooks'
+import { CourseCategoryChips } from '../../-components/course-category-chips'
+import { CourseEmptyState } from '../../-components/course-empty-state'
+import { CourseForm } from '../../-components/course-form'
+import { ResultPanel } from '../../-components/result-panel'
+import { parseCourseIdParams } from '../../-lib/parse-course-params'
+import { useCourseCategoryPage } from './-hooks/use-course-category-page'
 
 import styles from './index.module.css'
 

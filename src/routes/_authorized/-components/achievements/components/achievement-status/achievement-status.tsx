@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 
 import { Progress } from '#/components/ui'
-import { clampAchievementProgress } from '#/routes/_authorized/-lib'
+import { clampAchievementProgress } from '#/routes/_authorized/-lib/clamp-achievement-progress'
 
 export interface AchievementStatusProps {
   progressPercent: number

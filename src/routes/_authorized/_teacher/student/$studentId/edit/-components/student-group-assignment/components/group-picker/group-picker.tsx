@@ -2,11 +2,11 @@ import { useTranslate } from '@kanjou/react'
 import { useState } from 'react'
 
 import { Drawer, InputGroup, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
 import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
 import { GroupCard } from '#/routes/_authorized/-components/group-card'
 
-import type { GroupOptions, GroupSelection } from '../../lib'
+import type { GroupOptions, GroupSelection } from '../../lib/group-assignment'
 
 import styles from './group-picker.module.css'
 

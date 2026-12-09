@@ -1,7 +1,8 @@
 import { Link, type ErrorComponentProps } from '@tanstack/react-router'
 
 import { Button } from '#/components/ui/button'
-import { getHttpStatus, getRequestId, isConnectionError, isTimeoutError } from '#/routes/-lib'
+import { getRequestId } from '#/routes/-lib/api'
+import { getHttpStatus, isConnectionError, isTimeoutError } from '#/routes/-lib/request-error'
 
 import { ErrorPage } from '../error-page'
 import {
@@ -12,7 +13,7 @@ import {
   SERVER_ERROR_CONTENT,
   STATUS_ERROR_CONTENT,
   TIMEOUT_ERROR_CONTENT,
-} from './constants'
+} from './constants/constants'
 
 const getErrorContent = (error: unknown): ErrorContent => {
   if (isConnectionError(error)) return CONNECTION_ERROR_CONTENT

@@ -5,13 +5,14 @@ import * as v from 'valibot'
 import { getGroupByIdGroupIdGroupIdGetQueryOptions } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import { AlertDialog, IconButton, Loader } from '#/components/ui'
+import { queryClient } from '#/routes/-lib/query'
 import {
   getRewardHistoryQueryOptions,
   RewardHistory,
 } from '#/routes/_authorized/-components/reward-history'
 import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
 
-import { useStudentHistoryPage } from './-hooks'
+import { useStudentHistoryPage } from './-hooks/use-student-history-page'
 
 const HistoryParamsSchema = v.object({
   groupId: v.pipe(
@@ -93,21 +94,17 @@ export const Route = createFileRoute(
     },
   },
   loader: async (props) => {
-    const groups = await props.context.queryClient.query(
-      getTeacherGroupsTeacherGroupsGetQueryOptions(),
-    )
+    const groups = await queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions())
     if (!groups.some((group) => group.id === props.params.groupId))
       throw notFound({ routeId: '__root__' })
 
-    const group = await props.context.queryClient.query(
+    const group = await queryClient.query(
       getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: props.params.groupId } }),
     )
     const student = group.students?.find((value) => value.id === props.params.studentId)
     if (!student) throw notFound()
 
-    await props.context.queryClient
-      .infiniteQuery(getRewardHistoryQueryOptions(student.id))
-      .catch(() => undefined)
+    await queryClient.infiniteQuery(getRewardHistoryQueryOptions(student.id)).catch(() => undefined)
     return student
   },
   notFoundComponent: StudentNotFound,

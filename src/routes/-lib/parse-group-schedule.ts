@@ -1,4 +1,5 @@
-import { WEEKDAY_TRANSLATION_KEYS, Weekday } from '../-constants'
+import { WEEKDAY_TRANSLATION_KEYS } from '../-constants/constants'
+import { Weekday } from '../-constants/enum'
 
 const WEEKDAY_LABELS = {
   [Weekday.Monday]: 'ПН',

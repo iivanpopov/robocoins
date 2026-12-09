@@ -1,4 +1,4 @@
-import { useLayoutEffect, useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'react'
 
 import {
   getStoredReducedMotion,
@@ -23,16 +23,4 @@ export const usePrefersReducedMotion = () => {
     isReducedBySystem,
     isReduced: isReducedByUser || isReducedBySystem,
   }
-}
-
-export const useSyncReducedMotion = () => {
-  const isReducedByUser = useSyncExternalStore(
-    subscribeReducedMotion,
-    getStoredReducedMotion,
-    () => false,
-  )
-
-  useLayoutEffect(() => {
-    document.documentElement.dataset.reducedMotion = String(isReducedByUser)
-  }, [isReducedByUser])
 }

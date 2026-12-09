@@ -1,12 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 
 import { Button, Carousel, useCarousel } from '#/components/ui'
-import { AVATARS } from '#/routes/-constants'
-import { getAvatarUrl } from '#/routes/-lib'
-import { AuthLayout } from '#/routes/_auth/-components'
+import { AVATARS } from '#/routes/-constants/constants'
+import { getAvatarUrl } from '#/routes/-lib/get-image-url'
+import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
 import { RegisterStepHeader } from '../../register-step-header'
-import { useStepAvatar } from './hooks'
+import { useStepAvatar } from './hooks/use-step-avatar'
 
 import styles from './step-avatar.module.css'
 

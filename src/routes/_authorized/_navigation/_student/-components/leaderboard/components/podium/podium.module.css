@@ -89,7 +89,7 @@
   overflow-wrap: anywhere;
 }
 
-.current .name {
+.place[data-current] .name {
   color: var(--foreground);
 }
 

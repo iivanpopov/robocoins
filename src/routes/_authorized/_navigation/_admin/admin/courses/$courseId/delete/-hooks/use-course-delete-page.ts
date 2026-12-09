@@ -3,10 +3,11 @@ import type { SyntheticEvent } from 'react'
 import { useState } from 'react'
 import * as v from 'valibot'
 
+import { useDisclosure } from '#/hooks/use-disclosure'
 import { useField } from '#/hooks/use-field'
 
 import { useCourseRecord } from '../../-hooks/use-course-record'
-import { DeleteCourseStateSchema } from '../../../-schemas'
+import { DeleteCourseStateSchema } from '../../../-schemas/schemas'
 
 export const useCourseDeletePage = () => {
   const params = useParams({
@@ -15,7 +16,7 @@ export const useCourseDeletePage = () => {
 
   const courseId = params.courseId
 
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const dialog = useDisclosure()
   const [isDeletedLocally, setIsDeletedLocally] = useState(false)
 
   const courseData = useCourseRecord(courseId)
@@ -31,7 +32,7 @@ export const useCourseDeletePage = () => {
     onSubmit: (value) => {
       if (!courseData.course || isDeletedLocally) return
       if (value.trim() !== courseData.course.name) return
-      setIsDialogOpen(true)
+      dialog.open()
     },
   })
 
@@ -42,12 +43,12 @@ export const useCourseDeletePage = () => {
   }
 
   const handleDialogOpenChange = (isOpen: boolean) => {
-    setIsDialogOpen(isOpen)
+    dialog.toggle(isOpen)
   }
 
   const handleConfirmDelete = () => {
     if (isDeletedLocally) return
-    setIsDialogOpen(false)
+    dialog.close()
     setIsDeletedLocally(true)
   }
 
@@ -65,7 +66,7 @@ export const useCourseDeletePage = () => {
     state: {
       courseId,
       course: courseData.course,
-      isDialogOpen,
+      isDialogOpen: dialog.isOpen,
       isDeletedLocally,
       isPending,
       isError,

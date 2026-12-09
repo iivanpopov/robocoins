@@ -2,10 +2,10 @@ import { useTranslate } from '@kanjou/react'
 
 import { Input } from '#/components/ui'
 import { Field } from '#/components/ui/field'
-import type { UseFormReturn } from '#/hooks'
+import type { UseFormReturn } from '#/hooks/use-form'
 
-import type { CreateCourseFormValues } from '../-lib'
-import { CourseCategoryChips } from '../../-components'
+import type { CreateCourseFormValues } from '../-lib/create-course-form-options'
+import { CourseCategoryChips } from '../../-components/course-category-chips'
 
 interface CourseCreateFieldsProps {
   form: UseFormReturn<CreateCourseFormValues>

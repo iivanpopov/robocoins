@@ -4,8 +4,9 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { Button, Field, IconButton, Input } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 
-import { CourseForm, ResultPanel } from '../../-components'
-import { useCategoryCreatePage } from './-hooks'
+import { CourseForm } from '../../-components/course-form'
+import { ResultPanel } from '../../-components/result-panel'
+import { useCategoryCreatePage } from './-hooks/use-category-create-page'
 
 import styles from './index.module.css'
 

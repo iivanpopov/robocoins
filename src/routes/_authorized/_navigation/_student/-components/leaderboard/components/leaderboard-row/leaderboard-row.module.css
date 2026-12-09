@@ -4,11 +4,11 @@
   align-items: center;
   min-height: 3.5rem;
   padding: var(--spacing-sm) var(--spacing-md);
-}
 
-.current {
-  background: color-mix(in srgb, var(--background), var(--brand) 18%);
-  border-radius: var(--control-radius);
+  &[data-current] {
+    background: color-mix(in srgb, var(--background), var(--brand) 18%);
+    border-radius: var(--control-radius);
+  }
 }
 
 .rank {
@@ -20,7 +20,7 @@
   text-align: center;
 }
 
-.current .rank {
+.row[data-current] .rank {
   color: var(--foreground);
 }
 
@@ -50,6 +50,6 @@
   color: var(--foreground);
 }
 
-.current .points {
+.row[data-current] .points {
   color: var(--foreground);
 }

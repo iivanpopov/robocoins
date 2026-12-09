@@ -1,8 +1,9 @@
 import { Outlet, createFileRoute } from '@tanstack/react-router'
 
-import { useResolvedPathname } from '#/routes/-hooks'
+import { useResolvedPathname } from '#/routes/-hooks/use-resolved-pathname'
 
-import { AdminLearningNav, AdminPeopleNav } from './-components'
+import { AdminLearningNav } from './-components/admin-learning-nav'
+import { AdminPeopleNav } from './-components/admin-people-nav'
 
 const AdminLayout = () => {
   const pathname = useResolvedPathname()

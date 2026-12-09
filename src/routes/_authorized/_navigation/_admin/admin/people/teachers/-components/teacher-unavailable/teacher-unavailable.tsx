@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import { Button } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
 
 import styles from './teacher-unavailable.module.css'
 

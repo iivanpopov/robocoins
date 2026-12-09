@@ -27,7 +27,7 @@
   pointer-events: none;
 }
 
-.shopHeaderSolid {
+.shopHeader[data-solid] {
   background: var(--background);
 }
 
@@ -172,7 +172,7 @@
   }
 }
 
-.starFieldHidden {
+.starField[data-hidden] {
   pointer-events: none;
   opacity: 0;
 }
@@ -379,7 +379,7 @@
   }
 }
 
-.detailClosing {
+.detail[data-shop-reward-closing] {
   pointer-events: none;
   animation: reward-screen-out 260ms ease-in-out both;
 }

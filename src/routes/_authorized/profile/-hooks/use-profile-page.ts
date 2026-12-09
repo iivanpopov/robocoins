@@ -13,21 +13,22 @@ import {
   useGetStudentByIdStudentStudentIdGet,
 } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import type { StudentProfileResponse } from '#/api/types'
+import { useDisclosure } from '#/hooks/use-disclosure'
 import {
   AVATARS,
   type AvailableAvatarRing,
   type Avatar,
   type AvatarRing,
-} from '#/routes/-constants'
-import { isAvatarRing, isAvatarRingAvailable } from '#/routes/-lib'
-import { StudentNicknameSchema } from '#/routes/-schemas'
+} from '#/routes/-constants/constants'
+import { isAvatarRing, isAvatarRingAvailable } from '#/routes/-lib/avatar-ring'
+import { StudentNicknameSchema } from '#/routes/-schemas/student-nickname'
 
 import {
   PROFILE_FIELDS,
   type ProfileEditorTab,
   type ProfileField,
   type ProfileFieldSaveState,
-} from '../-lib'
+} from '../-lib/profile-editor'
 
 const AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS = 400
 
@@ -77,7 +78,7 @@ export const useProfilePage = () => {
     withResolver: true,
   })
 
-  const [isEditing, setIsEditing] = useState(false)
+  const editing = useDisclosure()
   const [activeTab, setActiveTab] = useState<ProfileEditorTab>('avatar')
   const [nicknameDraft, setNicknameDraft] = useState('')
   const [avatarDraft, setAvatarDraft] = useState<Avatar>(AVATARS[0])
@@ -108,12 +109,12 @@ export const useProfilePage = () => {
   useEffect(() => {
     dirtyReference.current = hasProfileChanges(
       profile,
-      isEditing,
+      editing.isOpen,
       nicknameDraft,
       avatarDraft,
       ringDraft,
     )
-  }, [isEditing, nicknameDraft, avatarDraft, ringDraft, profile])
+  }, [editing.isOpen, nicknameDraft, avatarDraft, ringDraft, profile])
 
   useEffect(() => {
     return () => {
@@ -123,7 +124,7 @@ export const useProfilePage = () => {
   }, [])
 
   const handleBack = () => {
-    if (isEditing) {
+    if (editing.isOpen) {
       handleCancelEditing()
       return
     }
@@ -141,7 +142,7 @@ export const useProfilePage = () => {
     setRingDraft(persistedRing)
     setActiveTab('avatar')
     setFieldSaveStates(INITIAL_FIELD_SAVE_STATES)
-    setIsEditing(true)
+    editing.open()
   }
 
   const handleCancelEditing = () => {
@@ -153,7 +154,7 @@ export const useProfilePage = () => {
     setRingDraft(persistedRing)
     setActiveTab('avatar')
     setFieldSaveStates(INITIAL_FIELD_SAVE_STATES)
-    setIsEditing(false)
+    editing.close()
   }
 
   const handleNicknameChange = (value: string) => {
@@ -294,7 +295,7 @@ export const useProfilePage = () => {
       profile,
       avatar: persistedAvatar,
       avatarRing,
-      isEditing,
+      isEditing: editing.isOpen,
       activeTab,
       nicknameDraft,
       avatarDraft,

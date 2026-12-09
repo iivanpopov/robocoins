@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { useState } from 'react'
 
-import { getTransactionTime } from '../lib'
+import { getTransactionTime } from '../lib/get-transaction-time'
 
 export const useTransactionTime = (createdAt: string) => {
   const [now] = useState(Date.now)

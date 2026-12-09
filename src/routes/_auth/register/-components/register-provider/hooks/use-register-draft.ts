@@ -1,6 +1,6 @@
 import { use } from 'react'
 
-import { RegisterContext } from '../lib'
+import { RegisterContext } from '../lib/register-context'
 
 export const useRegisterDraft = () => {
   const register = use(RegisterContext)

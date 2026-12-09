@@ -3,15 +3,17 @@ import { useState } from 'react'
 import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { type CourseCategoryKey } from '#/api/types'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
+import { useDisclosure } from '#/hooks/use-disclosure'
+import { UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
 
-import type { StudentRowData } from '../-components'
-import { combineCourseGroups, getStudentCourseNames } from '../-lib'
-import { GROUP_FILTER_ALL } from '../../../-constants'
+import type { StudentRowData } from '../-components/student-row'
+import { combineCourseGroups } from '../-lib/combine-course-groups'
+import { getStudentCourseNames } from '../-lib/get-student-course-names'
+import { GROUP_FILTER_ALL } from '../../../-constants/constants'
 
 export const useStudentsPage = () => {
   const [search, setSearch] = useState('')
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false)
+  const filters = useDisclosure()
   const [selectedCategory, setSelectedCategory] = useState<CourseCategoryKey | 'all'>('all')
   const [selectedCourseId, setSelectedCourseId] = useState<number | null>(null)
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null)
@@ -30,7 +32,7 @@ export const useStudentsPage = () => {
   }
 
   const handleFiltersToggle = () => {
-    setIsFiltersOpen((isOpen) => !isOpen)
+    filters.toggle()
   }
 
   const handleCategorySelect = (value: string) => {
@@ -131,7 +133,7 @@ export const useStudentsPage = () => {
   return {
     state: {
       search,
-      isFiltersOpen,
+      isFiltersOpen: filters.isOpen,
       selectedCategory,
       selectedCategoryOption,
       selectedCourseId,

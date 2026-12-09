@@ -1,9 +1,9 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
 
-import { compareTransactionsByNewest } from '#/routes/-lib'
+import { compareTransactionsByNewest } from '#/routes/-lib/compare-transactions'
 
-import { getRewardHistoryQueryOptions } from '../lib'
+import { getRewardHistoryQueryOptions } from '../lib/get-reward-history-query-options'
 
 export const useRewardHistory = (studentId: number) => {
   const sentinel = useRef<HTMLDivElement>(null)

@@ -4,9 +4,13 @@ import { useState, type SyntheticEvent } from 'react'
 import { useCreateRewardRewardsPost } from '#/api/hooks/useCreateRewardRewardsPost'
 import { getAllRewardsRewardsGetQueryKey } from '#/api/hooks/useGetAllRewardsRewardsGet'
 
-import { useRewardImagePicker } from '../../-hooks'
-import type { RewardDraft } from '../../-lib'
-import { createEmptyRewardDraft, getRewardDraftErrors, toCreateRewardRequest } from '../../-lib'
+import { useRewardImagePicker } from '../../-hooks/use-reward-image-picker'
+import type { RewardDraft } from '../../-lib/reward-draft'
+import {
+  createEmptyRewardDraft,
+  getRewardDraftErrors,
+  toCreateRewardRequest,
+} from '../../-lib/reward-draft'
 
 export const useCreateRewardPage = () => {
   const queryClient = useQueryClient()

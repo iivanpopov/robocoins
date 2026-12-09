@@ -15,18 +15,19 @@ import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey } fro
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import type { StudentProfileResponse } from '#/api/types'
 import { toast } from '#/components/ui'
-import { type Avatar, AVATARS } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-lib'
+import { useDisclosure } from '#/hooks/use-disclosure'
+import { type Avatar, AVATARS } from '#/routes/-constants/constants'
+import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 
-import { StudentSortOrder } from '../-constants'
+import { StudentSortOrder } from '../-constants/enum'
 
 export const useGroupStudentsPage = () => {
   const params = useParams({ from: '/_authorized/_teacher/group/$groupId' })
 
   const [searchQuery, setSearchQuery] = useState('')
   const [sortOrder, setSortOrder] = useState<StudentSortOrder>(StudentSortOrder.NameAsc)
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false)
-  const [isPracticeDialogOpen, setIsPracticeDialogOpen] = useState(false)
+  const drawer = useDisclosure()
+  const practiceDialog = useDisclosure()
   const [selectedStudent, setSelectedStudent] = useState<
     (StudentProfileResponse & { avatar: Avatar }) | null
   >(null)
@@ -45,7 +46,7 @@ export const useGroupStudentsPage = () => {
     mutation: {
       retry: false,
       onSuccess: async (data, variables) => {
-        setIsPracticeDialogOpen(false)
+        practiceDialog.close()
         toast.add({
           title: t('group.practice.success', { count: data.affected_students }),
           type: 'success',
@@ -88,7 +89,7 @@ export const useGroupStudentsPage = () => {
   const handlePracticeDialogOpenChange = (isOpen: boolean) => {
     if (awardPracticeMutation.isPending) return
     if (isOpen) awardPracticeMutation.reset()
-    setIsPracticeDialogOpen(isOpen)
+    practiceDialog.toggle(isOpen)
   }
 
   const handleAwardPractice = () => {
@@ -111,11 +112,11 @@ export const useGroupStudentsPage = () => {
 
   const handleSelectStudent = (student: StudentProfileResponse & { avatar: Avatar }) => {
     setSelectedStudent(student)
-    setIsDrawerOpen(true)
+    drawer.open()
   }
 
   const handleDrawerOpenChange = (isOpen: boolean) => {
-    setIsDrawerOpen(isOpen)
+    drawer.toggle(isOpen)
   }
 
   const handleDrawerOpenChangeComplete = (isOpen: boolean) => {
@@ -156,8 +157,8 @@ export const useGroupStudentsPage = () => {
         students.find((student) => student.id === selectedStudent?.id) ?? selectedStudent,
       searchQuery,
       sortOrder,
-      isDrawerOpen,
-      isPracticeDialogOpen,
+      isDrawerOpen: drawer.isOpen,
+      isPracticeDialogOpen: practiceDialog.isOpen,
       studentsCount: students.length,
       canAwardPractice: groupQuery.isSuccess && !!students.length,
       isPending: groupQuery.isPending,

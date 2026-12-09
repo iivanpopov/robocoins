@@ -11,32 +11,29 @@ import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions
 import type { StudentProfileResponse } from '#/api/types'
 import { Loader } from '#/components/ui'
 import { writeExpiringStorage } from '#/lib/storage'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
 import { Page } from '#/routes/-components/page'
-import { LAST_LOG_ON_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants'
+import { LAST_LOG_ON_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants/constants'
+import { queryClient } from '#/routes/-lib/query'
 import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
 
-import {
-  EarnWays,
-  GoalCard,
-  HistoryPreview,
-  LeaderboardPreview,
-  Snowfall,
-  StudentHeader,
-  WinterScene,
-} from './-components'
 import { DailyMission } from './-components/daily-mission'
+import { EarnWays } from './-components/earn-ways'
+import { GoalCard } from './-components/goal-card'
+import { HistoryPreview } from './-components/history-preview'
+import { LeaderboardPreview } from './-components/leaderboard'
 import {
   getWeeklyLeaderboardQueryOptions,
   getWeeklyLeaderboardRankQueryOptions,
 } from './-components/leaderboard'
-import { HISTORY_TRANSACTION_FETCH_LIMIT, STUDENT_WINTER } from './-constants'
-import { useStudentPage } from './-hooks'
-import {
-  getSavedGoalProgressSnapshot,
-  getSavedLastLogOn,
-  getStudentRewardCategoriesQueryOptions,
-} from './-lib'
+import { Snowfall } from './-components/snowfall'
+import { StudentHeader } from './-components/student-header'
+import { WinterScene } from './-components/winter-scene'
+import { HISTORY_TRANSACTION_FETCH_LIMIT, STUDENT_WINTER } from './-constants/constants'
+import { useStudentPage } from './-hooks/use-student-page'
+import { getSavedLastLogOn } from './-lib/get-saved-last-log-on'
+import { getSavedGoalProgressSnapshot } from './-lib/goal-progress'
+import { getStudentRewardCategoriesQueryOptions } from './-lib/reward-eligibility'
 
 import styles from './index.module.css'
 
@@ -108,14 +105,14 @@ export const Route = createFileRoute('/_authorized/_navigation/_student/')({
   loader: async ({ context }) => {
     const profile = context.user as StudentProfileResponse
     return Promise.allSettled([
-      context.queryClient
+      queryClient
         .query(
           getStudentByIdStudentStudentIdGetQueryOptions({
             path: { student_id: profile.id },
           }),
         )
         .catch(() => undefined),
-      context.queryClient
+      queryClient
         .query({
           ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({
             path: { student_id: profile.id },
@@ -124,7 +121,7 @@ export const Route = createFileRoute('/_authorized/_navigation/_student/')({
           staleTime: 0,
         })
         .catch(() => undefined),
-      context.queryClient
+      queryClient
         .query({
           ...getStudentStreakStudentStudentIdStreakGetQueryOptions({
             path: { student_id: profile.id },
@@ -133,34 +130,30 @@ export const Route = createFileRoute('/_authorized/_navigation/_student/')({
           staleTime: 0,
         })
         .catch(() => undefined),
-      context.queryClient.query(
+      queryClient.query(
         getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions({
           path: { student_id: profile.id },
           query: { limit: HISTORY_TRANSACTION_FETCH_LIMIT },
         }),
       ),
-      context.queryClient.query(
-        getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions(),
-      ),
-      context.queryClient.query(
+      queryClient.query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions()),
+      queryClient.query(
         getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({
           path: { student_id: profile.id },
         }),
       ),
-      context.queryClient
+      queryClient
         .query(
           getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions({
             path: { student_id: profile.id },
           }),
         )
         .catch(() => undefined),
-      context.queryClient
-        .query(getStudentRewardCategoriesQueryOptions(context.queryClient, profile))
+      queryClient
+        .query(getStudentRewardCategoriesQueryOptions(queryClient, profile))
         .catch(() => undefined),
-      context.queryClient.infiniteQuery(getWeeklyLeaderboardQueryOptions(3)).catch(() => undefined),
-      context.queryClient
-        .query(getWeeklyLeaderboardRankQueryOptions(profile.id))
-        .catch(() => undefined),
+      queryClient.infiniteQuery(getWeeklyLeaderboardQueryOptions(3)).catch(() => undefined),
+      queryClient.query(getWeeklyLeaderboardRankQueryOptions(profile.id)).catch(() => undefined),
     ])
   },
   onEnter: () => {

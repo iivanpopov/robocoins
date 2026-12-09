@@ -7,16 +7,20 @@ import { useGetStudentRewardProgressStudentStudentIdRewardProgressGet } from '#/
 import { useGetStudentTransactionHistoryStudentStudentIdTransactionsGet } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import type { StudentProfileResponse } from '#/api/types'
 import { getKyivDate } from '#/lib/date'
-import type { Avatar as AvatarName } from '#/routes/-constants'
-import { compareTransactionsByNewest } from '#/routes/-lib'
+import type { Avatar as AvatarName } from '#/routes/-constants/constants'
+import { compareTransactionsByNewest } from '#/routes/-lib/compare-transactions'
 
 import {
   DAY_DURATION_IN_MS,
   GREETING_PAIRS,
   HISTORY_MINIMUM_TRANSACTIONS,
   HISTORY_TRANSACTION_FETCH_LIMIT,
-} from '../-constants'
-import { getSignedAmount, getStudentRewardCategoriesQueryOptions, isRewardEligible } from '../-lib'
+} from '../-constants/constants'
+import { getSignedAmount } from '../-lib/get-signed-amount'
+import {
+  getStudentRewardCategoriesQueryOptions,
+  isRewardEligible,
+} from '../-lib/reward-eligibility'
 import { useGoalProgress } from './use-goal-progress'
 
 export const useStudentPage = () => {

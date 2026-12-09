@@ -129,10 +129,10 @@
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--success-text);
-}
 
-.copyStatusError {
-  color: var(--error-text);
+  &[data-tone='error'] {
+    color: var(--error-text);
+  }
 }
 
 .successActions {

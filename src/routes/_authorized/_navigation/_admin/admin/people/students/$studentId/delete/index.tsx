@@ -2,14 +2,14 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import { isNotFoundError } from '#/routes/-lib'
+import { isNotFoundError } from '#/routes/-lib/request-error'
 
-import { StudentResultPanel } from '../-components'
-import { parseStudentIdParams } from '../-lib'
-import { useStudentDeletePage } from './-hooks'
+import { StudentResultPanel } from '../-components/student-result-panel'
+import { parseStudentIdParams } from '../-lib/parse-student-id-params'
+import { useStudentDeletePage } from './-hooks/use-student-delete-page'
 
 import styles from './index.module.css'
 

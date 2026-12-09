@@ -3,12 +3,12 @@ import { useRouteContext } from '@tanstack/react-router'
 
 import type { StudentProfileResponse } from '#/api/types'
 
+import { findNeighborAbove } from '../lib/find-neighbor-above'
 import {
   getWeeklyLeaderboardNeighborQueryOptions,
   getWeeklyLeaderboardQueryOptions,
   getWeeklyLeaderboardRankQueryOptions,
-} from '../lib'
-import { findNeighborAbove } from '../lib'
+} from '../lib/query-options'
 
 export const useWeeklyLeaderboard = (pageSize: number) => {
   const context = useRouteContext({ from: '/_authorized' })

@@ -4,8 +4,8 @@ import {
   AVATAR_RING_CATALOGUE,
   type AvatarRing,
   type AvailableAvatarRing,
-} from '#/routes/-constants'
-import { isAvatarRingAvailable } from '#/routes/-lib'
+} from '#/routes/-constants/constants'
+import { isAvatarRingAvailable } from '#/routes/-lib/avatar-ring'
 
 const RING_LABEL_KEYS = {
   none: 'profile.edit.ring.none',

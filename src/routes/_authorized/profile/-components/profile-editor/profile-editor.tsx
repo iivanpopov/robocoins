@@ -2,11 +2,21 @@ import { useTranslate } from '@kanjou/react'
 
 import { Button, Field, IconButton, Input, Loader, Popover } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { AvatarPicker, EffectPicker, InlineError } from '#/routes/-components'
+import { AvatarPicker } from '#/routes/-components/avatar-picker'
+import { EffectPicker } from '#/routes/-components/effect-picker'
+import { InlineError } from '#/routes/-components/inline-error'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import { type AvailableAvatarRing, type Avatar, type AvatarRing } from '#/routes/-constants'
+import {
+  type AvailableAvatarRing,
+  type Avatar,
+  type AvatarRing,
+} from '#/routes/-constants/constants'
 
-import { type ProfileEditorTab, type ProfileField, type ProfileFieldSaveState } from '../../-lib'
+import {
+  type ProfileEditorTab,
+  type ProfileField,
+  type ProfileFieldSaveState,
+} from '../../-lib/profile-editor'
 
 import styles from './profile-editor.module.css'
 

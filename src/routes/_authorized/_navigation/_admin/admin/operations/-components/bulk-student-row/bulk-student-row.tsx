@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 
 import { Checkbox } from '#/components/ui'
-import { UserCard } from '#/routes/-components'
+import { UserCard } from '#/routes/-components/user-card'
 
 export interface BulkStudentRowData {
   id: number

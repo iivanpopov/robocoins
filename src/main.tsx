@@ -8,10 +8,12 @@ import { createRoot } from 'react-dom/client'
 import messages from 'virtual:kanjou/uk/common'
 
 import { Toaster } from '#/components/ui/toast'
-import { ErrorComponent, NotFoundComponent, PendingComponent } from '#/routes/-components'
 import { AppLink } from '#/routes/-components/app-link'
+import { ErrorComponent } from '#/routes/-components/error-component'
+import { NotFoundComponent } from '#/routes/-components/not-found-component'
+import { PendingComponent } from '#/routes/-components/pending-component'
 import { initApi } from '#/routes/-lib/api'
-import { createQueryClient, reportRequestError } from '#/routes/-lib/query'
+import { queryClient, reportRequestError } from '#/routes/-lib/query'
 
 import { routeTree } from '../generated/routeTree.gen'
 
@@ -22,10 +24,8 @@ initSentry({
   environment: import.meta.env.MODE,
 })
 
-const queryClient = createQueryClient()
 const router = createRouter({
   routeTree,
-  context: { queryClient },
   defaultPreloadStaleTime: 0,
   scrollRestoration: true,
   scrollRestorationBehavior: 'instant',

@@ -19,14 +19,15 @@ import {
   useShowStudentCredentialsStudentStudentIdCredentialsGet,
 } from '#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet'
 import type { StudentNicknameEditRequest } from '#/api/types'
+import { useDisclosure } from '#/hooks/use-disclosure'
 import {
   AVATARS,
   type AvailableAvatarRing,
   type Avatar,
   type AvatarRing,
-} from '#/routes/-constants'
-import { isAvatarRing } from '#/routes/-lib'
-import { StudentNicknameSchema } from '#/routes/-schemas'
+} from '#/routes/-constants/constants'
+import { isAvatarRing } from '#/routes/-lib/avatar-ring'
+import { StudentNicknameSchema } from '#/routes/-schemas/student-nickname'
 
 const AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS = 400
 
@@ -42,8 +43,8 @@ export const useStudentEditPage = () => {
   const [avatarDraft, setAvatarDraft] = useState<Avatar | null>(null)
   const [avatarRingDraft, setAvatarRingDraft] = useState<AvatarRing | null>(null)
   const [avatarTab, setAvatarTab] = useState<'avatar' | 'ring'>('avatar')
-  const [isPasswordDialogOpen, setIsPasswordDialogOpen] = useState(false)
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false)
+  const passwordDialog = useDisclosure()
+  const passwordVisibility = useDisclosure()
   const avatarTimeoutReference = useRef<ReturnType<typeof setTimeout>>(undefined)
   const avatarRingTimeoutReference = useRef<ReturnType<typeof setTimeout>>(undefined)
 
@@ -81,7 +82,7 @@ export const useStudentEditPage = () => {
           await queryClient.invalidateQueries({
             queryKey: regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationKey(),
           })
-          setIsPasswordVisible(true)
+          passwordVisibility.open()
         },
       },
     })
@@ -231,16 +232,16 @@ export const useStudentEditPage = () => {
   }, [])
 
   const handlePasswordDialogOpenChange = (isOpen: boolean) => {
-    setIsPasswordDialogOpen(isOpen)
+    passwordDialog.toggle(isOpen)
   }
 
   const handleOpenPasswordDialog = () => {
-    if (isPasswordDialogOpen) return
-    setIsPasswordDialogOpen(true)
+    if (passwordDialog.isOpen) return
+    passwordDialog.open()
   }
 
   const handleTogglePassword = () => {
-    setIsPasswordVisible((value) => !value)
+    passwordVisibility.toggle()
   }
 
   const handleRetryPasswordRegeneration = () => {
@@ -251,7 +252,7 @@ export const useStudentEditPage = () => {
 
   const handleConfirmPasswordRegeneration = () => {
     if (passwordRegenerationMutation.isPending) return
-    setIsPasswordDialogOpen(false)
+    passwordDialog.close()
     passwordRegenerationMutation.mutate({ path: { student_id: studentId } })
   }
 
@@ -280,7 +281,7 @@ export const useStudentEditPage = () => {
   const avatarRing = avatarRingDraft ?? persistedAvatarRing
   const nickname = nicknameDraft ?? profile?.name ?? ''
   const password = credentialsQuery.data?.access_code ?? ''
-  const passwordInputType = isPasswordVisible ? 'text' : 'password'
+  const passwordInputType = passwordVisibility.isOpen ? 'text' : 'password'
 
   return {
     state: {
@@ -295,8 +296,8 @@ export const useStudentEditPage = () => {
       groupIds: profile?.group_ids ?? [],
       nickname,
       canSaveNickname: !!(nickname.trim() && nickname.trim() !== (profile?.name ?? '')),
-      isPasswordDialogOpen,
-      isPasswordVisible,
+      isPasswordDialogOpen: passwordDialog.isOpen,
+      isPasswordVisible: passwordVisibility.isOpen,
       password,
       passwordInputType,
     },

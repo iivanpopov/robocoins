@@ -19,7 +19,8 @@ export const Loader = ({ grow, label, className, ...props }: LoaderProps) => {
       role={role}
       aria-label={name}
       aria-hidden={props['aria-hidden'] ?? (!role && !name ? true : undefined)}
-      className={cn(styles.loader, grow && styles.grow, className)}
+      data-grow={grow || undefined}
+      className={cn(styles.root, className)}
     >
       <div aria-hidden="true" className={cn('i-ph:circle-notch-bold', styles.icon)} />
     </div>

@@ -2,7 +2,7 @@ import * as v from 'valibot'
 
 import type { RewardProgressResponse } from '#/api/types'
 import { readExpiringStorage, writeExpiringStorage } from '#/lib/storage'
-import { STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants'
+import { STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants/constants'
 
 const GoalProgressSnapshotSchema = v.object({
   goalId: v.number(),

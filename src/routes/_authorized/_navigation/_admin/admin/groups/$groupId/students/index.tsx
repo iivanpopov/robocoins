@@ -10,15 +10,16 @@ import {
   SectionHeader,
   Select,
 } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { formatGroupSchedule, isForbiddenError } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { isForbiddenError } from '#/routes/-lib/request-error'
 
-import { GroupEmptyState } from '../../-components'
-import { parseGroupIdParams } from '../../-lib'
-import { MembershipResultPanel } from '../../../-components'
-import { MembershipStudentOption } from './-components'
-import { useGroupStudentsPage } from './-hooks'
+import { GroupEmptyState } from '../../-components/group-empty-state'
+import { parseGroupIdParams } from '../../-lib/parse-group-params'
+import { MembershipResultPanel } from '../../../-components/membership-result-panel'
+import { MembershipStudentOption } from './-components/membership-student-option'
+import { useGroupStudentsPage } from './-hooks/use-group-students-page'
 
 import styles from './index.module.css'
 

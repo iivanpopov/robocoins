@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 
-import { LearningCard } from '#/routes/-components'
-import { formatGroupSchedule } from '#/routes/-lib'
+import { LearningCard } from '#/routes/-components/learning-card'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 
 export interface PracticeGroupOptionData {
   id: number

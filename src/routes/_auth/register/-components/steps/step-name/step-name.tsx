@@ -1,10 +1,10 @@
 import { useTranslate } from '@kanjou/react'
 
 import { Button, Field, InputGroup, Loader } from '#/components/ui'
-import { AuthLayout } from '#/routes/_auth/-components'
+import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
 import { RegisterStepHeader } from '../../register-step-header'
-import { useStepName } from './hooks'
+import { useStepName } from './hooks/use-step-name'
 
 export const StepName = () => {
   const { state, functions, features } = useStepName()

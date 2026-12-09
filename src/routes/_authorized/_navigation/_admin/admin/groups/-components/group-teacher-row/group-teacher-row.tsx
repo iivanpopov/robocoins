@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
-import { UserCard } from '#/routes/-components'
+import { UserCard } from '#/routes/-components/user-card'
 
 export interface GroupTeacherRowProps {
   userId: number

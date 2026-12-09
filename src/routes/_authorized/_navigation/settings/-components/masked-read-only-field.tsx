@@ -1,6 +1,5 @@
-import { useState } from 'react'
-
 import { Field, InputGroup } from '#/components/ui'
+import { useDisclosure } from '#/hooks/use-disclosure'
 import { cn } from '#/lib/cn'
 
 interface MaskedReadOnlyFieldControlProps {
@@ -12,13 +11,13 @@ interface MaskedReadOnlyFieldControlProps {
 }
 
 const Control = (props: MaskedReadOnlyFieldControlProps) => {
-  const [isVisible, setIsVisible] = useState(false)
+  const visibility = useDisclosure()
 
-  const inputType = isVisible ? 'text' : 'password'
-  const toggleLabel = isVisible && props.hideLabel ? props.hideLabel : props.showLabel
+  const inputType = visibility.isOpen ? 'text' : 'password'
+  const toggleLabel = visibility.isOpen && props.hideLabel ? props.hideLabel : props.showLabel
 
   const handleToggle = () => {
-    setIsVisible((value) => !value)
+    visibility.toggle()
   }
 
   return (
@@ -38,12 +37,15 @@ const Control = (props: MaskedReadOnlyFieldControlProps) => {
         <InputGroup.Button
           type="button"
           aria-label={toggleLabel}
-          aria-pressed={isVisible}
+          aria-pressed={visibility.isOpen}
           onClick={handleToggle}
         >
           <span
             aria-hidden="true"
-            className={cn(isVisible && 'i-ph:eye-slash-bold', !isVisible && 'i-ph:eye-bold')}
+            className={cn(
+              visibility.isOpen && 'i-ph:eye-slash-bold',
+              !visibility.isOpen && 'i-ph:eye-bold',
+            )}
           />
         </InputGroup.Button>
       </InputGroup.Addon>

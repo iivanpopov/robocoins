@@ -1,1 +1,0 @@
-export { SNOWFLAKES } from './constants'

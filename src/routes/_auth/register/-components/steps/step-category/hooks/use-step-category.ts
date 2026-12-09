@@ -5,10 +5,10 @@ import * as v from 'valibot'
 import { useGetCoursesCourseGet } from '#/api/hooks'
 import type { CourseCategoryKey } from '#/api/types'
 
-import { RegisterStep } from '../../../../-constants'
-import { filterGroupIdsByCourses } from '../../../../-lib'
+import { RegisterStep } from '../../../../-constants/enum'
+import { filterGroupIdsByCourses } from '../../../../-lib/filter-group-ids'
 import { useRegisterDraft } from '../../../register-provider'
-import { StepCategorySchema } from '../schemas'
+import { StepCategorySchema } from '../schemas/schemas'
 
 export const useStepCategory = () => {
   const navigate = useNavigate({ from: '/register' })

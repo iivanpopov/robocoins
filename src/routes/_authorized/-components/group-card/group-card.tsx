@@ -2,8 +2,9 @@ import { useTranslate } from '@kanjou/react'
 import type { ReactNode } from 'react'
 
 import type { CourseCategoryKey } from '#/api/types'
-import { LearningCard, type LearningCardRowProps } from '#/routes/-components'
-import { WEEKDAY_TRANSLATION_KEYS, type Weekday } from '#/routes/-constants'
+import { LearningCard, type LearningCardRowProps } from '#/routes/-components/learning-card'
+import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants/constants'
+import { type Weekday } from '#/routes/-constants/enum'
 
 export interface GroupCardSchedule {
   weekday?: Weekday

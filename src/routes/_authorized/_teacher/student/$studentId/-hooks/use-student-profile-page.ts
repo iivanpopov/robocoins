@@ -3,8 +3,8 @@ import { useNavigate, useParams, useSearch } from '@tanstack/react-router'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useGetTeacherGroupsTeacherGroupsGet } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
-import { AVATARS } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-lib'
+import { AVATARS } from '#/routes/-constants/constants'
+import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
 
 export const useStudentProfilePage = () => {

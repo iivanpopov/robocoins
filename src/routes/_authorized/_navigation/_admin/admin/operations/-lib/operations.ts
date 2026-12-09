@@ -1,6 +1,6 @@
 import type { BalanceChangeReasonsKey, BalanceChangeTypeKey } from '#/api/types'
 
-import type { OperationBatchKind } from '../-constants'
+import type { OperationBatchKind } from '../-constants/enum'
 
 export type StudentOperationStatus = 'pending' | 'success' | 'failure' | 'unknown'
 

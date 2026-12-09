@@ -3,11 +3,11 @@ import { Link } from '@tanstack/react-router'
 
 import type { DailyTaskResponse, StreakResponse } from '#/api/types'
 import { cn } from '#/lib/cn'
-import { WEEKDAYS } from '#/routes/-constants'
+import { WEEKDAYS } from '#/routes/-constants/constants'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
-import { getMissionWeek } from '#/routes/_authorized/-lib'
+import { getMissionWeek } from '#/routes/_authorized/-lib/get-mission-week'
 
-import { getTodayLabelPosition, getWeeklyConstellation } from '../../lib'
+import { getTodayLabelPosition, getWeeklyConstellation } from '../../lib/weekly-constellation'
 
 import styles from '../../daily-mission.module.css'
 
@@ -62,12 +62,10 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
               <li
                 key={day}
                 aria-current={i === weekday && 'date'}
-                className={cn(
-                  styles.constellationNode,
-                  weekday !== undefined && i < weekday && styles.pastUnknown,
-                  i === weekday && styles.today,
-                  week.completedDays[i] && styles.starCompleted,
-                )}
+                className={styles.constellationNode}
+                data-past-unknown={(weekday !== undefined && i < weekday) || undefined}
+                data-today={i === weekday || undefined}
+                data-completed={week.completedDays[i] || undefined}
               >
                 {star.satellites.map((satellite, j) => (
                   <span

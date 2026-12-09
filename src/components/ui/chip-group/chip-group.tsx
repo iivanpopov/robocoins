@@ -12,7 +12,12 @@ export interface ChipGroupRootProps extends ComponentProps<'div'> {
 
 const Root = ({ wrap = false, className, ...props }: ChipGroupRootProps) => {
   return (
-    <div role="group" {...props} className={cn(styles.group, wrap && styles.wrap, className)} />
+    <div
+      role="group"
+      data-wrap={wrap || undefined}
+      {...props}
+      className={cn(styles.group, className)}
+    />
   )
 }
 

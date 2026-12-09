@@ -1,14 +1,51 @@
 import * as v from 'valibot'
 
-import type { CreateRewardRequest, RewardResponse } from '#/api/types'
+import type {
+  CourseCategoryKey,
+  CreateRewardRequest,
+  RewardResponse,
+  RewardTypeKey,
+} from '#/api/types'
 
-import type { RewardDraft, RewardDraftErrors } from '../-lib'
 import {
   RewardCourseCategoryFieldSchema,
   RewardNameSchema,
   RewardPriceSchema,
   RewardTypeSchema,
-} from '../-schemas'
+} from '../-schemas/schemas'
+
+export interface RewardDraft {
+  name: string
+  price: string
+  description: string
+  type: RewardTypeKey
+  courseCategory: CourseCategoryKey | null
+}
+
+export type RewardDraftField = 'name' | 'price' | 'type' | 'courseCategory'
+
+export type RewardDraftError =
+  | 'admin.catalog.validation.name'
+  | 'admin.catalog.validation.price'
+  | 'admin.catalog.validation.type'
+  | 'admin.catalog.validation.category'
+
+export type RewardDraftErrors = Partial<Record<RewardDraftField, RewardDraftError>>
+
+export type RewardImageError =
+  | 'admin.catalog.image.error.link'
+  | 'admin.catalog.image.error.file-type'
+  | 'admin.catalog.image.error.file-size'
+
+export type RewardImageMode = 'link' | 'file'
+
+export interface RewardImageSelection {
+  kind: RewardImageMode
+  url: string
+  fileName?: string
+}
+
+export type RewardActionNotice = 'hide' | 'show' | 'delete'
 
 export const createEmptyRewardDraft = (): RewardDraft => {
   return {

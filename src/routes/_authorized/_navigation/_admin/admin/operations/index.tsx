@@ -6,17 +6,16 @@ import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } 
 import { BalanceChangeType } from '#/api/types'
 import { AlertDialog, Button, ChipGroup, IconButton, InputGroup, Loader } from '#/components/ui'
 import { VisuallyHidden } from '#/components/ui/visually-hidden'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { queryClient } from '#/routes/-lib/query'
 
-import {
-  BulkStudentRow,
-  OperationSummary,
-  OperationsLinks,
-  StudentOperationResultRow,
-} from './-components'
-import { OperationBatchKind } from './-constants'
-import { useOperationsPage } from './-hooks'
+import { BulkStudentRow } from './-components/bulk-student-row'
+import { OperationSummary } from './-components/operation-summary'
+import { OperationsLinks } from './-components/operations-links'
+import { StudentOperationResultRow } from './-components/student-operation-result-row'
+import { OperationBatchKind } from './-constants/enum'
+import { useOperationsPage } from './-hooks/use-operations-page'
 
 import styles from './index.module.css'
 
@@ -308,12 +307,10 @@ const OperationsPage = () => {
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/operations/')({
-  loader: async (props) => {
+  loader: async () => {
     await Promise.all([
-      props.context.queryClient
-        .query(getAllStudentsStudentGetQueryOptions())
-        .catch(() => undefined),
-      props.context.queryClient
+      queryClient.query(getAllStudentsStudentGetQueryOptions()).catch(() => undefined),
+      queryClient
         .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
         .catch(() => undefined),
     ])

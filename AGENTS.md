@@ -4,21 +4,19 @@
 - Use descriptive names and full entity names in callbacks (e.g. `items.map((item) => ...)`, `boxes.forEach((box) => ...)`); `char`, `i`, and `j` are allowed.
 - Prefer domain names over representation suffixes (e.g. name a calendar date `date` regardless of type or grouping use; omit the `Key` suffix on translation-key helpers, types, fields, and variables like `getRewardError`, `label`, `error`).
 - Name event handlers `handleX`, callback props and callback options `onX`, and booleans (variables, state, fields, predicates, and domain props) with positive `is`/`has`/`can`/`should` prefixes; module-level boolean constants use `SCREAMING_SNAKE_CASE`. UI primitives in `src/components/ui/` may match HTML/Base UI prop names (e.g. `disabled`, `open`, `selected`).
-- Do not destructure objects in parameters, callbacks, local variables, or object-valued hook results; access properties directly (e.g. `query.data`, `mutation.isPending`, `event.target`, `item.id`). Destructure objects only for: (1) used top-level groups of model hooks (`refs`, `state`, `queries`, `mutations`, `functions`, `features`), (2) component props when destructuring at most 5 named props (including before `...props` when forwarding rest attributes), and (3) the first parameter of TanStack Router's `beforeLoad` and `loader` callbacks. Avoid returning tuples from custom functions or hooks (return objects instead); array destructuring is only for external/built-in tuple APIs (e.g. `useState`, `Object.entries`).
+- Keep object-valued hook results intact and access their properties directly (e.g. `query.data`, `mutation.isPending`, `state.isOpen`) instead of destructuring them. Destructure only the used top-level groups of `use<Feature>Page` model hooks (`refs`, `state`, `queries`, `mutations`, `functions`, `features`). Return objects rather than tuples from custom functions and hooks; use array destructuring only for external or built-in tuple APIs (e.g. `useState`, `Object.entries`).
 - Write code without comments. Exception: start non-`.tsx` files containing UnoCSS icons with `// @unocss-include`.
 
 ## JSX and UI
 
 - Format and translate data at the last step in the rendering component: hooks return domain data, components (or their pure helpers) prepare display inputs, and `t` is called in JSX or derived display values.
 - For conditional rendering, use separate `condition && …` and `!condition && …` branches (coerce non-booleans with `!!value` in the truthy branch); select two-value props before JSX. Use `!items.length` for empty arrays and `items.length` for non-empty arrays in ordinary conditions (`!!items.length` in JSX and booleans).
-- Merge classes with `cn()`, e.g. `cn(styles.base, isActive && styles.active, !isActive && styles.inactive)`.
+- Merge classes with `cn()` (e.g. `cn(styles.root, className)`, `cn('i-ph:coin-bold', styles.icon)`); express states and variants with `data-*` attributes instead of modifier classes.
 - Prefer compound components for selects, dropdowns, comboboxes, and similar controls. Expose parts under one namespace (e.g. `Select.Root`, `Select.Trigger`, `Select.Content`, `Select.Item`) and compose them at the call site.
-- Use mixed- or lowercase UI text and at most three cards per page.
 
 ## Components and hooks
 
 - Define one React component per file and export only that component (plus its prop types if needed). A compound component may define several parts in one file and must export a single namespace exposing them as `.Root`, `.Trigger`, and other named parts.
-- When a component has more than 5 props, group cohesive domain fields into an entity prop (e.g. `student`), split multi-slot UI into compound components, or take a single `props` parameter without destructuring.
 
 For page components, call and destructure the page model first, then call Kanjou hooks such as `useTranslate()`. Use this order for the rest of the page and for other components and custom hooks:
 
@@ -38,13 +36,14 @@ Omit unused sections and separate the rest with blank lines. Move dependencies b
 - Split the codebase into two layers:
   - `src/*` (outside `src/routes/` and `src/main.tsx`): domain-agnostic code reusable across apps (UI kit, generic hooks/helpers, domain-agnostic wrappers like `src/lib/motion.ts`). Never import from `#/routes/*` or `#/api/*` here.
   - `src/routes/*`: all application and domain logic, including app-specific library setup and env constants in `src/routes/-lib/` and `src/routes/-constants/`.
-- Structure features and complex units as fractal modules. Each module uses only these five slices (directories with an `index.ts` barrel): `components`, `hooks`, `lib`, `constants`, and `schemas`. Any item inside `components/`, `hooks/`, or `lib/` may itself be a nested module with its own `index.ts` and slices. Prefix a slice with `-` only if TanStack Router would otherwise discover it as a route.
+- Structure features and complex units as fractal modules. Each module uses only these five slice directories: `components`, `hooks`, `lib`, `constants`, and `schemas`. Any item inside `components/`, `hooks/`, or `lib/` may itself be a nested module with its own `index.ts` and slices. Prefix a slice with `-` only if TanStack Router would otherwise discover it as a route.
+- Use `index.ts` barrel files only as the public entry point of a specific component or nested module (e.g. `components/<name>/index.ts`). Do not create slice-level barrel files (`components/index.ts`, `hooks/index.ts`, `lib/index.ts`, `constants/index.ts`, `schemas/index.ts`); import concrete modules directly (e.g. `./components/user-card`, `./hooks/use-auth`, `./lib/format-date`).
 - Name files and directories in `kebab-case`, preserving TanStack Router segments (`$param`, `_layout`, `__root.tsx`).
 - File placement by slice:
   - `components/`: React components, each in its own `kebab-case` module directory (`components/<name>/<name>.tsx`, optional `<name>.module.css`, `index.ts`, and child slices). Place a component used only by its parent in the parent's `components/`. Every directory under `components/` defines its own component (avoid bare component files directly in `components/` and component-less grouping folders).
   - `hooks/`: standalone React hooks (`use*` only).
   - `schemas/`: Valibot schemas in PascalCase (`FooSchema`) with derived output type `Foo` (and `FooInput` when input differs); route search/param schemas stay in the route file.
-  - `lib/`: all non-component, non-hook logic — helpers, type guards, clients, query/cache helpers, React contexts, and library adapters/wrappers.
+  - `lib/`: all non-component, non-hook logic — helpers, type guards, clients, query/cache helpers, React contexts, and library adapters/wrappers. Do not create `helpers/` directories (use `lib/` instead).
   - `constants/`: every module-level static value (including single-file timings, keys, regexes, env values, catalogs, and enums). Split only into `enums.ts` and `constants.ts` as needed:
     - `enums.ts`: `as const` enum objects in PascalCase (name, keys, and values, e.g. `CourseCategory.GameDev` is `'GameDev'`) with a same-named derived union type; for external contracts, re-export under a PascalCase name preserving original values.
     - `constants.ts`: all other static values, in `SCREAMING_SNAKE_CASE`.
@@ -58,7 +57,8 @@ Omit unused sections and separate the rest with blank lines. Move dependencies b
 ## Pages and models
 
 - Define the page component in its route’s `index.tsx` and route schemas in the route file. Keep the page focused on rendering; extract smaller UI components into the `components` slice when needed.
-- Put handlers and non-rendering logic in `use<Feature>Page`, in the page’s `hooks/use-<feature>-page.ts` (see the routing prefix rule).
+- Put page-level coordination in `use<Feature>Page`, in the page’s `hooks/use-<feature>-page.ts` (see the routing prefix rule).
+- Keep `use<Feature>Page` focused on route params, primary page queries, and state shared across multiple page sections. Keep state owned by an individual modal, form, filter, or table inside that component (or its local hook) via component composition. Use React Context only as a last resort when prop drilling exceeds 2–3 levels and `children` composition is not sufficient.
 - Return and destructure only the groups in use, in this order. Access their members by property (e.g. `state.isOpen`).
 
 | Group       | Contents                           |
@@ -77,8 +77,17 @@ Omit unused sections and separate the rest with blank lines. Move dependencies b
 - Wire controls to the field API — `form.values`/`form.setValue`/`form.errors` or `field.value`/`field.handleChange`/`field.error`, including feature-specific pickers — wrap fields in `Field.Root`/`Field.Label`/`Field.Error` from `src/components/ui/field`, and submit with a regular UI `Button` with `type="submit"` inside `<form noValidate>`.
 - In the submit handler, start requests with `mutation.mutate(...)`. Put lifecycle work in TanStack Query callbacks and read pending state from `mutation.isPending`.
 
+## Testing
+
+- Run analysis first (`testcase-analyze`, `unit-test-analyze`, or `integration-test-analyze`) and get an approved plan before writing test code.
+- Choose the narrowest boundary that proves the behavior:
+  - Unit tests (`*.test.ts`, `*.test.tsx`): pure helpers in `lib/`, complex Valibot schemas in `schemas/`, and standalone hooks in `hooks/`, placed next to the source file in `src/`.
+  - Component integration tests (`*.component.tsx`): isolated feature flows, forms, and interactive components mounted with minimal wrappers under `test/component/`.
+  - Browser integration tests (`*.browser.ts`): multi-route flows, auth bootstrap, redirects, and full-app navigation under `test/browser/`.
+  - Server integration tests: public server entry points and service orchestration.
+- Test observable behavior and public contracts; keep mocks local to each scenario; synchronize async UI and network transitions with `Promise.all` and web-first assertions rather than arbitrary timeouts; add semantic `data-testid` attributes (`CLICKABLE.*`, `CHANGEABLE.*`, `STATIC.*`) only when required by a test scenario.
+
 ## Verification
 
 - Run `pnpm check` after each change.
 - For CSS changes, also run `pnpm lint:css`. If it reports warnings, try `pnpm lint:css --fix`, review the diff, then rerun both checks.
-- Do not create `.test` files in the repository.

@@ -1,6 +1,6 @@
 import { cn } from '#/lib/cn'
 
-import { getAchievementArtworkUrl } from '../../lib'
+import { getAchievementArtworkUrl } from '../../lib/get-achievement-artwork'
 
 import styles from './achievement-artwork.module.css'
 
@@ -21,7 +21,8 @@ export const AchievementArtwork = ({
 
   return (
     <span
-      className={cn(styles.artwork, styles[size], className)}
+      className={cn(styles.artwork, className)}
+      data-size={size}
       data-earned={earned}
       aria-hidden="true"
     >

@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import { Navbar } from '#/components/ui'
 
-import { useAppNavbar } from './hooks'
+import { useAppNavbar } from './hooks/use-app-navbar'
 
 import styles from './app-navbar.module.css'
 

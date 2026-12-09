@@ -5,7 +5,7 @@ import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/a
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import type { BalanceTransactionResponse } from '#/api/types'
 
-import { getLessonRewards } from '../../../-lib'
+import { getLessonRewards } from '../../../-lib/get-lesson-rewards'
 
 const RECENT_REWARD_IN_MILLISECONDS = 60_000
 const WARM_REWARD_IN_MILLISECONDS = 2 * 60_000

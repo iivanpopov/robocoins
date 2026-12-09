@@ -3,11 +3,11 @@ import { useState } from 'react'
 
 import { Button, Loader } from '#/components/ui'
 import { getKyivDate } from '#/lib/date'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
 
-import { HistoryPreviewRow } from './components'
-import { PREVIEW_LIMIT } from './constants'
-import type { HistoryTransaction } from './lib'
+import { HistoryPreviewRow } from './components/history-preview-row'
+import { PREVIEW_LIMIT } from './constants/constants'
+import type { HistoryTransaction } from './lib/history-transaction'
 
 import styles from './history-preview.module.css'
 

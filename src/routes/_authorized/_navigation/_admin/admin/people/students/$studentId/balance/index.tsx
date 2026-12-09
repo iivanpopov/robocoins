@@ -9,13 +9,15 @@ import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGe
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { BalanceChangeType } from '#/api/types'
 import { AlertDialog, Button, ChipGroup, IconButton, Loader, Progress } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { queryClient } from '#/routes/-lib/query'
+import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib/get-student-transactions-query-options'
 
-import { CancelTransactionDialog, TransactionRow } from './-components'
-import { BalanceMutationKind } from './-constants'
-import { useStudentBalancePage } from './-hooks'
+import { CancelTransactionDialog } from './-components/cancel-transaction-dialog'
+import { TransactionRow } from './-components/transaction-row'
+import { BalanceMutationKind } from './-constants/enum'
+import { useStudentBalancePage } from './-hooks/use-student-balance-page'
 
 import styles from './index.module.css'
 
@@ -51,22 +53,22 @@ export const Route = createFileRoute(
     const path = { student_id: props.params.studentId }
 
     await Promise.all([
-      props.context.queryClient
+      queryClient
         .query(getStudentByIdStudentStudentIdGetQueryOptions({ path }))
         .catch(() => undefined),
-      props.context.queryClient
+      queryClient
         .query(getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions({ path }))
         .catch(() => undefined),
-      props.context.queryClient
+      queryClient
         .query(getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({ path }))
         .catch(() => undefined),
-      props.context.queryClient
+      queryClient
         .query(getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions({ path }))
         .catch(() => undefined),
-      props.context.queryClient
+      queryClient
         .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
         .catch(() => undefined),
-      props.context.queryClient
+      queryClient
         .infiniteQuery(getStudentTransactionsQueryOptions(props.params.studentId))
         .catch(() => undefined),
     ])

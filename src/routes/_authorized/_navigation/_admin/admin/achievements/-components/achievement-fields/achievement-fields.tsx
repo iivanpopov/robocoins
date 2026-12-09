@@ -7,7 +7,7 @@ import {
   getAchievementArtworkTier,
 } from '#/routes/_authorized/-components/achievements'
 
-import type { AchievementDraft, AchievementDraftErrors } from '../../-lib'
+import type { AchievementDraft, AchievementDraftErrors } from '../../-lib/achievement-draft'
 
 import styles from './achievement-fields.module.css'
 

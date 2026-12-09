@@ -4,7 +4,7 @@ import { type CSSProperties, useState } from 'react'
 import { Button } from '#/components/ui'
 import { cn } from '#/lib/cn'
 
-import { SNOWFLAKES } from './constants'
+import { SNOWFLAKES } from './constants/constants'
 
 import styles from './snowfall.module.css'
 

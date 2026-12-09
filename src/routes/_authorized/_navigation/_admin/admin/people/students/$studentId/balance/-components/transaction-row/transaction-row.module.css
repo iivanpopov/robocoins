@@ -22,17 +22,17 @@
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.2;
+
+  &[data-operation='deposit'] {
+    color: var(--success-text);
+  }
+
+  &[data-operation='deduct'] {
+    color: var(--error-text);
+  }
 }
 
-.deposit {
-  color: var(--success-text);
-}
-
-.deduct {
-  color: var(--error-text);
-}
-
-.cancelled .amount {
+.item[data-cancelled] .amount {
   color: var(--muted-foreground);
   text-decoration: line-through;
 }

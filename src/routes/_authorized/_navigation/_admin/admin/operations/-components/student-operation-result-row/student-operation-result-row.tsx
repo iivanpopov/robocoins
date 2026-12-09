@@ -2,10 +2,9 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import { Button, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { formatSignedAmount } from '#/routes/-lib'
+import { formatSignedAmount } from '#/routes/-lib/format-signed-amount'
 
-import type { StudentOperationResult } from '../../-lib'
+import type { StudentOperationResult } from '../../-lib/operations'
 
 import styles from './student-operation-result-row.module.css'
 
@@ -26,15 +25,7 @@ export const StudentOperationResultRow = ({
     <li className={styles.item}>
       <div className={styles.top}>
         <span className={styles.name}>{result.studentName}</span>
-        <span
-          className={cn(
-            styles.badge,
-            result.status === 'success' && styles.success,
-            result.status === 'failure' && styles.failure,
-            result.status === 'unknown' && styles.unknown,
-            result.status === 'pending' && styles.pending,
-          )}
-        >
+        <span className={styles.badge} data-status={result.status}>
           {result.status === 'success' && t('admin.operations.result.success')}
           {result.status === 'failure' && t('admin.operations.result.failure')}
           {result.status === 'unknown' && t('admin.operations.result.unknown')}

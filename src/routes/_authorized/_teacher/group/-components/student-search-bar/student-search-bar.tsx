@@ -4,7 +4,7 @@ import type { ChangeEvent } from 'react'
 import { IconButton, InputGroup, Popover } from '#/components/ui'
 import { cn } from '#/lib/cn'
 
-import { StudentSortOrder } from '../../-constants'
+import { StudentSortOrder } from '../../-constants/enum'
 
 import styles from './student-search-bar.module.css'
 
