@@ -59,14 +59,14 @@ const CategoryRenamePage = () => {
             <Input
               id="category-rename-name"
               name="name"
-              value={features.nameField.value}
+              value={features.form.values.name}
               placeholder={categoryLabel}
               autoComplete="off"
-              aria-invalid={!!features.nameField.error}
-              onChange={(event) => features.nameField.handleChange(event.target.value)}
-              onBlur={features.nameField.handleBlur}
+              aria-invalid={!!features.form.errors.name}
+              onChange={(event) => features.form.handleChange('name', event.target.value)}
+              onBlur={() => features.form.handleBlur('name')}
             />
-            {!!features.nameField.error && (
+            {!!features.form.errors.name && (
               <Field.Error>{t('admin.courses.categories.name-error')}</Field.Error>
             )}
           </Field>

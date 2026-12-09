@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { useCreateStudentStudentRegisterPost, useGetCoursesCourseGet } from '#/api/hooks'
 import { toast } from '#/components/ui/toast'
-import { writeExpiringStorage } from '#/lib/storage'
+import { writeExpiringStorage } from '#/lib/local-storage'
 import { DID_REGISTER_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants/constants'
 
 import { RegisterStep } from '../../../../-constants/enum'

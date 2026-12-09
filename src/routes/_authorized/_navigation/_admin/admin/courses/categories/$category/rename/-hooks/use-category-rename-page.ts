@@ -1,8 +1,7 @@
 import { useParams } from '@tanstack/react-router'
-import type { SyntheticEvent } from 'react'
 import { useState } from 'react'
 
-import { useField } from '#/hooks/use-field'
+import { useForm } from '#/hooks/use-form'
 
 import { RenameCategoryStateSchema } from '../../../../-schemas/schemas'
 
@@ -15,19 +14,16 @@ export const useCategoryRenamePage = () => {
 
   const [renamedName, setRenamedName] = useState<string | null>(null)
 
-  const nameField = useField('', {
-    schema: RenameCategoryStateSchema.entries.name,
-    onSubmit: (value) => {
-      if (renamedName) return
-      setRenamedName(value.trim())
-    },
+  const form = useForm({
+    initialValues: { name: '' },
+    schema: RenameCategoryStateSchema,
+    shouldValidateOnChange: true,
   })
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit((values) => {
     if (renamedName) return
-    void nameField.handleSubmit()
-  }
+    setRenamedName(values.name.trim())
+  })
 
   return {
     state: {
@@ -35,6 +31,6 @@ export const useCategoryRenamePage = () => {
       renamedName,
     },
     functions: { handleSubmit },
-    features: { nameField },
+    features: { form },
   }
 }

@@ -85,17 +85,17 @@ const CourseDeletePage = () => {
             <Input
               id="course-delete-confirmation"
               name="confirmation"
-              value={features.confirmationField.value}
+              value={features.form.values.confirmation}
               placeholder={t('courses.name')}
               autoComplete="off"
-              aria-invalid={!!features.confirmationField.error}
+              aria-invalid={!!features.form.errors.confirmation}
               aria-describedby={
-                (!!features.confirmationField.error && 'course-delete-error') || undefined
+                (!!features.form.errors.confirmation && 'course-delete-error') || undefined
               }
-              onChange={(event) => features.confirmationField.handleChange(event.target.value)}
-              onBlur={features.confirmationField.handleBlur}
+              onChange={(event) => features.form.handleChange('confirmation', event.target.value)}
+              onBlur={() => features.form.handleBlur('confirmation')}
             />
-            {!!features.confirmationField.error && (
+            {!!features.form.errors.confirmation && (
               <Field.Error id="course-delete-error">
                 {t('admin.courses.delete.confirm-error')}
               </Field.Error>

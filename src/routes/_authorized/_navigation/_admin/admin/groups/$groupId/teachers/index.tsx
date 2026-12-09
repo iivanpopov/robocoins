@@ -103,14 +103,14 @@ const GroupTeachersPage = () => {
           <TeacherPicker
             label={t('teachers.title')}
             options={state.pickerOptions}
-            selectedIds={features.teachersField.value}
-            onChange={features.teachersField.handleChange}
+            selectedIds={features.form.values.teacherIds}
+            onChange={(teacherIds) => features.form.handleChange('teacherIds', teacherIds)}
             isDisabled={state.isSubmitting}
             isPending={state.isPending}
             isError={state.isError}
             isRetrying={state.isTeachersFetching}
             onRetry={functions.handleRetryTeachers}
-            isInvalid={!!features.teachersField.error}
+            isInvalid={!!features.form.errors.teacherIds}
           />
 
           {mutations.assignTeachers.isError && (

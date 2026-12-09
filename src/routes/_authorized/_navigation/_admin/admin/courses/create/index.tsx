@@ -1,14 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import { Button, IconButton } from '#/components/ui'
+import { Button, Field, IconButton, Input } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
-import { getHttpStatus } from '#/routes/-lib/request-error'
 
+import { CourseCategoryChips } from '../-components/course-category-chips'
 import { CourseForm } from '../-components/course-form'
 import { ResultPanel } from '../-components/result-panel'
-import { CourseCreateFields } from './-components/course-create-fields'
 import { useCreateCoursePage } from './-hooks/use-create-course-page'
 
 import styles from './index.module.css'
@@ -17,11 +16,6 @@ const CreateCoursePage = () => {
   const { state, mutations, functions, features } = useCreateCoursePage()
 
   const t = useTranslate()
-
-  const errorMessage =
-    getHttpStatus(mutations.createCourse.error) === 422
-      ? t('admin.courses.create.error.validation')
-      : undefined
 
   return (
     <Page.Root>
@@ -73,13 +67,39 @@ const CreateCoursePage = () => {
           submitLabel={t('admin.courses.create.action')}
           isSubmitting={state.isSubmitting}
         >
-          <CourseCreateFields form={features.form} isSubmitting={state.isSubmitting} />
+          <Field.Root>
+            <Field.Label>{t('categories.label')}</Field.Label>
+            <CourseCategoryChips.Root
+              value={features.form.values.category}
+              onSelect={(category) => features.form.handleChange('category', category)}
+            >
+              <CourseCategoryChips.Categories />
+            </CourseCategoryChips.Root>
+          </Field.Root>
+
+          <Field.Root data-invalid={!!features.form.errors.name || undefined}>
+            <Field.Label htmlFor="course-create-name">{t('courses.name')}</Field.Label>
+            <Input
+              id="course-create-name"
+              placeholder={t('admin.courses.form.name-placeholder')}
+              autoComplete="off"
+              disabled={state.isSubmitting}
+              value={features.form.values.name}
+              onChange={(event) => features.form.handleChange('name', event.currentTarget.value)}
+              aria-invalid={!!features.form.errors.name}
+            />
+            {!!features.form.errors.name && (
+              <Field.Error>{t('admin.courses.form.name-error')}</Field.Error>
+            )}
+          </Field.Root>
 
           {mutations.createCourse.isError && (
             <RequestError
               error={mutations.createCourse.error}
               fallback={t('admin.courses.create.error')}
-              message={errorMessage}
+              message={
+                state.isValidationError ? t('admin.courses.create.error.validation') : undefined
+              }
             />
           )}
         </CourseForm>

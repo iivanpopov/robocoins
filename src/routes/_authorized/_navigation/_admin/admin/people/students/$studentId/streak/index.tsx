@@ -220,18 +220,18 @@ const StudentStreakPage = () => {
                   name="days"
                   inputMode="numeric"
                   autoComplete="off"
-                  value={features.daysField.value}
+                  value={features.form.values.days}
                   disabled={!state.isActive || state.isBusy}
-                  aria-invalid={!!features.daysField.error}
+                  aria-invalid={!!features.form.errors.days}
                   aria-describedby="streak-days-description streak-days-error"
-                  onChange={(event) => features.daysField.handleChange(event.target.value)}
-                  onBlur={features.daysField.handleBlur}
+                  onChange={(event) => features.form.handleChange('days', event.target.value)}
+                  onBlur={() => features.form.handleBlur('days')}
                 />
                 <Field.Description id="streak-days-description">
                   {state.isActive && t('admin.streak.validation.days')}
                   {!state.isActive && t('admin.streak.update.unavailable')}
                 </Field.Description>
-                {!!features.daysField.error && (
+                {!!features.form.errors.days && (
                   <Field.Error id="streak-days-error">
                     {t('admin.streak.validation.days')}
                   </Field.Error>

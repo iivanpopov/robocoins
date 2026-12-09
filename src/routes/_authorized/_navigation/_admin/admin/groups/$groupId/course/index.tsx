@@ -111,8 +111,8 @@ const GroupCoursePage = () => {
             <Field.Label htmlFor="group-change-course">{t('courses.label')}</Field.Label>
             <Select.Root
               name="courseId"
-              value={features.courseField.value || null}
-              onValueChange={(value) => features.courseField.handleChange(value ?? '')}
+              value={features.form.values.courseId || null}
+              onValueChange={(value) => features.form.handleChange('courseId', value ?? '')}
               items={courseItems}
             >
               <Select.Trigger id="group-change-course" aria-label={t('courses.label')}>
@@ -126,7 +126,7 @@ const GroupCoursePage = () => {
                 ))}
               </Select.Content>
             </Select.Root>
-            {!!features.courseField.error && (
+            {!!features.form.errors.courseId && (
               <Field.Error>{t('admin.groups.create.course-error')}</Field.Error>
             )}
             {state.isUnchanged && (

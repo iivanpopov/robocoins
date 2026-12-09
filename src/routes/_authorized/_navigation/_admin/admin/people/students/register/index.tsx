@@ -96,7 +96,7 @@ const RegisterStudentPage = () => {
                 autoComplete="name"
                 maxLength={200}
                 value={features.form.values.name}
-                onChange={(event) => features.form.setValue('name', event.currentTarget.value)}
+                onChange={(event) => features.form.handleChange('name', event.currentTarget.value)}
                 aria-invalid={!!features.form.errors.name}
               />
               {!!features.form.errors.name && (
@@ -109,7 +109,7 @@ const RegisterStudentPage = () => {
             <h2 className={styles.sectionTitle}>{t('field.avatar.label')}</h2>
             <AvatarPicker
               value={features.form.values.avatar}
-              onChange={(avatar) => features.form.setValue('avatar', avatar)}
+              onChange={(avatar) => features.form.handleChange('avatar', avatar)}
               name={state.studentName}
               isDisabled={mutations.create.isPending}
             />

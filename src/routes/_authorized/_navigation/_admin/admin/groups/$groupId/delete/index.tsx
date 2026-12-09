@@ -20,7 +20,7 @@ const GroupDeletePage = () => {
 
   const t = useTranslate()
 
-  const confirmationErrorId = features.confirmationField.error ? 'group-delete-error' : undefined
+  const confirmationErrorId = features.form.errors.confirmation ? 'group-delete-error' : undefined
   const errorMessage = isForbiddenError(state.error) ? t('admin.groups.error.forbidden') : undefined
 
   return (
@@ -78,13 +78,13 @@ const GroupDeletePage = () => {
             <Input
               id="group-delete-confirmation"
               name="confirmation"
-              value={features.confirmationField.value}
+              value={features.form.values.confirmation}
               placeholder={t('groups.name')}
               autoComplete="off"
-              aria-invalid={!!features.confirmationField.error}
+              aria-invalid={!!features.form.errors.confirmation}
               aria-describedby={confirmationErrorId}
               onChange={functions.handleConfirmationChange}
-              onBlur={features.confirmationField.handleBlur}
+              onBlur={() => features.form.handleBlur('confirmation')}
             />
             {!!confirmationErrorId && (
               <Field.Error id={confirmationErrorId}>

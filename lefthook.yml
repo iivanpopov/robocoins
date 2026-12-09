@@ -16,6 +16,10 @@ pre-commit:
       run: vpx stylelint --fix --allow-empty-input {staged_files}
       stage_fixed: true
 
+    - name: unit-test
+      glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
+      run: pnpm test:unit
+
 prepare-commit-msg:
   commands:
     prepare:

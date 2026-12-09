@@ -112,8 +112,8 @@ const CourseCategoryPage = () => {
           <Field>
             <Field.Label>{t('categories.label')}</Field.Label>
             <CourseCategoryChips.Root
-              value={features.categoryField.value}
-              onSelect={features.categoryField.handleChange}
+              value={features.form.values.category}
+              onSelect={(category) => features.form.handleChange('category', category)}
             >
               <CourseCategoryChips.Categories />
             </CourseCategoryChips.Root>

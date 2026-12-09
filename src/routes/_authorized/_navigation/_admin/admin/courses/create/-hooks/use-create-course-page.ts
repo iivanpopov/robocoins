@@ -5,6 +5,7 @@ import { useCreateCourseCoursePost } from '#/api/hooks/useCreateCourseCoursePost
 import { getCoursesCourseGetQueryKey } from '#/api/hooks/useGetCoursesCourseGet'
 import type { CourseResponse } from '#/api/types'
 import { useForm } from '#/hooks/use-form'
+import { isValidationError } from '#/routes/-lib/request-error'
 
 import { createCourseFormOptions } from '../-lib/create-course-form-options'
 
@@ -46,6 +47,7 @@ export const useCreateCoursePage = () => {
     state: {
       createdCourse,
       isSubmitting,
+      isValidationError: isValidationError(createCourseMutation.error),
     },
     mutations: { createCourse: createCourseMutation },
     functions: {

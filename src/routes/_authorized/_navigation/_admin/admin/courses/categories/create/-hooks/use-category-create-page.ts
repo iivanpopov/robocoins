@@ -1,30 +1,26 @@
-import type { SyntheticEvent } from 'react'
 import { useState } from 'react'
 
-import { useField } from '#/hooks/use-field'
+import { useForm } from '#/hooks/use-form'
 
 import { CreateCategoryStateSchema } from '../../../-schemas/schemas'
 
 export const useCategoryCreatePage = () => {
   const [createdName, setCreatedName] = useState<string | null>(null)
 
-  const nameField = useField('', {
-    schema: CreateCategoryStateSchema.entries.name,
-    onSubmit: (value) => {
-      if (createdName) return
-      setCreatedName(value.trim())
-    },
+  const form = useForm({
+    initialValues: { name: '' },
+    schema: CreateCategoryStateSchema,
+    shouldValidateOnChange: true,
   })
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit((values) => {
     if (createdName) return
-    void nameField.handleSubmit()
-  }
+    setCreatedName(values.name.trim())
+  })
 
   const handleCreateAnother = () => {
     setCreatedName(null)
-    nameField.reset()
+    form.reset()
   }
 
   return {
@@ -33,6 +29,6 @@ export const useCategoryCreatePage = () => {
       handleSubmit,
       handleCreateAnother,
     },
-    features: { nameField },
+    features: { form },
   }
 }

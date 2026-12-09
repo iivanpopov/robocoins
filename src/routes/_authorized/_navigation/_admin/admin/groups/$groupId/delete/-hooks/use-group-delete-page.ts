@@ -1,9 +1,9 @@
 import { useParams } from '@tanstack/react-router'
-import type { ChangeEvent, SyntheticEvent } from 'react'
+import type { ChangeEvent } from 'react'
 import { useState } from 'react'
 
 import { useDisclosure } from '#/hooks/use-disclosure'
-import { useField } from '#/hooks/use-field'
+import { useForm } from '#/hooks/use-form'
 import { isNotFoundError } from '#/routes/-lib/request-error'
 
 import { DeleteGroupConfirmationSchema } from '../-schemas/delete-group-confirmation'
@@ -21,9 +21,10 @@ export const useGroupDeletePage = () => {
 
   const groupData = useGroupRecord(groupId)
 
-  const confirmationField = useField('', {
-    schema: DeleteGroupConfirmationSchema(groupData.group?.name),
-    onSubmit: dialog.open,
+  const form = useForm({
+    initialValues: { confirmation: '' },
+    schema: DeleteGroupConfirmationSchema,
+    shouldValidateOnChange: true,
   })
 
   const isNotFound = isNotFoundError(groupData.groupQuery.error)
@@ -31,14 +32,17 @@ export const useGroupDeletePage = () => {
   const error = !isNotFound && groupData.groupQuery.isError ? groupData.groupQuery.error : null
 
   const handleConfirmationChange = (event: ChangeEvent<HTMLInputElement>) => {
-    confirmationField.handleChange(event.target.value)
+    form.handleChange('confirmation', event.target.value)
   }
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit((values) => {
     if (!groupData.group || isDeletedLocally) return
-    void confirmationField.handleSubmit()
-  }
+    if (values.confirmation !== groupData.group.name) {
+      form.setError('confirmation', 'mismatch')
+      return
+    }
+    dialog.open()
+  })
 
   const handleConfirmDelete = () => {
     if (isDeletedLocally) return
@@ -69,6 +73,6 @@ export const useGroupDeletePage = () => {
       handleConfirmDelete,
       handleRetry,
     },
-    features: { confirmationField },
+    features: { form },
   }
 }

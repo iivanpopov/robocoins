@@ -26,7 +26,9 @@ export const StepName = () => {
                     name="first"
                     autoComplete="given-name"
                     value={features.form.values.first}
-                    onChange={(event) => features.form.setValue('first', event.currentTarget.value)}
+                    onChange={(event) =>
+                      features.form.handleChange('first', event.currentTarget.value)
+                    }
                     required
                     aria-invalid={!!features.form.errors.first}
                     aria-describedby={
@@ -49,7 +51,9 @@ export const StepName = () => {
                     name="last"
                     autoComplete="family-name"
                     value={features.form.values.last}
-                    onChange={(event) => features.form.setValue('last', event.currentTarget.value)}
+                    onChange={(event) =>
+                      features.form.handleChange('last', event.currentTarget.value)
+                    }
                     required
                     aria-invalid={!!features.form.errors.last}
                     aria-describedby={

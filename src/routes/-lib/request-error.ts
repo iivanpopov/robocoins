@@ -44,3 +44,7 @@ export const isForbiddenError = (error: unknown): boolean => {
 export const isNotFoundError = (error: unknown): boolean => {
   return getHttpStatus(error) === 404
 }
+
+export const isValidationError = (error: unknown): boolean => {
+  return getHttpStatus(error) === 422
+}

@@ -10,7 +10,7 @@
 ## JSX and UI
 
 - Format and translate data at the last step in the rendering component: hooks return domain data, components (or their pure helpers) prepare display inputs, and `t` is called in JSX or derived display values.
-- For conditional rendering, use separate `condition && …` and `!condition && …` branches (coerce non-booleans with `!!value` in the truthy branch); select two-value props before JSX. Use `!items.length` for empty arrays and `items.length` for non-empty arrays in ordinary conditions (`!!items.length` in JSX and booleans).
+- For conditional rendering in JSX children, use separate `condition && …` and `!condition && …` branches (coerce non-booleans with `!!value` in the truthy branch); ternaries are allowed in JSX prop values. Use `!items.length` for empty arrays and `items.length` for non-empty arrays in ordinary conditions (`!!items.length` in JSX and booleans).
 - Merge classes with `cn()` (e.g. `cn(styles.root, className)`, `cn('i-ph:coin-bold', styles.icon)`); express states and variants with `data-*` attributes instead of modifier classes.
 - Prefer compound components for selects, dropdowns, comboboxes, and similar controls. Expose parts under one namespace (e.g. `Select.Root`, `Select.Trigger`, `Select.Content`, `Select.Item`) and compose them at the call site.
 
@@ -72,9 +72,9 @@ Omit unused sections and separate the rest with blank lines. Move dependencies b
 
 ## Forms and mutations
 
-- Use `useField` from `src/hooks/use-field.ts` for a single controlled field and `useForm` from `src/hooks/use-form.ts` for multi-field forms. Both validate with a Valibot schema passed as `schema`.
-- Define `const handleSubmit = …` in the model hook and pass it by reference for multi-step clicks and submits. `useForm` provides the submit handler via `form.handleSubmit(onValid)`; for `useField`, the handler calls `event.preventDefault()` and then `field.handleSubmit()`.
-- Wire controls to the field API — `form.values`/`form.setValue`/`form.errors` or `field.value`/`field.handleChange`/`field.error`, including feature-specific pickers — wrap fields in `Field.Root`/`Field.Label`/`Field.Error` from `src/components/ui/field`, and submit with a regular UI `Button` with `type="submit"` inside `<form noValidate>`.
+- Use `useForm` from `src/hooks/use-form.ts` for all forms (single-field and multi-field) and validate with a Valibot schema passed as `schema`.
+- Define `const handleSubmit = form.handleSubmit(onValid)` in the model hook and pass it by reference to `<form noValidate onSubmit={...}>`.
+- Wire controls to the form API (`form.values`, `form.handleChange`, `form.handleBlur`, `form.errors`, including feature-specific pickers), wrap fields in `Field.Root`/`Field.Label`/`Field.Error` from `src/components/ui/field`, and submit with a regular UI `Button` with `type="submit"`.
 - In the submit handler, start requests with `mutation.mutate(...)`. Put lifecycle work in TanStack Query callbacks and read pending state from `mutation.isPending`.
 
 ## Testing
@@ -85,7 +85,7 @@ Omit unused sections and separate the rest with blank lines. Move dependencies b
   - Component integration tests (`*.component.tsx`): isolated feature flows, forms, and interactive components mounted with minimal wrappers under `test/component/`.
   - Browser integration tests (`*.browser.ts`): multi-route flows, auth bootstrap, redirects, and full-app navigation under `test/browser/`.
   - Server integration tests: public server entry points and service orchestration.
-- Test observable behavior and public contracts; keep mocks local to each scenario; synchronize async UI and network transitions with `Promise.all` and web-first assertions rather than arbitrary timeouts; add semantic `data-testid` attributes (`CLICKABLE.*`, `CHANGEABLE.*`, `STATIC.*`) only when required by a test scenario.
+- Test observable behavior and public contracts; write flat top-level `it(...)` tests without `describe` blocks; keep mocks local to each scenario; synchronize async UI and network transitions with `Promise.all` and web-first assertions rather than arbitrary timeouts; add semantic `data-testid` attributes (`CLICKABLE.*`, `CHANGEABLE.*`, `STATIC.*`) only when required by a test scenario.
 
 ## Verification
 

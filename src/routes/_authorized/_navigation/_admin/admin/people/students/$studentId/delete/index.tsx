@@ -96,18 +96,20 @@ const StudentDeletePage = () => {
                 <Input
                   id="student-delete-confirmation"
                   name="confirmation"
-                  value={features.confirmationField.value}
+                  value={features.form.values.confirmation}
                   maxLength={200}
                   autoComplete="off"
                   placeholder={t('field.student-nickname.placeholder')}
-                  aria-invalid={!!features.confirmationField.error}
+                  aria-invalid={!!features.form.errors.confirmation}
                   aria-describedby={
-                    (!!features.confirmationField.error && 'student-delete-error') || undefined
+                    (!!features.form.errors.confirmation && 'student-delete-error') || undefined
                   }
-                  onChange={(event) => features.confirmationField.handleChange(event.target.value)}
-                  onBlur={features.confirmationField.handleBlur}
+                  onChange={(event) =>
+                    features.form.handleChange('confirmation', event.target.value)
+                  }
+                  onBlur={() => features.form.handleBlur('confirmation')}
                 />
-                {!!features.confirmationField.error && (
+                {!!features.form.errors.confirmation && (
                   <Field.Error id="student-delete-error">
                     {t('students.delete.confirmation-error')}
                   </Field.Error>
