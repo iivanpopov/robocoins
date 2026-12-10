@@ -22,9 +22,6 @@ export const useTeacherRegistrationPage = () => {
   const registerMutation = useRegisterTeacherTeacherRegisterPost({
     mutation: {
       retry: false,
-      onSuccess: async () => {
-        await queryClient.invalidateQueries({ queryKey: getUsersUsersGetQueryKey() })
-      },
     },
   })
 
@@ -41,9 +38,14 @@ export const useTeacherRegistrationPage = () => {
     }
   }, [])
 
-  const handleSubmit = form.handleSubmit((values) => {
+  const handleSubmit = form.handleSubmit(async (values) => {
     if (registerMutation.isPending) return
-    registerMutation.mutate({ body: { name: values.name.trim() } })
+    try {
+      await registerMutation.mutateAsync({ body: { name: values.name.trim() } })
+      await queryClient.invalidateQueries({ queryKey: getUsersUsersGetQueryKey() })
+    } catch {
+      return
+    }
   })
 
   const handleBack = () => {

@@ -17,6 +17,7 @@ import { pageHookOrderRule } from './rules/page-hook-order'
 import { pageModelContractRule } from './rules/page-model-contract'
 import { pageSectionSpacingRule } from './rules/page-section-spacing'
 import { preferDoubleNotRule } from './rules/prefer-double-not'
+import { preferMutateAsyncRule } from './rules/prefer-mutate-async'
 import { preferTruthyLengthCheckRule } from './rules/prefer-truthy-length-check'
 import { sliceExportsRule } from './rules/slice-exports'
 
@@ -41,6 +42,7 @@ const plugin = definePlugin({
     'page-model-contract': pageModelContractRule,
     'page-section-spacing': pageSectionSpacingRule,
     'prefer-double-not': preferDoubleNotRule,
+    'prefer-mutate-async': preferMutateAsyncRule,
     'prefer-truthy-length-check': preferTruthyLengthCheckRule,
     'slice-exports': sliceExportsRule,
   },
@@ -67,6 +69,7 @@ export const robocoinsConfig: OxlintConfig = {
     'robocoins/page-model-contract': 'error',
     'robocoins/page-section-spacing': 'error',
     'robocoins/prefer-double-not': 'error',
+    'robocoins/prefer-mutate-async': 'error',
     'robocoins/prefer-truthy-length-check': 'error',
     'robocoins/slice-exports': 'error',
   },
@@ -131,6 +134,7 @@ export const robocoinsConfig: OxlintConfig = {
         'robocoins/page-model-contract': 'off',
         'robocoins/page-section-spacing': 'off',
         'robocoins/prefer-double-not': 'off',
+        'robocoins/prefer-mutate-async': 'off',
         'robocoins/prefer-truthy-length-check': 'off',
         'robocoins/slice-exports': 'off',
       },

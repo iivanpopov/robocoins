@@ -46,36 +46,6 @@ export const useDailyMissionPage = () => {
   const answerMutation = useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost({
     mutation: {
       retry: false,
-      onSuccess: async (result) => {
-        if (!result.correct) {
-          await taskQuery.refetch()
-          return
-        }
-        queryClient.setQueryData<DailyTaskResponse>(
-          getDailyTaskDailyStudentIdDailyTaskGetQueryKey({ path }),
-          (task) => task && { ...task, completed_at: result.completed_at, reward: result.reward },
-        )
-        await Promise.all(
-          [
-            getDailyTaskDailyStudentIdDailyTaskGetQueryKey({ path }),
-            getStudentStreakStudentStudentIdStreakGetQueryKey({ path }),
-            getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey({ path }),
-            getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey({ path }),
-            getStudentByIdStudentStudentIdGetQueryKey({ path }),
-            getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({ path }),
-            getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({ path }),
-            getCurrentUserAuthMeGetQueryKey(),
-            ['session'],
-          ].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
-        )
-        await router.invalidate()
-      },
-      onError: async () => {
-        await taskQuery.refetch()
-      },
-      onSettled: () => {
-        submissionLock.current = false
-      },
     },
   })
 
@@ -90,7 +60,7 @@ export const useDailyMissionPage = () => {
     handleSelectAnswer(event.target.value)
   }
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (isSubmitDisabled || submissionLock.current) return
     const trimmedAnswer = answer.trim()
@@ -101,7 +71,35 @@ export const useDailyMissionPage = () => {
     setIsAnswerMissing(false)
     submissionLock.current = true
     const body: DailyTaskAnswer = { answer: trimmedAnswer }
-    answerMutation.mutate({ path, body })
+    try {
+      const result = await answerMutation.mutateAsync({ path, body })
+      if (!result.correct) {
+        await taskQuery.refetch()
+        return
+      }
+      queryClient.setQueryData<DailyTaskResponse>(
+        getDailyTaskDailyStudentIdDailyTaskGetQueryKey({ path }),
+        (task) => task && { ...task, completed_at: result.completed_at, reward: result.reward },
+      )
+      await Promise.all(
+        [
+          getDailyTaskDailyStudentIdDailyTaskGetQueryKey({ path }),
+          getStudentStreakStudentStudentIdStreakGetQueryKey({ path }),
+          getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey({ path }),
+          getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey({ path }),
+          getStudentByIdStudentStudentIdGetQueryKey({ path }),
+          getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({ path }),
+          getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({ path }),
+          getCurrentUserAuthMeGetQueryKey(),
+          ['session'],
+        ].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
+      )
+      await router.invalidate()
+    } catch {
+      await taskQuery.refetch()
+    } finally {
+      submissionLock.current = false
+    }
   }
 
   const handleHome = () => {

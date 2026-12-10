@@ -22,19 +22,6 @@ export const useCreateAchievementPage = () => {
   const createMutation = useCreateCoinEarningAchievementAchievementsPost({
     mutation: {
       retry: false,
-      onSuccess: async () => {
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: getAchievementsAchievementsGetQueryKey(),
-          }),
-          queryClient.invalidateQueries({
-            queryKey: [{ url: '/student/:student_id/achievements' }],
-          }),
-        ])
-      },
-      onSettled: () => {
-        submissionLock.current = false
-      },
     },
   })
 
@@ -43,26 +30,40 @@ export const useCreateAchievementPage = () => {
     if (createMutation.isError) createMutation.reset()
   }
 
-  const submitDraft = () => {
+  const submitDraft = async () => {
     if (submissionLock.current || createMutation.isPending) return
 
     const errors = getAchievementDraftErrors(draft)
     if (Object.keys(errors).length) return
 
     submissionLock.current = true
-    createMutation.mutate({ body: toCreateAchievementRequest(draft) })
+    try {
+      await createMutation.mutateAsync({ body: toCreateAchievementRequest(draft) })
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getAchievementsAchievementsGetQueryKey(),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: [{ url: '/student/:student_id/achievements' }],
+        }),
+      ])
+    } catch {
+      return
+    } finally {
+      submissionLock.current = false
+    }
   }
 
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     setIsSubmitted(true)
-    submitDraft()
+    void submitDraft()
   }
 
   const handleRetry = () => {
     if (createMutation.isPending) return
     createMutation.reset()
-    submitDraft()
+    void submitDraft()
   }
 
   const handleCreateAnother = () => {

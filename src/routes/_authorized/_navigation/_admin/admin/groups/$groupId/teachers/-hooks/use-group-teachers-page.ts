@@ -29,10 +29,6 @@ export const useGroupTeachersPage = () => {
   const assignTeachersMutation = useAssignGroupTeachersGroupIdGroupIdTeachersPut({
     mutation: {
       retry: false,
-      onSuccess: async (_response, variables) => {
-        setSavedTeacherIds(variables.body.teacher_ids ?? [])
-        await invalidateGroupCaches(queryClient).catch(() => undefined)
-      },
     },
   })
 
@@ -51,12 +47,18 @@ export const useGroupTeachersPage = () => {
     form.handleChange('teacherIds', group.teacher_ids ?? [])
   }, [groupData.group, form.handleChange])
 
-  const handleSubmit = form.handleSubmit((values) => {
+  const handleSubmit = form.handleSubmit(async (values) => {
     if (assignTeachersMutation.isPending || savedTeacherIds) return
-    assignTeachersMutation.mutate({
-      path: { group_id: groupId },
-      body: { teacher_ids: values.teacherIds },
-    })
+    try {
+      await assignTeachersMutation.mutateAsync({
+        path: { group_id: groupId },
+        body: { teacher_ids: values.teacherIds },
+      })
+      setSavedTeacherIds(values.teacherIds)
+      await invalidateGroupCaches(queryClient).catch(() => undefined)
+    } catch {
+      return
+    }
   })
 
   const handleRetry = () => {

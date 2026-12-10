@@ -79,9 +79,11 @@ const RouteComponent = () => {
             type="submit"
             className={styles.submit}
             disabled={state.isSignInDisabled}
+            aria-busy={mutations.login.isPending}
+            aria-label={t('action.enter.title')}
           >
-            {features.form.isSubmitting && <Loader />}
-            {!features.form.isSubmitting && t('action.enter.title')}
+            {mutations.login.isPending && <Loader />}
+            {!mutations.login.isPending && t('action.enter.title')}
           </Button>
           <p className={styles.separator}>{t('auth.login.or')}</p>
           <Button

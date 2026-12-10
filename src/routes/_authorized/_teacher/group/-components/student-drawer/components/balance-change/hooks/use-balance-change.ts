@@ -31,37 +31,7 @@ export const useBalanceChange = (props: UseBalanceChangeProps) => {
   const activeReference = useRef(false)
 
   const reasonsQuery = useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet()
-  const createAwardMutation = useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost({
-    mutation: {
-      onError: () => {
-        toast.add({ title: t('award.error'), type: 'error' })
-      },
-      onSuccess: async (_data, variables) => {
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({
-              path: { group_id: props.groupId },
-            }),
-          }),
-          queryClient.invalidateQueries({
-            queryKey: getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
-              path: { student_id: variables.path.student_id },
-            }),
-          }),
-          queryClient.invalidateQueries({
-            queryKey: getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey({
-              path: { student_id: variables.path.student_id },
-            }),
-          }),
-        ])
-        if (activeReference.current) props.onSuccess()
-      },
-      onSettled: () => {
-        submittingReference.current = false
-        setSelectedReasons([])
-      },
-    },
-  })
+  const createAwardMutation = useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost()
 
   const handleDirectionSelect = (selectedDirection: AwardDirection) => {
     if (!props.isEnabled || createAwardMutation.isPending || submittingReference.current) return
@@ -96,12 +66,40 @@ export const useBalanceChange = (props: UseBalanceChangeProps) => {
 
     timeoutReference.current = setTimeout(() => {
       if (!activeReference.current || submittingReference.current) return
+      const studentId = props.studentId
       submittingReference.current = true
-      createAwardMutation.mutate({
-        path: { student_id: props.studentId },
-        body: { reason: nextReasons },
-      })
       setSelectedReasons([])
+      void (async () => {
+        try {
+          await createAwardMutation.mutateAsync({
+            path: { student_id: studentId },
+            body: { reason: nextReasons },
+          })
+          await Promise.all([
+            queryClient.invalidateQueries({
+              queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({
+                path: { group_id: props.groupId },
+              }),
+            }),
+            queryClient.invalidateQueries({
+              queryKey: getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
+                path: { student_id: studentId },
+              }),
+            }),
+            queryClient.invalidateQueries({
+              queryKey: getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey({
+                path: { student_id: studentId },
+              }),
+            }),
+          ])
+          if (activeReference.current) props.onSuccess()
+        } catch {
+          toast.add({ title: t('award.error'), type: 'error' })
+        } finally {
+          submittingReference.current = false
+          setSelectedReasons([])
+        }
+      })()
     }, REASON_DEBOUNCE_IN_MILLISECONDS)
   }
 

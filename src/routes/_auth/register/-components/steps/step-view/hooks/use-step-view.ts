@@ -18,28 +18,11 @@ export const useStepView = () => {
   const [hasAttemptedFinish, setHasAttemptedFinish] = useState(false)
   const t = useTranslate()
 
-  const registerMutation = useCreateStudentStudentRegisterPost({
-    mutation: {
-      onSuccess: async (response) => {
-        register.setAccessCode(response.access_code)
-        registerDraft.clear()
-        writeExpiringStorage(DID_REGISTER_STORAGE_KEY, true, STORAGE_YEAR_TTL_IN_MS)
-        await navigate({
-          to: '/register',
-          search: { step: RegisterStep.Success },
-          replace: true,
-          viewTransition: { types: ['slide-forward'] },
-        })
-      },
-      onError: () => {
-        toast.add({ title: t('error.registration-failed'), type: 'error', timeout: 0 })
-      },
-    },
-  })
+  const registerMutation = useCreateStudentStudentRegisterPost()
   const coursesQuery = useGetCoursesCourseGet()
 
   const draft = register.state
-  const name = draft.name ? `${draft.name.first} ${draft.name.last}` : ''
+  const name = draft.name?.first && draft.name?.last ? `${draft.name.first} ${draft.name.last}` : ''
   const groups = (coursesQuery.data ?? []).flatMap((course) => {
     if (!draft.courseIds?.includes(course.id)) return []
     const group = course.groups?.find((item) => draft.groupIds?.includes(item.id))
@@ -58,7 +41,7 @@ export const useStepView = () => {
     void coursesQuery.refetch()
   }
 
-  const handleFinish = () => {
+  const handleFinish = async () => {
     if (!coursesQuery.isSuccess || registerMutation.isPending) return
     if (
       !name ||
@@ -71,7 +54,22 @@ export const useStepView = () => {
       return
     }
 
-    registerMutation.mutate({ body: { name, avatar: draft.avatar, group_ids: draft.groupIds } })
+    try {
+      const response = await registerMutation.mutateAsync({
+        body: { name, avatar: draft.avatar, group_ids: draft.groupIds },
+      })
+      register.setAccessCode(response.access_code)
+      registerDraft.clear()
+      writeExpiringStorage(DID_REGISTER_STORAGE_KEY, true, STORAGE_YEAR_TTL_IN_MS)
+      await navigate({
+        to: '/register',
+        search: { step: RegisterStep.Success },
+        replace: true,
+        viewTransition: { types: ['slide-forward'] },
+      })
+    } catch {
+      toast.add({ title: t('error.registration-failed'), type: 'error', timeout: 0 })
+    }
   }
 
   return {

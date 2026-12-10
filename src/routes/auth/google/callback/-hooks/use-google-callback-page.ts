@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-import { getHomePath } from '#/routes/-lib/get-home-path'
+import { getHomePathByRole } from '#/routes/-lib/get-home-path'
 import { getSession } from '#/routes/-lib/get-session'
 import { completeGoogleOAuth } from '#/routes/-lib/google-oauth'
 import {
@@ -30,7 +30,7 @@ const getCallbackDestination = async () => {
   switch (result.status) {
     case 'login': {
       const user = await getSession().catch(() => null)
-      if (user) return getHomePath(user.role)
+      if (user) return getHomePathByRole(user.role)
       return getLoginPath('error')
     }
     case 'linked':

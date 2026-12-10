@@ -21,12 +21,6 @@ export const useCreateRewardPage = () => {
   const createMutation = useCreateRewardRewardsPost({
     mutation: {
       retry: false,
-      onSuccess: async () => {
-        await Promise.all([
-          queryClient.invalidateQueries({ queryKey: getAllRewardsRewardsGetQueryKey() }),
-          queryClient.invalidateQueries({ queryKey: [{ url: '/shop' }] }),
-        ])
-      },
     },
   })
 
@@ -37,25 +31,33 @@ export const useCreateRewardPage = () => {
     if (createMutation.isError) createMutation.reset()
   }
 
-  const submitReward = () => {
+  const submitReward = async () => {
     if (createMutation.isPending) return
 
     const nextErrors = getRewardDraftErrors(draft)
     if (Object.keys(nextErrors).length) return
 
-    createMutation.mutate({ body: toCreateRewardRequest(draft) })
+    try {
+      await createMutation.mutateAsync({ body: toCreateRewardRequest(draft) })
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: getAllRewardsRewardsGetQueryKey() }),
+        queryClient.invalidateQueries({ queryKey: [{ url: '/shop' }] }),
+      ])
+    } catch {
+      return
+    }
   }
 
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     setIsSubmitted(true)
-    submitReward()
+    void submitReward()
   }
 
   const handleRetry = () => {
     if (createMutation.isPending) return
     createMutation.reset()
-    submitReward()
+    void submitReward()
   }
 
   const handleCreateAnother = () => {

@@ -27,19 +27,6 @@ export const useDeleteAchievementPage = () => {
   const deleteMutation = useDeleteCoinEarningAchievementAchievementsAchievementIdDelete({
     mutation: {
       retry: false,
-      onSuccess: async () => {
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: getAchievementsAchievementsGetQueryKey(),
-          }),
-          queryClient.invalidateQueries({
-            queryKey: [{ url: '/student/:student_id/achievements' }],
-          }),
-        ])
-      },
-      onError: () => {
-        setDeletedAchievement(null)
-      },
     },
   })
 
@@ -47,12 +34,24 @@ export const useDeleteAchievementPage = () => {
     dialog.toggle(isOpen)
   }
 
-  const handleConfirmDelete = () => {
+  const handleConfirmDelete = async () => {
     if (!achievement || deleteMutation.isPending) return
 
     setDeletedAchievement(achievement)
     dialog.close()
-    deleteMutation.mutate({ path: { achievement_id: achievement.id } })
+    try {
+      await deleteMutation.mutateAsync({ path: { achievement_id: achievement.id } })
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getAchievementsAchievementsGetQueryKey(),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: [{ url: '/student/:student_id/achievements' }],
+        }),
+      ])
+    } catch {
+      setDeletedAchievement(null)
+    }
   }
 
   const handleRetry = () => {

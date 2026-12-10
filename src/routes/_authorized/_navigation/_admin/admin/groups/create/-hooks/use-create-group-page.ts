@@ -17,14 +17,7 @@ export const useCreateGroupPage = () => {
 
   const coursesQuery = useGetCoursesCourseGet()
   const teacherOptions = useTeacherOptions()
-  const createGroupMutation = useCreateGroupGroupCreatePost({
-    mutation: {
-      onSuccess: async (group) => {
-        setCreatedGroup(group)
-        await invalidateGroupCaches(queryClient).catch(() => undefined)
-      },
-    },
-  })
+  const createGroupMutation = useCreateGroupGroupCreatePost()
 
   const initialValues: { name: string; courseId: string; teacherIds: number[] } = {
     name: '',
@@ -39,14 +32,20 @@ export const useCreateGroupPage = () => {
 
   const isFormSubmitting = form.isSubmitting
 
-  const handleSubmit = form.handleSubmit((value) => {
+  const handleSubmit = form.handleSubmit(async (value) => {
     if (createGroupMutation.isPending || createdGroup) return
     const body: GroupCreateRequest = {
       name: value.name.trim(),
       course_id: Number(value.courseId),
     }
     if (value.teacherIds.length) body.teacher_ids = value.teacherIds
-    createGroupMutation.mutate({ body })
+    try {
+      const group = await createGroupMutation.mutateAsync({ body })
+      setCreatedGroup(group)
+      await invalidateGroupCaches(queryClient).catch(() => undefined)
+    } catch {
+      return
+    }
   })
 
   const handleCreateAnother = () => {

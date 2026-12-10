@@ -39,13 +39,6 @@ export const useStudentEditPage = () => {
     mutation: {
       retry: false,
       meta: { expectedErrorStatuses: [403, 422] },
-      onSuccess: async (data, variables) => {
-        queryClient.setQueryData(
-          getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
-          data,
-        )
-        await invalidateStudentProfileCaches(queryClient, variables.path.student_id)
-      },
     },
   })
 
@@ -53,13 +46,6 @@ export const useStudentEditPage = () => {
     mutation: {
       retry: false,
       meta: { expectedErrorStatuses: [403, 422] },
-      onSuccess: async (data, variables) => {
-        queryClient.setQueryData(
-          getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
-          data,
-        )
-        await invalidateStudentProfileCaches(queryClient, variables.path.student_id)
-      },
     },
   })
 
@@ -93,7 +79,7 @@ export const useStudentEditPage = () => {
     )
   }, [studentQuery.data, nicknameForm.handleChange, avatarForm.handleChange])
 
-  const submitNickname = nicknameForm.handleSubmit((values) => {
+  const submitNickname = nicknameForm.handleSubmit(async (values) => {
     if (nicknameMutation.isPending) return
     const student = studentQuery.data
     if (!student) return
@@ -101,22 +87,36 @@ export const useStudentEditPage = () => {
     const nickname = values.nickname.trim()
     if (nickname === student.name) return
 
-    nicknameMutation.mutate({
-      path: { student_id: studentId },
-      body: { new_nickname: nickname },
-    })
+    const path = { student_id: studentId }
+    try {
+      const data = await nicknameMutation.mutateAsync({
+        path,
+        body: { new_nickname: nickname },
+      })
+      queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
+      await invalidateStudentProfileCaches(queryClient, studentId)
+    } catch {
+      return
+    }
   })
 
-  const submitAvatar = avatarForm.handleSubmit((values) => {
+  const submitAvatar = avatarForm.handleSubmit(async (values) => {
     if (avatarMutation.isPending) return
     const student = studentQuery.data
     if (!student) return
     if (values.avatar === currentAvatar) return
 
-    avatarMutation.mutate({
-      path: { student_id: studentId },
-      body: { new_avatar: values.avatar },
-    })
+    const path = { student_id: studentId }
+    try {
+      const data = await avatarMutation.mutateAsync({
+        path,
+        body: { new_avatar: values.avatar },
+      })
+      queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
+      await invalidateStudentProfileCaches(queryClient, studentId)
+    } catch {
+      return
+    }
   })
 
   const handleSubmitNickname = submitNickname

@@ -5,7 +5,7 @@ import { useLoginAuthLoginPost } from '#/api/hooks/useLoginAuthLoginPost'
 import { useDisclosure } from '#/hooks/use-disclosure'
 import { useForm } from '#/hooks/use-form'
 import { useKeyboardInset } from '#/hooks/use-keyboard-inset'
-import { getHomePath } from '#/routes/-lib/get-home-path'
+import { getHomePathByRole } from '#/routes/-lib/get-home-path'
 import { startGoogleOAuth } from '#/routes/-lib/google-oauth'
 
 import { LoginStateSchema } from '../-schemas/schemas'
@@ -17,11 +17,7 @@ export const useLoginPage = () => {
   const passwordVisibility = useDisclosure()
   const keyboardInset = useKeyboardInset()
 
-  const loginMutation = useLoginAuthLoginPost({
-    mutation: {
-      onSuccess: (response) => window.location.assign(getHomePath(response.user.role)),
-    },
-  })
+  const loginMutation = useLoginAuthLoginPost()
   const googleMutation = useMutation({ mutationFn: () => startGoogleOAuth('login') })
 
   const form = useForm({
@@ -35,15 +31,24 @@ export const useLoginPage = () => {
   const hasPasswordError = !!(form.errors.password || loginMutation.isError)
   const passwordType = passwordVisibility.isOpen ? 'text' : 'password'
 
-  const handleSubmit = form.handleSubmit((values) => {
+  const handleSubmit = form.handleSubmit(async (values) => {
     if (isSignInDisabled) return
-    loginMutation.mutate({ body: { code: values.password } })
+    try {
+      const response = await loginMutation.mutateAsync({ body: { code: values.password } })
+      window.location.assign(getHomePathByRole(response.user.role))
+    } catch {
+      return
+    }
   })
 
-  const handleGoogleLogin = () => {
+  const handleGoogleLogin = async () => {
     if (googleMutation.isPending || loginMutation.isPending) return
     googleNotice.close()
-    googleMutation.mutate()
+    try {
+      await googleMutation.mutateAsync()
+    } catch {
+      return
+    }
   }
 
   const handleTogglePassword = () => {

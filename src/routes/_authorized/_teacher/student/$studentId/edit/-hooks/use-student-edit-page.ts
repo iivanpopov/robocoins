@@ -73,74 +73,24 @@ export const useStudentEditPage = () => {
     useRegenarateStudentAccessCodeStudentStudentIdAccessCodePatch({
       mutation: {
         retry: false,
-        onSuccess: async (_data, variables) => {
-          await queryClient.invalidateQueries({
-            queryKey: showStudentCredentialsStudentStudentIdCredentialsGetQueryKey({
-              path: variables.path,
-            }),
-          })
-          await queryClient.invalidateQueries({
-            queryKey: regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationKey(),
-          })
-          passwordVisibility.open()
-        },
       },
     })
 
   const nicknameMutation = useEditStudentNicknameStudentStudentIdNicknamePatch({
     mutation: {
       retry: false,
-      onSuccess: async (data, variables) => {
-        queryClient.setQueryData(
-          getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
-          data,
-        )
-        setNicknameDraft(null)
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
-          }),
-          invalidateStudentQueries(queryClient),
-        ])
-      },
     },
   })
 
   const avatarMutation = useEditStudentAvatarStudentStudentIdAvatarPatch({
     mutation: {
       retry: false,
-      onSuccess: async (data, variables) => {
-        queryClient.setQueryData(
-          getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
-          data,
-        )
-        setAvatarDraft(null)
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
-          }),
-          invalidateStudentQueries(queryClient),
-        ])
-      },
     },
   })
 
   const avatarRingMutation = useEditStudentAvatarRingStudentStudentIdAvatarRingPatch({
     mutation: {
       retry: false,
-      onSuccess: async (data, variables) => {
-        queryClient.setQueryData(
-          getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
-          data,
-        )
-        setAvatarRingDraft(null)
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
-          }),
-          invalidateStudentQueries(queryClient),
-        ])
-      },
     },
   })
 
@@ -156,7 +106,7 @@ export const useStudentEditPage = () => {
     setNicknameDraft(value)
   }
 
-  const handleSaveNickname = () => {
+  const handleSaveNickname = async () => {
     if (nicknameMutation.isPending) return
     const result = v.safeParse(StudentNicknameSchema, nickname)
     if (!result.success) return
@@ -164,8 +114,55 @@ export const useStudentEditPage = () => {
       setNicknameDraft(null)
       return
     }
+    const path = { student_id: studentId }
     const body: StudentNicknameEditRequest = { new_nickname: result.output }
-    nicknameMutation.mutate({ path: { student_id: studentId }, body })
+    try {
+      const data = await nicknameMutation.mutateAsync({ path, body })
+      queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
+      setNicknameDraft(null)
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path }),
+        }),
+        invalidateStudentQueries(queryClient),
+      ])
+    } catch {
+      return
+    }
+  }
+
+  const saveAvatar = async (nextAvatar: Avatar) => {
+    const path = { student_id: studentId }
+    try {
+      const data = await avatarMutation.mutateAsync({ path, body: { new_avatar: nextAvatar } })
+      queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
+      setAvatarDraft(null)
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path }),
+        }),
+        invalidateStudentQueries(queryClient),
+      ])
+    } catch {
+      return
+    }
+  }
+
+  const saveAvatarRing = async (nextRing: AvatarRing) => {
+    const path = { student_id: studentId }
+    try {
+      const data = await avatarRingMutation.mutateAsync({ path, body: { new_avatar: nextRing } })
+      queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
+      setAvatarRingDraft(null)
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path }),
+        }),
+        invalidateStudentQueries(queryClient),
+      ])
+    } catch {
+      return
+    }
   }
 
   const handleAvatarTabChange = (tab: 'avatar' | 'ring') => {
@@ -180,10 +177,7 @@ export const useStudentEditPage = () => {
     if (nextAvatar === persistedAvatar) return
 
     avatarTimeoutReference.current = setTimeout(() => {
-      avatarMutation.mutate({
-        path: { student_id: studentId },
-        body: { new_avatar: nextAvatar },
-      })
+      void saveAvatar(nextAvatar)
     }, AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS)
   }
 
@@ -195,10 +189,7 @@ export const useStudentEditPage = () => {
     if (nextRing === persistedAvatarRing) return
 
     avatarRingTimeoutReference.current = setTimeout(() => {
-      avatarRingMutation.mutate({
-        path: { student_id: studentId },
-        body: { new_avatar: nextRing },
-      })
+      void saveAvatarRing(nextRing)
     }, AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS)
   }
 
@@ -207,10 +198,7 @@ export const useStudentEditPage = () => {
     const nextAvatar = avatarDraft ?? persistedAvatar
     avatarMutation.reset()
     if (nextAvatar === persistedAvatar) return
-    avatarMutation.mutate({
-      path: { student_id: studentId },
-      body: { new_avatar: nextAvatar },
-    })
+    void saveAvatar(nextAvatar)
   }
 
   const handleRetryAvatarRing = () => {
@@ -218,10 +206,7 @@ export const useStudentEditPage = () => {
     const nextRing = avatarRingDraft ?? persistedAvatarRing
     avatarRingMutation.reset()
     if (nextRing === persistedAvatarRing) return
-    avatarRingMutation.mutate({
-      path: { student_id: studentId },
-      body: { new_avatar: nextRing },
-    })
+    void saveAvatarRing(nextRing)
   }
 
   useEffect(() => {
@@ -247,13 +232,25 @@ export const useStudentEditPage = () => {
   const handleRetryPasswordRegeneration = () => {
     if (passwordRegenerationMutation.isPending) return
     passwordRegenerationMutation.reset()
-    handleConfirmPasswordRegeneration()
+    void handleConfirmPasswordRegeneration()
   }
 
-  const handleConfirmPasswordRegeneration = () => {
+  const handleConfirmPasswordRegeneration = async () => {
     if (passwordRegenerationMutation.isPending) return
     passwordDialog.close()
-    passwordRegenerationMutation.mutate({ path: { student_id: studentId } })
+    const path = { student_id: studentId }
+    try {
+      await passwordRegenerationMutation.mutateAsync({ path })
+      await queryClient.invalidateQueries({
+        queryKey: showStudentCredentialsStudentStudentIdCredentialsGetQueryKey({ path }),
+      })
+      await queryClient.invalidateQueries({
+        queryKey: regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationKey(),
+      })
+      passwordVisibility.open()
+    } catch {
+      return
+    }
   }
 
   const handleRetryStudent = () => {
