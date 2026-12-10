@@ -75,7 +75,7 @@ Omit unused sections and separate the rest with blank lines. Move dependencies b
 - Use `useForm` from `src/hooks/use-form.ts` for all forms (single-field and multi-field) and validate with a Valibot schema passed as `schema`.
 - Define `const handleSubmit = form.handleSubmit(onValid)` in the model hook and pass it by reference to `<form noValidate onSubmit={...}>`.
 - Wire controls to the form API (`form.values`, `form.handleChange`, `form.handleBlur`, `form.errors`, including feature-specific pickers), wrap fields in `Field.Root`/`Field.Label`/`Field.Error` from `src/components/ui/field`, and submit with a regular UI `Button` with `type="submit"`.
-- In the submit handler, start requests with `mutation.mutate(...)`. Put lifecycle work in TanStack Query callbacks and read pending state from `mutation.isPending`.
+- Start mutations with `await mutation.mutateAsync(...)` inside an async handler wrapped in `try`/`catch`, and handle post-request work (cache invalidation, navigation, toasts, state resets) and error handling inline there rather than in `onSuccess`/`onError`/`onSettled` mutation callbacks. Exceptions: centralized `QueryCache`/`MutationCache` handlers in `src/routes/-lib/query.ts` and optimistic updates using `onMutate`. Read pending state from `mutation.isPending` (or `form.isSubmitting` when the submit handler awaits the request).
 
 ## Testing
 

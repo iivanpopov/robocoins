@@ -14,24 +14,25 @@ export const useCreateCoursePage = () => {
 
   const [createdCourse, setCreatedCourse] = useState<CourseResponse | null>(null)
 
-  const createCourseMutation = useCreateCourseCoursePost({
-    mutation: {
-      onSuccess: async (course) => {
-        setCreatedCourse(course)
-        await queryClient
-          .invalidateQueries({ queryKey: getCoursesCourseGetQueryKey() })
-          .catch(() => undefined)
-      },
-    },
-  })
+  const createCourseMutation = useCreateCourseCoursePost()
 
   const form = useForm(createCourseFormOptions)
 
   const isFormSubmitting = form.isSubmitting
 
-  const handleSubmit = form.handleSubmit((value) => {
+  const handleSubmit = form.handleSubmit(async (value) => {
     if (createCourseMutation.isPending || createdCourse) return
-    createCourseMutation.mutate({ body: { name: value.name.trim(), category: value.category } })
+    try {
+      const course = await createCourseMutation.mutateAsync({
+        body: { name: value.name.trim(), category: value.category },
+      })
+      setCreatedCourse(course)
+      await queryClient
+        .invalidateQueries({ queryKey: getCoursesCourseGetQueryKey() })
+        .catch(() => undefined)
+    } catch {
+      return
+    }
   })
 
   const handleCreateAnother = () => {

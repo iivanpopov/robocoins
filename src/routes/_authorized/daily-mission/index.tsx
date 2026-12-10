@@ -7,7 +7,7 @@ import { Button, IconButton, Input, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components/inline-error'
 import { Page } from '#/routes/-components/page'
-import { getHomePath } from '#/routes/-lib/get-home-path'
+import { getHomePathByRole } from '#/routes/-lib/get-home-path'
 import { queryClient } from '#/routes/-lib/query'
 
 import { useDailyMissionPage } from './-hooks/use-daily-mission-page'
@@ -141,7 +141,7 @@ const DailyMissionPage = () => {
 export const Route = createFileRoute('/_authorized/daily-mission/')({
   beforeLoad: (props) => {
     if (props.context.user && props.context.user.role !== 'student') {
-      throw redirect({ to: getHomePath(props.context.user.role) })
+      throw redirect({ to: getHomePathByRole(props.context.user.role) })
     }
   },
   loader: async (props) => {

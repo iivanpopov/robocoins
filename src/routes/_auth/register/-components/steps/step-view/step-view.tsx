@@ -91,8 +91,10 @@ export const StepView = () => {
           onClick={functions.handleFinish}
           disabled={!queries.courses.isSuccess || mutations.register.isPending}
           aria-busy={mutations.register.isPending}
+          aria-label={t('action.finish.title')}
         >
-          {t('action.finish.title')}
+          {mutations.register.isPending && <Loader />}
+          {!mutations.register.isPending && t('action.finish.title')}
         </Button>
       </AuthLayout.Bottom>
     </AuthLayout.Root>

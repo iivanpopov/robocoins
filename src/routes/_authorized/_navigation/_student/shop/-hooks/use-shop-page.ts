@@ -55,26 +55,6 @@ export const useShopPage = () => {
   const goalMutation = useChangeGoalStudentStudentIdChangeGoalPatch({
     mutation: {
       retry: false,
-      onSuccess: async () => {
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({
-              path: { student_id: profile.id },
-            }),
-          }),
-          queryClient.invalidateQueries({
-            queryKey: getStudentByIdStudentStudentIdGetQueryKey({
-              path: { student_id: profile.id },
-            }),
-          }),
-          queryClient.invalidateQueries({ queryKey: getCurrentUserAuthMeGetQueryKey() }),
-          queryClient.invalidateQueries({ queryKey: ['session'] }),
-        ])
-        await router.invalidate()
-        if (search.from === 'goal') {
-          void navigate({ to: '/', viewTransition: { types: ['slide-backward'] } })
-        }
-      },
     },
   })
 
@@ -156,7 +136,7 @@ export const useShopPage = () => {
     map.handleFocusStar(star)
   }
 
-  const handleChangeGoal = () => {
+  const handleChangeGoal = async () => {
     const reward = rewardSelection.selection.reward
     if (
       !reward ||
@@ -172,10 +152,32 @@ export const useShopPage = () => {
     }
     setConfirmedGoalId(null)
     if (goalMutation.isError) goalMutation.reset()
-    goalMutation.mutate({
-      path: { student_id: profile.id },
-      body: { new_goal_reward_id: reward.id },
-    })
+    try {
+      await goalMutation.mutateAsync({
+        path: { student_id: profile.id },
+        body: { new_goal_reward_id: reward.id },
+      })
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({
+            path: { student_id: profile.id },
+          }),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: getStudentByIdStudentStudentIdGetQueryKey({
+            path: { student_id: profile.id },
+          }),
+        }),
+        queryClient.invalidateQueries({ queryKey: getCurrentUserAuthMeGetQueryKey() }),
+        queryClient.invalidateQueries({ queryKey: ['session'] }),
+      ])
+      await router.invalidate()
+      if (search.from === 'goal') {
+        void navigate({ to: '/', viewTransition: { types: ['slide-backward'] } })
+      }
+    } catch {
+      return
+    }
   }
 
   const handleRetryCatalog = () => {
@@ -188,7 +190,7 @@ export const useShopPage = () => {
       void goalQuery.refetch()
       return
     }
-    handleChangeGoal()
+    void handleChangeGoal()
   }
 
   const selectedReward = rewardSelection.selection.reward

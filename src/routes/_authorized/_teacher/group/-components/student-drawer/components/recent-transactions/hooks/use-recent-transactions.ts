@@ -148,7 +148,7 @@ export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
       },
     })
 
-  const handleCancel = (transactionId: number) => {
+  const handleCancel = async (transactionId: number) => {
     if (
       !props.isEnabled ||
       cancellingReference.current ||
@@ -168,7 +168,11 @@ export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
       return
 
     cancellingReference.current = true
-    cancelTransactionMutation.mutate({ path: { transaction_id: transactionId } })
+    try {
+      await cancelTransactionMutation.mutateAsync({ path: { transaction_id: transactionId } })
+    } catch {
+      return
+    }
   }
 
   const handleExitComplete = (transactionId: number) => {

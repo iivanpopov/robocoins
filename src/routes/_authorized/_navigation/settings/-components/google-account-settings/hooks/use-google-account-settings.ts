@@ -18,22 +18,20 @@ export const useGoogleAccountSettings = (userId: number) => {
   const startLinkMutation = useMutation({ mutationFn: () => startGoogleOAuth('link') })
   const unlink = useMutation({
     mutationFn: unlinkGoogleAccount,
-    onSuccess: async (link) => {
-      await queryClient.cancelQueries({ queryKey })
-      queryClient.setQueryData(queryKey, link)
-      unlinkDialog.close()
-      notice.close()
-    },
   })
 
   const handleRetryStatus = () => {
     void googleLink.refetch()
   }
 
-  const handleStartLink = () => {
+  const handleStartLink = async () => {
     if (startLinkMutation.isPending) return
     notice.close()
-    startLinkMutation.mutate()
+    try {
+      await startLinkMutation.mutateAsync()
+    } catch {
+      return
+    }
   }
 
   const handleUnlinkOpenChange = (isOpen: boolean) => {
@@ -42,8 +40,17 @@ export const useGoogleAccountSettings = (userId: number) => {
     unlinkDialog.toggle(isOpen)
   }
 
-  const handleUnlink = () => {
-    if (!unlink.isPending) unlink.mutate()
+  const handleUnlink = async () => {
+    if (unlink.isPending) return
+    try {
+      const link = await unlink.mutateAsync()
+      await queryClient.cancelQueries({ queryKey })
+      queryClient.setQueryData(queryKey, link)
+      unlinkDialog.close()
+      notice.close()
+    } catch {
+      return
+    }
   }
 
   return {

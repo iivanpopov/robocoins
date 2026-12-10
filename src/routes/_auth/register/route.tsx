@@ -28,6 +28,7 @@ const RouteComponent = () => {
 export const Route = createFileRoute('/_auth/register')({
   component: RouteComponent,
   validateSearch: RouteSearchSchema,
+  gcTime: 0,
   loader: async () => {
     await queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
     return registerDraft.get()

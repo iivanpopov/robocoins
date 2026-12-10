@@ -26,36 +26,7 @@ export const useStudentHistoryPage = () => {
   const cancellingReference = useRef(false)
 
   const cancelTransactionMutation =
-    useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost({
-      mutation: {
-        onSuccess: async () => {
-          setTransaction(null)
-          await Promise.all([
-            queryClient.invalidateQueries({
-              queryKey: getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
-                path: { student_id: student.id },
-              }),
-            }),
-            queryClient.invalidateQueries({
-              queryKey: getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey({
-                path: { student_id: student.id },
-              }),
-            }),
-            queryClient.invalidateQueries({
-              queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({
-                path: { group_id: params.groupId },
-              }),
-            }),
-          ])
-        },
-        onError: () => {
-          toast.add({ title: t('award.cancel.error'), type: 'error' })
-        },
-        onSettled: () => {
-          cancellingReference.current = false
-        },
-      },
-    })
+    useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost()
 
   const handleCancel = (transactionId: number) => {
     if (cancellingReference.current || cancelTransactionMutation.isPending) return
@@ -75,7 +46,7 @@ export const useStudentHistoryPage = () => {
     setTransaction(selectedTransaction)
   }
 
-  const handleConfirmCancel = () => {
+  const handleConfirmCancel = async () => {
     if (cancellingReference.current || cancelTransactionMutation.isPending || !transaction) return
     if (!isTransactionCancellable(transaction, true)) {
       setTransaction(null)
@@ -84,7 +55,31 @@ export const useStudentHistoryPage = () => {
     }
 
     cancellingReference.current = true
-    cancelTransactionMutation.mutate({ path: { transaction_id: transaction.id } })
+    try {
+      await cancelTransactionMutation.mutateAsync({ path: { transaction_id: transaction.id } })
+      setTransaction(null)
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
+            path: { student_id: student.id },
+          }),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey({
+            path: { student_id: student.id },
+          }),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({
+            path: { group_id: params.groupId },
+          }),
+        }),
+      ])
+    } catch {
+      toast.add({ title: t('award.cancel.error'), type: 'error' })
+    } finally {
+      cancellingReference.current = false
+    }
   }
 
   const handleCancelOpenChange = (isOpen: boolean) => {

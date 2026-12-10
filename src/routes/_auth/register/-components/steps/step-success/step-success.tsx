@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 import { Navigate } from '@tanstack/react-router'
 
-import { Button, Field, InputGroup, Typography } from '#/components/ui'
+import { Button, Field, InputGroup, Loader, Typography } from '#/components/ui'
 import { useDisclosure } from '#/hooks/use-disclosure'
 import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
@@ -65,9 +65,12 @@ export const StepSuccess = () => {
           size="lg"
           type="button"
           disabled={mutations.login.isPending}
+          aria-busy={mutations.login.isPending}
+          aria-label={t('step.success.profile')}
           onClick={functions.handleProfile}
         >
-          {t('step.success.profile')}
+          {mutations.login.isPending && <Loader />}
+          {!mutations.login.isPending && t('step.success.profile')}
         </Button>
       </AuthLayout.Bottom>
     </AuthLayout.Root>

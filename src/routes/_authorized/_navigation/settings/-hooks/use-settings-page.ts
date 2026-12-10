@@ -21,17 +21,19 @@ export const useSettingsPage = () => {
   const logoutMutation = useLogoutAuthLogoutPost({
     mutation: {
       retry: false,
-      onSuccess: async () => {
-        await queryClient.cancelQueries()
-        queryClient.clear()
-        window.location.assign('/login')
-      },
     },
   })
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     if (logoutMutation.isPending) return
-    logoutMutation.mutate(undefined)
+    try {
+      await logoutMutation.mutateAsync(undefined)
+      await queryClient.cancelQueries()
+      queryClient.clear()
+      window.location.assign('/login')
+    } catch {
+      return
+    }
   }
 
   const handleLogoutDialogOpenChange = (isOpen: boolean) => {

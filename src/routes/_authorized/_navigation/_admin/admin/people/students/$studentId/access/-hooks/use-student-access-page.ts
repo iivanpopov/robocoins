@@ -48,12 +48,6 @@ export const useStudentAccessPage = () => {
     mutation: {
       retry: false,
       meta: { expectedErrorStatuses: [403, 422] },
-      onSuccess: (data, variables) => {
-        queryClient.setQueryData(
-          showStudentCredentialsStudentStudentIdCredentialsGetQueryKey({ path: variables.path }),
-          data,
-        )
-      },
     },
   })
 
@@ -88,10 +82,19 @@ export const useStudentAccessPage = () => {
     resetDialog.toggle(isOpen)
   }
 
-  const handleConfirmReset = () => {
+  const handleConfirmReset = async () => {
     if (resetMutation.isPending || !studentQuery.data) return
     resetDialog.close()
-    resetMutation.mutate({ path: { student_id: studentId } })
+    const path = { student_id: studentId }
+    try {
+      const data = await resetMutation.mutateAsync({ path })
+      queryClient.setQueryData(
+        showStudentCredentialsStudentStudentIdCredentialsGetQueryKey({ path }),
+        data,
+      )
+    } catch {
+      return
+    }
   }
 
   const handleRetryReset = () => {

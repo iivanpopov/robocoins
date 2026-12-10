@@ -34,28 +34,6 @@ export const useRegisterStudentPage = () => {
   const createMutation = useCreateStudentStudentRegisterPost({
     mutation: {
       retry: false,
-      onSuccess: (data) => {
-        const profile: StudentProfileResponse = {
-          id: data.id,
-          user_id: data.user_id,
-          role: data.role,
-          name: data.name,
-          course_names: data.course_names,
-          group_ids: data.group_ids,
-          avatar: data.avatar,
-          balance: data.balance,
-        }
-
-        queryClient.setQueryData<StudentProfileResponse[]>(
-          getAllStudentsStudentGetQueryKey(),
-          (students) =>
-            [...(students ?? []).filter((student) => student.id !== profile.id), profile].toSorted(
-              (first, second) => first.name.localeCompare(second.name, UKRAINIAN_LOCALE),
-            ),
-        )
-        setCreated({ id: data.id, name: data.name, accessCode: data.access_code })
-        void invalidateStudentCaches(queryClient)
-      },
     },
   })
 
@@ -69,11 +47,35 @@ export const useRegisterStudentPage = () => {
   const clipboard = useCopyAccessCode(created?.accessCode ?? '')
   const studentName = form.values.name
 
-  const handleSubmit = form.handleSubmit((value) => {
+  const handleSubmit = form.handleSubmit(async (value) => {
     if (createMutation.isPending || created) return
-    createMutation.mutate({
-      body: { name: value.name.trim(), avatar: value.avatar, group_ids: value.groupIds },
-    })
+    try {
+      const data = await createMutation.mutateAsync({
+        body: { name: value.name.trim(), avatar: value.avatar, group_ids: value.groupIds },
+      })
+      const profile: StudentProfileResponse = {
+        id: data.id,
+        user_id: data.user_id,
+        role: data.role,
+        name: data.name,
+        course_names: data.course_names,
+        group_ids: data.group_ids,
+        avatar: data.avatar,
+        balance: data.balance,
+      }
+
+      queryClient.setQueryData<StudentProfileResponse[]>(
+        getAllStudentsStudentGetQueryKey(),
+        (students) =>
+          [...(students ?? []).filter((student) => student.id !== profile.id), profile].toSorted(
+            (first, second) => first.name.localeCompare(second.name, UKRAINIAN_LOCALE),
+          ),
+      )
+      setCreated({ id: data.id, name: data.name, accessCode: data.access_code })
+      void invalidateStudentCaches(queryClient)
+    } catch {
+      return
+    }
   })
 
   const handleRetrySubmit = () => {

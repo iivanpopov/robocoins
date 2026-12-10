@@ -45,44 +45,6 @@ export const useGroupStudentsPage = () => {
   const awardPracticeMutation = useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost({
     mutation: {
       retry: false,
-      onSuccess: async (data, variables) => {
-        practiceDialog.close()
-        toast.add({
-          title: t('group.practice.success', { count: data.affected_students }),
-          type: 'success',
-        })
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({ path: variables.path }),
-          }),
-          ...data.students.flatMap((student) => {
-            const path = { student_id: student.student_id }
-            return [
-              queryClient.invalidateQueries({
-                queryKey: getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
-                  path,
-                }),
-              }),
-              queryClient.invalidateQueries({
-                queryKey: getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey({ path }),
-              }),
-              queryClient.invalidateQueries({
-                queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path }),
-              }),
-              queryClient.invalidateQueries({
-                queryKey: getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({
-                  path,
-                }),
-              }),
-            ]
-          }),
-        ])
-      },
-      onError: (_error, variables) => {
-        void queryClient.invalidateQueries({
-          queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({ path: variables.path }),
-        })
-      },
     },
   })
 
@@ -92,14 +54,52 @@ export const useGroupStudentsPage = () => {
     practiceDialog.toggle(isOpen)
   }
 
-  const handleAwardPractice = () => {
+  const handleAwardPractice = async () => {
     if (
       awardPracticeMutation.isPending ||
       !groupQuery.isSuccess ||
       !groupQuery.data.students?.length
     )
       return
-    awardPracticeMutation.mutate({ path: { group_id: Number(params.groupId) } })
+    const groupPath = { group_id: Number(params.groupId) }
+    try {
+      const data = await awardPracticeMutation.mutateAsync({ path: groupPath })
+      practiceDialog.close()
+      toast.add({
+        title: t('group.practice.success', { count: data.affected_students }),
+        type: 'success',
+      })
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({ path: groupPath }),
+        }),
+        ...data.students.flatMap((student) => {
+          const path = { student_id: student.student_id }
+          return [
+            queryClient.invalidateQueries({
+              queryKey: getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
+                path,
+              }),
+            }),
+            queryClient.invalidateQueries({
+              queryKey: getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey({ path }),
+            }),
+            queryClient.invalidateQueries({
+              queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path }),
+            }),
+            queryClient.invalidateQueries({
+              queryKey: getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({
+                path,
+              }),
+            }),
+          ]
+        }),
+      ])
+    } catch {
+      void queryClient.invalidateQueries({
+        queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({ path: groupPath }),
+      })
+    }
   }
 
   const handleSearchChange = (query: string) => {
