@@ -17,7 +17,25 @@ export default defineConfig((configEnv) => {
     fmt: {
       semi: false,
       singleQuote: true,
-      sortImports: true,
+      sortImports: {
+        groups: [
+          'type-builtin',
+          'builtin',
+          'type-external',
+          'external',
+          'type-internal',
+          'internal',
+          'type-parent',
+          'parent',
+          'type-sibling',
+          'sibling',
+          'type-index',
+          'index',
+          'style',
+          ['side_effect', 'side_effect_style'],
+          'unknown',
+        ],
+      },
       ignorePatterns: [
         'generated/**',
         '.agents/**',
