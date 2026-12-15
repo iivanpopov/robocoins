@@ -2,9 +2,9 @@ import { TranslateProvider } from '@kanjou/react'
 import { createFileRoute, redirect, Outlet } from '@tanstack/react-router'
 import messages from 'virtual:kanjou/uk/auth'
 
+import { validateGoogleLoginSearch } from '#/routes/-features/google-oauth'
 import { getHomePathByRole } from '#/routes/-lib/get-home-path'
 import { querySession } from '#/routes/-lib/get-session'
-import { validateGoogleLoginSearch } from '#/routes/-lib/google-oauth-notice'
 import { queryClient } from '#/routes/-lib/query'
 
 import styles from './route.module.css'

@@ -1,14 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 import { useNavigate } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { useCreateStudentStudentRegisterPost, useGetCoursesCourseGet } from '#/api/hooks'
 import { toast } from '#/components/ui/toast'
-import { writeExpiringStorage } from '#/lib/local-storage'
-import { DID_REGISTER_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants/constants'
+import { rememberLogin } from '#/routes/-lib/auth-storage'
 
-import { RegisterStep } from '../../../../-constants/enum'
-import { registerDraft } from '../../../../-lib/register-draft'
+import { RegisterStep } from '../../../../-constants'
 import { useRegisterDraft } from '../../../register-provider'
 
 export const useStepView = () => {
@@ -16,6 +14,8 @@ export const useStepView = () => {
 
   const register = useRegisterDraft()
   const [hasAttemptedFinish, setHasAttemptedFinish] = useState(false)
+  const [isFinishing, setIsFinishing] = useState(false)
+  const isFinishingRef = useRef(false)
   const t = useTranslate()
 
   const registerMutation = useCreateStudentStudentRegisterPost()
@@ -42,7 +42,7 @@ export const useStepView = () => {
   }
 
   const handleFinish = async () => {
-    if (!coursesQuery.isSuccess || registerMutation.isPending) return
+    if (!coursesQuery.isSuccess || isFinishingRef.current) return
     if (
       !name ||
       !draft.avatar ||
@@ -54,13 +54,15 @@ export const useStepView = () => {
       return
     }
 
+    isFinishingRef.current = true
+    setIsFinishing(true)
     try {
       const response = await registerMutation.mutateAsync({
         body: { name, avatar: draft.avatar, group_ids: draft.groupIds },
       })
       register.setAccessCode(response.access_code)
-      registerDraft.clear()
-      writeExpiringStorage(DID_REGISTER_STORAGE_KEY, true, STORAGE_YEAR_TTL_IN_MS)
+      register.clearState()
+      rememberLogin()
       await navigate({
         to: '/register',
         search: { step: RegisterStep.Success },
@@ -69,6 +71,9 @@ export const useStepView = () => {
       })
     } catch {
       toast.add({ title: t('error.registration-failed'), type: 'error', timeout: 0 })
+    } finally {
+      isFinishingRef.current = false
+      setIsFinishing(false)
     }
   }
 
@@ -78,6 +83,7 @@ export const useStepView = () => {
       avatar: draft.avatar,
       groups,
       hasIncompleteDraftError,
+      isFinishing: isFinishing || registerMutation.isPending,
     },
     queries: { courses: coursesQuery },
     mutations: {

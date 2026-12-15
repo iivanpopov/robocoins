@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 
+import ArrowCounterClockwiseBoldIcon from '~icons/ph/arrow-counter-clockwise-bold'
+
 import type { BalanceTransactionResponse } from '#/api/types'
+
 import { Button } from '#/components/ui'
 import { formatSignedAmount } from '#/routes/-lib/format-signed-amount'
 
@@ -52,7 +55,7 @@ export const TransactionRow = ({
             })}
             onClick={() => onCancel(transaction)}
           >
-            <span aria-hidden="true" className="i-ph:arrow-counter-clockwise-bold" />
+            <ArrowCounterClockwiseBoldIcon />
             {t('action.cancel')}
           </Button>
         )}

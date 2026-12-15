@@ -9,27 +9,27 @@ import type { HTTPValidationError } from './HTTPValidationError'
 
 export type ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostPath = {
   student_id: number;
-};
+}
 
-export type ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus200 = BalanceChangeResponse;
+export type ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus200 = BalanceChangeResponse
 
-export type ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus422 = HTTPValidationError;
+export type ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus422 = HTTPValidationError
 
-export type ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostBody = BalanceChangeRequest;
+export type ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostBody = BalanceChangeRequest
 
 export type ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions = {
   body: ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostBody;
   path: ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponses = {
   '200': ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus200;
   '422': ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponse = ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus200;
+export type ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponse = ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus200

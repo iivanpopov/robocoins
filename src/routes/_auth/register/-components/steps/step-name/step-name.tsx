@@ -1,9 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 
+import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+
 import { Button, Field, InputGroup, Loader } from '#/components/ui'
 import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
 import { RegisterStepHeader } from '../../register-step-header'
+
 import { useStepName } from './hooks/use-step-name'
 
 export const StepName = () => {
@@ -38,7 +41,7 @@ export const StepName = () => {
                 </InputGroup.Root>
                 {!!features.form.errors.first && (
                   <Field.Error id="given-name-error" role={undefined}>
-                    <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+                    <WarningCircleBoldIcon />
                     {t('error.first-name-required')}
                   </Field.Error>
                 )}
@@ -63,7 +66,7 @@ export const StepName = () => {
                 </InputGroup.Root>
                 {!!features.form.errors.last && (
                   <Field.Error id="family-name-error" role={undefined}>
-                    <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+                    <WarningCircleBoldIcon />
                     {t('error.last-name-required')}
                   </Field.Error>
                 )}

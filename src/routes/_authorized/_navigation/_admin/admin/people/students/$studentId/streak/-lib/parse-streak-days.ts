@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { StreakDaysSchema } from '../-schemas/schemas'
+import { StreakDaysSchema } from '../-schemas'
 
 export type StreakActionResult = 'started' | 'ended' | 'updated'
 

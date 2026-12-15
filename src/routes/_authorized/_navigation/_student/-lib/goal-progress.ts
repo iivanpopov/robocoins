@@ -1,8 +1,9 @@
 import * as v from 'valibot'
 
 import type { RewardProgressResponse } from '#/api/types'
-import { readExpiringStorage, writeExpiringStorage } from '#/lib/local-storage'
-import { STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants/constants'
+
+import { readExpiringStorage, removeStorageItem, writeExpiringStorage } from '#/lib/local-storage'
+import { GOAL_PROGRESS_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants'
 
 const GoalProgressSnapshotSchema = v.object({
   goalId: v.number(),
@@ -12,10 +13,6 @@ const GoalProgressSnapshotSchema = v.object({
 })
 
 export type GoalProgressSnapshot = v.InferOutput<typeof GoalProgressSnapshotSchema>
-
-export const getGoalProgressStorageKey = (studentId: number) => {
-  return `robocoins-goal-progress-${studentId}`
-}
 
 export const getGoalProgressSnapshot = (data: RewardProgressResponse | undefined) => {
   if (!data?.current_goal) return null
@@ -31,8 +28,8 @@ export const getGoalProgressSnapshot = (data: RewardProgressResponse | undefined
   return snapshot
 }
 
-export const getSavedGoalProgressSnapshot = (studentId: number) => {
-  return readExpiringStorage(getGoalProgressStorageKey(studentId), GoalProgressSnapshotSchema)
+export const getSavedGoalProgressSnapshot = () => {
+  return readExpiringStorage(GOAL_PROGRESS_STORAGE_KEY, GoalProgressSnapshotSchema)
 }
 
 export const getGoalProgressOrigin = (
@@ -45,16 +42,11 @@ export const getGoalProgressOrigin = (
   return previous.progress
 }
 
-export const saveGoalProgressSnapshot = (
-  studentId: number,
-  snapshot: GoalProgressSnapshot | null,
-) => {
-  const key = getGoalProgressStorageKey(studentId)
-
+export const saveGoalProgressSnapshot = (snapshot: GoalProgressSnapshot | null) => {
   if (!snapshot) {
-    localStorage.removeItem(key)
+    removeStorageItem(GOAL_PROGRESS_STORAGE_KEY)
     return
   }
 
-  writeExpiringStorage(key, snapshot, STORAGE_YEAR_TTL_IN_MS)
+  writeExpiringStorage(GOAL_PROGRESS_STORAGE_KEY, snapshot, STORAGE_YEAR_TTL_IN_MS)
 }

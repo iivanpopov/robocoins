@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetOptions, GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetResponses } from '../types/GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `GET /student/leaderboard/balance/{student_id}`
  * @summary Get Balance Leaderboard Rank
- * {@link /student/leaderboard/balance/:student_id}
  */
 export function getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet<ThrowOnError extends boolean = true>(options: Options<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'GET', url: '/student/leaderboard/balance/{student_id}', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetResponses, ThrowOnError>({ method: 'GET', url: '/student/leaderboard/balance/{student_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

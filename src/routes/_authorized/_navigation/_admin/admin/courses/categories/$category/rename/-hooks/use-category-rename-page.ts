@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 import { useForm } from '#/hooks/use-form'
 
-import { RenameCategoryStateSchema } from '../../../../-schemas/schemas'
+import { RenameCategoryStateSchema } from '../../../../-schemas'
 
 export const useCategoryRenamePage = () => {
   const params = useParams({

@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate, useParams } from '@tanstack/react-router'
-import { useEffect, useRef } from 'react'
+import { useEffect, useEffectEvent, useRef } from 'react'
 
 import { useEditStudentAvatarStudentStudentIdAvatarPatch } from '#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch'
 import { useEditStudentNicknameStudentStudentIdNicknamePatch } from '#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch'
@@ -9,13 +9,10 @@ import {
   useGetStudentByIdStudentStudentIdGet,
 } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useForm } from '#/hooks/use-form'
-import { AVATARS, type Avatar } from '#/routes/-constants/constants'
+import { AVATARS, type Avatar } from '#/routes/-constants'
 
 import { invalidateStudentProfileCaches } from '../../-lib/invalidate-student-profile-caches'
-import {
-  EditStudentAvatarStateSchema,
-  EditStudentNicknameStateSchema,
-} from '../../-schemas/schemas'
+import { EditStudentAvatarStateSchema, EditStudentNicknameStateSchema } from '../../-schemas'
 
 export const useStudentEditPage = () => {
   const navigate = useNavigate()
@@ -24,7 +21,7 @@ export const useStudentEditPage = () => {
   })
 
   const studentId = params.studentId
-  const syncedStudentIdReference = useRef<number | null>(null)
+  const syncedStudentIdRef = useRef<number | null>(null)
 
   const queryClient = useQueryClient()
 
@@ -67,17 +64,21 @@ export const useStudentEditPage = () => {
     },
   })
 
+  const handleSyncStudent = useEffectEvent((nickname: string, avatar: Avatar) => {
+    nicknameForm.handleChange('nickname', nickname)
+    avatarForm.handleChange('avatar', avatar)
+  })
+
   useEffect(() => {
     const student = studentQuery.data
     if (!student) return
-    if (syncedStudentIdReference.current === student.id) return
-    syncedStudentIdReference.current = student.id
-    nicknameForm.handleChange('nickname', student.name)
-    avatarForm.handleChange(
-      'avatar',
+    if (syncedStudentIdRef.current === student.id) return
+    syncedStudentIdRef.current = student.id
+    handleSyncStudent(
+      student.name,
       AVATARS.find((candidate) => candidate === student.avatar) ?? AVATARS[0],
     )
-  }, [studentQuery.data, nicknameForm.handleChange, avatarForm.handleChange])
+  }, [studentQuery.data])
 
   const submitNickname = nicknameForm.handleSubmit(async (values) => {
     if (nicknameMutation.isPending) return

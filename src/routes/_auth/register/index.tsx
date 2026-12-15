@@ -1,5 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
 import type { ComponentType } from 'react'
+
+import { createFileRoute } from '@tanstack/react-router'
 
 import { RegisterProgress } from './-components/register-progress'
 import StepAvatar from './-components/steps/step-avatar'
@@ -8,7 +9,7 @@ import StepCourse from './-components/steps/step-course'
 import { StepName } from './-components/steps/step-name'
 import StepSuccess from './-components/steps/step-success'
 import StepView from './-components/steps/step-view'
-import { RegisterStep } from './-constants/enum'
+import { RegisterStep } from './-constants'
 
 import styles from './index.module.css'
 

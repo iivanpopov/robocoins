@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
-import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants/constants'
+import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
 
 import { countCoursesByCategory } from '../-lib/count-courses-by-category'
 import { filterCourses } from '../-lib/filter-courses'

@@ -5,9 +5,10 @@ import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useDisclosure } from '#/hooks/use-disclosure'
 
+import type { MembershipStudentCandidate } from '../../../../../-lib/membership'
+
 import { useMembershipOperations } from '../../../../../-hooks/use-membership-operations'
 import { combineCourseGroups } from '../../../../../-lib/combine-course-groups'
-import type { MembershipStudentCandidate } from '../../../../../-lib/membership'
 
 export const useStudentGroupsPage = () => {
   const navigate = useNavigate()

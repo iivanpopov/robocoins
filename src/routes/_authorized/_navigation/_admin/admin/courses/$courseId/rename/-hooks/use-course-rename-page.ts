@@ -1,10 +1,10 @@
 import { useParams } from '@tanstack/react-router'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { useForm } from '#/hooks/use-form'
 
 import { useCourseRecord } from '../../-hooks/use-course-record'
-import { RenameCourseStateSchema } from '../../../-schemas/schemas'
+import { RenameCourseStateSchema } from '../../../-schemas'
 
 export const useCourseRenamePage = () => {
   const params = useParams({
@@ -14,7 +14,7 @@ export const useCourseRenamePage = () => {
   const courseId = params.courseId
 
   const [renamedName, setRenamedName] = useState<string | null>(null)
-  const syncedCourseIdReference = useRef<number | null>(null)
+  const syncedCourseIdRef = useRef<number | null>(null)
 
   const courseData = useCourseRecord(courseId)
 
@@ -24,13 +24,17 @@ export const useCourseRenamePage = () => {
     shouldValidateOnChange: true,
   })
 
+  const handleSyncName = useEffectEvent((name: string) => {
+    form.handleChange('name', name)
+  })
+
   useEffect(() => {
     const course = courseData.course
     if (!course) return
-    if (syncedCourseIdReference.current === course.id) return
-    syncedCourseIdReference.current = course.id
-    form.handleChange('name', course.name)
-  }, [courseData.course, form.handleChange])
+    if (syncedCourseIdRef.current === course.id) return
+    syncedCourseIdRef.current = course.id
+    handleSyncName(course.name)
+  }, [courseData.course])
 
   const handleSubmit = form.handleSubmit((values) => {
     if (!courseData.course || renamedName) return

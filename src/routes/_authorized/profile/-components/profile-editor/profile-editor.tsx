@@ -1,16 +1,15 @@
 import { useTranslate } from '@kanjou/react'
 
+import CheckBoldIcon from '~icons/ph/check-bold'
+import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+
+import type { AvailableAvatarRing, Avatar, AvatarRing } from '#/routes/-constants'
+
 import { Button, Field, IconButton, Input, Loader, Popover } from '#/components/ui'
-import { cn } from '#/lib/cn'
 import { AvatarPicker } from '#/routes/-components/avatar-picker'
 import { EffectPicker } from '#/routes/-components/effect-picker'
 import { InlineError } from '#/routes/-components/inline-error'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import {
-  type AvailableAvatarRing,
-  type Avatar,
-  type AvatarRing,
-} from '#/routes/-constants/constants'
 
 import {
   type ProfileEditorTab,
@@ -87,9 +86,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
                   title={t('action.save-nickname')}
                 >
                   {props.isNicknameSaving && <Loader />}
-                  {!props.isNicknameSaving && (
-                    <span aria-hidden="true" className="i-ph:check-bold" />
-                  )}
+                  {!props.isNicknameSaving && <CheckBoldIcon />}
                 </IconButton>
               )}
               {!canSaveNickname && !props.isNicknameSaving && (
@@ -108,7 +105,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
                       />
                     }
                   >
-                    <span aria-hidden="true" className="i-ph:check-bold" />
+                    <CheckBoldIcon />
                   </Popover.Trigger>
                   <Popover.Content side="top" align="end" className={styles.hintPopover}>
                     <Popover.Description className={styles.hintDescription}>
@@ -138,9 +135,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
             aria-pressed={props.activeTab === 'avatar'}
             onClick={() => props.onTabChange('avatar')}
           >
-            {hasAvatarError && (
-              <span aria-hidden="true" className={cn('i-ph:warning-circle-bold', styles.tabIcon)} />
-            )}
+            {hasAvatarError && <WarningCircleBoldIcon className={styles.tabIcon} />}
             {t('profile.edit.tab.avatar')}
           </Button>
           <Button
@@ -150,9 +145,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
             aria-pressed={props.activeTab === 'ring'}
             onClick={() => props.onTabChange('ring')}
           >
-            {hasRingError && (
-              <span aria-hidden="true" className={cn('i-ph:warning-circle-bold', styles.tabIcon)} />
-            )}
+            {hasRingError && <WarningCircleBoldIcon className={styles.tabIcon} />}
             {t('profile.edit.tab.ring')}
           </Button>
         </div>

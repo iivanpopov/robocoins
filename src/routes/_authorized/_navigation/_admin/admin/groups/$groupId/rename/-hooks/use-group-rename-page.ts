@@ -1,11 +1,11 @@
 import { useParams } from '@tanstack/react-router'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { useForm } from '#/hooks/use-form'
 import { isNotFoundError } from '#/routes/-lib/request-error'
 
 import { useGroupRecord } from '../../-hooks/use-group-record'
-import { RenameGroupStateSchema } from '../../../-schemas/schemas'
+import { RenameGroupStateSchema } from '../../../-schemas'
 
 export const useGroupRenamePage = () => {
   const params = useParams({
@@ -15,7 +15,7 @@ export const useGroupRenamePage = () => {
   const groupId = params.groupId
 
   const [renamedName, setRenamedName] = useState<string | null>(null)
-  const syncedGroupIdReference = useRef<number | null>(null)
+  const syncedGroupIdRef = useRef<number | null>(null)
 
   const groupData = useGroupRecord(groupId)
 
@@ -25,13 +25,17 @@ export const useGroupRenamePage = () => {
     shouldValidateOnChange: true,
   })
 
+  const handleSyncName = useEffectEvent((name: string) => {
+    form.handleChange('name', name)
+  })
+
   useEffect(() => {
     const group = groupData.group
     if (!group) return
-    if (syncedGroupIdReference.current === group.id) return
-    syncedGroupIdReference.current = group.id
-    form.handleChange('name', group.name)
-  }, [groupData.group, form.handleChange])
+    if (syncedGroupIdRef.current === group.id) return
+    syncedGroupIdRef.current = group.id
+    handleSyncName(group.name)
+  }, [groupData.group])
 
   const handleSubmit = form.handleSubmit((values) => {
     if (!groupData.group || renamedName) return

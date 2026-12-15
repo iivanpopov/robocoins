@@ -13,7 +13,7 @@ export const getShopRewardShopRewardIdGetQueryKey = ({ path }: Omit<GetShopRewar
 
 type GetShopRewardShopRewardIdGetQueryKey = ReturnType<typeof getShopRewardShopRewardIdGetQueryKey>
 
-export function getShopRewardShopRewardIdGetQueryOptions({ path }: GetShopRewardShopRewardIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getShopRewardShopRewardIdGetQueryOptions({ path }: GetShopRewardShopRewardIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getShopRewardShopRewardIdGetQueryKey({ path })
   return queryOptions<GetShopRewardShopRewardIdGetStatus200, ResponseErrorConfig<GetShopRewardShopRewardIdGetStatus422>, GetShopRewardShopRewardIdGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getShopRewardShopRewardIdGetQueryOptions({ path }: GetShopReward
 }
 
 /**
+ * `GET /shop/{reward_id}`
  * @summary Get Shop Reward
- * {@link /shop/:reward_id}
  */
 export function useGetShopRewardShopRewardIdGet<TData = GetShopRewardShopRewardIdGetStatus200, TQueryData = GetShopRewardShopRewardIdGetStatus200, TQueryKey extends QueryKey = GetShopRewardShopRewardIdGetQueryKey>({ path }: { path: GetShopRewardShopRewardIdGetOptions['path'] | (() => GetShopRewardShopRewardIdGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetShopRewardShopRewardIdGetStatus200, ResponseErrorConfig<GetShopRewardShopRewardIdGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

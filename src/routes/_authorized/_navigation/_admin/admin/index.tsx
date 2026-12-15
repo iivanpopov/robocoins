@@ -1,6 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import FunnelBoldIcon from '~icons/ph/funnel-bold'
+import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+import PlusBoldIcon from '~icons/ph/plus-bold'
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+
 import { CourseCategory } from '#/api/types'
 import { Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
@@ -8,7 +13,7 @@ import { RequestError } from '#/routes/-components/request-error'
 import { isForbiddenError } from '#/routes/-lib/request-error'
 
 import { AdminGroupRow } from './-components/admin-group-row'
-import { GROUP_FILTER_ALL } from './-constants/constants'
+import { GROUP_FILTER_ALL } from './-constants'
 import { useAdminGroupsPage } from './-hooks/use-admin-groups-page'
 
 import styles from './index.module.css'
@@ -28,7 +33,7 @@ const AdminGroupsPage = () => {
         </Page.Heading>
         <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/groups/create" />}>
-            <span aria-hidden="true" className="i-ph:plus-bold" />
+            <PlusBoldIcon />
             {t('admin.learning.create')}
           </Button>
         </Page.Actions>
@@ -38,7 +43,7 @@ const AdminGroupsPage = () => {
         <div className={styles.searchRow}>
           <InputGroup.Root>
             <InputGroup.Addon aria-hidden="true">
-              <span className="i-ph:magnifying-glass-bold" />
+              <MagnifyingGlassBoldIcon />
             </InputGroup.Addon>
             <InputGroup.Input
               type="search"
@@ -56,7 +61,7 @@ const AdminGroupsPage = () => {
             aria-pressed={state.isFiltersOpen}
             onClick={functions.handleFiltersToggle}
           >
-            <span aria-hidden="true" className="i-ph:funnel-bold" />
+            <FunnelBoldIcon />
           </IconButton>
         </div>
         {state.isFiltersOpen && (
@@ -159,7 +164,7 @@ const AdminGroupsPage = () => {
       )}
       {!state.isPending && !state.isError && !state.totalCount && (
         <div className={styles.empty}>
-          <span aria-hidden="true" className="i-ph:users-three-bold" />
+          <UsersThreeBoldIcon />
           <p>{t('groups.empty')}</p>
           <Button nativeButton={false} render={<Link to="/admin/groups/create" />}>
             {t('admin.groups.create-first')}
@@ -168,7 +173,7 @@ const AdminGroupsPage = () => {
       )}
       {!state.isPending && !state.isError && !!state.totalCount && !state.foundCount && (
         <div className={styles.empty}>
-          <span aria-hidden="true" className="i-ph:magnifying-glass-bold" />
+          <MagnifyingGlassBoldIcon />
           <p>{t('groups.empty-filtered')}</p>
           <Button type="button" variant="ghost" onClick={functions.handleClearFilters}>
             {t('filters.clear')}

@@ -1,6 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
+
 import { Button, Loader, SectionHeader, Typography } from '#/components/ui'
 import { InlineError } from '#/routes/-components/inline-error'
 
@@ -28,7 +30,7 @@ export const LeaderboardPreview = () => {
             render={<Link to="/leaderboard" />}
           >
             {t('leaderboard.all')}
-            <span aria-hidden="true" className="i-ph:caret-right-bold" />
+            <CaretRightBoldIcon />
           </Button>
         </SectionHeader.Action>
       </SectionHeader.Root>

@@ -14,4 +14,4 @@ export type AdminProfileResponse = {
    * @type string | undefined
    */
   role?: UserRoleKey;
-};
+}

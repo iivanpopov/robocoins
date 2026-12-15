@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostOptions, AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostResponses } from '../types/AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPost'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `POST /daily/{student_id}/dev-tasks/{task_id}/answer`
  * @summary Answer Daily Task Test Task
- * {@link /daily/:student_id/dev-tasks/:task_id/answer}
  */
 export function answerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPost<ThrowOnError extends boolean = true>(options: Options<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostOptions, ThrowOnError>): Unwrappable<RequestResult<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'POST', url: '/daily/{student_id}/dev-tasks/{task_id}/answer', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostResponses, ThrowOnError>({ method: 'POST', url: '/daily/{student_id}/dev-tasks/{task_id}/answer', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

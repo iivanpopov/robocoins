@@ -1,11 +1,11 @@
 import { useTranslate } from '@kanjou/react'
-import { useEffect } from 'react'
+import { useEffect, useEffectEvent } from 'react'
 
 import { Loader } from '#/components/ui/loader'
 import { useDisclosure } from '#/hooks/use-disclosure'
 
-import { BlockGame } from '../block-game'
-import { PENDING_GAME_DELAY_MS } from './constants/constants'
+import { BlockGame } from './components/block-game'
+import { PENDING_GAME_DELAY_MS } from './constants'
 
 import styles from './pending-component.module.css'
 
@@ -14,8 +14,10 @@ export const PendingComponent = () => {
 
   const game = useDisclosure()
 
+  const handleOpenGame = useEffectEvent(game.open)
+
   useEffect(() => {
-    const timer = window.setTimeout(game.open, PENDING_GAME_DELAY_MS)
+    const timer = window.setTimeout(handleOpenGame, PENDING_GAME_DELAY_MS)
 
     return () => window.clearTimeout(timer)
   }, [])

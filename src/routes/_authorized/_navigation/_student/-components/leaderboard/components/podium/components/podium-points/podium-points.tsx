@@ -1,6 +1,6 @@
 import { useTranslate } from '@kanjou/react'
 
-import { cn } from '#/lib/cn'
+import CoinBoldIcon from '~icons/ph/coin-bold'
 
 import styles from './podium-points.module.css'
 
@@ -17,7 +17,7 @@ export const PodiumPoints = ({ balance }: PodiumPointsProps) => {
       aria-label={t('leaderboard.points.label', { count: balance })}
     >
       {t('coins.amount', { count: balance })}
-      <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.coin)} />
+      <CoinBoldIcon className={styles.coin} />
     </strong>
   )
 }

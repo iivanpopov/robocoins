@@ -1,5 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 
+import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+
 import { Avatar, Button, Loader } from '#/components/ui'
 import { LearningCard } from '#/routes/-components/learning-card'
 import { getAvatarUrl } from '#/routes/-lib/get-image-url'
@@ -7,14 +9,15 @@ import { getInitial } from '#/routes/-lib/get-initial'
 import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
-import { RegisterStep } from '../../../-constants/enum'
+import { RegisterStep } from '../../../-constants'
 import { RegisterStepHeader } from '../../register-step-header'
+
 import { useStepView } from './hooks/use-step-view'
 
 import styles from './step-view.module.css'
 
 export const StepView = () => {
-  const { state, queries, mutations, functions } = useStepView()
+  const { state, queries, functions } = useStepView()
 
   const t = useTranslate()
 
@@ -79,7 +82,7 @@ export const StepView = () => {
         )}
         {queries.courses.isSuccess && state.hasIncompleteDraftError && (
           <AuthLayout.Error className={styles.status}>
-            <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+            <WarningCircleBoldIcon />
             {t('error.registration-incomplete')}
           </AuthLayout.Error>
         )}
@@ -89,12 +92,12 @@ export const StepView = () => {
           size="lg"
           type="button"
           onClick={functions.handleFinish}
-          disabled={!queries.courses.isSuccess || mutations.register.isPending}
-          aria-busy={mutations.register.isPending}
+          disabled={!queries.courses.isSuccess || state.isFinishing}
+          aria-busy={state.isFinishing}
           aria-label={t('action.finish.title')}
         >
-          {mutations.register.isPending && <Loader />}
-          {!mutations.register.isPending && t('action.finish.title')}
+          {state.isFinishing && <Loader />}
+          {!state.isFinishing && t('action.finish.title')}
         </Button>
       </AuthLayout.Bottom>
     </AuthLayout.Root>

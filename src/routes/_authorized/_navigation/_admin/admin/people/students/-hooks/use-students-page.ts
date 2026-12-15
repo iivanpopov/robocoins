@@ -4,12 +4,13 @@ import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStuden
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { type CourseCategoryKey } from '#/api/types'
 import { useDisclosure } from '#/hooks/use-disclosure'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
+import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import type { StudentRowData } from '../-components/student-row'
+
 import { combineCourseGroups } from '../-lib/combine-course-groups'
 import { getStudentCourseNames } from '../-lib/get-student-course-names'
-import { GROUP_FILTER_ALL } from '../../../-constants/constants'
+import { GROUP_FILTER_ALL } from '../../../-constants'
 
 export const useStudentsPage = () => {
   const [search, setSearch] = useState('')

@@ -399,7 +399,7 @@
   text-decoration: none;
 }
 
-.back > span {
+.back > [data-icon] {
   flex-shrink: 0;
 }
 
@@ -449,7 +449,7 @@
   color: var(--foreground);
 }
 
-.price > span {
+.price > [data-icon] {
   font-size: 20px;
 }
 

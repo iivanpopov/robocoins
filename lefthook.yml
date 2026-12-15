@@ -24,3 +24,8 @@ prepare-commit-msg:
   commands:
     prepare:
       run: node ./scripts/prepare-commit-msg.ts {1}
+
+commit-msg:
+  commands:
+    lint:
+      run: node ./scripts/lint-commit-msg.ts {1}

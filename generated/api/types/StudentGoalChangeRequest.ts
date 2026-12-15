@@ -5,4 +5,4 @@
 
 export type StudentGoalChangeRequest = {
   new_goal_reward_id: number;
-};
+}

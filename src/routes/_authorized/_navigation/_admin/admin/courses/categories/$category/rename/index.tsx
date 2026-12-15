@@ -1,12 +1,15 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { Button, Field, IconButton, Input } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 
 import { CourseForm } from '../../../-components/course-form'
 import { ResultPanel } from '../../../-components/result-panel'
 import { parseCategoryKeyParams } from '../../../-lib/parse-category-params'
+
 import { useCategoryRenamePage } from './-hooks/use-category-rename-page'
 
 import styles from './index.module.css'
@@ -41,7 +44,7 @@ const CategoryRenamePage = () => {
           render={<Link to="/admin/courses/categories" />}
           title={t('admin.courses.categories.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.courses.categories.rename.title')}</Page.Title>

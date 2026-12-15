@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const answerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostMutationKey = () => [{ url: '/daily/:student_id/dev-tasks/:task_id/answer' }] as const
 
-export function answerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function answerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = answerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostMutationKey()
   return mutationOptions<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostStatus200, ResponseErrorConfig<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostStatus422>, AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function answerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostMut
 }
 
 /**
+ * `POST /daily/{student_id}/dev-tasks/{task_id}/answer`
  * @summary Answer Daily Task Test Task
- * {@link /daily/:student_id/dev-tasks/:task_id/answer}
  */
 export function useAnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPost<TContext>(options: {
   mutation?: UseMutationOptions<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostStatus200, ResponseErrorConfig<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostStatus422>, AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

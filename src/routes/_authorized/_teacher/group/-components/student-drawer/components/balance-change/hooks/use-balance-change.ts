@@ -2,14 +2,15 @@ import { useTranslate } from '@kanjou/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 
+import type { BalanceChangeReasonsKey } from '#/api/types'
+
 import { useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost } from '#/api/hooks/useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost'
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { getGroupByIdGroupIdGroupIdGetQueryKey } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
 import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
+import { getStudentByIdStudentStudentIdGetQueryKey } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import type { BalanceChangeReasonsKey } from '#/api/types'
 import { toast } from '#/components/ui'
-import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants/enum'
+import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants'
 
 const REASON_DEBOUNCE_IN_MILLISECONDS = 800
 
@@ -26,27 +27,27 @@ export const useBalanceChange = (props: UseBalanceChangeProps) => {
 
   const [direction, setDirection] = useState<AwardDirection>(AwardDirection.Reward)
   const [selectedReasons, setSelectedReasons] = useState<BalanceChangeReasonsKey[]>([])
-  const submittingReference = useRef(false)
-  const timeoutReference = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const activeReference = useRef(false)
+  const submittingRef = useRef(false)
+  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const activeRef = useRef(false)
 
   const reasonsQuery = useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet()
   const createAwardMutation = useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost()
 
   const handleDirectionSelect = (selectedDirection: AwardDirection) => {
-    if (!props.isEnabled || createAwardMutation.isPending || submittingReference.current) return
+    if (!props.isEnabled || createAwardMutation.isPending || submittingRef.current) return
 
-    clearTimeout(timeoutReference.current)
+    clearTimeout(timeoutRef.current)
     setSelectedReasons([])
     setDirection(selectedDirection)
   }
 
   useEffect(() => {
-    activeReference.current = props.isEnabled
+    activeRef.current = props.isEnabled
 
     return () => {
-      activeReference.current = false
-      clearTimeout(timeoutReference.current)
+      activeRef.current = false
+      clearTimeout(timeoutRef.current)
     }
   }, [props.isEnabled, props.studentId])
 
@@ -55,19 +56,19 @@ export const useBalanceChange = (props: UseBalanceChangeProps) => {
   }
 
   const handleReasonClick = (reason: BalanceChangeReasonsKey) => {
-    if (!props.isEnabled || createAwardMutation.isPending || submittingReference.current) return
+    if (!props.isEnabled || createAwardMutation.isPending || submittingRef.current) return
 
-    clearTimeout(timeoutReference.current)
+    clearTimeout(timeoutRef.current)
     const nextReasons = selectedReasons.filter((selectedReason) => selectedReason !== reason)
     if (!selectedReasons.includes(reason)) nextReasons.push(reason)
     setSelectedReasons(nextReasons)
 
     if (!nextReasons.length) return
 
-    timeoutReference.current = setTimeout(() => {
-      if (!activeReference.current || submittingReference.current) return
+    timeoutRef.current = setTimeout(() => {
+      if (!activeRef.current || submittingRef.current) return
       const studentId = props.studentId
-      submittingReference.current = true
+      submittingRef.current = true
       setSelectedReasons([])
       void (async () => {
         try {
@@ -77,8 +78,11 @@ export const useBalanceChange = (props: UseBalanceChangeProps) => {
           })
           await Promise.all([
             queryClient.invalidateQueries({
-              queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({
-                path: { group_id: props.groupId },
+              queryKey: [{ url: '/group/id/:group_id' }],
+            }),
+            queryClient.invalidateQueries({
+              queryKey: getStudentByIdStudentStudentIdGetQueryKey({
+                path: { student_id: studentId },
               }),
             }),
             queryClient.invalidateQueries({
@@ -92,11 +96,11 @@ export const useBalanceChange = (props: UseBalanceChangeProps) => {
               }),
             }),
           ])
-          if (activeReference.current) props.onSuccess()
+          if (activeRef.current) props.onSuccess()
         } catch {
           toast.add({ title: t('award.error'), type: 'error' })
         } finally {
-          submittingReference.current = false
+          submittingRef.current = false
           setSelectedReasons([])
         }
       })()

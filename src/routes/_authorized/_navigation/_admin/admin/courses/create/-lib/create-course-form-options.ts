@@ -1,6 +1,6 @@
 import type * as v from 'valibot'
 
-import { CreateCourseStateSchema } from '../../-schemas/schemas'
+import { CreateCourseStateSchema } from '../../-schemas'
 
 export type CreateCourseFormValues = v.InferInput<typeof CreateCourseStateSchema>
 

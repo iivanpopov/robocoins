@@ -1,6 +1,6 @@
 import { expect, it } from 'vite-plus/test'
 
-import { Weekday } from '#/routes/-constants/enum'
+import { Weekday } from '#/routes/-constants'
 
 import { isGroupScheduleActive } from './is-group-schedule-active'
 

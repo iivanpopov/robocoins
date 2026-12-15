@@ -5,6 +5,7 @@ import { useCreateCoinEarningAchievementAchievementsPost } from '#/api/hooks/use
 import { getAchievementsAchievementsGetQueryKey } from '#/api/hooks/useGetAchievementsAchievementsGet'
 
 import type { AchievementDraft } from '../-lib/achievement-draft'
+
 import {
   createEmptyAchievementDraft,
   getAchievementDraftCoins,
@@ -15,7 +16,7 @@ import {
 export const useCreateAchievementPage = () => {
   const [draft, setDraft] = useState(createEmptyAchievementDraft)
   const [isSubmitted, setIsSubmitted] = useState(false)
-  const submissionLock = useRef(false)
+  const submissionLockRef = useRef(false)
 
   const queryClient = useQueryClient()
 
@@ -31,12 +32,12 @@ export const useCreateAchievementPage = () => {
   }
 
   const submitDraft = async () => {
-    if (submissionLock.current || createMutation.isPending) return
+    if (submissionLockRef.current || createMutation.isPending) return
 
     const errors = getAchievementDraftErrors(draft)
     if (Object.keys(errors).length) return
 
-    submissionLock.current = true
+    submissionLockRef.current = true
     try {
       await createMutation.mutateAsync({ body: toCreateAchievementRequest(draft) })
       await Promise.all([
@@ -50,7 +51,7 @@ export const useCreateAchievementPage = () => {
     } catch {
       return
     } finally {
-      submissionLock.current = false
+      submissionLockRef.current = false
     }
   }
 

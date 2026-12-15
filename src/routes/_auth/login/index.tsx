@@ -1,12 +1,20 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute } from '@tanstack/react-router'
 import type { CSSProperties } from 'react'
 
+import { useTranslate } from '@kanjou/react'
+import { createFileRoute } from '@tanstack/react-router'
+
+import GoogleIcon from '~icons/logos/google-icon'
+import CoinBoldIcon from '~icons/ph/coin-bold'
+import EyeBoldIcon from '~icons/ph/eye-bold'
+import EyeSlashBoldIcon from '~icons/ph/eye-slash-bold'
+import LockSimpleBoldIcon from '~icons/ph/lock-simple-bold'
+import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+
 import { Button, Field, InputGroup, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { validateGoogleLoginSearch } from '#/routes/-lib/google-oauth-notice'
+import { validateGoogleLoginSearch } from '#/routes/-features/google-oauth'
 
 import { AuthLayout } from '../-components/auth-layout'
+
 import { useLoginPage } from './-hooks/use-login-page'
 
 import styles from './index.module.css'
@@ -25,13 +33,13 @@ const RouteComponent = () => {
     >
       <AuthLayout.Root className={styles.layout}>
         <AuthLayout.Top>
-          <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.coin)} />
+          <CoinBoldIcon className={styles.coin} />
           <AuthLayout.Title className={styles.title}>{t('action.login.title')}</AuthLayout.Title>
           <Field.Root>
             <Field.Label htmlFor="password">{t('field.password.caption')}</Field.Label>
             <InputGroup.Root size="lg">
               <InputGroup.Addon aria-hidden="true">
-                <span className="i-ph:lock-simple-bold" />
+                <LockSimpleBoldIcon />
               </InputGroup.Addon>
               <InputGroup.Input
                 id="password"
@@ -54,19 +62,18 @@ const RouteComponent = () => {
                   aria-pressed={state.isPasswordVisible}
                   aria-controls="password"
                 >
-                  {!state.isPasswordVisible && (
-                    <span className="i-ph:eye-bold" aria-hidden="true" />
-                  )}
-                  {state.isPasswordVisible && (
-                    <span className="i-ph:eye-slash-bold" aria-hidden="true" />
-                  )}
+                  {!state.isPasswordVisible && <EyeBoldIcon />}
+                  {state.isPasswordVisible && <EyeSlashBoldIcon />}
                 </InputGroup.Button>
               </InputGroup.Addon>
             </InputGroup.Root>
             {state.hasPasswordError && (
               <Field.Error id="password-error">
-                <span aria-hidden="true" className="i-ph:warning-circle-bold" />
-                {mutations.login.isError && t('error.incorrect-password')}
+                <WarningCircleBoldIcon />
+                {state.isIncorrectPassword && t('error.incorrect-password')}
+                {mutations.login.isError &&
+                  !state.isIncorrectPassword &&
+                  t('error.profile-entry-failed')}
                 {!mutations.login.isError && t('error.password-length')}
               </Field.Error>
             )}
@@ -94,7 +101,7 @@ const RouteComponent = () => {
             onClick={functions.handleGoogleLogin}
             aria-busy={mutations.google.isPending}
           >
-            <span aria-hidden="true" className={cn('i-logos:google-icon', styles.googleIcon)} />
+            <GoogleIcon className={styles.googleIcon} />
             {t('auth.google.button')}
           </Button>
           {state.googleNotice === 'not_linked' && (

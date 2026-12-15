@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
+import MedalBoldIcon from '~icons/ph/medal-bold'
+import PlusBoldIcon from '~icons/ph/plus-bold'
+
 import { Button, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -27,7 +30,7 @@ const AdminAchievementsPage = () => {
         </Page.Heading>
         <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/achievements/create" />}>
-            <span className="i-ph:plus-bold" aria-hidden="true" />
+            <PlusBoldIcon />
             {t('admin.achievements.add')}
           </Button>
         </Page.Actions>
@@ -47,7 +50,7 @@ const AdminAchievementsPage = () => {
 
       {!state.isPending && !state.isError && !state.achievements.length && (
         <div className={styles.empty}>
-          <span className="i-ph:medal-bold" aria-hidden="true" />
+          <MedalBoldIcon />
           <p>{t('admin.achievements.empty')}</p>
           <Button nativeButton={false} render={<Link to="/admin/achievements/create" />}>
             {t('admin.achievements.add')}

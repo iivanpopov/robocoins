@@ -13,7 +13,7 @@ export const getTeacherGroupsTeacherGroupsGetQueryKey = () => [{ url: '/teacher/
 
 type GetTeacherGroupsTeacherGroupsGetQueryKey = ReturnType<typeof getTeacherGroupsTeacherGroupsGetQueryKey>
 
-export function getTeacherGroupsTeacherGroupsGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getTeacherGroupsTeacherGroupsGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getTeacherGroupsTeacherGroupsGetQueryKey()
   return queryOptions<GetTeacherGroupsTeacherGroupsGetStatus200, ResponseErrorConfig<Error>, GetTeacherGroupsTeacherGroupsGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getTeacherGroupsTeacherGroupsGetQueryOptions(config: Partial<Omi
 }
 
 /**
+ * `GET /teacher/groups`
  * @summary Get Teacher Groups
- * {@link /teacher/groups}
  */
 export function useGetTeacherGroupsTeacherGroupsGet<TData = GetTeacherGroupsTeacherGroupsGetStatus200, TQueryData = GetTeacherGroupsTeacherGroupsGetStatus200, TQueryKey extends QueryKey = GetTeacherGroupsTeacherGroupsGetQueryKey>(options: {
   query?: Partial<QueryObserverOptions<GetTeacherGroupsTeacherGroupsGetStatus200, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

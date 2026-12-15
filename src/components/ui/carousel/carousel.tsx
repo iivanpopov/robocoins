@@ -112,7 +112,12 @@ const CarouselContent = ({ className, ...props }: CarouselContentProps) => {
   const carousel = useCarousel()
 
   return (
-    <div ref={carousel.carouselRef} className={styles.viewport}>
+    <div
+      ref={(node) => {
+        carousel.carouselRef(node)
+      }}
+      className={styles.viewport}
+    >
       <div {...props} className={cn(styles.container, className)} />
     </div>
   )

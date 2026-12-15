@@ -1,5 +1,6 @@
-import { useTranslate } from '@kanjou/react'
 import type { ComponentProps } from 'react'
+
+import { useTranslate } from '@kanjou/react'
 
 import { Button } from '#/components/ui'
 import { cn } from '#/lib/cn'

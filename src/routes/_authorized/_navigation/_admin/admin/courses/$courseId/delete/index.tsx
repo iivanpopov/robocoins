@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import BooksBoldIcon from '~icons/ph/books-bold'
+
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -9,6 +12,7 @@ import { CourseEmptyState } from '../../-components/course-empty-state'
 import { CourseForm } from '../../-components/course-form'
 import { ResultPanel } from '../../-components/result-panel'
 import { parseCourseIdParams } from '../../-lib/parse-course-params'
+
 import { useCourseDeletePage } from './-hooks/use-course-delete-page'
 
 import styles from './index.module.css'
@@ -41,7 +45,7 @@ const CourseDeletePage = () => {
           render={<Link to="/admin/courses/$courseId" params={{ courseId: state.courseId }} />}
           title={t('admin.courses.back-to-course')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.courses.delete.title')}</Page.Title>
@@ -62,7 +66,7 @@ const CourseDeletePage = () => {
       )}
       {state.isNotFound && (
         <CourseEmptyState
-          icon="i-ph:books-bold"
+          icon={BooksBoldIcon}
           title={t('admin.courses.not-found.title')}
           description={t('admin.courses.not-found.description')}
         >

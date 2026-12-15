@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-import { mockResponse, trackRequests, waitResponse } from '../playwright/utils'
+import { localStorage, mockResponse, trackRequests, waitResponse } from '../playwright/utils'
 
 const PASSWORD_LABEL = 'Твій пароль'
 const TOGGLE_PASSWORD_LABEL = 'Показати пароль'
@@ -206,7 +206,7 @@ test('Should redirect to role home path after successful login for all roles', a
       })
 
       await page.goto('/login')
-
+      await localStorage.setItem(page, 'registerDraft', { name: 'Unfinished' })
       await page.getByLabel(PASSWORD_LABEL).fill('valid-code')
 
       await Promise.all([
@@ -215,8 +215,86 @@ test('Should redirect to role home path after successful login for all roles', a
       ])
 
       await expect(page).toHaveURL(expectedPath)
+      expect(await localStorage.getItem(page, 'registerDraft')).toBeUndefined()
+      expect(await localStorage.getItem(page, 'did_register')).toContain('"value":true')
     })
   }
+})
+
+test('Should remember a successful Google login and discard the registration draft', async ({
+  page,
+}) => {
+  await mockUnauthenticatedSession(page)
+  await page.goto('/login')
+  await expect(page.getByLabel(PASSWORD_LABEL)).toBeVisible()
+  await localStorage.setItem(page, 'registerDraft', { name: 'Unfinished' })
+  await mockResponse(page, {
+    path: '/api/auth/google/callback?code=test&state=login',
+    body: { status: 'login' },
+  })
+  await mockResponse(page, { path: '/api/course', body: [] })
+  await mockResponse(page, { path: '/api/teacher/groups', body: [] })
+  await mockResponse(page, { path: '/api/auth/me', body: createSessionProfile('teacher') })
+  await page.goto('/auth/google/callback?code=test&state=login')
+
+  await expect(page).toHaveURL('/group')
+  expect(await localStorage.getItem(page, 'registerDraft')).toBeUndefined()
+  expect(await localStorage.getItem(page, 'did_register')).toContain('"value":true')
+})
+
+test('Should clear student progress and replace settings in history on logout', async ({
+  page,
+}) => {
+  await mockUnauthenticatedSession(page)
+  await page.goto('/login')
+  await expect(page.getByLabel(PASSWORD_LABEL)).toBeVisible()
+  const registration = { value: true, expiresAt: Date.now() + 60_000 }
+  await localStorage.setItem(page, 'did_register', registration)
+  await localStorage.setItem(page, 'lastLogOn', 1)
+  await localStorage.setItem(page, 'robocoins-goal-progress', { balance: 10 })
+  await mockResponse(
+    page,
+    { path: '/api/auth/me', body: createSessionProfile('teacher') },
+    { times: 1 },
+  )
+  await mockResponse(page, { path: '/api/auth/google/status', body: { linked: false } })
+  await mockResponse(page, { path: '/api/auth/logout', body: { status: 'success' } })
+  await page.goto('/settings')
+  const historyLength = await page.evaluate(() => window.history.length)
+  await page.getByRole('button', { name: 'Вийти', exact: true }).click()
+  await Promise.all([
+    waitResponse(page, { path: '/api/auth/logout', method: 'POST', status: 200 }),
+    page.getByRole('alertdialog').getByRole('button', { name: 'Вийти' }).click(),
+  ])
+
+  await expect(page).toHaveURL('/login')
+  await expect(page.getByLabel(PASSWORD_LABEL)).toBeVisible()
+  expect(await page.evaluate(() => window.history.length)).toBe(historyLength)
+  expect(await localStorage.getItem(page, 'lastLogOn')).toBeUndefined()
+  expect(await localStorage.getItem(page, 'robocoins-goal-progress')).toBeUndefined()
+  expect(await localStorage.getItem(page, 'did_register')).toBe(JSON.stringify(registration))
+})
+
+test('Should reject the next protected navigation immediately after a 401', async ({ page }) => {
+  await mockUnauthenticatedSession(page)
+  await page.goto('/login')
+  await expect(page.getByLabel(PASSWORD_LABEL)).toBeVisible()
+  await localStorage.setItem(page, 'did_register', { value: true, expiresAt: Date.now() + 60_000 })
+  await mockResponse(
+    page,
+    { path: '/api/auth/me', body: createSessionProfile('teacher') },
+    { times: 1 },
+  )
+  await mockResponse(page, {
+    path: '/api/auth/google/status',
+    status: 401,
+    body: { detail: 'Expired' },
+  })
+  await page.goto('/settings')
+  await expect(page.getByText('Не вдалося перевірити підключення Google.')).toBeVisible()
+  await page.getByRole('button', { name: 'Групи' }).click()
+  await expect(page).toHaveURL('/login')
+  await expect(page.getByLabel(PASSWORD_LABEL)).toBeVisible()
 })
 
 test('Should display Google OAuth notices from query params and show error on Google login failure', async ({

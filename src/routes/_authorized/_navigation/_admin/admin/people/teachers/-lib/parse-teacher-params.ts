@@ -1,7 +1,7 @@
 import { notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
-import { TeacherIdParamsSchema } from '../-schemas/teacher-params'
+import { TeacherIdParamsSchema } from '../-schemas'
 
 export const parseTeacherIdParams = (params: Record<string, string>) => {
   const result = v.safeParse(TeacherIdParamsSchema, params)

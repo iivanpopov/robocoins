@@ -8,7 +8,7 @@ import { useRegisterTeacherTeacherRegisterPost } from '#/api/hooks/useRegisterTe
 import { toast } from '#/components/ui'
 import { useForm } from '#/hooks/use-form'
 
-import { TeacherRegistrationSchema } from '../-schemas/teacher-registration'
+import { TeacherRegistrationSchema } from '../-schemas'
 
 export const useTeacherRegistrationPage = () => {
   const navigate = useNavigate()

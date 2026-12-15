@@ -13,7 +13,7 @@ export const showStudentCredentialsStudentStudentIdCredentialsGetQueryKey = ({ p
 
 type ShowStudentCredentialsStudentStudentIdCredentialsGetQueryKey = ReturnType<typeof showStudentCredentialsStudentStudentIdCredentialsGetQueryKey>
 
-export function showStudentCredentialsStudentStudentIdCredentialsGetQueryOptions({ path }: ShowStudentCredentialsStudentStudentIdCredentialsGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function showStudentCredentialsStudentStudentIdCredentialsGetQueryOptions({ path }: ShowStudentCredentialsStudentStudentIdCredentialsGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = showStudentCredentialsStudentStudentIdCredentialsGetQueryKey({ path })
   return queryOptions<ShowStudentCredentialsStudentStudentIdCredentialsGetStatus200, ResponseErrorConfig<ShowStudentCredentialsStudentStudentIdCredentialsGetStatus422>, ShowStudentCredentialsStudentStudentIdCredentialsGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,13 +24,13 @@ export function showStudentCredentialsStudentStudentIdCredentialsGetQueryOptions
 }
 
 /**
+ * `GET /student/{student_id}/credentials`
  * @description Show student credentials for teacher (only if student in their group)
  * @summary Show Student Credentials
- * {@link /student/:student_id/credentials}
  */
 export function useShowStudentCredentialsStudentStudentIdCredentialsGet<TData = ShowStudentCredentialsStudentStudentIdCredentialsGetStatus200, TQueryData = ShowStudentCredentialsStudentStudentIdCredentialsGetStatus200, TQueryKey extends QueryKey = ShowStudentCredentialsStudentStudentIdCredentialsGetQueryKey>({ path }: { path: ShowStudentCredentialsStudentStudentIdCredentialsGetOptions['path'] | (() => ShowStudentCredentialsStudentStudentIdCredentialsGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<ShowStudentCredentialsStudentStudentIdCredentialsGetStatus200, ResponseErrorConfig<ShowStudentCredentialsStudentStudentIdCredentialsGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

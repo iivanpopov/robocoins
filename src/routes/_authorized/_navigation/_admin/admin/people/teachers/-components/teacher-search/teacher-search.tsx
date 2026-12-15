@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 import { type ChangeEvent } from 'react'
 
+import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+import XBoldIcon from '~icons/ph/x-bold'
+
 import { InputGroup } from '#/components/ui'
 
 import styles from './teacher-search.module.css'
@@ -24,7 +27,7 @@ export const TeacherSearch = ({ onSearchChange, searchQuery }: TeacherSearchProp
   return (
     <InputGroup.Root className={styles.root}>
       <InputGroup.Addon align="inline-start">
-        <span className="i-ph:magnifying-glass-bold" aria-hidden="true" />
+        <MagnifyingGlassBoldIcon />
       </InputGroup.Addon>
       <InputGroup.Input
         type="search"
@@ -36,7 +39,7 @@ export const TeacherSearch = ({ onSearchChange, searchQuery }: TeacherSearchProp
       {!!searchQuery && (
         <InputGroup.Addon align="inline-end">
           <InputGroup.Button onClick={handleClearSearch} title={t('action.clear-search.title')}>
-            <span className="i-ph:x-bold" aria-hidden="true" />
+            <XBoldIcon />
           </InputGroup.Button>
         </InputGroup.Addon>
       )}

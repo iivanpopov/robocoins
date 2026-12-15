@@ -1,5 +1,5 @@
 import { TranslateProvider } from '@kanjou/react'
-import { init as initSentry } from '@sentry/react'
+import { ErrorBoundary as SentryErrorBoundary, init as initSentry } from '@sentry/react'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { DraftFunctions } from 'messageformat/functions'
@@ -8,16 +8,18 @@ import { createRoot } from 'react-dom/client'
 import messages from 'virtual:kanjou/uk/common'
 
 import { Toaster } from '#/components/ui/toast'
+import { initPreloadRecovery } from '#/lib/preload-recovery'
 import { AppLink } from '#/routes/-components/app-link'
 import { ErrorComponent } from '#/routes/-components/error-component'
 import { NotFoundComponent } from '#/routes/-components/not-found-component'
 import { PendingComponent } from '#/routes/-components/pending-component'
 import { initApi } from '#/routes/-lib/api'
-import { queryClient, reportRequestError } from '#/routes/-lib/query'
+import { clearSession, queryClient, reportRequestError } from '#/routes/-lib/query'
 
 import { routeTree } from '../generated/routeTree.gen'
 
-initApi()
+initApi(clearSession)
+initPreloadRecovery()
 initSentry({
   dsn: import.meta.env.VITE_SENTRY_DSN,
   enabled: import.meta.env.PROD,
@@ -55,17 +57,26 @@ const TRANSLATION_COMPONENTS = { br: () => <br />, a: AppLink }
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <TranslateProvider
-      locale="uk"
-      messages={messages}
-      functions={TRANSLATION_FUNCTIONS}
-      components={TRANSLATION_COMPONENTS}
+    <SentryErrorBoundary
+      fallback={({ error }) => (
+        <ErrorComponent
+          error={error instanceof Error ? error : new Error(String(error))}
+          reset={() => window.location.reload()}
+        />
+      )}
     >
-      <Toaster>
-        <QueryClientProvider client={queryClient}>
-          <RouterProvider router={router} />
-        </QueryClientProvider>
-      </Toaster>
-    </TranslateProvider>
+      <TranslateProvider
+        locale="uk"
+        messages={messages}
+        functions={TRANSLATION_FUNCTIONS}
+        components={TRANSLATION_COMPONENTS}
+      >
+        <Toaster>
+          <QueryClientProvider client={queryClient}>
+            <RouterProvider router={router} />
+          </QueryClientProvider>
+        </Toaster>
+      </TranslateProvider>
+    </SentryErrorBoundary>
   </StrictMode>,
 )

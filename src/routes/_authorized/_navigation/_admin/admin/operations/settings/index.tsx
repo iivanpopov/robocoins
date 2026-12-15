@@ -1,6 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
@@ -12,7 +14,8 @@ import {
   AMOUNT_INPUT_MAX_LENGTH,
   EXPLANATION_MAX_LENGTH,
   TARIFF_INPUT_MAX_LENGTH,
-} from '../-constants/constants'
+} from '../-constants'
+
 import { LocalDraftNotice } from './-components/local-draft-notice'
 import { useLocalSettingsPage } from './-hooks/use-local-settings-page'
 
@@ -31,7 +34,7 @@ const LocalSettingsPage = () => {
           render={<Link to="/admin/operations" />}
           title={t('admin.operations.back-to-list')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading className={styles.heading}>
           <Page.Title>{t('admin.operations.settings.title')}</Page.Title>
@@ -169,7 +172,9 @@ const LocalSettingsPage = () => {
               </div>
               <div className={styles.draftRow}>
                 <dt>{t('admin.operations.settings.correction.amount')}</dt>
-                <dd>{t('coins.unit', { count: state.correctionDraft.amount })}</dd>
+                <dd>
+                  {`${t('coins.amount', { count: state.correctionDraft.amount })} ${t('coins.unit', { count: state.correctionDraft.amount })}`}
+                </dd>
               </div>
               <div className={styles.draftRow}>
                 <dt>{t('admin.operations.settings.correction.explanation')}</dt>

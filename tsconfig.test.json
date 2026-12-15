@@ -14,12 +14,17 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
-    "types": ["vite/client", "node", "@testing-library/jest-dom/vitest"],
+    "types": [
+      "vite/client",
+      "node",
+      "@testing-library/jest-dom/vitest",
+      "unplugin-icons/types/react"
+    ],
     "paths": {
       "#/*": ["./src/*"],
       "#/api/*": ["./generated/api/*"],
       "#/test/*": ["./test/*"]
     }
   },
-  "include": ["test", "playwright", "generated/locales.kanjou.d.ts"]
+  "include": ["test", "generated/locales.kanjou.d.ts"]
 }

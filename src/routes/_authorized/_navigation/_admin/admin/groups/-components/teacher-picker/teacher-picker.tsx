@@ -1,14 +1,17 @@
 import { useTranslate } from '@kanjou/react'
 import { useId, useState } from 'react'
 
+import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+
 import { Checkbox, Field, InputGroup, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components/inline-error'
 import { UserCard } from '#/routes/-components/user-card'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
+import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import type { TeacherOption } from '../../-lib/teacher-option'
-import { TEACHER_ASSIGNMENT_MAX } from '../../../-constants/constants'
+
+import { TEACHER_ASSIGNMENT_MAX } from '../../../-constants'
 
 import styles from './teacher-picker.module.css'
 
@@ -68,7 +71,7 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
       </label>
       <InputGroup.Root>
         <InputGroup.Addon align="inline-start">
-          <span aria-hidden="true" className="i-ph:magnifying-glass-bold" />
+          <MagnifyingGlassBoldIcon />
         </InputGroup.Addon>
         <InputGroup.Input
           id={searchId}

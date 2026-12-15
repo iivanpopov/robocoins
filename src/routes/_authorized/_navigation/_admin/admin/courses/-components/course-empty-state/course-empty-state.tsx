@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
 
+import type { IconComponent } from '#/types/icon-component'
+
 import { cn } from '#/lib/cn'
 
 import styles from './course-empty-state.module.css'
 
 export interface CourseEmptyStateProps {
-  icon: string
+  icon: IconComponent
   title: string
   description?: string
   children?: ReactNode
@@ -14,14 +16,14 @@ export interface CourseEmptyStateProps {
 
 export const CourseEmptyState = ({
   className,
-  icon,
+  icon: Icon,
   title,
   description,
   children,
 }: CourseEmptyStateProps) => {
   return (
     <div className={cn(styles.empty, className)}>
-      <span aria-hidden="true" className={cn(icon, styles.icon)} />
+      <Icon className={styles.icon} />
       <h2 className={styles.title}>{title}</h2>
       {!!description && <p className={styles.description}>{description}</p>}
       {!!children && <div className={styles.actions}>{children}</div>}

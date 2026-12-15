@@ -1,8 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
+
 import { Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
 import { LearningCard } from '#/routes/-components/learning-card'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -61,10 +62,7 @@ const CourseCategoriesPage = () => {
                             className={styles.courseLink}
                           >
                             <span className={styles.courseName}>{course.name}</span>
-                            <span
-                              aria-hidden="true"
-                              className={cn('i-ph:caret-right-bold', styles.courseIndicator)}
-                            />
+                            <CaretRightBoldIcon className={styles.courseIndicator} />
                           </Link>
                         </li>
                       ))}

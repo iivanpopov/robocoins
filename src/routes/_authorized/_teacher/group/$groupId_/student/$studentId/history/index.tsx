@@ -2,14 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { getGroupByIdGroupIdGroupIdGetQueryOptions } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import { AlertDialog, IconButton, Loader } from '#/components/ui'
+import { getRewardHistoryQueryOptions, RewardHistory } from '#/routes/-features/transactions'
 import { queryClient } from '#/routes/-lib/query'
-import {
-  getRewardHistoryQueryOptions,
-  RewardHistory,
-} from '#/routes/_authorized/-components/reward-history'
 import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
 
 import { useStudentHistoryPage } from './-hooks/use-student-history-page'
@@ -49,7 +48,7 @@ const StudentHistoryPage = () => {
             render={<Link to="/group/$groupId" params={{ groupId: String(state.groupId) }} />}
             title={t('history.back')}
           >
-            <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+            <ArrowLeftBoldIcon />
           </IconButton>
         }
       />

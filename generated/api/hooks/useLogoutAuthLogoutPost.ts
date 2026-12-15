@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const logoutAuthLogoutPostMutationKey = () => [{ url: '/auth/logout' }] as const
 
-export function logoutAuthLogoutPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function logoutAuthLogoutPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = logoutAuthLogoutPostMutationKey()
   return mutationOptions<LogoutAuthLogoutPostStatus200, ResponseErrorConfig<Error>, undefined, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function logoutAuthLogoutPostMutationOptions<TContext = unknown>(config: 
 }
 
 /**
+ * `POST /auth/logout`
  * @summary Logout
- * {@link /auth/logout}
  */
 export function useLogoutAuthLogoutPost<TContext>(options: {
   mutation?: UseMutationOptions<LogoutAuthLogoutPostStatus200, ResponseErrorConfig<Error>, undefined, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

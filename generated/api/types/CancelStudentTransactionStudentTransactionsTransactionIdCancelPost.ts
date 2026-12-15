@@ -8,25 +8,25 @@ import type { HTTPValidationError } from './HTTPValidationError'
 
 export type CancelStudentTransactionStudentTransactionsTransactionIdCancelPostPath = {
   transaction_id: number;
-};
+}
 
-export type CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus200 = BalanceChangeResponse;
+export type CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus200 = BalanceChangeResponse
 
-export type CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus422 = HTTPValidationError;
+export type CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus422 = HTTPValidationError
 
 export type CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions = {
   body?: never;
   path: CancelStudentTransactionStudentTransactionsTransactionIdCancelPostPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponses = {
   '200': CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus200;
   '422': CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponse = CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus200;
+export type CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponse = CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus200

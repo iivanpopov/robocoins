@@ -9,27 +9,27 @@ import type { StudentGoalChangeResponse } from './StudentGoalChangeResponse'
 
 export type ChangeGoalStudentStudentIdChangeGoalPatchPath = {
   student_id: number;
-};
+}
 
-export type ChangeGoalStudentStudentIdChangeGoalPatchStatus200 = StudentGoalChangeResponse;
+export type ChangeGoalStudentStudentIdChangeGoalPatchStatus200 = StudentGoalChangeResponse
 
-export type ChangeGoalStudentStudentIdChangeGoalPatchStatus422 = HTTPValidationError;
+export type ChangeGoalStudentStudentIdChangeGoalPatchStatus422 = HTTPValidationError
 
-export type ChangeGoalStudentStudentIdChangeGoalPatchBody = StudentGoalChangeRequest;
+export type ChangeGoalStudentStudentIdChangeGoalPatchBody = StudentGoalChangeRequest
 
 export type ChangeGoalStudentStudentIdChangeGoalPatchOptions = {
   body: ChangeGoalStudentStudentIdChangeGoalPatchBody;
   path: ChangeGoalStudentStudentIdChangeGoalPatchPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type ChangeGoalStudentStudentIdChangeGoalPatchResponses = {
   '200': ChangeGoalStudentStudentIdChangeGoalPatchStatus200;
   '422': ChangeGoalStudentStudentIdChangeGoalPatchStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type ChangeGoalStudentStudentIdChangeGoalPatchResponse = ChangeGoalStudentStudentIdChangeGoalPatchStatus200;
+export type ChangeGoalStudentStudentIdChangeGoalPatchResponse = ChangeGoalStudentStudentIdChangeGoalPatchStatus200

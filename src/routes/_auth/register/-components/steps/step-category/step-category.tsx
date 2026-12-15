@@ -1,11 +1,14 @@
 import { useTranslate } from '@kanjou/react'
 
+import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+
 import { Button, Loader, Typography } from '#/components/ui'
 import { LearningCard } from '#/routes/-components/learning-card'
 import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
-import { RegisterStep } from '../../../-constants/enum'
+import { RegisterStep } from '../../../-constants'
 import { RegisterStepHeader } from '../../register-step-header'
+
 import { useStepCategory } from './hooks/use-step-category'
 
 import styles from './step-category.module.css'
@@ -62,7 +65,7 @@ export const StepCategory = () => {
             ))}
             {queries.courses.isSuccess && state.hasSelectionError && (
               <AuthLayout.Error className={styles.error}>
-                <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+                <WarningCircleBoldIcon />
                 {t('error.category-required')}
               </AuthLayout.Error>
             )}

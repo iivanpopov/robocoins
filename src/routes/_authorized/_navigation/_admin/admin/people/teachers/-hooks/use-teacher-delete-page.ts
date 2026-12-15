@@ -4,7 +4,8 @@ import { useState } from 'react'
 import { useDisclosure } from '#/hooks/use-disclosure'
 import { useForm } from '#/hooks/use-form'
 
-import { DeleteTeacherStateSchema } from '../-schemas/teacher-params'
+import { DeleteTeacherStateSchema } from '../-schemas'
+
 import { useTeacherRecord } from './use-teacher-record'
 
 export const useTeacherDeletePage = () => {

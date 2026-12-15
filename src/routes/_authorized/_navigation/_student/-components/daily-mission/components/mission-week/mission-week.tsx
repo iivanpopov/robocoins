@@ -1,9 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
+import StarFourBoldIcon from '~icons/ph/star-four-bold'
+
 import type { DailyTaskResponse, StreakResponse } from '#/api/types'
-import { cn } from '#/lib/cn'
-import { WEEKDAYS } from '#/routes/-constants/constants'
+
+import { WEEKDAYS } from '#/routes/-constants'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
 import { getMissionWeek } from '#/routes/_authorized/-lib/get-mission-week'
 
@@ -68,10 +70,9 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
                 data-completed={week.completedDays[i] || undefined}
               >
                 {star.satellites.map((satellite, j) => (
-                  <span
+                  <StarFourBoldIcon
                     key={j}
-                    aria-hidden="true"
-                    className={cn(styles.subStar, 'i-ph:star-four-bold')}
+                    className={styles.subStar}
                     style={{
                       left: `${(satellite[0] / 600) * 100}%`,
                       top: `${(satellite[1] / 480) * 100}%`,
@@ -86,18 +87,9 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
                     width: `${((62 * star.scale) / 600) * 100}%`,
                   }}
                 >
-                  <span
-                    className={cn(styles.starDepth, 'i-ph:star-four-bold')}
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={cn(styles.starBevel, 'i-ph:star-four-bold')}
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={cn(styles.starSymbol, 'i-ph:star-four-bold')}
-                    aria-hidden="true"
-                  />
+                  <StarFourBoldIcon className={styles.starDepth} />
+                  <StarFourBoldIcon className={styles.starBevel} />
+                  <StarFourBoldIcon className={styles.starSymbol} />
                 </span>
                 <span className={styles.dayLabel}>
                   {t(day)}

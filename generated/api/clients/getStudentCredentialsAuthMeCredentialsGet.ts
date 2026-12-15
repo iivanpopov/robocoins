@@ -5,15 +5,15 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { GetStudentCredentialsAuthMeCredentialsGetOptions, GetStudentCredentialsAuthMeCredentialsGetResponses } from '../types/GetStudentCredentialsAuthMeCredentialsGet'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `GET /auth/me/credentials`
  * @description Students can view only their own credentials
  * @summary Get Student Credentials
- * {@link /auth/me/credentials}
  */
 export function getStudentCredentialsAuthMeCredentialsGet<ThrowOnError extends boolean = true>(options: Options<GetStudentCredentialsAuthMeCredentialsGetOptions, ThrowOnError> = {}): Unwrappable<RequestResult<GetStudentCredentialsAuthMeCredentialsGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'GET', url: '/auth/me/credentials', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<GetStudentCredentialsAuthMeCredentialsGetResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<GetStudentCredentialsAuthMeCredentialsGetResponses, ThrowOnError>({ method: 'GET', url: '/auth/me/credentials', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

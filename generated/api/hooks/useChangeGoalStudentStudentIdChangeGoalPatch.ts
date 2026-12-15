@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const changeGoalStudentStudentIdChangeGoalPatchMutationKey = () => [{ url: '/student/:student_id/change-goal' }] as const
 
-export function changeGoalStudentStudentIdChangeGoalPatchMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function changeGoalStudentStudentIdChangeGoalPatchMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = changeGoalStudentStudentIdChangeGoalPatchMutationKey()
   return mutationOptions<ChangeGoalStudentStudentIdChangeGoalPatchStatus200, ResponseErrorConfig<ChangeGoalStudentStudentIdChangeGoalPatchStatus422>, ChangeGoalStudentStudentIdChangeGoalPatchOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function changeGoalStudentStudentIdChangeGoalPatchMutationOptions<TContex
 }
 
 /**
+ * `PATCH /student/{student_id}/change-goal`
  * @summary Change Goal
- * {@link /student/:student_id/change-goal}
  */
 export function useChangeGoalStudentStudentIdChangeGoalPatch<TContext>(options: {
   mutation?: UseMutationOptions<ChangeGoalStudentStudentIdChangeGoalPatchStatus200, ResponseErrorConfig<ChangeGoalStudentStudentIdChangeGoalPatchStatus422>, ChangeGoalStudentStudentIdChangeGoalPatchOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

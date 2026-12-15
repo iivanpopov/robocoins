@@ -1,10 +1,11 @@
-import { Link, type ErrorComponentProps } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 
 import { Button } from '#/components/ui/button'
 import { getRequestId } from '#/routes/-lib/api'
 import { getHttpStatus, isConnectionError, isTimeoutError } from '#/routes/-lib/request-error'
 
 import { ErrorPage } from '../error-page'
+
 import {
   CLIENT_ERROR_CONTENT,
   CONNECTION_ERROR_CONTENT,
@@ -13,7 +14,7 @@ import {
   SERVER_ERROR_CONTENT,
   STATUS_ERROR_CONTENT,
   TIMEOUT_ERROR_CONTENT,
-} from './constants/constants'
+} from './constants'
 
 const getErrorContent = (error: unknown): ErrorContent => {
   if (isConnectionError(error)) return CONNECTION_ERROR_CONTENT
@@ -46,7 +47,7 @@ export const ErrorComponent = ({ error }: ErrorComponentProps) => {
         </Button>
       )}
       {content.action === 'home' && (
-        <Button nativeButton={false} render={<Link to="/" />}>
+        <Button nativeButton={false} render={<a href="/" />}>
           На головну
         </Button>
       )}

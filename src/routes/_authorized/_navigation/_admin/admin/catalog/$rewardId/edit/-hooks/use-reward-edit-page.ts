@@ -3,8 +3,9 @@ import { useState, type SyntheticEvent } from 'react'
 
 import { useGetShopRewardShopRewardIdGet } from '#/api/hooks/useGetShopRewardShopRewardIdGet'
 
-import { useRewardImagePicker } from '../../../-hooks/use-reward-image-picker'
 import type { RewardDraft } from '../../../-lib/reward-draft'
+
+import { useRewardImagePicker } from '../../../-hooks/use-reward-image-picker'
 import {
   createEmptyRewardDraft,
   getRewardDraftErrors,

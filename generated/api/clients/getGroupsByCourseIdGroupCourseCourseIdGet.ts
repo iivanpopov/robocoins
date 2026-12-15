@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { GetGroupsByCourseIdGroupCourseCourseIdGetOptions, GetGroupsByCourseIdGroupCourseCourseIdGetResponses } from '../types/GetGroupsByCourseIdGroupCourseCourseIdGet'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `GET /group/course/{course_id}`
  * @summary Get Groups By Course Id
- * {@link /group/course/:course_id}
  */
 export function getGroupsByCourseIdGroupCourseCourseIdGet<ThrowOnError extends boolean = true>(options: Options<GetGroupsByCourseIdGroupCourseCourseIdGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetGroupsByCourseIdGroupCourseCourseIdGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'GET', url: '/group/course/{course_id}', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<GetGroupsByCourseIdGroupCourseCourseIdGetResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<GetGroupsByCourseIdGroupCourseCourseIdGetResponses, ThrowOnError>({ method: 'GET', url: '/group/course/{course_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

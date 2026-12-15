@@ -3,23 +3,25 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 
+import type { StudentProfileResponse } from '#/api/types'
+
 import { useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost } from '#/api/hooks/useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import {
   getGroupByIdGroupIdGroupIdGetQueryKey,
   useGetGroupByIdGroupIdGroupIdGet,
 } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
+import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
 import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
 import { getStudentByIdStudentStudentIdGetQueryKey } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import type { StudentProfileResponse } from '#/api/types'
 import { toast } from '#/components/ui'
 import { useDisclosure } from '#/hooks/use-disclosure'
-import { type Avatar, AVATARS } from '#/routes/-constants/constants'
+import { type Avatar, AVATARS } from '#/routes/-constants'
 import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 
-import { StudentSortOrder } from '../-constants/enum'
+import { StudentSortOrder } from '../-constants'
 
 export const useGroupStudentsPage = () => {
   const params = useParams({ from: '/_authorized/_teacher/group/$groupId' })
@@ -89,6 +91,11 @@ export const useGroupStudentsPage = () => {
             }),
             queryClient.invalidateQueries({
               queryKey: getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({
+                path,
+              }),
+            }),
+            queryClient.invalidateQueries({
+              queryKey: getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey({
                 path,
               }),
             }),

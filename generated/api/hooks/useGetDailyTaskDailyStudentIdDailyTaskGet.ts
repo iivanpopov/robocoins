@@ -13,7 +13,7 @@ export const getDailyTaskDailyStudentIdDailyTaskGetQueryKey = ({ path }: Omit<Ge
 
 type GetDailyTaskDailyStudentIdDailyTaskGetQueryKey = ReturnType<typeof getDailyTaskDailyStudentIdDailyTaskGetQueryKey>
 
-export function getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({ path }: GetDailyTaskDailyStudentIdDailyTaskGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({ path }: GetDailyTaskDailyStudentIdDailyTaskGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getDailyTaskDailyStudentIdDailyTaskGetQueryKey({ path })
   return queryOptions<GetDailyTaskDailyStudentIdDailyTaskGetStatus200, ResponseErrorConfig<GetDailyTaskDailyStudentIdDailyTaskGetStatus422>, GetDailyTaskDailyStudentIdDailyTaskGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({ path }: Get
 }
 
 /**
+ * `GET /daily/{student_id}/daily-task`
  * @summary Get Daily Task
- * {@link /daily/:student_id/daily-task}
  */
 export function useGetDailyTaskDailyStudentIdDailyTaskGet<TData = GetDailyTaskDailyStudentIdDailyTaskGetStatus200, TQueryData = GetDailyTaskDailyStudentIdDailyTaskGetStatus200, TQueryKey extends QueryKey = GetDailyTaskDailyStudentIdDailyTaskGetQueryKey>({ path }: { path: GetDailyTaskDailyStudentIdDailyTaskGetOptions['path'] | (() => GetDailyTaskDailyStudentIdDailyTaskGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetDailyTaskDailyStudentIdDailyTaskGetStatus200, ResponseErrorConfig<GetDailyTaskDailyStudentIdDailyTaskGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

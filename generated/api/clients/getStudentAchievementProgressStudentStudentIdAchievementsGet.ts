@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { GetStudentAchievementProgressStudentStudentIdAchievementsGetOptions, GetStudentAchievementProgressStudentStudentIdAchievementsGetResponses } from '../types/GetStudentAchievementProgressStudentStudentIdAchievementsGet'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `GET /student/{student_id}/achievements`
  * @summary Get Student Achievement Progress
- * {@link /student/:student_id/achievements}
  */
 export function getStudentAchievementProgressStudentStudentIdAchievementsGet<ThrowOnError extends boolean = true>(options: Options<GetStudentAchievementProgressStudentStudentIdAchievementsGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetStudentAchievementProgressStudentStudentIdAchievementsGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'GET', url: '/student/{student_id}/achievements', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<GetStudentAchievementProgressStudentStudentIdAchievementsGetResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<GetStudentAchievementProgressStudentStudentIdAchievementsGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/achievements', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

@@ -1,5 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 
+import FlameFillIcon from '~icons/ph/flame-fill'
+
 import { useGetDailyTaskDailyStudentIdDailyTaskGet } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
 import { useGetStudentStreakStudentStudentIdStreakGet } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
 import { getStreakDays } from '#/routes/_authorized/-lib/get-streak-days'
@@ -39,7 +41,7 @@ export const DailyMission = ({ studentId }: DailyMissionProps) => {
           </h2>
           {!!(streak || isCompleted) && (
             <p className={styles.streak} data-inactive={isStreakInactive}>
-              <span className="i-ph:flame-fill" aria-hidden="true" />
+              <FlameFillIcon />
               <strong>{t('daily-mission.streak', { count: streakDays })}</strong>
             </p>
           )}

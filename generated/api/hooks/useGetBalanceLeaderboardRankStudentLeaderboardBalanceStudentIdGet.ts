@@ -13,7 +13,7 @@ export const getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQuery
 
 type GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryKey = ReturnType<typeof getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryKey>
 
-export function getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions({ path }: GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions({ path }: GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryKey({ path })
   return queryOptions<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetStatus200, ResponseErrorConfig<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetStatus422>, GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQu
 }
 
 /**
+ * `GET /student/leaderboard/balance/{student_id}`
  * @summary Get Balance Leaderboard Rank
- * {@link /student/leaderboard/balance/:student_id}
  */
 export function useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet<TData = GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetStatus200, TQueryData = GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetStatus200, TQueryKey extends QueryKey = GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryKey>({ path }: { path: GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetOptions['path'] | (() => GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetStatus200, ResponseErrorConfig<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

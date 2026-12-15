@@ -2,6 +2,7 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import type { CourseCategoryKey, CourseGroupResponse } from '#/api/types'
+
 import { LearningCard } from '#/routes/-components/learning-card'
 import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 

@@ -2,12 +2,13 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 
+import type { AchievementResponse } from '#/api/types'
+
 import { useDeleteCoinEarningAchievementAchievementsAchievementIdDelete } from '#/api/hooks/useDeleteCoinEarningAchievementAchievementsAchievementIdDelete'
 import {
   getAchievementsAchievementsGetQueryKey,
   useGetAchievementsAchievementsGet,
 } from '#/api/hooks/useGetAchievementsAchievementsGet'
-import type { AchievementResponse } from '#/api/types'
 import { useDisclosure } from '#/hooks/use-disclosure'
 
 export const useDeleteAchievementPage = () => {

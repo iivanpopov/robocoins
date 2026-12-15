@@ -4,11 +4,12 @@ import { useState } from 'react'
 import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { useForm } from '#/hooks/use-form'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
+import { UKRAINIAN_LOCALE } from '#/routes/-constants'
+
+import type { LocalCorrectionDraft, LocalTariffDraft } from '../../-lib/operations'
 
 import { getInvalidTariffReasonKeys } from '../-lib/tariff'
-import { CorrectionStateSchema, TariffStateSchema } from '../-schemas/schemas'
-import type { LocalCorrectionDraft, LocalTariffDraft } from '../../-lib/operations'
+import { CorrectionStateSchema, TariffStateSchema } from '../-schemas'
 
 interface CorrectionValues {
   studentId: string
@@ -90,11 +91,13 @@ export const useLocalSettingsPage = () => {
   )
   const studentItems = students.map((student) => ({
     value: String(student.id),
-    label: `${student.name} · ${t('coins.unit', { count: student.balance })}`,
+    label: `${student.name} · ${t('coins.amount', { count: student.balance })} ${t('coins.unit', { count: student.balance })}`,
   }))
   const selectedStudent = students.find((student) => String(student.id) === studentId) ?? null
   const reasons = reasonsQuery.data?.reasons ?? []
-  const configuredTariffCount = Object.values(tariffValues).filter((tariff) => !!tariff).length
+  const configuredTariffCount = Object.values(tariffValues).filter(
+    (tariff) => !!tariff.trim(),
+  ).length
   const invalidTariffReasonKeys = getInvalidTariffReasonKeys(tariffValues)
 
   return {

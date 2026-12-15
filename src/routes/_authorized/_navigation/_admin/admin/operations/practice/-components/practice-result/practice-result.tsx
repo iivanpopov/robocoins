@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 
+import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'
+
 import type { GroupPracticeAwardResponse } from '#/api/types'
+
 import { Button, Loader } from '#/components/ui'
 import { formatSignedAmount } from '#/routes/-lib/format-signed-amount'
 
@@ -30,7 +33,7 @@ export const PracticeResult = (props: PracticeResultProps) => {
     <div className={styles.result}>
       <header className={styles.header}>
         <span aria-hidden="true" className={styles.icon}>
-          <span className="i-ph:check-circle-bold" />
+          <CheckCircleBoldIcon />
         </span>
         <div className={styles.heading}>
           <h2 className={styles.title}>{t('admin.operations.practice.result.title')}</h2>

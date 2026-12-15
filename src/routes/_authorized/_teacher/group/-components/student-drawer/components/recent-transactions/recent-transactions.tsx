@@ -1,5 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
+
 import { Loader, SectionHeader } from '#/components/ui'
 import { InlineError } from '#/routes/-components/inline-error'
 
@@ -34,7 +36,7 @@ export const RecentTransactions = (props: RecentTransactionsProps) => {
             aria-label={t('history.title')}
           >
             {t('award.history.all')}
-            <span aria-hidden="true" className="i-ph:caret-right-bold" />
+            <CaretRightBoldIcon />
           </button>
         </SectionHeader.Action>
       </SectionHeader.Root>

@@ -9,4 +9,4 @@ export const AchievementType = {
   Certificate: 'certificate',
 } as const;
 
-export type AchievementTypeKey = (typeof AchievementType)[keyof typeof AchievementType];
+export type AchievementTypeKey = (typeof AchievementType)[keyof typeof AchievementType]

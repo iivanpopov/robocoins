@@ -5,7 +5,7 @@ import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentB
 import { useDisclosure } from '#/hooks/use-disclosure'
 import { useForm } from '#/hooks/use-form'
 
-import { DeleteStudentStateSchema } from '../../-schemas/schemas'
+import { DeleteStudentStateSchema } from '../../-schemas'
 
 export const useStudentDeletePage = () => {
   const navigate = useNavigate()

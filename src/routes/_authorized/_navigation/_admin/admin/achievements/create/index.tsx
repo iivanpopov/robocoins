@@ -1,6 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { Button, IconButton, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -31,7 +33,7 @@ const CreateAchievementPage = () => {
               render={<Link to="/admin/achievements" />}
               title={t('admin.achievements.title')}
             >
-              <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+              <ArrowLeftBoldIcon />
             </IconButton>
             <Page.Heading>
               <Page.Title>{t('admin.achievements.create.title')}</Page.Title>

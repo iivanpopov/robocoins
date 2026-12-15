@@ -1,5 +1,6 @@
-import { useTranslate } from '@kanjou/react'
 import type { ChangeEvent } from 'react'
+
+import { useTranslate } from '@kanjou/react'
 
 import { Field, Input, InputGroup } from '#/components/ui'
 import {

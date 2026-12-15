@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import ChalkboardTeacherBoldIcon from '~icons/ph/chalkboard-teacher-bold'
+
 import { Button, IconButton, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -14,6 +17,7 @@ import { TeacherCompositionLabel } from '../../-components/teacher-composition-l
 import { TeacherPicker } from '../../-components/teacher-picker'
 import { parseGroupIdParams } from '../../-lib/parse-group-params'
 import { isDefiniteTeacherAssignmentFailure } from '../../-lib/teacher-assignment-error'
+
 import { useGroupTeachersPage } from './-hooks/use-group-teachers-page'
 
 const GroupTeachersRoute = () => {
@@ -57,7 +61,7 @@ const GroupTeachersPage = () => {
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
           title={t('admin.groups.back-to-group')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.groups.teachers.title')}</Page.Title>
@@ -82,7 +86,7 @@ const GroupTeachersPage = () => {
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:chalkboard-teacher-bold"
+          icon={ChalkboardTeacherBoldIcon}
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >

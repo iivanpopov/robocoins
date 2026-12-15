@@ -1,5 +1,10 @@
 import { useTranslate } from '@kanjou/react'
 
+import BookOpenBoldIcon from '~icons/ph/book-open-bold'
+import LightningBoldIcon from '~icons/ph/lightning-bold'
+import QuestionMarkBoldIcon from '~icons/ph/question-mark-bold'
+import WrenchBoldIcon from '~icons/ph/wrench-bold'
+
 import { Button, Drawer, IconButton } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { UserCard } from '#/routes/-components/user-card'
@@ -13,7 +18,7 @@ export const RewardsGuide = () => {
   return (
     <Drawer.Root showSwipeHandle>
       <Drawer.Trigger render={<IconButton title={t('group.rewards.guide.title')} />}>
-        <span aria-hidden="true" className="i-ph:question-mark-bold" />
+        <QuestionMarkBoldIcon />
       </Drawer.Trigger>
       <Drawer.Content>
         <Drawer.Header>
@@ -29,13 +34,13 @@ export const RewardsGuide = () => {
                 <UserCard.Name>{t('group.rewards.guide.student')}</UserCard.Name>
                 <span className={styles.strip} aria-hidden="true">
                   <span className={cn(styles.mark, recencyStyles.marker)} data-recency="recent">
-                    <span className="i-ph:book-open-bold" />3
+                    <BookOpenBoldIcon />3
                   </span>
                   <span className={cn(styles.mark, recencyStyles.marker)} data-recency="older">
-                    <span className="i-ph:wrench-bold" />1
+                    <WrenchBoldIcon />1
                   </span>
                   <span className={cn(styles.mark, recencyStyles.marker)} data-recency="earlier">
-                    <span className="i-ph:lightning-bold" />1
+                    <LightningBoldIcon />1
                   </span>
                 </span>
               </UserCard.Content>
@@ -54,7 +59,7 @@ export const RewardsGuide = () => {
                     className={cn(styles.mark, recencyStyles.marker)}
                     data-recency="recent"
                   >
-                    <span className="i-ph:book-open-bold" />3
+                    <BookOpenBoldIcon />3
                   </span>
                   {t('reason.theory')}
                 </dt>
@@ -67,7 +72,7 @@ export const RewardsGuide = () => {
                     className={cn(styles.mark, recencyStyles.marker)}
                     data-recency="older"
                   >
-                    <span className="i-ph:wrench-bold" />1
+                    <WrenchBoldIcon />1
                   </span>
                   {t('reason.practice_completed')}
                 </dt>
@@ -80,7 +85,7 @@ export const RewardsGuide = () => {
                     className={cn(styles.mark, recencyStyles.marker)}
                     data-recency="earlier"
                   >
-                    <span className="i-ph:lightning-bold" />1
+                    <LightningBoldIcon />1
                   </span>
                   {t('reason.additional_task_completed')}
                 </dt>

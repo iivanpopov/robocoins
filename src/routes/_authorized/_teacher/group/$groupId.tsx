@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import CoinBoldIcon from '~icons/ph/coin-bold'
+
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getGroupByIdGroupIdGroupIdGetQueryOptions } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
@@ -8,7 +11,7 @@ import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components/inline-error'
 import { Page } from '#/routes/-components/page'
 import { UserCard } from '#/routes/-components/user-card'
-import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants/constants'
+import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
 import { queryClient } from '#/routes/-lib/query'
 
 import { LessonRewards } from './-components/lesson-rewards'
@@ -29,7 +32,7 @@ const GroupStudentsPage = () => {
       <Page.Header align="end" position="center" size="compact">
         <Page.Actions>
           <IconButton nativeButton={false} render={<Link to="/group" />} title={t('group.back')}>
-            <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+            <ArrowLeftBoldIcon />
           </IconButton>
           <RewardsGuide />
         </Page.Actions>
@@ -101,7 +104,7 @@ const GroupStudentsPage = () => {
             render={<Button className={styles.practiceAwardBtn} />}
             disabled={!state.canAwardPractice || mutations.awardPractice.isPending}
           >
-            <span aria-hidden="true" className="i-ph:coin-bold" />
+            <CoinBoldIcon />
             {t('group.practice.award')}
           </AlertDialog.Trigger>
           <AlertDialog.Content>

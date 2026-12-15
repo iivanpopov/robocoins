@@ -16,4 +16,4 @@ export type CourseCreateRequest = {
    * @type string | undefined
    */
   category?: CourseCategoryKey;
-};
+}

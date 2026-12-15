@@ -5,4 +5,4 @@
 
 export type DailyTaskTestAnswerResponse = {
   correct: boolean;
-};
+}

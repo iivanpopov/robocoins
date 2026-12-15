@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react'
 
 import type { CourseCategoryKey } from '#/api/types'
+
 import {
   Card,
   type CardIndicatorProps,

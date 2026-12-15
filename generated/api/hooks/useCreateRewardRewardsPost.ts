@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const createRewardRewardsPostMutationKey = () => [{ url: '/rewards' }] as const
 
-export function createRewardRewardsPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function createRewardRewardsPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = createRewardRewardsPostMutationKey()
   return mutationOptions<CreateRewardRewardsPostStatus200, ResponseErrorConfig<CreateRewardRewardsPostStatus422>, CreateRewardRewardsPostOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function createRewardRewardsPostMutationOptions<TContext = unknown>(confi
 }
 
 /**
+ * `POST /rewards`
  * @summary Create Reward
- * {@link /rewards}
  */
 export function useCreateRewardRewardsPost<TContext>(options: {
   mutation?: UseMutationOptions<CreateRewardRewardsPostStatus200, ResponseErrorConfig<CreateRewardRewardsPostStatus422>, CreateRewardRewardsPostOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

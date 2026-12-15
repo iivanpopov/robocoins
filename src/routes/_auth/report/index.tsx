@@ -1,10 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
+import CheckBoldIcon from '~icons/ph/check-bold'
+
 import { Button, Loader, Typography } from '#/components/ui'
-import { cn } from '#/lib/cn'
 
 import { AuthLayout } from '../-components/auth-layout'
+
 import { useReportPage } from './-hooks/use-report-page'
 
 import styles from './index.module.css'
@@ -29,7 +31,7 @@ const RouteComponent = () => {
 
           {state.isSent && (
             <>
-              <span aria-hidden="true" className={cn('i-ph:check-bold', styles.icon)} />
+              <CheckBoldIcon className={styles.icon} />
               <AuthLayout.Title className={styles.title}>
                 {t('step.name.report.title')}
               </AuthLayout.Title>

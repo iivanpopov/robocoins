@@ -13,7 +13,7 @@ export const getStudentCredentialsAuthMeCredentialsGetQueryKey = () => [{ url: '
 
 type GetStudentCredentialsAuthMeCredentialsGetQueryKey = ReturnType<typeof getStudentCredentialsAuthMeCredentialsGetQueryKey>
 
-export function getStudentCredentialsAuthMeCredentialsGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getStudentCredentialsAuthMeCredentialsGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getStudentCredentialsAuthMeCredentialsGetQueryKey()
   return queryOptions<GetStudentCredentialsAuthMeCredentialsGetStatus200, ResponseErrorConfig<Error>, GetStudentCredentialsAuthMeCredentialsGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,13 +24,13 @@ export function getStudentCredentialsAuthMeCredentialsGetQueryOptions(config: Pa
 }
 
 /**
+ * `GET /auth/me/credentials`
  * @description Students can view only their own credentials
  * @summary Get Student Credentials
- * {@link /auth/me/credentials}
  */
 export function useGetStudentCredentialsAuthMeCredentialsGet<TData = GetStudentCredentialsAuthMeCredentialsGetStatus200, TQueryData = GetStudentCredentialsAuthMeCredentialsGetStatus200, TQueryKey extends QueryKey = GetStudentCredentialsAuthMeCredentialsGetQueryKey>(options: {
   query?: Partial<QueryObserverOptions<GetStudentCredentialsAuthMeCredentialsGetStatus200, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

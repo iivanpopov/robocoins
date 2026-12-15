@@ -9,4 +9,4 @@ export type LongestStreakResponse = {
    * @type integer | undefined
    */
   days?: number;
-};
+}

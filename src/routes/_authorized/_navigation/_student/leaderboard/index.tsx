@@ -1,11 +1,14 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { IconButton, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components/inline-error'
 import { Page } from '#/routes/-components/page'
 
 import { LeaderboardRow, OwnPlace, Podium } from '../-components/leaderboard'
+
 import { useLeaderboardPage } from './-hooks/use-leaderboard-page'
 
 import styles from './index.module.css'
@@ -25,7 +28,7 @@ const LeaderboardPage = () => {
     <Page.Root render={<main />} className={styles.page}>
       <Page.Header align="end" position="center">
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('navigation.home')}>
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('leaderboard.title')}</Page.Title>

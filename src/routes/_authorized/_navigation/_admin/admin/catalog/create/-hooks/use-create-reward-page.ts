@@ -1,11 +1,12 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useState, type SyntheticEvent } from 'react'
+import { useRef, useState, type SyntheticEvent } from 'react'
 
 import { useCreateRewardRewardsPost } from '#/api/hooks/useCreateRewardRewardsPost'
 import { getAllRewardsRewardsGetQueryKey } from '#/api/hooks/useGetAllRewardsRewardsGet'
 
-import { useRewardImagePicker } from '../../-hooks/use-reward-image-picker'
 import type { RewardDraft } from '../../-lib/reward-draft'
+
+import { useRewardImagePicker } from '../../-hooks/use-reward-image-picker'
 import {
   createEmptyRewardDraft,
   getRewardDraftErrors,
@@ -17,6 +18,7 @@ export const useCreateRewardPage = () => {
 
   const [draft, setDraft] = useState(createEmptyRewardDraft)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const submissionLockRef = useRef(false)
 
   const createMutation = useCreateRewardRewardsPost({
     mutation: {
@@ -32,11 +34,12 @@ export const useCreateRewardPage = () => {
   }
 
   const submitReward = async () => {
-    if (createMutation.isPending) return
+    if (submissionLockRef.current || createMutation.isPending) return
 
     const nextErrors = getRewardDraftErrors(draft)
     if (Object.keys(nextErrors).length) return
 
+    submissionLockRef.current = true
     try {
       await createMutation.mutateAsync({ body: toCreateRewardRequest(draft) })
       await Promise.all([
@@ -45,6 +48,8 @@ export const useCreateRewardPage = () => {
       ])
     } catch {
       return
+    } finally {
+      submissionLockRef.current = false
     }
   }
 

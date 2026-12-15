@@ -1,11 +1,11 @@
 import { useParams } from '@tanstack/react-router'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { useForm } from '#/hooks/use-form'
 import { isNotFoundError } from '#/routes/-lib/request-error'
 
 import { useGroupWithCourse } from '../../-hooks/use-group-with-course'
-import { ChangeGroupCourseStateSchema } from '../../../-schemas/schemas'
+import { ChangeGroupCourseStateSchema } from '../../../-schemas'
 
 export const useGroupCoursePage = () => {
   const params = useParams({
@@ -14,8 +14,8 @@ export const useGroupCoursePage = () => {
 
   const groupId = params.groupId
 
-  const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null)
-  const syncedGroupIdReference = useRef<number | null>(null)
+  const [selectedCourseId, setSelectedCourseId] = useState<number | null>(null)
+  const syncedGroupIdRef = useRef<number | null>(null)
 
   const groupData = useGroupWithCourse(groupId)
 
@@ -25,18 +25,22 @@ export const useGroupCoursePage = () => {
     shouldValidateOnChange: true,
   })
 
+  const handleSyncCourse = useEffectEvent((courseId: string) => {
+    form.handleChange('courseId', courseId)
+  })
+
   useEffect(() => {
     const group = groupData.group
     if (!group) return
-    if (syncedGroupIdReference.current === group.id) return
-    syncedGroupIdReference.current = group.id
-    form.handleChange('courseId', String(group.course_id))
-  }, [groupData.group, form.handleChange])
+    if (syncedGroupIdRef.current === group.id) return
+    syncedGroupIdRef.current = group.id
+    handleSyncCourse(String(group.course_id))
+  }, [groupData.group])
 
   const handleSubmit = form.handleSubmit((values) => {
     const group = groupData.group
     if (!group || selectedCourseId) return
-    if (values.courseId === String(group.course_id)) return
+    if (values.courseId === group.course_id) return
     setSelectedCourseId(values.courseId)
   })
 
@@ -56,7 +60,7 @@ export const useGroupCoursePage = () => {
   const error = !isNotFound ? rawError : null
 
   const selectedCourse =
-    groupData.coursesQuery.data?.find((course) => String(course.id) === selectedCourseId) ?? null
+    groupData.coursesQuery.data?.find((course) => course.id === selectedCourseId) ?? null
   const courses = groupData.coursesQuery.data ?? []
   const courseItems = courses.map((course) => ({
     value: String(course.id),
@@ -64,8 +68,7 @@ export const useGroupCoursePage = () => {
     category: course.category,
   }))
 
-  let selectedCourseFallbackId: number | null = null
-  if (selectedCourseId) selectedCourseFallbackId = Number(selectedCourseId)
+  const selectedCourseFallbackId = selectedCourseId
 
   return {
     state: {

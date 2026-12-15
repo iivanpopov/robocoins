@@ -1,6 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -47,7 +49,7 @@ const TeacherDeletePage = () => {
           render={<Link to="/admin/people/teachers/$userId" params={{ userId: state.teacherId }} />}
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.teachers.delete.title')}</Page.Title>

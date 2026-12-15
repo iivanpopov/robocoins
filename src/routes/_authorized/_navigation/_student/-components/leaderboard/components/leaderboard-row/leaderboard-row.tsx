@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 
+import CoinBoldIcon from '~icons/ph/coin-bold'
+
 import type { BalanceLeaderboardEntry } from '#/api/types'
+
 import { UserAvatar } from '#/routes/-components/user-avatar'
 
 import styles from './leaderboard-row.module.css'
@@ -26,7 +29,7 @@ export const LeaderboardRow = ({ isCurrent, entry }: LeaderboardRowProps) => {
         aria-label={t('leaderboard.points.label', { count: entry.balance })}
       >
         {t('coins.amount', { count: entry.balance })}
-        <span aria-hidden="true" className="i-ph:coin-bold" />
+        <CoinBoldIcon />
       </strong>
     </div>
   )

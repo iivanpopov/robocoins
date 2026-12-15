@@ -1,5 +1,5 @@
 import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
+import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import type { TeacherOption } from '../-lib/teacher-option'
 

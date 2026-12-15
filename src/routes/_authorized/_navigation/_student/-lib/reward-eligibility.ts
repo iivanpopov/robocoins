@@ -1,8 +1,9 @@
 import { queryOptions, type QueryClient } from '@tanstack/react-query'
 
+import type { CourseCategoryKey, RewardResponse, StudentProfileResponse } from '#/api/types'
+
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getGroupByIdGroupIdGroupIdGetQueryOptions } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
-import type { CourseCategoryKey, RewardResponse, StudentProfileResponse } from '#/api/types'
 
 export const isRewardEligible = (
   reward: RewardResponse,

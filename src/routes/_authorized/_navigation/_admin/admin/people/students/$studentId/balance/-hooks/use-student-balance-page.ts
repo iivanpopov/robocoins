@@ -19,13 +19,13 @@ import {
   type BalanceTransactionResponse,
 } from '#/api/types'
 import { toast } from '#/components/ui'
-import { compareTransactionsByNewest } from '#/routes/-lib/compare-transactions'
+import { compareTransactionsByNewest } from '#/routes/-features/transactions'
 import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib/get-student-transactions-query-options'
 import { invalidateStudentBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib/invalidate-student-balance-caches'
 import { isUnknownResultError } from '#/routes/_authorized/_navigation/_admin/admin/-lib/is-unknown-result-error'
 import { runWithTimeout } from '#/routes/_authorized/_navigation/_admin/admin/-lib/run-with-timeout'
 
-import { BalanceMutationKind } from '../-constants/enum'
+import { BalanceMutationKind } from '../-constants'
 
 export const useStudentBalancePage = (studentId: number) => {
   const navigate = useNavigate()
@@ -43,8 +43,8 @@ export const useStudentBalancePage = (studentId: number) => {
   const [readRefreshError, setReadRefreshError] = useState(false)
   const [isVerifyingUnknown, setIsVerifyingUnknown] = useState(false)
   const [isRefreshingRead, setIsRefreshingRead] = useState(false)
-  const submittingReference = useRef(false)
-  const cancellingReference = useRef(false)
+  const submittingRef = useRef(false)
+  const cancellingRef = useRef(false)
 
   const t = useTranslate()
   const queryClient = useQueryClient()
@@ -155,7 +155,7 @@ export const useStudentBalancePage = (studentId: number) => {
   const handleDirectionChange = (nextDirection: BalanceChangeTypeKey) => {
     if (
       changeBalanceMutation.isPending ||
-      submittingReference.current ||
+      submittingRef.current ||
       pendingDeductionReasons ||
       unknownResult
     )
@@ -169,7 +169,7 @@ export const useStudentBalancePage = (studentId: number) => {
   const handleReasonToggle = (reason: BalanceChangeReasonsKey) => {
     if (
       changeBalanceMutation.isPending ||
-      submittingReference.current ||
+      submittingRef.current ||
       pendingDeductionReasons ||
       unknownResult
     )
@@ -187,13 +187,13 @@ export const useStudentBalancePage = (studentId: number) => {
   const submitBalanceChange = async (reasons: BalanceChangeReasonsKey[]) => {
     if (
       !reasons.length ||
-      submittingReference.current ||
+      submittingRef.current ||
       changeBalanceMutation.isPending ||
       unknownResult
     )
       return
 
-    submittingReference.current = true
+    submittingRef.current = true
     try {
       await changeBalanceMutation.mutateAsync({
         path: { student_id: studentId },
@@ -207,7 +207,7 @@ export const useStudentBalancePage = (studentId: number) => {
     } catch (error) {
       if (isUnknownResultError(error)) markUnknownResult(BalanceMutationKind.Change)
     } finally {
-      submittingReference.current = false
+      submittingRef.current = false
       setPendingDeductionReasons(null)
     }
   }
@@ -216,7 +216,7 @@ export const useStudentBalancePage = (studentId: number) => {
     if (
       !selectedReasons.length ||
       changeBalanceMutation.isPending ||
-      submittingReference.current ||
+      submittingRef.current ||
       pendingDeductionReasons ||
       unknownResult
     )
@@ -230,7 +230,7 @@ export const useStudentBalancePage = (studentId: number) => {
   }
 
   const handleDeductionDialogOpenChange = (isOpen: boolean) => {
-    if (isOpen || changeBalanceMutation.isPending || submittingReference.current) return
+    if (isOpen || changeBalanceMutation.isPending || submittingRef.current) return
     setPendingDeductionReasons(null)
   }
 
@@ -244,7 +244,7 @@ export const useStudentBalancePage = (studentId: number) => {
       transaction.cancelled_at ||
       transaction.student_id !== studentId ||
       cancelTransactionMutation.isPending ||
-      cancellingReference.current ||
+      cancellingRef.current ||
       unknownResult
     )
       return
@@ -254,7 +254,7 @@ export const useStudentBalancePage = (studentId: number) => {
   }
 
   const handleCancelDialogOpenChange = (isOpen: boolean) => {
-    if (isOpen || cancelTransactionMutation.isPending || cancellingReference.current) return
+    if (isOpen || cancelTransactionMutation.isPending || cancellingRef.current) return
     cancelTransactionMutation.reset()
     setPendingCancelTransaction(null)
   }
@@ -263,7 +263,7 @@ export const useStudentBalancePage = (studentId: number) => {
     if (
       !pendingCancelTransaction ||
       pendingCancelTransaction.student_id !== studentId ||
-      cancellingReference.current ||
+      cancellingRef.current ||
       cancelTransactionMutation.isPending ||
       unknownResult
     )
@@ -280,7 +280,7 @@ export const useStudentBalancePage = (studentId: number) => {
       return
     }
 
-    cancellingReference.current = true
+    cancellingRef.current = true
     try {
       await cancelTransactionMutation.mutateAsync({
         path: { transaction_id: pendingCancelTransaction.id },
@@ -292,7 +292,7 @@ export const useStudentBalancePage = (studentId: number) => {
     } catch (error) {
       if (isUnknownResultError(error)) markUnknownResult(BalanceMutationKind.Cancel)
     } finally {
-      cancellingReference.current = false
+      cancellingRef.current = false
     }
   }
 

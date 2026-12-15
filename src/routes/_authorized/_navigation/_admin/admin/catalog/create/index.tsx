@@ -1,8 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'
+import CoinBoldIcon from '~icons/ph/coin-bold'
+
 import { Button, IconButton, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
 
@@ -10,6 +13,7 @@ import { RewardCategoryName } from '../-components/reward-category-name'
 import { RewardFields } from '../-components/reward-fields'
 import { getRewardError } from '../-lib/get-reward-request-error'
 import { focusResultHeading } from '../../-lib/focus-result-heading'
+
 import { useCreateRewardPage } from './-hooks/use-create-reward-page'
 
 import styles from './index.module.css'
@@ -32,7 +36,7 @@ const CreateRewardPage = () => {
               render={<Link to="/admin/catalog" />}
               title={t('navigation.catalog')}
             >
-              <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+              <ArrowLeftBoldIcon />
             </IconButton>
             <Page.Heading>
               <Page.Title>{t('admin.catalog.create.title')}</Page.Title>
@@ -67,7 +71,7 @@ const CreateRewardPage = () => {
 
       {!!state.createdReward && (
         <section className={styles.success}>
-          <span className={cn('i-ph:check-circle-bold', styles.successIcon)} aria-hidden="true" />
+          <CheckCircleBoldIcon className={styles.successIcon} />
           <Page.Heading>
             <Page.Title ref={focusResultHeading} tabIndex={-1}>
               {t('admin.catalog.create.success.title')}
@@ -84,7 +88,7 @@ const CreateRewardPage = () => {
               <dt>{t('admin.catalog.form.price')}</dt>
               <dd>
                 {t('coins.amount', { count: state.createdReward.price })}
-                <span className="i-ph:coin-bold" aria-hidden="true" />
+                <CoinBoldIcon />
               </dd>
             </div>
             <div className={styles.summaryRow}>

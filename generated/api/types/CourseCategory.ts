@@ -12,4 +12,4 @@ export const CourseCategory = {
   NoCategory: 'no category',
 } as const;
 
-export type CourseCategoryKey = (typeof CourseCategory)[keyof typeof CourseCategory];
+export type CourseCategoryKey = (typeof CourseCategory)[keyof typeof CourseCategory]

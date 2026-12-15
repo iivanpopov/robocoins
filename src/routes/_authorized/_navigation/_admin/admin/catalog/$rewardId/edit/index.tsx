@@ -2,6 +2,8 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { Button, IconButton, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -10,7 +12,8 @@ import { RewardActionNotice } from '../../-components/reward-action-notice'
 import { RewardFields } from '../../-components/reward-fields'
 import { RewardImagePicker } from '../../-components/reward-image-picker'
 import { getRewardError } from '../../-lib/get-reward-request-error'
-import { RewardParamsSchema } from '../../-schemas/schemas'
+import { RewardParamsSchema } from '../../-schemas'
+
 import { useRewardEditPage } from './-hooks/use-reward-edit-page'
 
 import styles from './index.module.css'
@@ -50,7 +53,7 @@ const RewardEditContent = () => {
           title={t('admin.catalog.edit.back')}
           aria-label={t('admin.catalog.edit.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.catalog.edit.title')}</Page.Title>

@@ -19,4 +19,4 @@ export type GroupPracticeAwardResponse = {
   group_id: number;
   affected_students: number;
   students: GroupPracticeAwardStudent[];
-};
+}

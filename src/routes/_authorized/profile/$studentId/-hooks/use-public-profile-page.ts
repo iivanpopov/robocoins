@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from '@tanstack/react-router'
 
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { AVATARS } from '#/routes/-constants/constants'
+import { AVATARS } from '#/routes/-constants'
 
 export const usePublicProfilePage = () => {
   const navigate = useNavigate()

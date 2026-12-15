@@ -2,7 +2,11 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate, useRouter, useRouteContext } from '@tanstack/react-router'
 import { useRef, useState, type ChangeEvent, type SyntheticEvent } from 'react'
 
+import type { DailyTaskAnswer, DailyTaskResponse, StudentProfileResponse } from '#/api/types'
+
 import { useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost } from '#/api/hooks/useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost'
+import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryKey } from '#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet'
+import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from '#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet'
 import { getCurrentUserAuthMeGetQueryKey } from '#/api/hooks/useGetCurrentUserAuthMeGet'
 import {
   getDailyTaskDailyStudentIdDailyTaskGetQueryKey,
@@ -14,7 +18,6 @@ import { getStudentByIdStudentStudentIdGetQueryKey } from '#/api/hooks/useGetStu
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { getStudentStreakStudentStudentIdStreakGetQueryKey } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import type { DailyTaskAnswer, DailyTaskResponse, StudentProfileResponse } from '#/api/types'
 
 export const useDailyMissionPage = () => {
   const context = useRouteContext({ from: '/_authorized/daily-mission/' })
@@ -27,7 +30,7 @@ export const useDailyMissionPage = () => {
     value: string
   } | null>(null)
   const [isAnswerMissing, setIsAnswerMissing] = useState(false)
-  const submissionLock = useRef(false)
+  const submissionLockRef = useRef(false)
 
   const queryClient = useQueryClient()
   const profile = context.user as StudentProfileResponse
@@ -62,14 +65,14 @@ export const useDailyMissionPage = () => {
 
   const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (isSubmitDisabled || submissionLock.current) return
+    if (isSubmitDisabled || submissionLockRef.current) return
     const trimmedAnswer = answer.trim()
     if (!trimmedAnswer || trimmedAnswer.length > 200) {
       setIsAnswerMissing(true)
       return
     }
     setIsAnswerMissing(false)
-    submissionLock.current = true
+    submissionLockRef.current = true
     const body: DailyTaskAnswer = { answer: trimmedAnswer }
     try {
       const result = await answerMutation.mutateAsync({ path, body })
@@ -90,6 +93,8 @@ export const useDailyMissionPage = () => {
           getStudentByIdStudentStudentIdGetQueryKey({ path }),
           getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({ path }),
           getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({ path }),
+          getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey(),
+          getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryKey({ path }),
           getCurrentUserAuthMeGetQueryKey(),
           ['session'],
         ].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
@@ -98,7 +103,7 @@ export const useDailyMissionPage = () => {
     } catch {
       await taskQuery.refetch()
     } finally {
-      submissionLock.current = false
+      submissionLockRef.current = false
     }
   }
 

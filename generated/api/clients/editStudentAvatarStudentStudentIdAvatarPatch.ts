@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { EditStudentAvatarStudentStudentIdAvatarPatchOptions, EditStudentAvatarStudentStudentIdAvatarPatchResponses } from '../types/EditStudentAvatarStudentStudentIdAvatarPatch'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `PATCH /student/{student_id}/avatar`
  * @summary Edit Student Avatar
- * {@link /student/:student_id/avatar}
  */
 export function editStudentAvatarStudentStudentIdAvatarPatch<ThrowOnError extends boolean = true>(options: Options<EditStudentAvatarStudentStudentIdAvatarPatchOptions, ThrowOnError>): Unwrappable<RequestResult<EditStudentAvatarStudentStudentIdAvatarPatchResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'PATCH', url: '/student/{student_id}/avatar', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<EditStudentAvatarStudentStudentIdAvatarPatchResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<EditStudentAvatarStudentStudentIdAvatarPatchResponses, ThrowOnError>({ method: 'PATCH', url: '/student/{student_id}/avatar', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const createCourseCoursePostMutationKey = () => [{ url: '/course' }] as const
 
-export function createCourseCoursePostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function createCourseCoursePostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = createCourseCoursePostMutationKey()
   return mutationOptions<CreateCourseCoursePostStatus201, ResponseErrorConfig<CreateCourseCoursePostStatus422>, CreateCourseCoursePostOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function createCourseCoursePostMutationOptions<TContext = unknown>(config
 }
 
 /**
+ * `POST /course`
  * @summary Create Course
- * {@link /course}
  */
 export function useCreateCourseCoursePost<TContext>(options: {
   mutation?: UseMutationOptions<CreateCourseCoursePostStatus201, ResponseErrorConfig<CreateCourseCoursePostStatus422>, CreateCourseCoursePostOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

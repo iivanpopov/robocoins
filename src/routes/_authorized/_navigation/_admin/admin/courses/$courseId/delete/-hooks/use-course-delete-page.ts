@@ -5,7 +5,7 @@ import { useDisclosure } from '#/hooks/use-disclosure'
 import { useForm } from '#/hooks/use-form'
 
 import { useCourseRecord } from '../../-hooks/use-course-record'
-import { DeleteCourseStateSchema } from '../../../-schemas/schemas'
+import { DeleteCourseStateSchema } from '../../../-schemas'
 
 export const useCourseDeletePage = () => {
   const params = useParams({

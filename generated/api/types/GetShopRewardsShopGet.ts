@@ -8,26 +8,26 @@ import type { HTTPValidationError } from './HTTPValidationError'
 import type { RewardResponse } from './RewardResponse'
 
 export type GetShopRewardsShopGetQuery = {
-  course_category?: CourseCategoryKey | null;
-};
+  course_category?: CourseCategoryKey | (null | null);
+}
 
-export type GetShopRewardsShopGetStatus200 = RewardResponse[];
+export type GetShopRewardsShopGetStatus200 = RewardResponse[]
 
-export type GetShopRewardsShopGetStatus422 = HTTPValidationError;
+export type GetShopRewardsShopGetStatus422 = HTTPValidationError
 
 export type GetShopRewardsShopGetOptions = {
   body?: never;
   path?: never;
   query?: GetShopRewardsShopGetQuery;
   headers?: never;
-};
+}
 
 export type GetShopRewardsShopGetResponses = {
   '200': GetShopRewardsShopGetStatus200;
   '422': GetShopRewardsShopGetStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type GetShopRewardsShopGetResponse = GetShopRewardsShopGetStatus200;
+export type GetShopRewardsShopGetResponse = GetShopRewardsShopGetStatus200

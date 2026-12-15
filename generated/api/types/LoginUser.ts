@@ -10,4 +10,4 @@ export type LoginUser = {
   user_id: number;
   name: string;
   role: UserRoleKey;
-};
+}

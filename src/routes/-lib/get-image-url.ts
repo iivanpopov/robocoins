@@ -1,4 +1,4 @@
-import type { Avatar } from '../-constants/constants'
+import type { Avatar } from '../-constants'
 
 const IMAGE_DIRECTORIES = {
   avatar: 'avatar',

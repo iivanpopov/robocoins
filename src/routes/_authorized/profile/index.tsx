@@ -1,8 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
-import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import PencilSimpleBoldIcon from '~icons/ph/pencil-simple-bold'
+
 import type { StudentProfileResponse } from '#/api/types'
+
+import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { AlertDialog, IconButton, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components/inline-error'
 import { Page } from '#/routes/-components/page'
@@ -25,7 +29,7 @@ const ProfilePage = () => {
       {!state.isEditing && <StudentProfile.Sky />}
       <Page.Header position="center">
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         {!state.isEditing && (
           <Page.Actions>
@@ -35,7 +39,7 @@ const ProfilePage = () => {
               title={t('profile.edit.action')}
               aria-label={t('profile.edit.action')}
             >
-              <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
+              <PencilSimpleBoldIcon />
             </IconButton>
           </Page.Actions>
         )}

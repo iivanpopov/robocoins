@@ -3,6 +3,8 @@ import { useBlocker, useNavigate, useRouteContext, useRouter } from '@tanstack/r
 import { useEffect, useRef, useState } from 'react'
 import * as v from 'valibot'
 
+import type { StudentProfileResponse } from '#/api/types'
+
 import { useEditStudentAvatarRingStudentStudentIdAvatarRingPatch } from '#/api/hooks/useEditStudentAvatarRingStudentStudentIdAvatarRingPatch'
 import { useEditStudentAvatarStudentStudentIdAvatarPatch } from '#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch'
 import { useEditStudentNicknameStudentStudentIdNicknamePatch } from '#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch'
@@ -12,16 +14,15 @@ import {
   getStudentByIdStudentStudentIdGetQueryKey,
   useGetStudentByIdStudentStudentIdGet,
 } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import type { StudentProfileResponse } from '#/api/types'
 import { useDisclosure } from '#/hooks/use-disclosure'
 import {
   AVATARS,
   type AvailableAvatarRing,
   type Avatar,
   type AvatarRing,
-} from '#/routes/-constants/constants'
+} from '#/routes/-constants'
 import { isAvatarRing, isAvatarRingAvailable } from '#/routes/-lib/avatar-ring'
-import { StudentNicknameSchema } from '#/routes/-schemas/student-nickname'
+import { StudentNicknameSchema } from '#/routes/-schemas'
 
 import {
   PROFILE_FIELDS,
@@ -68,13 +69,15 @@ export const useProfilePage = () => {
   const router = useRouter()
   const queryClient = useQueryClient()
 
-  const dirtyReference = useRef(false)
-  const avatarTimeoutReference = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const ringTimeoutReference = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const dirtyRef = useRef(false)
+  const avatarTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const ringTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const fieldVersionsRef = useRef({ avatar: 0, ring: 0 })
+  const inFlightRef = useRef({ avatar: 0, ring: 0 })
 
   const blocker = useBlocker({
-    shouldBlockFn: () => dirtyReference.current,
-    enableBeforeUnload: () => dirtyReference.current,
+    shouldBlockFn: () => dirtyRef.current,
+    enableBeforeUnload: () => dirtyRef.current,
     withResolver: true,
   })
 
@@ -107,7 +110,7 @@ export const useProfilePage = () => {
   })
 
   useEffect(() => {
-    dirtyReference.current = hasProfileChanges(
+    dirtyRef.current = hasProfileChanges(
       profile,
       editing.isOpen,
       nicknameDraft,
@@ -118,8 +121,8 @@ export const useProfilePage = () => {
 
   useEffect(() => {
     return () => {
-      clearTimeout(avatarTimeoutReference.current)
-      clearTimeout(ringTimeoutReference.current)
+      clearTimeout(avatarTimeoutRef.current)
+      clearTimeout(ringTimeoutRef.current)
     }
   }, [])
 
@@ -147,8 +150,8 @@ export const useProfilePage = () => {
 
   const handleCancelEditing = () => {
     if (isSaving) return
-    clearTimeout(avatarTimeoutReference.current)
-    clearTimeout(ringTimeoutReference.current)
+    clearTimeout(avatarTimeoutRef.current)
+    clearTimeout(ringTimeoutRef.current)
     setNicknameDraft(persistedNickname)
     setAvatarDraft(persistedAvatar)
     setRingDraft(persistedRing)
@@ -166,14 +169,17 @@ export const useProfilePage = () => {
   const savePersonalizationField = async (
     field: 'avatar' | 'ring',
     value: Avatar | AvailableAvatarRing,
+    version: number,
   ) => {
     const path = { student_id: studentId }
+    inFlightRef.current[field] += 1
     setFieldSaveStates((current) => ({ ...current, [field]: 'pending' }))
     try {
       const data =
         field === 'avatar'
           ? await avatarMutation.mutateAsync({ path, body: { new_avatar: value } })
           : await ringMutation.mutateAsync({ path, body: { new_avatar: value } })
+      if (fieldVersionsRef.current[field] !== version) return
       queryClient.setQueryData(
         getStudentByIdStudentStudentIdGetQueryKey({ path: { student_id: studentId } }),
         data,
@@ -181,32 +187,38 @@ export const useProfilePage = () => {
       setFieldSaveStates((current) => ({ ...current, [field]: 'saved' }))
       await syncProfileCaches()
     } catch {
-      setFieldSaveStates((current) => ({ ...current, [field]: 'error' }))
+      if (fieldVersionsRef.current[field] === version) {
+        setFieldSaveStates((current) => ({ ...current, [field]: 'error' }))
+      }
+    } finally {
+      inFlightRef.current[field] -= 1
     }
   }
 
   const handleAvatarSelect = (avatar: Avatar) => {
+    const version = ++fieldVersionsRef.current.avatar
     setAvatarDraft(avatar)
-    resetFieldSaveState('avatar')
-    clearTimeout(avatarTimeoutReference.current)
+    clearTimeout(avatarTimeoutRef.current)
 
-    if (avatar === persistedAvatar) return
+    if (!inFlightRef.current.avatar) resetFieldSaveState('avatar')
+    if (avatar === persistedAvatar && !inFlightRef.current.avatar) return
 
-    avatarTimeoutReference.current = setTimeout(() => {
-      void savePersonalizationField('avatar', avatar)
+    avatarTimeoutRef.current = setTimeout(() => {
+      void savePersonalizationField('avatar', avatar, version)
     }, AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS)
   }
 
   const handleRingSelect = (ring: AvailableAvatarRing) => {
     if (!isAvatarRingAvailable(ring)) return
+    const version = ++fieldVersionsRef.current.ring
     setRingDraft(ring)
-    resetFieldSaveState('ring')
-    clearTimeout(ringTimeoutReference.current)
+    clearTimeout(ringTimeoutRef.current)
 
-    if (ring === persistedRing) return
+    if (!inFlightRef.current.ring) resetFieldSaveState('ring')
+    if (ring === persistedRing && !inFlightRef.current.ring) return
 
-    ringTimeoutReference.current = setTimeout(() => {
-      void savePersonalizationField('ring', ring)
+    ringTimeoutRef.current = setTimeout(() => {
+      void savePersonalizationField('ring', ring, version)
     }, AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS)
   }
 
@@ -284,7 +296,11 @@ export const useProfilePage = () => {
   const persistedAvatar = getPersistedAvatar(profile)
   const persistedRing = getPersistedRing(profile)
   const avatarRing = profile?.avatar_ring ?? null
-  const isSaving = PROFILE_FIELDS.some((field) => fieldSaveStates[field] === 'pending')
+  const isSaving =
+    PROFILE_FIELDS.some((field) => fieldSaveStates[field] === 'pending') ||
+    avatarMutation.isPending ||
+    ringMutation.isPending ||
+    nicknameMutation.isPending
   const isNicknameSaving = fieldSaveStates.nickname === 'pending'
   const isNicknameEmpty = !nicknameDraft.trim()
   const hasNicknameChanges = nicknameDraft.trim() !== persistedNickname

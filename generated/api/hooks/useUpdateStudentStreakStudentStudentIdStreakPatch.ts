@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const updateStudentStreakStudentStudentIdStreakPatchMutationKey = () => [{ url: '/student/:student_id/streak' }] as const
 
-export function updateStudentStreakStudentStudentIdStreakPatchMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function updateStudentStreakStudentStudentIdStreakPatchMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = updateStudentStreakStudentStudentIdStreakPatchMutationKey()
   return mutationOptions<UpdateStudentStreakStudentStudentIdStreakPatchStatus200, ResponseErrorConfig<UpdateStudentStreakStudentStudentIdStreakPatchStatus422>, UpdateStudentStreakStudentStudentIdStreakPatchOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function updateStudentStreakStudentStudentIdStreakPatchMutationOptions<TC
 }
 
 /**
+ * `PATCH /student/{student_id}/streak`
  * @summary Update Student Streak
- * {@link /student/:student_id/streak}
  */
 export function useUpdateStudentStreakStudentStudentIdStreakPatch<TContext>(options: {
   mutation?: UseMutationOptions<UpdateStudentStreakStudentStudentIdStreakPatchStatus200, ResponseErrorConfig<UpdateStudentStreakStudentStudentIdStreakPatchStatus422>, UpdateStudentStreakStudentStudentIdStreakPatchOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

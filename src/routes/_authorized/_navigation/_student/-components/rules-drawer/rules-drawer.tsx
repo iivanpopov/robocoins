@@ -1,16 +1,19 @@
 import { useTranslate } from '@kanjou/react'
 
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
+import GavelBoldIcon from '~icons/ph/gavel-bold'
+import StarBoldIcon from '~icons/ph/star-bold'
+
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { Button, Drawer, Loader, Typography } from '#/components/ui'
 import { useDisclosure } from '#/hooks/use-disclosure'
-import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components/inline-error'
 
 import styles from './rules-drawer.module.css'
 
 const RULE_SECTIONS = [
-  { type: 'reward', title: 'profile.rules.reward', icon: 'i-ph:star-bold' },
-  { type: 'punish', title: 'profile.rules.punish', icon: 'i-ph:gavel-bold' },
+  { type: 'reward', title: 'profile.rules.reward', Icon: StarBoldIcon },
+  { type: 'punish', title: 'profile.rules.punish', Icon: GavelBoldIcon },
 ] as const
 
 interface RulesDrawerProps {
@@ -32,7 +35,7 @@ export const RulesDrawer = ({ className }: RulesDrawerProps) => {
     <Drawer.Root open={drawer.isOpen} onOpenChange={drawer.toggle} showSwipeHandle>
       <Drawer.Trigger render={<Button className={className} variant="link" />}>
         {t('profile.rules')}
-        <span aria-hidden="true" className="i-ph:caret-right-bold" />
+        <CaretRightBoldIcon />
       </Drawer.Trigger>
       <Drawer.Content>
         <Drawer.Header className={styles.header}>
@@ -58,7 +61,7 @@ export const RulesDrawer = ({ className }: RulesDrawerProps) => {
             RULE_SECTIONS.map((section) => (
               <section className={styles[section.type]} key={section.type}>
                 <h2 className={styles.heading}>
-                  <span aria-hidden="true" className={cn(styles.icon, section.icon)} />
+                  <section.Icon className={styles.icon} />
                   {t(section.title)}
                 </h2>
                 <ul className={styles.reasons}>

@@ -4,8 +4,9 @@ import {
   BLOCKED_WORD_HASHES,
   CYRILLIC_HOMOGLYPH_MAP,
   LATIN_HOMOGLYPH_MAP,
-} from '../constants/constants'
-import { BlockedReason } from '../constants/enums'
+  BlockedReason,
+} from '../constants'
+
 import { hashWord } from './hash-word'
 
 const MAX_PHRASE_WINDOW = 4

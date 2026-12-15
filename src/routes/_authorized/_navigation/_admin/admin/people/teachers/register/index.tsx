@@ -1,6 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -40,7 +42,7 @@ const TeacherRegistrationPage = () => {
           aria-label={t('admin.teachers.profile.back')}
           disabled={mutations.register.isPending}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.teachers.register.title')}</Page.Title>

@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
+import PlusBoldIcon from '~icons/ph/plus-bold'
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+
 import { Button, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -29,7 +32,7 @@ const TeachersPage = () => {
         </Page.Heading>
         <Page.Actions>
           <Button type="button" onClick={functions.handleRegister}>
-            <span aria-hidden="true" className="i-ph:plus-bold" />
+            <PlusBoldIcon />
             {t('action.register')}
           </Button>
         </Page.Actions>
@@ -52,7 +55,7 @@ const TeachersPage = () => {
       )}
       {state.isReady && !state.teachers.length && (
         <div className={styles.empty}>
-          <span aria-hidden="true" className="i-ph:users-three-bold" />
+          <UsersThreeBoldIcon />
           <p>
             {state.hasSearch && t('admin.teachers.search.empty')}
             {!state.hasSearch && t('teachers.empty')}

@@ -1,17 +1,18 @@
 import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
+import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+import PlusBoldIcon from '~icons/ph/plus-bold'
+import StorefrontBoldIcon from '~icons/ph/storefront-bold'
+import XBoldIcon from '~icons/ph/x-bold'
+
 import { Button, ChipGroup, InputGroup, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
 import { ThemedChip } from '#/routes/-components/themed-chip'
 
 import { RewardRow } from './-components/reward-row'
-import {
-  ALL_FILTER,
-  REWARD_FILTER_CATEGORY_OPTIONS,
-  REWARD_TYPE_OPTIONS,
-} from './-constants/constants'
+import { ALL_FILTER, REWARD_FILTER_CATEGORY_OPTIONS, REWARD_TYPE_OPTIONS } from './-constants'
 import { useCatalogPage } from './-hooks/use-catalog-page'
 import { getRewardError } from './-lib/get-reward-request-error'
 
@@ -33,7 +34,7 @@ const CatalogPage = () => {
         </Page.Heading>
         <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/catalog/create" />}>
-            <span className="i-ph:plus-bold" aria-hidden="true" />
+            <PlusBoldIcon />
             {t('admin.catalog.add')}
           </Button>
         </Page.Actions>
@@ -42,7 +43,7 @@ const CatalogPage = () => {
       <div className={styles.filters}>
         <InputGroup.Root>
           <InputGroup.Addon align="inline-start">
-            <span className="i-ph:magnifying-glass-bold" aria-hidden="true" />
+            <MagnifyingGlassBoldIcon />
           </InputGroup.Addon>
           <InputGroup.Input
             id="catalog-search"
@@ -59,7 +60,7 @@ const CatalogPage = () => {
                 onClick={functions.handleClearSearch}
                 title={t('action.clear-search.title')}
               >
-                <span className="i-ph:x-bold" aria-hidden="true" />
+                <XBoldIcon />
               </InputGroup.Button>
             </InputGroup.Addon>
           )}
@@ -128,7 +129,7 @@ const CatalogPage = () => {
 
       {!state.isPending && !state.isError && !state.rewards.length && (
         <div className={styles.empty}>
-          <span className="i-ph:storefront-bold" aria-hidden="true" />
+          <StorefrontBoldIcon />
           {!state.hasFilters && <p>{t('admin.catalog.empty')}</p>}
           {state.hasFilters && <p>{t('admin.catalog.empty.filtered')}</p>}
           {state.hasFilters && (

@@ -1,10 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 
+import CoinBoldIcon from '~icons/ph/coin-bold'
+import PencilSimpleBoldIcon from '~icons/ph/pencil-simple-bold'
+
 import type { StudentProfileResponse } from '#/api/types'
+import type { Avatar as AvatarName } from '#/routes/-constants'
+
 import { Drawer, IconButton } from '#/components/ui'
-import { cn } from '#/lib/cn'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import type { Avatar as AvatarName } from '#/routes/-constants/constants'
 
 import { BalanceChange } from './components/balance-change'
 import { RecentTransactions } from './components/recent-transactions'
@@ -58,10 +61,7 @@ export const StudentDrawer = (props: StudentDrawerProps) => {
                       <span aria-hidden="true">
                         {t('coins.amount', { count: props.student.balance })}
                       </span>
-                      <span
-                        aria-hidden="true"
-                        className={cn('i-ph:coin-bold', styles.balanceIcon)}
-                      />
+                      <CoinBoldIcon className={styles.balanceIcon} />
                     </span>
                   </span>
                 </button>
@@ -71,7 +71,7 @@ export const StudentDrawer = (props: StudentDrawerProps) => {
                   aria-label={t('student.profile.edit')}
                   title={t('student.profile.edit')}
                 >
-                  <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
+                  <PencilSimpleBoldIcon />
                 </IconButton>
               </Drawer.Title>
             </Drawer.Header>

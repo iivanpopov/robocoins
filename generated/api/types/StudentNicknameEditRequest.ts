@@ -10,4 +10,4 @@ export type StudentNicknameEditRequest = {
    * @type string
    */
   new_nickname: string;
-};
+}

@@ -1,15 +1,17 @@
 import { useQueries } from '@tanstack/react-query'
 import { useState } from 'react'
 
+import type { CourseCategoryKey } from '#/api/types'
+
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions } from '#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet'
 import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
-import type { CourseCategoryKey } from '#/api/types'
 import { useDisclosure } from '#/hooks/use-disclosure'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
+import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
 import type { AdminGroupRowData } from '../-components/admin-group-row'
-import { GROUP_FILTER_ALL } from '../-constants/constants'
+
+import { GROUP_FILTER_ALL } from '../-constants'
 
 export interface AdminGroupTeacherOption {
   userId: number

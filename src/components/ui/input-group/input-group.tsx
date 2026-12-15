@@ -1,5 +1,6 @@
-import { Input as InputPrimitive } from '@base-ui/react'
 import type { ComponentProps, MouseEvent } from 'react'
+
+import { Input as InputPrimitive } from '@base-ui/react'
 
 import { cn } from '#/lib/cn'
 

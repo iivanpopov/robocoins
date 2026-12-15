@@ -13,7 +13,7 @@ export const getGroupsByCourseIdGroupCourseCourseIdGetQueryKey = ({ path }: Omit
 
 type GetGroupsByCourseIdGroupCourseCourseIdGetQueryKey = ReturnType<typeof getGroupsByCourseIdGroupCourseCourseIdGetQueryKey>
 
-export function getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions({ path }: GetGroupsByCourseIdGroupCourseCourseIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions({ path }: GetGroupsByCourseIdGroupCourseCourseIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getGroupsByCourseIdGroupCourseCourseIdGetQueryKey({ path })
   return queryOptions<GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, ResponseErrorConfig<GetGroupsByCourseIdGroupCourseCourseIdGetStatus422>, GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions({ path }: 
 }
 
 /**
+ * `GET /group/course/{course_id}`
  * @summary Get Groups By Course Id
- * {@link /group/course/:course_id}
  */
 export function useGetGroupsByCourseIdGroupCourseCourseIdGet<TData = GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, TQueryData = GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, TQueryKey extends QueryKey = GetGroupsByCourseIdGroupCourseCourseIdGetQueryKey>({ path }: { path: GetGroupsByCourseIdGroupCourseCourseIdGetOptions['path'] | (() => GetGroupsByCourseIdGroupCourseCourseIdGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, ResponseErrorConfig<GetGroupsByCourseIdGroupCourseCourseIdGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

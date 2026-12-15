@@ -6,6 +6,7 @@ import { defineConfig, devices } from '@playwright/test'
 const HOST = process.env.WSL_DISTRO_NAME ? '[::1]' : '127.0.0.1'
 const DEV_HOST = process.env.WSL_DISTRO_NAME ? '::1' : '127.0.0.1'
 const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? `http://${HOST}:4173`
+const PREVIEW = `pnpm exec vp preview --host ${DEV_HOST} --port 4173 --strictPort`
 const LOCAL_BROWSER_LIBS_DIR = resolve(process.cwd(), '.playwright-libs')
 
 const getLaunchOptions = () => {
@@ -46,8 +47,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `pnpm exec vp dev --host ${DEV_HOST} --port 4173`,
+    command: process.env.PLAYWRIGHT_PREBUILT === '1' ? PREVIEW : `pnpm build && ${PREVIEW}`,
+    env: { VITE_API_URL: '/api', VITE_SENTRY_DSN: '', SENTRY_AUTH_TOKEN: '' },
     url: BASE_URL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: !!process.env.PLAYWRIGHT_BASE_URL,
+    timeout: 120_000,
   },
 })

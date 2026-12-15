@@ -2,6 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
+import KeyBoldIcon from '~icons/ph/key-bold'
+import LockSimpleBoldIcon from '~icons/ph/lock-simple-bold'
+import LockSimpleOpenBoldIcon from '~icons/ph/lock-simple-open-bold'
+import SignOutBoldIcon from '~icons/ph/sign-out-bold'
+
 import { Button, Drawer, IconButton, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -9,7 +16,7 @@ import { isForbiddenError } from '#/routes/-lib/request-error'
 
 import { TeacherResultPanel } from '../../-components/teacher-result-panel'
 import { TeacherUnavailable } from '../../-components/teacher-unavailable'
-import { TeacherAccessAction } from '../../-constants/enum'
+import { TeacherAccessAction } from '../../-constants'
 import { useTeacherAccessPage } from '../../-hooks/use-teacher-access-page'
 import { parseTeacherIdParams } from '../../-lib/parse-teacher-params'
 
@@ -18,7 +25,7 @@ import styles from './index.module.css'
 const ACCESS_ACTIONS = [
   {
     value: TeacherAccessAction.Block,
-    icon: 'i-ph:lock-simple-bold',
+    Icon: LockSimpleBoldIcon,
     title: 'admin.teachers.access.block',
     description: 'admin.teachers.access.block-description',
     confirmTitle: 'admin.teachers.access.block-confirm-title',
@@ -30,7 +37,7 @@ const ACCESS_ACTIONS = [
   },
   {
     value: TeacherAccessAction.Unblock,
-    icon: 'i-ph:lock-simple-open-bold',
+    Icon: LockSimpleOpenBoldIcon,
     title: 'admin.teachers.access.unblock',
     description: 'admin.teachers.access.unblock-description',
     confirmTitle: 'admin.teachers.access.unblock-confirm-title',
@@ -42,7 +49,7 @@ const ACCESS_ACTIONS = [
   },
   {
     value: TeacherAccessAction.ResetCode,
-    icon: 'i-ph:key-bold',
+    Icon: KeyBoldIcon,
     title: 'admin.teachers.access.reset-code',
     description: 'admin.teachers.access.reset-code-description',
     confirmTitle: 'access.code.reset-confirm-title',
@@ -54,7 +61,7 @@ const ACCESS_ACTIONS = [
   },
   {
     value: TeacherAccessAction.RevokeSessions,
-    icon: 'i-ph:sign-out-bold',
+    Icon: SignOutBoldIcon,
     title: 'access.sessions.end',
     description: 'admin.teachers.access.revoke-sessions-description',
     confirmTitle: 'access.sessions.confirm-title',
@@ -111,7 +118,7 @@ const TeacherAccessPage = () => {
           render={<Link to="/admin/people/teachers/$userId" params={{ userId: state.teacherId }} />}
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.teachers.access.title')}</Page.Title>
@@ -150,13 +157,13 @@ const TeacherAccessPage = () => {
                 onClick={() => functions.handleActionSelect(actionItem.value)}
               >
                 <span aria-hidden="true" className={styles.actionIcon}>
-                  <span className={actionItem.icon} />
+                  <actionItem.Icon />
                 </span>
                 <span className={styles.actionCopy}>
                   <span className={styles.actionTitle}>{t(actionItem.title)}</span>
                   <span className={styles.actionDescription}>{t(actionItem.description)}</span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
+                <CaretRightBoldIcon />
               </button>
             ))}
           </div>

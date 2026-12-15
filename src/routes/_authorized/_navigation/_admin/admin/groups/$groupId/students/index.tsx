@@ -1,6 +1,10 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+
 import {
   AlertDialog,
   Button,
@@ -18,6 +22,7 @@ import { isForbiddenError } from '#/routes/-lib/request-error'
 import { GroupEmptyState } from '../../-components/group-empty-state'
 import { parseGroupIdParams } from '../../-lib/parse-group-params'
 import { MembershipResultPanel } from '../../../-components/membership-result-panel'
+
 import { MembershipStudentOption } from './-components/membership-student-option'
 import { useGroupStudentsPage } from './-hooks/use-group-students-page'
 
@@ -67,7 +72,7 @@ const GroupStudentsPage = () => {
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
           title={t('admin.groups.back-to-group')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.groups.membership.title')}</Page.Title>
@@ -89,7 +94,7 @@ const GroupStudentsPage = () => {
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:users-three-bold"
+          icon={UsersThreeBoldIcon}
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >
@@ -151,7 +156,7 @@ const GroupStudentsPage = () => {
               <>
                 <InputGroup.Root>
                   <InputGroup.Addon aria-hidden="true">
-                    <span className="i-ph:magnifying-glass-bold" />
+                    <MagnifyingGlassBoldIcon />
                   </InputGroup.Addon>
                   <InputGroup.Input
                     type="search"

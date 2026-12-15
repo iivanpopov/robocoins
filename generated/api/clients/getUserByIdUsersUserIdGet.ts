@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { GetUserByIdUsersUserIdGetOptions, GetUserByIdUsersUserIdGetResponses } from '../types/GetUserByIdUsersUserIdGet'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `GET /users/{user_id}`
  * @summary Get User By Id
- * {@link /users/:user_id}
  */
 export function getUserByIdUsersUserIdGet<ThrowOnError extends boolean = true>(options: Options<GetUserByIdUsersUserIdGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetUserByIdUsersUserIdGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'GET', url: '/users/{user_id}', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<GetUserByIdUsersUserIdGetResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<GetUserByIdUsersUserIdGetResponses, ThrowOnError>({ method: 'GET', url: '/users/{user_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

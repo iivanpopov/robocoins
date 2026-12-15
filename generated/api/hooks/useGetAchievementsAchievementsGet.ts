@@ -13,7 +13,7 @@ export const getAchievementsAchievementsGetQueryKey = () => [{ url: '/achievemen
 
 type GetAchievementsAchievementsGetQueryKey = ReturnType<typeof getAchievementsAchievementsGetQueryKey>
 
-export function getAchievementsAchievementsGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getAchievementsAchievementsGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getAchievementsAchievementsGetQueryKey()
   return queryOptions<GetAchievementsAchievementsGetStatus200, ResponseErrorConfig<Error>, GetAchievementsAchievementsGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getAchievementsAchievementsGetQueryOptions(config: Partial<Omit<
 }
 
 /**
+ * `GET /achievements`
  * @summary Get Achievements
- * {@link /achievements}
  */
 export function useGetAchievementsAchievementsGet<TData = GetAchievementsAchievementsGetStatus200, TQueryData = GetAchievementsAchievementsGetStatus200, TQueryKey extends QueryKey = GetAchievementsAchievementsGetQueryKey>(options: {
   query?: Partial<QueryObserverOptions<GetAchievementsAchievementsGetStatus200, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

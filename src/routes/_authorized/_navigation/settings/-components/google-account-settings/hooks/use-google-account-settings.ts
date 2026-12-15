@@ -1,7 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { useDisclosure } from '#/hooks/use-disclosure'
-import { getGoogleLink, startGoogleOAuth, unlinkGoogleAccount } from '#/routes/-lib/google-oauth'
+import {
+  getGoogleLink,
+  startGoogleOAuth,
+  unlinkGoogleAccount,
+} from '#/routes/-features/google-oauth'
 
 export const useGoogleAccountSettings = (userId: number) => {
   const unlinkDialog = useDisclosure()

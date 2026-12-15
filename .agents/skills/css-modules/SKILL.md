@@ -9,8 +9,8 @@ description: CSS Modules styling, class naming, and data-attribute state standar
 
 - **CSS Modules only**: Write all component and page styles in `*.module.css` using `var(--*)` tokens from `src/assets/styles/global.css`. Reuse existing tokens for colors, spacing, radii, and sizing instead of raw values.
 - **Global files**: Keep `src/assets/styles/` (`global.css`, `transitions.css`, `motion.css`, `normalize.css`, `fonts.css`) strictly for tokens, resets, global transition settings, and reusable animations.
-- **Icons**: Use UnoCSS (`i-*`) exclusively for icons, and size or color them through a local module class: `cn('i-ph:coin-bold', styles.icon)`.
-- **Accessibility utilities**: Use `<VisuallyHidden>` from `src/components/ui/visually-hidden` for screen-reader-only content so JSX stays limited to `styles.*` and `i-*` icon classes.
+- **Icons**: Import SVG components from `~icons/ph/...` or `~icons/logos/...` and size or color them through a local module class: `<CoinBoldIcon className={styles.icon} />`.
+- **Accessibility utilities**: Use `<VisuallyHidden>` from `src/components/ui/visually-hidden` for screen-reader-only content.
 - **Scoping**: Keep all selectors local to the module; use `:global()` only when integrating a third-party library that exposes neither slots nor `className`.
 
 ## Class Naming & Structure
@@ -76,5 +76,5 @@ Before finishing any styling change, verify every item:
 - Root wrapper is `.root`; every class name is `camelCase`, semantic, and passes the redesign test.
 - Zero modifier classes in `*.module.css`; every state, variant, tone, size, orientation, and side uses `data-*` (presence-only for booleans) or Base UI `aria-*`.
 - CSS nesting depth is at most 3 levels; no `:global()` outside forced third-party integration.
-- JSX uses only `styles.*`, `i-*` icon classes, and `<VisuallyHidden>` for screen-reader-only text.
+- JSX uses `styles.*` classes, SVG icon components, and `<VisuallyHidden>` for screen-reader-only text.
 - `pnpm lint:css` and `pnpm check` pass cleanly.

@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponses } from '../types/RemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `DELETE /group/id/{group_id}/student/{student_id}`
  * @summary Remove Group Student
- * {@link /group/id/:group_id/student/:student_id}
  */
 export function removeGroupStudentGroupIdGroupIdStudentStudentIdDelete<ThrowOnError extends boolean = true>(options: Options<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, ThrowOnError>): Unwrappable<RequestResult<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'DELETE', url: '/group/id/{group_id}/student/{student_id}', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponses, ThrowOnError>({ method: 'DELETE', url: '/group/id/{group_id}/student/{student_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

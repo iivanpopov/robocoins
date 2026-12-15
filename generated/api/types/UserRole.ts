@@ -9,4 +9,4 @@ export const UserRole = {
   Admin: 'admin',
 } as const;
 
-export type UserRoleKey = (typeof UserRole)[keyof typeof UserRole];
+export type UserRoleKey = (typeof UserRole)[keyof typeof UserRole]

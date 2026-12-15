@@ -1,6 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 
-import { cn } from '#/lib/cn'
+import CoinBoldIcon from '~icons/ph/coin-bold'
+
 import { formatSignedAmount } from '#/routes/-lib/format-signed-amount'
 
 import { ReasonIcon } from '../../../reason-icon'
@@ -43,7 +44,7 @@ export const HistoryPreviewRow = ({ transaction, date, today }: HistoryPreviewRo
       </span>
       <span className={styles.amount} data-deposit={transaction.isDeposit || undefined}>
         {formatSignedAmount(transaction.signedAmount)}
-        <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.coin)} />
+        <CoinBoldIcon className={styles.coin} />
       </span>
     </li>
   )

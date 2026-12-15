@@ -1,11 +1,13 @@
+import StarFourBoldIcon from '~icons/ph/star-four-bold'
+
 import { Avatar, type AvatarProps } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { AVATARS } from '#/routes/-constants/constants'
+import { AVATARS } from '#/routes/-constants'
 import { isAvatarRing } from '#/routes/-lib/avatar-ring'
 import { getAvatarUrl } from '#/routes/-lib/get-image-url'
 import { getInitial } from '#/routes/-lib/get-initial'
 
-import { FLAME_PATH } from './constants/constants'
+import { FLAME_PATH } from './constants'
 
 import styles from './user-avatar.module.css'
 
@@ -57,10 +59,10 @@ export const UserAvatar = ({ avatar, avatarRing, size, className, name }: UserAv
           )}
           {ring === 'star' && (
             <>
-              <span className={cn('i-ph:star-four-bold', styles.starTop)} />
-              <span className={cn('i-ph:star-four-bold', styles.starRight)} />
-              <span className={cn('i-ph:star-four-bold', styles.starBottom)} />
-              <span className={cn('i-ph:star-four-bold', styles.starLeft)} />
+              <StarFourBoldIcon className={styles.starTop} />
+              <StarFourBoldIcon className={styles.starRight} />
+              <StarFourBoldIcon className={styles.starBottom} />
+              <StarFourBoldIcon className={styles.starLeft} />
             </>
           )}
         </span>

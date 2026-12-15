@@ -1,10 +1,13 @@
-import { useTranslate } from '@kanjou/react'
 import type { ReactNode } from 'react'
 
+import { useTranslate } from '@kanjou/react'
+
+import GavelBoldIcon from '~icons/ph/gavel-bold'
+import StarBoldIcon from '~icons/ph/star-bold'
+
 import { Button, ChipGroup, Drawer, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components/inline-error'
-import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants/enum'
+import { AwardDirection } from '#/routes/_authorized/_teacher/group/-constants'
 
 import { useBalanceChange } from './hooks/use-balance-change'
 
@@ -64,7 +67,7 @@ export const BalanceChange = (props: BalanceChangeProps) => {
           >
             {mutations.createAwardMutation.isPending && state.isPlus && <Loader />}
             {(!mutations.createAwardMutation.isPending || state.isMinus) && (
-              <span aria-hidden="true" className={cn('i-ph:star-bold', styles.coinIcon)} />
+              <StarBoldIcon className={styles.coinIcon} />
             )}
           </Button>
           <Button
@@ -78,7 +81,7 @@ export const BalanceChange = (props: BalanceChangeProps) => {
           >
             {mutations.createAwardMutation.isPending && state.isMinus && <Loader />}
             {(!mutations.createAwardMutation.isPending || state.isPlus) && (
-              <span aria-hidden="true" className={cn('i-ph:gavel-bold', styles.coinIcon)} />
+              <GavelBoldIcon className={styles.coinIcon} />
             )}
           </Button>
         </div>

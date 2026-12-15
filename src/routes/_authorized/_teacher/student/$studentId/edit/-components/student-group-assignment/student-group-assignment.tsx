@@ -1,13 +1,16 @@
 import { useTranslate } from '@kanjou/react'
 import { useState } from 'react'
 
+import PlusBoldIcon from '~icons/ph/plus-bold'
+
+import type { Avatar as AvatarName } from '#/routes/-constants'
+
 import { AlertDialog, Button, Loader, SectionHeader } from '#/components/ui'
 import { InlineError } from '#/routes/-components/inline-error'
-import type { Avatar as AvatarName } from '#/routes/-constants/constants'
 
 import { GroupPicker } from './components/group-picker'
 import { MembershipRow } from './components/membership-row'
-import { CONFIRM_LABELS } from './constants/constants'
+import { CONFIRM_LABELS } from './constants'
 import { useStudentGroupAssignment } from './hooks/use-student-group-assignment'
 
 import styles from './student-group-assignment.module.css'
@@ -49,7 +52,7 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
             onClick={assignment.functions.handleOpenAdd}
             disabled={!options.groups.length || isBusy}
           >
-            <span aria-hidden="true" className="i-ph:plus-bold" />
+            <PlusBoldIcon />
             {t('student.edit.groups.add-action')}
           </Button>
         </SectionHeader.Action>

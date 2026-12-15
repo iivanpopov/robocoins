@@ -13,14 +13,19 @@ export const readExpiringStorage = <Schema extends v.GenericSchema>(
   key: string,
   schema: Schema,
 ): v.InferOutput<Schema> | null => {
-  const raw = localStorage.getItem(key)
+  let raw: string | null
+  try {
+    raw = localStorage.getItem(key)
+  } catch {
+    return null
+  }
   if (!raw) return null
 
   const envelope = v.safeParse(ExpiringStorageEnvelopeSchema, raw)
   if (!envelope.success) return null
 
   if (envelope.output.expiresAt <= Date.now()) {
-    localStorage.removeItem(key)
+    removeStorageItem(key)
     return null
   }
 
@@ -29,11 +34,17 @@ export const readExpiringStorage = <Schema extends v.GenericSchema>(
 }
 
 export const writeExpiringStorage = (key: string, value: unknown, ttlInMs: number) => {
-  localStorage.setItem(
-    key,
-    JSON.stringify({
-      value,
-      expiresAt: Date.now() + ttlInMs,
-    }),
-  )
+  try {
+    localStorage.setItem(key, JSON.stringify({ value, expiresAt: Date.now() + ttlInMs }))
+  } catch {
+    return
+  }
+}
+
+export const removeStorageItem = (key: string) => {
+  try {
+    localStorage.removeItem(key)
+  } catch {
+    return
+  }
 }

@@ -1,6 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { Button, Field, IconButton, Input } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -8,6 +10,7 @@ import { RequestError } from '#/routes/-components/request-error'
 import { CourseCategoryChips } from '../-components/course-category-chips'
 import { CourseForm } from '../-components/course-form'
 import { ResultPanel } from '../-components/result-panel'
+
 import { useCreateCoursePage } from './-hooks/use-create-course-page'
 
 import styles from './index.module.css'
@@ -25,7 +28,7 @@ const CreateCoursePage = () => {
           render={<Link to="/admin/courses" />}
           title={t('admin.courses.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.courses.create.title')}</Page.Title>

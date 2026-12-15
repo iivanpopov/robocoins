@@ -1,6 +1,10 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import BooksBoldIcon from '~icons/ph/books-bold'
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+
 import { Button, Field, IconButton, Loader, Select } from '#/components/ui'
 import { CategoryIcon } from '#/routes/-components/category-icon'
 import { Page } from '#/routes/-components/page'
@@ -12,6 +16,7 @@ import { GroupEmptyState } from '../../-components/group-empty-state'
 import { GroupForm } from '../../-components/group-form'
 import { GroupResultPanel } from '../../-components/group-result-panel'
 import { parseGroupIdParams } from '../../-lib/parse-group-params'
+
 import { useGroupCoursePage } from './-hooks/use-group-course-page'
 
 const GroupCourseRoute = () => {
@@ -53,7 +58,7 @@ const GroupCoursePage = () => {
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
           title={t('admin.groups.back-to-group')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.groups.change-course.title')}</Page.Title>
@@ -78,7 +83,7 @@ const GroupCoursePage = () => {
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:users-three-bold"
+          icon={UsersThreeBoldIcon}
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >
@@ -90,7 +95,7 @@ const GroupCoursePage = () => {
 
       {!!state.group && !state.isError && !state.courses.length && (
         <GroupEmptyState
-          icon="i-ph:books-bold"
+          icon={BooksBoldIcon}
           title={t('admin.groups.change-course.courses-empty-title')}
           description={t('admin.groups.change-course.courses-empty-description')}
         >

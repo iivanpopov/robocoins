@@ -19,4 +19,4 @@ export type GroupCreateRequest = {
    * @type array | undefined
    */
   teacher_ids?: number[];
-};
+}

@@ -1,5 +1,7 @@
 import type { ComponentProps } from 'react'
 
+import CircleNotchBoldIcon from '~icons/ph/circle-notch-bold'
+
 import { cn } from '#/lib/cn'
 
 import styles from './loader.module.css'
@@ -22,7 +24,7 @@ export const Loader = ({ grow, label, className, ...props }: LoaderProps) => {
       data-grow={grow || undefined}
       className={cn(styles.root, className)}
     >
-      <div aria-hidden="true" className={cn('i-ph:circle-notch-bold', styles.icon)} />
+      <CircleNotchBoldIcon className={styles.icon} />
     </div>
   )
 }

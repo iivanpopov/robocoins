@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { GetAchievementsAchievementsGetOptions, GetAchievementsAchievementsGetResponses } from '../types/GetAchievementsAchievementsGet'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `GET /achievements`
  * @summary Get Achievements
- * {@link /achievements}
  */
 export function getAchievementsAchievementsGet<ThrowOnError extends boolean = true>(options: Options<GetAchievementsAchievementsGetOptions, ThrowOnError> = {}): Unwrappable<RequestResult<GetAchievementsAchievementsGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'GET', url: '/achievements', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<GetAchievementsAchievementsGetResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<GetAchievementsAchievementsGetResponses, ThrowOnError>({ method: 'GET', url: '/achievements', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

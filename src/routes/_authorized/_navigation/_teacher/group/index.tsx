@@ -8,7 +8,7 @@ import { InlineError } from '#/routes/-components/inline-error'
 import { LearningCard } from '#/routes/-components/learning-card'
 import { Page } from '#/routes/-components/page'
 import { ThemedChip } from '#/routes/-components/themed-chip'
-import { ALL_COURSE_CATEGORIES, WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants/constants'
+import { ALL_COURSE_CATEGORIES, WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
 import { queryClient } from '#/routes/-lib/query'
 
 import { useGroupPage } from './-hooks/use-group-page'

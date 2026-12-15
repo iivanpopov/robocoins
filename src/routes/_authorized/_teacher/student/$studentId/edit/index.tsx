@@ -2,6 +2,13 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import ArrowsClockwiseBoldIcon from '~icons/ph/arrows-clockwise-bold'
+import CheckBoldIcon from '~icons/ph/check-bold'
+import EyeBoldIcon from '~icons/ph/eye-bold'
+import EyeSlashBoldIcon from '~icons/ph/eye-slash-bold'
+import LockSimpleBoldIcon from '~icons/ph/lock-simple-bold'
+
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
@@ -16,7 +23,6 @@ import {
   Loader,
   Popover,
 } from '#/components/ui'
-import { cn } from '#/lib/cn'
 import { AvatarPicker } from '#/routes/-components/avatar-picker'
 import { EffectPicker } from '#/routes/-components/effect-picker'
 import { InlineError } from '#/routes/-components/inline-error'
@@ -50,11 +56,13 @@ const StudentEditPage = () => {
 
   const t = useTranslate()
 
+  const VisibilityIcon = state.isPasswordVisible ? EyeSlashBoldIcon : EyeBoldIcon
+
   return (
     <Page.Root className={styles.page}>
       <Page.Header align="end" position="center">
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         {!queries.student.isPending && !queries.student.isError && (
           <Page.Heading>
@@ -98,9 +106,7 @@ const StudentEditPage = () => {
                       title={t('action.save-nickname')}
                     >
                       {mutations.nickname.isPending && <Loader />}
-                      {!mutations.nickname.isPending && (
-                        <span aria-hidden="true" className="i-ph:check-bold" />
-                      )}
+                      {!mutations.nickname.isPending && <CheckBoldIcon />}
                     </IconButton>
                   )}
                   {!state.canSaveNickname && !mutations.nickname.isPending && (
@@ -118,7 +124,7 @@ const StudentEditPage = () => {
                           />
                         }
                       >
-                        <span aria-hidden="true" className="i-ph:check-bold" />
+                        <CheckBoldIcon />
                       </Popover.Trigger>
                       <Popover.Content side="top" align="end" className={styles.hintPopover}>
                         <Popover.Description className={styles.hintDescription}>
@@ -137,7 +143,7 @@ const StudentEditPage = () => {
                 <div className={styles.passwordRow}>
                   <InputGroup.Root>
                     <InputGroup.Addon align="inline-start">
-                      <span aria-hidden="true" className="i-ph:lock-simple-bold" />
+                      <LockSimpleBoldIcon />
                     </InputGroup.Addon>
                     <InputGroup.Input
                       id="student-edit-password"
@@ -157,15 +163,7 @@ const StudentEditPage = () => {
                         aria-pressed={state.isPasswordVisible}
                       >
                         {queries.credentials.isPending && <Loader />}
-                        {!queries.credentials.isPending && (
-                          <span
-                            aria-hidden="true"
-                            className={cn(
-                              state.isPasswordVisible && 'i-ph:eye-slash-bold',
-                              !state.isPasswordVisible && 'i-ph:eye-bold',
-                            )}
-                          />
-                        )}
+                        {!queries.credentials.isPending && <VisibilityIcon />}
                       </InputGroup.Button>
                     </InputGroup.Addon>
                   </InputGroup.Root>
@@ -177,9 +175,7 @@ const StudentEditPage = () => {
                     title={t('student.password.regenerate')}
                   >
                     {mutations.passwordRegeneration.isPending && <Loader />}
-                    {!mutations.passwordRegeneration.isPending && (
-                      <span aria-hidden="true" className="i-ph:arrows-clockwise-bold" />
-                    )}
+                    {!mutations.passwordRegeneration.isPending && <ArrowsClockwiseBoldIcon />}
                   </IconButton>
                 </div>
                 {queries.credentials.isError && (

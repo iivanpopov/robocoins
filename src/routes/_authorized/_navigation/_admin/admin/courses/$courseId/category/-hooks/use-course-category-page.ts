@@ -1,11 +1,12 @@
 import { useParams } from '@tanstack/react-router'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import type { CourseCategoryKey } from '#/api/types'
+
 import { useForm } from '#/hooks/use-form'
 
 import { useCourseRecord } from '../../-hooks/use-course-record'
-import { ChangeCourseCategoryStateSchema } from '../../../-schemas/schemas'
+import { ChangeCourseCategoryStateSchema } from '../../../-schemas'
 
 export const useCourseCategoryPage = () => {
   const params = useParams({
@@ -15,7 +16,7 @@ export const useCourseCategoryPage = () => {
   const courseId = params.courseId
 
   const [selectedCategory, setSelectedCategory] = useState<CourseCategoryKey | null>(null)
-  const syncedCategoryReference = useRef<CourseCategoryKey | null>(null)
+  const syncedCategoryRef = useRef<CourseCategoryKey | null>(null)
 
   const courseData = useCourseRecord(courseId)
 
@@ -25,13 +26,17 @@ export const useCourseCategoryPage = () => {
     shouldValidateOnChange: true,
   })
 
+  const handleSyncCategory = useEffectEvent((category: CourseCategoryKey) => {
+    form.handleChange('category', category)
+  })
+
   useEffect(() => {
     const course = courseData.course
     if (!course) return
-    if (syncedCategoryReference.current === course.category) return
-    syncedCategoryReference.current = course.category
-    form.handleChange('category', course.category)
-  }, [courseData.course, form.handleChange])
+    if (syncedCategoryRef.current === course.category) return
+    syncedCategoryRef.current = course.category
+    handleSyncCategory(course.category)
+  }, [courseData.course])
 
   const handleSubmit = form.handleSubmit((values) => {
     if (!courseData.course || selectedCategory) return

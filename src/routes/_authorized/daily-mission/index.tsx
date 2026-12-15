@@ -1,10 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 
-import { getDailyTaskDailyStudentIdDailyTaskGetQueryOptions } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import StarFourBoldIcon from '~icons/ph/star-four-bold'
+
 import type { StudentProfileResponse } from '#/api/types'
+
+import { getDailyTaskDailyStudentIdDailyTaskGetQueryOptions } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
 import { Button, IconButton, Input, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
 import { InlineError } from '#/routes/-components/inline-error'
 import { Page } from '#/routes/-components/page'
 import { getHomePathByRole } from '#/routes/-lib/get-home-path'
@@ -23,7 +26,7 @@ const DailyMissionPage = () => {
     <Page.Root render={<main />} className={styles.page}>
       <Page.Header align="end" position="center" className={styles.header}>
         <IconButton onClick={functions.handleHome} title={t('navigation.home')}>
-          <span className="i-ph:arrow-left-bold" aria-hidden="true" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('daily-mission.title')}</Page.Title>
@@ -96,10 +99,7 @@ const DailyMissionPage = () => {
                         onChange={() => functions.handleSelectAnswer(option)}
                       />
                       <span>{option}</span>
-                      <span
-                        className={cn(styles.signal, 'i-ph:star-four-bold')}
-                        aria-hidden="true"
-                      />
+                      <StarFourBoldIcon className={styles.signal} />
                     </label>
                   ))}
                 </fieldset>

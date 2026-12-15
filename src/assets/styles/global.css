@@ -9,6 +9,11 @@
   margin: 0;
 }
 
+:where(svg[data-icon]) {
+  display: inline-block;
+  vertical-align: middle;
+}
+
 :root {
   --background: #fff;
   --foreground: #010101;

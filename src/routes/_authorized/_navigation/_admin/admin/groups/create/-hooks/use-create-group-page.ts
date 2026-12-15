@@ -1,14 +1,15 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 
+import type { GroupCreateRequest, GroupResponse } from '#/api/types'
+
 import { useCreateGroupGroupCreatePost } from '#/api/hooks/useCreateGroupGroupCreatePost'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
-import type { GroupCreateRequest, GroupResponse } from '#/api/types'
 import { useForm } from '#/hooks/use-form'
 
 import { useTeacherOptions } from '../../-hooks/use-teacher-options'
 import { invalidateGroupCaches } from '../../-lib/invalidate-group-caches'
-import { CreateGroupStateSchema } from '../../-schemas/schemas'
+import { CreateGroupStateSchema } from '../../-schemas'
 
 export const useCreateGroupPage = () => {
   const [createdGroup, setCreatedGroup] = useState<GroupResponse | null>(null)
@@ -36,7 +37,7 @@ export const useCreateGroupPage = () => {
     if (createGroupMutation.isPending || createdGroup) return
     const body: GroupCreateRequest = {
       name: value.name.trim(),
-      course_id: Number(value.courseId),
+      course_id: value.courseId,
     }
     if (value.teacherIds.length) body.teacher_ids = value.teacherIds
     try {

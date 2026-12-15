@@ -66,16 +66,20 @@ const FieldError = ({ className, children, errors, ...props }: FieldErrorProps) 
     if (children) return children
     if (!errors || !errors.length) return null
 
-    const uniqueErrors = [...new Map(errors.map((error) => [error?.message, error])).values()]
+    const uniqueMessages = [
+      ...new Set(
+        errors.map((error) => error?.message).filter((message): message is string => !!message),
+      ),
+    ]
 
-    if (uniqueErrors.length === 1) return uniqueErrors[0]?.message
+    if (!uniqueMessages.length) return null
+    if (uniqueMessages.length === 1) return uniqueMessages[0]
 
     return (
       <ul className={styles.errorList}>
-        {uniqueErrors.map(
-          (error, index) =>
-            !!error?.message && <li key={`${error.message}-${index}`}>{error.message}</li>,
-        )}
+        {uniqueMessages.map((message) => (
+          <li key={message}>{message}</li>
+        ))}
       </ul>
     )
   }, [children, errors])

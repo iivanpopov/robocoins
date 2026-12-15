@@ -20,7 +20,7 @@ export const AppNavbar = () => {
           onClick={() => navbar.handleNavigate(item.to)}
           aria-label={t(item.label)}
         >
-          <div aria-hidden="true" className={item.icon} />
+          <item.Icon />
           <span>{t(item.label)}</span>
         </Navbar.Item>
       ))}

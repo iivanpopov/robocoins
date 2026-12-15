@@ -1,5 +1,6 @@
-import { act, renderHook } from '@testing-library/react'
 import type { BaseSyntheticEvent } from 'react'
+
+import { act, renderHook } from '@testing-library/react'
 import * as v from 'valibot'
 import { expect, it, vi } from 'vite-plus/test'
 
@@ -174,7 +175,7 @@ it('Should clear only the changed field error when shouldValidateOnChange is dis
   expect(result.current.errors).toStrictEqual({ last: 'last-required' })
 })
 
-it('Should validate all fields on handleChange when shouldValidateOnChange is enabled', () => {
+it('Should validate only the changed field on handleChange when shouldValidateOnChange is enabled', () => {
   const { result } = renderHook(() =>
     useForm<ProfileValues>({
       initialValues: { first: '', last: '' },
@@ -189,11 +190,18 @@ it('Should validate all fields on handleChange when shouldValidateOnChange is en
 
   expect(result.current.errors).toStrictEqual({
     first: 'first-too-short',
+  })
+
+  act(() => {
+    result.current.setError('last', 'last-required')
+    result.current.handleChange('first', 'Ada')
+  })
+
+  expect(result.current.errors).toStrictEqual({
     last: 'last-required',
   })
 
   act(() => {
-    result.current.handleChange('first', 'Ada')
     result.current.handleChange('last', 'Lovelace')
   })
 
@@ -851,4 +859,112 @@ it('Should keep stable method references across rerenders and state updates', ()
   expect(result.current.handleSubmit).toBe(initialMethods.handleSubmit)
   expect(result.current.reset).toBe(initialMethods.reset)
   expect(result.current.setError).toBe(initialMethods.setError)
+})
+
+it('Should ignore concurrent handleSubmit calls while submission is in flight', async () => {
+  const { result } = renderHook(() =>
+    useForm<ProfileValues>({
+      initialValues: { first: 'Ada', last: 'Lovelace' },
+      schema: ProfileSchema,
+    }),
+  )
+
+  const deferred = createDeferred()
+  const onValid = vi.fn(() => deferred.promise)
+  const firstPreventDefault = vi.fn()
+  const secondPreventDefault = vi.fn()
+  const firstEvent = { preventDefault: firstPreventDefault } as unknown as BaseSyntheticEvent
+  const secondEvent = { preventDefault: secondPreventDefault } as unknown as BaseSyntheticEvent
+
+  const submit = result.current.handleSubmit(onValid)
+  let firstPromise: Promise<void> | undefined
+  let secondPromise: Promise<void> | undefined
+
+  act(() => {
+    firstPromise = submit(firstEvent)
+    secondPromise = submit(secondEvent)
+  })
+
+  await act(async () => {
+    await secondPromise
+  })
+
+  expect(firstPreventDefault).toHaveBeenCalledTimes(1)
+  expect(secondPreventDefault).toHaveBeenCalledTimes(1)
+  expect(onValid).toHaveBeenCalledTimes(1)
+  expect(result.current.isSubmitting).toBe(true)
+
+  await act(async () => {
+    deferred.resolve()
+    await firstPromise
+  })
+
+  expect(result.current.isSubmitting).toBe(false)
+
+  await act(async () => {
+    await submit()
+  })
+
+  expect(onValid).toHaveBeenCalledTimes(2)
+})
+
+it('Should infer transformed schema output type in handleSubmit onValid', async () => {
+  const TransformSchema = v.object({
+    count: v.pipe(v.string(), v.regex(/^\d+$/), v.transform(Number)),
+  })
+
+  const { result } = renderHook(() =>
+    useForm({
+      initialValues: { count: '42' },
+      schema: TransformSchema,
+    }),
+  )
+
+  const received: number[] = []
+
+  await act(async () => {
+    await result.current.handleSubmit((submittedValues) => {
+      const count: number = submittedValues.count
+      received.push(count)
+    })()
+  })
+
+  expect(received).toStrictEqual([42])
+})
+
+it('Should compare arrays, plain objects, and dates deeply when computing dirty state', () => {
+  const initialDate = new Date('2026-01-15T10:00:00.000Z')
+  const { result } = renderHook(() =>
+    useForm({
+      initialValues: {
+        groupIds: [1, 2],
+        tariffs: { bonus: '10', extra: { min: 1 } },
+        startsAt: initialDate,
+      },
+    }),
+  )
+
+  act(() => {
+    result.current.handleChange('groupIds', [2, 1])
+    result.current.handleChange('tariffs', { bonus: '20', extra: { min: 1 } })
+    result.current.handleChange('startsAt', new Date('2026-01-16T10:00:00.000Z'))
+  })
+
+  expect(result.current.dirty).toStrictEqual({
+    groupIds: true,
+    tariffs: true,
+    startsAt: true,
+  })
+
+  act(() => {
+    result.current.handleChange('groupIds', [1, 2])
+    result.current.handleChange('tariffs', { bonus: '10', extra: { min: 1 } })
+    result.current.handleChange('startsAt', new Date('2026-01-15T10:00:00.000Z'))
+  })
+
+  expect(result.current.dirty).toStrictEqual({
+    groupIds: false,
+    tariffs: false,
+    startsAt: false,
+  })
 })

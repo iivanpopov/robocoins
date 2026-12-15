@@ -12,7 +12,7 @@ import {
   RewardNameSchema,
   RewardPriceSchema,
   RewardTypeSchema,
-} from '../-schemas/schemas'
+} from '../-schemas'
 
 export interface RewardDraft {
   name: string

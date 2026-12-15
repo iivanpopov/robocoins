@@ -1,7 +1,10 @@
+import type { ComponentProps } from 'react'
+
 import { useRender } from '@base-ui/react/use-render'
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
-import type { ComponentProps } from 'react'
+
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
 
 import { useGetStudentAchievementProgressStudentStudentIdAchievementsGet } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
 import { useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet } from '#/api/hooks/useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet'
@@ -64,7 +67,7 @@ const AllLink = () => {
       render={<Link to="/achievements" />}
     >
       {t('achievements.preview.all')}
-      <span aria-hidden="true" className="i-ph:caret-right-bold" />
+      <CaretRightBoldIcon />
     </Button>
   )
 }

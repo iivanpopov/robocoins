@@ -6,7 +6,7 @@ import { CourseCategory } from '#/api/types'
 import { queryClient } from '#/routes/-lib/query'
 
 import { RegisterProvider } from './-components/register-provider'
-import { RegisterStep } from './-constants/enum'
+import { RegisterStep } from './-constants'
 import { registerDraft } from './-lib/register-draft'
 
 const RouteSearchSchema = v.object({

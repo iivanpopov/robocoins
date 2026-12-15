@@ -10,6 +10,5 @@ dist
 *.local*
 .cloudflare/
 .playwright-libs/
-playwright/.cache/
 playwright-report/
 test-results/

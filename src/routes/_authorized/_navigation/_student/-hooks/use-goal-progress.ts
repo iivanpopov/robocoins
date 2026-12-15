@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 
 import type { RewardProgressResponse } from '#/api/types'
+
 import { prefersReducedMotion } from '#/lib/motion'
 
 import {
@@ -19,13 +20,12 @@ interface UseGoalProgressValue {
 }
 
 export const useGoalProgress = (
-  studentId: number,
   data: RewardProgressResponse | undefined,
   savedSnapshot: GoalProgressSnapshot | null,
   isGoalResolved: boolean,
 ): UseGoalProgressValue => {
   const snapshot = getGoalProgressSnapshot(data)
-  const key = `${studentId}:${JSON.stringify(snapshot)}`
+  const key = JSON.stringify(snapshot)
   const currentProgress = snapshot?.progress ?? 0
   const origin = getGoalProgressOrigin(savedSnapshot, snapshot)
 
@@ -35,11 +35,15 @@ export const useGoalProgress = (
   }))
 
   const [isAnimating, setIsAnimating] = useState(false)
-  const animationKeyReference = useRef<string | null>(null)
+  const animationKeyRef = useRef<string | null>(null)
+
+  const handleSaveSnapshot = useEffectEvent(() => {
+    saveGoalProgressSnapshot(snapshot)
+  })
 
   useLayoutEffect(() => {
     if (isGoalResolved) {
-      saveGoalProgressSnapshot(studentId, snapshot)
+      handleSaveSnapshot()
     }
 
     if (origin === null || origin >= currentProgress || prefersReducedMotion()) {
@@ -52,7 +56,7 @@ export const useGoalProgress = (
     let startedAt: number | null = null
     let frame: number | null = null
 
-    animationKeyReference.current = key
+    animationKeyRef.current = key
 
     const handleFrame = (now: number) => {
       startedAt ??= now
@@ -75,9 +79,9 @@ export const useGoalProgress = (
 
     return () => {
       if (frame !== null) cancelAnimationFrame(frame)
-      if (animationKeyReference.current === key) animationKeyReference.current = null
+      if (animationKeyRef.current === key) animationKeyRef.current = null
     }
-  }, [studentId, key, origin, currentProgress, isGoalResolved])
+  }, [key, origin, currentProgress, isGoalResolved])
 
   const displayProgress = display.key === key ? display.progress : currentProgress
 

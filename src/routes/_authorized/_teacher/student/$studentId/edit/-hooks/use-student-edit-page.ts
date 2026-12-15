@@ -3,6 +3,8 @@ import { useNavigate, useParams, useSearch } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import * as v from 'valibot'
 
+import type { StudentNicknameEditRequest } from '#/api/types'
+
 import { useEditStudentAvatarRingStudentStudentIdAvatarRingPatch } from '#/api/hooks/useEditStudentAvatarRingStudentStudentIdAvatarRingPatch'
 import { useEditStudentAvatarStudentStudentIdAvatarPatch } from '#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch'
 import { useEditStudentNicknameStudentStudentIdNicknamePatch } from '#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch'
@@ -18,16 +20,15 @@ import {
   showStudentCredentialsStudentStudentIdCredentialsGetQueryKey,
   useShowStudentCredentialsStudentStudentIdCredentialsGet,
 } from '#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet'
-import type { StudentNicknameEditRequest } from '#/api/types'
 import { useDisclosure } from '#/hooks/use-disclosure'
 import {
   AVATARS,
   type AvailableAvatarRing,
   type Avatar,
   type AvatarRing,
-} from '#/routes/-constants/constants'
+} from '#/routes/-constants'
 import { isAvatarRing } from '#/routes/-lib/avatar-ring'
-import { StudentNicknameSchema } from '#/routes/-schemas/student-nickname'
+import { StudentNicknameSchema } from '#/routes/-schemas'
 
 const AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS = 400
 
@@ -45,8 +46,10 @@ export const useStudentEditPage = () => {
   const [avatarTab, setAvatarTab] = useState<'avatar' | 'ring'>('avatar')
   const passwordDialog = useDisclosure()
   const passwordVisibility = useDisclosure()
-  const avatarTimeoutReference = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const avatarRingTimeoutReference = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const avatarTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const avatarRingTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const fieldVersionsRef = useRef({ avatar: 0, ring: 0 })
+  const inFlightRef = useRef({ avatar: 0, ring: 0 })
 
   const queryClient = useQueryClient()
 
@@ -131,10 +134,12 @@ export const useStudentEditPage = () => {
     }
   }
 
-  const saveAvatar = async (nextAvatar: Avatar) => {
+  const saveAvatar = async (nextAvatar: Avatar, version: number) => {
     const path = { student_id: studentId }
+    inFlightRef.current.avatar += 1
     try {
       const data = await avatarMutation.mutateAsync({ path, body: { new_avatar: nextAvatar } })
+      if (fieldVersionsRef.current.avatar !== version) return
       queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
       setAvatarDraft(null)
       await Promise.all([
@@ -145,13 +150,17 @@ export const useStudentEditPage = () => {
       ])
     } catch {
       return
+    } finally {
+      inFlightRef.current.avatar -= 1
     }
   }
 
-  const saveAvatarRing = async (nextRing: AvatarRing) => {
+  const saveAvatarRing = async (nextRing: AvatarRing, version: number) => {
     const path = { student_id: studentId }
+    inFlightRef.current.ring += 1
     try {
       const data = await avatarRingMutation.mutateAsync({ path, body: { new_avatar: nextRing } })
+      if (fieldVersionsRef.current.ring !== version) return
       queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
       setAvatarRingDraft(null)
       await Promise.all([
@@ -162,6 +171,8 @@ export const useStudentEditPage = () => {
       ])
     } catch {
       return
+    } finally {
+      inFlightRef.current.ring -= 1
     }
   }
 
@@ -170,26 +181,28 @@ export const useStudentEditPage = () => {
   }
 
   const handleAvatarSelect = (nextAvatar: Avatar) => {
+    const version = ++fieldVersionsRef.current.avatar
     setAvatarDraft(nextAvatar)
-    avatarMutation.reset()
-    clearTimeout(avatarTimeoutReference.current)
+    if (!inFlightRef.current.avatar) avatarMutation.reset()
+    clearTimeout(avatarTimeoutRef.current)
 
-    if (nextAvatar === persistedAvatar) return
+    if (nextAvatar === persistedAvatar && !inFlightRef.current.avatar) return
 
-    avatarTimeoutReference.current = setTimeout(() => {
-      void saveAvatar(nextAvatar)
+    avatarTimeoutRef.current = setTimeout(() => {
+      void saveAvatar(nextAvatar, version)
     }, AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS)
   }
 
   const handleAvatarRingSelect = (nextRing: AvailableAvatarRing) => {
+    const version = ++fieldVersionsRef.current.ring
     setAvatarRingDraft(nextRing)
-    avatarRingMutation.reset()
-    clearTimeout(avatarRingTimeoutReference.current)
+    if (!inFlightRef.current.ring) avatarRingMutation.reset()
+    clearTimeout(avatarRingTimeoutRef.current)
 
-    if (nextRing === persistedAvatarRing) return
+    if (nextRing === persistedAvatarRing && !inFlightRef.current.ring) return
 
-    avatarRingTimeoutReference.current = setTimeout(() => {
-      void saveAvatarRing(nextRing)
+    avatarRingTimeoutRef.current = setTimeout(() => {
+      void saveAvatarRing(nextRing, version)
     }, AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS)
   }
 
@@ -198,7 +211,7 @@ export const useStudentEditPage = () => {
     const nextAvatar = avatarDraft ?? persistedAvatar
     avatarMutation.reset()
     if (nextAvatar === persistedAvatar) return
-    void saveAvatar(nextAvatar)
+    void saveAvatar(nextAvatar, ++fieldVersionsRef.current.avatar)
   }
 
   const handleRetryAvatarRing = () => {
@@ -206,13 +219,13 @@ export const useStudentEditPage = () => {
     const nextRing = avatarRingDraft ?? persistedAvatarRing
     avatarRingMutation.reset()
     if (nextRing === persistedAvatarRing) return
-    void saveAvatarRing(nextRing)
+    void saveAvatarRing(nextRing, ++fieldVersionsRef.current.ring)
   }
 
   useEffect(() => {
     return () => {
-      clearTimeout(avatarTimeoutReference.current)
-      clearTimeout(avatarRingTimeoutReference.current)
+      clearTimeout(avatarTimeoutRef.current)
+      clearTimeout(avatarRingTimeoutRef.current)
     }
   }, [])
 

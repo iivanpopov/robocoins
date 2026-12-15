@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions, GetDailyTaskTestTasksDailyStudentIdDevTasksGetResponses } from '../types/GetDailyTaskTestTasksDailyStudentIdDevTasksGet'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `GET /daily/{student_id}/dev-tasks`
  * @summary Get Daily Task Test Tasks
- * {@link /daily/:student_id/dev-tasks}
  */
 export function getDailyTaskTestTasksDailyStudentIdDevTasksGet<ThrowOnError extends boolean = true>(options: Options<GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetDailyTaskTestTasksDailyStudentIdDevTasksGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'GET', url: '/daily/{student_id}/dev-tasks', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<GetDailyTaskTestTasksDailyStudentIdDevTasksGetResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<GetDailyTaskTestTasksDailyStudentIdDevTasksGetResponses, ThrowOnError>({ method: 'GET', url: '/daily/{student_id}/dev-tasks', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

@@ -13,7 +13,7 @@ export const getCoursesByCategoryCourseCategoryCategoryGetQueryKey = ({ path }: 
 
 type GetCoursesByCategoryCourseCategoryCategoryGetQueryKey = ReturnType<typeof getCoursesByCategoryCourseCategoryCategoryGetQueryKey>
 
-export function getCoursesByCategoryCourseCategoryCategoryGetQueryOptions({ path }: GetCoursesByCategoryCourseCategoryCategoryGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getCoursesByCategoryCourseCategoryCategoryGetQueryOptions({ path }: GetCoursesByCategoryCourseCategoryCategoryGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getCoursesByCategoryCourseCategoryCategoryGetQueryKey({ path })
   return queryOptions<GetCoursesByCategoryCourseCategoryCategoryGetStatus200, ResponseErrorConfig<GetCoursesByCategoryCourseCategoryCategoryGetStatus422>, GetCoursesByCategoryCourseCategoryCategoryGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getCoursesByCategoryCourseCategoryCategoryGetQueryOptions({ path
 }
 
 /**
+ * `GET /course/category/{category}`
  * @summary Get Courses By Category
- * {@link /course/category/:category}
  */
 export function useGetCoursesByCategoryCourseCategoryCategoryGet<TData = GetCoursesByCategoryCourseCategoryCategoryGetStatus200, TQueryData = GetCoursesByCategoryCourseCategoryCategoryGetStatus200, TQueryKey extends QueryKey = GetCoursesByCategoryCourseCategoryCategoryGetQueryKey>({ path }: { path: GetCoursesByCategoryCourseCategoryCategoryGetOptions['path'] | (() => GetCoursesByCategoryCourseCategoryCategoryGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetCoursesByCategoryCourseCategoryCategoryGetStatus200, ResponseErrorConfig<GetCoursesByCategoryCourseCategoryCategoryGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

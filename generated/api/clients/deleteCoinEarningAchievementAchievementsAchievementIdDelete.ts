@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteResponses } from '../types/DeleteCoinEarningAchievementAchievementsAchievementIdDelete'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `DELETE /achievements/{achievement_id}`
  * @summary Delete Coin Earning Achievement
- * {@link /achievements/:achievement_id}
  */
 export function deleteCoinEarningAchievementAchievementsAchievementIdDelete<ThrowOnError extends boolean = true>(options: Options<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, ThrowOnError>): Unwrappable<RequestResult<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'DELETE', url: '/achievements/{achievement_id}', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteResponses, ThrowOnError>({ method: 'DELETE', url: '/achievements/{achievement_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

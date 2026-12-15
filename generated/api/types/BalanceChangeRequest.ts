@@ -6,5 +6,7 @@
 import type { BalanceChangeReasonsKey } from './BalanceChangeReasons'
 
 export type BalanceChangeRequest = {
-  reason: BalanceChangeReasonsKey[];
-};
+  reason?: BalanceChangeReasonsKey[];
+  custom_amount?: number | string | (null | null);
+  custom_reason?: string | (null | null);
+}

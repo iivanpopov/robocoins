@@ -38,7 +38,9 @@ export const BulkStudentRow = ({
       <UserCard.Avatar name={student.name} />
       <UserCard.Content render={<label htmlFor={checkboxId} />}>
         <UserCard.Name>{student.name}</UserCard.Name>
-        <UserCard.Description>{t('coins.unit', { count: student.balance })}</UserCard.Description>
+        <UserCard.Description>
+          {`${t('coins.amount', { count: student.balance })} ${t('coins.unit', { count: student.balance })}`}
+        </UserCard.Description>
       </UserCard.Content>
     </UserCard.Root>
   )

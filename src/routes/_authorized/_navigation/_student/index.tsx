@@ -1,6 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
+import type { StudentProfileResponse } from '#/api/types'
+
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { getDailyTaskDailyStudentIdDailyTaskGetQueryOptions } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
 import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
@@ -8,12 +10,11 @@ import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGe
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import type { StudentProfileResponse } from '#/api/types'
 import { Loader } from '#/components/ui'
 import { writeExpiringStorage } from '#/lib/local-storage'
 import { InlineError } from '#/routes/-components/inline-error'
 import { Page } from '#/routes/-components/page'
-import { LAST_LOG_ON_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants/constants'
+import { LAST_LOG_ON_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants'
 import { queryClient } from '#/routes/-lib/query'
 import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
 
@@ -29,7 +30,7 @@ import {
 import { Snowfall } from './-components/snowfall'
 import { StudentHeader } from './-components/student-header'
 import { WinterScene } from './-components/winter-scene'
-import { HISTORY_TRANSACTION_FETCH_LIMIT, STUDENT_WINTER } from './-constants/constants'
+import { HISTORY_TRANSACTION_FETCH_LIMIT, STUDENT_WINTER } from './-constants'
 import { useStudentPage } from './-hooks/use-student-page'
 import { getSavedLastLogOn } from './-lib/get-saved-last-log-on'
 import { getSavedGoalProgressSnapshot } from './-lib/goal-progress'
@@ -96,10 +97,9 @@ const StudentPage = () => {
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_student/')({
-  beforeLoad: ({ context }) => {
-    const studentId = (context.user as StudentProfileResponse).id
+  beforeLoad: () => {
     const lastLogOn = getSavedLastLogOn() ?? Date.now()
-    const goalProgressSnapshot = getSavedGoalProgressSnapshot(studentId)
+    const goalProgressSnapshot = getSavedGoalProgressSnapshot()
     return { lastLogOn, goalProgressSnapshot }
   },
   loader: async ({ context }) => {

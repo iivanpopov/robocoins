@@ -19,4 +19,4 @@ export type UserLoginResponse = {
   message: string;
   session_token: string;
   user: LoginUser;
-};
+}

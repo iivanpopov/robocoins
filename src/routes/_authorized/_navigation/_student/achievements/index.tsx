@@ -1,8 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
-import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import type { StudentProfileResponse } from '#/api/types'
+
+import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
 import { IconButton, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components/inline-error'
 import { Page } from '#/routes/-components/page'
@@ -22,7 +25,7 @@ const AchievementsPage = () => {
     <Page.Root render={<main />}>
       <Page.Header align="end" position="center">
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('achievements.back')}>
-          <span className="i-ph:arrow-left-bold" aria-hidden="true" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('achievements.title')}</Page.Title>

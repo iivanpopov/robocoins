@@ -7,7 +7,7 @@ import {
   AchievementDescriptionSchema,
   AchievementNameSchema,
   AchievementRequiredCoinsSchema,
-} from '../-schemas/schemas'
+} from '../-schemas'
 
 export interface AchievementDraft {
   name: string

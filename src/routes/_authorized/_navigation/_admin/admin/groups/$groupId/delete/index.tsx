@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -10,6 +13,7 @@ import { GroupEmptyState } from '../../-components/group-empty-state'
 import { GroupForm } from '../../-components/group-form'
 import { GroupResultPanel } from '../../-components/group-result-panel'
 import { parseGroupIdParams } from '../../-lib/parse-group-params'
+
 import { GroupDeleteDialog } from './-components/group-delete-dialog'
 import { useGroupDeletePage } from './-hooks/use-group-delete-page'
 
@@ -31,7 +35,7 @@ const GroupDeletePage = () => {
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
           title={t('admin.groups.back-to-group')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.groups.delete.title')}</Page.Title>
@@ -53,7 +57,7 @@ const GroupDeletePage = () => {
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:users-three-bold"
+          icon={UsersThreeBoldIcon}
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >

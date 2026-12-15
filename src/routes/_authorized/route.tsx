@@ -5,7 +5,7 @@ import { readExpiringStorage } from '#/lib/local-storage'
 import { querySession } from '#/routes/-lib/get-session'
 import { queryClient } from '#/routes/-lib/query'
 
-import { DID_REGISTER_STORAGE_KEY } from '../-constants/constants'
+import { DID_REGISTER_STORAGE_KEY } from '../-constants'
 
 export const Route = createFileRoute('/_authorized')({
   beforeLoad: async () => {

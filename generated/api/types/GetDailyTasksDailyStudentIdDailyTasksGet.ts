@@ -8,25 +8,25 @@ import type { HTTPValidationError } from './HTTPValidationError'
 
 export type GetDailyTasksDailyStudentIdDailyTasksGetPath = {
   student_id: number;
-};
+}
 
-export type GetDailyTasksDailyStudentIdDailyTasksGetStatus200 = DailyTaskResponse[];
+export type GetDailyTasksDailyStudentIdDailyTasksGetStatus200 = DailyTaskResponse[]
 
-export type GetDailyTasksDailyStudentIdDailyTasksGetStatus422 = HTTPValidationError;
+export type GetDailyTasksDailyStudentIdDailyTasksGetStatus422 = HTTPValidationError
 
 export type GetDailyTasksDailyStudentIdDailyTasksGetOptions = {
   body?: never;
   path: GetDailyTasksDailyStudentIdDailyTasksGetPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type GetDailyTasksDailyStudentIdDailyTasksGetResponses = {
   '200': GetDailyTasksDailyStudentIdDailyTasksGetStatus200;
   '422': GetDailyTasksDailyStudentIdDailyTasksGetStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type GetDailyTasksDailyStudentIdDailyTasksGetResponse = GetDailyTasksDailyStudentIdDailyTasksGetStatus200;
+export type GetDailyTasksDailyStudentIdDailyTasksGetResponse = GetDailyTasksDailyStudentIdDailyTasksGetStatus200

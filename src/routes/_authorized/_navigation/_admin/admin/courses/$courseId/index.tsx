@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import BooksBoldIcon from '~icons/ph/books-bold'
+
 import { Button, IconButton, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -8,6 +11,7 @@ import { RequestError } from '#/routes/-components/request-error'
 import { CourseEmptyState } from '../-components/course-empty-state'
 import { CourseGroupRow } from '../-components/course-group-row'
 import { parseCourseIdParams } from '../-lib/parse-course-params'
+
 import { useCourseDetailsPage } from './-hooks/use-course-details-page'
 
 import styles from './index.module.css'
@@ -25,7 +29,7 @@ const CourseDetailsPage = () => {
           render={<Link to="/admin/courses" />}
           title={t('admin.courses.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>
@@ -50,7 +54,7 @@ const CourseDetailsPage = () => {
       )}
       {state.isNotFound && (
         <CourseEmptyState
-          icon="i-ph:books-bold"
+          icon={BooksBoldIcon}
           title={t('admin.courses.not-found.title')}
           description={t('admin.courses.not-found.description')}
         >

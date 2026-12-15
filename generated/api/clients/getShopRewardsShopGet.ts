@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { GetShopRewardsShopGetOptions, GetShopRewardsShopGetResponses } from '../types/GetShopRewardsShopGet'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `GET /shop`
  * @summary Get Shop Rewards
- * {@link /shop}
  */
 export function getShopRewardsShopGet<ThrowOnError extends boolean = true>(options: Options<GetShopRewardsShopGetOptions, ThrowOnError> = {}): Unwrappable<RequestResult<GetShopRewardsShopGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'GET', url: '/shop', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<GetShopRewardsShopGetResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<GetShopRewardsShopGetResponses, ThrowOnError>({ method: 'GET', url: '/shop', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

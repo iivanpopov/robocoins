@@ -17,8 +17,7 @@
     "check": "vp check",
     "test:unit": "vp test",
     "test:unit:watch": "vp test watch",
-    "test:component": "playwright test -c playwright-ct.config.ts --pass-with-no-tests",
-    "test:browser": "playwright test --pass-with-no-tests",
+    "test:browser": "playwright test",
     "prepare": "lefthook install --reset-hooks-path"
   },
   "dependencies": {
@@ -47,10 +46,11 @@
     "@kubb/plugin-fetch": "^6.4.1",
     "@kubb/plugin-react-query": "^5.13.0",
     "@kubb/plugin-ts": "^5.6.1",
-    "@playwright/experimental-ct-react": "1.62.1",
     "@playwright/test": "1.62.1",
     "@robocoins/oxlint-plugin": "workspace:*",
     "@sentry/bundler-plugins": "^11.16.0",
+    "@svgr/core": "^8.1.0",
+    "@svgr/plugin-jsx": "^8.1.0",
     "@tanstack/router-plugin": "^1.169.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -73,7 +73,7 @@
     "stylelint-config-standard": "^41.1.0",
     "stylelint-order": "^8.1.3",
     "typescript": "^7.0.2",
-    "unocss": "^66.13.0",
+    "unplugin-icons": "^24.0.1",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plus": "1.8.0"
   },

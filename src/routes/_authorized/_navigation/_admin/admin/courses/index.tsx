@@ -1,6 +1,10 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import BooksBoldIcon from '~icons/ph/books-bold'
+import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+import PlusBoldIcon from '~icons/ph/plus-bold'
+
 import { Button, InputGroup, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -25,7 +29,7 @@ const CoursesPage = () => {
         </Page.Heading>
         <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/courses/create" />}>
-            <span aria-hidden="true" className="i-ph:plus-bold" />
+            <PlusBoldIcon />
             {t('admin.learning.create')}
           </Button>
         </Page.Actions>
@@ -33,7 +37,7 @@ const CoursesPage = () => {
       <div className={styles.controls}>
         <InputGroup.Root>
           <InputGroup.Addon aria-hidden="true">
-            <span className="i-ph:magnifying-glass-bold" />
+            <MagnifyingGlassBoldIcon />
           </InputGroup.Addon>
           <InputGroup.Input
             type="search"
@@ -61,7 +65,7 @@ const CoursesPage = () => {
       )}
       {!state.isPending && !state.isError && !state.totalCount && (
         <CourseEmptyState
-          icon="i-ph:books-bold"
+          icon={BooksBoldIcon}
           title={t('admin.courses.list.empty-all')}
           description={t('admin.courses.list.empty-all-description')}
         >
@@ -72,7 +76,7 @@ const CoursesPage = () => {
       )}
       {!state.isPending && !state.isError && !!state.totalCount && !state.courses.length && (
         <CourseEmptyState
-          icon="i-ph:magnifying-glass-bold"
+          icon={MagnifyingGlassBoldIcon}
           title={t('admin.courses.list.empty')}
           description={t('admin.courses.list.empty-description')}
         />

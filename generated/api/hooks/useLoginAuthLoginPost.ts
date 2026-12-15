@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const loginAuthLoginPostMutationKey = () => [{ url: '/auth/login' }] as const
 
-export function loginAuthLoginPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function loginAuthLoginPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = loginAuthLoginPostMutationKey()
   return mutationOptions<LoginAuthLoginPostStatus200, ResponseErrorConfig<LoginAuthLoginPostStatus422>, LoginAuthLoginPostOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function loginAuthLoginPostMutationOptions<TContext = unknown>(config: Pa
 }
 
 /**
+ * `POST /auth/login`
  * @summary Login
- * {@link /auth/login}
  */
 export function useLoginAuthLoginPost<TContext>(options: {
   mutation?: UseMutationOptions<LoginAuthLoginPostStatus200, ResponseErrorConfig<LoginAuthLoginPostStatus422>, LoginAuthLoginPostOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

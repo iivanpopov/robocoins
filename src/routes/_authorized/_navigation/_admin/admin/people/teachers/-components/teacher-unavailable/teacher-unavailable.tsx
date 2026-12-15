@@ -1,6 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
+import UserMinusBoldIcon from '~icons/ph/user-minus-bold'
+
 import { Button } from '#/components/ui'
 import { InlineError } from '#/routes/-components/inline-error'
 
@@ -23,7 +25,7 @@ export const TeacherUnavailable = ({
     <>
       {isNotFound && (
         <div className={styles.empty}>
-          <span aria-hidden="true" className="i-ph:user-minus-bold" />
+          <UserMinusBoldIcon />
           <h2 className={styles.title}>{t('admin.teachers.profile.not-found')}</h2>
           <Button nativeButton={false} render={<Link to="/admin/people/teachers" />}>
             {t('admin.teachers.profile.back')}

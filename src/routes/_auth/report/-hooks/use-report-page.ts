@@ -5,8 +5,8 @@ import {
   REPORT_COOLDOWN_SECONDS,
   REPORT_COOLDOWN_TICK_MS,
   REPORT_SENDING_DELAY_MS,
-} from '../-constants/constants'
-import { ReportPhase } from '../-constants/enums'
+  ReportPhase,
+} from '../-constants'
 
 export const useReportPage = () => {
   const navigate = useNavigate({ from: '/report/' })

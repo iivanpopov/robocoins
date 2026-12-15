@@ -1,5 +1,6 @@
-import { useRender } from '@base-ui/react/use-render'
 import type { ComponentProps } from 'react'
+
+import { useRender } from '@base-ui/react/use-render'
 
 import { cn } from '#/lib/cn'
 

@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const cancelStudentTransactionStudentTransactionsTransactionIdCancelPostMutationKey = () => [{ url: '/student/transactions/:transaction_id/cancel' }] as const
 
-export function cancelStudentTransactionStudentTransactionsTransactionIdCancelPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function cancelStudentTransactionStudentTransactionsTransactionIdCancelPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = cancelStudentTransactionStudentTransactionsTransactionIdCancelPostMutationKey()
   return mutationOptions<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus200, ResponseErrorConfig<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus422>, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function cancelStudentTransactionStudentTransactionsTransactionIdCancelPo
 }
 
 /**
+ * `POST /student/transactions/{transaction_id}/cancel`
  * @summary Cancel Student Transaction
- * {@link /student/transactions/:transaction_id/cancel}
  */
 export function useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost<TContext>(options: {
   mutation?: UseMutationOptions<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus200, ResponseErrorConfig<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus422>, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

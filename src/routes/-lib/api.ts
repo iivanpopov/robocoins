@@ -3,28 +3,40 @@ import { client, defaultTransport, ResponseError } from '#/api/.kubb/client'
 const requestIds = new WeakMap<object, string>()
 const requestIdHeader = 'X-Request-ID'
 const REQUEST_TIMEOUT_MS = 60_000
+const MAX_CAUSE_DEPTH = 3
 
 export class ConnectionError extends Error {}
 
-export const getRequestId = (error: unknown) => {
+export const getRequestId = (error: unknown, depth = 0): string | undefined => {
   if (ResponseError.is(error)) {
-    const requestId = error.headers.get(requestIdHeader)
-    if (requestId) return requestId
+    const headerRequestId = error.headers.get(requestIdHeader)
+    if (headerRequestId) return headerRequestId
     if (
       error.data &&
       typeof error.data === 'object' &&
       'request_id' in error.data &&
       typeof error.data.request_id === 'string'
-    )
+    ) {
       return error.data.request_id
+    }
   }
-  if (error instanceof Error && error.cause instanceof Response) {
-    return error.cause.headers.get(requestIdHeader)
+
+  if (error instanceof Response) {
+    return error.headers.get(requestIdHeader) ?? undefined
   }
-  if (error instanceof Error) return requestIds.get(error)
+
+  if (error instanceof Error) {
+    const mapped = requestIds.get(error)
+    if (mapped) return mapped
+    if (depth < MAX_CAUSE_DEPTH && error.cause !== undefined) {
+      return getRequestId(error.cause, depth + 1)
+    }
+  }
+
+  return undefined
 }
 
-export const initApi = () => {
+export const initApi = (onUnauthorized: () => void) => {
   client.setConfig({
     baseURL: import.meta.env.DEV ? '/api' : import.meta.env.VITE_API_URL,
     credentials: 'include',
@@ -54,5 +66,8 @@ export const initApi = () => {
   client.interceptors.error.use((error, config) => {
     const requestId = config && requestIds.get(config)
     if (requestId) requestIds.set(error, requestId)
+    if (ResponseError.is(error) && error.status === 401 && config?.url !== '/auth/me') {
+      onUnauthorized()
+    }
   })
 }

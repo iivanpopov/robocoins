@@ -12,4 +12,4 @@ export const BalanceChangeReasons = {
   SeriousViolation: 'serious_violation',
 } as const;
 
-export type BalanceChangeReasonsKey = (typeof BalanceChangeReasons)[keyof typeof BalanceChangeReasons];
+export type BalanceChangeReasonsKey = (typeof BalanceChangeReasons)[keyof typeof BalanceChangeReasons]

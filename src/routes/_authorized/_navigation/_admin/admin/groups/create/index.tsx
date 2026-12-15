@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import BooksBoldIcon from '~icons/ph/books-bold'
+
 import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
 import { CategoryIcon } from '#/routes/-components/category-icon'
 import { Page } from '#/routes/-components/page'
@@ -11,6 +14,7 @@ import { GroupEmptyState } from '../-components/group-empty-state'
 import { GroupForm } from '../-components/group-form'
 import { GroupResultPanel } from '../-components/group-result-panel'
 import { TeacherPicker } from '../-components/teacher-picker'
+
 import { useCreateGroupPage } from './-hooks/use-create-group-page'
 
 const CreateGroupPage = () => {
@@ -43,7 +47,7 @@ const CreateGroupPage = () => {
           render={<Link to="/admin" />}
           title={t('navigation.groups')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.groups.create.title')}</Page.Title>
@@ -108,7 +112,7 @@ const CreateGroupPage = () => {
         !state.isCoursesError &&
         !state.hasCourses && (
           <GroupEmptyState
-            icon="i-ph:books-bold"
+            icon={BooksBoldIcon}
             title={t('admin.groups.create.courses-empty-title')}
             description={t('admin.groups.create.courses-empty-description')}
           >

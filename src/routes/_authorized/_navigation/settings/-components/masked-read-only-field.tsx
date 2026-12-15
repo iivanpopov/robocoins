@@ -1,6 +1,9 @@
+import EyeBoldIcon from '~icons/ph/eye-bold'
+import EyeSlashBoldIcon from '~icons/ph/eye-slash-bold'
+import LockSimpleBoldIcon from '~icons/ph/lock-simple-bold'
+
 import { Field, InputGroup } from '#/components/ui'
 import { useDisclosure } from '#/hooks/use-disclosure'
-import { cn } from '#/lib/cn'
 
 interface MaskedReadOnlyFieldControlProps {
   id: string
@@ -13,6 +16,7 @@ interface MaskedReadOnlyFieldControlProps {
 const Control = (props: MaskedReadOnlyFieldControlProps) => {
   const visibility = useDisclosure()
 
+  const VisibilityIcon = visibility.isOpen ? EyeSlashBoldIcon : EyeBoldIcon
   const inputType = visibility.isOpen ? 'text' : 'password'
   const toggleLabel = visibility.isOpen && props.hideLabel ? props.hideLabel : props.showLabel
 
@@ -23,7 +27,7 @@ const Control = (props: MaskedReadOnlyFieldControlProps) => {
   return (
     <InputGroup.Root>
       <InputGroup.Addon align="inline-start">
-        <span aria-hidden="true" className="i-ph:lock-simple-bold" />
+        <LockSimpleBoldIcon />
       </InputGroup.Addon>
       <InputGroup.Input
         id={props.id}
@@ -40,13 +44,7 @@ const Control = (props: MaskedReadOnlyFieldControlProps) => {
           aria-pressed={visibility.isOpen}
           onClick={handleToggle}
         >
-          <span
-            aria-hidden="true"
-            className={cn(
-              visibility.isOpen && 'i-ph:eye-slash-bold',
-              !visibility.isOpen && 'i-ph:eye-bold',
-            )}
-          />
+          <VisibilityIcon />
         </InputGroup.Button>
       </InputGroup.Addon>
     </InputGroup.Root>

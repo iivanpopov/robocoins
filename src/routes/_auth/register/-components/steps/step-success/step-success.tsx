@@ -1,11 +1,16 @@
 import { useTranslate } from '@kanjou/react'
 import { Navigate } from '@tanstack/react-router'
 
+import EyeBoldIcon from '~icons/ph/eye-bold'
+import EyeSlashBoldIcon from '~icons/ph/eye-slash-bold'
+import LockSimpleBoldIcon from '~icons/ph/lock-simple-bold'
+
 import { Button, Field, InputGroup, Loader, Typography } from '#/components/ui'
 import { useDisclosure } from '#/hooks/use-disclosure'
 import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
-import { RegisterStep } from '../../../-constants/enum'
+import { RegisterStep } from '../../../-constants'
+
 import { useStepSuccess } from './hooks/use-step-success'
 
 import styles from './step-success.module.css'
@@ -33,7 +38,7 @@ export const StepSuccess = () => {
           <Field.Label htmlFor="access-code">{t('field.password.caption')}</Field.Label>
           <InputGroup.Root size="lg">
             <InputGroup.Addon aria-hidden="true">
-              <span className="i-ph:lock-simple-bold" />
+              <LockSimpleBoldIcon />
             </InputGroup.Addon>
             <InputGroup.Input
               id="access-code"
@@ -50,8 +55,8 @@ export const StepSuccess = () => {
                 aria-controls="access-code"
                 onClick={() => revealed.toggle()}
               >
-                {revealed.isOpen && <span className="i-ph:eye-slash-bold" aria-hidden="true" />}
-                {!revealed.isOpen && <span className="i-ph:eye-bold" aria-hidden="true" />}
+                {revealed.isOpen && <EyeSlashBoldIcon />}
+                {!revealed.isOpen && <EyeBoldIcon />}
               </InputGroup.Button>
             </InputGroup.Addon>
           </InputGroup.Root>

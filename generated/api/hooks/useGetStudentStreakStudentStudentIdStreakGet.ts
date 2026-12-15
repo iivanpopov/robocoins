@@ -13,7 +13,7 @@ export const getStudentStreakStudentStudentIdStreakGetQueryKey = ({ path }: Omit
 
 type GetStudentStreakStudentStudentIdStreakGetQueryKey = ReturnType<typeof getStudentStreakStudentStudentIdStreakGetQueryKey>
 
-export function getStudentStreakStudentStudentIdStreakGetQueryOptions({ path }: GetStudentStreakStudentStudentIdStreakGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getStudentStreakStudentStudentIdStreakGetQueryOptions({ path }: GetStudentStreakStudentStudentIdStreakGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getStudentStreakStudentStudentIdStreakGetQueryKey({ path })
   return queryOptions<GetStudentStreakStudentStudentIdStreakGetStatus200, ResponseErrorConfig<GetStudentStreakStudentStudentIdStreakGetStatus422>, GetStudentStreakStudentStudentIdStreakGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getStudentStreakStudentStudentIdStreakGetQueryOptions({ path }: 
 }
 
 /**
+ * `GET /student/{student_id}/streak`
  * @summary Get Student Streak
- * {@link /student/:student_id/streak}
  */
 export function useGetStudentStreakStudentStudentIdStreakGet<TData = GetStudentStreakStudentStudentIdStreakGetStatus200, TQueryData = GetStudentStreakStudentStudentIdStreakGetStatus200, TQueryKey extends QueryKey = GetStudentStreakStudentStudentIdStreakGetQueryKey>({ path }: { path: GetStudentStreakStudentStudentIdStreakGetOptions['path'] | (() => GetStudentStreakStudentStudentIdStreakGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetStudentStreakStudentStudentIdStreakGetStatus200, ResponseErrorConfig<GetStudentStreakStudentStudentIdStreakGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

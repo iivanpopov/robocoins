@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationKey = () => [{ url: '/student/:student_id/access_code' }] as const
 
-export function regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationKey()
   return mutationOptions<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus200, ResponseErrorConfig<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus422>, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutati
 }
 
 /**
+ * `PATCH /student/{student_id}/access_code`
  * @summary Regenarate Student Access Code
- * {@link /student/:student_id/access_code}
  */
 export function useRegenarateStudentAccessCodeStudentStudentIdAccessCodePatch<TContext>(options: {
   mutation?: UseMutationOptions<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus200, ResponseErrorConfig<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus422>, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

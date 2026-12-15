@@ -18,4 +18,4 @@ export type BalanceChangeResponse = {
   code?: number;
   balance: number;
   transaction: BalanceTransactionResponse;
-};
+}

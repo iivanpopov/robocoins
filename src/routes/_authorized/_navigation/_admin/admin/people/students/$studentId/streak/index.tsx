@@ -2,17 +2,22 @@ import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import FlameBoldIcon from '~icons/ph/flame-bold'
+import PlayBoldIcon from '~icons/ph/play-bold'
+import StopBoldIcon from '~icons/ph/stop-bold'
+import TrophyBoldIcon from '~icons/ph/trophy-bold'
+
 import { getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions } from '#/api/hooks/useGetStudentLongestStreakStudentStudentIdLongestStreakGet'
 import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
 import { queryClient } from '#/routes/-lib/query'
 import { getHttpStatus, isNotFoundError } from '#/routes/-lib/request-error'
 
 import { useStudentStreakPage } from './-hooks/use-student-streak-page'
-import { StudentIdParamsSchema } from './-schemas/schemas'
+import { StudentIdParamsSchema } from './-schemas'
 
 import styles from './index.module.css'
 
@@ -76,7 +81,7 @@ const StudentStreakPage = () => {
           }
           title={t('admin.streak.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.streak.title')}</Page.Title>
@@ -94,7 +99,7 @@ const StudentStreakPage = () => {
             <div className={styles.metrics}>
               <div className={styles.metric}>
                 <span className={styles.metricHeading}>
-                  <span aria-hidden="true" className={cn('i-ph:flame-bold', styles.metricIcon)} />
+                  <FlameBoldIcon className={styles.metricIcon} />
                   <span className={styles.metricLabel}>{t('admin.streak.current.title')}</span>
                 </span>
                 <span className={styles.metricValue}>
@@ -112,7 +117,7 @@ const StudentStreakPage = () => {
 
               <div className={styles.metric}>
                 <span className={styles.metricHeading}>
-                  <span aria-hidden="true" className={cn('i-ph:trophy-bold', styles.metricIcon)} />
+                  <TrophyBoldIcon className={styles.metricIcon} />
                   <span className={styles.metricLabel}>{t('admin.streak.longest.title')}</span>
                 </span>
                 <span className={styles.metricValue}>
@@ -162,9 +167,7 @@ const StudentStreakPage = () => {
                 aria-busy={mutations.start.isPending}
               >
                 {mutations.start.isPending && <Loader />}
-                {!mutations.start.isPending && (
-                  <span aria-hidden="true" className="i-ph:play-bold" />
-                )}
+                {!mutations.start.isPending && <PlayBoldIcon />}
                 {t('admin.streak.actions.start')}
               </Button>
 
@@ -176,7 +179,7 @@ const StudentStreakPage = () => {
                 aria-busy={mutations.end.isPending}
               >
                 {mutations.end.isPending && <Loader />}
-                {!mutations.end.isPending && <span aria-hidden="true" className="i-ph:stop-bold" />}
+                {!mutations.end.isPending && <StopBoldIcon />}
                 {t('admin.streak.actions.end')}
               </Button>
             </div>

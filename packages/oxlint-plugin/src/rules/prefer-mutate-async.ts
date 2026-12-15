@@ -1,21 +1,9 @@
 import { defineRule, type ESTree } from 'vite-plus/lint/plugins'
 
+import { getCalleeName } from '../lib/naming'
+
 const HOOK_NAME_RE = /^use[A-Z]/
 const MUTATION_CALLBACKS = new Set(['onSuccess', 'onError', 'onSettled'])
-
-const getCalleeName = (callee: ESTree.Expression | ESTree.Super): string | null => {
-  if (callee.type === 'Identifier') {
-    return callee.name
-  }
-  if (
-    callee.type === 'MemberExpression' &&
-    !callee.computed &&
-    callee.property.type === 'Identifier'
-  ) {
-    return callee.property.name
-  }
-  return null
-}
 
 const getPropertyName = (prop: ESTree.ObjectProperty | ESTree.SpreadElement): string | null => {
   if (prop.type !== 'Property' || prop.computed || prop.key.type !== 'Identifier') {

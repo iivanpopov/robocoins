@@ -1,7 +1,7 @@
 import { notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
-import { GroupIdParamsSchema } from '../-schemas/schemas'
+import { GroupIdParamsSchema } from '../-schemas'
 
 export const parseGroupIdParams = (params: { groupId: string }) => {
   const result = v.safeParse(GroupIdParamsSchema, params)

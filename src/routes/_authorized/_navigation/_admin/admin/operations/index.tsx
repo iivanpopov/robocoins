@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+
 import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { BalanceChangeType } from '#/api/types'
@@ -14,7 +17,7 @@ import { BulkStudentRow } from './-components/bulk-student-row'
 import { OperationSummary } from './-components/operation-summary'
 import { OperationsLinks } from './-components/operations-links'
 import { StudentOperationResultRow } from './-components/student-operation-result-row'
-import { OperationBatchKind } from './-constants/enum'
+import { OperationBatchKind } from './-constants'
 import { useOperationsPage } from './-hooks/use-operations-page'
 
 import styles from './index.module.css'
@@ -42,7 +45,7 @@ const OperationsPage = () => {
           render={<Link to="/admin" />}
           title={t('navigation.groups')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.operations.title')}</Page.Title>
@@ -73,7 +76,7 @@ const OperationsPage = () => {
               <>
                 <InputGroup.Root>
                   <InputGroup.Addon aria-hidden="true">
-                    <span className="i-ph:magnifying-glass-bold" />
+                    <MagnifyingGlassBoldIcon />
                   </InputGroup.Addon>
                   <InputGroup.Input
                     type="search"

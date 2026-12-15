@@ -13,4 +13,4 @@ export type DailyTaskAnswerResponse = {
   completed_at: string;
   reward: number;
   balance: number;
-};
+}

@@ -1,10 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
+import SignOutBoldIcon from '~icons/ph/sign-out-bold'
+
 import { AlertDialog, Button, Checkbox, Field, Loader } from '#/components/ui'
 import { InlineError } from '#/routes/-components/inline-error'
 import { Page } from '#/routes/-components/page'
-import { validateGoogleSettingsSearch } from '#/routes/-lib/google-oauth-notice'
+import { validateGoogleSettingsSearch } from '#/routes/-features/google-oauth'
 
 import { GoogleAccountSettings } from './-components/google-account-settings/google-account-settings'
 import { MaskedReadOnlyField } from './-components/masked-read-only-field'
@@ -90,7 +92,7 @@ const SettingsPage = () => {
             render={<Button data-variant="danger" />}
             disabled={mutations.logout.isPending}
           >
-            <span aria-hidden="true" className="i-ph:sign-out-bold" />
+            <SignOutBoldIcon />
             {t('settings.logout')}
           </AlertDialog.Trigger>
           <AlertDialog.Content>

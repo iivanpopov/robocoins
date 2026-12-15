@@ -1,7 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
+import CoinBoldIcon from '~icons/ph/coin-bold'
+import TrashBoldIcon from '~icons/ph/trash-bold'
+
 import type { AchievementResponse } from '#/api/types'
+
 import { Card, IconButton } from '#/components/ui'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
 
@@ -30,7 +34,7 @@ export const AchievementRow = ({ achievement }: AchievementRowProps) => {
           {achievement.required_coins !== null && (
             <span className={styles.coins}>
               {t('coins.amount', { count: achievement.required_coins })}
-              <span className="i-ph:coin-bold" aria-hidden="true" />
+              <CoinBoldIcon />
             </span>
           )}
           <IconButton
@@ -45,7 +49,7 @@ export const AchievementRow = ({ achievement }: AchievementRowProps) => {
               />
             }
           >
-            <span className="i-ph:trash-bold" aria-hidden="true" />
+            <TrashBoldIcon />
           </IconButton>
         </Card.Meta>
       </Card.Row>

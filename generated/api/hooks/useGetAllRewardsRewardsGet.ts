@@ -13,7 +13,7 @@ export const getAllRewardsRewardsGetQueryKey = ({ query }: Omit<GetAllRewardsRew
 
 type GetAllRewardsRewardsGetQueryKey = ReturnType<typeof getAllRewardsRewardsGetQueryKey>
 
-export function getAllRewardsRewardsGetQueryOptions({ query }: GetAllRewardsRewardsGetOptions = {}, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getAllRewardsRewardsGetQueryOptions({ query }: GetAllRewardsRewardsGetOptions = {}, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getAllRewardsRewardsGetQueryKey({ query })
   return queryOptions<GetAllRewardsRewardsGetStatus200, ResponseErrorConfig<GetAllRewardsRewardsGetStatus422>, GetAllRewardsRewardsGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getAllRewardsRewardsGetQueryOptions({ query }: GetAllRewardsRewa
 }
 
 /**
+ * `GET /rewards`
  * @summary Get All Rewards
- * {@link /rewards}
  */
 export function useGetAllRewardsRewardsGet<TData = GetAllRewardsRewardsGetStatus200, TQueryData = GetAllRewardsRewardsGetStatus200, TQueryKey extends QueryKey = GetAllRewardsRewardsGetQueryKey>({ query }: { query?: GetAllRewardsRewardsGetOptions['query'] | (() => GetAllRewardsRewardsGetOptions['query']) } = {}, options: {
   query?: Partial<QueryObserverOptions<GetAllRewardsRewardsGetStatus200, ResponseErrorConfig<GetAllRewardsRewardsGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

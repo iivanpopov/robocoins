@@ -1,11 +1,14 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { Button, Field, IconButton, Input } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 
 import { CourseForm } from '../../-components/course-form'
 import { ResultPanel } from '../../-components/result-panel'
+
 import { useCategoryCreatePage } from './-hooks/use-category-create-page'
 
 import styles from './index.module.css'
@@ -27,7 +30,7 @@ const CategoryCreatePage = () => {
           render={<Link to="/admin/courses/categories" />}
           title={t('admin.courses.categories.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.courses.categories.create.title')}</Page.Title>

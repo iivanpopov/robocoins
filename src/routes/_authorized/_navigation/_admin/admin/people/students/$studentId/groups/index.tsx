@@ -1,6 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { AlertDialog, Button, IconButton, Loader, SectionHeader, Select } from '#/components/ui'
 import { LearningCard } from '#/routes/-components/learning-card'
 import { Page } from '#/routes/-components/page'
@@ -10,6 +12,7 @@ import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 
 import { parseStudentIdParams } from '../-lib/parse-student-id-params'
 import { MembershipResultPanel } from '../../../../-components/membership-result-panel'
+
 import { useStudentGroupsPage } from './-hooks/use-student-groups-page'
 
 import styles from './index.module.css'
@@ -66,7 +69,7 @@ const StudentGroupsPage = () => {
           }
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.students.groups.title')}</Page.Title>

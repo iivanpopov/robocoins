@@ -1,3 +1,5 @@
+import HammerBoldIcon from '~icons/ph/hammer-bold'
+
 import { cn } from '#/lib/cn'
 
 import styles from './section-placeholder.module.css'
@@ -11,7 +13,7 @@ export interface SectionPlaceholderProps {
 export const SectionPlaceholder = ({ className, title, description }: SectionPlaceholderProps) => {
   return (
     <section className={cn(styles.page, className)}>
-      <span aria-hidden="true" className="i-ph:hammer-bold" />
+      <HammerBoldIcon />
       <h1 className={styles.title}>{title}</h1>
       <p className={styles.description}>{description}</p>
     </section>

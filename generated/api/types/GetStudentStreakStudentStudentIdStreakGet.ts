@@ -8,25 +8,25 @@ import type { StreakResponse } from './StreakResponse'
 
 export type GetStudentStreakStudentStudentIdStreakGetPath = {
   student_id: number;
-};
+}
 
-export type GetStudentStreakStudentStudentIdStreakGetStatus200 = StreakResponse;
+export type GetStudentStreakStudentStudentIdStreakGetStatus200 = StreakResponse
 
-export type GetStudentStreakStudentStudentIdStreakGetStatus422 = HTTPValidationError;
+export type GetStudentStreakStudentStudentIdStreakGetStatus422 = HTTPValidationError
 
 export type GetStudentStreakStudentStudentIdStreakGetOptions = {
   body?: never;
   path: GetStudentStreakStudentStudentIdStreakGetPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type GetStudentStreakStudentStudentIdStreakGetResponses = {
   '200': GetStudentStreakStudentStudentIdStreakGetStatus200;
   '422': GetStudentStreakStudentStudentIdStreakGetStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type GetStudentStreakStudentStudentIdStreakGetResponse = GetStudentStreakStudentStudentIdStreakGetStatus200;
+export type GetStudentStreakStudentStudentIdStreakGetResponse = GetStudentStreakStudentStudentIdStreakGetStatus200

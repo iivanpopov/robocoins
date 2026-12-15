@@ -17,4 +17,4 @@ export type StudentCredentialsResponse = {
   user_id: number;
   name: string;
   access_code: string;
-};
+}

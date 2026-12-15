@@ -9,7 +9,7 @@ const isComponentFile = (filename: string, cwd?: string): boolean => {
   }
   const segments = rel.split('/')
   const fileName = segments.at(-1) ?? ''
-  if (fileName === 'index.tsx' || /\.(?:test|component|browser)\.tsx$/.test(fileName)) {
+  if (fileName === 'index.tsx' || /\.(?:test|browser)\.tsx$/.test(fileName)) {
     return false
   }
   return segments.some((segment) => segment === 'components' || segment === '-components')

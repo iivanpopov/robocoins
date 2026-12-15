@@ -8,4 +8,4 @@ export const RewardType = {
   Reward: 'reward',
 } as const;
 
-export type RewardTypeKey = (typeof RewardType)[keyof typeof RewardType];
+export type RewardTypeKey = (typeof RewardType)[keyof typeof RewardType]

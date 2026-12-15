@@ -1,10 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 import { type CSSProperties, useState } from 'react'
 
-import { Button } from '#/components/ui'
-import { cn } from '#/lib/cn'
+import SnowflakeBoldIcon from '~icons/ph/snowflake-bold'
 
-import { SNOWFLAKES } from './constants/constants'
+import { Button } from '#/components/ui'
+
+import { SNOWFLAKES } from './constants'
 
 import styles from './snowfall.module.css'
 
@@ -25,9 +26,9 @@ export const Snowfall = () => {
       </Button>
       <div className={styles.root} aria-hidden="true" data-paused={isPaused || undefined}>
         {SNOWFLAKES.map((snowflake) => (
-          <span
+          <SnowflakeBoldIcon
             key={snowflake.inline}
-            className={cn('i-ph:snowflake-bold', styles.flake)}
+            className={styles.flake}
             style={
               {
                 '--flake-inline': snowflake.inline,

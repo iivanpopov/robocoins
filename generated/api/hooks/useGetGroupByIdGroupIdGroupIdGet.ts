@@ -13,7 +13,7 @@ export const getGroupByIdGroupIdGroupIdGetQueryKey = ({ path }: Omit<GetGroupByI
 
 type GetGroupByIdGroupIdGroupIdGetQueryKey = ReturnType<typeof getGroupByIdGroupIdGroupIdGetQueryKey>
 
-export function getGroupByIdGroupIdGroupIdGetQueryOptions({ path }: GetGroupByIdGroupIdGroupIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getGroupByIdGroupIdGroupIdGetQueryOptions({ path }: GetGroupByIdGroupIdGroupIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getGroupByIdGroupIdGroupIdGetQueryKey({ path })
   return queryOptions<GetGroupByIdGroupIdGroupIdGetStatus200, ResponseErrorConfig<GetGroupByIdGroupIdGroupIdGetStatus422>, GetGroupByIdGroupIdGroupIdGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getGroupByIdGroupIdGroupIdGetQueryOptions({ path }: GetGroupById
 }
 
 /**
+ * `GET /group/id/{group_id}`
  * @summary Get Group By Id
- * {@link /group/id/:group_id}
  */
 export function useGetGroupByIdGroupIdGroupIdGet<TData = GetGroupByIdGroupIdGroupIdGetStatus200, TQueryData = GetGroupByIdGroupIdGroupIdGetStatus200, TQueryKey extends QueryKey = GetGroupByIdGroupIdGroupIdGetQueryKey>({ path }: { path: GetGroupByIdGroupIdGroupIdGetOptions['path'] | (() => GetGroupByIdGroupIdGroupIdGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetGroupByIdGroupIdGroupIdGetStatus200, ResponseErrorConfig<GetGroupByIdGroupIdGroupIdGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

@@ -1,9 +1,10 @@
 import { useState } from 'react'
 
-import { useGetAllRewardsRewardsGet } from '#/api/hooks/useGetAllRewardsRewardsGet'
 import type { CourseCategoryKey, RewardTypeKey } from '#/api/types'
 
-import { ALL_FILTER } from '../-constants/constants'
+import { useGetAllRewardsRewardsGet } from '#/api/hooks/useGetAllRewardsRewardsGet'
+
+import { ALL_FILTER } from '../-constants'
 
 export const useCatalogPage = () => {
   const [searchQuery, setSearchQuery] = useState('')

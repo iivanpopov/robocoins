@@ -1,8 +1,10 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
+import CrownBoldIcon from '~icons/ph/crown-bold'
+
 import type { BalanceLeaderboardEntry } from '#/api/types'
-import { cn } from '#/lib/cn'
+
 import { UserAvatar } from '#/routes/-components/user-avatar'
 
 import { PodiumPoints } from './components/podium-points'
@@ -45,9 +47,7 @@ export const Podium = ({ entries, studentId }: PodiumProps) => {
                 className={styles.avatar}
               />
             </Link>
-            {entry.rank === 1 && (
-              <span aria-hidden="true" className={cn('i-ph:crown-bold', styles.crown)} />
-            )}
+            {entry.rank === 1 && <CrownBoldIcon className={styles.crown} />}
           </span>
           <span className={styles.meta}>
             <span className={styles.name}>{entry.name}</span>

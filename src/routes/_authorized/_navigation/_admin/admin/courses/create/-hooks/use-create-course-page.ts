@@ -1,9 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 
+import type { CourseResponse } from '#/api/types'
+
 import { useCreateCourseCoursePost } from '#/api/hooks/useCreateCourseCoursePost'
 import { getCoursesCourseGetQueryKey } from '#/api/hooks/useGetCoursesCourseGet'
-import type { CourseResponse } from '#/api/types'
 import { useForm } from '#/hooks/use-form'
 import { isValidationError } from '#/routes/-lib/request-error'
 

@@ -1,9 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import CheckBoldIcon from '~icons/ph/check-bold'
+import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'
+import CopyBoldIcon from '~icons/ph/copy-bold'
+
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { Button, ChipGroup, Field, IconButton, Input, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
 import { AvatarPicker } from '#/routes/-components/avatar-picker'
 import { LearningCard } from '#/routes/-components/learning-card'
 import { Page } from '#/routes/-components/page'
@@ -13,6 +17,7 @@ import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 import { queryClient } from '#/routes/-lib/query'
 
 import { focusResultHeading } from '../../../-lib/focus-result-heading'
+
 import { useRegisterStudentPage } from './-hooks/use-register-student-page'
 
 import styles from './index.module.css'
@@ -26,7 +31,7 @@ const RegisterStudentPage = () => {
     <Page.Root className={styles.page}>
       <Page.Header align="end" position="center">
         <IconButton onClick={functions.handleBack} title={t('students.profile.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('students.register.title')}</Page.Title>
@@ -35,7 +40,7 @@ const RegisterStudentPage = () => {
 
       {!!state.created && (
         <article className={styles.success}>
-          <span aria-hidden="true" className={cn('i-ph:check-circle-bold', styles.successIcon)} />
+          <CheckCircleBoldIcon className={styles.successIcon} />
           <h2 ref={focusResultHeading} tabIndex={-1} className={styles.successTitle}>
             {t('students.register.success.title')}
           </h2>
@@ -51,12 +56,8 @@ const RegisterStudentPage = () => {
             className={styles.copyButton}
             onClick={features.clipboard.functions.handleCopy}
           >
-            {features.clipboard.state.isCopied && (
-              <span aria-hidden="true" className="i-ph:check-bold" />
-            )}
-            {!features.clipboard.state.isCopied && (
-              <span aria-hidden="true" className="i-ph:copy-bold" />
-            )}
+            {features.clipboard.state.isCopied && <CheckBoldIcon />}
+            {!features.clipboard.state.isCopied && <CopyBoldIcon />}
             {t('students.register.success.copy')}
           </Button>
           <p

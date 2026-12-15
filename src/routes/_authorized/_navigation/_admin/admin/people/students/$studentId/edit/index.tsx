@@ -1,6 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
 import { AvatarPicker } from '#/routes/-components/avatar-picker'
 import { Page } from '#/routes/-components/page'
@@ -9,6 +11,7 @@ import { UserAvatar } from '#/routes/-components/user-avatar'
 import { isNotFoundError } from '#/routes/-lib/request-error'
 
 import { parseStudentIdParams } from '../-lib/parse-student-id-params'
+
 import { useStudentEditPage } from './-hooks/use-student-edit-page'
 
 import styles from './index.module.css'
@@ -61,7 +64,7 @@ const StudentEditPage = () => {
           }
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('students.edit.title')}</Page.Title>

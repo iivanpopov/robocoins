@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { RootGetOptions, RootGetResponses } from '../types/RootGet'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `GET /`
  * @summary Root
- * {@link /}
  */
 export function rootGet<ThrowOnError extends boolean = true>(options: Options<RootGetOptions, ThrowOnError> = {}): Unwrappable<RequestResult<RootGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'GET', url: '/', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<RootGetResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<RootGetResponses, ThrowOnError>({ method: 'GET', url: '/', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

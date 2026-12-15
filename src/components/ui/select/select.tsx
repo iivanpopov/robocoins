@@ -1,5 +1,9 @@
-import { Select as SelectPrimitive } from '@base-ui/react/select'
 import type { ReactNode } from 'react'
+
+import { Select as SelectPrimitive } from '@base-ui/react/select'
+
+import CaretDownBoldIcon from '~icons/ph/caret-down-bold'
+import CheckBoldIcon from '~icons/ph/check-bold'
 
 import { cn } from '#/lib/cn'
 
@@ -25,10 +29,7 @@ const SelectTrigger = ({ size = 'md', className, children, ...props }: SelectTri
       className={cn(styles.trigger, className)}
     >
       {children}
-      <SelectPrimitive.Icon
-        className={styles.icon}
-        render={<span className="i-ph:caret-down-bold" />}
-      />
+      <SelectPrimitive.Icon className={styles.icon} render={<CaretDownBoldIcon />} />
     </SelectPrimitive.Trigger>
   )
 }
@@ -69,10 +70,7 @@ const SelectItem = (props: SelectPrimitive.Item.Props) => {
       <SelectPrimitive.ItemText className={styles.itemText}>
         {props.children}
       </SelectPrimitive.ItemText>
-      <SelectPrimitive.ItemIndicator
-        className={styles.indicator}
-        render={<span className="i-ph:check-bold" />}
-      />
+      <SelectPrimitive.ItemIndicator className={styles.indicator} render={<CheckBoldIcon />} />
     </SelectPrimitive.Item>
   )
 }

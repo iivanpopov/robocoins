@@ -1,4 +1,8 @@
+import CubeBoldIcon from '~icons/ph/cube-bold'
+import StarFourBoldIcon from '~icons/ph/star-four-bold'
+
 import type { CourseCategoryKey } from '#/api/types'
+
 import { Chip, type ChipProps } from '#/components/ui'
 
 import { CategoryIcon } from '../category-icon'
@@ -25,8 +29,8 @@ export const ThemedChip = ({
   return (
     <Chip {...props} type="button">
       {!!resolvedCategory && <CategoryIcon category={resolvedCategory} />}
-      {type === 'reward' && <span aria-hidden="true" className="i-ph:cube-bold" />}
-      {type === 'privilege' && <span aria-hidden="true" className="i-ph:star-four-bold" />}
+      {type === 'reward' && <CubeBoldIcon />}
+      {type === 'privilege' && <StarFourBoldIcon />}
       {children}
     </Chip>
   )

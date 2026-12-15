@@ -1,7 +1,7 @@
 import { notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
-import { AchievementIdParamsSchema } from '../-schemas/schemas'
+import { AchievementIdParamsSchema } from '../-schemas'
 
 export const parseAchievementIdParams = (params: Record<string, string>) => {
   const result = v.safeParse(AchievementIdParamsSchema, params)

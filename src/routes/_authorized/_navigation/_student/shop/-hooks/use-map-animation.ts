@@ -1,18 +1,18 @@
-import { useCallback, useLayoutEffect, useRef } from 'react'
+import { useCallback, useLayoutEffect, useRef, type RefObject } from 'react'
 
 import { clampMapOffset, getMapBounds, getMapPosition } from '../-lib/map-motion'
 import { getStarPositions } from '../-lib/star-positions'
 
 type Star = ReturnType<typeof getStarPositions>[number] & { glow: number }
 
-export const useMapAnimation = (starsRef: React.RefObject<Star[]>) => {
-  const mapRef = useRef<HTMLDivElement>(null)
+export const useMapAnimation = (starsRef: RefObject<Star[]>) => {
+  const mapRef = useRef<HTMLElement>(null)
   const backgroundRef = useRef<SVGSVGElement>(null)
   const starElementsRef = useRef(new Map<number, HTMLButtonElement>())
   const offsetRef = useRef({ x: 0, y: 0 })
   const cameraRef = useRef({ x: 0, y: 0, zoom: 1 })
   const sizeRef = useRef({ width: 0, height: 0 })
-  const boundsRef = useRef(getMapBounds([], sizeRef.current))
+  const boundsRef = useRef(getMapBounds([], { width: 0, height: 0 }))
   const frameRef = useRef<number | null>(null)
   const labelMeasurementsRef = useRef(
     new WeakMap<HTMLElement, { width: number; height: number; text: string | null }>(),
@@ -255,10 +255,26 @@ export const useMapAnimation = (starsRef: React.RefObject<Star[]>) => {
     return getMapPosition(star, offsetRef.current, sizeRef.current)
   }
 
+  const setMap = useCallback((node: HTMLElement | null) => {
+    mapRef.current = node
+  }, [])
+
+  const setBackground = useCallback((node: SVGSVGElement | null) => {
+    backgroundRef.current = node
+  }, [])
+
+  const setStarElement = useCallback((rewardId: number, element: HTMLButtonElement | null) => {
+    if (element) starElementsRef.current.set(rewardId, element)
+    else starElementsRef.current.delete(rewardId)
+  }, [])
+
   return {
     mapRef,
     backgroundRef,
     starElementsRef,
+    setMap,
+    setBackground,
+    setStarElement,
     offsetRef,
     boundsRef,
     cameraRef,

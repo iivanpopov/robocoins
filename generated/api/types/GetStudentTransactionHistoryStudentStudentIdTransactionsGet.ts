@@ -8,41 +8,41 @@ import type { HTTPValidationError } from './HTTPValidationError'
 
 export type GetStudentTransactionHistoryStudentStudentIdTransactionsGetPath = {
   student_id: number;
-};
+}
 
 export type GetStudentTransactionHistoryStudentStudentIdTransactionsGetQuery = {
   /**
-   * @minLength 1
-   * @maxLength 100
+   * @minimum 1
+   * @maximum 100
    * @default 50
    * @type integer | undefined
    */
   limit?: number;
   /**
-   * @minLength 0
+   * @minimum 0
    * @default 0
    * @type integer | undefined
    */
   offset?: number;
-};
+}
 
-export type GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200 = BalanceHistoryResponse;
+export type GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200 = BalanceHistoryResponse
 
-export type GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus422 = HTTPValidationError;
+export type GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus422 = HTTPValidationError
 
 export type GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions = {
   body?: never;
   path: GetStudentTransactionHistoryStudentStudentIdTransactionsGetPath;
   query?: GetStudentTransactionHistoryStudentStudentIdTransactionsGetQuery;
   headers?: never;
-};
+}
 
 export type GetStudentTransactionHistoryStudentStudentIdTransactionsGetResponses = {
   '200': GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200;
   '422': GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type GetStudentTransactionHistoryStudentStudentIdTransactionsGetResponse = GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200;
+export type GetStudentTransactionHistoryStudentStudentIdTransactionsGetResponse = GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200

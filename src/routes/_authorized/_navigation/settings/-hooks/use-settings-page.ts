@@ -1,3 +1,4 @@
+import { setUser } from '@sentry/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouteContext, useSearch } from '@tanstack/react-router'
 
@@ -6,6 +7,8 @@ import { useLogoutAuthLogoutPost } from '#/api/hooks/useLogoutAuthLogoutPost'
 import { useDisclosure } from '#/hooks/use-disclosure'
 import { usePrefersReducedMotion } from '#/hooks/use-reduced-motion'
 import { setReducedMotion } from '#/lib/motion'
+import { clearStudentStorage } from '#/routes/-lib/auth-storage'
+import { isSessionError } from '#/routes/-lib/request-error'
 
 export const useSettingsPage = () => {
   const context = useRouteContext({ from: '/_authorized' })
@@ -28,12 +31,14 @@ export const useSettingsPage = () => {
     if (logoutMutation.isPending) return
     try {
       await logoutMutation.mutateAsync(undefined)
-      await queryClient.cancelQueries()
-      queryClient.clear()
-      window.location.assign('/login')
-    } catch {
-      return
+    } catch (error) {
+      if (!isSessionError(error)) return
     }
+    await queryClient.cancelQueries()
+    queryClient.clear()
+    setUser(null)
+    clearStudentStorage()
+    window.location.replace('/login')
   }
 
   const handleLogoutDialogOpenChange = (isOpen: boolean) => {

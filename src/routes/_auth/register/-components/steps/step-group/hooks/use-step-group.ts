@@ -35,7 +35,7 @@ export const useStepGroup = () => {
       navigation.category,
     )
     const otherGroupIds = filterGroupIdsByCourses(otherCourses, register.state.groupIds) ?? []
-    void register.setState({ groupIds: [...otherGroupIds, id] })
+    register.setState({ groupIds: [...otherGroupIds, id] })
   }
 
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {

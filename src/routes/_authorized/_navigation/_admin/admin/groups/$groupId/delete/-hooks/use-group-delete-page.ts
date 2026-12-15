@@ -1,12 +1,13 @@
-import { useParams } from '@tanstack/react-router'
 import type { ChangeEvent } from 'react'
+
+import { useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 
 import { useDisclosure } from '#/hooks/use-disclosure'
 import { useForm } from '#/hooks/use-form'
 import { isNotFoundError } from '#/routes/-lib/request-error'
 
-import { DeleteGroupConfirmationSchema } from '../-schemas/delete-group-confirmation'
+import { DeleteGroupConfirmationSchema } from '../-schemas'
 import { useGroupRecord } from '../../-hooks/use-group-record'
 
 export const useGroupDeletePage = () => {

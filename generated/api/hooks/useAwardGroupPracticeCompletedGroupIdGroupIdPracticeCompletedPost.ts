@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostMutationKey = () => [{ url: '/group/id/:group_id/practice-completed' }] as const
 
-export function awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostMutationKey()
   return mutationOptions<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus200, ResponseErrorConfig<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus422>, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostMu
 }
 
 /**
+ * `POST /group/id/{group_id}/practice-completed`
  * @summary Award Group Practice Completed
- * {@link /group/id/:group_id/practice-completed}
  */
 export function useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost<TContext>(options: {
   mutation?: UseMutationOptions<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus200, ResponseErrorConfig<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus422>, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

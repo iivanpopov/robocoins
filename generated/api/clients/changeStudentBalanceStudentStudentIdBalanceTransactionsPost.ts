@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponses } from '../types/ChangeStudentBalanceStudentStudentIdBalanceTransactionsPost'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `POST /student/{student_id}/balance/transactions`
  * @summary Change Student Balance
- * {@link /student/:student_id/balance/transactions}
  */
 export function changeStudentBalanceStudentStudentIdBalanceTransactionsPost<ThrowOnError extends boolean = true>(options: Options<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, ThrowOnError>): Unwrappable<RequestResult<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'POST', url: '/student/{student_id}/balance/transactions', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponses, ThrowOnError>({ method: 'POST', url: '/student/{student_id}/balance/transactions', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

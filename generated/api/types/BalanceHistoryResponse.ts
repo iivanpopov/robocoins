@@ -17,4 +17,4 @@ export type BalanceHistoryResponse = {
    */
   code?: number;
   transactions: BalanceTransactionResponse[];
-};
+}

@@ -1,6 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
+import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+
 import { IconButton, Loader, SectionHeader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -11,6 +16,7 @@ import { GroupEmptyState } from '../-components/group-empty-state'
 import { GroupStudentRow } from '../-components/group-student-row'
 import { GroupTeacherRow } from '../-components/group-teacher-row'
 import { parseGroupIdParams } from '../-lib/parse-group-params'
+
 import { useGroupDetailsPage } from './-hooks/use-group-details-page'
 
 import styles from './index.module.css'
@@ -31,7 +37,7 @@ const GroupDetailsPage = () => {
           render={<Link to="/admin" />}
           title={t('navigation.groups')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{groupName}</Page.Title>
@@ -56,7 +62,7 @@ const GroupDetailsPage = () => {
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:users-three-bold"
+          icon={UsersThreeBoldIcon}
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >
@@ -78,7 +84,7 @@ const GroupDetailsPage = () => {
                   className={styles.manageLink}
                 >
                   <span>{t('admin.groups.teachers.entry')}</span>
-                  <span aria-hidden="true" className="i-ph:caret-right-bold" />
+                  <CaretRightBoldIcon />
                 </Link>
               </SectionHeader.Action>
             </SectionHeader.Root>
@@ -108,7 +114,7 @@ const GroupDetailsPage = () => {
                   className={styles.manageLink}
                 >
                   <span>{t('admin.groups.detail.students-manage')}</span>
-                  <span aria-hidden="true" className="i-ph:caret-right-bold" />
+                  <CaretRightBoldIcon />
                 </Link>
               </SectionHeader.Action>
             </SectionHeader.Root>
@@ -136,7 +142,7 @@ const GroupDetailsPage = () => {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles.actionIcon} data-icon="practice">
-                  <span className="i-ph:check-circle-bold" />
+                  <CheckCircleBoldIcon />
                 </span>
                 <span className={styles.actionCopy}>
                   <span className={styles.actionTitle}>{t('group.practice.title')}</span>
@@ -144,7 +150,7 @@ const GroupDetailsPage = () => {
                     {t('admin.groups.detail.practice-description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
+                <CaretRightBoldIcon />
               </Link>
             </div>
           </section>

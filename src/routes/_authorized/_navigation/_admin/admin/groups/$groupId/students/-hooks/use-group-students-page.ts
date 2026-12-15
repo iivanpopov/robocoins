@@ -4,13 +4,14 @@ import { useState } from 'react'
 import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { useDisclosure } from '#/hooks/use-disclosure'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants/constants'
+import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 import { isNotFoundError } from '#/routes/-lib/request-error'
+
+import type { MembershipStudentCandidate } from '../../../../-lib/membership'
 
 import { useGroupRecord } from '../../-hooks/use-group-record'
 import { useMembershipOperations } from '../../../../-hooks/use-membership-operations'
 import { combineCourseGroups } from '../../../../-lib/combine-course-groups'
-import type { MembershipStudentCandidate } from '../../../../-lib/membership'
 
 export const useGroupStudentsPage = () => {
   const navigate = useNavigate()

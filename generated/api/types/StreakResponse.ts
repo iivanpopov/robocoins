@@ -4,12 +4,12 @@
 */
 
 export type StreakResponse = {
-  id?: number | null;
-  start_date?: string | null;
-  end_date?: string | null;
+  id?: number | (null | null);
+  start_date?: string | (null | null);
+  end_date?: string | (null | null);
   /**
    * @default 0
    * @type integer | undefined
    */
   days?: number;
-};
+}

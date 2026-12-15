@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponses } from '../types/AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `POST /group/id/{group_id}/practice-completed`
  * @summary Award Group Practice Completed
- * {@link /group/id/:group_id/practice-completed}
  */
 export function awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost<ThrowOnError extends boolean = true>(options: Options<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, ThrowOnError>): Unwrappable<RequestResult<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'POST', url: '/group/id/{group_id}/practice-completed', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponses, ThrowOnError>({ method: 'POST', url: '/group/id/{group_id}/practice-completed', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

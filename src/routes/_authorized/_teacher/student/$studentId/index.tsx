@@ -2,6 +2,9 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import PencilSimpleBoldIcon from '~icons/ph/pencil-simple-bold'
+
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
@@ -43,11 +46,11 @@ const StudentProfilePage = () => {
       <StudentProfile.Sky />
       <Page.Header position="center">
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Actions>
           <Button variant="ghost" onClick={functions.handleEdit}>
-            <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
+            <PencilSimpleBoldIcon />
             {t('student.profile.edit')}
           </Button>
         </Page.Actions>

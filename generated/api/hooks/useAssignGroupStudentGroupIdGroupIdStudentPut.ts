@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const assignGroupStudentGroupIdGroupIdStudentPutMutationKey = () => [{ url: '/group/id/:group_id/student' }] as const
 
-export function assignGroupStudentGroupIdGroupIdStudentPutMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function assignGroupStudentGroupIdGroupIdStudentPutMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = assignGroupStudentGroupIdGroupIdStudentPutMutationKey()
   return mutationOptions<AssignGroupStudentGroupIdGroupIdStudentPutStatus200, ResponseErrorConfig<AssignGroupStudentGroupIdGroupIdStudentPutStatus422>, AssignGroupStudentGroupIdGroupIdStudentPutOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function assignGroupStudentGroupIdGroupIdStudentPutMutationOptions<TConte
 }
 
 /**
+ * `PUT /group/id/{group_id}/student`
  * @summary Assign Group Student
- * {@link /group/id/:group_id/student}
  */
 export function useAssignGroupStudentGroupIdGroupIdStudentPut<TContext>(options: {
   mutation?: UseMutationOptions<AssignGroupStudentGroupIdGroupIdStudentPutStatus200, ResponseErrorConfig<AssignGroupStudentGroupIdGroupIdStudentPutStatus422>, AssignGroupStudentGroupIdGroupIdStudentPutOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

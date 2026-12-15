@@ -1,6 +1,10 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import CheckBoldIcon from '~icons/ph/check-bold'
+import CopyBoldIcon from '~icons/ph/copy-bold'
+
 import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 import { RequestError } from '#/routes/-components/request-error'
@@ -8,6 +12,7 @@ import { UserAvatar } from '#/routes/-components/user-avatar'
 import { getHttpStatus, isNotFoundError } from '#/routes/-lib/request-error'
 
 import { parseStudentIdParams } from '../-lib/parse-student-id-params'
+
 import { useStudentAccessPage } from './-hooks/use-student-access-page'
 
 import styles from './index.module.css'
@@ -54,7 +59,7 @@ const StudentAccessPage = () => {
           }
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('students.access.title')}</Page.Title>
@@ -116,12 +121,8 @@ const StudentAccessPage = () => {
                     onClick={features.clipboard.functions.handleCopy}
                     disabled={mutations.reset.isPending}
                   >
-                    {features.clipboard.state.isCopied && (
-                      <span aria-hidden="true" className="i-ph:check-bold" />
-                    )}
-                    {!features.clipboard.state.isCopied && (
-                      <span aria-hidden="true" className="i-ph:copy-bold" />
-                    )}
+                    {features.clipboard.state.isCopied && <CheckBoldIcon />}
+                    {!features.clipboard.state.isCopied && <CopyBoldIcon />}
                     {t('students.register.success.copy')}
                   </Button>
                   <Button

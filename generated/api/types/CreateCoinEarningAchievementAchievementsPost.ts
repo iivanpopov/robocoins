@@ -7,25 +7,25 @@ import type { AchievementCreateRequest } from './AchievementCreateRequest'
 import type { AchievementResponse } from './AchievementResponse'
 import type { HTTPValidationError } from './HTTPValidationError'
 
-export type CreateCoinEarningAchievementAchievementsPostStatus201 = AchievementResponse;
+export type CreateCoinEarningAchievementAchievementsPostStatus201 = AchievementResponse
 
-export type CreateCoinEarningAchievementAchievementsPostStatus422 = HTTPValidationError;
+export type CreateCoinEarningAchievementAchievementsPostStatus422 = HTTPValidationError
 
-export type CreateCoinEarningAchievementAchievementsPostBody = AchievementCreateRequest;
+export type CreateCoinEarningAchievementAchievementsPostBody = AchievementCreateRequest
 
 export type CreateCoinEarningAchievementAchievementsPostOptions = {
   body: CreateCoinEarningAchievementAchievementsPostBody;
   path?: never;
   query?: never;
   headers?: never;
-};
+}
 
 export type CreateCoinEarningAchievementAchievementsPostResponses = {
   '201': CreateCoinEarningAchievementAchievementsPostStatus201;
   '422': CreateCoinEarningAchievementAchievementsPostStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type CreateCoinEarningAchievementAchievementsPostResponse = CreateCoinEarningAchievementAchievementsPostStatus201;
+export type CreateCoinEarningAchievementAchievementsPostResponse = CreateCoinEarningAchievementAchievementsPostStatus201

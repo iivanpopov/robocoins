@@ -13,7 +13,7 @@ export const getCurrentUserAuthMeGetQueryKey = () => [{ url: '/auth/me' }] as co
 
 type GetCurrentUserAuthMeGetQueryKey = ReturnType<typeof getCurrentUserAuthMeGetQueryKey>
 
-export function getCurrentUserAuthMeGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getCurrentUserAuthMeGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getCurrentUserAuthMeGetQueryKey()
   return queryOptions<GetCurrentUserAuthMeGetStatus200, ResponseErrorConfig<Error>, GetCurrentUserAuthMeGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getCurrentUserAuthMeGetQueryOptions(config: Partial<Omit<Request
 }
 
 /**
+ * `GET /auth/me`
  * @summary Get Current User
- * {@link /auth/me}
  */
 export function useGetCurrentUserAuthMeGet<TData = GetCurrentUserAuthMeGetStatus200, TQueryData = GetCurrentUserAuthMeGetStatus200, TQueryKey extends QueryKey = GetCurrentUserAuthMeGetQueryKey>(options: {
   query?: Partial<QueryObserverOptions<GetCurrentUserAuthMeGetStatus200, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

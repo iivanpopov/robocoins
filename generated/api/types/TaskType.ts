@@ -10,4 +10,4 @@ export const TaskType = {
   Picture: 'picture',
 } as const;
 
-export type TaskTypeKey = (typeof TaskType)[keyof typeof TaskType];
+export type TaskTypeKey = (typeof TaskType)[keyof typeof TaskType]

@@ -1,6 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+
 import type { TeacherGroupProfile } from '#/api/types'
+
 import { LearningCard } from '#/routes/-components/learning-card'
 import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 
@@ -17,7 +20,7 @@ export const TeacherGroupRow = ({ className, group }: TeacherGroupRowProps) => {
     <LearningCard.Root className={className} render={<article />}>
       <LearningCard.Row>
         <LearningCard.Icon>
-          <span className="i-ph:users-three-bold" />
+          <UsersThreeBoldIcon />
         </LearningCard.Icon>
         <LearningCard.Content>
           <LearningCard.Title>{schedule}</LearningCard.Title>

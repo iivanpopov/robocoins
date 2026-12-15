@@ -1,23 +1,35 @@
-import { cn } from '#/lib/cn'
+import BookOpenTextBoldIcon from '~icons/ph/book-open-text-bold'
+import ChatCircleDotsBoldIcon from '~icons/ph/chat-circle-dots-bold'
+import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'
+import CodeBoldIcon from '~icons/ph/code-bold'
+import LightningBoldIcon from '~icons/ph/lightning-bold'
+import NotebookBoldIcon from '~icons/ph/notebook-bold'
+import RocketLaunchBoldIcon from '~icons/ph/rocket-launch-bold'
+import SparkleBoldIcon from '~icons/ph/sparkle-bold'
+import StarBoldIcon from '~icons/ph/star-bold'
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+
+import type { IconComponent } from '#/types/icon-component'
 
 import styles from './reason-icon.module.css'
 
-const REASON_ICONS: Record<string, string> = {
-  activity: 'i-ph:lightning-bold',
-  homework: 'i-ph:notebook-bold',
-  teamwork: 'i-ph:users-three-bold',
-  answer: 'i-ph:chat-circle-dots-bold',
-  initiative: 'i-ph:rocket-launch-bold',
-  theory: 'i-ph:book-open-text-bold',
-  practice_completed: 'i-ph:code-bold',
-  additional_task_completed: 'i-ph:star-bold',
-  discipline: 'i-ph:warning-circle-bold',
-  discipline_breakdown: 'i-ph:warning-circle-bold',
-  middle_level_violation: 'i-ph:warning-circle-bold',
-  serious_violation: 'i-ph:warning-circle-bold',
-  late: 'i-ph:warning-circle-bold',
-  incomplete: 'i-ph:check-circle-bold',
-  mistake: 'i-ph:warning-circle-bold',
+const REASON_ICONS: Record<string, IconComponent> = {
+  activity: LightningBoldIcon,
+  homework: NotebookBoldIcon,
+  teamwork: UsersThreeBoldIcon,
+  answer: ChatCircleDotsBoldIcon,
+  initiative: RocketLaunchBoldIcon,
+  theory: BookOpenTextBoldIcon,
+  practice_completed: CodeBoldIcon,
+  additional_task_completed: StarBoldIcon,
+  discipline: WarningCircleBoldIcon,
+  discipline_breakdown: WarningCircleBoldIcon,
+  middle_level_violation: WarningCircleBoldIcon,
+  serious_violation: WarningCircleBoldIcon,
+  late: WarningCircleBoldIcon,
+  incomplete: CheckCircleBoldIcon,
+  mistake: WarningCircleBoldIcon,
 }
 
 const REASON_TONES: Record<string, string | undefined> = {
@@ -26,8 +38,6 @@ const REASON_TONES: Record<string, string | undefined> = {
   additional_task_completed: styles.additional,
 }
 
-const FALLBACK_ICON = 'i-ph:sparkle-bold'
-
 export interface ReasonIconProps {
   reason?: string | null
 }
@@ -35,10 +45,7 @@ export interface ReasonIconProps {
 export const ReasonIcon = ({ reason }: ReasonIconProps) => {
   const key = reason ?? ''
 
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(REASON_ICONS[key] ?? FALLBACK_ICON, REASON_TONES[key])}
-    />
-  )
+  const Icon = REASON_ICONS[key] ?? SparkleBoldIcon
+
+  return <Icon className={REASON_TONES[key]} />
 }

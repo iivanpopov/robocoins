@@ -9,4 +9,4 @@ export type ValidationError = {
   type: string;
   input?: unknown;
   ctx?: object;
-};
+}

@@ -14,7 +14,7 @@ export const componentPropsInterfaceRule = defineRule({
     const checkComponent = (node: ESTree.ArrowFunctionExpression | ESTree.Function): void => {
       if (
         !/\.[jt]sx$/.test(context.filename) ||
-        /\.(?:test|component|browser)\.[jt]sx$/.test(context.filename) ||
+        /\.(?:test|browser)\.[jt]sx$/.test(context.filename) ||
         !isComponentFunction(node)
       )
         return
