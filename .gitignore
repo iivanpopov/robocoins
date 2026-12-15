@@ -8,7 +8,7 @@ dist
 .nitro/
 .tanstack/
 *.local*
-.wrangler
+.cloudflare/
 .playwright-libs/
 playwright/.cache/
 playwright-report/
