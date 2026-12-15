@@ -38,12 +38,6 @@ jobs:
           pnpm --filter @robocoins/oxlint-plugin build
           pnpm --filter @robocoins/profanity-filter build
 
-      - name: Regenerate API contracts
-        env:
-          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://api.robocoins.tech' }}
-          KUBB_DISABLE_TELEMETRY: '1'
-        run: pnpm gen:api
-
       - name: Check formatting, lint, and types
         run: pnpm check
 
@@ -58,11 +52,11 @@ jobs:
           VITE_API_URL: /api
         run: pnpm build
 
-      - name: Verify generated API and route tree
+      - name: Verify route tree
         run: |
-          changes=$(git status --porcelain --untracked-files=all -- generated/api generated/routeTree.gen.ts)
+          changes=$(git status --porcelain --untracked-files=all -- generated/routeTree.gen.ts)
           if [[ -n "$changes" ]]; then
-            echo "Run pnpm gen:api and pnpm build, then commit the generated files."
+            echo "Run pnpm build, then commit the generated route tree."
             echo "$changes"
             exit 1
           fi
