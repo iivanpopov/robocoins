@@ -13,7 +13,7 @@ export const getGroupByNameGroupNameNameGetQueryKey = ({ path }: Omit<GetGroupBy
 
 type GetGroupByNameGroupNameNameGetQueryKey = ReturnType<typeof getGroupByNameGroupNameNameGetQueryKey>
 
-export function getGroupByNameGroupNameNameGetQueryOptions({ path }: GetGroupByNameGroupNameNameGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getGroupByNameGroupNameNameGetQueryOptions({ path }: GetGroupByNameGroupNameNameGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getGroupByNameGroupNameNameGetQueryKey({ path })
   return queryOptions<GetGroupByNameGroupNameNameGetStatus200, ResponseErrorConfig<GetGroupByNameGroupNameNameGetStatus422>, GetGroupByNameGroupNameNameGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getGroupByNameGroupNameNameGetQueryOptions({ path }: GetGroupByN
 }
 
 /**
+ * `GET /group/name/{name}`
  * @summary Get Group By Name
- * {@link /group/name/:name}
  */
 export function useGetGroupByNameGroupNameNameGet<TData = GetGroupByNameGroupNameNameGetStatus200, TQueryData = GetGroupByNameGroupNameNameGetStatus200, TQueryKey extends QueryKey = GetGroupByNameGroupNameNameGetQueryKey>({ path }: { path: GetGroupByNameGroupNameNameGetOptions['path'] | (() => GetGroupByNameGroupNameNameGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetGroupByNameGroupNameNameGetStatus200, ResponseErrorConfig<GetGroupByNameGroupNameNameGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

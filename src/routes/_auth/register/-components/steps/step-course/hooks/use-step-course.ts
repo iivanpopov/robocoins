@@ -1,12 +1,14 @@
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useState } from 'react'
 
-import { useGetCoursesCourseGet } from '#/api/hooks'
 import type { CourseCategoryKey } from '#/api/types'
 
+import { useGetCoursesCourseGet } from '#/api/hooks'
+
 import { RegisterStep } from '../../../../-constants'
-import { useRegisterCategoryStep } from '../../../../-hooks'
-import { filterGroupIdsByCourses, getSelectedCoursesOutsideCategory } from '../../../../-lib'
+import { useRegisterCategoryStep } from '../../../../-hooks/use-register-category-step'
+import { filterGroupIdsByCourses } from '../../../../-lib/filter-group-ids'
+import { getSelectedCoursesOutsideCategory } from '../../../../-lib/get-selected-courses-outside-category'
 import { useRegisterDraft } from '../../../register-provider'
 
 export const useStepCourse = () => {
@@ -61,7 +63,7 @@ export const useStepCourse = () => {
     )
     const selectedCourses = [...otherCourses, course]
 
-    await register.setState({
+    register.setState({
       courseIds: selectedCourses.map((course) => course.id),
       groupIds: filterGroupIdsByCourses(selectedCourses, register.state.groupIds),
     })

@@ -34,4 +34,4 @@ export type GroupResponse = {
    * @type array | undefined
    */
   teacher_ids?: number[];
-};
+}

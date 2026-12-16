@@ -1,5 +1,6 @@
+import StarFourBoldIcon from '~icons/ph/star-four-bold'
+
 import type { RewardResponse } from '#/api/types/RewardResponse'
-import { cn } from '#/lib/cn'
 
 import { RewardSymbol } from '../reward-symbol'
 
@@ -13,17 +14,15 @@ interface RewardArtworkProps {
 export const RewardArtwork = ({ reward, isCompact }: RewardArtworkProps) => {
   return (
     <div
-      className={cn(
-        styles.artwork,
-        reward.type === 'privilege' && styles.privilege,
-        isCompact && styles.compact,
-      )}
+      className={styles.artwork}
+      data-type={reward.type}
+      data-compact={isCompact || undefined}
       aria-hidden="true"
     >
       <div className={styles.core}>
         <RewardSymbol reward={reward} />
       </div>
-      <span className={cn('i-ph:star-four-bold', styles.spark)} />
+      <StarFourBoldIcon className={styles.spark} />
       <span className={styles.satellite} />
     </div>
   )

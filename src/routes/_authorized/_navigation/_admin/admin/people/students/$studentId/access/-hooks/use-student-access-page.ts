@@ -8,8 +8,9 @@ import {
   showStudentCredentialsStudentStudentIdCredentialsGetQueryKey,
   useShowStudentCredentialsStudentStudentIdCredentialsGet,
 } from '#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet'
+import { useDisclosure } from '#/hooks/use-disclosure'
 
-import { useCopyAccessCode } from '../../../-hooks'
+import { useCopyAccessCode } from '../../../-hooks/use-copy-access-code'
 
 export const useStudentAccessPage = () => {
   const navigate = useNavigate()
@@ -19,8 +20,8 @@ export const useStudentAccessPage = () => {
 
   const studentId = params.studentId
 
-  const [isResetDialogOpen, setIsResetDialogOpen] = useState(false)
-  const [isRevokeDialogOpen, setIsRevokeDialogOpen] = useState(false)
+  const resetDialog = useDisclosure()
+  const revokeDialog = useDisclosure()
   const [isRevokedLocally, setIsRevokedLocally] = useState(false)
 
   const queryClient = useQueryClient()
@@ -47,12 +48,6 @@ export const useStudentAccessPage = () => {
     mutation: {
       retry: false,
       meta: { expectedErrorStatuses: [403, 422] },
-      onSuccess: (data, variables) => {
-        queryClient.setQueryData(
-          showStudentCredentialsStudentStudentIdCredentialsGetQueryKey({ path: variables.path }),
-          data,
-        )
-      },
     },
   })
 
@@ -79,18 +74,27 @@ export const useStudentAccessPage = () => {
   const handleOpenResetDialog = () => {
     if (resetMutation.isPending || !credentialsQuery.data) return
     resetMutation.reset()
-    setIsResetDialogOpen(true)
+    resetDialog.open()
   }
 
   const handleResetDialogOpenChange = (isOpen: boolean) => {
     if (resetMutation.isPending) return
-    setIsResetDialogOpen(isOpen)
+    resetDialog.toggle(isOpen)
   }
 
-  const handleConfirmReset = () => {
+  const handleConfirmReset = async () => {
     if (resetMutation.isPending || !studentQuery.data) return
-    setIsResetDialogOpen(false)
-    resetMutation.mutate({ path: { student_id: studentId } })
+    resetDialog.close()
+    const path = { student_id: studentId }
+    try {
+      const data = await resetMutation.mutateAsync({ path })
+      queryClient.setQueryData(
+        showStudentCredentialsStudentStudentIdCredentialsGetQueryKey({ path }),
+        data,
+      )
+    } catch {
+      return
+    }
   }
 
   const handleRetryReset = () => {
@@ -100,16 +104,16 @@ export const useStudentAccessPage = () => {
 
   const handleOpenRevokeDialog = () => {
     if (!studentQuery.data) return
-    setIsRevokeDialogOpen(true)
+    revokeDialog.open()
   }
 
   const handleRevokeDialogOpenChange = (isOpen: boolean) => {
-    setIsRevokeDialogOpen(isOpen)
+    revokeDialog.toggle(isOpen)
   }
 
   const handleConfirmRevoke = () => {
     if (!studentQuery.data) return
-    setIsRevokeDialogOpen(false)
+    revokeDialog.close()
     setIsRevokedLocally(true)
   }
 
@@ -126,8 +130,8 @@ export const useStudentAccessPage = () => {
       student,
       name: student?.name ?? credentials?.name ?? '',
       code,
-      isResetDialogOpen,
-      isRevokeDialogOpen,
+      isResetDialogOpen: resetDialog.isOpen,
+      isRevokeDialogOpen: revokeDialog.isOpen,
       isRevokedLocally,
       isPending: studentQuery.isPending,
       isError: studentQuery.isError,

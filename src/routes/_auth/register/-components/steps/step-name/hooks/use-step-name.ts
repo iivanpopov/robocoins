@@ -1,10 +1,12 @@
 import { useNavigate } from '@tanstack/react-router'
 
-import { useForm } from '#/hooks'
+import { useForm } from '#/hooks/use-form'
 
 import { RegisterStep } from '../../../../-constants'
 import { RegisterNameSchema } from '../../../../-schemas'
 import { useRegisterDraft } from '../../../register-provider'
+import { BlockedReason } from '../lib/profanity-filter'
+import { resolveNameReason } from '../lib/resolve-name-reason'
 
 export const useStepName = () => {
   const navigate = useNavigate({ from: '/register' })
@@ -16,8 +18,26 @@ export const useStepName = () => {
   })
 
   const handleSubmit = form.handleSubmit(async (values) => {
-    await register.setState({
-      name: { first: values.first.trim(), last: values.last.trim() },
+    const first = values.first.trim()
+    const last = values.last.trim()
+    const blocked = resolveNameReason(first, last)
+
+    if (blocked) {
+      register.setState({
+        name: {
+          first: blocked.isFirstBlocked || blocked.isPairBlocked ? '' : first,
+          last: blocked.isLastBlocked || blocked.isPairBlocked ? '' : last,
+        },
+      })
+      await navigate({
+        to: blocked.reason === BlockedReason.Profanity ? '/report' : '/real-name',
+        viewTransition: { types: ['slide-forward'] },
+      })
+      return
+    }
+
+    register.setState({
+      name: { first, last },
     })
     await navigate({
       search: { step: RegisterStep.Category },

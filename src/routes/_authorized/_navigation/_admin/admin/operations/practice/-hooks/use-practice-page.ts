@@ -2,20 +2,20 @@ import { useQueries, useQueryClient } from '@tanstack/react-query'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 
+import type { GroupPracticeAwardResponse } from '#/api/types'
+
 import { awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost } from '#/api/clients/awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost'
 import { useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost } from '#/api/hooks/useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { useGetGroupByIdGroupIdGroupIdGet } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
 import { getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions } from '#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet'
 import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
-import type { GroupPracticeAwardResponse } from '#/api/types'
+import { useDisclosure } from '#/hooks/use-disclosure'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
-import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
-import {
-  isUnknownResultError,
-  runWithTimeout,
-} from '#/routes/_authorized/_navigation/_admin/admin/-lib'
+import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib/get-student-transactions-query-options'
+import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib/invalidate-student-balance-caches'
+import { isUnknownResultError } from '#/routes/_authorized/_navigation/_admin/admin/-lib/is-unknown-result-error'
+import { runWithTimeout } from '#/routes/_authorized/_navigation/_admin/admin/-lib/run-with-timeout'
 
 import { GROUP_FILTER_ALL } from '../../../-constants'
 
@@ -27,7 +27,7 @@ export const usePracticePage = () => {
 
   const [query, setQuery] = useState('')
   const [courseFilter, setCourseFilter] = useState(GROUP_FILTER_ALL)
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false)
+  const confirmDialog = useDisclosure()
   const [awardResult, setAwardResult] = useState<GroupPracticeAwardResponse | null>(null)
   const [unknownResult, setUnknownResult] = useState(false)
   const [unknownHistoryChecked, setUnknownHistoryChecked] = useState(false)
@@ -36,7 +36,7 @@ export const usePracticePage = () => {
   const [isAwarding, setIsAwarding] = useState(false)
   const [refreshError, setRefreshError] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
-  const isAwardingReference = useRef(false)
+  const isAwardingRef = useRef(false)
 
   const queryClient = useQueryClient()
 
@@ -86,7 +86,7 @@ export const usePracticePage = () => {
   }
 
   const handleSelectGroup = (groupId: number) => {
-    if (isAwardingReference.current || isAwarding || unknownResult) return
+    if (isAwardingRef.current || isAwarding || unknownResult) return
 
     resetSelectionState()
     void navigate({
@@ -97,7 +97,7 @@ export const usePracticePage = () => {
   }
 
   const handleClearGroup = () => {
-    if (isAwardingReference.current || isAwarding || unknownResult) return
+    if (isAwardingRef.current || isAwarding || unknownResult) return
 
     resetSelectionState()
     void navigate({ to: '/admin/operations/practice', search: {}, replace: true })
@@ -120,35 +120,29 @@ export const usePracticePage = () => {
   }
 
   const handleRequestAward = () => {
-    if (!selectedGroup || isAwardingReference.current || isAwarding || awardResult || unknownResult)
+    if (!selectedGroup || isAwardingRef.current || isAwarding || awardResult || unknownResult)
       return
-    setIsConfirmOpen(true)
+    confirmDialog.open()
   }
 
   const handleConfirmOpenChange = (isOpen: boolean) => {
-    if (isOpen || isAwardingReference.current || isAwarding) return
-    setIsConfirmOpen(false)
+    if (isOpen || isAwardingRef.current || isAwarding) return
+    confirmDialog.close()
   }
 
   const handleConfirmAward = () => {
-    if (
-      !selectedGroup ||
-      isAwardingReference.current ||
-      isAwarding ||
-      awardResult ||
-      unknownResult
-    ) {
+    if (!selectedGroup || isAwardingRef.current || isAwarding || awardResult || unknownResult) {
       return
     }
 
-    setIsConfirmOpen(false)
+    confirmDialog.close()
     void runAward(selectedGroup.id)
   }
 
   const runAward = async (groupId: number) => {
-    if (isAwardingReference.current) return
+    if (isAwardingRef.current) return
 
-    isAwardingReference.current = true
+    isAwardingRef.current = true
     setIsAwarding(true)
     setRefreshError(false)
     setUnknownResult(false)
@@ -174,7 +168,7 @@ export const usePracticePage = () => {
         setUnknownResult(true)
       }
     } finally {
-      isAwardingReference.current = false
+      isAwardingRef.current = false
       setIsAwarding(false)
     }
   }
@@ -230,7 +224,7 @@ export const usePracticePage = () => {
   }
 
   const handleResetAward = () => {
-    if (isAwardingReference.current || isAwarding) return
+    if (isAwardingRef.current || isAwarding) return
     resetSelectionState()
   }
 
@@ -300,11 +294,15 @@ export const usePracticePage = () => {
     !awardResult &&
     !unknownResult
 
+  const courses = coursesQuery.data ?? []
+  const selectedCourse = courses.find((course) => String(course.id) === courseFilter) ?? null
+
   return {
     state: {
       query,
       courseFilter,
-      courses: coursesQuery.data ?? [],
+      courses,
+      selectedCourse,
       groups: filteredGroups,
       totalGroupCount: allGroups.length,
       selectedGroupId,
@@ -313,7 +311,7 @@ export const usePracticePage = () => {
       groupStudents,
       groupStudentNames,
       groupStudentsCount: groupQuery.data?.students_count ?? selectedGroup?.studentsCount ?? 0,
-      isConfirmOpen,
+      isConfirmOpen: confirmDialog.isOpen,
       awardResult,
       unknownResult,
       unknownHistoryChecked,

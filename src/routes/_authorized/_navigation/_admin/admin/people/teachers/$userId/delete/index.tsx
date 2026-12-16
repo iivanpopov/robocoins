@@ -1,19 +1,19 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
 
-import {
-  TeacherForm,
-  TeacherGroupRow,
-  TeacherResultPanel,
-  TeacherUnavailable,
-} from '../../-components'
-import { useTeacherDeletePage } from '../../-hooks'
-import { parseTeacherIdParams } from '../../-lib'
+import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { isForbiddenError } from '#/routes/-lib/request-error'
+
+import { TeacherForm } from '../../-components/teacher-form'
+import { TeacherGroupRow } from '../../-components/teacher-group-row'
+import { TeacherResultPanel } from '../../-components/teacher-result-panel'
+import { TeacherUnavailable } from '../../-components/teacher-unavailable'
+import { useTeacherDeletePage } from '../../-hooks/use-teacher-delete-page'
+import { parseTeacherIdParams } from '../../-lib/parse-teacher-params'
 
 import styles from './index.module.css'
 
@@ -49,7 +49,7 @@ const TeacherDeletePage = () => {
           render={<Link to="/admin/people/teachers/$userId" params={{ userId: state.teacherId }} />}
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.teachers.delete.title')}</Page.Title>
@@ -105,18 +105,18 @@ const TeacherDeletePage = () => {
               <Input
                 id="teacher-delete-confirmation"
                 name="confirmation"
-                value={features.confirmationField.value}
+                value={features.form.values.confirmation}
                 maxLength={200}
                 autoComplete="off"
                 placeholder={t('teachers.name')}
-                aria-invalid={!!features.confirmationField.error}
+                aria-invalid={!!features.form.errors.confirmation}
                 aria-describedby={
-                  (!!features.confirmationField.error && 'teacher-delete-error') || undefined
+                  (!!features.form.errors.confirmation && 'teacher-delete-error') || undefined
                 }
-                onChange={(event) => features.confirmationField.handleChange(event.target.value)}
-                onBlur={features.confirmationField.handleBlur}
+                onChange={(event) => features.form.handleChange('confirmation', event.target.value)}
+                onBlur={() => features.form.handleBlur('confirmation')}
               />
-              {!!features.confirmationField.error && (
+              {!!features.form.errors.confirmation && (
                 <Field.Error id="teacher-delete-error">
                   {t('admin.teachers.delete.confirm-error')}
                 </Field.Error>

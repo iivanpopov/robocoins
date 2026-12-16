@@ -1,7 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
-import type { SyntheticEvent } from 'react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
+
+import type { StreakResponse } from '#/api/types'
 
 import { useEndStudentStreakStudentStudentIdStreakEndPost } from '#/api/hooks/useEndStudentStreakStudentStudentIdStreakEndPost'
 import {
@@ -14,12 +15,12 @@ import {
 } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
 import { useStartStudentStreakStudentStudentIdStreakStartPost } from '#/api/hooks/useStartStudentStreakStudentStudentIdStreakStartPost'
 import { useUpdateStudentStreakStudentStudentIdStreakPatch } from '#/api/hooks/useUpdateStudentStreakStudentStudentIdStreakPatch'
-import type { StreakResponse } from '#/api/types'
-import { useField } from '#/hooks/use-field'
-import { isNotFoundError } from '#/routes/-lib'
+import { useDisclosure } from '#/hooks/use-disclosure'
+import { useForm } from '#/hooks/use-form'
+import { isNotFoundError } from '#/routes/-lib/request-error'
 
-import type { StreakActionResult } from '../-lib'
-import { parseStreakDays } from '../-lib'
+import type { StreakActionResult } from '../-lib/parse-streak-days'
+
 import { StreakDaysFormSchema } from '../-schemas'
 
 export const useStudentStreakPage = () => {
@@ -28,8 +29,8 @@ export const useStudentStreakPage = () => {
   })
 
   const [result, setResult] = useState<StreakActionResult | null>(null)
-  const [isEndOpen, setIsEndOpen] = useState(false)
-  const syncedStreakIdReference = useRef<number | null>(null)
+  const endDialog = useDisclosure()
+  const syncedStreakKeyRef = useRef<string | null>(null)
 
   const queryClient = useQueryClient()
   const currentQueryKey = getStudentStreakStudentStudentIdStreakGetQueryKey({
@@ -56,63 +57,44 @@ export const useStudentStreakPage = () => {
   const startMutation = useStartStudentStreakStudentStudentIdStreakStartPost({
     mutation: {
       retry: false,
-      onSuccess: async (streak) => {
-        queryClient.setQueryData<StreakResponse>(currentQueryKey, streak)
-        setResult('started')
-        await queryClient.invalidateQueries({ queryKey: longestQueryKey }).catch(() => undefined)
-      },
     },
   })
   const endMutation = useEndStudentStreakStudentStudentIdStreakEndPost({
     mutation: {
       retry: false,
-      onSuccess: async (streak) => {
-        queryClient.setQueryData<StreakResponse>(currentQueryKey, streak)
-        setResult('ended')
-        await queryClient.invalidateQueries({ queryKey: longestQueryKey }).catch(() => undefined)
-      },
     },
   })
   const updateMutation = useUpdateStudentStreakStudentStudentIdStreakPatch({
     mutation: {
       retry: false,
-      onSuccess: async (streak) => {
-        queryClient.setQueryData<StreakResponse>(currentQueryKey, streak)
-        setResult('updated')
-        await queryClient.invalidateQueries({ queryKey: longestQueryKey }).catch(() => undefined)
-      },
     },
   })
 
-  const daysField = useField('', {
-    schema: StreakDaysFormSchema.entries.days,
+  const form = useForm({
+    initialValues: { days: '' },
+    schema: StreakDaysFormSchema,
+    shouldValidateOnChange: true,
     onChange: () => {
       if (updateMutation.isError) updateMutation.reset()
     },
-    onSubmit: (value) => {
-      if (updateMutation.isPending || !isActive) return
+  })
 
-      const days = parseStreakDays(value)
-      if (days === null) return
-
-      updateMutation.mutate({
-        path: { student_id: params.studentId },
-        body: { days },
-      })
-    },
+  const handleResetDays = useEffectEvent((days: string) => {
+    form.reset({ days })
   })
 
   useEffect(() => {
     const streak = currentQuery.data
     if (!streak || isNotFoundError(currentQuery.error)) {
-      syncedStreakIdReference.current = null
-      daysField.reset('')
+      syncedStreakKeyRef.current = null
+      handleResetDays('')
       return
     }
-    if (syncedStreakIdReference.current === streak.id) return
-    syncedStreakIdReference.current = streak.id ?? null
-    daysField.reset(String(streak.days))
-  }, [currentQuery.data, currentQuery.error, daysField.reset])
+    const streakKey = streak.id !== null && streak.id !== undefined ? String(streak.id) : 'active'
+    if (syncedStreakKeyRef.current === streakKey) return
+    syncedStreakKeyRef.current = streakKey
+    handleResetDays(String(streak.days ?? 0))
+  }, [currentQuery.data, currentQuery.error])
 
   const clearOtherActionErrors = (action: 'start' | 'end' | 'update') => {
     if (action !== 'start' && startMutation.isError) startMutation.reset()
@@ -120,17 +102,24 @@ export const useStudentStreakPage = () => {
     if (action !== 'update' && updateMutation.isError) updateMutation.reset()
   }
 
-  const handleStart = () => {
+  const handleStart = async () => {
     if (startMutation.isPending || endMutation.isPending || updateMutation.isPending) return
     if (isActive) return
 
     clearOtherActionErrors('start')
     setResult(null)
-    startMutation.mutate({ path: { student_id: params.studentId } })
+    try {
+      const streak = await startMutation.mutateAsync({ path: { student_id: params.studentId } })
+      queryClient.setQueryData<StreakResponse>(currentQueryKey, streak)
+      setResult('started')
+      await queryClient.invalidateQueries({ queryKey: longestQueryKey }).catch(() => undefined)
+    } catch {
+      return
+    }
   }
 
   const handleEndOpenChange = (isOpen: boolean) => {
-    setIsEndOpen(isOpen)
+    endDialog.toggle(isOpen)
   }
 
   const handleOpenEnd = () => {
@@ -138,26 +127,43 @@ export const useStudentStreakPage = () => {
     if (updateMutation.isPending) return
 
     setResult(null)
-    setIsEndOpen(true)
+    endDialog.open()
   }
 
-  const handleConfirmEnd = () => {
-    setIsEndOpen(false)
+  const handleConfirmEnd = async () => {
+    endDialog.close()
     if (!isActive || startMutation.isPending || endMutation.isPending) return
     if (updateMutation.isPending) return
 
     clearOtherActionErrors('end')
     setResult(null)
-    endMutation.mutate({ path: { student_id: params.studentId } })
+    try {
+      const streak = await endMutation.mutateAsync({ path: { student_id: params.studentId } })
+      queryClient.setQueryData<StreakResponse>(currentQueryKey, streak)
+      setResult('ended')
+      await queryClient.invalidateQueries({ queryKey: longestQueryKey }).catch(() => undefined)
+    } catch {
+      return
+    }
   }
 
-  const handleUpdateSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (!isActive || updateMutation.isPending || isFormSubmitting) return
+  const handleUpdateSubmit = form.handleSubmit(async (values) => {
+    if (!isActive || isBusy) return
     clearOtherActionErrors('update')
     setResult(null)
-    void daysField.handleSubmit()
-  }
+
+    try {
+      const streak = await updateMutation.mutateAsync({
+        path: { student_id: params.studentId },
+        body: { days: values.days },
+      })
+      queryClient.setQueryData<StreakResponse>(currentQueryKey, streak)
+      setResult('updated')
+      await queryClient.invalidateQueries({ queryKey: longestQueryKey }).catch(() => undefined)
+    } catch {
+      return
+    }
+  })
 
   const isFormSubmitting = updateMutation.isPending
   const isCurrentMissing =
@@ -175,7 +181,7 @@ export const useStudentStreakPage = () => {
       isActive,
       isCurrentMissing,
       result,
-      isEndOpen,
+      isEndOpen: endDialog.isOpen,
       isPending: currentQuery.isPending || longestQuery.isPending,
       isBusy,
       isFormSubmitting,
@@ -197,6 +203,6 @@ export const useStudentStreakPage = () => {
       handleConfirmEnd,
       handleUpdateSubmit,
     },
-    features: { daysField },
+    features: { form },
   }
 }

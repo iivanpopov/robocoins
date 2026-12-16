@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { CreateRewardRewardsPostOptions, CreateRewardRewardsPostResponses } from '../types/CreateRewardRewardsPost'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `POST /rewards`
  * @summary Create Reward
- * {@link /rewards}
  */
 export function createRewardRewardsPost<ThrowOnError extends boolean = true>(options: Options<CreateRewardRewardsPostOptions, ThrowOnError>): Unwrappable<RequestResult<CreateRewardRewardsPostResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'POST', url: '/rewards', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<CreateRewardRewardsPostResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<CreateRewardRewardsPostResponses, ThrowOnError>({ method: 'POST', url: '/rewards', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

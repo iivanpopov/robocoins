@@ -1,14 +1,15 @@
 import { useTranslate } from '@kanjou/react'
 
+import ListChecksBoldIcon from '~icons/ph/list-checks-bold'
+
 import { Button, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
 
 import type {
   MembershipAdditionStatus,
   MembershipOperationMode,
   MembershipOperationResult,
   MembershipRemovalStatus,
-} from '../../-lib'
+} from '../../-lib/membership'
 
 import styles from './membership-result-panel.module.css'
 
@@ -85,7 +86,7 @@ export const MembershipResultPanel = (props: MembershipResultPanelProps) => {
   return (
     <section className={styles.panel} aria-live="polite">
       <header className={styles.header}>
-        <span aria-hidden="true" className={cn(styles.icon, 'i-ph:list-checks-bold')} />
+        <ListChecksBoldIcon className={styles.icon} />
         <div className={styles.heading}>
           <h2 className={styles.title}>{title}</h2>
           <p className={styles.description}>{description}</p>

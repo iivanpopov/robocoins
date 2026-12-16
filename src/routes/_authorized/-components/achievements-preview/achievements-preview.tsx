@@ -1,20 +1,23 @@
+import type { ComponentProps } from 'react'
+
 import { useRender } from '@base-ui/react/use-render'
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
-import type { ComponentProps } from 'react'
+
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
 
 import { useGetStudentAchievementProgressStudentStudentIdAchievementsGet } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
 import { useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet } from '#/api/hooks/useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet'
 import { Button, Loader, Progress, SectionHeader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
+import { clampAchievementProgress } from '#/routes/_authorized/-lib/clamp-achievement-progress'
 import {
-  clampAchievementProgress,
   findNearestUnearnedAchievement,
   sortAchievementsByThreshold,
   sortAchievementsForShowcase,
-} from '#/routes/_authorized/-lib'
+} from '#/routes/_authorized/-lib/sort-achievements-by-threshold'
 
 import styles from './achievements-preview.module.css'
 
@@ -32,8 +35,9 @@ const Root = ({ variant, className, render, ...props }: AchievementsPreviewRootP
     defaultTagName: 'section',
     render,
     props: {
+      'data-variant': variant,
       ...props,
-      className: cn(styles.preview, variant === 'profile' && styles.profile, className),
+      className: cn(styles.preview, className),
     },
   })
 }
@@ -63,7 +67,7 @@ const AllLink = () => {
       render={<Link to="/achievements" />}
     >
       {t('achievements.preview.all')}
-      <span aria-hidden="true" className="i-ph:caret-right-bold" />
+      <CaretRightBoldIcon />
     </Button>
   )
 }

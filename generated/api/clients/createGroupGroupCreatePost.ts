@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { CreateGroupGroupCreatePostOptions, CreateGroupGroupCreatePostResponses } from '../types/CreateGroupGroupCreatePost'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `POST /group/create`
  * @summary Create Group
- * {@link /group/create}
  */
 export function createGroupGroupCreatePost<ThrowOnError extends boolean = true>(options: Options<CreateGroupGroupCreatePostOptions, ThrowOnError>): Unwrappable<RequestResult<CreateGroupGroupCreatePostResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'POST', url: '/group/create', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<CreateGroupGroupCreatePostResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<CreateGroupGroupCreatePostResponses, ThrowOnError>({ method: 'POST', url: '/group/create', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

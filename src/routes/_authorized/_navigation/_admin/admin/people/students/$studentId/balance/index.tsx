@@ -2,6 +2,10 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, notFound, useParams } from '@tanstack/react-router'
 import * as v from 'valibot'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import ArrowsClockwiseBoldIcon from '~icons/ph/arrows-clockwise-bold'
+import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions } from '#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet'
 import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
@@ -9,13 +13,15 @@ import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGe
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { BalanceChangeType } from '#/api/types'
 import { AlertDialog, Button, ChipGroup, IconButton, Loader, Progress } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { queryClient } from '#/routes/-lib/query'
+import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib/get-student-transactions-query-options'
 
-import { CancelTransactionDialog, TransactionRow } from './-components'
+import { CancelTransactionDialog } from './-components/cancel-transaction-dialog'
+import { TransactionRow } from './-components/transaction-row'
 import { BalanceMutationKind } from './-constants'
-import { useStudentBalancePage } from './-hooks'
+import { useStudentBalancePage } from './-hooks/use-student-balance-page'
 
 import styles from './index.module.css'
 
@@ -51,22 +57,22 @@ export const Route = createFileRoute(
     const path = { student_id: props.params.studentId }
 
     await Promise.all([
-      props.context.queryClient
+      queryClient
         .query(getStudentByIdStudentStudentIdGetQueryOptions({ path }))
         .catch(() => undefined),
-      props.context.queryClient
+      queryClient
         .query(getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions({ path }))
         .catch(() => undefined),
-      props.context.queryClient
+      queryClient
         .query(getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({ path }))
         .catch(() => undefined),
-      props.context.queryClient
+      queryClient
         .query(getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions({ path }))
         .catch(() => undefined),
-      props.context.queryClient
+      queryClient
         .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
         .catch(() => undefined),
-      props.context.queryClient
+      queryClient
         .infiniteQuery(getStudentTransactionsQueryOptions(props.params.studentId))
         .catch(() => undefined),
     ])
@@ -87,7 +93,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
     <Page.Root>
       <Page.Header position="center">
         <IconButton onClick={functions.handleBack} title={t('admin.balance.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading className={styles.heading}>
           <Page.Title>{t('admin.balance.title')}</Page.Title>
@@ -100,7 +106,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
       {!!state.unknownResult && (
         <section className={styles.unknown} role="alert">
           <span aria-hidden="true" className={styles.unknownIcon}>
-            <span className="i-ph:warning-circle-bold" />
+            <WarningCircleBoldIcon />
           </span>
           <div className={styles.unknownDetails}>
             <h2 className={styles.unknownTitle}>{t('admin.balance.unknown.title')}</h2>
@@ -141,7 +147,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
       {state.readRefreshError && !state.unknownResult && (
         <section className={styles.unknown} role="alert">
           <span aria-hidden="true" className={styles.unknownIcon}>
-            <span className="i-ph:arrows-clockwise-bold" />
+            <ArrowsClockwiseBoldIcon />
           </span>
           <div className={styles.unknownDetails}>
             <h2 className={styles.unknownTitle}>{t('admin.balance.refresh.title')}</h2>

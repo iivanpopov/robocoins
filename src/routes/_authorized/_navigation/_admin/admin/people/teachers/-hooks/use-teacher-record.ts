@@ -1,6 +1,6 @@
 import { useGetTeacherProfileTeacherTeacherIdGet } from '#/api/hooks/useGetTeacherProfileTeacherTeacherIdGet'
 import { useGetUserByIdUsersUserIdGet } from '#/api/hooks/useGetUserByIdUsersUserIdGet'
-import { isNotFoundError } from '#/routes/-lib'
+import { isNotFoundError } from '#/routes/-lib/request-error'
 
 export const useTeacherRecord = (teacherId: number) => {
   const accountQuery = useGetUserByIdUsersUserIdGet(

@@ -4,5 +4,7 @@ export {
   getAchievementArtworkIcon,
   getAchievementArtworkTier,
   getAchievementArtworkUrl,
-} from './lib'
-export * from './components'
+} from './lib/get-achievement-artwork'
+export * from './components/achievement-artwork'
+export * from './components/achievement-showcase-item'
+export * from './components/achievement-status'

@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { CreateCoinEarningAchievementAchievementsPostOptions, CreateCoinEarningAchievementAchievementsPostResponses } from '../types/CreateCoinEarningAchievementAchievementsPost'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `POST /achievements`
  * @summary Create Coin Earning Achievement
- * {@link /achievements}
  */
 export function createCoinEarningAchievementAchievementsPost<ThrowOnError extends boolean = true>(options: Options<CreateCoinEarningAchievementAchievementsPostOptions, ThrowOnError>): Unwrappable<RequestResult<CreateCoinEarningAchievementAchievementsPostResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'POST', url: '/achievements', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<CreateCoinEarningAchievementAchievementsPostResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<CreateCoinEarningAchievementAchievementsPostResponses, ThrowOnError>({ method: 'POST', url: '/achievements', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

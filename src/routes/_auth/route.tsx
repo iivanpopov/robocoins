@@ -2,9 +2,10 @@ import { TranslateProvider } from '@kanjou/react'
 import { createFileRoute, redirect, Outlet } from '@tanstack/react-router'
 import messages from 'virtual:kanjou/uk/auth'
 
-import { querySession } from '#/routes/-lib'
-import { getHomePath } from '#/routes/-lib'
-import { validateGoogleLoginSearch } from '#/routes/-lib/google-oauth-notice'
+import { validateGoogleLoginSearch } from '#/routes/-features/google-oauth'
+import { getHomePathByRole } from '#/routes/-lib/get-home-path'
+import { querySession } from '#/routes/-lib/get-session'
+import { queryClient } from '#/routes/-lib/query'
 
 import styles from './route.module.css'
 
@@ -23,10 +24,10 @@ export const Route = createFileRoute('/_auth')({
     const pathname = match.location.pathname.replace(/\/+$/, '')
     if (pathname === '/login' && validateGoogleLoginSearch(match.location.search).google) return
 
-    const user = await querySession(match.context.queryClient)
+    const user = await querySession(queryClient)
     if (!user?.role) return
 
-    throw redirect({ to: getHomePath(user.role) })
+    throw redirect({ to: getHomePathByRole(user.role) })
   },
   component: RouteComponent,
 })

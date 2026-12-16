@@ -1,6 +1,10 @@
 import { useTranslate } from '@kanjou/react'
 import { useId } from 'react'
 
+import ImageBrokenBoldIcon from '~icons/ph/image-broken-bold'
+import LinkBoldIcon from '~icons/ph/link-bold'
+import UploadSimpleBoldIcon from '~icons/ph/upload-simple-bold'
+
 import { Field, Button, Input } from '#/components/ui'
 
 import type { RewardImagePickerModel } from '../../-hooks/use-reward-image-picker'
@@ -44,7 +48,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
           disabled={disabled}
           onClick={handleLinkMode}
         >
-          <span className="i-ph:link-bold" aria-hidden="true" />
+          <LinkBoldIcon />
           {t('admin.catalog.image.mode.link')}
         </Button>
         <Button
@@ -54,7 +58,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
           disabled={disabled}
           onClick={handleFileMode}
         >
-          <span className="i-ph:upload-simple-bold" aria-hidden="true" />
+          <UploadSimpleBoldIcon />
           {t('admin.catalog.image.mode.file')}
         </Button>
       </div>
@@ -66,7 +70,9 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
             <Input
               id={`${id}-url`}
               enterKeyHint="go"
-              ref={picker.refs.linkInput}
+              ref={(node) => {
+                picker.refs.linkInput(node)
+              }}
               value={picker.state.linkValue}
               disabled={disabled}
               inputMode="url"
@@ -96,7 +102,9 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
       )}
 
       <input
-        ref={picker.refs.fileInput}
+        ref={(node) => {
+          picker.refs.fileInput(node)
+        }}
         type="file"
         accept="image/*"
         className={styles.fileInput}
@@ -135,9 +143,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
                 onError={picker.functions.handlePreviewError}
               />
             )}
-            {picker.state.isPreviewBroken && (
-              <span className="i-ph:image-broken-bold" aria-hidden="true" />
-            )}
+            {picker.state.isPreviewBroken && <ImageBrokenBoldIcon />}
           </div>
           <div className={styles.previewDetails}>
             <span className={styles.previewLabel}>{t('admin.catalog.image.selected')}</span>

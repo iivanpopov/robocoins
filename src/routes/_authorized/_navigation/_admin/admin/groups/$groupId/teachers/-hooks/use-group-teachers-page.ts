@@ -1,16 +1,16 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
-import type { SyntheticEvent } from 'react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { useAssignGroupTeachersGroupIdGroupIdTeachersPut } from '#/api/hooks/useAssignGroupTeachersGroupIdGroupIdTeachersPut'
-import { useField } from '#/hooks/use-field'
-import { isNotFoundError } from '#/routes/-lib'
+import { useForm } from '#/hooks/use-form'
+import { isNotFoundError } from '#/routes/-lib/request-error'
 
-import { useGroupRecord } from '../../-hooks'
-import { useTeacherOptions } from '../../../-hooks'
-import type { TeacherOption } from '../../../-lib'
-import { invalidateGroupCaches } from '../../../-lib'
+import type { TeacherOption } from '../../../-lib/teacher-option'
+
+import { useGroupRecord } from '../../-hooks/use-group-record'
+import { useTeacherOptions } from '../../../-hooks/use-teacher-options'
+import { invalidateGroupCaches } from '../../../-lib/invalidate-group-caches'
 import { GroupTeacherAssignmentStateSchema } from '../../../-schemas'
 
 export const useGroupTeachersPage = () => {
@@ -21,7 +21,7 @@ export const useGroupTeachersPage = () => {
   const groupId = params.groupId
 
   const [savedTeacherIds, setSavedTeacherIds] = useState<number[] | null>(null)
-  const syncedGroupIdReference = useRef<number | null>(null)
+  const syncedGroupIdRef = useRef<number | null>(null)
 
   const queryClient = useQueryClient()
 
@@ -30,42 +30,49 @@ export const useGroupTeachersPage = () => {
   const assignTeachersMutation = useAssignGroupTeachersGroupIdGroupIdTeachersPut({
     mutation: {
       retry: false,
-      onSuccess: async (_response, variables) => {
-        setSavedTeacherIds(variables.body.teacher_ids ?? [])
-        await invalidateGroupCaches(queryClient).catch(() => undefined)
-      },
     },
   })
 
-  const teachersField = useField<number[]>([], {
-    schema: GroupTeacherAssignmentStateSchema.entries.teacherIds,
+  const form = useForm<{ teacherIds: number[] }>({
+    initialValues: { teacherIds: [] },
+    schema: GroupTeacherAssignmentStateSchema,
+    shouldValidateOnChange: true,
     onChange: () => assignTeachersMutation.reset(),
-    onSubmit: (teacherIds) => {
-      if (assignTeachersMutation.isPending || savedTeacherIds) return
-      assignTeachersMutation.mutate({
-        path: { group_id: groupId },
-        body: { teacher_ids: teacherIds },
-      })
-    },
+  })
+
+  const handleSyncTeachers = useEffectEvent((teacherIds: number[]) => {
+    form.handleChange('teacherIds', teacherIds)
   })
 
   useEffect(() => {
     const group = groupData.group
     if (!group) return
-    if (syncedGroupIdReference.current === group.id) return
-    syncedGroupIdReference.current = group.id
-    teachersField.setValue(group.teacher_ids ?? [])
-  }, [groupData.group, teachersField])
+    if (syncedGroupIdRef.current === group.id) return
+    syncedGroupIdRef.current = group.id
+    handleSyncTeachers(group.teacher_ids ?? [])
+  }, [groupData.group])
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit(async (values) => {
     if (assignTeachersMutation.isPending || savedTeacherIds) return
-    void teachersField.handleSubmit()
-  }
+    try {
+      await assignTeachersMutation.mutateAsync({
+        path: { group_id: groupId },
+        body: { teacher_ids: values.teacherIds },
+      })
+      setSavedTeacherIds(values.teacherIds)
+      await invalidateGroupCaches(queryClient).catch(() => undefined)
+    } catch {
+      return
+    }
+  })
 
   const handleRetry = () => {
-    if (groupData.groupQuery.isFetching) return
-    void groupData.groupQuery.refetch()
+    if (groupData.groupQuery.isError && !groupData.groupQuery.isFetching) {
+      void groupData.groupQuery.refetch()
+    }
+    if (teacherOptions.isError && !teacherOptions.isFetching) {
+      void teacherOptions.usersQuery.refetch()
+    }
   }
 
   const handleRetryTeachers = () => {
@@ -113,7 +120,7 @@ export const useGroupTeachersPage = () => {
       isError: hasReadError,
       isFetching: groupData.groupQuery.isFetching || teacherOptions.isFetching,
       isTeachersFetching: teacherOptions.isFetching,
-      isSubmitting: assignTeachersMutation.isPending || teachersField.isSubmitting,
+      isSubmitting: assignTeachersMutation.isPending || form.isSubmitting,
       isReady: !!groupData.group && !hasReadError && !teacherOptions.isError,
     },
     queries: {
@@ -122,6 +129,6 @@ export const useGroupTeachersPage = () => {
     },
     mutations: { assignTeachers: assignTeachersMutation },
     functions: { handleSubmit, handleRetry, handleRetryTeachers },
-    features: { teachersField },
+    features: { form },
   }
 }

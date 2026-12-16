@@ -1,16 +1,19 @@
-import type { QueryClient } from '@tanstack/react-query'
-import { Outlet, createRootRouteWithContext } from '@tanstack/react-router'
+import { Outlet, createRootRoute } from '@tanstack/react-router'
+import { useLayoutEffect } from 'react'
 
-import '#/assets/styles/global.css'
-import 'virtual:uno.css'
-
-import { useSyncReducedMotion } from '#/hooks/use-reduced-motion'
+import { usePrefersReducedMotion } from '#/hooks/use-reduced-motion'
 import { NotFoundComponent } from '#/routes/-components/not-found-component'
 
 import styles from './__root.module.css'
 
+import '#/assets/styles/global.css'
+
 const RootComponent = () => {
-  useSyncReducedMotion()
+  const reducedMotion = usePrefersReducedMotion()
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.reducedMotion = String(reducedMotion.isReducedByUser)
+  }, [reducedMotion.isReducedByUser])
 
   return (
     <div className={styles.viewport}>
@@ -19,7 +22,7 @@ const RootComponent = () => {
   )
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   notFoundComponent: NotFoundComponent,
   component: RootComponent,
 })

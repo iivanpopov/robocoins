@@ -1,1 +1,1 @@
-export { PREVIEW_LIMIT } from './constants'
+export const PREVIEW_LIMIT = 3

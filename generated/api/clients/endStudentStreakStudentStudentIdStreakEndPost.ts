@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { EndStudentStreakStudentStudentIdStreakEndPostOptions, EndStudentStreakStudentStudentIdStreakEndPostResponses } from '../types/EndStudentStreakStudentStudentIdStreakEndPost'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `POST /student/{student_id}/streak/end`
  * @summary End Student Streak
- * {@link /student/:student_id/streak/end}
  */
 export function endStudentStreakStudentStudentIdStreakEndPost<ThrowOnError extends boolean = true>(options: Options<EndStudentStreakStudentStudentIdStreakEndPostOptions, ThrowOnError>): Unwrappable<RequestResult<EndStudentStreakStudentStudentIdStreakEndPostResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'POST', url: '/student/{student_id}/streak/end', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<EndStudentStreakStudentStudentIdStreakEndPostResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<EndStudentStreakStudentStudentIdStreakEndPostResponses, ThrowOnError>({ method: 'POST', url: '/student/{student_id}/streak/end', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

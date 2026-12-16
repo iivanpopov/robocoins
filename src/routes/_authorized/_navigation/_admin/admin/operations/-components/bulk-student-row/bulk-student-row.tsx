@@ -1,7 +1,7 @@
 import { useTranslate } from '@kanjou/react'
 
 import { Checkbox } from '#/components/ui'
-import { UserCard } from '#/routes/-components'
+import { UserCard } from '#/routes/-components/user-card'
 
 export interface BulkStudentRowData {
   id: number
@@ -38,7 +38,9 @@ export const BulkStudentRow = ({
       <UserCard.Avatar name={student.name} />
       <UserCard.Content render={<label htmlFor={checkboxId} />}>
         <UserCard.Name>{student.name}</UserCard.Name>
-        <UserCard.Description>{t('coins.unit', { count: student.balance })}</UserCard.Description>
+        <UserCard.Description>
+          {`${t('coins.amount', { count: student.balance })} ${t('coins.unit', { count: student.balance })}`}
+        </UserCard.Description>
       </UserCard.Content>
     </UserCard.Root>
   )

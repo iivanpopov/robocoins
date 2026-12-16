@@ -5,9 +5,9 @@
 
 export type BalanceLeaderboardRankResponse = {
   student_id: number;
-  student_avatar?: string | null;
-  avatar_ring?: string | null;
+  student_avatar?: string | (null | null);
+  avatar_ring?: string | (null | null);
   name: string;
   rank: number;
   balance: number;
-};
+}

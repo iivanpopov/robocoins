@@ -1,36 +1,39 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 
+import type { CourseResponse } from '#/api/types'
+
 import { useCreateCourseCoursePost } from '#/api/hooks/useCreateCourseCoursePost'
 import { getCoursesCourseGetQueryKey } from '#/api/hooks/useGetCoursesCourseGet'
-import type { CourseResponse } from '#/api/types'
-import { useForm } from '#/hooks'
+import { useForm } from '#/hooks/use-form'
+import { isValidationError } from '#/routes/-lib/request-error'
 
-import { createCourseFormOptions } from '../-lib'
+import { createCourseFormOptions } from '../-lib/create-course-form-options'
 
 export const useCreateCoursePage = () => {
   const queryClient = useQueryClient()
 
   const [createdCourse, setCreatedCourse] = useState<CourseResponse | null>(null)
 
-  const createCourseMutation = useCreateCourseCoursePost({
-    mutation: {
-      onSuccess: async (course) => {
-        setCreatedCourse(course)
-        await queryClient
-          .invalidateQueries({ queryKey: getCoursesCourseGetQueryKey() })
-          .catch(() => undefined)
-      },
-    },
-  })
+  const createCourseMutation = useCreateCourseCoursePost()
 
   const form = useForm(createCourseFormOptions)
 
   const isFormSubmitting = form.isSubmitting
 
-  const handleSubmit = form.handleSubmit((value) => {
+  const handleSubmit = form.handleSubmit(async (value) => {
     if (createCourseMutation.isPending || createdCourse) return
-    createCourseMutation.mutate({ body: { name: value.name.trim(), category: value.category } })
+    try {
+      const course = await createCourseMutation.mutateAsync({
+        body: { name: value.name.trim(), category: value.category },
+      })
+      setCreatedCourse(course)
+      await queryClient
+        .invalidateQueries({ queryKey: getCoursesCourseGetQueryKey() })
+        .catch(() => undefined)
+    } catch {
+      return
+    }
   })
 
   const handleCreateAnother = () => {
@@ -46,6 +49,7 @@ export const useCreateCoursePage = () => {
     state: {
       createdCourse,
       isSubmitting,
+      isValidationError: isValidationError(createCourseMutation.error),
     },
     mutations: { createCourse: createCourseMutation },
     functions: {

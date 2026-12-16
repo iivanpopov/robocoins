@@ -62,7 +62,10 @@ export const sliceExportsRule = defineRule({
       if (!sliceCtx) {
         return
       }
-      if (sliceCtx.fileName === 'index.ts' || sliceCtx.fileName === 'index.tsx') {
+      if (
+        (sliceCtx.slice === 'hooks' && /^index\.tsx?$/.test(sliceCtx.fileName)) ||
+        /\.(?:test|browser)\.tsx?$/.test(sliceCtx.fileName)
+      ) {
         return
       }
 
@@ -99,7 +102,7 @@ export const sliceExportsRule = defineRule({
         return
       }
 
-      if (sliceCtx.slice === 'constants' && sliceCtx.fileName === 'constants.ts') {
+      if (sliceCtx.slice === 'constants') {
         for (const stmt of program.body) {
           if (
             stmt.type === 'ExportNamedDeclaration' &&
@@ -107,38 +110,15 @@ export const sliceExportsRule = defineRule({
             stmt.declaration?.type === 'VariableDeclaration'
           ) {
             for (const decl of stmt.declaration.declarations) {
-              if (decl.id.type === 'Identifier' && !isScreamingSnakeCase(decl.id.name)) {
-                context.report({
-                  node: decl.id,
-                  message: `Constant "${decl.id.name}" in constants.ts must be SCREAMING_SNAKE_CASE.`,
-                })
-              }
-            }
-          }
-        }
-        return
-      }
-
-      if (sliceCtx.slice === 'constants' && sliceCtx.fileName === 'enums.ts') {
-        for (const stmt of program.body) {
-          if (
-            stmt.type === 'ExportNamedDeclaration' &&
-            stmt.exportKind !== 'type' &&
-            stmt.declaration?.type === 'VariableDeclaration'
-          ) {
-            for (const decl of stmt.declaration.declarations) {
-              if (decl.id.type !== 'Identifier') {
-                continue
-              }
-              if (!PASCAL_CASE_RE.test(decl.id.name)) {
-                context.report({
-                  node: decl.id,
-                  message: `Enum object "${decl.id.name}" in enums.ts must be PascalCase.`,
-                })
+              if (decl.id.type !== 'Identifier' || isScreamingSnakeCase(decl.id.name)) {
                 continue
               }
               const obj = getUnwrappedObjectExpression(decl.init)
-              if (!obj) {
+              if (!obj || !PASCAL_CASE_RE.test(decl.id.name)) {
+                context.report({
+                  node: decl.id,
+                  message: `Use SCREAMING_SNAKE_CASE for constants or PascalCase for as const enums instead of "${decl.id.name}".`,
+                })
                 continue
               }
               for (const prop of obj.properties) {

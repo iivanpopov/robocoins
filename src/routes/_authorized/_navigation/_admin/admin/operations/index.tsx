@@ -1,22 +1,24 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+
 import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { BalanceChangeType } from '#/api/types'
 import { AlertDialog, Button, ChipGroup, IconButton, InputGroup, Loader } from '#/components/ui'
 import { VisuallyHidden } from '#/components/ui/visually-hidden'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { queryClient } from '#/routes/-lib/query'
 
-import {
-  BulkStudentRow,
-  OperationSummary,
-  OperationsLinks,
-  StudentOperationResultRow,
-} from './-components'
+import { BulkStudentRow } from './-components/bulk-student-row'
+import { OperationSummary } from './-components/operation-summary'
+import { OperationsLinks } from './-components/operations-links'
+import { StudentOperationResultRow } from './-components/student-operation-result-row'
 import { OperationBatchKind } from './-constants'
-import { useOperationsPage } from './-hooks'
+import { useOperationsPage } from './-hooks/use-operations-page'
 
 import styles from './index.module.css'
 
@@ -43,7 +45,7 @@ const OperationsPage = () => {
           render={<Link to="/admin" />}
           title={t('navigation.groups')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.operations.title')}</Page.Title>
@@ -74,7 +76,7 @@ const OperationsPage = () => {
               <>
                 <InputGroup.Root>
                   <InputGroup.Addon aria-hidden="true">
-                    <span className="i-ph:magnifying-glass-bold" />
+                    <MagnifyingGlassBoldIcon />
                   </InputGroup.Addon>
                   <InputGroup.Input
                     type="search"
@@ -308,12 +310,10 @@ const OperationsPage = () => {
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/operations/')({
-  loader: async (props) => {
+  loader: async () => {
     await Promise.all([
-      props.context.queryClient
-        .query(getAllStudentsStudentGetQueryOptions())
-        .catch(() => undefined),
-      props.context.queryClient
+      queryClient.query(getAllStudentsStudentGetQueryOptions()).catch(() => undefined),
+      queryClient
         .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
         .catch(() => undefined),
     ])

@@ -9,27 +9,27 @@ import type { StudentProfileResponse } from './StudentProfileResponse'
 
 export type EditStudentAvatarRingStudentStudentIdAvatarRingPatchPath = {
   student_id: number;
-};
+}
 
-export type EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus200 = StudentProfileResponse;
+export type EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus200 = StudentProfileResponse
 
-export type EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus422 = HTTPValidationError;
+export type EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus422 = HTTPValidationError
 
-export type EditStudentAvatarRingStudentStudentIdAvatarRingPatchBody = StudentAvatarEditRequest;
+export type EditStudentAvatarRingStudentStudentIdAvatarRingPatchBody = StudentAvatarEditRequest
 
 export type EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions = {
   body: EditStudentAvatarRingStudentStudentIdAvatarRingPatchBody;
   path: EditStudentAvatarRingStudentStudentIdAvatarRingPatchPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type EditStudentAvatarRingStudentStudentIdAvatarRingPatchResponses = {
   '200': EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus200;
   '422': EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type EditStudentAvatarRingStudentStudentIdAvatarRingPatchResponse = EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus200;
+export type EditStudentAvatarRingStudentStudentIdAvatarRingPatchResponse = EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus200

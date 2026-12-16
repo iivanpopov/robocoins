@@ -13,7 +13,7 @@ export const getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey =
 
 type GetStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey = ReturnType<typeof getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey>
 
-export function getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({ path }: GetStudentRewardProgressStudentStudentIdRewardProgressGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({ path }: GetStudentRewardProgressStudentStudentIdRewardProgressGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({ path })
   return queryOptions<GetStudentRewardProgressStudentStudentIdRewardProgressGetStatus200, ResponseErrorConfig<GetStudentRewardProgressStudentStudentIdRewardProgressGetStatus422>, GetStudentRewardProgressStudentStudentIdRewardProgressGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOp
 }
 
 /**
+ * `GET /student/{student_id}/reward-progress`
  * @summary Get Student Reward Progress
- * {@link /student/:student_id/reward-progress}
  */
 export function useGetStudentRewardProgressStudentStudentIdRewardProgressGet<TData = GetStudentRewardProgressStudentStudentIdRewardProgressGetStatus200, TQueryData = GetStudentRewardProgressStudentStudentIdRewardProgressGetStatus200, TQueryKey extends QueryKey = GetStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey>({ path }: { path: GetStudentRewardProgressStudentStudentIdRewardProgressGetOptions['path'] | (() => GetStudentRewardProgressStudentStudentIdRewardProgressGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetStudentRewardProgressStudentStudentIdRewardProgressGetStatus200, ResponseErrorConfig<GetStudentRewardProgressStudentStudentIdRewardProgressGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

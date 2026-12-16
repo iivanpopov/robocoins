@@ -1,6 +1,6 @@
 import { defineRule, type ESTree } from 'vite-plus/lint/plugins'
 
-import { isScreamingSnakeCase } from '../lib/naming'
+import { getCalleeName, isScreamingSnakeCase } from '../lib/naming'
 import { isUiPrimitiveFile } from '../lib/path'
 
 const BOOLEAN_PREFIX_RE = /^(is|has|can|should)[A-Z]/
@@ -67,7 +67,7 @@ export const namingConventionsRule = defineRule({
     type: 'suggestion',
     docs: {
       description:
-        'Enforce on* callback props/options, handle* JSX event handlers, and is/has/can/should boolean names',
+        'Enforce on* callbacks, handle* JSX handlers, *Ref variables for useRef, and is/has/can/should boolean names',
     },
     schema: [],
   },
@@ -123,6 +123,16 @@ export const namingConventionsRule = defineRule({
     VariableDeclarator: (node) => {
       if (node.id.type !== 'Identifier') {
         return
+      }
+      if (
+        node.init?.type === 'CallExpression' &&
+        getCalleeName(node.init.callee) === 'useRef' &&
+        !node.id.name.endsWith('Ref')
+      ) {
+        context.report({
+          node: node.id,
+          message: `Variable "${node.id.name}" initialized by useRef() must end with "Ref".`,
+        })
       }
       const declaration = node.parent
       const statement = declaration?.parent

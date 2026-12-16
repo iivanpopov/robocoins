@@ -1,1 +1,1 @@
-export { PENDING_GAME_DELAY_MS } from './constants'
+export const PENDING_GAME_DELAY_MS = 3_000

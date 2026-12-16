@@ -1,10 +1,11 @@
+import type { ReactNode } from 'react'
+
 import { Toast as ToastPrimitive } from '@base-ui/react/toast'
 import { useTranslate } from '@kanjou/react'
-import type { ReactNode } from 'react'
 
 import { Button } from '#/components/ui/button'
 
-import { toast } from './lib'
+import { toast } from './lib/toast-manager'
 
 import styles from './toast.module.css'
 

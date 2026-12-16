@@ -3,20 +3,23 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 
+import type { StudentProfileResponse } from '#/api/types'
+
 import { useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost } from '#/api/hooks/useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import {
   getGroupByIdGroupIdGroupIdGetQueryKey,
   useGetGroupByIdGroupIdGroupIdGet,
 } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
+import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
 import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
 import { getStudentByIdStudentStudentIdGetQueryKey } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import type { StudentProfileResponse } from '#/api/types'
 import { toast } from '#/components/ui'
+import { useDisclosure } from '#/hooks/use-disclosure'
 import { type Avatar, AVATARS } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-lib'
+import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 
 import { StudentSortOrder } from '../-constants'
 
@@ -25,8 +28,8 @@ export const useGroupStudentsPage = () => {
 
   const [searchQuery, setSearchQuery] = useState('')
   const [sortOrder, setSortOrder] = useState<StudentSortOrder>(StudentSortOrder.NameAsc)
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false)
-  const [isPracticeDialogOpen, setIsPracticeDialogOpen] = useState(false)
+  const drawer = useDisclosure()
+  const practiceDialog = useDisclosure()
   const [selectedStudent, setSelectedStudent] = useState<
     (StudentProfileResponse & { avatar: Avatar }) | null
   >(null)
@@ -44,61 +47,66 @@ export const useGroupStudentsPage = () => {
   const awardPracticeMutation = useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost({
     mutation: {
       retry: false,
-      onSuccess: async (data, variables) => {
-        setIsPracticeDialogOpen(false)
-        toast.add({
-          title: t('group.practice.success', { count: data.affected_students }),
-          type: 'success',
-        })
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({ path: variables.path }),
-          }),
-          ...data.students.flatMap((student) => {
-            const path = { student_id: student.student_id }
-            return [
-              queryClient.invalidateQueries({
-                queryKey: getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
-                  path,
-                }),
-              }),
-              queryClient.invalidateQueries({
-                queryKey: getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey({ path }),
-              }),
-              queryClient.invalidateQueries({
-                queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path }),
-              }),
-              queryClient.invalidateQueries({
-                queryKey: getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({
-                  path,
-                }),
-              }),
-            ]
-          }),
-        ])
-      },
-      onError: (_error, variables) => {
-        void queryClient.invalidateQueries({
-          queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({ path: variables.path }),
-        })
-      },
     },
   })
 
   const handlePracticeDialogOpenChange = (isOpen: boolean) => {
     if (awardPracticeMutation.isPending) return
     if (isOpen) awardPracticeMutation.reset()
-    setIsPracticeDialogOpen(isOpen)
+    practiceDialog.toggle(isOpen)
   }
 
-  const handleAwardPractice = () => {
+  const handleAwardPractice = async () => {
     if (
       awardPracticeMutation.isPending ||
       !groupQuery.isSuccess ||
       !groupQuery.data.students?.length
     )
       return
-    awardPracticeMutation.mutate({ path: { group_id: Number(params.groupId) } })
+    const groupPath = { group_id: Number(params.groupId) }
+    try {
+      const data = await awardPracticeMutation.mutateAsync({ path: groupPath })
+      practiceDialog.close()
+      toast.add({
+        title: t('group.practice.success', { count: data.affected_students }),
+        type: 'success',
+      })
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({ path: groupPath }),
+        }),
+        ...data.students.flatMap((student) => {
+          const path = { student_id: student.student_id }
+          return [
+            queryClient.invalidateQueries({
+              queryKey: getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
+                path,
+              }),
+            }),
+            queryClient.invalidateQueries({
+              queryKey: getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey({ path }),
+            }),
+            queryClient.invalidateQueries({
+              queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path }),
+            }),
+            queryClient.invalidateQueries({
+              queryKey: getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({
+                path,
+              }),
+            }),
+            queryClient.invalidateQueries({
+              queryKey: getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey({
+                path,
+              }),
+            }),
+          ]
+        }),
+      ])
+    } catch {
+      void queryClient.invalidateQueries({
+        queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({ path: groupPath }),
+      })
+    }
   }
 
   const handleSearchChange = (query: string) => {
@@ -111,11 +119,11 @@ export const useGroupStudentsPage = () => {
 
   const handleSelectStudent = (student: StudentProfileResponse & { avatar: Avatar }) => {
     setSelectedStudent(student)
-    setIsDrawerOpen(true)
+    drawer.open()
   }
 
   const handleDrawerOpenChange = (isOpen: boolean) => {
-    setIsDrawerOpen(isOpen)
+    drawer.toggle(isOpen)
   }
 
   const handleDrawerOpenChangeComplete = (isOpen: boolean) => {
@@ -156,8 +164,8 @@ export const useGroupStudentsPage = () => {
         students.find((student) => student.id === selectedStudent?.id) ?? selectedStudent,
       searchQuery,
       sortOrder,
-      isDrawerOpen,
-      isPracticeDialogOpen,
+      isDrawerOpen: drawer.isOpen,
+      isPracticeDialogOpen: practiceDialog.isOpen,
       studentsCount: students.length,
       canAwardPractice: groupQuery.isSuccess && !!students.length,
       isPending: groupQuery.isPending,

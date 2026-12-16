@@ -13,7 +13,7 @@ export const getUserByIdUsersUserIdGetQueryKey = ({ path }: Omit<GetUserByIdUser
 
 type GetUserByIdUsersUserIdGetQueryKey = ReturnType<typeof getUserByIdUsersUserIdGetQueryKey>
 
-export function getUserByIdUsersUserIdGetQueryOptions({ path }: GetUserByIdUsersUserIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getUserByIdUsersUserIdGetQueryOptions({ path }: GetUserByIdUsersUserIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getUserByIdUsersUserIdGetQueryKey({ path })
   return queryOptions<GetUserByIdUsersUserIdGetStatus200, ResponseErrorConfig<GetUserByIdUsersUserIdGetStatus422>, GetUserByIdUsersUserIdGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getUserByIdUsersUserIdGetQueryOptions({ path }: GetUserByIdUsers
 }
 
 /**
+ * `GET /users/{user_id}`
  * @summary Get User By Id
- * {@link /users/:user_id}
  */
 export function useGetUserByIdUsersUserIdGet<TData = GetUserByIdUsersUserIdGetStatus200, TQueryData = GetUserByIdUsersUserIdGetStatus200, TQueryKey extends QueryKey = GetUserByIdUsersUserIdGetQueryKey>({ path }: { path: GetUserByIdUsersUserIdGetOptions['path'] | (() => GetUserByIdUsersUserIdGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetUserByIdUsersUserIdGetStatus200, ResponseErrorConfig<GetUserByIdUsersUserIdGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

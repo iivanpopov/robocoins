@@ -8,20 +8,20 @@ export const BalanceTransactionResponseOperationEnum = {
   Deduct: 'deduct',
 } as const;
 
-export type BalanceTransactionResponseOperationEnumKey = (typeof BalanceTransactionResponseOperationEnum)[keyof typeof BalanceTransactionResponseOperationEnum];
+export type BalanceTransactionResponseOperationEnumKey = (typeof BalanceTransactionResponseOperationEnum)[keyof typeof BalanceTransactionResponseOperationEnum]
 
 export type BalanceTransactionResponse = {
   id: number;
   student_id: number;
   operation: BalanceTransactionResponseOperationEnumKey;
   amount: number;
-  reason: string[] | null;
-  cancelled_at?: string | null;
-  cancelled_by_user_id?: number | null;
+  reason: string[] | (null | null);
+  cancelled_at?: string | (null | null);
+  cancelled_by_user_id?: number | (null | null);
   /**
    * @description
    * Format: `date-time`
    * @type string
    */
   created_at: string;
-};
+}

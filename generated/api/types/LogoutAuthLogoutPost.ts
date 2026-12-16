@@ -5,20 +5,20 @@
 
 import type { UserLogoutResponse } from './UserLogoutResponse'
 
-export type LogoutAuthLogoutPostStatus200 = UserLogoutResponse;
+export type LogoutAuthLogoutPostStatus200 = UserLogoutResponse
 
 export type LogoutAuthLogoutPostOptions = {
   body?: never;
   path?: never;
   query?: never;
   headers?: never;
-};
+}
 
 export type LogoutAuthLogoutPostResponses = {
   '200': LogoutAuthLogoutPostStatus200;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type LogoutAuthLogoutPostResponse = LogoutAuthLogoutPostStatus200;
+export type LogoutAuthLogoutPostResponse = LogoutAuthLogoutPostStatus200

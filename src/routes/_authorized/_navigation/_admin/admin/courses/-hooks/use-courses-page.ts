@@ -3,7 +3,8 @@ import { useState } from 'react'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
 
-import { countCoursesByCategory, filterCourses } from '../-lib'
+import { countCoursesByCategory } from '../-lib/count-courses-by-category'
+import { filterCourses } from '../-lib/filter-courses'
 
 export const useCoursesPage = () => {
   const [query, setQuery] = useState('')

@@ -158,11 +158,42 @@
 
 .todayLabel {
   position: absolute;
+  z-index: 1;
   font-size: 1rem;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.2;
   color: var(--background);
-  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, 0);
+
+  &[data-placement='top'] {
+    transform: translate(-50%, -100%);
+  }
+
+  &[data-placement='right'] {
+    transform: translate(0, -50%);
+  }
+
+  &[data-placement='left'] {
+    transform: translate(-100%, -50%);
+  }
+
+  &[data-placement='bottom-right'] {
+    transform: translate(0, 0);
+  }
+
+  &[data-placement='bottom-left'] {
+    transform: translate(-100%, 0);
+  }
+
+  &[data-placement='top-right'] {
+    transform: translate(0, -100%);
+  }
+
+  &[data-placement='top-left'] {
+    transform: translate(-100%, -100%);
+  }
 }
 
 .constellationNode {
@@ -263,19 +294,19 @@
   transform: translate(1px, 2px);
 }
 
-.constellationNode.pastUnknown {
+.constellationNode[data-past-unknown] {
   color: color-mix(in srgb, var(--background) 45%, transparent);
 }
 
-.constellationNode.today {
+.constellationNode[data-today] {
   color: var(--background);
 }
 
-.constellationNode.starCompleted {
+.constellationNode[data-completed] {
   color: var(--brand);
 }
 
-.starCompleted .subStar {
+.constellationNode[data-completed] .subStar {
   color: var(--background);
   opacity: 0.85;
 }

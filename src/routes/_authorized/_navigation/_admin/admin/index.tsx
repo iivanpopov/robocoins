@@ -1,15 +1,20 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import FunnelBoldIcon from '~icons/ph/funnel-bold'
+import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+import PlusBoldIcon from '~icons/ph/plus-bold'
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+
 import { CourseCategory } from '#/api/types'
 import { Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import { RequestError } from '#/routes/-components/request-error'
+import { isForbiddenError } from '#/routes/-lib/request-error'
 
-import { AdminGroupRow } from './-components'
+import { AdminGroupRow } from './-components/admin-group-row'
 import { GROUP_FILTER_ALL } from './-constants'
-import { useAdminGroupsPage } from './-hooks'
+import { useAdminGroupsPage } from './-hooks/use-admin-groups-page'
 
 import styles from './index.module.css'
 
@@ -28,7 +33,7 @@ const AdminGroupsPage = () => {
         </Page.Heading>
         <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/groups/create" />}>
-            <span aria-hidden="true" className="i-ph:plus-bold" />
+            <PlusBoldIcon />
             {t('admin.learning.create')}
           </Button>
         </Page.Actions>
@@ -38,7 +43,7 @@ const AdminGroupsPage = () => {
         <div className={styles.searchRow}>
           <InputGroup.Root>
             <InputGroup.Addon aria-hidden="true">
-              <span className="i-ph:magnifying-glass-bold" />
+              <MagnifyingGlassBoldIcon />
             </InputGroup.Addon>
             <InputGroup.Input
               type="search"
@@ -56,69 +61,83 @@ const AdminGroupsPage = () => {
             aria-pressed={state.isFiltersOpen}
             onClick={functions.handleFiltersToggle}
           >
-            <span aria-hidden="true" className="i-ph:funnel-bold" />
+            <FunnelBoldIcon />
           </IconButton>
         </div>
         {state.isFiltersOpen && (
           <div className={styles.filters}>
             <Combobox.Root
-              value={state.courseFilter}
-              onValueChange={(value) => functions.handleCourseFilterChange(value ?? '')}
+              items={state.courses}
+              value={state.selectedCourse}
+              onValueChange={(course) =>
+                functions.handleCourseFilterChange(course ? String(course.id) : GROUP_FILTER_ALL)
+              }
+              itemToStringLabel={(course) => course.name}
+              isItemEqualToValue={(course, value) => course.id === value.id}
             >
               <Combobox.Input
                 placeholder={t('filters.all-courses')}
                 aria-label={t('filters.course')}
+                showClear={!!state.selectedCourse}
               />
               <Combobox.Content>
                 <Combobox.List>
-                  <Combobox.Item value={GROUP_FILTER_ALL}>{t('filters.all-courses')}</Combobox.Item>
-                  {state.courses.map((course) => (
-                    <Combobox.Item key={course.id} value={String(course.id)}>
+                  {(course: (typeof state.courses)[number]) => (
+                    <Combobox.Item key={course.id} value={course}>
                       {course.name}
                     </Combobox.Item>
-                  ))}
+                  )}
                 </Combobox.List>
               </Combobox.Content>
             </Combobox.Root>
             <Combobox.Root
-              value={state.categoryFilter}
-              onValueChange={(value) => functions.handleCategoryFilterChange(value ?? '')}
+              items={Object.values(CourseCategory)}
+              value={state.selectedCategory}
+              onValueChange={(category) =>
+                functions.handleCategoryFilterChange(category ?? GROUP_FILTER_ALL)
+              }
+              itemToStringLabel={(category) => t('course.category', { category })}
             >
               <Combobox.Input
                 placeholder={t('filters.all-categories')}
                 aria-label={t('filters.category')}
+                showClear={!!state.selectedCategory}
               />
               <Combobox.Content>
                 <Combobox.List>
-                  <Combobox.Item value={GROUP_FILTER_ALL}>
-                    {t('filters.all-categories')}
-                  </Combobox.Item>
-                  {Object.values(CourseCategory).map((category) => (
+                  {(category: (typeof CourseCategory)[keyof typeof CourseCategory]) => (
                     <Combobox.Item key={category} value={category}>
                       {t('course.category', { category })}
                     </Combobox.Item>
-                  ))}
+                  )}
                 </Combobox.List>
               </Combobox.Content>
             </Combobox.Root>
             <Combobox.Root
-              value={state.teacherFilter}
-              onValueChange={(value) => functions.handleTeacherFilterChange(value ?? '')}
+              items={state.teacherOptions}
+              value={state.selectedTeacher}
+              onValueChange={(teacher) =>
+                functions.handleTeacherFilterChange(
+                  teacher ? String(teacher.userId) : GROUP_FILTER_ALL,
+                )
+              }
+              itemToStringLabel={(teacher) =>
+                teacher.name ?? t('admin.groups.teacher-unknown', { id: teacher.userId })
+              }
+              isItemEqualToValue={(teacher, value) => teacher.userId === value.userId}
             >
               <Combobox.Input
                 placeholder={t('filters.all-teachers')}
                 aria-label={t('filters.teacher')}
+                showClear={!!state.selectedTeacher}
               />
               <Combobox.Content>
                 <Combobox.List>
-                  <Combobox.Item value={GROUP_FILTER_ALL}>
-                    {t('filters.all-teachers')}
-                  </Combobox.Item>
-                  {state.teacherOptions.map((teacher) => (
-                    <Combobox.Item key={teacher.userId} value={String(teacher.userId)}>
+                  {(teacher: (typeof state.teacherOptions)[number]) => (
+                    <Combobox.Item key={teacher.userId} value={teacher}>
                       {teacher.name ?? t('admin.groups.teacher-unknown', { id: teacher.userId })}
                     </Combobox.Item>
-                  ))}
+                  )}
                 </Combobox.List>
               </Combobox.Content>
             </Combobox.Root>
@@ -145,7 +164,7 @@ const AdminGroupsPage = () => {
       )}
       {!state.isPending && !state.isError && !state.totalCount && (
         <div className={styles.empty}>
-          <span aria-hidden="true" className="i-ph:users-three-bold" />
+          <UsersThreeBoldIcon />
           <p>{t('groups.empty')}</p>
           <Button nativeButton={false} render={<Link to="/admin/groups/create" />}>
             {t('admin.groups.create-first')}
@@ -154,7 +173,7 @@ const AdminGroupsPage = () => {
       )}
       {!state.isPending && !state.isError && !!state.totalCount && !state.foundCount && (
         <div className={styles.empty}>
-          <span aria-hidden="true" className="i-ph:magnifying-glass-bold" />
+          <MagnifyingGlassBoldIcon />
           <p>{t('groups.empty-filtered')}</p>
           <Button type="button" variant="ghost" onClick={functions.handleClearFilters}>
             {t('filters.clear')}

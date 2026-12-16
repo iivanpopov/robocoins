@@ -1,8 +1,10 @@
-import { useNavigate } from '@tanstack/react-router'
-import { useEffect, useEffectEvent, useState } from 'react'
 import type { SyntheticEvent } from 'react'
 
+import { useNavigate } from '@tanstack/react-router'
+import { useEffect, useEffectEvent, useState } from 'react'
+
 import type { CarouselApi } from '#/components/ui'
+
 import { AVATARS } from '#/routes/-constants'
 import { RegisterStep } from '#/routes/_auth/register/-constants'
 
@@ -25,7 +27,7 @@ export const useStepAvatar = () => {
     if (!api) return
     const avatar = AVATARS[api.selectedScrollSnap()]
     if (avatar === register.state.avatar) return
-    void register.setState({ avatar })
+    register.setState({ avatar })
   })
 
   useEffect(() => {
@@ -44,7 +46,7 @@ export const useStepAvatar = () => {
   const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     const avatar = AVATARS[api?.selectedScrollSnap() ?? initialIndex]
-    if (avatar !== register.state.avatar) await register.setState({ avatar })
+    if (avatar !== register.state.avatar) register.setState({ avatar })
     await navigate({
       search: { step: RegisterStep.View },
       viewTransition: { types: ['slide-forward', 'register-avatar'] },

@@ -1,13 +1,16 @@
 import { useTranslate } from '@kanjou/react'
 import { useState } from 'react'
 
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
+
 import { Button, Loader } from '#/components/ui'
 import { getKyivDate } from '#/lib/date'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
 
-import { HistoryPreviewRow } from './components'
+import type { HistoryTransaction } from './lib/history-transaction'
+
+import { HistoryPreviewRow } from './components/history-preview-row'
 import { PREVIEW_LIMIT } from './constants'
-import type { HistoryTransaction } from './lib'
 
 import styles from './history-preview.module.css'
 
@@ -44,7 +47,7 @@ export const HistoryPreview = (props: HistoryPreviewProps) => {
         {!!items.length && (
           <Button variant="link" className={styles.all} onClick={props.onViewAll}>
             {t('profile.history.all')}
-            <span aria-hidden="true" className="i-ph:caret-right-bold" />
+            <CaretRightBoldIcon />
           </Button>
         )}
       </div>

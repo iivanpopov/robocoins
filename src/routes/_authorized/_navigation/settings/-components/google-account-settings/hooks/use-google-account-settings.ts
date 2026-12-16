@@ -1,11 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
 
-import { getGoogleLink, startGoogleOAuth, unlinkGoogleAccount } from '#/routes/-lib/google-oauth'
+import { useDisclosure } from '#/hooks/use-disclosure'
+import {
+  getGoogleLink,
+  startGoogleOAuth,
+  unlinkGoogleAccount,
+} from '#/routes/-features/google-oauth'
 
 export const useGoogleAccountSettings = (userId: number) => {
-  const [isUnlinkOpen, setIsUnlinkOpen] = useState(false)
-  const [showNotice, setShowNotice] = useState(true)
+  const unlinkDialog = useDisclosure()
+  const notice = useDisclosure(true)
 
   const queryClient = useQueryClient()
   const queryKey = ['google-account-link', userId] as const
@@ -18,40 +22,47 @@ export const useGoogleAccountSettings = (userId: number) => {
   const startLinkMutation = useMutation({ mutationFn: () => startGoogleOAuth('link') })
   const unlink = useMutation({
     mutationFn: unlinkGoogleAccount,
-    onSuccess: async (link) => {
-      await queryClient.cancelQueries({ queryKey })
-      queryClient.setQueryData(queryKey, link)
-      setIsUnlinkOpen(false)
-      setShowNotice(false)
-    },
   })
 
   const handleRetryStatus = () => {
     void googleLink.refetch()
   }
 
-  const handleStartLink = () => {
+  const handleStartLink = async () => {
     if (startLinkMutation.isPending) return
-    setShowNotice(false)
-    startLinkMutation.mutate()
+    notice.close()
+    try {
+      await startLinkMutation.mutateAsync()
+    } catch {
+      return
+    }
   }
 
   const handleUnlinkOpenChange = (isOpen: boolean) => {
     if (unlink.isPending) return
     if (isOpen) unlink.reset()
-    setIsUnlinkOpen(isOpen)
+    unlinkDialog.toggle(isOpen)
   }
 
-  const handleUnlink = () => {
-    if (!unlink.isPending) unlink.mutate()
+  const handleUnlink = async () => {
+    if (unlink.isPending) return
+    try {
+      const link = await unlink.mutateAsync()
+      await queryClient.cancelQueries({ queryKey })
+      queryClient.setQueryData(queryKey, link)
+      unlinkDialog.close()
+      notice.close()
+    } catch {
+      return
+    }
   }
 
   return {
     googleLink,
     startLinkMutation,
     unlink,
-    isUnlinkOpen,
-    showNotice,
+    isUnlinkOpen: unlinkDialog.isOpen,
+    showNotice: notice.isOpen,
     handleRetryStatus,
     handleStartLink,
     handleUnlinkOpenChange,

@@ -1,10 +1,9 @@
 import { useNavigate, useParams } from '@tanstack/react-router'
-import type { SyntheticEvent } from 'react'
 import { useState } from 'react'
-import * as v from 'valibot'
 
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { useField } from '#/hooks/use-field'
+import { useDisclosure } from '#/hooks/use-disclosure'
+import { useForm } from '#/hooks/use-form'
 
 import { DeleteStudentStateSchema } from '../../-schemas'
 
@@ -16,7 +15,7 @@ export const useStudentDeletePage = () => {
 
   const studentId = params.studentId
 
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const dialog = useDisclosure()
   const [isDeletedLocally, setIsDeletedLocally] = useState(false)
 
   const studentQuery = useGetStudentByIdStudentStudentIdGet(
@@ -26,40 +25,34 @@ export const useStudentDeletePage = () => {
     { query: { throwOnError: true } },
   )
 
-  const confirmationField = useField('', {
-    schema: v.pipe(
-      v.string('invalid'),
-      v.trim(),
-      v.check((value) => v.is(DeleteStudentStateSchema.entries.confirmation, value), 'invalid'),
-      v.check(() => !!studentQuery.data, 'unavailable'),
-      v.check((value) => value === studentQuery.data?.name, 'mismatch'),
-    ),
-    onSubmit: (value) => {
-      if (!studentQuery.data || isDeletedLocally) return
-      if (value.trim() !== studentQuery.data.name) return
-      setIsDialogOpen(true)
-    },
+  const form = useForm({
+    initialValues: { confirmation: '' },
+    schema: DeleteStudentStateSchema,
+    shouldValidateOnChange: true,
   })
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit((values) => {
     if (!studentQuery.data || isDeletedLocally) return
-    void confirmationField.handleSubmit()
-  }
+    if (values.confirmation !== studentQuery.data.name) {
+      form.setError('confirmation', 'mismatch')
+      return
+    }
+    dialog.open()
+  })
 
   const handleDialogOpenChange = (isOpen: boolean) => {
     if (isDeletedLocally) return
-    setIsDialogOpen(isOpen)
+    dialog.toggle(isOpen)
   }
 
   const handleConfirmDelete = () => {
     if (!studentQuery.data || isDeletedLocally) return
-    setIsDialogOpen(false)
+    dialog.close()
     setIsDeletedLocally(true)
   }
 
   const handleResetResult = () => {
-    confirmationField.reset()
+    form.reset()
     setIsDeletedLocally(false)
   }
 
@@ -75,7 +68,7 @@ export const useStudentDeletePage = () => {
     })
   }
 
-  const confirmation = confirmationField.value
+  const confirmation = form.values.confirmation
   const student = studentQuery.data ?? null
   const canConfirm = !!student && !!confirmation.trim() && confirmation.trim() === student.name
 
@@ -85,7 +78,7 @@ export const useStudentDeletePage = () => {
       student,
       confirmation,
       canConfirm,
-      isDialogOpen,
+      isDialogOpen: dialog.isOpen,
       isDeletedLocally,
       isPending: studentQuery.isPending,
       isError: studentQuery.isError,
@@ -100,6 +93,6 @@ export const useStudentDeletePage = () => {
       handleRetry,
       handleBack,
     },
-    features: { confirmationField },
+    features: { form },
   }
 }

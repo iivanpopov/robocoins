@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
 
-import type { TeacherRowData } from '../-components'
+import type { TeacherRowData } from '../-components/teacher-row'
 
 export const useTeachersPage = () => {
   const navigate = useNavigate()

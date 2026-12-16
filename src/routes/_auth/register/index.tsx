@@ -1,5 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
 import type { ComponentType } from 'react'
+
+import { createFileRoute } from '@tanstack/react-router'
 
 import { RegisterProgress } from './-components/register-progress'
 import StepAvatar from './-components/steps/step-avatar'

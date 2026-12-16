@@ -1,10 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 
+import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+
 import { Button, Field, InputGroup, Loader } from '#/components/ui'
-import { AuthLayout } from '#/routes/_auth/-components'
+import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
 import { RegisterStepHeader } from '../../register-step-header'
-import { useStepName } from './hooks'
+
+import { useStepName } from './hooks/use-step-name'
 
 export const StepName = () => {
   const { state, functions, features } = useStepName()
@@ -26,7 +29,9 @@ export const StepName = () => {
                     name="first"
                     autoComplete="given-name"
                     value={features.form.values.first}
-                    onChange={(event) => features.form.setValue('first', event.currentTarget.value)}
+                    onChange={(event) =>
+                      features.form.handleChange('first', event.currentTarget.value)
+                    }
                     required
                     aria-invalid={!!features.form.errors.first}
                     aria-describedby={
@@ -36,7 +41,7 @@ export const StepName = () => {
                 </InputGroup.Root>
                 {!!features.form.errors.first && (
                   <Field.Error id="given-name-error" role={undefined}>
-                    <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+                    <WarningCircleBoldIcon />
                     {t('error.first-name-required')}
                   </Field.Error>
                 )}
@@ -49,7 +54,9 @@ export const StepName = () => {
                     name="last"
                     autoComplete="family-name"
                     value={features.form.values.last}
-                    onChange={(event) => features.form.setValue('last', event.currentTarget.value)}
+                    onChange={(event) =>
+                      features.form.handleChange('last', event.currentTarget.value)
+                    }
                     required
                     aria-invalid={!!features.form.errors.last}
                     aria-describedby={
@@ -59,7 +66,7 @@ export const StepName = () => {
                 </InputGroup.Root>
                 {!!features.form.errors.last && (
                   <Field.Error id="family-name-error" role={undefined}>
-                    <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+                    <WarningCircleBoldIcon />
                     {t('error.last-name-required')}
                   </Field.Error>
                 )}

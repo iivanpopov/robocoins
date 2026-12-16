@@ -9,4 +9,4 @@ import type { BalanceChangeTypeKey } from './BalanceChangeType'
 export type BalanceChangeReasonItem = {
   reason: BalanceChangeReasonsKey;
   type: BalanceChangeTypeKey;
-};
+}

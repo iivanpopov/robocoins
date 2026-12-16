@@ -26,9 +26,9 @@ export type StudentResponse = {
   name: string;
   course_names: string[];
   group_ids: number[];
-  avatar?: string | null;
-  avatar_ring?: string | null;
+  avatar?: string | (null | null);
+  avatar_ring?: string | (null | null);
   balance: number;
   hash_access_key: string;
   access_code: string;
-};
+}

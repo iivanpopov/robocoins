@@ -1,7 +1,0 @@
-export * from './group-empty-state'
-export * from './group-form'
-export * from './group-result-panel'
-export * from './group-student-row'
-export * from './group-teacher-row'
-export * from './teacher-composition-label'
-export * from './teacher-picker'

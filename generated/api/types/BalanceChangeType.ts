@@ -8,4 +8,4 @@ export const BalanceChangeType = {
   Reward: 'reward',
 } as const;
 
-export type BalanceChangeTypeKey = (typeof BalanceChangeType)[keyof typeof BalanceChangeType];
+export type BalanceChangeTypeKey = (typeof BalanceChangeType)[keyof typeof BalanceChangeType]

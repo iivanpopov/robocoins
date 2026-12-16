@@ -1,6 +1,19 @@
+import type { FocusEvent, MouseEvent } from 'react'
+
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate, useRouter } from '@tanstack/react-router'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+
+import type { RewardResponse } from '#/api/types/RewardResponse'
+import type { StudentProfileResponse } from '#/api/types/StudentProfileResponse'
 
 import { useChangeGoalStudentStudentIdChangeGoalPatch } from '#/api/hooks/useChangeGoalStudentStudentIdChangeGoalPatch'
 import { getCurrentUserAuthMeGetQueryKey } from '#/api/hooks/useGetCurrentUserAuthMeGet'
@@ -10,12 +23,14 @@ import {
   getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey,
   useGetStudentRewardProgressStudentStudentIdRewardProgressGet,
 } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
-import type { RewardResponse } from '#/api/types/RewardResponse'
-import type { StudentProfileResponse } from '#/api/types/StudentProfileResponse'
 
 import { Route } from '..'
-import { getStarPositions } from '../-lib'
-import { getStudentRewardCategoriesQueryOptions, isRewardEligible } from '../../-lib'
+import { getStarPositions } from '../-lib/star-positions'
+import {
+  getStudentRewardCategoriesQueryOptions,
+  isRewardEligible,
+} from '../../-lib/reward-eligibility'
+
 import { useCamera } from './use-camera'
 import { useDraggableMap } from './use-draggable-map'
 import { useMapAnimation } from './use-map-animation'
@@ -30,8 +45,8 @@ export const useShopPage = () => {
   const queryClient = useQueryClient()
 
   const starsRef = useRef<(ReturnType<typeof getStarPositions>[number] & { glow: number })[]>([])
-  const rewardBack = useRef<HTMLButtonElement>(null)
-  const selectedStar = useRef<HTMLButtonElement | null>(null)
+  const rewardBackRef = useRef<HTMLButtonElement>(null)
+  const selectedStarRef = useRef<HTMLButtonElement | null>(null)
   const [view, setView] = useState<'galaxy' | 'list'>('galaxy')
   const [confirmedGoalId, setConfirmedGoalId] = useState<number | null>(null)
 
@@ -52,26 +67,6 @@ export const useShopPage = () => {
   const goalMutation = useChangeGoalStudentStudentIdChangeGoalPatch({
     mutation: {
       retry: false,
-      onSuccess: async () => {
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({
-              path: { student_id: profile.id },
-            }),
-          }),
-          queryClient.invalidateQueries({
-            queryKey: getStudentByIdStudentStudentIdGetQueryKey({
-              path: { student_id: profile.id },
-            }),
-          }),
-          queryClient.invalidateQueries({ queryKey: getCurrentUserAuthMeGetQueryKey() }),
-          queryClient.invalidateQueries({ queryKey: ['session'] }),
-        ])
-        await router.invalidate()
-        if (search.from === 'goal') {
-          void navigate({ to: '/', viewTransition: { types: ['slide-backward'] } })
-        }
-      },
     },
   })
 
@@ -97,36 +92,41 @@ export const useShopPage = () => {
       glow: Math.max(0, star.reward.price) / maximumPrice,
     }))
   }, [rewards, galaxy.seed])
-  starsRef.current = starPositions
+
+  const handleInvalidateMap = useEffectEvent(() => {
+    map.handleInvalidate()
+  })
+
+  useLayoutEffect(() => {
+    starsRef.current = starPositions
+    handleInvalidateMap()
+  }, [starPositions])
 
   useEffect(() => {
     if (rewardSelection.selection.phase === 'open')
-      rewardBack.current?.focus({ preventScroll: true })
-    if (rewardSelection.selection.phase === 'idle' && selectedStar.current) {
-      selectedStar.current.focus({ preventScroll: true })
-      selectedStar.current = null
+      rewardBackRef.current?.focus({ preventScroll: true })
+    if (rewardSelection.selection.phase === 'idle' && selectedStarRef.current) {
+      selectedStarRef.current.focus({ preventScroll: true })
+      selectedStarRef.current = null
     }
   }, [rewardSelection.selection.phase])
 
-  const handleOpenReward = (star: (typeof starPositions)[number], event: React.MouseEvent) => {
+  const handleOpenReward = (star: (typeof starPositions)[number], event: MouseEvent) => {
     if (rewardSelection.handleIsBlocked()) return
     if (event.detail !== 0 && !draggableMap.handleCanSelect()) return
     draggableMap.handleStop()
     goalMutation.reset()
     setConfirmedGoalId(null)
-    selectedStar.current = map.starElementsRef.current.get(star.reward.id) ?? null
+    selectedStarRef.current = map.starElementsRef.current.get(star.reward.id) ?? null
     rewardSelection.handleOpen(star.reward, map.handleGetPosition(star))
   }
 
-  const handleOpenListReward = (
-    reward: RewardResponse,
-    event: React.MouseEvent<HTMLButtonElement>,
-  ) => {
+  const handleOpenListReward = (reward: RewardResponse, event: MouseEvent<HTMLButtonElement>) => {
     if (rewardSelection.handleIsBlocked()) return
     draggableMap.handleStop()
     goalMutation.reset()
     setConfirmedGoalId(null)
-    selectedStar.current = event.currentTarget
+    selectedStarRef.current = event.currentTarget
     rewardSelection.handleOpenDirect(reward)
   }
 
@@ -145,15 +145,15 @@ export const useShopPage = () => {
 
   const handleFocusStar = (
     star: (typeof starPositions)[number],
-    event: React.FocusEvent<HTMLButtonElement>,
+    event: FocusEvent<HTMLButtonElement>,
   ) => {
-    if (rewardSelection.handleIsBlocked() || selectedStar.current) return
+    if (rewardSelection.handleIsBlocked() || selectedStarRef.current) return
     if (!event.currentTarget.matches(':focus-visible')) return
     draggableMap.handleStop()
     map.handleFocusStar(star)
   }
 
-  const handleChangeGoal = () => {
+  const handleChangeGoal = async () => {
     const reward = rewardSelection.selection.reward
     if (
       !reward ||
@@ -169,10 +169,32 @@ export const useShopPage = () => {
     }
     setConfirmedGoalId(null)
     if (goalMutation.isError) goalMutation.reset()
-    goalMutation.mutate({
-      path: { student_id: profile.id },
-      body: { new_goal_reward_id: reward.id },
-    })
+    try {
+      await goalMutation.mutateAsync({
+        path: { student_id: profile.id },
+        body: { new_goal_reward_id: reward.id },
+      })
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({
+            path: { student_id: profile.id },
+          }),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: getStudentByIdStudentStudentIdGetQueryKey({
+            path: { student_id: profile.id },
+          }),
+        }),
+        queryClient.invalidateQueries({ queryKey: getCurrentUserAuthMeGetQueryKey() }),
+        queryClient.invalidateQueries({ queryKey: ['session'] }),
+      ])
+      await router.invalidate()
+      if (search.from === 'goal') {
+        void navigate({ to: '/', viewTransition: { types: ['slide-backward'] } })
+      }
+    } catch {
+      return
+    }
   }
 
   const handleRetryCatalog = () => {
@@ -185,7 +207,7 @@ export const useShopPage = () => {
       void goalQuery.refetch()
       return
     }
-    handleChangeGoal()
+    void handleChangeGoal()
   }
 
   const selectedReward = rewardSelection.selection.reward
@@ -205,12 +227,16 @@ export const useShopPage = () => {
         ? 'current'
         : 'select'
 
+  const setRewardBack = useCallback((node: HTMLButtonElement | null) => {
+    rewardBackRef.current = node
+  }, [])
+
   return {
     refs: {
-      map: map.mapRef,
-      background: map.backgroundRef,
-      starElements: map.starElementsRef,
-      rewardBack,
+      map: map.setMap,
+      background: map.setBackground,
+      starElement: map.setStarElement,
+      rewardBack: setRewardBack,
     },
     state: {
       isListView: view === 'list',

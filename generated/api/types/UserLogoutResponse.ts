@@ -15,4 +15,4 @@ export type UserLogoutResponse = {
    */
   code?: number;
   message: string;
-};
+}

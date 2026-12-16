@@ -2,19 +2,21 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 
+import type { AchievementResponse } from '#/api/types'
+
 import { useDeleteCoinEarningAchievementAchievementsAchievementIdDelete } from '#/api/hooks/useDeleteCoinEarningAchievementAchievementsAchievementIdDelete'
 import {
   getAchievementsAchievementsGetQueryKey,
   useGetAchievementsAchievementsGet,
 } from '#/api/hooks/useGetAchievementsAchievementsGet'
-import type { AchievementResponse } from '#/api/types'
+import { useDisclosure } from '#/hooks/use-disclosure'
 
 export const useDeleteAchievementPage = () => {
   const params = useParams({
     from: '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/',
   })
 
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const dialog = useDisclosure()
   const [deletedAchievement, setDeletedAchievement] = useState<AchievementResponse | null>(null)
 
   const queryClient = useQueryClient()
@@ -26,32 +28,31 @@ export const useDeleteAchievementPage = () => {
   const deleteMutation = useDeleteCoinEarningAchievementAchievementsAchievementIdDelete({
     mutation: {
       retry: false,
-      onSuccess: async () => {
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: getAchievementsAchievementsGetQueryKey(),
-          }),
-          queryClient.invalidateQueries({
-            queryKey: [{ url: '/student/:student_id/achievements' }],
-          }),
-        ])
-      },
-      onError: () => {
-        setDeletedAchievement(null)
-      },
     },
   })
 
   const handleDialogOpenChange = (isOpen: boolean) => {
-    setIsDialogOpen(isOpen)
+    dialog.toggle(isOpen)
   }
 
-  const handleConfirmDelete = () => {
+  const handleConfirmDelete = async () => {
     if (!achievement || deleteMutation.isPending) return
 
     setDeletedAchievement(achievement)
-    setIsDialogOpen(false)
-    deleteMutation.mutate({ path: { achievement_id: achievement.id } })
+    dialog.close()
+    try {
+      await deleteMutation.mutateAsync({ path: { achievement_id: achievement.id } })
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getAchievementsAchievementsGetQueryKey(),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: [{ url: '/student/:student_id/achievements' }],
+        }),
+      ])
+    } catch {
+      setDeletedAchievement(null)
+    }
   }
 
   const handleRetry = () => {
@@ -66,7 +67,7 @@ export const useDeleteAchievementPage = () => {
       achievementId: params.achievementId,
       achievement,
       deletedAchievement,
-      isDialogOpen,
+      isDialogOpen: dialog.isOpen,
       isPending: achievementsQuery.isPending,
       isError: achievementsQuery.isError,
       isFetching: achievementsQuery.isFetching,

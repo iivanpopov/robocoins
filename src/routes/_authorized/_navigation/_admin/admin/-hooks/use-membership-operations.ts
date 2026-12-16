@@ -4,9 +4,8 @@ import { useRef, useState } from 'react'
 import { useAssignGroupStudentGroupIdGroupIdStudentPut } from '#/api/hooks/useAssignGroupStudentGroupIdGroupIdStudentPut'
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete } from '#/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
-import { getHttpStatus } from '#/routes/-lib'
+import { getHttpStatus } from '#/routes/-lib/request-error'
 
-import { invalidateMembershipCaches } from '../-lib'
 import type {
   MembershipAdditionStatus,
   MembershipOperationInput,
@@ -14,7 +13,9 @@ import type {
   MembershipOperationResult,
   MembershipRemovalStatus,
   MembershipStudentCandidate,
-} from '../-lib'
+} from '../-lib/membership'
+
+import { invalidateMembershipCaches } from '../-lib/invalidate-membership-caches'
 
 type MembershipReadResult = 'member' | 'notMember' | 'unknown'
 
@@ -48,8 +49,8 @@ export const useMembershipOperations = () => {
   const [sourceGroupId, setSourceGroupId] = useState<number | null>(null)
   const [targetGroupId, setTargetGroupId] = useState<number | null>(null)
   const [isOperating, setIsOperating] = useState(false)
-  const operationReference = useRef<MembershipOperationInput | null>(null)
-  const isOperatingReference = useRef(false)
+  const operationRef = useRef<MembershipOperationInput | null>(null)
+  const isOperatingRef = useRef(false)
 
   const queryClient = useQueryClient()
 
@@ -149,9 +150,9 @@ export const useMembershipOperations = () => {
     existingResults: MembershipOperationResult[],
     isRetry: boolean,
   ) => {
-    if (isOperatingReference.current) return
+    if (isOperatingRef.current) return
 
-    isOperatingReference.current = true
+    isOperatingRef.current = true
     const existingById = new Map(
       existingResults.map((result) => [result.studentId, result] as const),
     )
@@ -228,15 +229,15 @@ export const useMembershipOperations = () => {
       }
     } finally {
       await invalidateMembershipCaches(queryClient).catch(() => undefined)
-      isOperatingReference.current = false
+      isOperatingRef.current = false
       setIsOperating(false)
     }
   }
 
   const handleRun = async (input: MembershipOperationInput) => {
-    if (isOperatingReference.current) return
+    if (isOperatingRef.current) return
 
-    operationReference.current = input
+    operationRef.current = input
     setMode(input.mode)
     setSourceGroupId(input.sourceGroupId)
     setTargetGroupId(input.targetGroupId)
@@ -247,16 +248,16 @@ export const useMembershipOperations = () => {
   }
 
   const handleRetryFailed = async () => {
-    const input = operationReference.current
-    if (!input || isOperatingReference.current) return
+    const input = operationRef.current
+    if (!input || isOperatingRef.current) return
 
     await execute(input, results, true)
   }
 
   const handleReset = () => {
-    if (isOperatingReference.current) return
+    if (isOperatingRef.current) return
 
-    operationReference.current = null
+    operationRef.current = null
     setResults([])
     setMode(null)
     setSourceGroupId(null)

@@ -1,9 +1,14 @@
-import { useTranslate } from '@kanjou/react'
 import type { ReactNode } from 'react'
 
+import { useTranslate } from '@kanjou/react'
+
+import ArrowRightBoldIcon from '~icons/ph/arrow-right-bold'
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
+import CoinBoldIcon from '~icons/ph/coin-bold'
+
 import type { RewardResponse } from '#/api/types'
+
 import { Button, Progress } from '#/components/ui'
-import { cn } from '#/lib/cn'
 
 import styles from './goal-card.module.css'
 
@@ -34,7 +39,7 @@ const Content = (props: GoalCardProps) => {
         <p className={styles.remaining}>{t('profile.goal.shop')}</p>
         <Button className={styles.action} data-variant="info" onClick={props.onOpenShop}>
           {t('profile.goal.choose')}
-          <span aria-hidden="true" className="i-ph:arrow-right-bold" />
+          <ArrowRightBoldIcon />
         </Button>
       </div>
     )
@@ -49,14 +54,14 @@ const Content = (props: GoalCardProps) => {
         <h2 className={styles.title}>{props.goal.name}</h2>
         <Button className={styles.change} variant="link" onClick={props.onOpenShop}>
           {t('profile.goal.change')}
-          <span aria-hidden="true" className="i-ph:caret-right-bold" />
+          <CaretRightBoldIcon />
         </Button>
       </div>
       <p className={styles.saved}>
         <strong>
           {t('profile.goal.progress', { saved: props.balance, price: props.goal.price })}
         </strong>
-        <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.coin)} />
+        <CoinBoldIcon className={styles.coin} />
       </p>
       <Progress
         className={styles.track}

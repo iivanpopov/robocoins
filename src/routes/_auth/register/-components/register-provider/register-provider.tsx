@@ -1,8 +1,10 @@
-import { type ReactNode, useMemo, useState } from 'react'
+import { type ReactNode, useCallback, useMemo, useState } from 'react'
+import * as v from 'valibot'
 
 import { registerDraft } from '../../-lib/register-draft'
-import type { RegisterDraft } from '../../-schemas'
-import { RegisterContext } from './lib'
+import { type RegisterDraft, RegisterDraftSchema } from '../../-schemas'
+
+import { RegisterContext } from './lib/register-context'
 
 export interface RegisterProviderProps {
   initialState: RegisterDraft
@@ -10,18 +12,35 @@ export interface RegisterProviderProps {
 }
 
 export const RegisterProvider = ({ initialState, children }: RegisterProviderProps) => {
-  const [state, setState] = useState<RegisterDraft>(initialState ?? {})
+  const [state, setState] = useState<RegisterDraft>(
+    () => initialState ?? v.parse(RegisterDraftSchema, {}),
+  )
   const [accessCode, setAccessCode] = useState<string>()
 
-  const _setState = async (newState: Partial<RegisterDraft>) => {
-    const next = { ...state, ...newState }
-    setState(next)
-    registerDraft.save(next)
-  }
+  const handleSetState = useCallback(
+    (newState: Partial<RegisterDraft>) => {
+      const next = { ...state, ...newState }
+
+      setState(next)
+      registerDraft.save(next)
+    },
+    [state],
+  )
+
+  const handleClearState = useCallback(() => {
+    setState(v.parse(RegisterDraftSchema, {}))
+    registerDraft.clear()
+  }, [])
 
   const contextValue = useMemo(
-    () => ({ state, setState: _setState, accessCode, setAccessCode }),
-    [state, accessCode],
+    () => ({
+      state,
+      setState: handleSetState,
+      clearState: handleClearState,
+      accessCode,
+      setAccessCode,
+    }),
+    [state, accessCode, handleSetState, handleClearState],
   )
 
   return <RegisterContext value={contextValue}>{children}</RegisterContext>

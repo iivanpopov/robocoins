@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { GetCoursesByCategoryCourseCategoryCategoryGetOptions, GetCoursesByCategoryCourseCategoryCategoryGetResponses } from '../types/GetCoursesByCategoryCourseCategoryCategoryGet'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `GET /course/category/{category}`
  * @summary Get Courses By Category
- * {@link /course/category/:category}
  */
 export function getCoursesByCategoryCourseCategoryCategoryGet<ThrowOnError extends boolean = true>(options: Options<GetCoursesByCategoryCourseCategoryCategoryGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetCoursesByCategoryCourseCategoryCategoryGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'GET', url: '/course/category/{category}', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<GetCoursesByCategoryCourseCategoryCategoryGetResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<GetCoursesByCategoryCourseCategoryCategoryGetResponses, ThrowOnError>({ method: 'GET', url: '/course/category/{category}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

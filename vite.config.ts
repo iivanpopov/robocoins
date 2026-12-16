@@ -5,7 +5,7 @@ import { redact } from '@tanstack/redact/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
 import { visualizer } from 'rollup-plugin-visualizer'
-import unocss from 'unocss/vite'
+import icons from 'unplugin-icons/vite'
 import { loadEnv } from 'vite'
 import { defineConfig } from 'vite-plus'
 
@@ -17,20 +17,60 @@ export default defineConfig((configEnv) => {
     fmt: {
       semi: false,
       singleQuote: true,
-      sortImports: true,
-      ignorePatterns: ['generated/**', '.agents/**'],
+      sortImports: {
+        customGroups: [
+          {
+            groupName: 'icons',
+            elementNamePattern: ['~icons/**', 'virtual:icons/**'],
+          },
+        ],
+        groups: [
+          'type-builtin',
+          'builtin',
+          'type-external',
+          'external',
+          'icons',
+          'type-internal',
+          'internal',
+          'type-parent',
+          'parent',
+          'type-sibling',
+          'sibling',
+          'type-index',
+          'index',
+          'style',
+          ['side_effect', 'side_effect_style'],
+          'unknown',
+        ],
+      },
+      ignorePatterns: [
+        'generated/**',
+        '.agents/**',
+        '.playwright-libs/**',
+        'playwright-report/**',
+        'test-results/**',
+      ],
     },
     lint: {
       extends: [robocoinsConfig],
-      ignorePatterns: ['generated/**', '.agents/**'],
+      ignorePatterns: [
+        'generated/**',
+        '.agents/**',
+        '.playwright-libs/**',
+        'playwright-report/**',
+        'test-results/**',
+      ],
       options: {
         typeAware: true,
         typeCheck: true,
       },
+      categories: {
+        correctness: 'error',
+      },
       plugins: ['react'],
       rules: {
-        'react/exhaustive-deps': 'off',
-        'react/refs': 'off',
+        'react/exhaustive-deps': 'error',
+        'react/refs': 'error',
         'typescript/no-unnecessary-type-conversion': 'error',
       },
     },
@@ -53,14 +93,23 @@ export default defineConfig((configEnv) => {
         features: {
           activity: false,
           fragmentRefs: false,
+          hydration: false,
         },
       }),
-      unocss(),
+      icons({
+        compiler: 'jsx',
+        jsx: 'react',
+        scale: 1,
+        iconCustomizer: (collection, _icon, props) => {
+          props['data-icon'] = collection
+          props['aria-hidden'] = 'true'
+        },
+      }),
       ...(configEnv.mode === 'analyze'
         ? [
             visualizer({
               filename: './dist/bundle-analysis.html',
-              open: true,
+              open: false,
               gzipSize: true,
               brotliSize: true,
             }),
@@ -91,6 +140,22 @@ export default defineConfig((configEnv) => {
         },
       },
     },
+    test: {
+      environment: 'happy-dom',
+      include: ['src/**/*.test.{ts,tsx}', 'packages/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
+      setupFiles: ['./test/unit/setup.ts'],
+      clearMocks: true,
+      restoreMocks: true,
+      alias: {
+        '@testing-library/react': '@testing-library/react/dist/@testing-library/react.esm.js',
+      },
+      server: {
+        deps: {
+          inline: true,
+        },
+      },
+    },
+    preview: { proxy: {} },
     server: {
       proxy: {
         '^/api(?:/|\\?|$)': {

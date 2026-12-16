@@ -1,4 +1,4 @@
-import { getHttpStatus } from '#/routes/-lib'
+import { getHttpStatus } from '#/routes/-lib/request-error'
 
 import { isUnknownResultError } from './is-unknown-result-error'
 

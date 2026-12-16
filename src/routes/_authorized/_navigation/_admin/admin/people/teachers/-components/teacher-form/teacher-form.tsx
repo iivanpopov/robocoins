@@ -1,5 +1,7 @@
 import type { FormEvent, ReactNode } from 'react'
 
+import InfoBoldIcon from '~icons/ph/info-bold'
+
 import { Button, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
 
@@ -21,7 +23,7 @@ export const TeacherForm = (props: TeacherFormProps) => {
     <form className={cn(styles.form, props.className)} onSubmit={props.onSubmit} noValidate>
       {!!props.note && (
         <p className={styles.note}>
-          <span aria-hidden="true" className="i-ph:info-bold" />
+          <InfoBoldIcon />
           <span>{props.note}</span>
         </p>
       )}

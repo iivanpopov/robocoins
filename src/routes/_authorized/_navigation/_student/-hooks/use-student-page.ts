@@ -2,13 +2,14 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate, useRouteContext } from '@tanstack/react-router'
 import { useState } from 'react'
 
+import type { StudentProfileResponse } from '#/api/types'
+import type { Avatar as AvatarName } from '#/routes/-constants'
+
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useGetStudentRewardProgressStudentStudentIdRewardProgressGet } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { useGetStudentTransactionHistoryStudentStudentIdTransactionsGet } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import type { StudentProfileResponse } from '#/api/types'
 import { getKyivDate } from '#/lib/date'
-import type { Avatar as AvatarName } from '#/routes/-constants'
-import { compareTransactionsByNewest } from '#/routes/-lib'
+import { compareTransactionsByNewest } from '#/routes/-features/transactions'
 
 import {
   DAY_DURATION_IN_MS,
@@ -16,7 +17,12 @@ import {
   HISTORY_MINIMUM_TRANSACTIONS,
   HISTORY_TRANSACTION_FETCH_LIMIT,
 } from '../-constants'
-import { getSignedAmount, getStudentRewardCategoriesQueryOptions, isRewardEligible } from '../-lib'
+import { getSignedAmount } from '../-lib/get-signed-amount'
+import {
+  getStudentRewardCategoriesQueryOptions,
+  isRewardEligible,
+} from '../-lib/reward-eligibility'
+
 import { useGoalProgress } from './use-goal-progress'
 
 export const useStudentPage = () => {
@@ -49,7 +55,6 @@ export const useStudentPage = () => {
       ? goalQuery.data.current_goal
       : null
   const goalProgress = useGoalProgress(
-    profile.id,
     goal ? goalQuery.data : undefined,
     context.goalProgressSnapshot,
     !isGoalPending && !isGoalError,

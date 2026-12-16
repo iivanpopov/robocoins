@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 
+import InfoBoldIcon from '~icons/ph/info-bold'
+
 import { cn } from '#/lib/cn'
 
 import styles from './student-result-panel.module.css'
@@ -27,7 +29,7 @@ export const StudentResultPanel = ({
   return (
     <section className={cn(styles.panel, className)}>
       <div role="status" className={styles.summary}>
-        <span aria-hidden="true" className={cn(styles.icon, 'i-ph:info-bold')} />
+        <InfoBoldIcon className={styles.icon} />
         <h2 className={styles.title}>{title}</h2>
         <p className={styles.description}>{description}</p>
         {details != null && !!details.length && (

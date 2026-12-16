@@ -13,7 +13,7 @@ export const rootGetQueryKey = () => [{ url: '/' }] as const
 
 type RootGetQueryKey = ReturnType<typeof rootGetQueryKey>
 
-export function rootGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function rootGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = rootGetQueryKey()
   return queryOptions<RootGetStatus200, ResponseErrorConfig<Error>, RootGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function rootGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' |
 }
 
 /**
+ * `GET /`
  * @summary Root
- * {@link /}
  */
 export function useRootGet<TData = RootGetStatus200, TQueryData = RootGetStatus200, TQueryKey extends QueryKey = RootGetQueryKey>(options: {
   query?: Partial<QueryObserverOptions<RootGetStatus200, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

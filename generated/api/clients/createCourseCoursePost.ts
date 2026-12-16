@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { CreateCourseCoursePostOptions, CreateCourseCoursePostResponses } from '../types/CreateCourseCoursePost'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `POST /course`
  * @summary Create Course
- * {@link /course}
  */
 export function createCourseCoursePost<ThrowOnError extends boolean = true>(options: Options<CreateCourseCoursePostOptions, ThrowOnError>): Unwrappable<RequestResult<CreateCourseCoursePostResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'POST', url: '/course', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<CreateCourseCoursePostResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<CreateCourseCoursePostResponses, ThrowOnError>({ method: 'POST', url: '/course', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

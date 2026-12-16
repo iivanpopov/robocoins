@@ -30,4 +30,4 @@ export type CourseResponse = {
    * @type integer | undefined
    */
   groups_count?: number;
-};
+}

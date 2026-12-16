@@ -1,14 +1,17 @@
 import { useTranslate } from '@kanjou/react'
 import { useState } from 'react'
 
-import { AlertDialog, Button, Loader, SectionHeader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components'
+import PlusBoldIcon from '~icons/ph/plus-bold'
+
 import type { Avatar as AvatarName } from '#/routes/-constants'
 
-import { GroupPicker, MembershipRow } from './components'
+import { AlertDialog, Button, Loader, SectionHeader } from '#/components/ui'
+import { InlineError } from '#/routes/-components/inline-error'
+
+import { GroupPicker } from './components/group-picker'
+import { MembershipRow } from './components/membership-row'
 import { CONFIRM_LABELS } from './constants'
-import { useStudentGroupAssignment } from './hooks'
+import { useStudentGroupAssignment } from './hooks/use-student-group-assignment'
 
 import styles from './student-group-assignment.module.css'
 
@@ -49,7 +52,7 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
             onClick={assignment.functions.handleOpenAdd}
             disabled={!options.groups.length || isBusy}
           >
-            <span aria-hidden="true" className="i-ph:plus-bold" />
+            <PlusBoldIcon />
             {t('student.edit.groups.add-action')}
           </Button>
         </SectionHeader.Action>
@@ -132,7 +135,8 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
               <AlertDialog.Footer>
                 <AlertDialog.Cancel disabled={isBusy}>{t('action.cancel')}</AlertDialog.Cancel>
                 <AlertDialog.Action
-                  className={cn(displayedConfirmation.action.kind === 'remove' && styles.remove)}
+                  className={styles.action}
+                  data-kind={displayedConfirmation.action.kind}
                   onClick={assignment.functions.handleConfirm}
                   disabled={isBusy}
                   aria-busy={isBusy}

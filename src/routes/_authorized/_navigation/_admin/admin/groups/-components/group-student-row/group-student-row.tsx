@@ -1,7 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 
 import type { StudentProfileResponse } from '#/api/types'
-import { UserCard } from '#/routes/-components'
+
+import { UserCard } from '#/routes/-components/user-card'
 
 export interface GroupStudentRowProps {
   student: StudentProfileResponse

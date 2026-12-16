@@ -1,10 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 
+import CoinBoldIcon from '~icons/ph/coin-bold'
+
+import type { Avatar } from '#/routes/-constants'
+
 import { Typography } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { Page, type PageRootProps } from '#/routes/-components/page'
 import { UserAvatar } from '#/routes/-components/user-avatar'
-import type { Avatar } from '#/routes/-constants'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
 
 import styles from './student-profile.module.css'
@@ -53,7 +56,7 @@ const Balance = ({ balance }: StudentProfileBalanceProps) => {
 
   return (
     <div className={styles.balance}>
-      <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.balanceIcon)} />
+      <CoinBoldIcon className={styles.balanceIcon} />
       <p
         className={styles.balanceAmount}
         aria-label={`${t('coins.amount', { count: balance })} ${t('coins.unit', { count: balance })}`}

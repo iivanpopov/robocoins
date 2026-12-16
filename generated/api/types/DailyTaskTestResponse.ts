@@ -9,10 +9,10 @@ export type DailyTaskTestResponse = {
   id: number;
   type: TaskTypeKey;
   question: string;
-  options?: string[] | null;
-  image_url?: string | null;
+  options?: string[] | (null | null);
+  image_url?: string | (null | null);
   hotspots?: {
     [key: string]: number | string;
-  }[] | null;
+  }[] | (null | null);
   reward: number;
-};
+}

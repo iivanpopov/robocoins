@@ -1,13 +1,19 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import BooksBoldIcon from '~icons/ph/books-bold'
 
-import { CourseEmptyState, CourseForm, ResultPanel } from '../../-components'
-import { parseCourseIdParams } from '../../-lib'
-import { useCourseDeletePage } from './-hooks'
+import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+
+import { CourseEmptyState } from '../../-components/course-empty-state'
+import { CourseForm } from '../../-components/course-form'
+import { ResultPanel } from '../../-components/result-panel'
+import { parseCourseIdParams } from '../../-lib/parse-course-params'
+
+import { useCourseDeletePage } from './-hooks/use-course-delete-page'
 
 import styles from './index.module.css'
 
@@ -39,7 +45,7 @@ const CourseDeletePage = () => {
           render={<Link to="/admin/courses/$courseId" params={{ courseId: state.courseId }} />}
           title={t('admin.courses.back-to-course')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.courses.delete.title')}</Page.Title>
@@ -60,7 +66,7 @@ const CourseDeletePage = () => {
       )}
       {state.isNotFound && (
         <CourseEmptyState
-          icon="i-ph:books-bold"
+          icon={BooksBoldIcon}
           title={t('admin.courses.not-found.title')}
           description={t('admin.courses.not-found.description')}
         >
@@ -83,17 +89,17 @@ const CourseDeletePage = () => {
             <Input
               id="course-delete-confirmation"
               name="confirmation"
-              value={features.confirmationField.value}
+              value={features.form.values.confirmation}
               placeholder={t('courses.name')}
               autoComplete="off"
-              aria-invalid={!!features.confirmationField.error}
+              aria-invalid={!!features.form.errors.confirmation}
               aria-describedby={
-                (!!features.confirmationField.error && 'course-delete-error') || undefined
+                (!!features.form.errors.confirmation && 'course-delete-error') || undefined
               }
-              onChange={(event) => features.confirmationField.handleChange(event.target.value)}
-              onBlur={features.confirmationField.handleBlur}
+              onChange={(event) => features.form.handleChange('confirmation', event.target.value)}
+              onBlur={() => features.form.handleBlur('confirmation')}
             />
-            {!!features.confirmationField.error && (
+            {!!features.form.errors.confirmation && (
               <Field.Error id="course-delete-error">
                 {t('admin.courses.delete.confirm-error')}
               </Field.Error>

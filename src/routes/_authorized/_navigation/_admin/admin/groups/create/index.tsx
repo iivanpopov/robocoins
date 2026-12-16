@@ -1,13 +1,21 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
-import { CategoryIcon, RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { getHttpStatus, isForbiddenError } from '#/routes/-lib'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import BooksBoldIcon from '~icons/ph/books-bold'
 
-import { GroupEmptyState, GroupForm, GroupResultPanel, TeacherPicker } from '../-components'
-import { useCreateGroupPage } from './-hooks'
+import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
+import { CategoryIcon } from '#/routes/-components/category-icon'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { getHttpStatus, isForbiddenError } from '#/routes/-lib/request-error'
+
+import { GroupEmptyState } from '../-components/group-empty-state'
+import { GroupForm } from '../-components/group-form'
+import { GroupResultPanel } from '../-components/group-result-panel'
+import { TeacherPicker } from '../-components/teacher-picker'
+
+import { useCreateGroupPage } from './-hooks/use-create-group-page'
 
 const CreateGroupPage = () => {
   const { state, queries, mutations, functions, features } = useCreateGroupPage()
@@ -39,7 +47,7 @@ const CreateGroupPage = () => {
           render={<Link to="/admin" />}
           title={t('navigation.groups')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.groups.create.title')}</Page.Title>
@@ -104,7 +112,7 @@ const CreateGroupPage = () => {
         !state.isCoursesError &&
         !state.hasCourses && (
           <GroupEmptyState
-            icon="i-ph:books-bold"
+            icon={BooksBoldIcon}
             title={t('admin.groups.create.courses-empty-title')}
             description={t('admin.groups.create.courses-empty-description')}
           >
@@ -130,7 +138,7 @@ const CreateGroupPage = () => {
                 autoComplete="off"
                 disabled={state.isSubmitting}
                 value={features.form.values.name}
-                onChange={(event) => features.form.setValue('name', event.currentTarget.value)}
+                onChange={(event) => features.form.handleChange('name', event.currentTarget.value)}
                 aria-invalid={!!features.form.errors.name}
               />
               {!!features.form.errors.name && (
@@ -143,7 +151,7 @@ const CreateGroupPage = () => {
               <Select.Root
                 id="group-create-course"
                 value={features.form.values.courseId}
-                onValueChange={(value) => features.form.setValue('courseId', value ?? '')}
+                onValueChange={(value) => features.form.handleChange('courseId', value ?? '')}
                 disabled={state.isSubmitting}
                 items={courseItems}
               >
@@ -167,7 +175,7 @@ const CreateGroupPage = () => {
               label={t('teachers.title')}
               options={state.teacherOptions}
               selectedIds={features.form.values.teacherIds}
-              onChange={(teacherIds) => features.form.setValue('teacherIds', teacherIds)}
+              onChange={(teacherIds) => features.form.handleChange('teacherIds', teacherIds)}
               isDisabled={state.isSubmitting}
               isPending={state.isTeachersPending}
               isError={state.isTeachersError}

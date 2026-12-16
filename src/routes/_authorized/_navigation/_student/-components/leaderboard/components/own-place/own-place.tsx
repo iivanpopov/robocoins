@@ -1,9 +1,10 @@
 import { useTranslate } from '@kanjou/react'
 
-import { Progress } from '#/components/ui'
-import { cn } from '#/lib/cn'
+import CoinBoldIcon from '~icons/ph/coin-bold'
 
-import { getPersonalRank } from '../../lib'
+import { Progress } from '#/components/ui'
+
+import { getPersonalRank } from '../../lib/personal-rank'
 
 import styles from './own-place.module.css'
 
@@ -16,7 +17,7 @@ export interface OwnPlaceProps {
 }
 
 const CoinIcon = () => {
-  return <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.coin)} />
+  return <CoinBoldIcon className={styles.coin} />
 }
 
 export const OwnPlace = ({ rank, balance }: OwnPlaceProps) => {

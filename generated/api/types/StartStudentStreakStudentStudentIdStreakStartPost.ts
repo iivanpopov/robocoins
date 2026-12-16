@@ -8,25 +8,25 @@ import type { StreakResponse } from './StreakResponse'
 
 export type StartStudentStreakStudentStudentIdStreakStartPostPath = {
   student_id: number;
-};
+}
 
-export type StartStudentStreakStudentStudentIdStreakStartPostStatus200 = StreakResponse;
+export type StartStudentStreakStudentStudentIdStreakStartPostStatus200 = StreakResponse
 
-export type StartStudentStreakStudentStudentIdStreakStartPostStatus422 = HTTPValidationError;
+export type StartStudentStreakStudentStudentIdStreakStartPostStatus422 = HTTPValidationError
 
 export type StartStudentStreakStudentStudentIdStreakStartPostOptions = {
   body?: never;
   path: StartStudentStreakStudentStudentIdStreakStartPostPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type StartStudentStreakStudentStudentIdStreakStartPostResponses = {
   '200': StartStudentStreakStudentStudentIdStreakStartPostStatus200;
   '422': StartStudentStreakStudentStudentIdStreakStartPostStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type StartStudentStreakStudentStudentIdStreakStartPostResponse = StartStudentStreakStudentStudentIdStreakStartPostStatus200;
+export type StartStudentStreakStudentStudentIdStreakStartPostResponse = StartStudentStreakStudentStudentIdStreakStartPostStatus200

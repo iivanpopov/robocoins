@@ -1,12 +1,15 @@
 import { useTranslate } from '@kanjou/react'
 
+import GoogleIcon from '~icons/logos/google-icon'
+
+import type { GoogleSettingsNotice } from '#/routes/-features/google-oauth'
+
 import { AlertDialog, Button, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components'
-import type { GoogleSettingsNotice } from '#/routes/-lib'
+import { InlineError } from '#/routes/-components/inline-error'
 
 import { MaskedReadOnlyField } from '../masked-read-only-field'
-import { useGoogleAccountSettings } from './hooks'
+
+import { useGoogleAccountSettings } from './hooks/use-google-account-settings'
 
 import styles from './google-account-settings.module.css'
 
@@ -60,7 +63,7 @@ export const GoogleAccountSettings = ({ userId, googleNotice }: GoogleAccountSet
           aria-busy={settings.startLinkMutation.isPending}
           onClick={settings.handleStartLink}
         >
-          <span aria-hidden="true" className={cn('i-logos:google-icon', styles.googleIcon)} />
+          <GoogleIcon className={styles.googleIcon} />
           {t('settings.google.add')}
         </Button>
       )}

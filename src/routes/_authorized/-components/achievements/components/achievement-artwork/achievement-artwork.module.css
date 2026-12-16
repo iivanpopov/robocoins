@@ -3,30 +3,30 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-}
 
-.artwork img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 
-.artwork[data-earned='false'] img {
-  opacity: 0.45;
-  filter: grayscale(0.9);
-}
+  &[data-earned='false'] img {
+    opacity: 0.45;
+    filter: grayscale(0.9);
+  }
 
-.sm {
-  width: 2.5rem;
-  height: 2.5rem;
-}
+  &[data-size='sm'] {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
 
-.md {
-  width: 4rem;
-  height: 4rem;
-}
+  &[data-size='md'] {
+    width: 4rem;
+    height: 4rem;
+  }
 
-.lg {
-  width: 6rem;
-  height: 6rem;
+  &[data-size='lg'] {
+    width: 6rem;
+    height: 6rem;
+  }
 }

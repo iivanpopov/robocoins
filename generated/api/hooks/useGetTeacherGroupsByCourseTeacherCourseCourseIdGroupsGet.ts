@@ -13,7 +13,7 @@ export const getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryKey = ({
 
 type GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryKey = ReturnType<typeof getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryKey>
 
-export function getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryOptions({ path }: GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryOptions({ path }: GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryKey({ path })
   return queryOptions<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, ResponseErrorConfig<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus422>, GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryOptio
 }
 
 /**
+ * `GET /teacher/course/{course_id}/groups`
  * @summary Get Teacher Groups By Course
- * {@link /teacher/course/:course_id/groups}
  */
 export function useGetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGet<TData = GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, TQueryData = GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, TQueryKey extends QueryKey = GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryKey>({ path }: { path: GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetOptions['path'] | (() => GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, ResponseErrorConfig<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

@@ -10,4 +10,4 @@ export type DailyTaskAnswer = {
    * @type string
    */
   answer: string;
-};
+}

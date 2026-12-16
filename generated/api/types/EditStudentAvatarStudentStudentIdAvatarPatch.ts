@@ -9,27 +9,27 @@ import type { StudentProfileResponse } from './StudentProfileResponse'
 
 export type EditStudentAvatarStudentStudentIdAvatarPatchPath = {
   student_id: number;
-};
+}
 
-export type EditStudentAvatarStudentStudentIdAvatarPatchStatus200 = StudentProfileResponse;
+export type EditStudentAvatarStudentStudentIdAvatarPatchStatus200 = StudentProfileResponse
 
-export type EditStudentAvatarStudentStudentIdAvatarPatchStatus422 = HTTPValidationError;
+export type EditStudentAvatarStudentStudentIdAvatarPatchStatus422 = HTTPValidationError
 
-export type EditStudentAvatarStudentStudentIdAvatarPatchBody = StudentAvatarEditRequest;
+export type EditStudentAvatarStudentStudentIdAvatarPatchBody = StudentAvatarEditRequest
 
 export type EditStudentAvatarStudentStudentIdAvatarPatchOptions = {
   body: EditStudentAvatarStudentStudentIdAvatarPatchBody;
   path: EditStudentAvatarStudentStudentIdAvatarPatchPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type EditStudentAvatarStudentStudentIdAvatarPatchResponses = {
   '200': EditStudentAvatarStudentStudentIdAvatarPatchStatus200;
   '422': EditStudentAvatarStudentStudentIdAvatarPatchStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type EditStudentAvatarStudentStudentIdAvatarPatchResponse = EditStudentAvatarStudentStudentIdAvatarPatchStatus200;
+export type EditStudentAvatarStudentStudentIdAvatarPatchResponse = EditStudentAvatarStudentStudentIdAvatarPatchStatus200

@@ -1,8 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
-import { useResolvedPathname } from '#/routes/-hooks'
-import { getTabViewTransition } from '#/routes/-lib'
+import { useResolvedPathname } from '#/routes/-hooks/use-resolved-pathname'
+import { getTabViewTransition } from '#/routes/-lib/get-tab-view-transition'
 
 import styles from './admin-learning-nav.module.css'
 
@@ -27,16 +27,18 @@ export const AdminLearningNav = () => {
   if (isCategories) currentIndex = 2
 
   return (
-    <nav className={styles.nav} aria-label={t('navbar.learning')}>
+    <nav className={styles.nav} data-section="learning" aria-label={t('navbar.learning')}>
+      <span className={styles.backdrop} aria-hidden="true" />
       {LEARNING_TABS.map((tab, index) => (
         <Link
           key={tab.to}
           to={tab.to}
           className={styles.tab}
           data-active={index === currentIndex}
-          viewTransition={getTabViewTransition(currentIndex, index)}
+          viewTransition={getTabViewTransition(currentIndex, index, 'admin-learning-nav')}
         >
-          {t(tab.label)}
+          {index === currentIndex && <span className={styles.indicator} aria-hidden="true" />}
+          <span className={styles.label}>{t(tab.label)}</span>
         </Link>
       ))}
     </nav>

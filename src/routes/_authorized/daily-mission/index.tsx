@@ -1,15 +1,19 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 
-import { getDailyTaskDailyStudentIdDailyTaskGetQueryOptions } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
-import type { StudentProfileResponse } from '#/api/types'
-import { Button, IconButton, Input, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { getHomePath } from '#/routes/-lib'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import StarFourBoldIcon from '~icons/ph/star-four-bold'
 
-import { useDailyMissionPage } from './-hooks'
+import type { StudentProfileResponse } from '#/api/types'
+
+import { getDailyTaskDailyStudentIdDailyTaskGetQueryOptions } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
+import { Button, IconButton, Input, Loader } from '#/components/ui'
+import { InlineError } from '#/routes/-components/inline-error'
+import { Page } from '#/routes/-components/page'
+import { getHomePathByRole } from '#/routes/-lib/get-home-path'
+import { queryClient } from '#/routes/-lib/query'
+
+import { useDailyMissionPage } from './-hooks/use-daily-mission-page'
 
 import styles from './index.module.css'
 
@@ -22,7 +26,7 @@ const DailyMissionPage = () => {
     <Page.Root render={<main />} className={styles.page}>
       <Page.Header align="end" position="center" className={styles.header}>
         <IconButton onClick={functions.handleHome} title={t('navigation.home')}>
-          <span className="i-ph:arrow-left-bold" aria-hidden="true" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('daily-mission.title')}</Page.Title>
@@ -84,7 +88,8 @@ const DailyMissionPage = () => {
                   {state.options.map((option) => (
                     <label
                       key={option}
-                      className={cn(styles.option, state.answer === option && styles.selected)}
+                      className={styles.option}
+                      data-selected={state.answer === option || undefined}
                     >
                       <input
                         type="radio"
@@ -94,10 +99,7 @@ const DailyMissionPage = () => {
                         onChange={() => functions.handleSelectAnswer(option)}
                       />
                       <span>{option}</span>
-                      <span
-                        className={cn(styles.signal, 'i-ph:star-four-bold')}
-                        aria-hidden="true"
-                      />
+                      <StarFourBoldIcon className={styles.signal} />
                     </label>
                   ))}
                 </fieldset>
@@ -139,12 +141,12 @@ const DailyMissionPage = () => {
 export const Route = createFileRoute('/_authorized/daily-mission/')({
   beforeLoad: (props) => {
     if (props.context.user && props.context.user.role !== 'student') {
-      throw redirect({ to: getHomePath(props.context.user.role) })
+      throw redirect({ to: getHomePathByRole(props.context.user.role) })
     }
   },
   loader: async (props) => {
     const profile = props.context.user as StudentProfileResponse
-    return props.context.queryClient
+    return queryClient
       .query({
         ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({
           path: { student_id: profile.id },

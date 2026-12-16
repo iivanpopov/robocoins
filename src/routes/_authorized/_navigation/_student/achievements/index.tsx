@@ -1,13 +1,18 @@
 import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
-import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
-import type { StudentProfileResponse } from '#/api/types'
-import { IconButton, Loader } from '#/components/ui'
-import { InlineError, Page } from '#/routes/-components'
-import { AchievementShowcaseItem } from '#/routes/_authorized/-components'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
 
-import { useAchievementsPage } from './-hooks'
+import type { StudentProfileResponse } from '#/api/types'
+
+import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
+import { IconButton, Loader } from '#/components/ui'
+import { InlineError } from '#/routes/-components/inline-error'
+import { Page } from '#/routes/-components/page'
+import { queryClient } from '#/routes/-lib/query'
+import { AchievementShowcaseItem } from '#/routes/_authorized/-components/achievements'
+
+import { useAchievementsPage } from './-hooks/use-achievements-page'
 
 import styles from './index.module.css'
 
@@ -20,7 +25,7 @@ const AchievementsPage = () => {
     <Page.Root render={<main />}>
       <Page.Header align="end" position="center">
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('achievements.back')}>
-          <span className="i-ph:arrow-left-bold" aria-hidden="true" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('achievements.title')}</Page.Title>
@@ -72,7 +77,7 @@ const AchievementsPage = () => {
 export const Route = createFileRoute('/_authorized/_navigation/_student/achievements/')({
   loader: async (props) => {
     const profile = props.context.user as StudentProfileResponse
-    await props.context.queryClient
+    await queryClient
       .query(
         getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions({
           path: { student_id: profile.id },

@@ -1,17 +1,21 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
-import type { CSSProperties } from 'react'
+
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import PencilSimpleBoldIcon from '~icons/ph/pencil-simple-bold'
+
+import type { StudentProfileResponse } from '#/api/types'
 
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import type { StudentProfileResponse } from '#/api/types'
 import { AlertDialog, IconButton, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
 import { Page } from '#/routes/-components/page'
+import { queryClient } from '#/routes/-lib/query'
 import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
 import { StudentProfile } from '#/routes/_authorized/-components/student-profile'
 
-import { ProfileEditor } from './-components'
-import { useProfilePage } from './-hooks'
+import { ProfileEditor } from './-components/profile-editor'
+import { useProfilePage } from './-hooks/use-profile-page'
 
 import styles from './index.module.css'
 
@@ -21,15 +25,11 @@ const ProfilePage = () => {
   const t = useTranslate()
 
   return (
-    <StudentProfile.Root
-      className={styles.root}
-      data-editing={state.isEditing || undefined}
-      style={{ '--keyboard-inset': `${state.keyboardInset}px` } as CSSProperties}
-    >
+    <StudentProfile.Root className={styles.root}>
       {!state.isEditing && <StudentProfile.Sky />}
       <Page.Header position="center">
         <IconButton onClick={functions.handleBack} title={t('history.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         {!state.isEditing && (
           <Page.Actions>
@@ -39,7 +39,7 @@ const ProfilePage = () => {
               title={t('profile.edit.action')}
               aria-label={t('profile.edit.action')}
             >
-              <span aria-hidden="true" className="i-ph:pencil-simple-bold" />
+              <PencilSimpleBoldIcon />
             </IconButton>
           </Page.Actions>
         )}
@@ -61,16 +61,14 @@ const ProfilePage = () => {
               persistedRing={state.persistedRing}
               activeTab={state.activeTab}
               fieldSaveStates={state.fieldSaveStates}
-              saveOutcome={state.saveOutcome}
-              isSaving={state.isSaving}
+              isNicknameSaving={state.isNicknameSaving}
               isNicknameEmpty={state.isNicknameEmpty}
-              hasUnsavedChanges={state.hasUnsavedChanges}
+              hasNicknameChanges={state.hasNicknameChanges}
               onNicknameChange={functions.handleNicknameChange}
+              onSaveNickname={functions.handleSaveNickname}
               onAvatarSelect={functions.handleAvatarSelect}
               onRingSelect={functions.handleRingSelect}
               onTabChange={functions.handleTabChange}
-              onSave={functions.handleSave}
-              onCancel={functions.handleCancelEditing}
             />
           )}
           {!state.isEditing && (
@@ -119,7 +117,7 @@ const ProfilePage = () => {
 export const Route = createFileRoute('/_authorized/profile/')({
   loader: async ({ context }) => {
     const profile = context.user as StudentProfileResponse
-    await context.queryClient
+    await queryClient
       .query(
         getStudentByIdStudentStudentIdGetQueryOptions({
           path: { student_id: profile.id },

@@ -13,13 +13,18 @@ import {
   type BalanceChangeTypeKey,
 } from '#/api/types'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
-import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
-import { runWithTimeout } from '#/routes/_authorized/_navigation/_admin/admin/-lib'
+import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_navigation/_admin/admin/-lib/get-student-transactions-query-options'
+import { invalidateStudentsBalanceCaches } from '#/routes/_authorized/_navigation/_admin/admin/-lib/invalidate-student-balance-caches'
+import { runWithTimeout } from '#/routes/_authorized/_navigation/_admin/admin/-lib/run-with-timeout'
+
+import type {
+  OperationBatchSnapshot,
+  PendingOperation,
+  StudentOperationResult,
+} from '../-lib/operations'
 
 import { OperationBatchKind } from '../-constants'
-import type { OperationBatchSnapshot, PendingOperation, StudentOperationResult } from '../-lib'
-import { getFinancialFailureOutcome } from '../-lib'
+import { getFinancialFailureOutcome } from '../-lib/get-financial-failure-outcome'
 
 export const useOperationsPage = () => {
   const [query, setQuery] = useState('')
@@ -32,7 +37,7 @@ export const useOperationsPage = () => {
   const [isRunning, setIsRunning] = useState(false)
   const [refreshError, setRefreshError] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
-  const isRunningReference = useRef(false)
+  const isRunningRef = useRef(false)
 
   const t = useTranslate()
   const queryClient = useQueryClient()
@@ -58,7 +63,7 @@ export const useOperationsPage = () => {
   }
 
   const handleDirectionChange = (nextDirection: BalanceChangeTypeKey) => {
-    if (isRunningReference.current || isRunning) return
+    if (isRunningRef.current || isRunning) return
 
     setDirection(nextDirection)
     setSelectedReasons([])
@@ -66,7 +71,7 @@ export const useOperationsPage = () => {
   }
 
   const handleReasonToggle = (reason: BalanceChangeReasonsKey) => {
-    if (isRunningReference.current || isRunning) return
+    if (isRunningRef.current || isRunning) return
 
     setSelectedReasons((currentReasons) => {
       if (currentReasons.includes(reason)) {
@@ -77,7 +82,7 @@ export const useOperationsPage = () => {
   }
 
   const handleStudentToggle = (studentId: number, isSelected: boolean) => {
-    if (isRunningReference.current || isRunning) return
+    if (isRunningRef.current || isRunning) return
 
     setSelectedIds((currentIds) => {
       if (isSelected) {
@@ -89,7 +94,7 @@ export const useOperationsPage = () => {
   }
 
   const handleSelectFiltered = () => {
-    if (isRunningReference.current || isRunning) return
+    if (isRunningRef.current || isRunning) return
 
     setSelectedIds((currentIds) => {
       const nextIds = new Set(currentIds)
@@ -99,7 +104,7 @@ export const useOperationsPage = () => {
   }
 
   const handleClearSelection = () => {
-    if (isRunningReference.current || isRunning) return
+    if (isRunningRef.current || isRunning) return
     setSelectedIds([])
   }
 
@@ -114,7 +119,7 @@ export const useOperationsPage = () => {
   }
 
   const handleRequestSubmit = () => {
-    if (isRunningReference.current || isRunning || hasUnresolvedUnknown) return
+    if (isRunningRef.current || isRunning || hasUnresolvedUnknown) return
 
     const studentIds = selectedStudents.map((student) => student.id)
     if (!studentIds.length || !selectedReasons.length) return
@@ -128,7 +133,7 @@ export const useOperationsPage = () => {
   }
 
   const handleRequestRetry = () => {
-    if (isRunningReference.current || isRunning || !batchSnapshot) return
+    if (isRunningRef.current || isRunning || !batchSnapshot) return
 
     const studentIds = results
       .filter((result) => result.status === 'failure' && result.isRetryable)
@@ -144,7 +149,7 @@ export const useOperationsPage = () => {
   }
 
   const handleConfirmOpenChange = (isOpen: boolean) => {
-    if (isOpen || isRunningReference.current || isRunning) return
+    if (isOpen || isRunningRef.current || isRunning) return
     setPendingOperation(null)
   }
 
@@ -152,7 +157,7 @@ export const useOperationsPage = () => {
     if (
       !pendingOperation ||
       !pendingOperation.studentIds.length ||
-      isRunningReference.current ||
+      isRunningRef.current ||
       isRunning
     ) {
       return
@@ -231,7 +236,7 @@ export const useOperationsPage = () => {
     snapshot: OperationBatchSnapshot,
   ) => {
     if (
-      isRunningReference.current ||
+      isRunningRef.current ||
       !studentIds.length ||
       !snapshot.reasons.length ||
       (kind === OperationBatchKind.Initial && hasUnresolvedUnknown)
@@ -239,7 +244,7 @@ export const useOperationsPage = () => {
       return
     }
 
-    isRunningReference.current = true
+    isRunningRef.current = true
     setIsRunning(true)
     setRefreshError(false)
 
@@ -315,7 +320,7 @@ export const useOperationsPage = () => {
 
     if (kind === OperationBatchKind.Initial) setSelectedIds([])
 
-    isRunningReference.current = false
+    isRunningRef.current = false
     setIsRunning(false)
 
     if (successfulIds.length) {

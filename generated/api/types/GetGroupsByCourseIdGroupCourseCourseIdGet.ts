@@ -8,25 +8,25 @@ import type { HTTPValidationError } from './HTTPValidationError'
 
 export type GetGroupsByCourseIdGroupCourseCourseIdGetPath = {
   course_id: number;
-};
+}
 
-export type GetGroupsByCourseIdGroupCourseCourseIdGetStatus200 = GroupResponse[];
+export type GetGroupsByCourseIdGroupCourseCourseIdGetStatus200 = GroupResponse[]
 
-export type GetGroupsByCourseIdGroupCourseCourseIdGetStatus422 = HTTPValidationError;
+export type GetGroupsByCourseIdGroupCourseCourseIdGetStatus422 = HTTPValidationError
 
 export type GetGroupsByCourseIdGroupCourseCourseIdGetOptions = {
   body?: never;
   path: GetGroupsByCourseIdGroupCourseCourseIdGetPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type GetGroupsByCourseIdGroupCourseCourseIdGetResponses = {
   '200': GetGroupsByCourseIdGroupCourseCourseIdGetStatus200;
   '422': GetGroupsByCourseIdGroupCourseCourseIdGetStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type GetGroupsByCourseIdGroupCourseCourseIdGetResponse = GetGroupsByCourseIdGroupCourseCourseIdGetStatus200;
+export type GetGroupsByCourseIdGroupCourseCourseIdGetResponse = GetGroupsByCourseIdGroupCourseCourseIdGetStatus200

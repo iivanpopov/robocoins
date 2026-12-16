@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
 
+import type { IconComponent } from '#/types/icon-component'
+
 import { cn } from '#/lib/cn'
 
 import styles from './group-empty-state.module.css'
 
 export interface GroupEmptyStateProps {
-  icon: string
+  icon: IconComponent
   title: string
   description?: string
   children?: ReactNode
@@ -14,14 +16,14 @@ export interface GroupEmptyStateProps {
 
 export const GroupEmptyState = ({
   className,
-  icon,
+  icon: Icon,
   title,
   description,
   children,
 }: GroupEmptyStateProps) => {
   return (
     <div className={cn(styles.empty, className)}>
-      <span aria-hidden="true" className={cn(icon, styles.icon)} />
+      <Icon className={styles.icon} />
       <h2 className={styles.title}>{title}</h2>
       {!!description && <p className={styles.description}>{description}</p>}
       {!!children && <div className={styles.actions}>{children}</div>}

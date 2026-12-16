@@ -1,5 +1,10 @@
-import { useRender } from '@base-ui/react/use-render'
 import type { ComponentProps } from 'react'
+
+import { useRender } from '@base-ui/react/use-render'
+
+import CaretDownBoldIcon from '~icons/ph/caret-down-bold'
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
+import CheckBoldIcon from '~icons/ph/check-bold'
 
 import { cn } from '#/lib/cn'
 
@@ -79,25 +84,20 @@ const Meta = ({ className, ...props }: CardMetaProps) => {
   return <span {...props} className={cn(styles.meta, className)} />
 }
 
-export interface CardIndicatorProps extends ComponentProps<'span'> {
+const INDICATORS = {
+  navigate: CaretRightBoldIcon,
+  expand: CaretDownBoldIcon,
+  select: CheckBoldIcon,
+}
+
+export interface CardIndicatorProps extends ComponentProps<'svg'> {
   kind?: 'navigate' | 'expand' | 'select'
 }
 
 const Indicator = ({ kind = 'navigate', className, ...props }: CardIndicatorProps) => {
-  return (
-    <span
-      {...props}
-      aria-hidden="true"
-      data-kind={kind}
-      className={cn(
-        styles.indicator,
-        kind === 'navigate' && 'i-ph:caret-right-bold',
-        kind === 'expand' && 'i-ph:caret-down-bold',
-        kind === 'select' && 'i-ph:check-bold',
-        className,
-      )}
-    />
-  )
+  const Icon = INDICATORS[kind]
+
+  return <Icon {...props} data-kind={kind} className={cn(styles.indicator, className)} />
 }
 
 export interface CardBodyProps extends ComponentProps<'div'> {}

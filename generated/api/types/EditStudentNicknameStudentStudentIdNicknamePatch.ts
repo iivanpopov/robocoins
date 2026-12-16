@@ -9,27 +9,27 @@ import type { StudentProfileResponse } from './StudentProfileResponse'
 
 export type EditStudentNicknameStudentStudentIdNicknamePatchPath = {
   student_id: number;
-};
+}
 
-export type EditStudentNicknameStudentStudentIdNicknamePatchStatus200 = StudentProfileResponse;
+export type EditStudentNicknameStudentStudentIdNicknamePatchStatus200 = StudentProfileResponse
 
-export type EditStudentNicknameStudentStudentIdNicknamePatchStatus422 = HTTPValidationError;
+export type EditStudentNicknameStudentStudentIdNicknamePatchStatus422 = HTTPValidationError
 
-export type EditStudentNicknameStudentStudentIdNicknamePatchBody = StudentNicknameEditRequest;
+export type EditStudentNicknameStudentStudentIdNicknamePatchBody = StudentNicknameEditRequest
 
 export type EditStudentNicknameStudentStudentIdNicknamePatchOptions = {
   body: EditStudentNicknameStudentStudentIdNicknamePatchBody;
   path: EditStudentNicknameStudentStudentIdNicknamePatchPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type EditStudentNicknameStudentStudentIdNicknamePatchResponses = {
   '200': EditStudentNicknameStudentStudentIdNicknamePatchStatus200;
   '422': EditStudentNicknameStudentStudentIdNicknamePatchStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type EditStudentNicknameStudentStudentIdNicknamePatchResponse = EditStudentNicknameStudentStudentIdNicknamePatchStatus200;
+export type EditStudentNicknameStudentStudentIdNicknamePatchResponse = EditStudentNicknameStudentStudentIdNicknamePatchStatus200

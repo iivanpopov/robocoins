@@ -1,12 +1,16 @@
 import { useTranslate } from '@kanjou/react'
 import { useState } from 'react'
 
-import { Drawer, InputGroup, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+import XBoldIcon from '~icons/ph/x-bold'
+
 import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
+
+import { Drawer, InputGroup, Loader } from '#/components/ui'
+import { InlineError } from '#/routes/-components/inline-error'
 import { GroupCard } from '#/routes/_authorized/-components/group-card'
 
-import type { GroupOptions, GroupSelection } from '../../lib'
+import type { GroupOptions, GroupSelection } from '../../lib/group-assignment'
 
 import styles from './group-picker.module.css'
 
@@ -49,7 +53,7 @@ export const GroupPicker = (props: GroupPickerProps) => {
         </Drawer.Header>
         <InputGroup.Root>
           <InputGroup.Addon align="inline-start">
-            <span aria-hidden="true" className="i-ph:magnifying-glass-bold" />
+            <MagnifyingGlassBoldIcon />
           </InputGroup.Addon>
           <InputGroup.Input
             value={searchQuery}
@@ -64,7 +68,7 @@ export const GroupPicker = (props: GroupPickerProps) => {
                 title={t('action.clear-search.title')}
                 aria-label={t('action.clear-search.title')}
               >
-                <span aria-hidden="true" className="i-ph:x-bold" />
+                <XBoldIcon />
               </InputGroup.Button>
             </InputGroup.Addon>
           )}

@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { GetStudentStreakStudentStudentIdStreakGetOptions, GetStudentStreakStudentStudentIdStreakGetResponses } from '../types/GetStudentStreakStudentStudentIdStreakGet'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `GET /student/{student_id}/streak`
  * @summary Get Student Streak
- * {@link /student/:student_id/streak}
  */
 export function getStudentStreakStudentStudentIdStreakGet<ThrowOnError extends boolean = true>(options: Options<GetStudentStreakStudentStudentIdStreakGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetStudentStreakStudentStudentIdStreakGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'GET', url: '/student/{student_id}/streak', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<GetStudentStreakStudentStudentIdStreakGetResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<GetStudentStreakStudentStudentIdStreakGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/streak', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

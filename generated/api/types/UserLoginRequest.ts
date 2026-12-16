@@ -10,4 +10,4 @@ export type UserLoginRequest = {
    * @type string
    */
   code: string;
-};
+}

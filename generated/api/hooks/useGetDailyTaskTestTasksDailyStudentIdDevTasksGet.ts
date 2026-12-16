@@ -13,7 +13,7 @@ export const getDailyTaskTestTasksDailyStudentIdDevTasksGetQueryKey = ({ path }:
 
 type GetDailyTaskTestTasksDailyStudentIdDevTasksGetQueryKey = ReturnType<typeof getDailyTaskTestTasksDailyStudentIdDevTasksGetQueryKey>
 
-export function getDailyTaskTestTasksDailyStudentIdDevTasksGetQueryOptions({ path }: GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getDailyTaskTestTasksDailyStudentIdDevTasksGetQueryOptions({ path }: GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getDailyTaskTestTasksDailyStudentIdDevTasksGetQueryKey({ path })
   return queryOptions<GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, ResponseErrorConfig<GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus422>, GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getDailyTaskTestTasksDailyStudentIdDevTasksGetQueryOptions({ pat
 }
 
 /**
+ * `GET /daily/{student_id}/dev-tasks`
  * @summary Get Daily Task Test Tasks
- * {@link /daily/:student_id/dev-tasks}
  */
 export function useGetDailyTaskTestTasksDailyStudentIdDevTasksGet<TData = GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, TQueryData = GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, TQueryKey extends QueryKey = GetDailyTaskTestTasksDailyStudentIdDevTasksGetQueryKey>({ path }: { path: GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions['path'] | (() => GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, ResponseErrorConfig<GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

@@ -1,15 +1,19 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { UserAvatar } from '#/routes/-components/user-avatar'
-import { isNotFoundError } from '#/routes/-lib'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
 
-import { StudentResultPanel } from '../-components'
-import { parseStudentIdParams } from '../-lib'
-import { useStudentDeletePage } from './-hooks'
+import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { UserAvatar } from '#/routes/-components/user-avatar'
+import { isNotFoundError } from '#/routes/-lib/request-error'
+
+import { StudentResultPanel } from '../-components/student-result-panel'
+import { parseStudentIdParams } from '../-lib/parse-student-id-params'
+
+import { useStudentDeletePage } from './-hooks/use-student-delete-page'
 
 import styles from './index.module.css'
 
@@ -45,7 +49,7 @@ const StudentDeletePage = () => {
           }
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('students.delete.title')}</Page.Title>
@@ -70,7 +74,7 @@ const StudentDeletePage = () => {
         <>
           <article className={styles.note}>
             <span aria-hidden="true" className={styles.noteIcon}>
-              <span className="i-ph:warning-circle-bold" />
+              <WarningCircleBoldIcon />
             </span>
             <div className={styles.noteCopy}>
               <div className={styles.identity}>
@@ -96,18 +100,20 @@ const StudentDeletePage = () => {
                 <Input
                   id="student-delete-confirmation"
                   name="confirmation"
-                  value={features.confirmationField.value}
+                  value={features.form.values.confirmation}
                   maxLength={200}
                   autoComplete="off"
                   placeholder={t('field.student-nickname.placeholder')}
-                  aria-invalid={!!features.confirmationField.error}
+                  aria-invalid={!!features.form.errors.confirmation}
                   aria-describedby={
-                    (!!features.confirmationField.error && 'student-delete-error') || undefined
+                    (!!features.form.errors.confirmation && 'student-delete-error') || undefined
                   }
-                  onChange={(event) => features.confirmationField.handleChange(event.target.value)}
-                  onBlur={features.confirmationField.handleBlur}
+                  onChange={(event) =>
+                    features.form.handleChange('confirmation', event.target.value)
+                  }
+                  onBlur={() => features.form.handleBlur('confirmation')}
                 />
-                {!!features.confirmationField.error && (
+                {!!features.form.errors.confirmation && (
                   <Field.Error id="student-delete-error">
                     {t('students.delete.confirmation-error')}
                   </Field.Error>

@@ -1,7 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 
-import { UserAvatar } from '#/routes/-components/user-avatar'
 import type { Avatar as AvatarName } from '#/routes/-constants'
+
+import { UserAvatar } from '#/routes/-components/user-avatar'
 
 import styles from './student-header.module.css'
 

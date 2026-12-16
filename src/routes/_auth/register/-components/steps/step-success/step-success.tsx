@@ -1,22 +1,27 @@
 import { useTranslate } from '@kanjou/react'
 import { Navigate } from '@tanstack/react-router'
 
-import { Button, Field, InputGroup, Typography } from '#/components/ui'
-import { useBoolean } from '#/hooks'
-import { AuthLayout } from '#/routes/_auth/-components'
+import EyeBoldIcon from '~icons/ph/eye-bold'
+import EyeSlashBoldIcon from '~icons/ph/eye-slash-bold'
+import LockSimpleBoldIcon from '~icons/ph/lock-simple-bold'
+
+import { Button, Field, InputGroup, Loader, Typography } from '#/components/ui'
+import { useDisclosure } from '#/hooks/use-disclosure'
+import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
 import { RegisterStep } from '../../../-constants'
-import { useStepSuccess } from './hooks'
+
+import { useStepSuccess } from './hooks/use-step-success'
 
 import styles from './step-success.module.css'
 
 export const StepSuccess = () => {
   const { state, mutations, functions } = useStepSuccess()
-  const [isRevealed, toggleRevealed] = useBoolean()
+  const revealed = useDisclosure()
   const t = useTranslate()
 
-  const passwordLabel = (isRevealed && t('field.password.hide')) || t('field.password.show')
-  const passwordType = (isRevealed && 'text') || 'password'
+  const passwordLabel = (revealed.isOpen && t('field.password.hide')) || t('field.password.show')
+  const passwordType = (revealed.isOpen && 'text') || 'password'
 
   if (!state.accessCode) {
     return <Navigate to="/register" search={{ step: RegisterStep.Name }} replace />
@@ -33,7 +38,7 @@ export const StepSuccess = () => {
           <Field.Label htmlFor="access-code">{t('field.password.caption')}</Field.Label>
           <InputGroup.Root size="lg">
             <InputGroup.Addon aria-hidden="true">
-              <span className="i-ph:lock-simple-bold" />
+              <LockSimpleBoldIcon />
             </InputGroup.Addon>
             <InputGroup.Input
               id="access-code"
@@ -46,12 +51,12 @@ export const StepSuccess = () => {
               <InputGroup.Button
                 size="lg"
                 aria-label={passwordLabel}
-                aria-pressed={isRevealed}
+                aria-pressed={revealed.isOpen}
                 aria-controls="access-code"
-                onClick={() => toggleRevealed()}
+                onClick={() => revealed.toggle()}
               >
-                {isRevealed && <span className="i-ph:eye-slash-bold" aria-hidden="true" />}
-                {!isRevealed && <span className="i-ph:eye-bold" aria-hidden="true" />}
+                {revealed.isOpen && <EyeSlashBoldIcon />}
+                {!revealed.isOpen && <EyeBoldIcon />}
               </InputGroup.Button>
             </InputGroup.Addon>
           </InputGroup.Root>
@@ -65,9 +70,12 @@ export const StepSuccess = () => {
           size="lg"
           type="button"
           disabled={mutations.login.isPending}
+          aria-busy={mutations.login.isPending}
+          aria-label={t('step.success.profile')}
           onClick={functions.handleProfile}
         >
-          {t('step.success.profile')}
+          {mutations.login.isPending && <Loader />}
+          {!mutations.login.isPending && t('step.success.profile')}
         </Button>
       </AuthLayout.Bottom>
     </AuthLayout.Root>

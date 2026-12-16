@@ -1,9 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 
+import ArrowCounterClockwiseBoldIcon from '~icons/ph/arrow-counter-clockwise-bold'
+
 import type { BalanceTransactionResponse } from '#/api/types'
+
 import { Button } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { formatSignedAmount } from '#/routes/-lib'
+import { formatSignedAmount } from '#/routes/-lib/format-signed-amount'
 
 import styles from './transaction-row.module.css'
 
@@ -21,15 +23,14 @@ export const TransactionRow = ({
   const t = useTranslate()
 
   const isDeposit = transaction.operation === 'deposit'
+  const operation = isDeposit ? 'deposit' : 'deduct'
   const isCancelled = !!transaction.cancelled_at
   const reasons = transaction.reason ?? []
 
   return (
-    <li className={cn(styles.item, isCancelled && styles.cancelled)}>
+    <li className={styles.item} data-cancelled={isCancelled || undefined}>
       <div className={styles.top}>
-        <span
-          className={cn(styles.amount, isDeposit && styles.deposit, !isDeposit && styles.deduct)}
-        >
+        <span className={styles.amount} data-operation={operation}>
           {isDeposit && formatSignedAmount(transaction.amount)}
           {!isDeposit && formatSignedAmount(-transaction.amount)}
         </span>
@@ -54,7 +55,7 @@ export const TransactionRow = ({
             })}
             onClick={() => onCancel(transaction)}
           >
-            <span aria-hidden="true" className="i-ph:arrow-counter-clockwise-bold" />
+            <ArrowCounterClockwiseBoldIcon />
             {t('action.cancel')}
           </Button>
         )}

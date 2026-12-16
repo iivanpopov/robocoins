@@ -1,13 +1,18 @@
 import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute, Link, useParams } from '@tanstack/react-router'
+
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'
+import TrashBoldIcon from '~icons/ph/trash-bold'
 
 import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
 import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
 
-import { useDeleteAchievementPage } from '../../-hooks'
-import { getAchievementError, parseAchievementIdParams } from '../../-lib'
+import { useDeleteAchievementPage } from '../../-hooks/use-delete-achievement-page'
+import { getAchievementError } from '../../-lib/get-achievement-request-error'
+import { parseAchievementIdParams } from '../../-lib/parse-achievement-id-params'
 
 import styles from './index.module.css'
 
@@ -29,7 +34,7 @@ const DeleteAchievementPage = () => {
           render={<Link to="/admin/achievements" />}
           title={t('admin.achievements.title')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.achievements.delete.title')}</Page.Title>
@@ -83,7 +88,7 @@ const DeleteAchievementPage = () => {
             onClick={() => functions.handleDialogOpenChange(true)}
           >
             {mutations.delete.isPending && <Loader />}
-            {!mutations.delete.isPending && <span aria-hidden="true" className="i-ph:trash-bold" />}
+            {!mutations.delete.isPending && <TrashBoldIcon />}
             {!mutations.delete.isPending && t('admin.achievements.delete.action')}
           </Button>
         </section>
@@ -92,7 +97,7 @@ const DeleteAchievementPage = () => {
       {mutations.delete.isSuccess && !!state.deletedAchievement && (
         <section className={styles.section} role="status">
           <span aria-hidden="true" className={styles.successIcon}>
-            <span className="i-ph:check-circle-bold" />
+            <CheckCircleBoldIcon />
           </span>
           <Page.Heading>
             <Page.Title>{t('admin.achievements.delete.result.title')}</Page.Title>
@@ -135,9 +140,17 @@ const DeleteAchievementPage = () => {
   )
 }
 
+const DeleteAchievementRoute = () => {
+  const params = useParams({
+    from: '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/',
+  })
+
+  return <DeleteAchievementPage key={params.achievementId} />
+}
+
 export const Route = createFileRoute(
   '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/',
 )({
   params: { parse: parseAchievementIdParams },
-  component: DeleteAchievementPage,
+  component: DeleteAchievementRoute,
 })

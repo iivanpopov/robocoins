@@ -1,7 +1,8 @@
 import { useState } from 'react'
 
-import { useGetAllRewardsRewardsGet } from '#/api/hooks/useGetAllRewardsRewardsGet'
 import type { CourseCategoryKey, RewardTypeKey } from '#/api/types'
+
+import { useGetAllRewardsRewardsGet } from '#/api/hooks/useGetAllRewardsRewardsGet'
 
 import { ALL_FILTER } from '../-constants'
 

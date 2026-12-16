@@ -1,5 +1,6 @@
-import { createLink } from '@tanstack/react-router'
 import type { ComponentProps } from 'react'
+
+import { createLink } from '@tanstack/react-router'
 
 import { cn } from '#/lib/cn'
 

@@ -32,7 +32,7 @@
   margin-top: var(--spacing-xs);
 }
 
-.remove {
+.action[data-kind='remove'] {
   color: var(--error-foreground);
   background: var(--error);
 

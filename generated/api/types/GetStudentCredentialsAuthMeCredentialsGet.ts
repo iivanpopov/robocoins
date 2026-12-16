@@ -5,20 +5,20 @@
 
 import type { StudentCredentialsResponse } from './StudentCredentialsResponse'
 
-export type GetStudentCredentialsAuthMeCredentialsGetStatus200 = StudentCredentialsResponse;
+export type GetStudentCredentialsAuthMeCredentialsGetStatus200 = StudentCredentialsResponse
 
 export type GetStudentCredentialsAuthMeCredentialsGetOptions = {
   body?: never;
   path?: never;
   query?: never;
   headers?: never;
-};
+}
 
 export type GetStudentCredentialsAuthMeCredentialsGetResponses = {
   '200': GetStudentCredentialsAuthMeCredentialsGetStatus200;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type GetStudentCredentialsAuthMeCredentialsGetResponse = GetStudentCredentialsAuthMeCredentialsGetStatus200;
+export type GetStudentCredentialsAuthMeCredentialsGetResponse = GetStudentCredentialsAuthMeCredentialsGetStatus200

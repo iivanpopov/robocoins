@@ -1,8 +1,11 @@
+import LockSimpleBoldIcon from '~icons/ph/lock-simple-bold'
+
 import type { Avatar, AvailableAvatarRing, AvatarRing } from '#/routes/-constants'
 
 import { UserAvatar } from '../user-avatar'
 import { VisualPicker } from '../visual-picker'
-import { useEffectPicker } from './hooks'
+
+import { useEffectPicker } from './hooks/use-effect-picker'
 
 export interface EffectPickerProps {
   name: string
@@ -30,7 +33,7 @@ export const EffectPicker = (props: EffectPickerProps) => {
           status={
             !!item.statusLabel && (
               <>
-                {item.isLocked && <span aria-hidden="true" className="i-ph:lock-simple-bold" />}
+                {item.isLocked && <LockSimpleBoldIcon />}
                 {item.statusLabel}
               </>
             )

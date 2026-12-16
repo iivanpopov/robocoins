@@ -2,9 +2,10 @@ import { useTranslate } from '@kanjou/react'
 import { type ReactNode, createContext, use, useMemo } from 'react'
 
 import type { CourseCategoryKey } from '#/api/types'
+
 import { ChipGroup } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { ThemedChip } from '#/routes/-components'
+import { ThemedChip } from '#/routes/-components/themed-chip'
 import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
 
 import { COURSE_CATEGORIES } from '../../-constants'

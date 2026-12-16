@@ -1,5 +1,8 @@
-import { useTranslate } from '@kanjou/react'
 import type { ComponentProps } from 'react'
+
+import { useTranslate } from '@kanjou/react'
+
+import CoinBoldIcon from '~icons/ph/coin-bold'
 
 import { Card, type CardContentProps, type CardRowProps } from '#/components/ui'
 import { cn } from '#/lib/cn'
@@ -43,7 +46,7 @@ const Balance = ({ value, className, ...props }: UserCardBalanceProps) => {
       className={cn(styles.balance, className)}
       aria-label={`${t('coins.amount', { count: value })} ${t('coins.unit', { count: value })}`}
     >
-      <span aria-hidden="true" className={cn('i-ph:coin-bold', styles.balanceIcon)} />
+      <CoinBoldIcon className={styles.balanceIcon} />
       <span aria-hidden="true">{t('coins.amount', { count: value })}</span>
     </span>
   )

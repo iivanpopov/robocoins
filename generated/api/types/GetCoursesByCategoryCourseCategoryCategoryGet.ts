@@ -9,25 +9,25 @@ import type { HTTPValidationError } from './HTTPValidationError'
 
 export type GetCoursesByCategoryCourseCategoryCategoryGetPath = {
   category: CourseCategoryKey;
-};
+}
 
-export type GetCoursesByCategoryCourseCategoryCategoryGetStatus200 = CourseResponse[];
+export type GetCoursesByCategoryCourseCategoryCategoryGetStatus200 = CourseResponse[]
 
-export type GetCoursesByCategoryCourseCategoryCategoryGetStatus422 = HTTPValidationError;
+export type GetCoursesByCategoryCourseCategoryCategoryGetStatus422 = HTTPValidationError
 
 export type GetCoursesByCategoryCourseCategoryCategoryGetOptions = {
   body?: never;
   path: GetCoursesByCategoryCourseCategoryCategoryGetPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type GetCoursesByCategoryCourseCategoryCategoryGetResponses = {
   '200': GetCoursesByCategoryCourseCategoryCategoryGetStatus200;
   '422': GetCoursesByCategoryCourseCategoryCategoryGetStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type GetCoursesByCategoryCourseCategoryCategoryGetResponse = GetCoursesByCategoryCourseCategoryCategoryGetStatus200;
+export type GetCoursesByCategoryCourseCategoryCategoryGetResponse = GetCoursesByCategoryCourseCategoryCategoryGetStatus200

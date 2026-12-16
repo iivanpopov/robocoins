@@ -53,6 +53,7 @@
   flex-direction: column;
   min-height: 0;
   color: var(--foreground);
+  pointer-events: auto;
   outline: none;
   background: var(--background);
   box-shadow: var(--control-shadow);

@@ -15,4 +15,4 @@ export type BalanceResponse = {
    */
   code?: number;
   balance: number;
-};
+}

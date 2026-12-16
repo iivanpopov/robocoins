@@ -10,4 +10,4 @@ export type StudentAvatarEditRequest = {
    * @type string
    */
   new_avatar: string;
-};
+}

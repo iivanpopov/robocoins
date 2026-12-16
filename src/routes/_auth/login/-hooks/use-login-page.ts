@@ -1,62 +1,72 @@
 import { useMutation } from '@tanstack/react-query'
 import { useSearch } from '@tanstack/react-router'
-import { type SyntheticEvent, useState } from 'react'
 
 import { useLoginAuthLoginPost } from '#/api/hooks/useLoginAuthLoginPost'
-import { useField } from '#/hooks/use-field'
+import { useDisclosure } from '#/hooks/use-disclosure'
+import { useForm } from '#/hooks/use-form'
 import { useKeyboardInset } from '#/hooks/use-keyboard-inset'
-import { getHomePath } from '#/routes/-lib'
-import { startGoogleOAuth } from '#/routes/-lib/google-oauth'
+import { startGoogleOAuth } from '#/routes/-features/google-oauth'
+import { rememberLogin } from '#/routes/-lib/auth-storage'
+import { getHomePathByRole } from '#/routes/-lib/get-home-path'
+import { isSessionError } from '#/routes/-lib/request-error'
 
 import { LoginStateSchema } from '../-schemas'
 
 export const useLoginPage = () => {
   const search = useSearch({ from: '/_auth/login/' })
 
-  const [showGoogleNotice, setShowGoogleNotice] = useState(true)
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false)
+  const googleNotice = useDisclosure(true)
+  const passwordVisibility = useDisclosure()
   const keyboardInset = useKeyboardInset()
 
-  const loginMutation = useLoginAuthLoginPost({
-    mutation: {
-      onSuccess: (response) => window.location.assign(getHomePath(response.user.role)),
-    },
-  })
+  const loginMutation = useLoginAuthLoginPost()
   const googleMutation = useMutation({ mutationFn: () => startGoogleOAuth('login') })
 
-  const passwordField = useField('', {
-    schema: LoginStateSchema.entries.password,
+  const form = useForm({
+    initialValues: { password: '' },
+    schema: LoginStateSchema,
+    shouldValidateOnChange: true,
     onChange: () => loginMutation.reset(),
-    onSubmit: (value) => loginMutation.mutate({ body: { code: value } }),
   })
 
   const isSignInDisabled = loginMutation.isPending || googleMutation.isPending
-  const hasPasswordError = !!(passwordField.error || loginMutation.isError)
-  const passwordType = isPasswordVisible ? 'text' : 'password'
+  const hasPasswordError = !!(form.errors.password || loginMutation.isError)
+  const isIncorrectPassword = loginMutation.isError && isSessionError(loginMutation.error)
+  const passwordType = passwordVisibility.isOpen ? 'text' : 'password'
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit(async (values) => {
     if (isSignInDisabled) return
-    void passwordField.handleSubmit()
-  }
+    try {
+      const response = await loginMutation.mutateAsync({ body: { code: values.password } })
+      rememberLogin()
+      window.location.assign(getHomePathByRole(response.user.role))
+    } catch {
+      return
+    }
+  })
 
-  const handleGoogleLogin = () => {
+  const handleGoogleLogin = async () => {
     if (googleMutation.isPending || loginMutation.isPending) return
-    setShowGoogleNotice(false)
-    googleMutation.mutate()
+    googleNotice.close()
+    try {
+      await googleMutation.mutateAsync()
+    } catch {
+      return
+    }
   }
 
   const handleTogglePassword = () => {
-    setIsPasswordVisible((isVisible) => !isVisible)
+    passwordVisibility.toggle()
   }
 
   return {
     state: {
       isSignInDisabled,
-      googleNotice: showGoogleNotice && search.google,
-      isPasswordVisible,
+      googleNotice: googleNotice.isOpen && search.google,
+      isPasswordVisible: passwordVisibility.isOpen,
       passwordType,
       hasPasswordError,
+      isIncorrectPassword,
       keyboardInset,
     },
     mutations: {
@@ -69,7 +79,7 @@ export const useLoginPage = () => {
       handleTogglePassword,
     },
     features: {
-      passwordField,
+      form,
     },
   }
 }

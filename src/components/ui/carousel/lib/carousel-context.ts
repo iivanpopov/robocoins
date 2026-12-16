@@ -1,4 +1,5 @@
 import type { UseEmblaCarouselType } from 'embla-carousel-react'
+
 import { createContext } from 'react'
 
 export type CarouselApi = UseEmblaCarouselType[1]

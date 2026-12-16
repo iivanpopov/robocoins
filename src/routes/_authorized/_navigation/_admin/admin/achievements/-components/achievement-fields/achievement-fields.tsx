@@ -1,5 +1,6 @@
-import { useTranslate } from '@kanjou/react'
 import type { ChangeEvent } from 'react'
+
+import { useTranslate } from '@kanjou/react'
 
 import { Field, Input, InputGroup } from '#/components/ui'
 import {
@@ -7,7 +8,7 @@ import {
   getAchievementArtworkTier,
 } from '#/routes/_authorized/-components/achievements'
 
-import type { AchievementDraft, AchievementDraftErrors } from '../../-lib'
+import type { AchievementDraft, AchievementDraftErrors } from '../../-lib/achievement-draft'
 
 import styles from './achievement-fields.module.css'
 

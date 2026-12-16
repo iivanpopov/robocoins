@@ -1,13 +1,16 @@
 import { useQueries } from '@tanstack/react-query'
 import { useState } from 'react'
 
+import type { CourseCategoryKey } from '#/api/types'
+
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions } from '#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet'
 import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
-import type { CourseCategoryKey } from '#/api/types'
+import { useDisclosure } from '#/hooks/use-disclosure'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
-import type { AdminGroupRowData } from '../-components'
+import type { AdminGroupRowData } from '../-components/admin-group-row'
+
 import { GROUP_FILTER_ALL } from '../-constants'
 
 export interface AdminGroupTeacherOption {
@@ -20,7 +23,7 @@ export const useAdminGroupsPage = () => {
   const [courseFilter, setCourseFilter] = useState(GROUP_FILTER_ALL)
   const [categoryFilter, setCategoryFilter] = useState<string>(GROUP_FILTER_ALL)
   const [teacherFilter, setTeacherFilter] = useState(GROUP_FILTER_ALL)
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false)
+  const filters = useDisclosure()
 
   const coursesQuery = useGetCoursesCourseGet({
     query: { throwOnError: true },
@@ -50,7 +53,7 @@ export const useAdminGroupsPage = () => {
   }
 
   const handleFiltersToggle = () => {
-    setIsFiltersOpen((value) => !value)
+    filters.toggle()
   }
 
   const handleClearFilters = () => {
@@ -165,15 +168,24 @@ export const useAdminGroupsPage = () => {
   if (firstGroupsQuery && groupsQueries.every((query) => query.isLoadingError))
     throw firstGroupsQuery.error
 
+  const courses = coursesQuery.data ?? []
+  const selectedCourse = courses.find((course) => String(course.id) === courseFilter) ?? null
+  const selectedCategory = categoryFilter === GROUP_FILTER_ALL ? null : categoryFilter
+  const selectedTeacher =
+    teacherOptions.find((teacher) => String(teacher.userId) === teacherFilter) ?? null
+
   return {
     state: {
       query,
       courseFilter,
       categoryFilter,
       teacherFilter,
-      isFiltersOpen,
+      selectedCourse,
+      selectedCategory,
+      selectedTeacher,
+      isFiltersOpen: filters.isOpen,
       groups,
-      courses: coursesQuery.data ?? [],
+      courses,
       teacherOptions,
       totalCount: allGroups.length,
       foundCount: groups.length,

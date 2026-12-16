@@ -8,25 +8,25 @@ import type { HTTPValidationError } from './HTTPValidationError'
 
 export type AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostPath = {
   group_id: number;
-};
+}
 
-export type AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus200 = GroupPracticeAwardResponse;
+export type AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus200 = GroupPracticeAwardResponse
 
-export type AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus422 = HTTPValidationError;
+export type AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus422 = HTTPValidationError
 
 export type AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions = {
   body?: never;
   path: AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponses = {
   '200': AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus200;
   '422': AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponse = AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus200;
+export type AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponse = AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus200

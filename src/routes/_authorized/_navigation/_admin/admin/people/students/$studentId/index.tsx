@@ -2,13 +2,23 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
+import CoinBoldIcon from '~icons/ph/coin-bold'
+import FlameBoldIcon from '~icons/ph/flame-bold'
+import KeyBoldIcon from '~icons/ph/key-bold'
+import PencilSimpleBoldIcon from '~icons/ph/pencil-simple-bold'
+
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
 import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { IconButton, Loader, SectionHeader } from '#/components/ui'
-import { LearningCard, RequestError } from '#/routes/-components'
+import { LearningCard } from '#/routes/-components/learning-card'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { queryClient } from '#/routes/-lib/query'
 
-import { useStudentProfilePage } from './-hooks'
+import { useStudentProfilePage } from './-hooks/use-student-profile-page'
 
 import styles from './index.module.css'
 
@@ -31,7 +41,7 @@ const StudentProfilePage = () => {
     <Page.Root>
       <Page.Header align="end">
         <IconButton onClick={functions.handleBack} title={t('students.profile.back')}>
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title className={styles.title}>
@@ -61,13 +71,13 @@ const StudentProfilePage = () => {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles.actionIcon}>
-                  <span className="i-ph:pencil-simple-bold" />
+                  <PencilSimpleBoldIcon />
                 </span>
                 <span className={styles.actionCopy}>
                   <span className={styles.actionTitle}>{t('students.edit.title')}</span>
                   <span className={styles.actionDescription}>{t('students.edit.description')}</span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
+                <CaretRightBoldIcon />
               </Link>
 
               <Link
@@ -76,7 +86,7 @@ const StudentProfilePage = () => {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles.actionIcon}>
-                  <span className="i-ph:key-bold" />
+                  <KeyBoldIcon />
                 </span>
                 <span className={styles.actionCopy}>
                   <span className={styles.actionTitle}>{t('students.access.title')}</span>
@@ -84,7 +94,7 @@ const StudentProfilePage = () => {
                     {t('students.access.description-empty')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
+                <CaretRightBoldIcon />
               </Link>
 
               <Link
@@ -93,7 +103,7 @@ const StudentProfilePage = () => {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles.actionIcon}>
-                  <span className="i-ph:coin-bold" />
+                  <CoinBoldIcon />
                 </span>
                 <span className={styles.actionCopy}>
                   <span className={styles.actionTitle}>{t('admin.balance.profile.link')}</span>
@@ -101,7 +111,7 @@ const StudentProfilePage = () => {
                     {t('admin.balance.profile.description')}
                   </span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
+                <CaretRightBoldIcon />
               </Link>
 
               <Link
@@ -110,13 +120,13 @@ const StudentProfilePage = () => {
                 className={styles.action}
               >
                 <span aria-hidden="true" className={styles.actionIcon}>
-                  <span className="i-ph:flame-bold" />
+                  <FlameBoldIcon />
                 </span>
                 <span className={styles.actionCopy}>
                   <span className={styles.actionTitle}>{t('admin.streak.title')}</span>
                   <span className={styles.actionDescription}>{t('admin.streak.description')}</span>
                 </span>
-                <span aria-hidden="true" className="i-ph:caret-right-bold" />
+                <CaretRightBoldIcon />
               </Link>
             </div>
           </section>
@@ -131,7 +141,7 @@ const StudentProfilePage = () => {
                   className={styles.manageLink}
                 >
                   <span>{t('students.profile.memberships.manage')}</span>
-                  <span aria-hidden="true" className="i-ph:caret-right-bold" />
+                  <CaretRightBoldIcon />
                 </Link>
               </SectionHeader.Action>
             </SectionHeader.Root>
@@ -143,7 +153,9 @@ const StudentProfilePage = () => {
                       <LearningCard.Icon category={group.category} />
                       <LearningCard.Content>
                         <LearningCard.Title>{group.courseName}</LearningCard.Title>
-                        <LearningCard.Description>{group.name}</LearningCard.Description>
+                        <LearningCard.Description>
+                          {formatGroupSchedule(group.name, t)}
+                        </LearningCard.Description>
                       </LearningCard.Content>
                     </LearningCard.Row>
                   </LearningCard.Root>
@@ -172,8 +184,8 @@ export const Route = createFileRoute(
   },
   loader: async (props) => {
     await Promise.all([
-      props.context.queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
-      props.context.queryClient
+      queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+      queryClient
         .query(
           getStudentByIdStudentStudentIdGetQueryOptions({
             path: { student_id: props.params.studentId },

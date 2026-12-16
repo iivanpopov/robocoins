@@ -1,14 +1,20 @@
 import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
-import { Button, ChipGroup, Field, InputGroup, Loader } from '#/components/ui'
-import { RequestError, ThemedChip } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
+import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+import PlusBoldIcon from '~icons/ph/plus-bold'
+import StorefrontBoldIcon from '~icons/ph/storefront-bold'
+import XBoldIcon from '~icons/ph/x-bold'
 
-import { RewardRow } from './-components'
+import { Button, ChipGroup, InputGroup, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { ThemedChip } from '#/routes/-components/themed-chip'
+
+import { RewardRow } from './-components/reward-row'
 import { ALL_FILTER, REWARD_FILTER_CATEGORY_OPTIONS, REWARD_TYPE_OPTIONS } from './-constants'
-import { useCatalogPage } from './-hooks'
-import { getRewardError } from './-lib'
+import { useCatalogPage } from './-hooks/use-catalog-page'
+import { getRewardError } from './-lib/get-reward-request-error'
 
 import styles from './index.module.css'
 
@@ -28,39 +34,37 @@ const CatalogPage = () => {
         </Page.Heading>
         <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/catalog/create" />}>
-            <span className="i-ph:plus-bold" aria-hidden="true" />
+            <PlusBoldIcon />
             {t('admin.catalog.add')}
           </Button>
         </Page.Actions>
       </Page.Header>
 
       <div className={styles.filters}>
-        <Field>
-          <Field.Label htmlFor="catalog-search">{t('admin.catalog.search.label')}</Field.Label>
-          <InputGroup.Root>
-            <InputGroup.Addon align="inline-start">
-              <span className="i-ph:magnifying-glass-bold" aria-hidden="true" />
+        <InputGroup.Root>
+          <InputGroup.Addon align="inline-start">
+            <MagnifyingGlassBoldIcon />
+          </InputGroup.Addon>
+          <InputGroup.Input
+            id="catalog-search"
+            type="search"
+            autoComplete="off"
+            value={state.searchQuery}
+            placeholder={t('admin.catalog.search.placeholder')}
+            aria-label={t('admin.catalog.search.placeholder')}
+            onChange={(event) => functions.handleSearchChange(event.target.value)}
+          />
+          {!!state.searchQuery && (
+            <InputGroup.Addon align="inline-end">
+              <InputGroup.Button
+                onClick={functions.handleClearSearch}
+                title={t('action.clear-search.title')}
+              >
+                <XBoldIcon />
+              </InputGroup.Button>
             </InputGroup.Addon>
-            <InputGroup.Input
-              id="catalog-search"
-              type="search"
-              autoComplete="off"
-              value={state.searchQuery}
-              placeholder={t('admin.catalog.search.placeholder')}
-              onChange={(event) => functions.handleSearchChange(event.target.value)}
-            />
-            {!!state.searchQuery && (
-              <InputGroup.Addon align="inline-end">
-                <InputGroup.Button
-                  onClick={functions.handleClearSearch}
-                  title={t('action.clear-search.title')}
-                >
-                  <span className="i-ph:x-bold" aria-hidden="true" />
-                </InputGroup.Button>
-              </InputGroup.Addon>
-            )}
-          </InputGroup.Root>
-        </Field>
+          )}
+        </InputGroup.Root>
 
         <div className={styles.filterGroup}>
           <span className={styles.filterLabel}>{t('admin.catalog.type.label')}</span>
@@ -125,7 +129,7 @@ const CatalogPage = () => {
 
       {!state.isPending && !state.isError && !state.rewards.length && (
         <div className={styles.empty}>
-          <span className="i-ph:storefront-bold" aria-hidden="true" />
+          <StorefrontBoldIcon />
           {!state.hasFilters && <p>{t('admin.catalog.empty')}</p>}
           {state.hasFilters && <p>{t('admin.catalog.empty.filtered')}</p>}
           {state.hasFilters && (

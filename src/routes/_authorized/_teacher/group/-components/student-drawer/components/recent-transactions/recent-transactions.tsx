@@ -1,10 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 
-import { Loader, SectionHeader } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
 
-import { TransactionItem } from './components'
-import { useRecentTransactions } from './hooks'
+import { Loader, SectionHeader } from '#/components/ui'
+import { InlineError } from '#/routes/-components/inline-error'
+
+import { TransactionItem } from './components/transaction-item'
+import { useRecentTransactions } from './hooks/use-recent-transactions'
 
 import styles from './recent-transactions.module.css'
 
@@ -34,7 +36,7 @@ export const RecentTransactions = (props: RecentTransactionsProps) => {
             aria-label={t('history.title')}
           >
             {t('award.history.all')}
-            <span aria-hidden="true" className="i-ph:caret-right-bold" />
+            <CaretRightBoldIcon />
           </button>
         </SectionHeader.Action>
       </SectionHeader.Root>

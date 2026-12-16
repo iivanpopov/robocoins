@@ -26,4 +26,4 @@ export type TeacherProfileResponse = {
    */
   role?: UserRoleKey;
   groups?: TeacherGroupProfile[];
-};
+}

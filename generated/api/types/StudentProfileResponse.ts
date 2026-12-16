@@ -26,8 +26,8 @@ export type StudentProfileResponse = {
   name: string;
   course_names: string[];
   group_ids: number[];
-  avatar?: string | null;
-  avatar_ring?: string | null;
+  avatar?: string | (null | null);
+  avatar_ring?: string | (null | null);
   balance: number;
-  current_goal?: string | null;
-};
+  current_goal?: string | (null | null);
+}

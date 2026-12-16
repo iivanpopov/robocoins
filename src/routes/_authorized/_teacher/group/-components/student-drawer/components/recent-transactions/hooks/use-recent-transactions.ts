@@ -2,15 +2,19 @@ import { useTranslate } from '@kanjou/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useRef, useState } from 'react'
 
+import type { BalanceHistoryResponse, GroupResponse } from '#/api/types'
+
 import { useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost } from '#/api/hooks/useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost'
 import { getGroupByIdGroupIdGroupIdGetQueryKey } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
 import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
+import { getStudentByIdStudentStudentIdGetQueryKey } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import { useGetStudentTransactionHistoryStudentStudentIdTransactionsGet } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import type { BalanceHistoryResponse, GroupResponse } from '#/api/types'
 import { toast } from '#/components/ui'
-import { compareTransactionsByNewest } from '#/routes/-lib'
-import { isTransactionCancellable } from '#/routes/_authorized/-lib'
+import {
+  compareTransactionsByNewest,
+  isTransactionCancellable,
+} from '#/routes/-features/transactions'
 
 interface UseRecentTransactionsProps {
   studentId: number
@@ -22,7 +26,7 @@ export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
   const t = useTranslate()
   const queryClient = useQueryClient()
 
-  const cancellingReference = useRef(false)
+  const cancellingRef = useRef(false)
   const [exitingTransactionId, setExitingTransactionId] = useState<number | null>(null)
 
   const transactionsQuery = useGetStudentTransactionHistoryStudentStudentIdTransactionsGet(
@@ -126,8 +130,11 @@ export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
           )
           await Promise.all([
             queryClient.invalidateQueries({
-              queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({
-                path: { group_id: props.groupId },
+              queryKey: [{ url: '/group/id/:group_id' }],
+            }),
+            queryClient.invalidateQueries({
+              queryKey: getStudentByIdStudentStudentIdGetQueryKey({
+                path: { student_id: props.studentId },
               }),
             }),
             queryClient.invalidateQueries({
@@ -143,15 +150,15 @@ export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
           ])
         },
         onSettled: () => {
-          cancellingReference.current = false
+          cancellingRef.current = false
         },
       },
     })
 
-  const handleCancel = (transactionId: number) => {
+  const handleCancel = async (transactionId: number) => {
     if (
       !props.isEnabled ||
-      cancellingReference.current ||
+      cancellingRef.current ||
       cancelTransactionMutation.isPending ||
       exitingTransactionId !== null
     )
@@ -167,8 +174,12 @@ export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
     )
       return
 
-    cancellingReference.current = true
-    cancelTransactionMutation.mutate({ path: { transaction_id: transactionId } })
+    cancellingRef.current = true
+    try {
+      await cancelTransactionMutation.mutateAsync({ path: { transaction_id: transactionId } })
+    } catch {
+      return
+    }
   }
 
   const handleExitComplete = (transactionId: number) => {

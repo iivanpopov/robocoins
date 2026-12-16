@@ -590,6 +590,199 @@ const CONSTELLATIONS = [
   },
 ] as const satisfies readonly Constellation[]
 
+export type TodayLabelPlacement =
+  | 'bottom'
+  | 'top'
+  | 'right'
+  | 'left'
+  | 'bottom-right'
+  | 'bottom-left'
+  | 'top-right'
+  | 'top-left'
+
+type LabelBox = {
+  x1: number
+  y1: number
+  x2: number
+  y2: number
+}
+
+const STAR_BASE_RADIUS = 31
+const LABEL_GAP = 10
+const DIAGONAL_Y_FACTOR = 0.45
+const SATELLITE_RADIUS = 5
+const CLEAR_STAR_MARGIN = 14
+const CLEAR_SATELLITE_MARGIN = 2
+
+const LABEL_BOUNDS = {
+  minX: 14,
+  maxX: 586,
+  minY: 48,
+  maxY: 432,
+} as const
+
+const LABEL_SIZES = [
+  { width: 126, height: 36 },
+  { width: 80, height: 22 },
+] as const
+
+const LABEL_PLACEMENTS: readonly TodayLabelPlacement[] = [
+  'bottom',
+  'top',
+  'right',
+  'left',
+  'bottom-right',
+  'bottom-left',
+  'top-right',
+  'top-left',
+]
+
+const getPlacementAnchor = (star: ConstellationStar, placement: TodayLabelPlacement) => {
+  const radius = STAR_BASE_RADIUS * star.scale
+
+  if (placement === 'bottom') {
+    return { x: star.x, y: star.y + radius + LABEL_GAP, tx: -0.5, ty: 0 }
+  }
+  if (placement === 'top') {
+    return { x: star.x, y: star.y - radius - LABEL_GAP, tx: -0.5, ty: -1 }
+  }
+  if (placement === 'right') {
+    return { x: star.x + radius + LABEL_GAP, y: star.y, tx: 0, ty: -0.5 }
+  }
+  if (placement === 'left') {
+    return { x: star.x - radius - LABEL_GAP, y: star.y, tx: -1, ty: -0.5 }
+  }
+  if (placement === 'bottom-right') {
+    return { x: star.x + radius + LABEL_GAP, y: star.y + radius * DIAGONAL_Y_FACTOR, tx: 0, ty: 0 }
+  }
+  if (placement === 'bottom-left') {
+    return {
+      x: star.x - radius - LABEL_GAP,
+      y: star.y + radius * DIAGONAL_Y_FACTOR,
+      tx: -1,
+      ty: 0,
+    }
+  }
+  if (placement === 'top-right') {
+    return {
+      x: star.x + radius + LABEL_GAP,
+      y: star.y - radius * DIAGONAL_Y_FACTOR,
+      tx: 0,
+      ty: -1,
+    }
+  }
+  return {
+    x: star.x - radius - LABEL_GAP,
+    y: star.y - radius * DIAGONAL_Y_FACTOR,
+    tx: -1,
+    ty: -1,
+  }
+}
+
+const getLabelBox = (
+  anchor: { x: number; y: number; tx: number; ty: number },
+  size: { width: number; height: number },
+): LabelBox => {
+  const x1 = anchor.x + anchor.tx * size.width
+  const y1 = anchor.y + anchor.ty * size.height
+  return {
+    x1,
+    y1,
+    x2: x1 + size.width,
+    y2: y1 + size.height,
+  }
+}
+
+const isBoxInBounds = (box: LabelBox) => {
+  return (
+    box.x1 >= LABEL_BOUNDS.minX &&
+    box.x2 <= LABEL_BOUNDS.maxX &&
+    box.y1 >= LABEL_BOUNDS.minY &&
+    box.y2 <= LABEL_BOUNDS.maxY
+  )
+}
+
+const getBoxDistanceToPoint = (box: LabelBox, x: number, y: number, radius: number) => {
+  const clampedX = Math.max(box.x1, Math.min(x, box.x2))
+  const clampedY = Math.max(box.y1, Math.min(y, box.y2))
+  return Math.hypot(x - clampedX, y - clampedY) - radius
+}
+
+export const getTodayLabelPosition = (constellation: Constellation, weekday: number) => {
+  const todayStar = constellation.stars[weekday]
+  if (!todayStar) return undefined
+
+  const otherStars = constellation.stars.filter((_, i) => i !== weekday)
+  const allSatellites = constellation.stars.flatMap((star) => star.satellites)
+
+  const candidates = LABEL_PLACEMENTS.map((placement, index) => {
+    const anchor = getPlacementAnchor(todayStar, placement)
+    const boxes = LABEL_SIZES.map((size) => getLabelBox(anchor, size))
+    const isInBounds = boxes.every((box) => isBoxInBounds(box))
+    const minStarDistance = Math.min(
+      ...otherStars.map((star) =>
+        Math.min(
+          ...boxes.map((box) =>
+            getBoxDistanceToPoint(box, star.x, star.y, STAR_BASE_RADIUS * star.scale),
+          ),
+        ),
+      ),
+    )
+    const minSatelliteDistance = allSatellites.length
+      ? Math.min(
+          ...allSatellites.map((satellite) =>
+            Math.min(
+              ...boxes.map((box) =>
+                getBoxDistanceToPoint(box, satellite[0], satellite[1], SATELLITE_RADIUS),
+              ),
+            ),
+          ),
+        )
+      : Number.POSITIVE_INFINITY
+
+    return {
+      placement,
+      index,
+      x: anchor.x,
+      y: anchor.y,
+      isInBounds,
+      minStarDistance,
+      minSatelliteDistance,
+    }
+  })
+
+  const bounded = candidates.filter((candidate) => candidate.isInBounds)
+  const pool = bounded.length ? bounded : candidates
+
+  pool.sort((first, second) => {
+    const isFirstClear = first.minStarDistance >= CLEAR_STAR_MARGIN ? 1 : 0
+    const isSecondClear = second.minStarDistance >= CLEAR_STAR_MARGIN ? 1 : 0
+    if (isFirstClear !== isSecondClear) return isSecondClear - isFirstClear
+    if (!isFirstClear) return second.minStarDistance - first.minStarDistance
+
+    const isFirstCardinal = first.index < 4 ? 1 : 0
+    const isSecondCardinal = second.index < 4 ? 1 : 0
+    if (isFirstCardinal !== isSecondCardinal) return isSecondCardinal - isFirstCardinal
+
+    const isFirstSatelliteClear = first.minSatelliteDistance >= CLEAR_SATELLITE_MARGIN ? 1 : 0
+    const isSecondSatelliteClear = second.minSatelliteDistance >= CLEAR_SATELLITE_MARGIN ? 1 : 0
+    if (isFirstSatelliteClear !== isSecondSatelliteClear) {
+      return isSecondSatelliteClear - isFirstSatelliteClear
+    }
+
+    return second.minStarDistance - first.minStarDistance
+  })
+
+  const best = pool[0]
+  if (!best) return undefined
+
+  return {
+    x: best.x,
+    y: best.y,
+    placement: best.placement,
+  }
+}
+
 export const getWeeklyConstellation = (date?: string): Constellation => {
   const weekOfYear = date ? getISOWeek(date) : 1
   return CONSTELLATIONS[(weekOfYear - 1) % CONSTELLATIONS.length] ?? CONSTELLATIONS[0]

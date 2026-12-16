@@ -1,8 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 
 import type { BalanceTransactionResponse } from '#/api/types'
+
 import { AlertDialog, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
+import { RequestError } from '#/routes/-components/request-error'
 
 export interface CancelTransactionDialogProps {
   isOpen: boolean

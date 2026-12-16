@@ -13,7 +13,7 @@ export const getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryKey = 
 
 type GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryKey = ReturnType<typeof getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryKey>
 
-export function getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryKey()
   return queryOptions<GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetStatus200, ResponseErrorConfig<Error>, GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOpt
 }
 
 /**
+ * `GET /ext/balance/balanceChangeReasons`
  * @summary Get Balance Change Reasons
- * {@link /ext/balance/balanceChangeReasons}
  */
 export function useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet<TData = GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetStatus200, TQueryData = GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetStatus200, TQueryKey extends QueryKey = GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryKey>(options: {
   query?: Partial<QueryObserverOptions<GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetStatus200, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

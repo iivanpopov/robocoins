@@ -30,4 +30,4 @@ export type AchievementCreateRequest = {
    */
   type?: AchievementTypeKey;
   required_coins: number;
-};
+}

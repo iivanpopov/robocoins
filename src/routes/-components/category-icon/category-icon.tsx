@@ -1,13 +1,20 @@
-import type { CourseCategoryKey } from '#/api/types'
-import { cn } from '#/lib/cn'
+import CpuBoldIcon from '~icons/ph/cpu-bold'
+import FilePyBoldIcon from '~icons/ph/file-py-bold'
+import GameControllerBoldIcon from '~icons/ph/game-controller-bold'
+import GlobeBoldIcon from '~icons/ph/globe-bold'
+import RocketLaunchBoldIcon from '~icons/ph/rocket-launch-bold'
+import ShapesBoldIcon from '~icons/ph/shapes-bold'
 
-const CATEGORY_ICON: Record<CourseCategoryKey, string> = {
-  'game dev': 'i-ph:game-controller-bold',
-  embedded: 'i-ph:cpu-bold',
-  'no category': 'i-ph:shapes-bold',
-  primary: 'i-ph:rocket-launch-bold',
-  python: 'i-ph:file-py-bold',
-  web: 'i-ph:globe-bold',
+import type { CourseCategoryKey } from '#/api/types'
+import type { IconComponent } from '#/types/icon-component'
+
+const CATEGORY_ICON: Record<CourseCategoryKey, IconComponent> = {
+  'game dev': GameControllerBoldIcon,
+  embedded: CpuBoldIcon,
+  'no category': ShapesBoldIcon,
+  primary: RocketLaunchBoldIcon,
+  python: FilePyBoldIcon,
+  web: GlobeBoldIcon,
 }
 
 export interface CategoryIconProps {
@@ -16,5 +23,7 @@ export interface CategoryIconProps {
 }
 
 export const CategoryIcon = ({ category, className }: CategoryIconProps) => {
-  return <span className={cn(CATEGORY_ICON[category], className)} />
+  const Icon = CATEGORY_ICON[category]
+
+  return <Icon className={className} />
 }

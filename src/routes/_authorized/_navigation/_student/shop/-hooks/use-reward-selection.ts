@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type AnimationEvent } from 'react'
 
 import type { RewardResponse } from '#/api/types/RewardResponse'
+
 import { prefersReducedMotion } from '#/lib/motion'
 
 type RewardState =
@@ -73,7 +74,7 @@ export const useRewardSelection = (onAnimate: AnimateCamera) => {
     })
   }
 
-  const handleRewardAnimationEnd = (event: React.AnimationEvent<HTMLElement>) => {
+  const handleRewardAnimationEnd = (event: AnimationEvent<HTMLElement>) => {
     if (event.target !== event.currentTarget) return
     if (isDirectRef.current) return
     if (phaseRef.current === 'open') {

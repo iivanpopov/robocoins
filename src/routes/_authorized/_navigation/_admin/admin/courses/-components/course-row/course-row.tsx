@@ -2,7 +2,9 @@ import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
 import type { CourseResponse } from '#/api/types'
-import { LearningCard } from '#/routes/-components'
+
+import { LearningCard } from '#/routes/-components/learning-card'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 
 export interface CourseRowProps {
   course: CourseResponse
@@ -13,7 +15,9 @@ export const CourseRow = ({ course, className }: CourseRowProps) => {
   const t = useTranslate()
 
   const groupsCount = course.groups_count ?? course.groups?.length ?? 0
-  const groupNames = (course.groups ?? []).map((group) => group.name).join(', ')
+  const groupNames = (course.groups ?? [])
+    .map((group) => formatGroupSchedule(group.name, t))
+    .join(' · ')
 
   return (
     <LearningCard.Root className={className}>

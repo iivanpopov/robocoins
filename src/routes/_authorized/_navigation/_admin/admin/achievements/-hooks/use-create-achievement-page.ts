@@ -4,37 +4,25 @@ import { useRef, useState, type SyntheticEvent } from 'react'
 import { useCreateCoinEarningAchievementAchievementsPost } from '#/api/hooks/useCreateCoinEarningAchievementAchievementsPost'
 import { getAchievementsAchievementsGetQueryKey } from '#/api/hooks/useGetAchievementsAchievementsGet'
 
-import type { AchievementDraft } from '../-lib'
+import type { AchievementDraft } from '../-lib/achievement-draft'
+
 import {
   createEmptyAchievementDraft,
   getAchievementDraftCoins,
   getAchievementDraftErrors,
   toCreateAchievementRequest,
-} from '../-lib'
+} from '../-lib/achievement-draft'
 
 export const useCreateAchievementPage = () => {
   const [draft, setDraft] = useState(createEmptyAchievementDraft)
   const [isSubmitted, setIsSubmitted] = useState(false)
-  const submissionLock = useRef(false)
+  const submissionLockRef = useRef(false)
 
   const queryClient = useQueryClient()
 
   const createMutation = useCreateCoinEarningAchievementAchievementsPost({
     mutation: {
       retry: false,
-      onSuccess: async () => {
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: getAchievementsAchievementsGetQueryKey(),
-          }),
-          queryClient.invalidateQueries({
-            queryKey: [{ url: '/student/:student_id/achievements' }],
-          }),
-        ])
-      },
-      onSettled: () => {
-        submissionLock.current = false
-      },
     },
   })
 
@@ -43,26 +31,40 @@ export const useCreateAchievementPage = () => {
     if (createMutation.isError) createMutation.reset()
   }
 
-  const submitDraft = () => {
-    if (submissionLock.current || createMutation.isPending) return
+  const submitDraft = async () => {
+    if (submissionLockRef.current || createMutation.isPending) return
 
     const errors = getAchievementDraftErrors(draft)
     if (Object.keys(errors).length) return
 
-    submissionLock.current = true
-    createMutation.mutate({ body: toCreateAchievementRequest(draft) })
+    submissionLockRef.current = true
+    try {
+      await createMutation.mutateAsync({ body: toCreateAchievementRequest(draft) })
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getAchievementsAchievementsGetQueryKey(),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: [{ url: '/student/:student_id/achievements' }],
+        }),
+      ])
+    } catch {
+      return
+    } finally {
+      submissionLockRef.current = false
+    }
   }
 
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault()
     setIsSubmitted(true)
-    submitDraft()
+    void submitDraft()
   }
 
   const handleRetry = () => {
     if (createMutation.isPending) return
     createMutation.reset()
-    submitDraft()
+    void submitDraft()
   }
 
   const handleCreateAnother = () => {

@@ -1,9 +1,10 @@
 import { useTranslate } from '@kanjou/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useEffectEvent } from 'react'
 
 import { Loader } from '#/components/ui/loader'
+import { useDisclosure } from '#/hooks/use-disclosure'
 
-import { BlockGame } from '../block-game'
+import { BlockGame } from './components/block-game'
 import { PENDING_GAME_DELAY_MS } from './constants'
 
 import styles from './pending-component.module.css'
@@ -11,17 +12,17 @@ import styles from './pending-component.module.css'
 export const PendingComponent = () => {
   const t = useTranslate()
 
-  const [isGameVisible, setIsGameVisible] = useState(false)
+  const game = useDisclosure()
+
+  const handleOpenGame = useEffectEvent(game.open)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setIsGameVisible(true)
-    }, PENDING_GAME_DELAY_MS)
+    const timer = window.setTimeout(handleOpenGame, PENDING_GAME_DELAY_MS)
 
     return () => window.clearTimeout(timer)
   }, [])
 
-  if (isGameVisible) {
+  if (game.isOpen) {
     return (
       <div className={styles.overlay}>
         <div className={styles.content}>

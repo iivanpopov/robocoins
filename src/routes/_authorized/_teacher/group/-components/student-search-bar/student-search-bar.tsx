@@ -1,8 +1,13 @@
-import { useTranslate } from '@kanjou/react'
 import type { ChangeEvent } from 'react'
 
+import { useTranslate } from '@kanjou/react'
+
+import ArrowsDownUpBoldIcon from '~icons/ph/arrows-down-up-bold'
+import CheckBoldIcon from '~icons/ph/check-bold'
+import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+import XBoldIcon from '~icons/ph/x-bold'
+
 import { IconButton, InputGroup, Popover } from '#/components/ui'
-import { cn } from '#/lib/cn'
 
 import { StudentSortOrder } from '../../-constants'
 
@@ -45,7 +50,7 @@ export const StudentSearchBar = ({
     <div className={styles.row}>
       <InputGroup.Root className={styles.searchWrapper}>
         <InputGroup.Addon align="inline-start">
-          <span className="i-ph:magnifying-glass-bold" />
+          <MagnifyingGlassBoldIcon />
         </InputGroup.Addon>
         <InputGroup.Input
           type="text"
@@ -56,7 +61,7 @@ export const StudentSearchBar = ({
         {hasSearchValue && (
           <InputGroup.Addon align="inline-end">
             <InputGroup.Button onClick={handleClearSearch} title={t('action.clear-search.title')}>
-              <span className="i-ph:x-bold" />
+              <XBoldIcon />
             </InputGroup.Button>
           </InputGroup.Addon>
         )}
@@ -64,7 +69,7 @@ export const StudentSearchBar = ({
 
       <Popover.Root>
         <Popover.Trigger render={<IconButton title={t('sort.students')} />}>
-          <span className="i-ph:arrows-down-up-bold" />
+          <ArrowsDownUpBoldIcon />
         </Popover.Trigger>
 
         <Popover.Content align="end">
@@ -80,7 +85,7 @@ export const StudentSearchBar = ({
                 onClick={() => onSortChange(order)}
               >
                 <span>{t(SORT_TRANSLATION_KEYS[order])}</span>
-                {isActive && <span className={cn('i-ph:check-bold', styles.checkIcon)} />}
+                {isActive && <CheckBoldIcon className={styles.checkIcon} />}
               </Popover.Close>
             )
           })}

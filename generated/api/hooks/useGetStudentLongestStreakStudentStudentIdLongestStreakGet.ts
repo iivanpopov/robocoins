@@ -13,7 +13,7 @@ export const getStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey = (
 
 type GetStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey = ReturnType<typeof getStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey>
 
-export function getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions({ path }: GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions({ path }: GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey({ path })
   return queryOptions<GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus200, ResponseErrorConfig<GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus422>, GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOpti
 }
 
 /**
+ * `GET /student/{student_id}/longest-streak`
  * @summary Get Student Longest Streak
- * {@link /student/:student_id/longest-streak}
  */
 export function useGetStudentLongestStreakStudentStudentIdLongestStreakGet<TData = GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus200, TQueryData = GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus200, TQueryKey extends QueryKey = GetStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey>({ path }: { path: GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions['path'] | (() => GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus200, ResponseErrorConfig<GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

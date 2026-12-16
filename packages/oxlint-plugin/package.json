@@ -13,6 +13,9 @@
     "build": "vp pack",
     "dev": "vp pack --watch"
   },
+  "dependencies": {
+    "oxc-parser": "0.153.0"
+  },
   "devDependencies": {
     "vite-plus": "1.8.0"
   },

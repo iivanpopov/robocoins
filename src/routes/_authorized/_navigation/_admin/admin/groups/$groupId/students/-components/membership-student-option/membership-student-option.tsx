@@ -1,7 +1,7 @@
 import { Checkbox } from '#/components/ui'
-import { UserCard } from '#/routes/-components'
+import { UserCard } from '#/routes/-components/user-card'
 
-import type { MembershipStudentCandidate } from '../../../../../-lib'
+import type { MembershipStudentCandidate } from '../../../../../-lib/membership'
 
 export interface MembershipStudentOptionProps {
   id: string

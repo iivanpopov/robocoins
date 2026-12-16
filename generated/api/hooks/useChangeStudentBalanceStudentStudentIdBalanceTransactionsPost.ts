@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const changeStudentBalanceStudentStudentIdBalanceTransactionsPostMutationKey = () => [{ url: '/student/:student_id/balance/transactions' }] as const
 
-export function changeStudentBalanceStudentStudentIdBalanceTransactionsPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function changeStudentBalanceStudentStudentIdBalanceTransactionsPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = changeStudentBalanceStudentStudentIdBalanceTransactionsPostMutationKey()
   return mutationOptions<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus200, ResponseErrorConfig<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus422>, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function changeStudentBalanceStudentStudentIdBalanceTransactionsPostMutat
 }
 
 /**
+ * `POST /student/{student_id}/balance/transactions`
  * @summary Change Student Balance
- * {@link /student/:student_id/balance/transactions}
  */
 export function useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost<TContext>(options: {
   mutation?: UseMutationOptions<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus200, ResponseErrorConfig<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus422>, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

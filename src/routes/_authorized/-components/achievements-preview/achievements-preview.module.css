@@ -2,6 +2,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+
+  &[data-variant='profile'] {
+    margin: 0;
+  }
 }
 
 .heading {
@@ -85,10 +89,6 @@
   font-size: 0.875rem;
   line-height: 1.45;
   color: var(--muted-foreground);
-}
-
-.profile {
-  margin: 0;
 }
 
 .badge[data-earned='false'] .badgeName {

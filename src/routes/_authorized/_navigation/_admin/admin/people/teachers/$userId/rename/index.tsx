@@ -1,14 +1,18 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
 
-import { TeacherForm, TeacherResultPanel, TeacherUnavailable } from '../../-components'
-import { useTeacherRenamePage } from '../../-hooks'
-import { parseTeacherIdParams } from '../../-lib'
+import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { isForbiddenError } from '#/routes/-lib/request-error'
+
+import { TeacherForm } from '../../-components/teacher-form'
+import { TeacherResultPanel } from '../../-components/teacher-result-panel'
+import { TeacherUnavailable } from '../../-components/teacher-unavailable'
+import { useTeacherRenamePage } from '../../-hooks/use-teacher-rename-page'
+import { parseTeacherIdParams } from '../../-lib/parse-teacher-params'
 
 import styles from './index.module.css'
 
@@ -44,7 +48,7 @@ const TeacherRenamePage = () => {
           render={<Link to="/admin/people/teachers/$userId" params={{ userId: state.teacherId }} />}
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.teachers.rename.title')}</Page.Title>
@@ -82,15 +86,15 @@ const TeacherRenamePage = () => {
             <Input
               id="teacher-rename-name"
               name="name"
-              value={features.nameField.value}
+              value={features.form.values.name}
               maxLength={200}
               autoComplete="off"
               placeholder={t('field.full-name.placeholder')}
-              aria-invalid={!!features.nameField.error}
-              onChange={(event) => features.nameField.handleChange(event.target.value)}
-              onBlur={features.nameField.handleBlur}
+              aria-invalid={!!features.form.errors.name}
+              onChange={(event) => features.form.handleChange('name', event.target.value)}
+              onBlur={() => features.form.handleBlur('name')}
             />
-            {!!features.nameField.error && (
+            {!!features.form.errors.name && (
               <Field.Error>{t('admin.teachers.rename.name-error')}</Field.Error>
             )}
             {state.isUnchanged && (

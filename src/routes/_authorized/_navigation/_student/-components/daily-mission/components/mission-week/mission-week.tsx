@@ -1,13 +1,15 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
+import StarFourBoldIcon from '~icons/ph/star-four-bold'
+
 import type { DailyTaskResponse, StreakResponse } from '#/api/types'
-import { cn } from '#/lib/cn'
+
 import { WEEKDAYS } from '#/routes/-constants'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
-import { getMissionWeek } from '#/routes/_authorized/-lib'
+import { getMissionWeek } from '#/routes/_authorized/-lib/get-mission-week'
 
-import { getWeeklyConstellation } from '../../lib'
+import { getTodayLabelPosition, getWeeklyConstellation } from '../../lib/weekly-constellation'
 
 import styles from '../../daily-mission.module.css'
 
@@ -23,8 +25,8 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
   const weekday = week.weekday
   const isCompleted = !!task?.completed_at
   const constellation = getWeeklyConstellation(task?.date)
-  const todayStar = weekday === undefined ? undefined : constellation.stars[weekday]
-  const todayLabelOffset = todayStar && todayStar.y > 340 ? -55 : 34
+  const todayLabel =
+    weekday === undefined ? undefined : getTodayLabelPosition(constellation, weekday)
 
   return (
     <div className={styles.week}>
@@ -36,12 +38,13 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
         }}
       >
         <SpaceBackground className={styles.portalSpace} variant="home" />
-        {!!todayStar && (
+        {!!todayLabel && (
           <span
             className={styles.todayLabel}
+            data-placement={todayLabel.placement}
             style={{
-              left: `${(todayStar.x / 600) * 100}%`,
-              top: `${((todayStar.y + todayLabelOffset * todayStar.scale) / 480) * 100}%`,
+              left: `${(todayLabel.x / 600) * 100}%`,
+              top: `${(todayLabel.y / 480) * 100}%`,
             }}
           >
             {t('daily-mission.today')}
@@ -61,18 +64,15 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
               <li
                 key={day}
                 aria-current={i === weekday && 'date'}
-                className={cn(
-                  styles.constellationNode,
-                  weekday !== undefined && i < weekday && styles.pastUnknown,
-                  i === weekday && styles.today,
-                  week.completedDays[i] && styles.starCompleted,
-                )}
+                className={styles.constellationNode}
+                data-past-unknown={(weekday !== undefined && i < weekday) || undefined}
+                data-today={i === weekday || undefined}
+                data-completed={week.completedDays[i] || undefined}
               >
                 {star.satellites.map((satellite, j) => (
-                  <span
+                  <StarFourBoldIcon
                     key={j}
-                    aria-hidden="true"
-                    className={cn(styles.subStar, 'i-ph:star-four-bold')}
+                    className={styles.subStar}
                     style={{
                       left: `${(satellite[0] / 600) * 100}%`,
                       top: `${(satellite[1] / 480) * 100}%`,
@@ -87,18 +87,9 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
                     width: `${((62 * star.scale) / 600) * 100}%`,
                   }}
                 >
-                  <span
-                    className={cn(styles.starDepth, 'i-ph:star-four-bold')}
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={cn(styles.starBevel, 'i-ph:star-four-bold')}
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={cn(styles.starSymbol, 'i-ph:star-four-bold')}
-                    aria-hidden="true"
-                  />
+                  <StarFourBoldIcon className={styles.starDepth} />
+                  <StarFourBoldIcon className={styles.starBevel} />
+                  <StarFourBoldIcon className={styles.starSymbol} />
                 </span>
                 <span className={styles.dayLabel}>
                   {t(day)}

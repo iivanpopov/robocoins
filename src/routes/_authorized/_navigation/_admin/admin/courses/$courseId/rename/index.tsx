@@ -1,13 +1,19 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import BooksBoldIcon from '~icons/ph/books-bold'
 
-import { CourseEmptyState, CourseForm, ResultPanel } from '../../-components'
-import { parseCourseIdParams } from '../../-lib'
-import { useCourseRenamePage } from './-hooks'
+import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+
+import { CourseEmptyState } from '../../-components/course-empty-state'
+import { CourseForm } from '../../-components/course-form'
+import { ResultPanel } from '../../-components/result-panel'
+import { parseCourseIdParams } from '../../-lib/parse-course-params'
+
+import { useCourseRenamePage } from './-hooks/use-course-rename-page'
 
 import styles from './index.module.css'
 
@@ -39,7 +45,7 @@ const CourseRenamePage = () => {
           render={<Link to="/admin/courses/$courseId" params={{ courseId: state.courseId }} />}
           title={t('admin.courses.back-to-course')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.courses.rename.title')}</Page.Title>
@@ -60,7 +66,7 @@ const CourseRenamePage = () => {
       )}
       {state.isNotFound && (
         <CourseEmptyState
-          icon="i-ph:books-bold"
+          icon={BooksBoldIcon}
           title={t('admin.courses.not-found.title')}
           description={t('admin.courses.not-found.description')}
         >
@@ -81,14 +87,14 @@ const CourseRenamePage = () => {
             <Input
               id="course-rename-name"
               name="name"
-              value={features.nameField.value}
+              value={features.form.values.name}
               placeholder={t('admin.courses.form.name-placeholder')}
               autoComplete="off"
-              aria-invalid={!!features.nameField.error}
-              onChange={(event) => features.nameField.handleChange(event.target.value)}
-              onBlur={features.nameField.handleBlur}
+              aria-invalid={!!features.form.errors.name}
+              onChange={(event) => features.form.handleChange('name', event.target.value)}
+              onBlur={() => features.form.handleBlur('name')}
             />
-            {!!features.nameField.error && (
+            {!!features.form.errors.name && (
               <Field.Error>{t('admin.courses.form.name-error')}</Field.Error>
             )}
             {state.isUnchanged && (

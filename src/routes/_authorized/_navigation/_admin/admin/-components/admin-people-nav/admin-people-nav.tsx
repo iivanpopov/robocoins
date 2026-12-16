@@ -1,8 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
-import { useResolvedPathname } from '#/routes/-hooks'
-import { getTabViewTransition } from '#/routes/-lib'
+import { useResolvedPathname } from '#/routes/-hooks/use-resolved-pathname'
+import { getTabViewTransition } from '#/routes/-lib/get-tab-view-transition'
 
 import styles from '../admin-learning-nav/admin-learning-nav.module.css'
 
@@ -20,16 +20,18 @@ export const AdminPeopleNav = () => {
   if (isTeachers) currentIndex = 1
 
   return (
-    <nav className={styles.nav} aria-label={t('people.title')}>
+    <nav className={styles.nav} data-section="people" aria-label={t('people.title')}>
+      <span className={styles.backdrop} aria-hidden="true" />
       {PEOPLE_TABS.map((tab, index) => (
         <Link
           key={tab.to}
           to={tab.to}
           className={styles.tab}
           data-active={index === currentIndex}
-          viewTransition={getTabViewTransition(currentIndex, index)}
+          viewTransition={getTabViewTransition(currentIndex, index, 'admin-people-nav')}
         >
-          {t(tab.label)}
+          {index === currentIndex && <span className={styles.indicator} aria-hidden="true" />}
+          <span className={styles.label}>{t(tab.label)}</span>
         </Link>
       ))}
     </nav>

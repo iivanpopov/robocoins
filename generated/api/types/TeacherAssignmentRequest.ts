@@ -5,4 +5,4 @@
 
 export type TeacherAssignmentRequest = {
   teacher_ids?: number[];
-};
+}

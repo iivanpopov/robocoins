@@ -1,14 +1,21 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useSearch } from '@tanstack/react-router'
 
-import { AlertDialog, Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
 
-import { getOperationError } from '../-lib'
+import { AlertDialog, Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+
+import { getOperationError } from '../-lib/get-operation-error'
 import { GROUP_FILTER_ALL } from '../../-constants'
-import { PracticeGroupOption, PracticeResult } from './-components'
-import { usePracticePage } from './-hooks'
+
+import { PracticeGroupOption } from './-components/practice-group-option'
+import { PracticeResult } from './-components/practice-result'
+import { usePracticePage } from './-hooks/use-practice-page'
 import { PracticeSearchSchema } from './-schemas'
 
 import styles from './index.module.css'
@@ -42,7 +49,7 @@ const PracticeContent = () => {
           render={<Link to="/admin/operations" />}
           title={t('admin.operations.back-to-list')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading className={styles.heading}>
           <Page.Title>{t('group.practice.title')}</Page.Title>
@@ -73,7 +80,7 @@ const PracticeContent = () => {
             <div className={styles.controls}>
               <InputGroup.Root>
                 <InputGroup.Addon aria-hidden="true">
-                  <span className="i-ph:magnifying-glass-bold" />
+                  <MagnifyingGlassBoldIcon />
                 </InputGroup.Addon>
                 <InputGroup.Input
                   type="search"
@@ -85,23 +92,26 @@ const PracticeContent = () => {
                 />
               </InputGroup.Root>
               <Combobox.Root
-                value={state.courseFilter}
-                onValueChange={(value) => functions.handleCourseFilterChange(value ?? '')}
+                items={state.courses}
+                value={state.selectedCourse}
+                onValueChange={(course) =>
+                  functions.handleCourseFilterChange(course ? String(course.id) : GROUP_FILTER_ALL)
+                }
+                itemToStringLabel={(course) => course.name}
+                isItemEqualToValue={(course, value) => course.id === value.id}
               >
                 <Combobox.Input
                   placeholder={t('filters.all-courses')}
                   aria-label={t('filters.course')}
+                  showClear={!!state.selectedCourse}
                 />
                 <Combobox.Content>
                   <Combobox.List>
-                    <Combobox.Item value={GROUP_FILTER_ALL}>
-                      {t('filters.all-courses')}
-                    </Combobox.Item>
-                    {state.courses.map((course) => (
-                      <Combobox.Item key={course.id} value={String(course.id)}>
+                    {(course: (typeof state.courses)[number]) => (
+                      <Combobox.Item key={course.id} value={course}>
                         {course.name}
                       </Combobox.Item>
-                    ))}
+                    )}
                   </Combobox.List>
                 </Combobox.Content>
               </Combobox.Root>
@@ -121,7 +131,7 @@ const PracticeContent = () => {
               <>
                 {!state.totalGroupCount && (
                   <div className={styles.empty}>
-                    <span aria-hidden="true" className="i-ph:users-three-bold" />
+                    <UsersThreeBoldIcon />
                     <p>{t('groups.empty')}</p>
                     <Button nativeButton={false} render={<Link to="/admin" />}>
                       {t('navigation.groups')}
@@ -205,7 +215,7 @@ const PracticeContent = () => {
         {state.unknownResult && (
           <section className={styles.unknown} role="alert">
             <span aria-hidden="true" className={styles.unknownIcon}>
-              <span className="i-ph:warning-circle-bold" />
+              <WarningCircleBoldIcon />
             </span>
             <div className={styles.unknownDetails}>
               <h2 className={styles.unknownTitle}>{t('admin.balance.unknown.title')}</h2>

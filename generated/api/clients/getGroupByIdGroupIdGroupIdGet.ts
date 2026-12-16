@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { GetGroupByIdGroupIdGroupIdGetOptions, GetGroupByIdGroupIdGroupIdGetResponses } from '../types/GetGroupByIdGroupIdGroupIdGet'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `GET /group/id/{group_id}`
  * @summary Get Group By Id
- * {@link /group/id/:group_id}
  */
 export function getGroupByIdGroupIdGroupIdGet<ThrowOnError extends boolean = true>(options: Options<GetGroupByIdGroupIdGroupIdGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetGroupByIdGroupIdGroupIdGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'GET', url: '/group/id/{group_id}', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<GetGroupByIdGroupIdGroupIdGetResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<GetGroupByIdGroupIdGroupIdGetResponses, ThrowOnError>({ method: 'GET', url: '/group/id/{group_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

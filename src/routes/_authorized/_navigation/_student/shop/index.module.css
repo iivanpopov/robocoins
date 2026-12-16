@@ -27,7 +27,7 @@
   pointer-events: none;
 }
 
-.shopHeaderSolid {
+.shopHeader[data-solid] {
   background: var(--background);
 }
 
@@ -61,7 +61,6 @@
   border: var(--border);
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
-  view-transition-name: student-balance;
 }
 
 .balance > [aria-hidden='true'] {
@@ -173,7 +172,7 @@
   }
 }
 
-.starFieldHidden {
+.starField[data-hidden] {
   pointer-events: none;
   opacity: 0;
 }
@@ -380,7 +379,7 @@
   }
 }
 
-.detailClosing {
+.detail[data-shop-reward-closing] {
   pointer-events: none;
   animation: reward-screen-out 260ms ease-in-out both;
 }
@@ -400,7 +399,7 @@
   text-decoration: none;
 }
 
-.back > span {
+.back > [data-icon] {
   flex-shrink: 0;
 }
 
@@ -450,7 +449,7 @@
   color: var(--foreground);
 }
 
-.price > span {
+.price > [data-icon] {
   font-size: 20px;
 }
 

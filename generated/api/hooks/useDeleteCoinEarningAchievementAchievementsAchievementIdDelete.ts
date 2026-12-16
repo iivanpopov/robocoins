@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const deleteCoinEarningAchievementAchievementsAchievementIdDeleteMutationKey = () => [{ url: '/achievements/:achievement_id' }] as const
 
-export function deleteCoinEarningAchievementAchievementsAchievementIdDeleteMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function deleteCoinEarningAchievementAchievementsAchievementIdDeleteMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = deleteCoinEarningAchievementAchievementsAchievementIdDeleteMutationKey()
   return mutationOptions<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus204, ResponseErrorConfig<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus422>, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function deleteCoinEarningAchievementAchievementsAchievementIdDeleteMutat
 }
 
 /**
+ * `DELETE /achievements/{achievement_id}`
  * @summary Delete Coin Earning Achievement
- * {@link /achievements/:achievement_id}
  */
 export function useDeleteCoinEarningAchievementAchievementsAchievementIdDelete<TContext>(options: {
   mutation?: UseMutationOptions<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus204, ResponseErrorConfig<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus422>, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

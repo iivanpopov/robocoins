@@ -1,19 +1,23 @@
 import { useTranslate } from '@kanjou/react'
 
+import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+
 import { Avatar, Button, Loader } from '#/components/ui'
-import { LearningCard } from '#/routes/-components'
-import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
-import { getAvatarUrl, getInitial, parseGroupSchedule } from '#/routes/-lib'
-import { AuthLayout } from '#/routes/_auth/-components'
+import { LearningCard } from '#/routes/-components/learning-card'
+import { getAvatarUrl } from '#/routes/-lib/get-image-url'
+import { getInitial } from '#/routes/-lib/get-initial'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
 
 import { RegisterStep } from '../../../-constants'
 import { RegisterStepHeader } from '../../register-step-header'
-import { useStepView } from './hooks'
+
+import { useStepView } from './hooks/use-step-view'
 
 import styles from './step-view.module.css'
 
 export const StepView = () => {
-  const { state, queries, mutations, functions } = useStepView()
+  const { state, queries, functions } = useStepView()
 
   const t = useTranslate()
 
@@ -51,23 +55,17 @@ export const StepView = () => {
             )}
             {!!state.groups.length && (
               <ul role="list" className={styles.groups}>
-                {state.groups.map((group) => {
-                  const schedule = parseGroupSchedule(group.name)
-                  return (
-                    <LearningCard.Row key={group.id} className={styles.course} render={<li />}>
-                      <LearningCard.Icon category={group.category} />
-                      <LearningCard.Content>
-                        <LearningCard.Title>{group.courseName}</LearningCard.Title>
-                        <LearningCard.Description>
-                          {!!schedule.weekday && (
-                            <>{t(WEEKDAY_TRANSLATION_KEYS[schedule.weekday])}, </>
-                          )}
-                          {schedule.time}
-                        </LearningCard.Description>
-                      </LearningCard.Content>
-                    </LearningCard.Row>
-                  )
-                })}
+                {state.groups.map((group) => (
+                  <LearningCard.Row key={group.id} className={styles.course} render={<li />}>
+                    <LearningCard.Icon category={group.category} />
+                    <LearningCard.Content>
+                      <LearningCard.Title>{group.courseName}</LearningCard.Title>
+                      <LearningCard.Description>
+                        {formatGroupSchedule(group.name, t)}
+                      </LearningCard.Description>
+                    </LearningCard.Content>
+                  </LearningCard.Row>
+                ))}
               </ul>
             )}
           </div>
@@ -84,7 +82,7 @@ export const StepView = () => {
         )}
         {queries.courses.isSuccess && state.hasIncompleteDraftError && (
           <AuthLayout.Error className={styles.status}>
-            <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+            <WarningCircleBoldIcon />
             {t('error.registration-incomplete')}
           </AuthLayout.Error>
         )}
@@ -94,10 +92,12 @@ export const StepView = () => {
           size="lg"
           type="button"
           onClick={functions.handleFinish}
-          disabled={!queries.courses.isSuccess || mutations.register.isPending}
-          aria-busy={mutations.register.isPending}
+          disabled={!queries.courses.isSuccess || state.isFinishing}
+          aria-busy={state.isFinishing}
+          aria-label={t('action.finish.title')}
         >
-          {t('action.finish.title')}
+          {state.isFinishing && <Loader />}
+          {!state.isFinishing && t('action.finish.title')}
         </Button>
       </AuthLayout.Bottom>
     </AuthLayout.Root>

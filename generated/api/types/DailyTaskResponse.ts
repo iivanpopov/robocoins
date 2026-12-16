@@ -13,14 +13,14 @@ export type DailyTaskResponse = {
    * @type string
    */
   date: string;
-  course_id?: number | null;
+  course_id?: number | (null | null);
   type: TaskTypeKey;
   question: string;
-  options?: string[] | null;
-  image_url?: string | null;
+  options?: string[] | (null | null);
+  image_url?: string | (null | null);
   hotspots?: {
     [key: string]: number | string;
-  }[] | null;
-  completed_at?: string | null;
+  }[] | (null | null);
+  completed_at?: string | (null | null);
   reward: number;
-};
+}

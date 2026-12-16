@@ -13,7 +13,7 @@ export const getAllStudentsStudentGetQueryKey = () => [{ url: '/student' }] as c
 
 type GetAllStudentsStudentGetQueryKey = ReturnType<typeof getAllStudentsStudentGetQueryKey>
 
-export function getAllStudentsStudentGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getAllStudentsStudentGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getAllStudentsStudentGetQueryKey()
   return queryOptions<GetAllStudentsStudentGetStatus200, ResponseErrorConfig<Error>, GetAllStudentsStudentGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getAllStudentsStudentGetQueryOptions(config: Partial<Omit<Reques
 }
 
 /**
+ * `GET /student`
  * @summary Get All Students
- * {@link /student}
  */
 export function useGetAllStudentsStudentGet<TData = GetAllStudentsStudentGetStatus200, TQueryData = GetAllStudentsStudentGetStatus200, TQueryKey extends QueryKey = GetAllStudentsStudentGetQueryKey>(options: {
   query?: Partial<QueryObserverOptions<GetAllStudentsStudentGetStatus200, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

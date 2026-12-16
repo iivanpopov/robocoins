@@ -2,11 +2,12 @@ import { useNavigate } from '@tanstack/react-router'
 import { useState, type SyntheticEvent } from 'react'
 import * as v from 'valibot'
 
-import { useGetCoursesCourseGet } from '#/api/hooks'
 import type { CourseCategoryKey } from '#/api/types'
 
+import { useGetCoursesCourseGet } from '#/api/hooks'
+
 import { RegisterStep } from '../../../../-constants'
-import { filterGroupIdsByCourses } from '../../../../-lib'
+import { filterGroupIdsByCourses } from '../../../../-lib/filter-group-ids'
 import { useRegisterDraft } from '../../../register-provider'
 import { StepCategorySchema } from '../schemas'
 
@@ -47,7 +48,7 @@ export const useStepCategory = () => {
       if (!course) return []
       return [course.id]
     })
-    return register.setState({
+    register.setState({
       categories: nextCategories,
       courseIds,
       groupIds: filterGroupIdsByCourses(
@@ -64,7 +65,7 @@ export const useStepCategory = () => {
     if (selectedCategories.includes(category)) {
       nextCategories = selectedCategories.filter((value) => value !== category)
     }
-    void saveCategories(nextCategories)
+    saveCategories(nextCategories)
   }
 
   const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
@@ -75,7 +76,7 @@ export const useStepCategory = () => {
       return
     }
     if (selectedCategories.length !== savedCategories.length) {
-      await saveCategories(selectedCategories)
+      saveCategories(selectedCategories)
     }
     await navigate({
       search: { step: RegisterStep.Course, category: selectedCategories[0] },

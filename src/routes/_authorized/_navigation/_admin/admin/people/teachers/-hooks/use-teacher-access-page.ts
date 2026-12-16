@@ -2,6 +2,7 @@ import { useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 
 import type { TeacherAccessAction } from '../-constants'
+
 import { useTeacherRecord } from './use-teacher-record'
 
 export const useTeacherAccessPage = () => {

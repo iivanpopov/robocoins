@@ -1,12 +1,15 @@
 import { useTranslate } from '@kanjou/react'
 import { type AnimationEvent, useEffect, useRef, useState } from 'react'
 
-import type { BalanceTransactionResponse } from '#/api/types'
-import { cn } from '#/lib/cn'
-import { formatSignedAmount } from '#/routes/-lib'
-import { isTransactionCancellable } from '#/routes/_authorized/-lib'
+import ArrowCounterClockwiseBoldIcon from '~icons/ph/arrow-counter-clockwise-bold'
+import LockBoldIcon from '~icons/ph/lock-bold'
 
-import { useTransactionTime } from '../hooks'
+import type { BalanceTransactionResponse } from '#/api/types'
+
+import { isTransactionCancellable } from '#/routes/-features/transactions'
+import { formatSignedAmount } from '#/routes/-lib/format-signed-amount'
+
+import { useTransactionTime } from '../hooks/use-transaction-time'
 
 import styles from './transaction-item.module.css'
 
@@ -28,9 +31,9 @@ export const TransactionItem = ({
   const t = useTranslate()
 
   const [isConfirming, setIsConfirming] = useState(false)
-  const triggerReference = useRef<HTMLButtonElement>(null)
-  const backReference = useRef<HTMLButtonElement>(null)
-  const pendingFocus = useRef<'trigger' | 'confirmation' | null>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const backRef = useRef<HTMLButtonElement>(null)
+  const pendingFocusRef = useRef<'trigger' | 'confirmation' | null>(null)
   const transactionTime = useTransactionTime(transaction.created_at)
 
   const isCancellable = isTransactionCancellable(transaction, true)
@@ -43,12 +46,12 @@ export const TransactionItem = ({
   const handleOpenConfirmation = () => {
     if (!isEnabled || !isCancellable) return
 
-    pendingFocus.current = 'confirmation'
+    pendingFocusRef.current = 'confirmation'
     setIsConfirming(true)
   }
 
   const handleCloseConfirmation = () => {
-    pendingFocus.current = 'trigger'
+    pendingFocusRef.current = 'trigger'
     setIsConfirming(false)
   }
 
@@ -66,13 +69,13 @@ export const TransactionItem = ({
   }
 
   useEffect(() => {
-    if (isConfirming && pendingFocus.current === 'confirmation') {
-      backReference.current?.focus({ preventScroll: true })
+    if (isConfirming && pendingFocusRef.current === 'confirmation') {
+      backRef.current?.focus({ preventScroll: true })
     }
-    if (!isConfirming && pendingFocus.current === 'trigger') {
-      triggerReference.current?.focus({ preventScroll: true })
+    if (!isConfirming && pendingFocusRef.current === 'trigger') {
+      triggerRef.current?.focus({ preventScroll: true })
     }
-    pendingFocus.current = null
+    pendingFocusRef.current = null
   }, [isConfirming])
 
   return (
@@ -86,7 +89,7 @@ export const TransactionItem = ({
         <div className={styles.confirmation}>
           <button
             type="button"
-            ref={backReference}
+            ref={backRef}
             className={styles.action}
             data-variant="dismiss"
             onClick={handleCloseConfirmation}
@@ -127,23 +130,20 @@ export const TransactionItem = ({
             title={t('award.cancel.locked')}
             className={styles.lockIndicator}
           >
-            <span className={cn('i-ph:lock-bold', styles.triggerIcon)} />
+            <LockBoldIcon className={styles.triggerIcon} />
           </span>
         )}
         {isCancellable && (
           <button
             type="button"
             className={styles.trigger}
-            ref={triggerReference}
+            ref={triggerRef}
             disabled={!isEnabled}
             onClick={handleOpenConfirmation}
             aria-label={cancelLabel}
             title={cancelLabel}
           >
-            <span
-              aria-hidden="true"
-              className={cn('i-ph:arrow-counter-clockwise-bold', styles.triggerIcon)}
-            />
+            <ArrowCounterClockwiseBoldIcon className={styles.triggerIcon} />
           </button>
         )}
       </div>

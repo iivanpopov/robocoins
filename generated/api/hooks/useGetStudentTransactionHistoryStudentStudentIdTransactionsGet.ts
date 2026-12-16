@@ -13,7 +13,7 @@ export const getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey
 
 type GetStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey = ReturnType<typeof getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey>
 
-export function getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions({ path, query }: GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions({ path, query }: GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({ path, query })
   return queryOptions<GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200, ResponseErrorConfig<GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus422>, GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getStudentTransactionHistoryStudentStudentIdTransactionsGetQuery
 }
 
 /**
+ * `GET /student/{student_id}/transactions`
  * @summary Get Student Transaction History
- * {@link /student/:student_id/transactions}
  */
 export function useGetStudentTransactionHistoryStudentStudentIdTransactionsGet<TData = GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200, TQueryData = GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200, TQueryKey extends QueryKey = GetStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey>({ path, query }: { path: GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions['path'] | (() => GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions['path']); query?: GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions['query'] | (() => GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions['query']) }, options: {
   query?: Partial<QueryObserverOptions<GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200, ResponseErrorConfig<GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

@@ -1,7 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
-import { cn } from '#/lib/cn'
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
+import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'
 
 import styles from './operations-links.module.css'
 
@@ -11,14 +12,14 @@ export const OperationsLinks = () => {
   return (
     <nav className={styles.links} aria-label={t('admin.operations.links.label')}>
       <Link to="/admin/operations/practice" className={styles.link}>
-        <span aria-hidden="true" className={cn('i-ph:check-circle-bold', styles.icon)} />
+        <CheckCircleBoldIcon className={styles.icon} />
         <span className={styles.copy}>
           <span className={styles.title}>{t('group.practice.title')}</span>
           <span className={styles.description}>
             {t('admin.operations.links.practice-description')}
           </span>
         </span>
-        <span aria-hidden="true" className="i-ph:caret-right-bold" />
+        <CaretRightBoldIcon />
       </Link>
     </nav>
   )

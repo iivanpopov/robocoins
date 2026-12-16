@@ -2,6 +2,8 @@ import { useTranslate } from '@kanjou/react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 
+import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
+
 import { useAssignGroupStudentGroupIdGroupIdStudentPut } from '#/api/hooks/useAssignGroupStudentGroupIdGroupIdStudentPut'
 import { getAllStudentsStudentGetQueryKey } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
@@ -15,10 +17,9 @@ import {
 } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import { useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete } from '#/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
 import { toast } from '#/components/ui'
-import { parseGroupSchedule } from '#/routes/-lib'
-import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
+import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 
-import type { GroupOptions, GroupSelection } from '../lib'
+import type { GroupOptions, GroupSelection } from '../lib/group-assignment'
 import type { StudentGroupAssignmentProps } from '../student-group-assignment'
 
 type GroupAction =

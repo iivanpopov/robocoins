@@ -17,4 +17,4 @@ export type StudentGoalChangeResponse = {
    */
   code?: number;
   new_goal: RewardResponse;
-};
+}

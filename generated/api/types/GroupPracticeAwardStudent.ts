@@ -9,4 +9,4 @@ export type GroupPracticeAwardStudent = {
   student_id: number;
   balance: number;
   transaction: BalanceTransactionResponse;
-};
+}

@@ -1,16 +1,24 @@
-import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type KeyboardEvent,
+} from 'react'
 import * as v from 'valibot'
 
-import type { RewardImageError, RewardImageMode, RewardImageSelection } from '../-lib'
+import type { RewardImageError, RewardImageMode, RewardImageSelection } from '../-lib/reward-draft'
+
 import { RewardImageLinkSchema } from '../-schemas'
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024
 const IMAGE_TYPE_PREFIX = 'image/'
 
 export const useRewardImagePicker = () => {
-  const fileInput = useRef<HTMLInputElement>(null)
-  const linkInput = useRef<HTMLInputElement>(null)
-  const objectUrl = useRef<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const linkInputRef = useRef<HTMLInputElement>(null)
+  const objectUrlRef = useRef<string | null>(null)
 
   const [mode, setMode] = useState<RewardImageMode>('link')
   const [linkValue, setLinkValue] = useState('')
@@ -21,14 +29,14 @@ export const useRewardImagePicker = () => {
 
   useEffect(() => {
     return () => {
-      if (objectUrl.current) URL.revokeObjectURL(objectUrl.current)
+      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current)
     }
   }, [])
 
   const revokeObjectUrl = () => {
-    if (!objectUrl.current) return
-    URL.revokeObjectURL(objectUrl.current)
-    objectUrl.current = null
+    if (!objectUrlRef.current) return
+    URL.revokeObjectURL(objectUrlRef.current)
+    objectUrlRef.current = null
   }
 
   const clearSelection = () => {
@@ -75,7 +83,7 @@ export const useRewardImagePicker = () => {
   }
 
   const handleChooseFile = () => {
-    fileInput.current?.click()
+    fileInputRef.current?.click()
   }
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -94,7 +102,7 @@ export const useRewardImagePicker = () => {
 
     revokeObjectUrl()
     const url = URL.createObjectURL(file)
-    objectUrl.current = url
+    objectUrlRef.current = url
     setSelection({ kind: 'file', url, fileName: file.name })
     setFileError(null)
     setIsPreviewBroken(false)
@@ -103,7 +111,7 @@ export const useRewardImagePicker = () => {
   const handleReplaceLink = () => {
     clearSelection()
     setLinkError(null)
-    linkInput.current?.focus()
+    linkInputRef.current?.focus()
   }
 
   const handleRemove = () => {
@@ -117,10 +125,18 @@ export const useRewardImagePicker = () => {
     setIsPreviewBroken(true)
   }
 
+  const setFileInput = useCallback((node: HTMLInputElement | null) => {
+    fileInputRef.current = node
+  }, [])
+
+  const setLinkInput = useCallback((node: HTMLInputElement | null) => {
+    linkInputRef.current = node
+  }, [])
+
   return {
     refs: {
-      fileInput,
-      linkInput,
+      fileInput: setFileInput,
+      linkInput: setLinkInput,
     },
     state: {
       mode,

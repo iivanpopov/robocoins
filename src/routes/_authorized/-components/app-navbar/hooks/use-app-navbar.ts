@@ -1,43 +1,51 @@
-// @unocss-include
-
 import { useNavigate, useRouteContext, type NavigateOptions } from '@tanstack/react-router'
 
+import GearBoldIcon from '~icons/ph/gear-bold'
+import GraduationCapBoldIcon from '~icons/ph/graduation-cap-bold'
+import HouseBoldIcon from '~icons/ph/house-bold'
+import MedalBoldIcon from '~icons/ph/medal-bold'
+import PlanetBoldIcon from '~icons/ph/planet-bold'
+import StorefrontBoldIcon from '~icons/ph/storefront-bold'
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+
 import type { UserRoleKey } from '#/api/types'
-import { useResolvedPathname } from '#/routes/-hooks'
-import { getTabViewTransition } from '#/routes/-lib'
+import type { IconComponent } from '#/types/icon-component'
+
+import { useResolvedPathname } from '#/routes/-hooks/use-resolved-pathname'
+import { getTabViewTransition } from '#/routes/-lib/get-tab-view-transition'
 
 interface NavigationItem {
   to: NonNullable<NavigateOptions['to']>
   path?: NonNullable<NavigateOptions['to']>
-  icon: string
+  Icon: IconComponent
   label: string
 }
 
 const NAVIGATION_ITEMS = {
   admin: [
-    { to: '/settings', icon: 'i-ph:gear-bold', label: 'navbar.settings' },
-    { to: '/admin', icon: 'i-ph:graduation-cap-bold', label: 'navbar.learning' },
+    { to: '/settings', Icon: GearBoldIcon, label: 'navbar.settings' },
+    { to: '/admin', Icon: GraduationCapBoldIcon, label: 'navbar.learning' },
     {
       to: '/admin/people',
       path: '/admin/people/students',
-      icon: 'i-ph:users-three-bold',
+      Icon: UsersThreeBoldIcon,
       label: 'people.title',
     },
-    { to: '/admin/catalog', icon: 'i-ph:storefront-bold', label: 'navbar.catalog' },
+    { to: '/admin/catalog', Icon: StorefrontBoldIcon, label: 'navbar.catalog' },
     {
       to: '/admin/achievements',
-      icon: 'i-ph:medal-bold',
+      Icon: MedalBoldIcon,
       label: 'navbar.achievements',
     },
   ],
   teacher: [
-    { to: '/settings', icon: 'i-ph:gear-bold', label: 'navbar.settings' },
-    { to: '/group', icon: 'i-ph:users-three-bold', label: 'groups.title' },
+    { to: '/settings', Icon: GearBoldIcon, label: 'navbar.settings' },
+    { to: '/group', Icon: UsersThreeBoldIcon, label: 'groups.title' },
   ],
   student: [
-    { to: '/settings', icon: 'i-ph:gear-bold', label: 'navbar.settings' },
-    { to: '/', icon: 'i-ph:house-bold', label: 'navbar.home' },
-    { to: '/shop', icon: 'i-ph:planet-bold', label: 'navbar.shop' },
+    { to: '/settings', Icon: GearBoldIcon, label: 'navbar.settings' },
+    { to: '/', Icon: HouseBoldIcon, label: 'navbar.home' },
+    { to: '/shop', Icon: PlanetBoldIcon, label: 'navbar.shop' },
   ],
 } as const satisfies Record<UserRoleKey, readonly NavigationItem[]>
 

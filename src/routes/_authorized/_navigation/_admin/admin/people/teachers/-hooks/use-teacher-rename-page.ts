@@ -1,10 +1,10 @@
 import { useParams } from '@tanstack/react-router'
-import type { SyntheticEvent } from 'react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
-import { useField } from '#/hooks/use-field'
+import { useForm } from '#/hooks/use-form'
 
 import { RenameTeacherStateSchema } from '../-schemas'
+
 import { useTeacherRecord } from './use-teacher-record'
 
 export const useTeacherRenamePage = () => {
@@ -15,32 +15,33 @@ export const useTeacherRenamePage = () => {
   const teacherId = params.userId
 
   const [renamedName, setRenamedName] = useState<string | null>(null)
-  const syncedTeacherIdReference = useRef<number | null>(null)
+  const syncedTeacherIdRef = useRef<number | null>(null)
 
   const teacherData = useTeacherRecord(teacherId)
 
-  const nameField = useField('', {
-    schema: RenameTeacherStateSchema.entries.name,
-    onSubmit: (value) => {
-      if (!teacherData.state.isAvailable || renamedName) return
-      setRenamedName(value.trim())
-    },
+  const form = useForm({
+    initialValues: { name: '' },
+    schema: RenameTeacherStateSchema,
+    shouldValidateOnChange: true,
+  })
+
+  const handleSyncName = useEffectEvent((name: string) => {
+    form.handleChange('name', name)
   })
 
   useEffect(() => {
     if (!teacherData.state.isAvailable) return
-    if (syncedTeacherIdReference.current === teacherId) return
-    syncedTeacherIdReference.current = teacherId
-    nameField.setValue(teacherData.state.name)
-  }, [nameField, teacherData.state.isAvailable, teacherData.state.name, teacherId])
+    if (syncedTeacherIdRef.current === teacherId) return
+    syncedTeacherIdRef.current = teacherId
+    handleSyncName(teacherData.state.name)
+  }, [teacherData.state.isAvailable, teacherData.state.name, teacherId])
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit((values) => {
     if (!teacherData.state.isAvailable || renamedName) return
-    void nameField.handleSubmit()
-  }
+    setRenamedName(values.name.trim())
+  })
 
-  const proposedName = nameField.value
+  const proposedName = form.values.name
   const isUnchanged =
     teacherData.state.isAvailable && proposedName.trim() === teacherData.state.name
 
@@ -56,6 +57,6 @@ export const useTeacherRenamePage = () => {
       handleSubmit,
       handleRetry: teacherData.functions.handleRetry,
     },
-    features: { nameField },
+    features: { form },
   }
 }

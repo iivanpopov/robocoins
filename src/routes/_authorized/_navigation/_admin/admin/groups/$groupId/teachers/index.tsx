@@ -1,20 +1,24 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { Button, IconButton, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { getHttpStatus, isForbiddenError } from '#/routes/-lib'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import ChalkboardTeacherBoldIcon from '~icons/ph/chalkboard-teacher-bold'
 
-import {
-  GroupEmptyState,
-  GroupForm,
-  GroupResultPanel,
-  TeacherCompositionLabel,
-  TeacherPicker,
-} from '../../-components'
-import { isDefiniteTeacherAssignmentFailure, parseGroupIdParams } from '../../-lib'
-import { useGroupTeachersPage } from './-hooks'
+import { Button, IconButton, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { getHttpStatus, isForbiddenError } from '#/routes/-lib/request-error'
+
+import { GroupEmptyState } from '../../-components/group-empty-state'
+import { GroupForm } from '../../-components/group-form'
+import { GroupResultPanel } from '../../-components/group-result-panel'
+import { TeacherCompositionLabel } from '../../-components/teacher-composition-label'
+import { TeacherPicker } from '../../-components/teacher-picker'
+import { parseGroupIdParams } from '../../-lib/parse-group-params'
+import { isDefiniteTeacherAssignmentFailure } from '../../-lib/teacher-assignment-error'
+
+import { useGroupTeachersPage } from './-hooks/use-group-teachers-page'
 
 const GroupTeachersRoute = () => {
   const params = useParams({
@@ -57,13 +61,16 @@ const GroupTeachersPage = () => {
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
           title={t('admin.groups.back-to-group')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.groups.teachers.title')}</Page.Title>
           <Page.Description>
             {!state.group && t('admin.groups.teachers.description-empty')}
-            {!!state.group && t('admin.groups.teachers.description', { group: state.group.name })}
+            {!!state.group &&
+              t('admin.groups.teachers.description', {
+                group: formatGroupSchedule(state.group.name, t),
+              })}
           </Page.Description>
         </Page.Heading>
       </Page.Header>
@@ -79,7 +86,7 @@ const GroupTeachersPage = () => {
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:chalkboard-teacher-bold"
+          icon={ChalkboardTeacherBoldIcon}
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >
@@ -100,14 +107,14 @@ const GroupTeachersPage = () => {
           <TeacherPicker
             label={t('teachers.title')}
             options={state.pickerOptions}
-            selectedIds={features.teachersField.value}
-            onChange={features.teachersField.handleChange}
+            selectedIds={features.form.values.teacherIds}
+            onChange={(teacherIds) => features.form.handleChange('teacherIds', teacherIds)}
             isDisabled={state.isSubmitting}
             isPending={state.isPending}
             isError={state.isError}
             isRetrying={state.isTeachersFetching}
             onRetry={functions.handleRetryTeachers}
-            isInvalid={!!features.teachersField.error}
+            isInvalid={!!features.form.errors.teacherIds}
           />
 
           {mutations.assignTeachers.isError && (
@@ -125,12 +132,12 @@ const GroupTeachersPage = () => {
           tone="success"
           title={t('admin.groups.teachers.success-title')}
           description={t('admin.groups.teachers.success-description', {
-            group: state.group.name,
+            group: formatGroupSchedule(state.group.name, t),
           })}
           details={[
             {
               label: t('groups.label'),
-              value: state.group.name,
+              value: formatGroupSchedule(state.group.name, t),
             },
             {
               label: t('admin.groups.teachers.result-new'),

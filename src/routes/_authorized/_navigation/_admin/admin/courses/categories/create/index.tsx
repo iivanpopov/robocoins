@@ -1,11 +1,15 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { Button, Field, IconButton, Input } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 
-import { CourseForm, ResultPanel } from '../../-components'
-import { useCategoryCreatePage } from './-hooks'
+import { CourseForm } from '../../-components/course-form'
+import { ResultPanel } from '../../-components/result-panel'
+
+import { useCategoryCreatePage } from './-hooks/use-category-create-page'
 
 import styles from './index.module.css'
 
@@ -14,7 +18,7 @@ const CategoryCreatePage = () => {
 
   const t = useTranslate()
 
-  const nameDescription = features.nameField.error
+  const nameDescription = features.form.errors.name
     ? 'category-create-hint category-create-error'
     : 'category-create-hint'
 
@@ -26,7 +30,7 @@ const CategoryCreatePage = () => {
           render={<Link to="/admin/courses/categories" />}
           title={t('admin.courses.categories.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.courses.categories.create.title')}</Page.Title>
@@ -67,18 +71,18 @@ const CategoryCreatePage = () => {
             <Input
               id="category-create-name"
               name="name"
-              value={features.nameField.value}
+              value={features.form.values.name}
               placeholder={t('admin.courses.categories.name-placeholder')}
               autoComplete="off"
-              aria-invalid={!!features.nameField.error}
+              aria-invalid={!!features.form.errors.name}
               aria-describedby={nameDescription}
-              onChange={(event) => features.nameField.handleChange(event.target.value)}
-              onBlur={features.nameField.handleBlur}
+              onChange={(event) => features.form.handleChange('name', event.target.value)}
+              onBlur={() => features.form.handleBlur('name')}
             />
             <Field.Description id="category-create-hint">
               {t('admin.courses.categories.create.description')}
             </Field.Description>
-            {!!features.nameField.error && (
+            {!!features.form.errors.name && (
               <Field.Error id="category-create-error">
                 {t('admin.courses.categories.name-error')}
               </Field.Error>

@@ -5,11 +5,11 @@ const COPY_FEEDBACK_DURATION = 2000
 export const useCopyAccessCode = (code: string) => {
   const [copiedCode, setCopiedCode] = useState<string | null>(null)
   const [copyErrorCode, setCopyErrorCode] = useState<string | null>(null)
-  const timeoutReference = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     return () => {
-      if (timeoutReference.current) clearTimeout(timeoutReference.current)
+      if (timeoutRef.current) clearTimeout(timeoutRef.current)
     }
   }, [])
 
@@ -20,10 +20,10 @@ export const useCopyAccessCode = (code: string) => {
       await navigator.clipboard.writeText(code)
       setCopyErrorCode(null)
       setCopiedCode(code)
-      if (timeoutReference.current) clearTimeout(timeoutReference.current)
-      timeoutReference.current = setTimeout(() => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current)
+      timeoutRef.current = setTimeout(() => {
         setCopiedCode(null)
-        timeoutReference.current = null
+        timeoutRef.current = null
       }, COPY_FEEDBACK_DURATION)
     } catch {
       setCopiedCode(null)

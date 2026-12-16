@@ -1,9 +1,13 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
+import CoinBoldIcon from '~icons/ph/coin-bold'
+import CubeBoldIcon from '~icons/ph/cube-bold'
+import StarFourBoldIcon from '~icons/ph/star-four-bold'
+
 import type { RewardResponse } from '#/api/types'
+
 import { Card } from '#/components/ui'
-import { cn } from '#/lib/cn'
 
 import { RewardCategoryName } from '../reward-category-name'
 
@@ -16,17 +20,13 @@ export interface RewardRowProps {
 export const RewardRow = ({ reward }: RewardRowProps) => {
   const t = useTranslate()
 
+  const Icon = reward.type === 'privilege' ? StarFourBoldIcon : CubeBoldIcon
+
   return (
     <Card.Root>
       <Card.Row render={<Link to="/admin/catalog/$rewardId" params={{ rewardId: reward.id }} />}>
         <Card.Media className={styles.icon} aria-hidden="true">
-          <span
-            className={cn(
-              styles.symbol,
-              reward.type === 'reward' && 'i-ph:cube-bold',
-              reward.type === 'privilege' && 'i-ph:star-four-bold',
-            )}
-          />
+          <Icon className={styles.symbol} />
         </Card.Media>
         <Card.Content>
           <Card.Title>{reward.name}</Card.Title>
@@ -38,7 +38,7 @@ export const RewardRow = ({ reward }: RewardRowProps) => {
         <Card.Meta>
           <span className={styles.price}>
             {t('coins.amount', { count: reward.price })}
-            <span className="i-ph:coin-bold" aria-hidden="true" />
+            <CoinBoldIcon />
           </span>
           <Card.Indicator kind="navigate" />
         </Card.Meta>

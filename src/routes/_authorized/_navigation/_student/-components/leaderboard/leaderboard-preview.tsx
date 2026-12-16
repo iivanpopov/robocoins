@@ -1,11 +1,14 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
-import { Button, Loader, SectionHeader, Typography } from '#/components/ui'
-import { InlineError } from '#/routes/-components'
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
 
-import { OwnPlace, Podium } from './components'
-import { useWeeklyLeaderboard } from './hooks'
+import { Button, Loader, SectionHeader, Typography } from '#/components/ui'
+import { InlineError } from '#/routes/-components/inline-error'
+
+import { OwnPlace } from './components/own-place'
+import { Podium } from './components/podium'
+import { useWeeklyLeaderboard } from './hooks/use-weekly-leaderboard'
 
 import styles from './leaderboard.module.css'
 
@@ -27,7 +30,7 @@ export const LeaderboardPreview = () => {
             render={<Link to="/leaderboard" />}
           >
             {t('leaderboard.all')}
-            <span aria-hidden="true" className="i-ph:caret-right-bold" />
+            <CaretRightBoldIcon />
           </Button>
         </SectionHeader.Action>
       </SectionHeader.Root>

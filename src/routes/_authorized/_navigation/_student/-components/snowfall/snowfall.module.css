@@ -1,9 +1,9 @@
 .root {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 1001;
   overflow: clip;
-  color: color-mix(in srgb, var(--background), var(--foreground) 37%);
+  color: color-mix(in srgb, var(--background), var(--info) 24%);
   pointer-events: none;
 }
 

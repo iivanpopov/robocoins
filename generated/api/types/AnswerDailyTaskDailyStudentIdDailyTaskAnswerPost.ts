@@ -9,31 +9,31 @@ import type { HTTPValidationError } from './HTTPValidationError'
 
 export type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostPath = {
   student_id: number;
-};
+}
 
 export type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostQuery = {
-  course_id?: number | null;
-};
+  course_id?: number | (null | null);
+}
 
-export type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus200 = DailyTaskAnswerResponse;
+export type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus200 = DailyTaskAnswerResponse
 
-export type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus422 = HTTPValidationError;
+export type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus422 = HTTPValidationError
 
-export type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostBody = DailyTaskAnswer;
+export type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostBody = DailyTaskAnswer
 
 export type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions = {
   body: AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostBody;
   path: AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostPath;
   query?: AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostQuery;
   headers?: never;
-};
+}
 
 export type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostResponses = {
   '200': AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus200;
   '422': AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostResponse = AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus200;
+export type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostResponse = AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus200

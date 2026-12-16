@@ -22,7 +22,9 @@ export const Chip = ({
     <ButtonPrimitive
       {...props}
       aria-pressed={selected}
-      className={cn(styles.chip, styles[size], styles[tone], className)}
+      data-size={size}
+      data-tone={tone}
+      className={cn(styles.chip, className)}
     >
       {children}
     </ButtonPrimitive>

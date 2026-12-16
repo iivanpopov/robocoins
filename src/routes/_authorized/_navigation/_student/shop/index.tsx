@@ -1,18 +1,31 @@
+import type { CSSProperties } from 'react'
+
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 import * as v from 'valibot'
 
+import CaretLeftBoldIcon from '~icons/ph/caret-left-bold'
+import CoinBoldIcon from '~icons/ph/coin-bold'
+import CubeBoldIcon from '~icons/ph/cube-bold'
+import ListDashesBoldIcon from '~icons/ph/list-dashes-bold'
+import PlanetBoldIcon from '~icons/ph/planet-bold'
+import StarFourBoldIcon from '~icons/ph/star-four-bold'
+
+import type { StudentProfileResponse } from '#/api/types'
+
 import { getShopRewardsShopGetQueryOptions } from '#/api/hooks/useGetShopRewardsShopGet'
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
-import type { StudentProfileResponse } from '#/api/types'
 import { Button, Loader } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
+import { queryClient } from '#/routes/-lib/query'
 import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
 
-import { getStudentRewardCategoriesQueryOptions } from '../-lib'
-import { RewardArtwork, RewardSymbol } from './-components'
-import { useShopPage } from './-hooks'
+import { getStudentRewardCategoriesQueryOptions } from '../-lib/reward-eligibility'
+
+import { RewardArtwork } from './-components/reward-artwork'
+import { RewardSymbol } from './-components/reward-symbol'
+import { useShopPage } from './-hooks/use-shop-page'
 
 import styles from './index.module.css'
 
@@ -26,12 +39,16 @@ const ShopPage = () => {
   const t = useTranslate()
 
   return (
-    <main className={styles.shop} data-galaxy="" ref={refs.map}>
+    <main
+      className={styles.shop}
+      data-galaxy=""
+      ref={(node) => {
+        refs.map(node)
+      }}
+    >
       <header
-        className={cn(
-          styles.shopHeader,
-          !state.isRewardActive && state.isListView && styles.shopHeaderSolid,
-        )}
+        className={styles.shopHeader}
+        data-solid={(!state.isRewardActive && state.isListView) || undefined}
       >
         {!state.isRewardActive && (
           <div className={styles.viewSwitch} role="group" aria-label={t('shop.view.label')}>
@@ -40,7 +57,7 @@ const ShopPage = () => {
               aria-pressed={!state.isListView}
               onClick={functions.handleShowGalaxy}
             >
-              <span aria-hidden="true" className="i-ph:planet-bold" />
+              <PlanetBoldIcon />
               {t('shop.view.galaxy')}
             </Button>
             <Button
@@ -48,14 +65,14 @@ const ShopPage = () => {
               aria-pressed={state.isListView}
               onClick={functions.handleShowList}
             >
-              <span aria-hidden="true" className="i-ph:list-dashes-bold" />
+              <ListDashesBoldIcon />
               {t('shop.view.list')}
             </Button>
           </div>
         )}
         <div className={styles.balance} aria-label={t('shop.balance', { count: state.balance })}>
           <span>{t('coins.amount', { count: state.balance })}</span>
-          <span className="i-ph:coin-bold" aria-hidden="true" />
+          <CoinBoldIcon />
         </div>
       </header>
       {state.isCatalogPending && (
@@ -71,13 +88,17 @@ const ShopPage = () => {
         </div>
       )}
       <div className={styles.mapBackground} hidden={state.isListView}>
-        <SpaceBackground className={styles.starBackground} ref={refs.background} variant="shop" />
+        <SpaceBackground
+          className={styles.starBackground}
+          ref={(node) => {
+            refs.background(node)
+          }}
+          variant="shop"
+        />
       </div>
       <div
-        className={cn(
-          styles.starField,
-          (state.isRewardVisible || state.isListView) && styles.starFieldHidden,
-        )}
+        className={styles.starField}
+        data-hidden={state.isRewardVisible || state.isListView || undefined}
         aria-hidden={state.isRewardActive || state.isListView}
         inert={state.isRewardActive || state.isListView}
         onPointerDown={functions.handlePointerDown}
@@ -93,29 +114,26 @@ const ShopPage = () => {
             className={cn(styles.star)}
             key={star.reward.id}
             ref={(element) => {
-              if (element) refs.starElements.current.set(star.reward.id, element)
-              else refs.starElements.current.delete(star.reward.id)
+              refs.starElement(star.reward.id, element)
             }}
             onClick={(event) => functions.handleOpenReward(star, event)}
             onFocus={(event) => functions.handleFocusStar(star, event)}
-            style={{ '--glow': star.glow } as React.CSSProperties}
+            style={{ '--glow': star.glow } as CSSProperties}
             aria-label={star.reward.name}
             aria-description={`${t(`shop.reward.type.${star.reward.type}`)} · ${t('shop.reward.cost')}: ${t('coins.amount', { count: star.reward.price })}`}
           >
             <span className={styles.starVisual} aria-hidden="true">
               {star.reward.type === 'privilege' && (
-                <span className={cn('i-ph:star-four-bold', styles.starPoint)} />
+                <StarFourBoldIcon className={styles.starPoint} />
               )}
-              {star.reward.type === 'reward' && (
-                <span className={cn('i-ph:cube-bold', styles.starPoint)} />
-              )}
+              {star.reward.type === 'reward' && <CubeBoldIcon className={styles.starPoint} />}
               <RewardSymbol reward={star.reward} className={styles.starSymbol} />
             </span>
             <span className={styles.starLabel} data-star-label="" aria-hidden="true">
               <span className={styles.starName}>{star.reward.name}</span>
               <span className={styles.starPrice}>
                 {t('coins.amount', { count: star.reward.price })}
-                <span className="i-ph:coin-bold" />
+                <CoinBoldIcon />
               </span>
             </span>
           </button>
@@ -143,7 +161,7 @@ const ShopPage = () => {
                     <span className={styles.cardType}>{t(`shop.reward.type.${reward.type}`)}</span>
                     <span className={styles.cardPrice}>
                       {t('coins.amount', { count: reward.price })}
-                      <span className="i-ph:coin-bold" aria-hidden="true" />
+                      <CoinBoldIcon />
                     </span>
                   </span>
                 </button>
@@ -154,7 +172,7 @@ const ShopPage = () => {
       )}
       {state.isRewardVisible && !!state.selectedReward && (
         <section
-          className={cn(styles.detail, state.isClosingReward && styles.detailClosing)}
+          className={styles.detail}
           data-shop-reward={state.isRewardOpen || undefined}
           data-shop-reward-closing={state.isClosingReward || undefined}
           onAnimationEnd={functions.handleRewardAnimationEnd}
@@ -165,9 +183,11 @@ const ShopPage = () => {
               className={styles.back}
               variant="link"
               onClick={functions.handleCloseReward}
-              ref={refs.rewardBack}
+              ref={(node) => {
+                refs.rewardBack(node)
+              }}
             >
-              <span className="i-ph:caret-left-bold" aria-hidden="true" />
+              <CaretLeftBoldIcon />
               {t('shop.reward.back')}
             </Button>
           </div>
@@ -176,13 +196,8 @@ const ShopPage = () => {
             <div className={styles.detailContent}>
               <div className={styles.rewardMeta}>
                 <span className={styles.rewardType}>
-                  <span
-                    className={cn(
-                      state.selectedReward.type === 'reward' && 'i-ph:cube-bold',
-                      state.selectedReward.type === 'privilege' && 'i-ph:star-four-bold',
-                    )}
-                    aria-hidden="true"
-                  />
+                  {state.selectedReward.type === 'reward' && <CubeBoldIcon />}
+                  {state.selectedReward.type === 'privilege' && <StarFourBoldIcon />}
                   {t(`shop.reward.type.${state.selectedReward.type}`)}
                 </span>
                 {!!state.selectedReward.course_category &&
@@ -215,7 +230,7 @@ const ShopPage = () => {
           <div className={styles.detailFooter}>
             <div className={styles.price}>
               {t('coins.amount', { count: state.selectedReward.price })}
-              <span className="i-ph:coin-bold" aria-hidden="true" />
+              <CoinBoldIcon />
             </div>
             <div className={styles.detailActions}>
               <Button
@@ -242,11 +257,9 @@ export const Route = createFileRoute('/_authorized/_navigation/_student/shop/')(
   loader: async (props) => {
     const profile = props.context.user as StudentProfileResponse
     await Promise.allSettled([
-      props.context.queryClient.query(getShopRewardsShopGetQueryOptions()),
-      props.context.queryClient.query(
-        getStudentRewardCategoriesQueryOptions(props.context.queryClient, profile),
-      ),
-      props.context.queryClient
+      queryClient.query(getShopRewardsShopGetQueryOptions()),
+      queryClient.query(getStudentRewardCategoriesQueryOptions(queryClient, profile)),
+      queryClient
         .query(
           getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({
             path: { student_id: profile.id },

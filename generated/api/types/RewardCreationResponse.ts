@@ -17,4 +17,4 @@ export type RewardCreationResponse = {
    */
   code?: number;
   reward: RewardResponse;
-};
+}

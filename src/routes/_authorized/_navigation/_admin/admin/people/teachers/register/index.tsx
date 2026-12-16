@@ -1,13 +1,15 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
-import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
 
-import { TeacherRegistrationResult } from '../-components'
-import { useTeacherRegistrationPage } from '../-hooks'
+import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { isForbiddenError } from '#/routes/-lib/request-error'
+
+import { TeacherRegistrationResult } from '../-components/teacher-registration-result'
+import { useTeacherRegistrationPage } from '../-hooks/use-teacher-registration-page'
 
 import styles from './index.module.css'
 
@@ -40,7 +42,7 @@ const TeacherRegistrationPage = () => {
           aria-label={t('admin.teachers.profile.back')}
           disabled={mutations.register.isPending}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.teachers.register.title')}</Page.Title>
@@ -53,15 +55,15 @@ const TeacherRegistrationPage = () => {
           <Input
             id="teacher-registration-name"
             name="name"
-            value={features.nameField.value}
+            value={features.form.values.name}
             maxLength={200}
             autoComplete="off"
             placeholder={t('field.full-name.placeholder')}
-            aria-invalid={!!features.nameField.error}
-            onBlur={features.nameField.handleBlur}
-            onChange={(event) => features.nameField.handleChange(event.target.value)}
+            aria-invalid={!!features.form.errors.name}
+            onBlur={() => features.form.handleBlur('name')}
+            onChange={(event) => features.form.handleChange('name', event.target.value)}
           />
-          {!!features.nameField.error && (
+          {!!features.form.errors.name && (
             <Field.Error>{t('admin.teachers.register.name.error')}</Field.Error>
           )}
         </Field>

@@ -8,25 +8,25 @@ import type { StudentAchievementProgressResponse } from './StudentAchievementPro
 
 export type GetStudentAchievementProgressStudentStudentIdAchievementsGetPath = {
   student_id: number;
-};
+}
 
-export type GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus200 = StudentAchievementProgressResponse;
+export type GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus200 = StudentAchievementProgressResponse
 
-export type GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus422 = HTTPValidationError;
+export type GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus422 = HTTPValidationError
 
 export type GetStudentAchievementProgressStudentStudentIdAchievementsGetOptions = {
   body?: never;
   path: GetStudentAchievementProgressStudentStudentIdAchievementsGetPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type GetStudentAchievementProgressStudentStudentIdAchievementsGetResponses = {
   '200': GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus200;
   '422': GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type GetStudentAchievementProgressStudentStudentIdAchievementsGetResponse = GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus200;
+export type GetStudentAchievementProgressStudentStudentIdAchievementsGetResponse = GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus200

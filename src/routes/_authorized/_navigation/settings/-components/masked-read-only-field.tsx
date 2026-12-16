@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import EyeBoldIcon from '~icons/ph/eye-bold'
+import EyeSlashBoldIcon from '~icons/ph/eye-slash-bold'
+import LockSimpleBoldIcon from '~icons/ph/lock-simple-bold'
 
 import { Field, InputGroup } from '#/components/ui'
-import { cn } from '#/lib/cn'
+import { useDisclosure } from '#/hooks/use-disclosure'
 
 interface MaskedReadOnlyFieldControlProps {
   id: string
@@ -12,19 +14,20 @@ interface MaskedReadOnlyFieldControlProps {
 }
 
 const Control = (props: MaskedReadOnlyFieldControlProps) => {
-  const [isVisible, setIsVisible] = useState(false)
+  const visibility = useDisclosure()
 
-  const inputType = isVisible ? 'text' : 'password'
-  const toggleLabel = isVisible && props.hideLabel ? props.hideLabel : props.showLabel
+  const VisibilityIcon = visibility.isOpen ? EyeSlashBoldIcon : EyeBoldIcon
+  const inputType = visibility.isOpen ? 'text' : 'password'
+  const toggleLabel = visibility.isOpen && props.hideLabel ? props.hideLabel : props.showLabel
 
   const handleToggle = () => {
-    setIsVisible((value) => !value)
+    visibility.toggle()
   }
 
   return (
     <InputGroup.Root>
       <InputGroup.Addon align="inline-start">
-        <span aria-hidden="true" className="i-ph:lock-simple-bold" />
+        <LockSimpleBoldIcon />
       </InputGroup.Addon>
       <InputGroup.Input
         id={props.id}
@@ -38,13 +41,10 @@ const Control = (props: MaskedReadOnlyFieldControlProps) => {
         <InputGroup.Button
           type="button"
           aria-label={toggleLabel}
-          aria-pressed={isVisible}
+          aria-pressed={visibility.isOpen}
           onClick={handleToggle}
         >
-          <span
-            aria-hidden="true"
-            className={cn(isVisible && 'i-ph:eye-slash-bold', !isVisible && 'i-ph:eye-bold')}
-          />
+          <VisibilityIcon />
         </InputGroup.Button>
       </InputGroup.Addon>
     </InputGroup.Root>

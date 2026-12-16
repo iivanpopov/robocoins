@@ -1,7 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 import { Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import CheckBoldIcon from '~icons/ph/check-bold'
+import CopyBoldIcon from '~icons/ph/copy-bold'
+
 import type { TeacherRegistrationResponse } from '#/api/types'
+
 import { Button, IconButton } from '#/components/ui'
 import { Page } from '#/routes/-components/page'
 
@@ -33,7 +38,7 @@ export const TeacherRegistrationResult = ({
           render={<Link to="/admin/people/teachers" />}
           title={t('admin.teachers.result.list')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.teachers.result.title')}</Page.Title>
@@ -52,8 +57,8 @@ export const TeacherRegistrationResult = ({
             aria-label={copyLabel}
             title={copyLabel}
           >
-            {isCopied && <span aria-hidden="true" className="i-ph:check-bold" />}
-            {!isCopied && <span aria-hidden="true" className="i-ph:copy-bold" />}
+            {isCopied && <CheckBoldIcon />}
+            {!isCopied && <CopyBoldIcon />}
           </IconButton>
         </div>
         <span className={styles.status} role="status" aria-live="polite">

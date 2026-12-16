@@ -1,5 +1,8 @@
 import { useTranslate } from '@kanjou/react'
 
+import ArrowsLeftRightBoldIcon from '~icons/ph/arrows-left-right-bold'
+import SignOutBoldIcon from '~icons/ph/sign-out-bold'
+
 import { Button } from '#/components/ui'
 import { GroupCard, type GroupCardData } from '#/routes/_authorized/-components/group-card'
 
@@ -21,7 +24,7 @@ export const MembershipRow = ({ group, onTransfer, isDisabled, onRemove }: Membe
       actions={
         <>
           <Button variant="ghost" onClick={() => onTransfer(group)} disabled={isDisabled}>
-            <span aria-hidden="true" className="i-ph:arrows-left-right-bold" />
+            <ArrowsLeftRightBoldIcon />
             {t('student.edit.groups.transfer-action')}
           </Button>
           <Button
@@ -30,7 +33,7 @@ export const MembershipRow = ({ group, onTransfer, isDisabled, onRemove }: Membe
             onClick={() => onRemove(group)}
             disabled={isDisabled}
           >
-            <span aria-hidden="true" className="i-ph:sign-out-bold" />
+            <SignOutBoldIcon />
             {t('student.edit.groups.remove-action')}
           </Button>
         </>

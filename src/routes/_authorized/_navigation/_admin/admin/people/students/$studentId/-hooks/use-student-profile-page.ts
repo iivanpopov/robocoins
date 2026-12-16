@@ -4,7 +4,7 @@ import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'
 
-import { combineCourseGroups } from '../../-lib'
+import { combineCourseGroups } from '../../-lib/combine-course-groups'
 
 export const useStudentProfilePage = () => {
   const navigate = useNavigate()

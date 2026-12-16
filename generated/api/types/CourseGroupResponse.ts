@@ -27,4 +27,4 @@ export type CourseGroupResponse = {
    * @type array | undefined
    */
   teacher_ids?: number[];
-};
+}

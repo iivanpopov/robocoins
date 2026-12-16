@@ -9,25 +9,25 @@ import type { HTTPValidationError } from './HTTPValidationError'
 export type RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeletePath = {
   group_id: number;
   student_id: number;
-};
+}
 
-export type RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus200 = GroupResponse;
+export type RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus200 = GroupResponse
 
-export type RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus422 = HTTPValidationError;
+export type RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus422 = HTTPValidationError
 
 export type RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions = {
   body?: never;
   path: RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeletePath;
   query?: never;
   headers?: never;
-};
+}
 
 export type RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponses = {
   '200': RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus200;
   '422': RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponse = RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus200;
+export type RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponse = RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus200

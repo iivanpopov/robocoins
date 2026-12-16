@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions, GetStudentLongestStreakStudentStudentIdLongestStreakGetResponses } from '../types/GetStudentLongestStreakStudentStudentIdLongestStreakGet'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `GET /student/{student_id}/longest-streak`
  * @summary Get Student Longest Streak
- * {@link /student/:student_id/longest-streak}
  */
 export function getStudentLongestStreakStudentStudentIdLongestStreakGet<ThrowOnError extends boolean = true>(options: Options<GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetStudentLongestStreakStudentStudentIdLongestStreakGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'GET', url: '/student/{student_id}/longest-streak', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<GetStudentLongestStreakStudentStudentIdLongestStreakGetResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<GetStudentLongestStreakStudentStudentIdLongestStreakGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/longest-streak', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

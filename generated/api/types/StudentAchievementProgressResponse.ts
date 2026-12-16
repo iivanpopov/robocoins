@@ -10,4 +10,4 @@ export type StudentAchievementProgressResponse = {
   earned_coins: number;
   achievements: CoinAchievementProgressItem[];
   earned_daily_task_achievements?: AchievementResponse[];
-};
+}

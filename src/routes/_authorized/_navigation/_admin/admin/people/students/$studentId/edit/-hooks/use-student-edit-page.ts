@@ -1,7 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate, useParams } from '@tanstack/react-router'
-import type { SyntheticEvent } from 'react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useEffectEvent, useRef } from 'react'
 
 import { useEditStudentAvatarStudentStudentIdAvatarPatch } from '#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch'
 import { useEditStudentNicknameStudentStudentIdNicknamePatch } from '#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch'
@@ -9,10 +8,10 @@ import {
   getStudentByIdStudentStudentIdGetQueryKey,
   useGetStudentByIdStudentStudentIdGet,
 } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { useField } from '#/hooks/use-field'
+import { useForm } from '#/hooks/use-form'
 import { AVATARS, type Avatar } from '#/routes/-constants'
 
-import { invalidateStudentProfileCaches } from '../../-lib'
+import { invalidateStudentProfileCaches } from '../../-lib/invalidate-student-profile-caches'
 import { EditStudentAvatarStateSchema, EditStudentNicknameStateSchema } from '../../-schemas'
 
 export const useStudentEditPage = () => {
@@ -22,7 +21,7 @@ export const useStudentEditPage = () => {
   })
 
   const studentId = params.studentId
-  const syncedStudentIdReference = useRef<number | null>(null)
+  const syncedStudentIdRef = useRef<number | null>(null)
 
   const queryClient = useQueryClient()
 
@@ -37,13 +36,6 @@ export const useStudentEditPage = () => {
     mutation: {
       retry: false,
       meta: { expectedErrorStatuses: [403, 422] },
-      onSuccess: async (data, variables) => {
-        queryClient.setQueryData(
-          getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
-          data,
-        )
-        await invalidateStudentProfileCaches(queryClient, variables.path.student_id)
-      },
     },
   })
 
@@ -51,85 +43,96 @@ export const useStudentEditPage = () => {
     mutation: {
       retry: false,
       meta: { expectedErrorStatuses: [403, 422] },
-      onSuccess: async (data, variables) => {
-        queryClient.setQueryData(
-          getStudentByIdStudentStudentIdGetQueryKey({ path: variables.path }),
-          data,
-        )
-        await invalidateStudentProfileCaches(queryClient, variables.path.student_id)
-      },
     },
   })
 
-  const nicknameField = useField('', {
-    schema: EditStudentNicknameStateSchema.entries.nickname,
+  const nicknameForm = useForm({
+    initialValues: { nickname: '' },
+    schema: EditStudentNicknameStateSchema,
+    shouldValidateOnChange: true,
     onChange: () => {
       if (!nicknameMutation.isPending) nicknameMutation.reset()
     },
-    onSubmit: (value) => {
-      if (nicknameMutation.isPending) return
-      const student = studentQuery.data
-      if (!student) return
-
-      const nickname = value.trim()
-      if (nickname === student.name) return
-
-      nicknameMutation.mutate({
-        path: { student_id: studentId },
-        body: { new_nickname: nickname },
-      })
-    },
   })
 
-  const avatarField = useField<Avatar>(AVATARS[0], {
-    schema: EditStudentAvatarStateSchema.entries.avatar,
+  const avatarForm = useForm<{ avatar: Avatar }>({
+    initialValues: { avatar: AVATARS[0] },
+    schema: EditStudentAvatarStateSchema,
+    shouldValidateOnChange: true,
     onChange: () => {
       if (!avatarMutation.isPending) avatarMutation.reset()
     },
-    onSubmit: (value) => {
-      if (avatarMutation.isPending) return
-      const student = studentQuery.data
-      if (!student) return
-      if (value === currentAvatar) return
+  })
 
-      avatarMutation.mutate({
-        path: { student_id: studentId },
-        body: { new_avatar: value },
-      })
-    },
+  const handleSyncStudent = useEffectEvent((nickname: string, avatar: Avatar) => {
+    nicknameForm.handleChange('nickname', nickname)
+    avatarForm.handleChange('avatar', avatar)
   })
 
   useEffect(() => {
     const student = studentQuery.data
     if (!student) return
-    if (syncedStudentIdReference.current === student.id) return
-    syncedStudentIdReference.current = student.id
-    nicknameField.setValue(student.name)
-    avatarField.setValue(AVATARS.find((candidate) => candidate === student.avatar) ?? AVATARS[0])
-  }, [studentQuery.data, nicknameField, avatarField])
+    if (syncedStudentIdRef.current === student.id) return
+    syncedStudentIdRef.current = student.id
+    handleSyncStudent(
+      student.name,
+      AVATARS.find((candidate) => candidate === student.avatar) ?? AVATARS[0],
+    )
+  }, [studentQuery.data])
 
-  const handleSubmitNickname = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const submitNickname = nicknameForm.handleSubmit(async (values) => {
     if (nicknameMutation.isPending) return
-    void nicknameField.handleSubmit()
-  }
+    const student = studentQuery.data
+    if (!student) return
 
-  const handleSubmitAvatar = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+    const nickname = values.nickname.trim()
+    if (nickname === student.name) return
+
+    const path = { student_id: studentId }
+    try {
+      const data = await nicknameMutation.mutateAsync({
+        path,
+        body: { new_nickname: nickname },
+      })
+      queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
+      await invalidateStudentProfileCaches(queryClient, studentId)
+    } catch {
+      return
+    }
+  })
+
+  const submitAvatar = avatarForm.handleSubmit(async (values) => {
     if (avatarMutation.isPending) return
-    void avatarField.handleSubmit()
-  }
+    const student = studentQuery.data
+    if (!student) return
+    if (values.avatar === currentAvatar) return
+
+    const path = { student_id: studentId }
+    try {
+      const data = await avatarMutation.mutateAsync({
+        path,
+        body: { new_avatar: values.avatar },
+      })
+      queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
+      await invalidateStudentProfileCaches(queryClient, studentId)
+    } catch {
+      return
+    }
+  })
+
+  const handleSubmitNickname = submitNickname
+  const handleSubmitAvatar = submitAvatar
 
   const handleRetryNickname = () => {
     if (nicknameMutation.isPending) return
     nicknameMutation.reset()
-    void nicknameField.handleSubmit()
+    void submitNickname()
   }
 
   const handleRetryAvatar = () => {
     if (avatarMutation.isPending) return
     avatarMutation.reset()
-    void avatarField.handleSubmit()
+    void submitAvatar()
   }
 
   const handleRetry = () => {
@@ -144,8 +147,8 @@ export const useStudentEditPage = () => {
     })
   }
 
-  const nickname = nicknameField.value
-  const avatar = avatarField.value
+  const nickname = nicknameForm.values.nickname
+  const avatar = avatarForm.values.avatar
   const student = studentQuery.data ?? null
   const currentAvatar = student
     ? (AVATARS.find((candidate) => candidate === student.avatar) ?? AVATARS[0])
@@ -178,6 +181,6 @@ export const useStudentEditPage = () => {
       handleRetry,
       handleBack,
     },
-    features: { nicknameField, avatarField },
+    features: { nicknameForm, avatarForm },
   }
 }

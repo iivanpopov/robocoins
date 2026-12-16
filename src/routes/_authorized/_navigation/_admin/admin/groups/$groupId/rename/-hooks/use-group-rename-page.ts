@@ -1,11 +1,10 @@
 import { useParams } from '@tanstack/react-router'
-import type { SyntheticEvent } from 'react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
-import { useField } from '#/hooks/use-field'
-import { isNotFoundError } from '#/routes/-lib'
+import { useForm } from '#/hooks/use-form'
+import { isNotFoundError } from '#/routes/-lib/request-error'
 
-import { useGroupRecord } from '../../-hooks'
+import { useGroupRecord } from '../../-hooks/use-group-record'
 import { RenameGroupStateSchema } from '../../../-schemas'
 
 export const useGroupRenamePage = () => {
@@ -16,38 +15,39 @@ export const useGroupRenamePage = () => {
   const groupId = params.groupId
 
   const [renamedName, setRenamedName] = useState<string | null>(null)
-  const syncedGroupIdReference = useRef<number | null>(null)
+  const syncedGroupIdRef = useRef<number | null>(null)
 
   const groupData = useGroupRecord(groupId)
 
-  const nameField = useField(groupData.group?.name ?? '', {
-    schema: RenameGroupStateSchema.entries.name,
-    onSubmit: (value) => {
-      if (!groupData.group || renamedName) return
-      setRenamedName(value.trim())
-    },
+  const form = useForm({
+    initialValues: { name: groupData.group?.name ?? '' },
+    schema: RenameGroupStateSchema,
+    shouldValidateOnChange: true,
+  })
+
+  const handleSyncName = useEffectEvent((name: string) => {
+    form.handleChange('name', name)
   })
 
   useEffect(() => {
     const group = groupData.group
     if (!group) return
-    if (syncedGroupIdReference.current === group.id) return
-    syncedGroupIdReference.current = group.id
-    nameField.setValue(group.name)
-  }, [groupData.group, nameField])
+    if (syncedGroupIdRef.current === group.id) return
+    syncedGroupIdRef.current = group.id
+    handleSyncName(group.name)
+  }, [groupData.group])
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit((values) => {
     if (!groupData.group || renamedName) return
-    void nameField.handleSubmit()
-  }
+    setRenamedName(values.name.trim())
+  })
 
   const handleRetry = () => {
     if (groupData.groupQuery.isFetching) return
     void groupData.groupQuery.refetch()
   }
 
-  const name = nameField.value
+  const name = form.values.name
   const isUnchanged = !!groupData.group && name.trim() === groupData.group.name
   const isNotFound = isNotFoundError(groupData.groupQuery.error)
   const error = !isNotFound && groupData.groupQuery.isError ? groupData.groupQuery.error : null
@@ -66,6 +66,6 @@ export const useGroupRenamePage = () => {
     },
     queries: { group: groupData.groupQuery },
     functions: { handleSubmit, handleRetry },
-    features: { nameField },
+    features: { form },
   }
 }

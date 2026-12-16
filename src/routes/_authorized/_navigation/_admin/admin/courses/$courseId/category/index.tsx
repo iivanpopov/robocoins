@@ -2,13 +2,20 @@ import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams, useSearch } from '@tanstack/react-router'
 import * as v from 'valibot'
 
-import { Button, Field, IconButton, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import BooksBoldIcon from '~icons/ph/books-bold'
 
-import { CourseCategoryChips, CourseEmptyState, CourseForm, ResultPanel } from '../../-components'
-import { parseCourseIdParams } from '../../-lib'
-import { useCourseCategoryPage } from './-hooks'
+import { Button, Field, IconButton, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+
+import { CourseCategoryChips } from '../../-components/course-category-chips'
+import { CourseEmptyState } from '../../-components/course-empty-state'
+import { CourseForm } from '../../-components/course-form'
+import { ResultPanel } from '../../-components/result-panel'
+import { parseCourseIdParams } from '../../-lib/parse-course-params'
+
+import { useCourseCategoryPage } from './-hooks/use-course-category-page'
 
 import styles from './index.module.css'
 
@@ -49,7 +56,7 @@ const CourseCategoryPage = () => {
       render={<Link to="/admin/courses/$courseId" params={{ courseId: state.courseId }} />}
       title={t('admin.courses.back-to-course')}
     >
-      <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+      <ArrowLeftBoldIcon />
     </IconButton>
   )
 
@@ -60,7 +67,7 @@ const CourseCategoryPage = () => {
         render={<Link to="/admin/courses/categories" />}
         title={t('admin.courses.categories.back')}
       >
-        <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+        <ArrowLeftBoldIcon />
       </IconButton>
     )
   }
@@ -90,7 +97,7 @@ const CourseCategoryPage = () => {
       )}
       {state.isNotFound && (
         <CourseEmptyState
-          icon="i-ph:books-bold"
+          icon={BooksBoldIcon}
           title={t('admin.courses.not-found.title')}
           description={t('admin.courses.not-found.description')}
         >
@@ -109,8 +116,8 @@ const CourseCategoryPage = () => {
           <Field>
             <Field.Label>{t('categories.label')}</Field.Label>
             <CourseCategoryChips.Root
-              value={features.categoryField.value}
-              onSelect={features.categoryField.handleChange}
+              value={features.form.values.category}
+              onSelect={(category) => features.form.handleChange('category', category)}
             >
               <CourseCategoryChips.Categories />
             </CourseCategoryChips.Root>

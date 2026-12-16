@@ -1,19 +1,23 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
 import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { queryClient } from '#/routes/-lib/query'
 
 import {
   AMOUNT_INPUT_MAX_LENGTH,
   EXPLANATION_MAX_LENGTH,
   TARIFF_INPUT_MAX_LENGTH,
 } from '../-constants'
-import { LocalDraftNotice } from './-components'
-import { useLocalSettingsPage } from './-hooks'
+
+import { LocalDraftNotice } from './-components/local-draft-notice'
+import { useLocalSettingsPage } from './-hooks/use-local-settings-page'
 
 import styles from './index.module.css'
 
@@ -30,7 +34,7 @@ const LocalSettingsPage = () => {
           render={<Link to="/admin/operations" />}
           title={t('admin.operations.back-to-list')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading className={styles.heading}>
           <Page.Title>{t('admin.operations.settings.title')}</Page.Title>
@@ -68,7 +72,7 @@ const LocalSettingsPage = () => {
                 id="operations-correction-student"
                 value={features.correctionForm.values.studentId}
                 onValueChange={(value) =>
-                  features.correctionForm.setValue('studentId', value ?? '')
+                  features.correctionForm.handleChange('studentId', value ?? '')
                 }
                 disabled={!state.students.length}
                 items={state.studentItems}
@@ -109,7 +113,7 @@ const LocalSettingsPage = () => {
                 placeholder={t('admin.operations.settings.correction.amount-placeholder')}
                 value={features.correctionForm.values.amount}
                 onChange={(event) =>
-                  features.correctionForm.setValue('amount', event.currentTarget.value)
+                  features.correctionForm.handleChange('amount', event.currentTarget.value)
                 }
                 aria-invalid={!!features.correctionForm.errors.amount}
               />
@@ -130,7 +134,7 @@ const LocalSettingsPage = () => {
                 placeholder={t('admin.operations.settings.correction.explanation-placeholder')}
                 value={features.correctionForm.values.explanation}
                 onChange={(event) =>
-                  features.correctionForm.setValue('explanation', event.currentTarget.value)
+                  features.correctionForm.handleChange('explanation', event.currentTarget.value)
                 }
                 aria-invalid={!!features.correctionForm.errors.explanation}
               />
@@ -168,7 +172,9 @@ const LocalSettingsPage = () => {
               </div>
               <div className={styles.draftRow}>
                 <dt>{t('admin.operations.settings.correction.amount')}</dt>
-                <dd>{t('coins.unit', { count: state.correctionDraft.amount })}</dd>
+                <dd>
+                  {`${t('coins.amount', { count: state.correctionDraft.amount })} ${t('coins.unit', { count: state.correctionDraft.amount })}`}
+                </dd>
               </div>
               <div className={styles.draftRow}>
                 <dt>{t('admin.operations.settings.correction.explanation')}</dt>
@@ -231,7 +237,7 @@ const LocalSettingsPage = () => {
                             aria-invalid={isInvalidTariff}
                             aria-describedby={(isInvalidTariff && errorId) || undefined}
                             onChange={(event) =>
-                              features.tariffForm.setValue('tariffs', {
+                              features.tariffForm.handleChange('tariffs', {
                                 ...features.tariffForm.values.tariffs,
                                 [reason.reason]: event.target.value,
                               })
@@ -284,12 +290,10 @@ const LocalSettingsPage = () => {
 }
 
 export const Route = createFileRoute('/_authorized/_navigation/_admin/admin/operations/settings/')({
-  loader: async (props) => {
+  loader: async () => {
     await Promise.all([
-      props.context.queryClient
-        .query(getAllStudentsStudentGetQueryOptions())
-        .catch(() => undefined),
-      props.context.queryClient
+      queryClient.query(getAllStudentsStudentGetQueryOptions()).catch(() => undefined),
+      queryClient
         .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
         .catch(() => undefined),
     ])

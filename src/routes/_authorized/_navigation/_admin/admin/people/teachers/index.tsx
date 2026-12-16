@@ -1,13 +1,17 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
-import { Button, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import PlusBoldIcon from '~icons/ph/plus-bold'
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
 
-import { TeacherRow, TeacherSearch } from './-components'
-import { useTeachersPage } from './-hooks'
+import { Button, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { isForbiddenError } from '#/routes/-lib/request-error'
+
+import { TeacherRow } from './-components/teacher-row'
+import { TeacherSearch } from './-components/teacher-search'
+import { useTeachersPage } from './-hooks/use-teachers-page'
 
 import styles from './index.module.css'
 
@@ -28,7 +32,7 @@ const TeachersPage = () => {
         </Page.Heading>
         <Page.Actions>
           <Button type="button" onClick={functions.handleRegister}>
-            <span aria-hidden="true" className="i-ph:plus-bold" />
+            <PlusBoldIcon />
             {t('action.register')}
           </Button>
         </Page.Actions>
@@ -51,7 +55,7 @@ const TeachersPage = () => {
       )}
       {state.isReady && !state.teachers.length && (
         <div className={styles.empty}>
-          <span aria-hidden="true" className="i-ph:users-three-bold" />
+          <UsersThreeBoldIcon />
           <p>
             {state.hasSearch && t('admin.teachers.search.empty')}
             {!state.hasSearch && t('teachers.empty')}

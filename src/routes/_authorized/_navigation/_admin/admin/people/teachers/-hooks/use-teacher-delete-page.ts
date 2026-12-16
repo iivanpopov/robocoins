@@ -1,11 +1,11 @@
 import { useParams } from '@tanstack/react-router'
-import type { SyntheticEvent } from 'react'
 import { useState } from 'react'
-import * as v from 'valibot'
 
-import { useField } from '#/hooks/use-field'
+import { useDisclosure } from '#/hooks/use-disclosure'
+import { useForm } from '#/hooks/use-form'
 
 import { DeleteTeacherStateSchema } from '../-schemas'
+
 import { useTeacherRecord } from './use-teacher-record'
 
 export const useTeacherDeletePage = () => {
@@ -15,49 +15,43 @@ export const useTeacherDeletePage = () => {
 
   const teacherId = params.userId
 
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const dialog = useDisclosure()
   const [isDeletedLocally, setIsDeletedLocally] = useState(false)
 
   const teacherData = useTeacherRecord(teacherId)
 
-  const confirmationField = useField('', {
-    schema: v.pipe(
-      v.string('invalid'),
-      v.trim(),
-      v.check((value) => v.is(DeleteTeacherStateSchema.entries.confirmation, value), 'invalid'),
-      v.check(() => teacherData.state.isAvailable, 'unavailable'),
-      v.check((value) => value === teacherData.state.name, 'mismatch'),
-    ),
-    onSubmit: (value) => {
-      if (!teacherData.state.isAvailable || isDeletedLocally) return
-      if (value.trim() !== teacherData.state.name) return
-      setIsDialogOpen(true)
-    },
+  const form = useForm({
+    initialValues: { confirmation: '' },
+    schema: DeleteTeacherStateSchema,
+    shouldValidateOnChange: true,
   })
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit((values) => {
     if (!teacherData.state.isAvailable || isDeletedLocally) return
-    void confirmationField.handleSubmit()
-  }
+    if (values.confirmation !== teacherData.state.name) {
+      form.setError('confirmation', 'mismatch')
+      return
+    }
+    dialog.open()
+  })
 
   const handleDialogOpenChange = (isOpen: boolean) => {
-    setIsDialogOpen(isOpen)
+    dialog.toggle(isOpen)
   }
 
   const handleConfirmDelete = () => {
     if (!teacherData.state.isAvailable || isDeletedLocally) return
-    setIsDialogOpen(false)
+    dialog.close()
     setIsDeletedLocally(true)
   }
 
-  const confirmation = confirmationField.value
+  const confirmation = form.values.confirmation
 
   return {
     state: {
       ...teacherData.state,
       confirmation,
-      isDialogOpen,
+      isDialogOpen: dialog.isOpen,
       isDeletedLocally,
     },
     queries: teacherData.queries,
@@ -67,6 +61,6 @@ export const useTeacherDeletePage = () => {
       handleConfirmDelete,
       handleRetry: teacherData.functions.handleRetry,
     },
-    features: { confirmationField },
+    features: { form },
   }
 }

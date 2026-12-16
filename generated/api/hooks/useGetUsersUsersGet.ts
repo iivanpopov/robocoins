@@ -13,7 +13,7 @@ export const getUsersUsersGetQueryKey = () => [{ url: '/users' }] as const
 
 type GetUsersUsersGetQueryKey = ReturnType<typeof getUsersUsersGetQueryKey>
 
-export function getUsersUsersGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getUsersUsersGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getUsersUsersGetQueryKey()
   return queryOptions<GetUsersUsersGetStatus200, ResponseErrorConfig<Error>, GetUsersUsersGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getUsersUsersGetQueryOptions(config: Partial<Omit<RequestConfig,
 }
 
 /**
+ * `GET /users`
  * @summary Get Users
- * {@link /users}
  */
 export function useGetUsersUsersGet<TData = GetUsersUsersGetStatus200, TQueryData = GetUsersUsersGetStatus200, TQueryKey extends QueryKey = GetUsersUsersGetQueryKey>(options: {
   query?: Partial<QueryObserverOptions<GetUsersUsersGetStatus200, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

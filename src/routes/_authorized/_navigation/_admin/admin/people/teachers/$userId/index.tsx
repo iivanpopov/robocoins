@@ -1,14 +1,17 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute } from '@tanstack/react-router'
 
-import { IconButton, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
 
-import { TeacherGroupRow, TeacherUnavailable } from '../-components'
-import { useTeacherProfilePage } from '../-hooks'
-import { parseTeacherIdParams } from '../-lib'
+import { IconButton, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { isForbiddenError } from '#/routes/-lib/request-error'
+
+import { TeacherGroupRow } from '../-components/teacher-group-row'
+import { TeacherUnavailable } from '../-components/teacher-unavailable'
+import { useTeacherProfilePage } from '../-hooks/use-teacher-profile-page'
+import { parseTeacherIdParams } from '../-lib/parse-teacher-params'
 
 import styles from './index.module.css'
 
@@ -29,7 +32,7 @@ const TeacherProfilePage = () => {
           title={t('admin.teachers.profile.back')}
           aria-label={t('admin.teachers.profile.back')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{state.name ?? t('role.teacher')}</Page.Title>

@@ -4,31 +4,40 @@ export const noCommentsRule = defineRule({
   meta: {
     type: 'suggestion',
     docs: {
-      description: 'Disallow comments except // @unocss-include at line 1 of non-.tsx files',
+      description:
+        'Disallow noise and JSX comments; allow // WHY: explanations, JSDoc blocks, and lint directives',
     },
     schema: [],
   },
   createOnce: (context) => ({
     Program: () => {
       const comments = context.sourceCode.getAllComments()
+      const sourceText = context.sourceCode.text
       const isTsx = context.filename.endsWith('.tsx')
 
       for (const comment of comments) {
         const trimmed = comment.value.trim()
-        const isAllowedUnocss =
-          !isTsx &&
-          comment.type === 'Line' &&
-          comment.loc.start.line === 1 &&
-          trimmed === '@unocss-include'
-        const isAllowedLintIgnore = /^(?:eslint|oxlint)-disable(?:-next-line|-line)?\b/.test(
-          trimmed,
-        )
+        const isInsideJsxContainer =
+          isTsx &&
+          comment.type === 'Block' &&
+          sourceText.slice(0, comment.range[0]).trimEnd().endsWith('{') &&
+          sourceText.slice(comment.range[1]).trimStart().startsWith('}')
+        const isAllowedLintIgnore =
+          !isInsideJsxContainer && /^(?:eslint|oxlint)-disable(?:-next-line|-line)?\b/.test(trimmed)
+        const isAllowedWhy =
+          !isInsideJsxContainer && comment.type === 'Line' && /^WHY:\s+\S/.test(trimmed)
+        const isAllowedJsdoc =
+          !isInsideJsxContainer &&
+          comment.type === 'Block' &&
+          comment.value.startsWith('*') &&
+          !comment.value.startsWith('**') &&
+          !!comment.value.slice(1).trim().length
 
-        if (!isAllowedUnocss && !isAllowedLintIgnore) {
+        if (!isAllowedLintIgnore && !isAllowedWhy && !isAllowedJsdoc) {
           context.report({
             loc: comment.loc,
             message:
-              'Comments are not allowed. Only // @unocss-include on line 1 of non-.tsx files is permitted.',
+              'Comments are restricted. Use // WHY: <reason> for non-obvious workarounds or JSDoc (/** ... */) for public APIs.',
           })
         }
       }

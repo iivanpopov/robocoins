@@ -1,13 +1,16 @@
 import { useTranslate } from '@kanjou/react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
-import { Button, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
+import MedalBoldIcon from '~icons/ph/medal-bold'
+import PlusBoldIcon from '~icons/ph/plus-bold'
 
-import { AchievementRow } from './-components'
-import { useAdminAchievementsPage } from './-hooks'
-import { getAchievementError } from './-lib'
+import { Button, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+
+import { AchievementRow } from './-components/achievement-row'
+import { useAdminAchievementsPage } from './-hooks/use-admin-achievements-page'
+import { getAchievementError } from './-lib/get-achievement-request-error'
 
 import styles from './index.module.css'
 
@@ -27,7 +30,7 @@ const AdminAchievementsPage = () => {
         </Page.Heading>
         <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/achievements/create" />}>
-            <span className="i-ph:plus-bold" aria-hidden="true" />
+            <PlusBoldIcon />
             {t('admin.achievements.add')}
           </Button>
         </Page.Actions>
@@ -47,7 +50,7 @@ const AdminAchievementsPage = () => {
 
       {!state.isPending && !state.isError && !state.achievements.length && (
         <div className={styles.empty}>
-          <span className="i-ph:medal-bold" aria-hidden="true" />
+          <MedalBoldIcon />
           <p>{t('admin.achievements.empty')}</p>
           <Button nativeButton={false} render={<Link to="/admin/achievements/create" />}>
             {t('admin.achievements.add')}

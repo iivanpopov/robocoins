@@ -13,7 +13,7 @@ export const getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey = ({ quer
 
 type GetBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey = ReturnType<typeof getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey>
 
-export function getBalanceLeaderboardStudentLeaderboardBalanceGetQueryOptions({ query }: GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions = {}, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getBalanceLeaderboardStudentLeaderboardBalanceGetQueryOptions({ query }: GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions = {}, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey({ query })
   return queryOptions<GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus200, ResponseErrorConfig<GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus422>, GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getBalanceLeaderboardStudentLeaderboardBalanceGetQueryOptions({ 
 }
 
 /**
+ * `GET /student/leaderboard/balance`
  * @summary Get Balance Leaderboard
- * {@link /student/leaderboard/balance}
  */
 export function useGetBalanceLeaderboardStudentLeaderboardBalanceGet<TData = GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus200, TQueryData = GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus200, TQueryKey extends QueryKey = GetBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey>({ query }: { query?: GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions['query'] | (() => GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions['query']) } = {}, options: {
   query?: Partial<QueryObserverOptions<GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus200, ResponseErrorConfig<GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

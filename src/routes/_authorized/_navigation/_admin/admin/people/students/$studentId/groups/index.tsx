@@ -1,14 +1,19 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { AlertDialog, Button, IconButton, Loader, SectionHeader, Select } from '#/components/ui'
-import { LearningCard, RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { UserAvatar } from '#/routes/-components/user-avatar'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
 
-import { parseStudentIdParams } from '../-lib'
-import { MembershipResultPanel } from '../../../../-components'
-import { useStudentGroupsPage } from './-hooks'
+import { AlertDialog, Button, IconButton, Loader, SectionHeader, Select } from '#/components/ui'
+import { LearningCard } from '#/routes/-components/learning-card'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { UserAvatar } from '#/routes/-components/user-avatar'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+
+import { parseStudentIdParams } from '../-lib/parse-student-id-params'
+import { MembershipResultPanel } from '../../../../-components/membership-result-panel'
+
+import { useStudentGroupsPage } from './-hooks/use-student-groups-page'
 
 import styles from './index.module.css'
 
@@ -36,21 +41,21 @@ const StudentGroupsPage = () => {
     value: String(group.id),
     label: t('admin.membership.group-option', {
       course: group.courseName,
-      group: group.name,
+      group: formatGroupSchedule(group.name, t),
     }),
   }))
   const transferSourceItems = state.memberships.map((group) => ({
     value: String(group.id),
     label: t('admin.membership.group-option', {
       course: group.courseName,
-      group: group.name,
+      group: formatGroupSchedule(group.name, t),
     }),
   }))
   const transferTargetItems = state.targetGroups.map((group) => ({
     value: String(group.id),
     label: t('admin.membership.group-option', {
       course: group.courseName,
-      group: group.name,
+      group: formatGroupSchedule(group.name, t),
     }),
   }))
 
@@ -64,7 +69,7 @@ const StudentGroupsPage = () => {
           }
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.students.groups.title')}</Page.Title>
@@ -250,7 +255,9 @@ const StudentGroupsPage = () => {
                     <LearningCard.Row>
                       <LearningCard.Content>
                         <LearningCard.Title>{group.courseName}</LearningCard.Title>
-                        <LearningCard.Description>{group.name}</LearningCard.Description>
+                        <LearningCard.Description>
+                          {formatGroupSchedule(group.name, t)}
+                        </LearningCard.Description>
                       </LearningCard.Content>
                     </LearningCard.Row>
                     <LearningCard.Actions>
@@ -259,7 +266,7 @@ const StudentGroupsPage = () => {
                         onClick={() => functions.handleOpenRemoveDialog(group.id)}
                         disabled={state.membership.isOperating}
                         aria-label={t('admin.students.groups.memberships.remove-label', {
-                          group: group.name,
+                          group: formatGroupSchedule(group.name, t),
                         })}
                       >
                         {t('admin.students.groups.memberships.remove')}

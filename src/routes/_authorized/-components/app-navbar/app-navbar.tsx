@@ -2,7 +2,7 @@ import { useTranslate } from '@kanjou/react'
 
 import { Navbar } from '#/components/ui'
 
-import { useAppNavbar } from './hooks'
+import { useAppNavbar } from './hooks/use-app-navbar'
 
 import styles from './app-navbar.module.css'
 
@@ -20,7 +20,7 @@ export const AppNavbar = () => {
           onClick={() => navbar.handleNavigate(item.to)}
           aria-label={t(item.label)}
         >
-          <div aria-hidden="true" className={item.icon} />
+          <item.Icon />
           <span>{t(item.label)}</span>
         </Navbar.Item>
       ))}

@@ -1,2 +1,2 @@
 export * from './register-provider'
-export { useRegisterDraft } from './hooks'
+export { useRegisterDraft } from './hooks/use-register-draft'

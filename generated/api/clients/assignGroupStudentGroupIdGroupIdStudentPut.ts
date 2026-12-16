@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { AssignGroupStudentGroupIdGroupIdStudentPutOptions, AssignGroupStudentGroupIdGroupIdStudentPutResponses } from '../types/AssignGroupStudentGroupIdGroupIdStudentPut'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `PUT /group/id/{group_id}/student`
  * @summary Assign Group Student
- * {@link /group/id/:group_id/student}
  */
 export function assignGroupStudentGroupIdGroupIdStudentPut<ThrowOnError extends boolean = true>(options: Options<AssignGroupStudentGroupIdGroupIdStudentPutOptions, ThrowOnError>): Unwrappable<RequestResult<AssignGroupStudentGroupIdGroupIdStudentPutResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'PUT', url: '/group/id/{group_id}/student', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<AssignGroupStudentGroupIdGroupIdStudentPutResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<AssignGroupStudentGroupIdGroupIdStudentPutResponses, ThrowOnError>({ method: 'PUT', url: '/group/id/{group_id}/student', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

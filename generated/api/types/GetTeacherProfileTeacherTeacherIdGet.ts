@@ -8,25 +8,25 @@ import type { TeacherProfileResponse } from './TeacherProfileResponse'
 
 export type GetTeacherProfileTeacherTeacherIdGetPath = {
   teacher_id: number;
-};
+}
 
-export type GetTeacherProfileTeacherTeacherIdGetStatus200 = TeacherProfileResponse;
+export type GetTeacherProfileTeacherTeacherIdGetStatus200 = TeacherProfileResponse
 
-export type GetTeacherProfileTeacherTeacherIdGetStatus422 = HTTPValidationError;
+export type GetTeacherProfileTeacherTeacherIdGetStatus422 = HTTPValidationError
 
 export type GetTeacherProfileTeacherTeacherIdGetOptions = {
   body?: never;
   path: GetTeacherProfileTeacherTeacherIdGetPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type GetTeacherProfileTeacherTeacherIdGetResponses = {
   '200': GetTeacherProfileTeacherTeacherIdGetStatus200;
   '422': GetTeacherProfileTeacherTeacherIdGetStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type GetTeacherProfileTeacherTeacherIdGetResponse = GetTeacherProfileTeacherTeacherIdGetStatus200;
+export type GetTeacherProfileTeacherTeacherIdGetResponse = GetTeacherProfileTeacherTeacherIdGetStatus200

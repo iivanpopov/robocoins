@@ -25,4 +25,4 @@ export type TeacherRegistrationResponse = {
    */
   role?: UserRoleKey;
   access_code: string;
-};
+}

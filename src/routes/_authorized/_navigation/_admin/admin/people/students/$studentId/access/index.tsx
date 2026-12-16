@@ -1,15 +1,19 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { UserAvatar } from '#/routes/-components/user-avatar'
-import { getHttpStatus, isNotFoundError } from '#/routes/-lib'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import CheckBoldIcon from '~icons/ph/check-bold'
+import CopyBoldIcon from '~icons/ph/copy-bold'
 
-import { parseStudentIdParams } from '../-lib'
-import { useStudentAccessPage } from './-hooks'
+import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { UserAvatar } from '#/routes/-components/user-avatar'
+import { getHttpStatus, isNotFoundError } from '#/routes/-lib/request-error'
+
+import { parseStudentIdParams } from '../-lib/parse-student-id-params'
+
+import { useStudentAccessPage } from './-hooks/use-student-access-page'
 
 import styles from './index.module.css'
 
@@ -55,7 +59,7 @@ const StudentAccessPage = () => {
           }
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('students.access.title')}</Page.Title>
@@ -117,12 +121,8 @@ const StudentAccessPage = () => {
                     onClick={features.clipboard.functions.handleCopy}
                     disabled={mutations.reset.isPending}
                   >
-                    {features.clipboard.state.isCopied && (
-                      <span aria-hidden="true" className="i-ph:check-bold" />
-                    )}
-                    {!features.clipboard.state.isCopied && (
-                      <span aria-hidden="true" className="i-ph:copy-bold" />
-                    )}
+                    {features.clipboard.state.isCopied && <CheckBoldIcon />}
+                    {!features.clipboard.state.isCopied && <CopyBoldIcon />}
                     {t('students.register.success.copy')}
                   </Button>
                   <Button
@@ -138,10 +138,8 @@ const StudentAccessPage = () => {
                 <p
                   role="status"
                   aria-live="polite"
-                  className={cn(
-                    styles.copyStatus,
-                    features.clipboard.state.isCopyError && styles.copyStatusError,
-                  )}
+                  className={styles.copyStatus}
+                  data-tone={(features.clipboard.state.isCopyError && 'error') || undefined}
                 >
                   {features.clipboard.state.isCopied && t('access.code.copied')}
                   {features.clipboard.state.isCopyError &&

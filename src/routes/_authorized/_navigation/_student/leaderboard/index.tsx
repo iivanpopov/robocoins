@@ -1,12 +1,15 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+
 import { IconButton, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { InlineError, Page } from '#/routes/-components'
+import { InlineError } from '#/routes/-components/inline-error'
+import { Page } from '#/routes/-components/page'
 
 import { LeaderboardRow, OwnPlace, Podium } from '../-components/leaderboard'
-import { useLeaderboardPage } from './-hooks'
+
+import { useLeaderboardPage } from './-hooks/use-leaderboard-page'
 
 import styles from './index.module.css'
 
@@ -25,7 +28,7 @@ const LeaderboardPage = () => {
     <Page.Root render={<main />} className={styles.page}>
       <Page.Header align="end" position="center">
         <IconButton nativeButton={false} render={<Link to="/" />} title={t('navigation.home')}>
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('leaderboard.title')}</Page.Title>
@@ -64,7 +67,7 @@ const LeaderboardPage = () => {
           {entries.map((entry) => (
             <li
               key={entry.student_id}
-              className={cn(entry.student_id === state.studentId && styles.current)}
+              data-current={entry.student_id === state.studentId || undefined}
             >
               <LeaderboardRow entry={entry} isCurrent={entry.student_id === state.studentId} />
             </li>

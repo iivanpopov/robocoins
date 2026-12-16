@@ -13,7 +13,7 @@ export const getStudentByIdStudentStudentIdGetQueryKey = ({ path }: Omit<GetStud
 
 type GetStudentByIdStudentStudentIdGetQueryKey = ReturnType<typeof getStudentByIdStudentStudentIdGetQueryKey>
 
-export function getStudentByIdStudentStudentIdGetQueryOptions({ path }: GetStudentByIdStudentStudentIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function getStudentByIdStudentStudentIdGetQueryOptions({ path }: GetStudentByIdStudentStudentIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getStudentByIdStudentStudentIdGetQueryKey({ path })
   return queryOptions<GetStudentByIdStudentStudentIdGetStatus200, ResponseErrorConfig<GetStudentByIdStudentStudentIdGetStatus422>, GetStudentByIdStudentStudentIdGetStatus200, typeof queryKey>({
    queryKey,
@@ -24,12 +24,12 @@ export function getStudentByIdStudentStudentIdGetQueryOptions({ path }: GetStude
 }
 
 /**
+ * `GET /student/{student_id}`
  * @summary Get Student By Id
- * {@link /student/:student_id}
  */
 export function useGetStudentByIdStudentStudentIdGet<TData = GetStudentByIdStudentStudentIdGetStatus200, TQueryData = GetStudentByIdStudentStudentIdGetStatus200, TQueryKey extends QueryKey = GetStudentByIdStudentStudentIdGetQueryKey>({ path }: { path: GetStudentByIdStudentStudentIdGetOptions['path'] | (() => GetStudentByIdStudentStudentIdGetOptions['path']) }, options: {
   query?: Partial<QueryObserverOptions<GetStudentByIdStudentStudentIdGetStatus200, ResponseErrorConfig<GetStudentByIdStudentStudentIdGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...resolvedOptions } = queryConfig

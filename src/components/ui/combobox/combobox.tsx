@@ -1,5 +1,9 @@
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox'
 
+import CaretDownBoldIcon from '~icons/ph/caret-down-bold'
+import CheckBoldIcon from '~icons/ph/check-bold'
+import XBoldIcon from '~icons/ph/x-bold'
+
 import { cn } from '#/lib/cn'
 
 import { Button } from '../button'
@@ -15,7 +19,7 @@ const ComboboxTrigger = ({ className, children, ...props }: ComboboxPrimitive.Tr
   return (
     <ComboboxPrimitive.Trigger {...props} className={cn(styles.trigger, className)}>
       {children}
-      <span aria-hidden="true" className={cn(styles.icon, 'i-ph:caret-down-bold')} />
+      <CaretDownBoldIcon className={styles.icon} />
     </ComboboxPrimitive.Trigger>
   )
 }
@@ -27,7 +31,7 @@ const ComboboxClear = ({ className, ...props }: ComboboxPrimitive.Clear.Props) =
       className={className}
       render={
         <InputGroup.Button size="xs">
-          <span aria-hidden="true" className="i-ph:x-bold" />
+          <XBoldIcon />
         </InputGroup.Button>
       }
     />
@@ -43,20 +47,17 @@ interface ComboboxInputProps extends Omit<ComboboxPrimitive.Input.Props, 'classN
 const ComboboxInput = ({
   className,
   children,
-  disabled = false,
+  disabled,
   showTrigger = true,
   showClear = false,
   ...props
 }: ComboboxInputProps) => {
   return (
     <InputGroup.Root className={className}>
-      <ComboboxPrimitive.Input render={<InputGroup.Input disabled={disabled} />} {...props} />
+      <ComboboxPrimitive.Input render={<InputGroup.Input />} disabled={disabled} {...props} />
       <InputGroup.Addon align="inline-end">
         {showTrigger && (
-          <ComboboxTrigger
-            render={<InputGroup.Button size="xs" disabled={disabled} />}
-            disabled={disabled}
-          />
+          <ComboboxTrigger render={<InputGroup.Button size="xs" />} disabled={disabled} />
         )}
         {showClear && <ComboboxClear disabled={disabled} />}
       </InputGroup.Addon>
@@ -109,10 +110,7 @@ const ComboboxItem = ({ className, children, ...props }: ComboboxPrimitive.Item.
   return (
     <ComboboxPrimitive.Item {...props} className={cn(styles.item, className)}>
       {children}
-      <ComboboxPrimitive.ItemIndicator
-        className={styles.indicator}
-        render={<span aria-hidden="true" className="i-ph:check-bold" />}
-      />
+      <ComboboxPrimitive.ItemIndicator className={styles.indicator} render={<CheckBoldIcon />} />
     </ComboboxPrimitive.Item>
   )
 }
@@ -154,7 +152,7 @@ const ComboboxChip = ({ className, children, showRemove = true, ...props }: Comb
           className={styles.chipRemove}
           render={
             <Button variant="ghost" size="sm">
-              <span aria-hidden="true" className="i-ph:x-bold" />
+              <XBoldIcon />
             </Button>
           }
         />

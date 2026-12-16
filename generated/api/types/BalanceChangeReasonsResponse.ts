@@ -17,4 +17,4 @@ export type BalanceChangeReasonsResponse = {
    */
   code?: number;
   reasons: BalanceChangeReasonItem[];
-};
+}

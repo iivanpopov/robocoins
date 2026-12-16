@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const editStudentAvatarStudentStudentIdAvatarPatchMutationKey = () => [{ url: '/student/:student_id/avatar' }] as const
 
-export function editStudentAvatarStudentStudentIdAvatarPatchMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function editStudentAvatarStudentStudentIdAvatarPatchMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = editStudentAvatarStudentStudentIdAvatarPatchMutationKey()
   return mutationOptions<EditStudentAvatarStudentStudentIdAvatarPatchStatus200, ResponseErrorConfig<EditStudentAvatarStudentStudentIdAvatarPatchStatus422>, EditStudentAvatarStudentStudentIdAvatarPatchOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function editStudentAvatarStudentStudentIdAvatarPatchMutationOptions<TCon
 }
 
 /**
+ * `PATCH /student/{student_id}/avatar`
  * @summary Edit Student Avatar
- * {@link /student/:student_id/avatar}
  */
 export function useEditStudentAvatarStudentStudentIdAvatarPatch<TContext>(options: {
   mutation?: UseMutationOptions<EditStudentAvatarStudentStudentIdAvatarPatchStatus200, ResponseErrorConfig<EditStudentAvatarStudentStudentIdAvatarPatchStatus422>, EditStudentAvatarStudentStudentIdAvatarPatchOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

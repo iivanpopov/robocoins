@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const removeGroupStudentGroupIdGroupIdStudentStudentIdDeleteMutationKey = () => [{ url: '/group/id/:group_id/student/:student_id' }] as const
 
-export function removeGroupStudentGroupIdGroupIdStudentStudentIdDeleteMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function removeGroupStudentGroupIdGroupIdStudentStudentIdDeleteMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = removeGroupStudentGroupIdGroupIdStudentStudentIdDeleteMutationKey()
   return mutationOptions<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus200, ResponseErrorConfig<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus422>, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function removeGroupStudentGroupIdGroupIdStudentStudentIdDeleteMutationOp
 }
 
 /**
+ * `DELETE /group/id/{group_id}/student/{student_id}`
  * @summary Remove Group Student
- * {@link /group/id/:group_id/student/:student_id}
  */
 export function useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete<TContext>(options: {
   mutation?: UseMutationOptions<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus200, ResponseErrorConfig<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus422>, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

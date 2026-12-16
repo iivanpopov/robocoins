@@ -8,25 +8,25 @@ import type { HTTPValidationError } from './HTTPValidationError'
 
 export type GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetPath = {
   student_id: number;
-};
+}
 
-export type GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetStatus200 = AchievementResponse[];
+export type GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetStatus200 = AchievementResponse[]
 
-export type GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetStatus422 = HTTPValidationError;
+export type GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetStatus422 = HTTPValidationError
 
 export type GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetOptions = {
   body?: never;
   path: GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetPath;
   query?: never;
   headers?: never;
-};
+}
 
 export type GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetResponses = {
   '200': GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetStatus200;
   '422': GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetStatus422;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetResponse = GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetStatus200;
+export type GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetResponse = GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetStatus200

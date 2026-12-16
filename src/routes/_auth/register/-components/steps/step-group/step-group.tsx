@@ -1,12 +1,14 @@
 import { useTranslate } from '@kanjou/react'
 
-import { Drawer, Button, Loader, Typography } from '#/components/ui'
-import { LearningCard } from '#/routes/-components'
-import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-lib'
-import { AuthLayout } from '#/routes/_auth/-components'
+import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
 
-import { useStepGroup } from './hooks'
+import { Drawer, Button, Loader, Typography } from '#/components/ui'
+import { LearningCard } from '#/routes/-components/learning-card'
+import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
+import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
+
+import { useStepGroup } from './hooks/use-step-group'
 
 import styles from './step-group.module.css'
 
@@ -66,7 +68,7 @@ export const StepGroup = () => {
         })}
         {queries.courses.isSuccess && state.hasSelectionError && (
           <AuthLayout.Error>
-            <span aria-hidden="true" className="i-ph:warning-circle-bold" />
+            <WarningCircleBoldIcon />
             {t('error.group-required')}
           </AuthLayout.Error>
         )}

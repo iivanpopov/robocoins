@@ -8,4 +8,4 @@ export const RegisterStudentFormSchema = v.object({
   groupIds: v.pipe(v.array(v.number()), v.minLength(1)),
 })
 
-export type RegisterStudentFormValues = v.InferOutput<typeof RegisterStudentFormSchema>
+export type RegisterStudentForm = v.InferOutput<typeof RegisterStudentFormSchema>

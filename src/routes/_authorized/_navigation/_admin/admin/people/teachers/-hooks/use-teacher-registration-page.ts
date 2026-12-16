@@ -2,12 +2,11 @@ import { useTranslate } from '@kanjou/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
-import type { SyntheticEvent } from 'react'
 
 import { getUsersUsersGetQueryKey } from '#/api/hooks/useGetUsersUsersGet'
 import { useRegisterTeacherTeacherRegisterPost } from '#/api/hooks/useRegisterTeacherTeacherRegisterPost'
 import { toast } from '#/components/ui'
-import { useField } from '#/hooks/use-field'
+import { useForm } from '#/hooks/use-form'
 
 import { TeacherRegistrationSchema } from '../-schemas'
 
@@ -23,19 +22,14 @@ export const useTeacherRegistrationPage = () => {
   const registerMutation = useRegisterTeacherTeacherRegisterPost({
     mutation: {
       retry: false,
-      onSuccess: async () => {
-        await queryClient.invalidateQueries({ queryKey: getUsersUsersGetQueryKey() })
-      },
     },
   })
 
-  const nameField = useField('', {
-    schema: TeacherRegistrationSchema.entries.name,
+  const form = useForm({
+    initialValues: { name: '' },
+    schema: TeacherRegistrationSchema,
+    shouldValidateOnChange: true,
     onChange: () => registerMutation.reset(),
-    onSubmit: (value) => {
-      if (registerMutation.isPending) return
-      registerMutation.mutate({ body: { name: value.trim() } })
-    },
   })
 
   useEffect(() => {
@@ -44,11 +38,15 @@ export const useTeacherRegistrationPage = () => {
     }
   }, [])
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = form.handleSubmit(async (values) => {
     if (registerMutation.isPending) return
-    void nameField.handleSubmit()
-  }
+    try {
+      await registerMutation.mutateAsync({ body: { name: values.name.trim() } })
+      await queryClient.invalidateQueries({ queryKey: getUsersUsersGetQueryKey() })
+    } catch {
+      return
+    }
+  })
 
   const handleBack = () => {
     if (registerMutation.isPending) return
@@ -59,7 +57,7 @@ export const useTeacherRegistrationPage = () => {
     if (registerMutation.isPending) return
     registerMutation.reset()
     setIsCopied(false)
-    nameField.reset()
+    form.reset()
   }
 
   const copyAccessCode = async (accessCode: string) => {
@@ -90,6 +88,6 @@ export const useTeacherRegistrationPage = () => {
       handleRegisterAnother,
       handleCopyCode,
     },
-    features: { nameField },
+    features: { form },
   }
 }

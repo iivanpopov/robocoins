@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const createGroupGroupCreatePostMutationKey = () => [{ url: '/group/create' }] as const
 
-export function createGroupGroupCreatePostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function createGroupGroupCreatePostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = createGroupGroupCreatePostMutationKey()
   return mutationOptions<CreateGroupGroupCreatePostStatus200, ResponseErrorConfig<CreateGroupGroupCreatePostStatus422>, CreateGroupGroupCreatePostOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function createGroupGroupCreatePostMutationOptions<TContext = unknown>(co
 }
 
 /**
+ * `POST /group/create`
  * @summary Create Group
- * {@link /group/create}
  */
 export function useCreateGroupGroupCreatePost<TContext>(options: {
   mutation?: UseMutationOptions<CreateGroupGroupCreatePostStatus200, ResponseErrorConfig<CreateGroupGroupCreatePostStatus422>, CreateGroupGroupCreatePostOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

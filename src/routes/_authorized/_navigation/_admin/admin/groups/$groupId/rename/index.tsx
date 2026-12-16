@@ -1,14 +1,20 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
 
-import { GroupEmptyState, GroupForm, GroupResultPanel } from '../../-components'
-import { parseGroupIdParams } from '../../-lib'
-import { useGroupRenamePage } from './-hooks'
+import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { isForbiddenError } from '#/routes/-lib/request-error'
+
+import { GroupEmptyState } from '../../-components/group-empty-state'
+import { GroupForm } from '../../-components/group-form'
+import { GroupResultPanel } from '../../-components/group-result-panel'
+import { parseGroupIdParams } from '../../-lib/parse-group-params'
+
+import { useGroupRenamePage } from './-hooks/use-group-rename-page'
 
 const GroupRenameRoute = () => {
   const params = useParams({
@@ -40,7 +46,7 @@ const GroupRenamePage = () => {
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
           title={t('admin.groups.back-to-group')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.groups.rename.title')}</Page.Title>
@@ -62,7 +68,7 @@ const GroupRenamePage = () => {
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:users-three-bold"
+          icon={UsersThreeBoldIcon}
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >
@@ -84,14 +90,14 @@ const GroupRenamePage = () => {
             <Input
               id="group-rename-name"
               name="name"
-              value={features.nameField.value}
+              value={features.form.values.name}
               placeholder={t('admin.groups.create.name-placeholder')}
               autoComplete="off"
-              aria-invalid={!!features.nameField.error}
-              onChange={(event) => features.nameField.handleChange(event.target.value)}
-              onBlur={features.nameField.handleBlur}
+              aria-invalid={!!features.form.errors.name}
+              onChange={(event) => features.form.handleChange('name', event.target.value)}
+              onBlur={() => features.form.handleBlur('name')}
             />
-            {!!features.nameField.error && (
+            {!!features.form.errors.name && (
               <Field.Error>{t('admin.groups.create.name-error')}</Field.Error>
             )}
             {state.isUnchanged && (

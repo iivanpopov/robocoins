@@ -5,14 +5,14 @@
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
 import type { CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponses } from '../types/CancelStudentTransactionStudentTransactionsTransactionIdCancelPost'
-import { client, withUnwrap } from '../.kubb/client'
+import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
 
 /**
+ * `POST /student/transactions/{transaction_id}/cancel`
  * @summary Cancel Student Transaction
- * {@link /student/transactions/:transaction_id/cancel}
  */
 export function cancelStudentTransactionStudentTransactionsTransactionIdCancelPost<ThrowOnError extends boolean = true>(options: Options<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, ThrowOnError>): Unwrappable<RequestResult<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options
+  const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(request({ method: 'POST', url: '/student/transactions/{transaction_id}/cancel', ...config, throwOnError: config.throwOnError ?? true }) as Promise<RequestResult<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponses, ThrowOnError>>)
+  return withUnwrap(apiClient<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponses, ThrowOnError>({ method: 'POST', url: '/student/transactions/{transaction_id}/cancel', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

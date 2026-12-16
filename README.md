@@ -1,1 +1,1 @@
-idea author https://github.com/VladRys
+Original idea: [VladRys](https://github.com/VladRys).

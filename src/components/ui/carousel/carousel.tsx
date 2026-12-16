@@ -5,8 +5,8 @@ import { usePrefersReducedMotion } from '#/hooks/use-reduced-motion'
 import { cn } from '#/lib/cn'
 import { prefersReducedMotion } from '#/lib/motion'
 
-import { useCarousel } from './hooks'
-import { type CarouselApi, CarouselContext } from './lib'
+import { useCarousel } from './hooks/use-carousel'
+import { type CarouselApi, CarouselContext } from './lib/carousel-context'
 
 import styles from './carousel.module.css'
 
@@ -112,7 +112,12 @@ const CarouselContent = ({ className, ...props }: CarouselContentProps) => {
   const carousel = useCarousel()
 
   return (
-    <div ref={carousel.carouselRef} className={styles.viewport}>
+    <div
+      ref={(node) => {
+        carousel.carouselRef(node)
+      }}
+      className={styles.viewport}
+    >
       <div {...props} className={cn(styles.container, className)} />
     </div>
   )

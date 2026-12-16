@@ -1,11 +1,14 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
-import { Loader } from '#/components/ui'
-import { LearningCard, RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
+import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
 
-import { useCourseCategoriesPage } from './-hooks'
+import { Loader } from '#/components/ui'
+import { LearningCard } from '#/routes/-components/learning-card'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+
+import { useCourseCategoriesPage } from './-hooks/use-course-categories-page'
 
 import styles from './index.module.css'
 
@@ -53,21 +56,14 @@ const CourseCategoriesPage = () => {
                     <ul className={styles.courses}>
                       {summary.courses.map((course) => (
                         <li key={course.id} className={styles.course}>
-                          <LearningCard.Root>
-                            <LearningCard.Row
-                              render={
-                                <Link
-                                  to="/admin/courses/$courseId"
-                                  params={{ courseId: course.id }}
-                                />
-                              }
-                            >
-                              <LearningCard.Content>
-                                <LearningCard.Title>{course.name}</LearningCard.Title>
-                              </LearningCard.Content>
-                              <LearningCard.Indicator kind="navigate" />
-                            </LearningCard.Row>
-                          </LearningCard.Root>
+                          <Link
+                            to="/admin/courses/$courseId"
+                            params={{ courseId: course.id }}
+                            className={styles.courseLink}
+                          >
+                            <span className={styles.courseName}>{course.name}</span>
+                            <CaretRightBoldIcon className={styles.courseIndicator} />
+                          </Link>
                         </li>
                       ))}
                     </ul>

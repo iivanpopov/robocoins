@@ -1,8 +1,11 @@
 import { useTranslate } from '@kanjou/react'
 
+import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'
+
 import type { CoinAchievementProgressItem } from '#/api/types'
+
 import { cn } from '#/lib/cn'
-import { clampAchievementProgress } from '#/routes/_authorized/-lib'
+import { clampAchievementProgress } from '#/routes/_authorized/-lib/clamp-achievement-progress'
 
 import { AchievementArtwork } from '../achievement-artwork'
 import { AchievementStatus } from '../achievement-status'
@@ -42,7 +45,7 @@ export const AchievementShowcaseItem = ({
           <h3 className={styles.name}>{achievement.name}</h3>
           {achievement.earned && (
             <span className={styles.earned}>
-              <span aria-hidden="true" className="i-ph:check-circle-bold" />
+              <CheckCircleBoldIcon />
               {t('achievements.earned')}
             </span>
           )}

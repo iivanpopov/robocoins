@@ -1,14 +1,23 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { Button, Field, IconButton, Loader, Select } from '#/components/ui'
-import { CategoryIcon, RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { isForbiddenError } from '#/routes/-lib'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import BooksBoldIcon from '~icons/ph/books-bold'
+import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
 
-import { GroupEmptyState, GroupForm, GroupResultPanel } from '../../-components'
-import { parseGroupIdParams } from '../../-lib'
-import { useGroupCoursePage } from './-hooks'
+import { Button, Field, IconButton, Loader, Select } from '#/components/ui'
+import { CategoryIcon } from '#/routes/-components/category-icon'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { isForbiddenError } from '#/routes/-lib/request-error'
+
+import { GroupEmptyState } from '../../-components/group-empty-state'
+import { GroupForm } from '../../-components/group-form'
+import { GroupResultPanel } from '../../-components/group-result-panel'
+import { parseGroupIdParams } from '../../-lib/parse-group-params'
+
+import { useGroupCoursePage } from './-hooks/use-group-course-page'
 
 const GroupCourseRoute = () => {
   const params = useParams({
@@ -49,14 +58,16 @@ const GroupCoursePage = () => {
           render={<Link to="/admin/groups/$groupId" params={{ groupId: state.groupId }} />}
           title={t('admin.groups.back-to-group')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('admin.groups.change-course.title')}</Page.Title>
           <Page.Description>
             {!state.group && t('admin.groups.change-course.description-empty')}
             {!!state.group &&
-              t('admin.groups.change-course.description', { group: state.group.name })}
+              t('admin.groups.change-course.description', {
+                group: formatGroupSchedule(state.group.name, t),
+              })}
           </Page.Description>
         </Page.Heading>
       </Page.Header>
@@ -72,7 +83,7 @@ const GroupCoursePage = () => {
       )}
       {state.isNotFound && (
         <GroupEmptyState
-          icon="i-ph:users-three-bold"
+          icon={UsersThreeBoldIcon}
           title={t('admin.groups.not-found.title')}
           description={t('admin.groups.not-found.description')}
         >
@@ -84,7 +95,7 @@ const GroupCoursePage = () => {
 
       {!!state.group && !state.isError && !state.courses.length && (
         <GroupEmptyState
-          icon="i-ph:books-bold"
+          icon={BooksBoldIcon}
           title={t('admin.groups.change-course.courses-empty-title')}
           description={t('admin.groups.change-course.courses-empty-description')}
         >
@@ -105,8 +116,8 @@ const GroupCoursePage = () => {
             <Field.Label htmlFor="group-change-course">{t('courses.label')}</Field.Label>
             <Select.Root
               name="courseId"
-              value={features.courseField.value || null}
-              onValueChange={(value) => features.courseField.handleChange(value ?? '')}
+              value={features.form.values.courseId || null}
+              onValueChange={(value) => features.form.handleChange('courseId', value ?? '')}
               items={courseItems}
             >
               <Select.Trigger id="group-change-course" aria-label={t('courses.label')}>
@@ -120,7 +131,7 @@ const GroupCoursePage = () => {
                 ))}
               </Select.Content>
             </Select.Root>
-            {!!features.courseField.error && (
+            {!!features.form.errors.courseId && (
               <Field.Error>{t('admin.groups.create.course-error')}</Field.Error>
             )}
             {state.isUnchanged && (

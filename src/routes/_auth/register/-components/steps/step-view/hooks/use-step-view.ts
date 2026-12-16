@@ -1,14 +1,12 @@
 import { useTranslate } from '@kanjou/react'
 import { useNavigate } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { useCreateStudentStudentRegisterPost, useGetCoursesCourseGet } from '#/api/hooks'
 import { toast } from '#/components/ui/toast'
-import { writeExpiringStorage } from '#/lib/storage'
-import { DID_REGISTER_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants'
+import { rememberLogin } from '#/routes/-lib/auth-storage'
 
 import { RegisterStep } from '../../../../-constants'
-import { registerDraft } from '../../../../-lib/register-draft'
 import { useRegisterDraft } from '../../../register-provider'
 
 export const useStepView = () => {
@@ -16,30 +14,15 @@ export const useStepView = () => {
 
   const register = useRegisterDraft()
   const [hasAttemptedFinish, setHasAttemptedFinish] = useState(false)
+  const [isFinishing, setIsFinishing] = useState(false)
+  const isFinishingRef = useRef(false)
   const t = useTranslate()
 
-  const registerMutation = useCreateStudentStudentRegisterPost({
-    mutation: {
-      onSuccess: async (response) => {
-        register.setAccessCode(response.access_code)
-        registerDraft.clear()
-        writeExpiringStorage(DID_REGISTER_STORAGE_KEY, true, STORAGE_YEAR_TTL_IN_MS)
-        await navigate({
-          to: '/register',
-          search: { step: RegisterStep.Success },
-          replace: true,
-          viewTransition: { types: ['slide-forward'] },
-        })
-      },
-      onError: () => {
-        toast.add({ title: t('error.registration-failed'), type: 'error', timeout: 0 })
-      },
-    },
-  })
+  const registerMutation = useCreateStudentStudentRegisterPost()
   const coursesQuery = useGetCoursesCourseGet()
 
   const draft = register.state
-  const name = draft.name ? `${draft.name.first} ${draft.name.last}` : ''
+  const name = draft.name?.first && draft.name?.last ? `${draft.name.first} ${draft.name.last}` : ''
   const groups = (coursesQuery.data ?? []).flatMap((course) => {
     if (!draft.courseIds?.includes(course.id)) return []
     const group = course.groups?.find((item) => draft.groupIds?.includes(item.id))
@@ -58,8 +41,8 @@ export const useStepView = () => {
     void coursesQuery.refetch()
   }
 
-  const handleFinish = () => {
-    if (!coursesQuery.isSuccess || registerMutation.isPending) return
+  const handleFinish = async () => {
+    if (!coursesQuery.isSuccess || isFinishingRef.current) return
     if (
       !name ||
       !draft.avatar ||
@@ -71,7 +54,27 @@ export const useStepView = () => {
       return
     }
 
-    registerMutation.mutate({ body: { name, avatar: draft.avatar, group_ids: draft.groupIds } })
+    isFinishingRef.current = true
+    setIsFinishing(true)
+    try {
+      const response = await registerMutation.mutateAsync({
+        body: { name, avatar: draft.avatar, group_ids: draft.groupIds },
+      })
+      register.setAccessCode(response.access_code)
+      register.clearState()
+      rememberLogin()
+      await navigate({
+        to: '/register',
+        search: { step: RegisterStep.Success },
+        replace: true,
+        viewTransition: { types: ['slide-forward'] },
+      })
+    } catch {
+      toast.add({ title: t('error.registration-failed'), type: 'error', timeout: 0 })
+    } finally {
+      isFinishingRef.current = false
+      setIsFinishing(false)
+    }
   }
 
   return {
@@ -80,6 +83,7 @@ export const useStepView = () => {
       avatar: draft.avatar,
       groups,
       hasIncompleteDraftError,
+      isFinishing: isFinishing || registerMutation.isPending,
     },
     queries: { courses: coursesQuery },
     mutations: {

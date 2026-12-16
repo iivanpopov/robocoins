@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const answerDailyTaskDailyStudentIdDailyTaskAnswerPostMutationKey = () => [{ url: '/daily/:student_id/daily-task/answer' }] as const
 
-export function answerDailyTaskDailyStudentIdDailyTaskAnswerPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function answerDailyTaskDailyStudentIdDailyTaskAnswerPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = answerDailyTaskDailyStudentIdDailyTaskAnswerPostMutationKey()
   return mutationOptions<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus200, ResponseErrorConfig<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus422>, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function answerDailyTaskDailyStudentIdDailyTaskAnswerPostMutationOptions<
 }
 
 /**
+ * `POST /daily/{student_id}/daily-task/answer`
  * @summary Answer Daily Task
- * {@link /daily/:student_id/daily-task/answer}
  */
 export function useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost<TContext>(options: {
   mutation?: UseMutationOptions<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus200, ResponseErrorConfig<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus422>, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

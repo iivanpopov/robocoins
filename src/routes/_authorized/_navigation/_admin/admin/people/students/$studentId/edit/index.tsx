@@ -1,14 +1,18 @@
 import { useTranslate } from '@kanjou/react'
 import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 
-import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { AvatarPicker, RequestError } from '#/routes/-components'
-import { Page } from '#/routes/-components/page'
-import { UserAvatar } from '#/routes/-components/user-avatar'
-import { isNotFoundError } from '#/routes/-lib'
+import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
 
-import { parseStudentIdParams } from '../-lib'
-import { useStudentEditPage } from './-hooks'
+import { Button, Field, IconButton, Input, Loader } from '#/components/ui'
+import { AvatarPicker } from '#/routes/-components/avatar-picker'
+import { Page } from '#/routes/-components/page'
+import { RequestError } from '#/routes/-components/request-error'
+import { UserAvatar } from '#/routes/-components/user-avatar'
+import { isNotFoundError } from '#/routes/-lib/request-error'
+
+import { parseStudentIdParams } from '../-lib/parse-student-id-params'
+
+import { useStudentEditPage } from './-hooks/use-student-edit-page'
 
 import styles from './index.module.css'
 
@@ -45,7 +49,7 @@ const StudentEditPage = () => {
   const nicknameDescription =
     [
       state.isNicknameUnchanged && 'student-edit-nickname-hint',
-      features.nicknameField.error && 'student-edit-nickname-error',
+      features.nicknameForm.errors.nickname && 'student-edit-nickname-error',
     ]
       .filter(Boolean)
       .join(' ') || undefined
@@ -60,7 +64,7 @@ const StudentEditPage = () => {
           }
           title={t('navigation.profile')}
         >
-          <span aria-hidden="true" className="i-ph:arrow-left-bold" />
+          <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>{t('students.edit.title')}</Page.Title>
@@ -106,16 +110,18 @@ const StudentEditPage = () => {
                 <Input
                   id="student-edit-nickname"
                   name="nickname"
-                  value={features.nicknameField.value}
+                  value={features.nicknameForm.values.nickname}
                   maxLength={200}
                   autoComplete="off"
                   placeholder={t('field.student-nickname.placeholder')}
-                  aria-invalid={!!features.nicknameField.error}
+                  aria-invalid={!!features.nicknameForm.errors.nickname}
                   aria-describedby={nicknameDescription}
-                  onChange={(event) => features.nicknameField.handleChange(event.target.value)}
-                  onBlur={features.nicknameField.handleBlur}
+                  onChange={(event) =>
+                    features.nicknameForm.handleChange('nickname', event.target.value)
+                  }
+                  onBlur={() => features.nicknameForm.handleBlur('nickname')}
                 />
-                {!!features.nicknameField.error && (
+                {!!features.nicknameForm.errors.nickname && (
                   <Field.Error id="student-edit-nickname-error">
                     {t('students.edit.nickname.error')}
                   </Field.Error>
@@ -160,8 +166,8 @@ const StudentEditPage = () => {
             <p className={styles.note}>{t('students.edit.avatar.description')}</p>
             <form className={styles.form} onSubmit={functions.handleSubmitAvatar} noValidate>
               <AvatarPicker
-                value={features.avatarField.value}
-                onChange={features.avatarField.handleChange}
+                value={features.avatarForm.values.avatar}
+                onChange={(avatar) => features.avatarForm.handleChange('avatar', avatar)}
                 name={state.student?.name ?? ''}
                 isDisabled={mutations.avatar.isPending}
               />

@@ -5,20 +5,20 @@
 
 import type { AchievementResponse } from './AchievementResponse'
 
-export type GetAchievementsAchievementsGetStatus200 = AchievementResponse[];
+export type GetAchievementsAchievementsGetStatus200 = AchievementResponse[]
 
 export type GetAchievementsAchievementsGetOptions = {
   body?: never;
   path?: never;
   query?: never;
   headers?: never;
-};
+}
 
 export type GetAchievementsAchievementsGetResponses = {
   '200': GetAchievementsAchievementsGetStatus200;
-};
+}
 
 /**
  * @description Union of all possible responses
  */
-export type GetAchievementsAchievementsGetResponse = GetAchievementsAchievementsGetStatus200;
+export type GetAchievementsAchievementsGetResponse = GetAchievementsAchievementsGetStatus200

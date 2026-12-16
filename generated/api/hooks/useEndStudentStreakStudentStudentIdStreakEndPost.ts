@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const endStudentStreakStudentStudentIdStreakEndPostMutationKey = () => [{ url: '/student/:student_id/streak/end' }] as const
 
-export function endStudentStreakStudentStudentIdStreakEndPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function endStudentStreakStudentStudentIdStreakEndPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = endStudentStreakStudentStudentIdStreakEndPostMutationKey()
   return mutationOptions<EndStudentStreakStudentStudentIdStreakEndPostStatus200, ResponseErrorConfig<EndStudentStreakStudentStudentIdStreakEndPostStatus422>, EndStudentStreakStudentStudentIdStreakEndPostOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function endStudentStreakStudentStudentIdStreakEndPostMutationOptions<TCo
 }
 
 /**
+ * `POST /student/{student_id}/streak/end`
  * @summary End Student Streak
- * {@link /student/:student_id/streak/end}
  */
 export function useEndStudentStreakStudentStudentIdStreakEndPost<TContext>(options: {
   mutation?: UseMutationOptions<EndStudentStreakStudentStudentIdStreakEndPostStatus200, ResponseErrorConfig<EndStudentStreakStudentStudentIdStreakEndPostStatus422>, EndStudentStreakStudentStudentIdStreakEndPostOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

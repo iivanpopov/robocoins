@@ -11,7 +11,7 @@ import { mutationOptions, useMutation } from '@tanstack/react-query'
 
 export const createCoinEarningAchievementAchievementsPostMutationKey = () => [{ url: '/achievements' }] as const
 
-export function createCoinEarningAchievementAchievementsPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>> = {}) {
+export function createCoinEarningAchievementAchievementsPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = createCoinEarningAchievementAchievementsPostMutationKey()
   return mutationOptions<CreateCoinEarningAchievementAchievementsPostStatus201, ResponseErrorConfig<CreateCoinEarningAchievementAchievementsPostStatus422>, CreateCoinEarningAchievementAchievementsPostOptions, TContext>({
     mutationKey,
@@ -22,12 +22,12 @@ export function createCoinEarningAchievementAchievementsPostMutationOptions<TCon
 }
 
 /**
+ * `POST /achievements`
  * @summary Create Coin Earning Achievement
- * {@link /achievements}
  */
 export function useCreateCoinEarningAchievementAchievementsPost<TContext>(options: {
   mutation?: UseMutationOptions<CreateCoinEarningAchievementAchievementsPostStatus201, ResponseErrorConfig<CreateCoinEarningAchievementAchievementsPostStatus422>, CreateCoinEarningAchievementAchievementsPostOptions, TContext> & { client?: QueryClient },
-  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'url'>>,
+  client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;

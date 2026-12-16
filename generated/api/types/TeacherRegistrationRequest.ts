@@ -10,4 +10,4 @@ export type TeacherRegistrationRequest = {
    * @type string
    */
   name: string;
-};
+}
