@@ -153,9 +153,29 @@ export const sliceExportsRule = defineRule({
           if (stmt.type !== 'ExportNamedDeclaration' || !stmt.declaration) {
             continue
           }
+          if (stmt.declaration.type === 'FunctionDeclaration') {
+            context.report({
+              node: stmt.declaration.id ?? stmt.declaration,
+              message:
+                'Files in schemas/ must export static Valibot schemas and derived types, never schema factory functions.',
+            })
+            continue
+          }
           if (stmt.declaration.type === 'VariableDeclaration') {
             for (const decl of stmt.declaration.declarations) {
               if (decl.id.type !== 'Identifier') {
+                continue
+              }
+              if (
+                decl.init &&
+                (decl.init.type === 'ArrowFunctionExpression' ||
+                  decl.init.type === 'FunctionExpression')
+              ) {
+                context.report({
+                  node: decl.id,
+                  message:
+                    'Files in schemas/ must export static Valibot schemas and derived types, never schema factory functions.',
+                })
                 continue
               }
               if (

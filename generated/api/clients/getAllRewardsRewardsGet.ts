@@ -4,15 +4,29 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetAllRewardsRewardsGetOptions, GetAllRewardsRewardsGetResponses } from '../types/GetAllRewardsRewardsGet'
+import type { CourseCategoryKey } from '../types/CourseCategory'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { RewardResponse } from '../types/RewardResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetAllRewardsRewardsGetResponses = {
+  '200': (RewardResponse[]);
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /rewards`
  * @summary Get All Rewards
  */
-export function getAllRewardsRewardsGet<ThrowOnError extends boolean = true>(options: Options<GetAllRewardsRewardsGetOptions, ThrowOnError> = {}): Unwrappable<RequestResult<GetAllRewardsRewardsGetResponses, ThrowOnError>> {
+export function getAllRewardsRewardsGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path?: never;
+  query?: ({
+  course_category?: CourseCategoryKey | null;
+});
+  headers?: never;
+}), ThrowOnError> = {}): Unwrappable<RequestResult<GetAllRewardsRewardsGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetAllRewardsRewardsGetResponses, ThrowOnError>({ method: 'GET', url: '/rewards', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetAllRewardsRewardsGetResponses, ThrowOnError>>(apiClient<GetAllRewardsRewardsGetResponses, ThrowOnError>({ method: 'GET', url: '/rewards', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

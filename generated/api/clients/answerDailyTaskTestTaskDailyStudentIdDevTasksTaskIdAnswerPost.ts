@@ -4,15 +4,30 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostOptions, AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostResponses } from '../types/AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPost'
+import type { DailyTaskAnswer } from '../types/DailyTaskAnswer'
+import type { DailyTaskTestAnswerResponse } from '../types/DailyTaskTestAnswerResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostResponses = {
+  '200': DailyTaskTestAnswerResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `POST /daily/{student_id}/dev-tasks/{task_id}/answer`
  * @summary Answer Daily Task Test Task
  */
-export function answerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPost<ThrowOnError extends boolean = true>(options: Options<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostOptions, ThrowOnError>): Unwrappable<RequestResult<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostResponses, ThrowOnError>> {
+export function answerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPost<ThrowOnError extends boolean = true>(options: Options<({
+  body: DailyTaskAnswer;
+  path: ({
+  student_id: number;
+  task_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostResponses, ThrowOnError>({ method: 'POST', url: '/daily/{student_id}/dev-tasks/{task_id}/answer', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostResponses, ThrowOnError>>(apiClient<AnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostResponses, ThrowOnError>({ method: 'POST', url: '/daily/{student_id}/dev-tasks/{task_id}/answer', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

@@ -4,15 +4,29 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { EditStudentNicknameStudentStudentIdNicknamePatchOptions, EditStudentNicknameStudentStudentIdNicknamePatchResponses } from '../types/EditStudentNicknameStudentStudentIdNicknamePatch'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentNicknameEditRequest } from '../types/StudentNicknameEditRequest'
+import type { StudentProfileResponse } from '../types/StudentProfileResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type EditStudentNicknameStudentStudentIdNicknamePatchResponses = {
+  '200': StudentProfileResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `PATCH /student/{student_id}/nickname`
  * @summary Edit Student Nickname
  */
-export function editStudentNicknameStudentStudentIdNicknamePatch<ThrowOnError extends boolean = true>(options: Options<EditStudentNicknameStudentStudentIdNicknamePatchOptions, ThrowOnError>): Unwrappable<RequestResult<EditStudentNicknameStudentStudentIdNicknamePatchResponses, ThrowOnError>> {
+export function editStudentNicknameStudentStudentIdNicknamePatch<ThrowOnError extends boolean = true>(options: Options<({
+  body: StudentNicknameEditRequest;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<EditStudentNicknameStudentStudentIdNicknamePatchResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<EditStudentNicknameStudentStudentIdNicknamePatchResponses, ThrowOnError>({ method: 'PATCH', url: '/student/{student_id}/nickname', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<EditStudentNicknameStudentStudentIdNicknamePatchResponses, ThrowOnError>>(apiClient<EditStudentNicknameStudentStudentIdNicknamePatchResponses, ThrowOnError>({ method: 'PATCH', url: '/student/{student_id}/nickname', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

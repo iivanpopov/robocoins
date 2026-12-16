@@ -4,15 +4,24 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetUsersUsersGetOptions, GetUsersUsersGetResponses } from '../types/GetUsersUsersGet'
+import type { UserResponse } from '../types/UserResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetUsersUsersGetResponses = {
+  '200': (UserResponse[]);
+}
 
 /**
  * `GET /users`
  * @summary Get Users
  */
-export function getUsersUsersGet<ThrowOnError extends boolean = true>(options: Options<GetUsersUsersGetOptions, ThrowOnError> = {}): Unwrappable<RequestResult<GetUsersUsersGetResponses, ThrowOnError>> {
+export function getUsersUsersGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError> = {}): Unwrappable<RequestResult<GetUsersUsersGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetUsersUsersGetResponses, ThrowOnError>({ method: 'GET', url: '/users', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetUsersUsersGetResponses, ThrowOnError>>(apiClient<GetUsersUsersGetResponses, ThrowOnError>({ method: 'GET', url: '/users', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

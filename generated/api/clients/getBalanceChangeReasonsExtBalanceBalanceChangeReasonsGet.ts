@@ -4,15 +4,24 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetOptions, GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetResponses } from '../types/GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
+import type { BalanceChangeReasonsResponse } from '../types/BalanceChangeReasonsResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetResponses = {
+  '200': BalanceChangeReasonsResponse;
+}
 
 /**
  * `GET /ext/balance/balanceChangeReasons`
  * @summary Get Balance Change Reasons
  */
-export function getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet<ThrowOnError extends boolean = true>(options: Options<GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetOptions, ThrowOnError> = {}): Unwrappable<RequestResult<GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetResponses, ThrowOnError>> {
+export function getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError> = {}): Unwrappable<RequestResult<GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetResponses, ThrowOnError>({ method: 'GET', url: '/ext/balance/balanceChangeReasons', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetResponses, ThrowOnError>>(apiClient<GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetResponses, ThrowOnError>({ method: 'GET', url: '/ext/balance/balanceChangeReasons', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

@@ -4,15 +4,31 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions, GetStudentTransactionHistoryStudentStudentIdTransactionsGetResponses } from '../types/GetStudentTransactionHistoryStudentStudentIdTransactionsGet'
+import type { BalanceHistoryResponse } from '../types/BalanceHistoryResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetStudentTransactionHistoryStudentStudentIdTransactionsGetResponses = {
+  '200': BalanceHistoryResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /student/{student_id}/transactions`
  * @summary Get Student Transaction History
  */
-export function getStudentTransactionHistoryStudentStudentIdTransactionsGet<ThrowOnError extends boolean = true>(options: Options<GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetStudentTransactionHistoryStudentStudentIdTransactionsGetResponses, ThrowOnError>> {
+export function getStudentTransactionHistoryStudentStudentIdTransactionsGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: ({
+  limit?: number;
+  offset?: number;
+});
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<GetStudentTransactionHistoryStudentStudentIdTransactionsGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetStudentTransactionHistoryStudentStudentIdTransactionsGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/transactions', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetStudentTransactionHistoryStudentStudentIdTransactionsGetResponses, ThrowOnError>>(apiClient<GetStudentTransactionHistoryStudentStudentIdTransactionsGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/transactions', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

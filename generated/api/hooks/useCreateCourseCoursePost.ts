@@ -4,16 +4,25 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { CreateCourseCoursePostOptions, CreateCourseCoursePostStatus201, CreateCourseCoursePostStatus422 } from '../types/CreateCourseCoursePost'
+import type { CourseCreateRequest } from '../types/CourseCreateRequest'
+import type { CourseResponse } from '../types/CourseResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { createCourseCoursePost } from '../clients/createCourseCoursePost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type CreateCourseCoursePostOptions = {
+  body: CourseCreateRequest;
+  path?: never;
+  query?: never;
+  headers?: never;
+}
 
 export const createCourseCoursePostMutationKey = () => [{ url: '/course' }] as const
 
 export function createCourseCoursePostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = createCourseCoursePostMutationKey()
-  return mutationOptions<CreateCourseCoursePostStatus201, ResponseErrorConfig<CreateCourseCoursePostStatus422>, CreateCourseCoursePostOptions, TContext>({
+  return mutationOptions<CourseResponse, ResponseErrorConfig<HTTPValidationError>, CreateCourseCoursePostOptions, TContext>({
     mutationKey,
     mutationFn: async({ body }) => {
       return createCourseCoursePost({ ...config, body, throwOnError: true }).unwrap()
@@ -26,18 +35,18 @@ export function createCourseCoursePostMutationOptions<TContext = unknown>(config
  * @summary Create Course
  */
 export function useCreateCourseCoursePost<TContext>(options: {
-  mutation?: UseMutationOptions<CreateCourseCoursePostStatus201, ResponseErrorConfig<CreateCourseCoursePostStatus422>, CreateCourseCoursePostOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<CourseResponse, ResponseErrorConfig<HTTPValidationError>, CreateCourseCoursePostOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? createCourseCoursePostMutationKey()
 
-  const baseOptions = createCourseCoursePostMutationOptions(config) as UseMutationOptions<CreateCourseCoursePostStatus201, ResponseErrorConfig<CreateCourseCoursePostStatus422>, CreateCourseCoursePostOptions, TContext>
+  const baseOptions = createCourseCoursePostMutationOptions(config) as UseMutationOptions<CourseResponse, ResponseErrorConfig<HTTPValidationError>, CreateCourseCoursePostOptions, TContext>
 
-  return useMutation<CreateCourseCoursePostStatus201, ResponseErrorConfig<CreateCourseCoursePostStatus422>, CreateCourseCoursePostOptions, TContext>({
+  return useMutation<CourseResponse, ResponseErrorConfig<HTTPValidationError>, CreateCourseCoursePostOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<CreateCourseCoursePostStatus201, ResponseErrorConfig<CreateCourseCoursePostStatus422>, CreateCourseCoursePostOptions, TContext>
+  }, queryClient) as UseMutationResult<CourseResponse, ResponseErrorConfig<HTTPValidationError>, CreateCourseCoursePostOptions, TContext>
 }

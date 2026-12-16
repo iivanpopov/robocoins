@@ -4,18 +4,29 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetStudentBalanceByIdStudentStudentIdBalanceGetOptions, GetStudentBalanceByIdStudentStudentIdBalanceGetStatus200, GetStudentBalanceByIdStudentStudentIdBalanceGetStatus422 } from '../types/GetStudentBalanceByIdStudentStudentIdBalanceGet'
+import type { BalanceResponse } from '../types/BalanceResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getStudentBalanceByIdStudentStudentIdBalanceGet } from '../clients/getStudentBalanceByIdStudentStudentIdBalanceGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetStudentBalanceByIdStudentStudentIdBalanceGetOptions = {
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
+
 export const getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey = ({ path }: Omit<GetStudentBalanceByIdStudentStudentIdBalanceGetOptions, 'headers'>) => [{ url: '/student/:student_id/balance', params: path }] as const
 
-type GetStudentBalanceByIdStudentStudentIdBalanceGetQueryKey = ReturnType<typeof getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey>
+export type GetStudentBalanceByIdStudentStudentIdBalanceGetQueryKey = ReturnType<typeof getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey>
 
 export function getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions({ path }: GetStudentBalanceByIdStudentStudentIdBalanceGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey({ path })
-  return queryOptions<GetStudentBalanceByIdStudentStudentIdBalanceGetStatus200, ResponseErrorConfig<GetStudentBalanceByIdStudentStudentIdBalanceGetStatus422>, GetStudentBalanceByIdStudentStudentIdBalanceGetStatus200, typeof queryKey>({
+  return queryOptions<BalanceResponse, ResponseErrorConfig<HTTPValidationError>, BalanceResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getStudentBalanceByIdStudentStudentIdBalanceGet({ ...config, path, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +38,8 @@ export function getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions({ pa
  * `GET /student/{student_id}/balance`
  * @summary Get Student Balance By Id
  */
-export function useGetStudentBalanceByIdStudentStudentIdBalanceGet<TData = GetStudentBalanceByIdStudentStudentIdBalanceGetStatus200, TQueryData = GetStudentBalanceByIdStudentStudentIdBalanceGetStatus200, TQueryKey extends QueryKey = GetStudentBalanceByIdStudentStudentIdBalanceGetQueryKey>({ path }: { path: GetStudentBalanceByIdStudentStudentIdBalanceGetOptions['path'] | (() => GetStudentBalanceByIdStudentStudentIdBalanceGetOptions['path']) }, options: {
-  query?: Partial<QueryObserverOptions<GetStudentBalanceByIdStudentStudentIdBalanceGetStatus200, ResponseErrorConfig<GetStudentBalanceByIdStudentStudentIdBalanceGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetStudentBalanceByIdStudentStudentIdBalanceGet<TData = BalanceResponse, TQueryData = BalanceResponse, TQueryKey extends QueryKey = GetStudentBalanceByIdStudentStudentIdBalanceGetQueryKey>({ path }: { path: GetStudentBalanceByIdStudentStudentIdBalanceGetOptions['path'] | (() => GetStudentBalanceByIdStudentStudentIdBalanceGetOptions['path']) }, options: {
+  query?: Partial<QueryObserverOptions<BalanceResponse, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +51,7 @@ export function useGetStudentBalanceByIdStudentStudentIdBalanceGet<TData = GetSt
    ...getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetStudentBalanceByIdStudentStudentIdBalanceGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

@@ -58,13 +58,18 @@ declare module '@kanjou/react' {
       'action.deduct': {}
       'action.delete': {}
       'action.delete.confirm-title': {}
+      'action.edit': {}
       'action.enter.title': {}
       'action.finish.title': {}
+      'action.hide': {}
       'action.login.description': {}
       'action.login.title': {}
       'action.next.title': {}
       'action.register': {}
       'action.rename': {}
+      'action.reset': {}
+      'action.restore': {}
+      'action.save': {}
       'action.save-avatar': {}
       'action.save-nickname': {}
       'action.show': {}
@@ -147,6 +152,7 @@ declare module '@kanjou/react' {
       'navbar.home': {}
       'navbar.label': {}
       'navbar.learning': {}
+      'navbar.reasons': {}
       'navbar.settings': {}
       'navbar.shop': {}
       'navigation.catalog': {}
@@ -434,10 +440,13 @@ declare module '@kanjou/react' {
       'shop.view.label': {}
       'shop.view.list': {}
       'student.profile.title': {}
+      'award.balance.change': {}
       'award.cancel.confirm.keep': {}
       'award.cancel.confirm.trigger': { amount: { __fn: 'number' } }
       'award.cancel.error': {}
       'award.cancel.locked': {}
+      'award.custom.hint': {}
+      'award.custom.label': {}
       'award.deduct.confirm.action': {}
       'award.deduct.confirm.description': {
         student: DefaultMessageValue
@@ -454,6 +463,10 @@ declare module '@kanjou/react' {
       'award.punish': {}
       'award.reason.label': {}
       'award.reward': {}
+      'award.standard.label': {}
+      'award.submit.award': { amount: { __fn: 'number' } }
+      'award.submit.deduct': { amount: { __fn: 'number' } }
+      'award.submit.empty': {}
       'group.back': {}
       'group.current': {}
       'group.current.multiple': {}
@@ -463,6 +476,7 @@ declare module '@kanjou/react' {
       'group.practice.confirm.title': {}
       'group.practice.error': {}
       'group.practice.success': { count: { __fn: 'number' } }
+      'group.reasons.manage': {}
       'group.select.title': {}
       'group.rewards.detail': {
         reason: DefaultMessageValue
@@ -489,6 +503,36 @@ declare module '@kanjou/react' {
       'group.rewards.guide.blue-time': {}
       'group.rewards.guide.counts': {}
       'group.rewards.guide.close': {}
+      'reasons.create.action': {}
+      'reasons.delete.confirm.description': { title: DefaultMessageValue }
+      'reasons.delete.confirm.global-description': {
+        title: DefaultMessageValue
+      }
+      'reasons.delete.confirm.title': {}
+      'reasons.form.amount.format': {}
+      'reasons.form.amount.label': {}
+      'reasons.form.amount.placeholder': {}
+      'reasons.form.amount.range': {}
+      'reasons.form.amount.required': {}
+      'reasons.form.create.title': {}
+      'reasons.form.edit.title': {}
+      'reasons.form.override.description': { amount: { __fn: 'number' } }
+      'reasons.form.override.title': { title: DefaultMessageValue }
+      'reasons.form.title.duplicate': {}
+      'reasons.form.title.label': {}
+      'reasons.form.title.max-length': {}
+      'reasons.form.title.placeholder': {}
+      'reasons.form.title.required': {}
+      'reasons.global.empty': {}
+      'reasons.global.title': {}
+      'reasons.group.empty': {}
+      'reasons.group.global-empty': {}
+      'reasons.group.global-section': {}
+      'reasons.group.hidden-section': {}
+      'reasons.group.local-section': {}
+      'reasons.group.override-badge': { amount: { __fn: 'number' } }
+      'reasons.group.override.action': {}
+      'reasons.group.override.reset': {}
       'sort.balance-asc': {}
       'sort.balance-desc': {}
       'sort.name-asc': {}

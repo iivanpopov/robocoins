@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetOptions, GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetResponses } from '../types/GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet'
+import type { AchievementResponse } from '../types/AchievementResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetResponses = {
+  '200': (AchievementResponse[]);
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /student/{student_id}/earned-achievements`
  * @summary Get Student Earned Achievements
  */
-export function getStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet<ThrowOnError extends boolean = true>(options: Options<GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetResponses, ThrowOnError>> {
+export function getStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/earned-achievements', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetResponses, ThrowOnError>>(apiClient<GetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/earned-achievements', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

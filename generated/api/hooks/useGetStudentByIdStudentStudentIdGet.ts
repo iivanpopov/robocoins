@@ -4,18 +4,29 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetStudentByIdStudentStudentIdGetOptions, GetStudentByIdStudentStudentIdGetStatus200, GetStudentByIdStudentStudentIdGetStatus422 } from '../types/GetStudentByIdStudentStudentIdGet'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentProfileResponse } from '../types/StudentProfileResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getStudentByIdStudentStudentIdGet } from '../clients/getStudentByIdStudentStudentIdGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetStudentByIdStudentStudentIdGetOptions = {
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
+
 export const getStudentByIdStudentStudentIdGetQueryKey = ({ path }: Omit<GetStudentByIdStudentStudentIdGetOptions, 'headers'>) => [{ url: '/student/:student_id', params: path }] as const
 
-type GetStudentByIdStudentStudentIdGetQueryKey = ReturnType<typeof getStudentByIdStudentStudentIdGetQueryKey>
+export type GetStudentByIdStudentStudentIdGetQueryKey = ReturnType<typeof getStudentByIdStudentStudentIdGetQueryKey>
 
 export function getStudentByIdStudentStudentIdGetQueryOptions({ path }: GetStudentByIdStudentStudentIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getStudentByIdStudentStudentIdGetQueryKey({ path })
-  return queryOptions<GetStudentByIdStudentStudentIdGetStatus200, ResponseErrorConfig<GetStudentByIdStudentStudentIdGetStatus422>, GetStudentByIdStudentStudentIdGetStatus200, typeof queryKey>({
+  return queryOptions<StudentProfileResponse, ResponseErrorConfig<HTTPValidationError>, StudentProfileResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getStudentByIdStudentStudentIdGet({ ...config, path, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +38,8 @@ export function getStudentByIdStudentStudentIdGetQueryOptions({ path }: GetStude
  * `GET /student/{student_id}`
  * @summary Get Student By Id
  */
-export function useGetStudentByIdStudentStudentIdGet<TData = GetStudentByIdStudentStudentIdGetStatus200, TQueryData = GetStudentByIdStudentStudentIdGetStatus200, TQueryKey extends QueryKey = GetStudentByIdStudentStudentIdGetQueryKey>({ path }: { path: GetStudentByIdStudentStudentIdGetOptions['path'] | (() => GetStudentByIdStudentStudentIdGetOptions['path']) }, options: {
-  query?: Partial<QueryObserverOptions<GetStudentByIdStudentStudentIdGetStatus200, ResponseErrorConfig<GetStudentByIdStudentStudentIdGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetStudentByIdStudentStudentIdGet<TData = StudentProfileResponse, TQueryData = StudentProfileResponse, TQueryKey extends QueryKey = GetStudentByIdStudentStudentIdGetQueryKey>({ path }: { path: GetStudentByIdStudentStudentIdGetOptions['path'] | (() => GetStudentByIdStudentStudentIdGetOptions['path']) }, options: {
+  query?: Partial<QueryObserverOptions<StudentProfileResponse, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +51,7 @@ export function useGetStudentByIdStudentStudentIdGet<TData = GetStudentByIdStude
    ...getStudentByIdStudentStudentIdGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetStudentByIdStudentStudentIdGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

@@ -4,16 +4,27 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { ChangeGoalStudentStudentIdChangeGoalPatchOptions, ChangeGoalStudentStudentIdChangeGoalPatchStatus200, ChangeGoalStudentStudentIdChangeGoalPatchStatus422 } from '../types/ChangeGoalStudentStudentIdChangeGoalPatch'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentGoalChangeRequest } from '../types/StudentGoalChangeRequest'
+import type { StudentGoalChangeResponse } from '../types/StudentGoalChangeResponse'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { changeGoalStudentStudentIdChangeGoalPatch } from '../clients/changeGoalStudentStudentIdChangeGoalPatch'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type ChangeGoalStudentStudentIdChangeGoalPatchOptions = {
+  body: StudentGoalChangeRequest;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
 
 export const changeGoalStudentStudentIdChangeGoalPatchMutationKey = () => [{ url: '/student/:student_id/change-goal' }] as const
 
 export function changeGoalStudentStudentIdChangeGoalPatchMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = changeGoalStudentStudentIdChangeGoalPatchMutationKey()
-  return mutationOptions<ChangeGoalStudentStudentIdChangeGoalPatchStatus200, ResponseErrorConfig<ChangeGoalStudentStudentIdChangeGoalPatchStatus422>, ChangeGoalStudentStudentIdChangeGoalPatchOptions, TContext>({
+  return mutationOptions<StudentGoalChangeResponse, ResponseErrorConfig<HTTPValidationError>, ChangeGoalStudentStudentIdChangeGoalPatchOptions, TContext>({
     mutationKey,
     mutationFn: async({ path, body }) => {
       return changeGoalStudentStudentIdChangeGoalPatch({ ...config, path, body, throwOnError: true }).unwrap()
@@ -26,18 +37,18 @@ export function changeGoalStudentStudentIdChangeGoalPatchMutationOptions<TContex
  * @summary Change Goal
  */
 export function useChangeGoalStudentStudentIdChangeGoalPatch<TContext>(options: {
-  mutation?: UseMutationOptions<ChangeGoalStudentStudentIdChangeGoalPatchStatus200, ResponseErrorConfig<ChangeGoalStudentStudentIdChangeGoalPatchStatus422>, ChangeGoalStudentStudentIdChangeGoalPatchOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<StudentGoalChangeResponse, ResponseErrorConfig<HTTPValidationError>, ChangeGoalStudentStudentIdChangeGoalPatchOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? changeGoalStudentStudentIdChangeGoalPatchMutationKey()
 
-  const baseOptions = changeGoalStudentStudentIdChangeGoalPatchMutationOptions(config) as UseMutationOptions<ChangeGoalStudentStudentIdChangeGoalPatchStatus200, ResponseErrorConfig<ChangeGoalStudentStudentIdChangeGoalPatchStatus422>, ChangeGoalStudentStudentIdChangeGoalPatchOptions, TContext>
+  const baseOptions = changeGoalStudentStudentIdChangeGoalPatchMutationOptions(config) as UseMutationOptions<StudentGoalChangeResponse, ResponseErrorConfig<HTTPValidationError>, ChangeGoalStudentStudentIdChangeGoalPatchOptions, TContext>
 
-  return useMutation<ChangeGoalStudentStudentIdChangeGoalPatchStatus200, ResponseErrorConfig<ChangeGoalStudentStudentIdChangeGoalPatchStatus422>, ChangeGoalStudentStudentIdChangeGoalPatchOptions, TContext>({
+  return useMutation<StudentGoalChangeResponse, ResponseErrorConfig<HTTPValidationError>, ChangeGoalStudentStudentIdChangeGoalPatchOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<ChangeGoalStudentStudentIdChangeGoalPatchStatus200, ResponseErrorConfig<ChangeGoalStudentStudentIdChangeGoalPatchStatus422>, ChangeGoalStudentStudentIdChangeGoalPatchOptions, TContext>
+  }, queryClient) as UseMutationResult<StudentGoalChangeResponse, ResponseErrorConfig<HTTPValidationError>, ChangeGoalStudentStudentIdChangeGoalPatchOptions, TContext>
 }

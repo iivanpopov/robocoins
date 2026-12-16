@@ -8,12 +8,10 @@ import type { LoginUser } from './LoginUser'
 export type UserLoginResponse = {
   /**
    * @default 'success'
-   * @type string | undefined
    */
   status?: string;
   /**
    * @default 200
-   * @type integer | undefined
    */
   code?: number;
   message: string;

@@ -8,6 +8,7 @@ import type { StudentProfileResponse } from '#/api/types'
 import { useEditStudentAvatarRingStudentStudentIdAvatarRingPatch } from '#/api/hooks/useEditStudentAvatarRingStudentStudentIdAvatarRingPatch'
 import { useEditStudentAvatarStudentStudentIdAvatarPatch } from '#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch'
 import { useEditStudentNicknameStudentStudentIdNicknamePatch } from '#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch'
+import { getAllStudentsStudentGetQueryKey } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from '#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet'
 import { getCurrentUserAuthMeGetQueryKey } from '#/api/hooks/useGetCurrentUserAuthMeGet'
 import {
@@ -15,6 +16,7 @@ import {
   useGetStudentByIdStudentStudentIdGet,
 } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useDisclosure } from '#/hooks/use-disclosure'
+import { invalidateQueries } from '#/lib/invalidate-queries'
 import {
   AVATARS,
   type AvailableAvatarRing,
@@ -261,17 +263,13 @@ export const useProfilePage = () => {
   }
 
   const syncProfileCaches = async () => {
-    await Promise.all([
-      queryClient.invalidateQueries({
-        queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path: { student_id: studentId } }),
-      }),
-      queryClient.invalidateQueries({ queryKey: getCurrentUserAuthMeGetQueryKey() }),
-      queryClient.invalidateQueries({ queryKey: ['session'] }),
-      queryClient.invalidateQueries({ queryKey: [{ url: '/student' }] }),
-      queryClient.invalidateQueries({ queryKey: [{ url: '/group/id/:group_id' }] }),
-      queryClient.invalidateQueries({
-        queryKey: getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey(),
-      }),
+    await invalidateQueries(queryClient, [
+      getStudentByIdStudentStudentIdGetQueryKey({ path: { student_id: studentId } }),
+      getCurrentUserAuthMeGetQueryKey(),
+      ['session'],
+      getAllStudentsStudentGetQueryKey(),
+      [{ url: '/group/id/:group_id' }],
+      getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey(),
     ]).catch(() => undefined)
     await router.invalidate().catch(() => undefined)
   }

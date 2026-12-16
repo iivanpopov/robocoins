@@ -9,7 +9,7 @@ import type { RewardTypeKey } from './RewardType'
 export type CreateRewardRequest = {
   name: string;
   price: number;
-  description?: string | (null | null);
+  description?: string | null;
   type: RewardTypeKey;
-  course_category?: CourseCategoryKey | (null | null);
+  course_category?: CourseCategoryKey | null;
 }

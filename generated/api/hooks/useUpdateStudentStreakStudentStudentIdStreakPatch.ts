@@ -4,16 +4,27 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { UpdateStudentStreakStudentStudentIdStreakPatchOptions, UpdateStudentStreakStudentStudentIdStreakPatchStatus200, UpdateStudentStreakStudentStudentIdStreakPatchStatus422 } from '../types/UpdateStudentStreakStudentStudentIdStreakPatch'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StreakDaysUpdate } from '../types/StreakDaysUpdate'
+import type { StreakResponse } from '../types/StreakResponse'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { updateStudentStreakStudentStudentIdStreakPatch } from '../clients/updateStudentStreakStudentStudentIdStreakPatch'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type UpdateStudentStreakStudentStudentIdStreakPatchOptions = {
+  body: StreakDaysUpdate;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
 
 export const updateStudentStreakStudentStudentIdStreakPatchMutationKey = () => [{ url: '/student/:student_id/streak' }] as const
 
 export function updateStudentStreakStudentStudentIdStreakPatchMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = updateStudentStreakStudentStudentIdStreakPatchMutationKey()
-  return mutationOptions<UpdateStudentStreakStudentStudentIdStreakPatchStatus200, ResponseErrorConfig<UpdateStudentStreakStudentStudentIdStreakPatchStatus422>, UpdateStudentStreakStudentStudentIdStreakPatchOptions, TContext>({
+  return mutationOptions<StreakResponse, ResponseErrorConfig<HTTPValidationError>, UpdateStudentStreakStudentStudentIdStreakPatchOptions, TContext>({
     mutationKey,
     mutationFn: async({ path, body }) => {
       return updateStudentStreakStudentStudentIdStreakPatch({ ...config, path, body, throwOnError: true }).unwrap()
@@ -26,18 +37,18 @@ export function updateStudentStreakStudentStudentIdStreakPatchMutationOptions<TC
  * @summary Update Student Streak
  */
 export function useUpdateStudentStreakStudentStudentIdStreakPatch<TContext>(options: {
-  mutation?: UseMutationOptions<UpdateStudentStreakStudentStudentIdStreakPatchStatus200, ResponseErrorConfig<UpdateStudentStreakStudentStudentIdStreakPatchStatus422>, UpdateStudentStreakStudentStudentIdStreakPatchOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<StreakResponse, ResponseErrorConfig<HTTPValidationError>, UpdateStudentStreakStudentStudentIdStreakPatchOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? updateStudentStreakStudentStudentIdStreakPatchMutationKey()
 
-  const baseOptions = updateStudentStreakStudentStudentIdStreakPatchMutationOptions(config) as UseMutationOptions<UpdateStudentStreakStudentStudentIdStreakPatchStatus200, ResponseErrorConfig<UpdateStudentStreakStudentStudentIdStreakPatchStatus422>, UpdateStudentStreakStudentStudentIdStreakPatchOptions, TContext>
+  const baseOptions = updateStudentStreakStudentStudentIdStreakPatchMutationOptions(config) as UseMutationOptions<StreakResponse, ResponseErrorConfig<HTTPValidationError>, UpdateStudentStreakStudentStudentIdStreakPatchOptions, TContext>
 
-  return useMutation<UpdateStudentStreakStudentStudentIdStreakPatchStatus200, ResponseErrorConfig<UpdateStudentStreakStudentStudentIdStreakPatchStatus422>, UpdateStudentStreakStudentStudentIdStreakPatchOptions, TContext>({
+  return useMutation<StreakResponse, ResponseErrorConfig<HTTPValidationError>, UpdateStudentStreakStudentStudentIdStreakPatchOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<UpdateStudentStreakStudentStudentIdStreakPatchStatus200, ResponseErrorConfig<UpdateStudentStreakStudentStudentIdStreakPatchStatus422>, UpdateStudentStreakStudentStudentIdStreakPatchOptions, TContext>
+  }, queryClient) as UseMutationResult<StreakResponse, ResponseErrorConfig<HTTPValidationError>, UpdateStudentStreakStudentStudentIdStreakPatchOptions, TContext>
 }

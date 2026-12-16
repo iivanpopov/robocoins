@@ -4,14 +4,17 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetAchievementsAchievementsGetStatus200 } from '../types/GetAchievementsAchievementsGet'
+import type { AchievementResponse } from '../types/AchievementResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getAchievementsAchievementsGet } from '../clients/getAchievementsAchievementsGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetAchievementsAchievementsGetStatus200 = AchievementResponse[]
+
 export const getAchievementsAchievementsGetQueryKey = () => [{ url: '/achievements' }] as const
 
-type GetAchievementsAchievementsGetQueryKey = ReturnType<typeof getAchievementsAchievementsGetQueryKey>
+export type GetAchievementsAchievementsGetQueryKey = ReturnType<typeof getAchievementsAchievementsGetQueryKey>
 
 export function getAchievementsAchievementsGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getAchievementsAchievementsGetQueryKey()
@@ -41,7 +44,5 @@ export function useGetAchievementsAchievementsGet<TData = GetAchievementsAchieve
    queryKey,
   } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<Error>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

@@ -4,16 +4,25 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { LoginAuthLoginPostOptions, LoginAuthLoginPostStatus200, LoginAuthLoginPostStatus422 } from '../types/LoginAuthLoginPost'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { UserLoginRequest } from '../types/UserLoginRequest'
+import type { UserLoginResponse } from '../types/UserLoginResponse'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { loginAuthLoginPost } from '../clients/loginAuthLoginPost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type LoginAuthLoginPostOptions = {
+  body: UserLoginRequest;
+  path?: never;
+  query?: never;
+  headers?: never;
+}
 
 export const loginAuthLoginPostMutationKey = () => [{ url: '/auth/login' }] as const
 
 export function loginAuthLoginPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = loginAuthLoginPostMutationKey()
-  return mutationOptions<LoginAuthLoginPostStatus200, ResponseErrorConfig<LoginAuthLoginPostStatus422>, LoginAuthLoginPostOptions, TContext>({
+  return mutationOptions<UserLoginResponse, ResponseErrorConfig<HTTPValidationError>, LoginAuthLoginPostOptions, TContext>({
     mutationKey,
     mutationFn: async({ body }) => {
       return loginAuthLoginPost({ ...config, body, throwOnError: true }).unwrap()
@@ -26,18 +35,18 @@ export function loginAuthLoginPostMutationOptions<TContext = unknown>(config: Pa
  * @summary Login
  */
 export function useLoginAuthLoginPost<TContext>(options: {
-  mutation?: UseMutationOptions<LoginAuthLoginPostStatus200, ResponseErrorConfig<LoginAuthLoginPostStatus422>, LoginAuthLoginPostOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<UserLoginResponse, ResponseErrorConfig<HTTPValidationError>, LoginAuthLoginPostOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? loginAuthLoginPostMutationKey()
 
-  const baseOptions = loginAuthLoginPostMutationOptions(config) as UseMutationOptions<LoginAuthLoginPostStatus200, ResponseErrorConfig<LoginAuthLoginPostStatus422>, LoginAuthLoginPostOptions, TContext>
+  const baseOptions = loginAuthLoginPostMutationOptions(config) as UseMutationOptions<UserLoginResponse, ResponseErrorConfig<HTTPValidationError>, LoginAuthLoginPostOptions, TContext>
 
-  return useMutation<LoginAuthLoginPostStatus200, ResponseErrorConfig<LoginAuthLoginPostStatus422>, LoginAuthLoginPostOptions, TContext>({
+  return useMutation<UserLoginResponse, ResponseErrorConfig<HTTPValidationError>, LoginAuthLoginPostOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<LoginAuthLoginPostStatus200, ResponseErrorConfig<LoginAuthLoginPostStatus422>, LoginAuthLoginPostOptions, TContext>
+  }, queryClient) as UseMutationResult<UserLoginResponse, ResponseErrorConfig<HTTPValidationError>, LoginAuthLoginPostOptions, TContext>
 }

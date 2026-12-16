@@ -1,0 +1,82 @@
+.page {
+  min-height: 100dvh;
+}
+
+.loader {
+  align-items: center;
+}
+
+.studentList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 100%;
+}
+
+.studentCard {
+  display: flex;
+  align-items: stretch;
+  min-height: 4.5rem;
+}
+
+.studentProfile {
+  display: flex;
+  flex: 1;
+  gap: var(--spacing-md);
+  align-items: center;
+  min-width: 0;
+  padding: var(--spacing-md) var(--spacing-sm) var(--spacing-md) var(--spacing-lg);
+  color: var(--foreground);
+  text-decoration: none;
+  border-radius: inherit;
+  transition: background-color 0.15s ease;
+
+  &:active {
+    background: var(--muted);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+.studentBalance {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--spacing-sm);
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md) var(--spacing-md);
+  font: inherit;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: inherit;
+  transition: background-color 0.15s ease;
+
+  &:hover,
+  &:active {
+    background: var(--muted);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+.empty {
+  padding: var(--spacing-xl);
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+.practiceAward {
+  margin-top: auto;
+}
+
+.practiceAwardBtn {
+  width: 100%;
+}

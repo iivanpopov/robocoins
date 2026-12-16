@@ -8,19 +8,17 @@ import type { TaskTypeKey } from './TaskType'
 export type DailyTaskResponse = {
   id: number;
   /**
-   * @description
    * Format: `date`
-   * @type string
    */
   date: string;
-  course_id?: number | (null | null);
+  course_id?: number | null;
   type: TaskTypeKey;
   question: string;
-  options?: string[] | (null | null);
-  image_url?: string | (null | null);
+  options?: string[] | null;
+  image_url?: string | null;
   hotspots?: {
     [key: string]: number | string;
-  }[] | (null | null);
-  completed_at?: string | (null | null);
+  }[] | null;
+  completed_at?: string | null;
   reward: number;
 }

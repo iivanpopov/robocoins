@@ -4,15 +4,29 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { AssignGroupTeachersGroupIdGroupIdTeachersPutOptions, AssignGroupTeachersGroupIdGroupIdTeachersPutResponses } from '../types/AssignGroupTeachersGroupIdGroupIdTeachersPut'
+import type { GroupResponse } from '../types/GroupResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { TeacherAssignmentRequest } from '../types/TeacherAssignmentRequest'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type AssignGroupTeachersGroupIdGroupIdTeachersPutResponses = {
+  '200': GroupResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `PUT /group/id/{group_id}/teachers`
  * @summary Assign Group Teachers
  */
-export function assignGroupTeachersGroupIdGroupIdTeachersPut<ThrowOnError extends boolean = true>(options: Options<AssignGroupTeachersGroupIdGroupIdTeachersPutOptions, ThrowOnError>): Unwrappable<RequestResult<AssignGroupTeachersGroupIdGroupIdTeachersPutResponses, ThrowOnError>> {
+export function assignGroupTeachersGroupIdGroupIdTeachersPut<ThrowOnError extends boolean = true>(options: Options<({
+  body: TeacherAssignmentRequest;
+  path: ({
+  group_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<AssignGroupTeachersGroupIdGroupIdTeachersPutResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<AssignGroupTeachersGroupIdGroupIdTeachersPutResponses, ThrowOnError>({ method: 'PUT', url: '/group/id/{group_id}/teachers', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<AssignGroupTeachersGroupIdGroupIdTeachersPutResponses, ThrowOnError>>(apiClient<AssignGroupTeachersGroupIdGroupIdTeachersPutResponses, ThrowOnError>({ method: 'PUT', url: '/group/id/{group_id}/teachers', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

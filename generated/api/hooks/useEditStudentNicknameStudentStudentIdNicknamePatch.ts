@@ -4,16 +4,27 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { EditStudentNicknameStudentStudentIdNicknamePatchOptions, EditStudentNicknameStudentStudentIdNicknamePatchStatus200, EditStudentNicknameStudentStudentIdNicknamePatchStatus422 } from '../types/EditStudentNicknameStudentStudentIdNicknamePatch'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentNicknameEditRequest } from '../types/StudentNicknameEditRequest'
+import type { StudentProfileResponse } from '../types/StudentProfileResponse'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { editStudentNicknameStudentStudentIdNicknamePatch } from '../clients/editStudentNicknameStudentStudentIdNicknamePatch'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type EditStudentNicknameStudentStudentIdNicknamePatchOptions = {
+  body: StudentNicknameEditRequest;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
 
 export const editStudentNicknameStudentStudentIdNicknamePatchMutationKey = () => [{ url: '/student/:student_id/nickname' }] as const
 
 export function editStudentNicknameStudentStudentIdNicknamePatchMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = editStudentNicknameStudentStudentIdNicknamePatchMutationKey()
-  return mutationOptions<EditStudentNicknameStudentStudentIdNicknamePatchStatus200, ResponseErrorConfig<EditStudentNicknameStudentStudentIdNicknamePatchStatus422>, EditStudentNicknameStudentStudentIdNicknamePatchOptions, TContext>({
+  return mutationOptions<StudentProfileResponse, ResponseErrorConfig<HTTPValidationError>, EditStudentNicknameStudentStudentIdNicknamePatchOptions, TContext>({
     mutationKey,
     mutationFn: async({ path, body }) => {
       return editStudentNicknameStudentStudentIdNicknamePatch({ ...config, path, body, throwOnError: true }).unwrap()
@@ -26,18 +37,18 @@ export function editStudentNicknameStudentStudentIdNicknamePatchMutationOptions<
  * @summary Edit Student Nickname
  */
 export function useEditStudentNicknameStudentStudentIdNicknamePatch<TContext>(options: {
-  mutation?: UseMutationOptions<EditStudentNicknameStudentStudentIdNicknamePatchStatus200, ResponseErrorConfig<EditStudentNicknameStudentStudentIdNicknamePatchStatus422>, EditStudentNicknameStudentStudentIdNicknamePatchOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<StudentProfileResponse, ResponseErrorConfig<HTTPValidationError>, EditStudentNicknameStudentStudentIdNicknamePatchOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? editStudentNicknameStudentStudentIdNicknamePatchMutationKey()
 
-  const baseOptions = editStudentNicknameStudentStudentIdNicknamePatchMutationOptions(config) as UseMutationOptions<EditStudentNicknameStudentStudentIdNicknamePatchStatus200, ResponseErrorConfig<EditStudentNicknameStudentStudentIdNicknamePatchStatus422>, EditStudentNicknameStudentStudentIdNicknamePatchOptions, TContext>
+  const baseOptions = editStudentNicknameStudentStudentIdNicknamePatchMutationOptions(config) as UseMutationOptions<StudentProfileResponse, ResponseErrorConfig<HTTPValidationError>, EditStudentNicknameStudentStudentIdNicknamePatchOptions, TContext>
 
-  return useMutation<EditStudentNicknameStudentStudentIdNicknamePatchStatus200, ResponseErrorConfig<EditStudentNicknameStudentStudentIdNicknamePatchStatus422>, EditStudentNicknameStudentStudentIdNicknamePatchOptions, TContext>({
+  return useMutation<StudentProfileResponse, ResponseErrorConfig<HTTPValidationError>, EditStudentNicknameStudentStudentIdNicknamePatchOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<EditStudentNicknameStudentStudentIdNicknamePatchStatus200, ResponseErrorConfig<EditStudentNicknameStudentStudentIdNicknamePatchStatus422>, EditStudentNicknameStudentStudentIdNicknamePatchOptions, TContext>
+  }, queryClient) as UseMutationResult<StudentProfileResponse, ResponseErrorConfig<HTTPValidationError>, EditStudentNicknameStudentStudentIdNicknamePatchOptions, TContext>
 }

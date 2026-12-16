@@ -4,16 +4,29 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { ShowStudentCredentialsStudentStudentIdCredentialsGetOptions, ShowStudentCredentialsStudentStudentIdCredentialsGetResponses } from '../types/ShowStudentCredentialsStudentStudentIdCredentialsGet'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentCredentialsResponse } from '../types/StudentCredentialsResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type ShowStudentCredentialsStudentStudentIdCredentialsGetResponses = {
+  '200': StudentCredentialsResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /student/{student_id}/credentials`
  * @description Show student credentials for teacher (only if student in their group)
  * @summary Show Student Credentials
  */
-export function showStudentCredentialsStudentStudentIdCredentialsGet<ThrowOnError extends boolean = true>(options: Options<ShowStudentCredentialsStudentStudentIdCredentialsGetOptions, ThrowOnError>): Unwrappable<RequestResult<ShowStudentCredentialsStudentStudentIdCredentialsGetResponses, ThrowOnError>> {
+export function showStudentCredentialsStudentStudentIdCredentialsGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<ShowStudentCredentialsStudentStudentIdCredentialsGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<ShowStudentCredentialsStudentStudentIdCredentialsGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/credentials', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<ShowStudentCredentialsStudentStudentIdCredentialsGetResponses, ThrowOnError>>(apiClient<ShowStudentCredentialsStudentStudentIdCredentialsGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/credentials', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

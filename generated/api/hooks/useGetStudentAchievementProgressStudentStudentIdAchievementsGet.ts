@@ -4,18 +4,29 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetStudentAchievementProgressStudentStudentIdAchievementsGetOptions, GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus200, GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus422 } from '../types/GetStudentAchievementProgressStudentStudentIdAchievementsGet'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentAchievementProgressResponse } from '../types/StudentAchievementProgressResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getStudentAchievementProgressStudentStudentIdAchievementsGet } from '../clients/getStudentAchievementProgressStudentStudentIdAchievementsGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetStudentAchievementProgressStudentStudentIdAchievementsGetOptions = {
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
+
 export const getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey = ({ path }: Omit<GetStudentAchievementProgressStudentStudentIdAchievementsGetOptions, 'headers'>) => [{ url: '/student/:student_id/achievements', params: path }] as const
 
-type GetStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey = ReturnType<typeof getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey>
+export type GetStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey = ReturnType<typeof getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey>
 
 export function getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions({ path }: GetStudentAchievementProgressStudentStudentIdAchievementsGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey({ path })
-  return queryOptions<GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus200, ResponseErrorConfig<GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus422>, GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus200, typeof queryKey>({
+  return queryOptions<StudentAchievementProgressResponse, ResponseErrorConfig<HTTPValidationError>, StudentAchievementProgressResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getStudentAchievementProgressStudentStudentIdAchievementsGet({ ...config, path, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +38,8 @@ export function getStudentAchievementProgressStudentStudentIdAchievementsGetQuer
  * `GET /student/{student_id}/achievements`
  * @summary Get Student Achievement Progress
  */
-export function useGetStudentAchievementProgressStudentStudentIdAchievementsGet<TData = GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus200, TQueryData = GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus200, TQueryKey extends QueryKey = GetStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey>({ path }: { path: GetStudentAchievementProgressStudentStudentIdAchievementsGetOptions['path'] | (() => GetStudentAchievementProgressStudentStudentIdAchievementsGetOptions['path']) }, options: {
-  query?: Partial<QueryObserverOptions<GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus200, ResponseErrorConfig<GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetStudentAchievementProgressStudentStudentIdAchievementsGet<TData = StudentAchievementProgressResponse, TQueryData = StudentAchievementProgressResponse, TQueryKey extends QueryKey = GetStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey>({ path }: { path: GetStudentAchievementProgressStudentStudentIdAchievementsGetOptions['path'] | (() => GetStudentAchievementProgressStudentStudentIdAchievementsGetOptions['path']) }, options: {
+  query?: Partial<QueryObserverOptions<StudentAchievementProgressResponse, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +51,7 @@ export function useGetStudentAchievementProgressStudentStudentIdAchievementsGet<
    ...getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetStudentAchievementProgressStudentStudentIdAchievementsGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

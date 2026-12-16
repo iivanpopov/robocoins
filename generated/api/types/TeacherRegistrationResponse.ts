@@ -8,12 +8,10 @@ import type { UserRoleKey } from './UserRole'
 export type TeacherRegistrationResponse = {
   /**
    * @default 'success'
-   * @type string | undefined
    */
   status?: string;
   /**
    * @default 200
-   * @type integer | undefined
    */
   code?: number;
   id: number;
@@ -21,7 +19,6 @@ export type TeacherRegistrationResponse = {
   name: string;
   /**
    * @default 'teacher'
-   * @type string | undefined
    */
   role?: UserRoleKey;
   access_code: string;

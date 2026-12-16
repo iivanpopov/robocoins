@@ -12,7 +12,7 @@ export type CoinAchievementProgressItem = {
   icon: string;
   type: AchievementTypeKey;
   category: string;
-  required_coins: number | (null | null);
+  required_coins: number | null;
   earned: boolean;
   progress_percent: number;
 }

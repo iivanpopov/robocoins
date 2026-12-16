@@ -1,0 +1,35 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.root:has([data-shop-reward]) > nav {
+  display: none;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: calc(
+    64px + env(safe-area-inset-bottom, 0px) + var(--spacing-md) + var(--spacing-lg)
+  );
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  view-transition-name: slide-content;
+}
+
+.content:has(> [data-galaxy]) {
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.navbar {
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
+  view-transition-name: navbar;
+}

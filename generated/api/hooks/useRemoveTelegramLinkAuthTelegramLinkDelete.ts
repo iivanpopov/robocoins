@@ -4,10 +4,13 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { RemoveTelegramLinkAuthTelegramLinkDeleteStatus200 } from '../types/RemoveTelegramLinkAuthTelegramLinkDelete'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { removeTelegramLinkAuthTelegramLinkDelete } from '../clients/removeTelegramLinkAuthTelegramLinkDelete'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type RemoveTelegramLinkAuthTelegramLinkDeleteStatus200 = {
+  [key: string]: boolean;
+}
 
 export const removeTelegramLinkAuthTelegramLinkDeleteMutationKey = () => [{ url: '/auth/telegram/link' }] as const
 

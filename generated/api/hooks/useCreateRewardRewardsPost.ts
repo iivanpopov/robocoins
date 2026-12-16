@@ -4,16 +4,25 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { CreateRewardRewardsPostOptions, CreateRewardRewardsPostStatus200, CreateRewardRewardsPostStatus422 } from '../types/CreateRewardRewardsPost'
+import type { CreateRewardRequest } from '../types/CreateRewardRequest'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { RewardCreationResponse } from '../types/RewardCreationResponse'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { createRewardRewardsPost } from '../clients/createRewardRewardsPost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type CreateRewardRewardsPostOptions = {
+  body: CreateRewardRequest;
+  path?: never;
+  query?: never;
+  headers?: never;
+}
 
 export const createRewardRewardsPostMutationKey = () => [{ url: '/rewards' }] as const
 
 export function createRewardRewardsPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = createRewardRewardsPostMutationKey()
-  return mutationOptions<CreateRewardRewardsPostStatus200, ResponseErrorConfig<CreateRewardRewardsPostStatus422>, CreateRewardRewardsPostOptions, TContext>({
+  return mutationOptions<RewardCreationResponse, ResponseErrorConfig<HTTPValidationError>, CreateRewardRewardsPostOptions, TContext>({
     mutationKey,
     mutationFn: async({ body }) => {
       return createRewardRewardsPost({ ...config, body, throwOnError: true }).unwrap()
@@ -26,18 +35,18 @@ export function createRewardRewardsPostMutationOptions<TContext = unknown>(confi
  * @summary Create Reward
  */
 export function useCreateRewardRewardsPost<TContext>(options: {
-  mutation?: UseMutationOptions<CreateRewardRewardsPostStatus200, ResponseErrorConfig<CreateRewardRewardsPostStatus422>, CreateRewardRewardsPostOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<RewardCreationResponse, ResponseErrorConfig<HTTPValidationError>, CreateRewardRewardsPostOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? createRewardRewardsPostMutationKey()
 
-  const baseOptions = createRewardRewardsPostMutationOptions(config) as UseMutationOptions<CreateRewardRewardsPostStatus200, ResponseErrorConfig<CreateRewardRewardsPostStatus422>, CreateRewardRewardsPostOptions, TContext>
+  const baseOptions = createRewardRewardsPostMutationOptions(config) as UseMutationOptions<RewardCreationResponse, ResponseErrorConfig<HTTPValidationError>, CreateRewardRewardsPostOptions, TContext>
 
-  return useMutation<CreateRewardRewardsPostStatus200, ResponseErrorConfig<CreateRewardRewardsPostStatus422>, CreateRewardRewardsPostOptions, TContext>({
+  return useMutation<RewardCreationResponse, ResponseErrorConfig<HTTPValidationError>, CreateRewardRewardsPostOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<CreateRewardRewardsPostStatus200, ResponseErrorConfig<CreateRewardRewardsPostStatus422>, CreateRewardRewardsPostOptions, TContext>
+  }, queryClient) as UseMutationResult<RewardCreationResponse, ResponseErrorConfig<HTTPValidationError>, CreateRewardRewardsPostOptions, TContext>
 }

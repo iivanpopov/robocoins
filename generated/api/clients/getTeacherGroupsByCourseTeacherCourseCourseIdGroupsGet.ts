@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetOptions, GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetResponses } from '../types/GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGet'
+import type { CourseGroupResponse } from '../types/CourseGroupResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetResponses = {
+  '200': (CourseGroupResponse[]);
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /teacher/course/{course_id}/groups`
  * @summary Get Teacher Groups By Course
  */
-export function getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGet<ThrowOnError extends boolean = true>(options: Options<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetResponses, ThrowOnError>> {
+export function getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  course_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetResponses, ThrowOnError>({ method: 'GET', url: '/teacher/course/{course_id}/groups', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetResponses, ThrowOnError>>(apiClient<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetResponses, ThrowOnError>({ method: 'GET', url: '/teacher/course/{course_id}/groups', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

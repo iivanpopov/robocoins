@@ -4,16 +4,25 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus204, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus422 } from '../types/DeleteCoinEarningAchievementAchievementsAchievementIdDelete'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { deleteCoinEarningAchievementAchievementsAchievementIdDelete } from '../clients/deleteCoinEarningAchievementAchievementsAchievementIdDelete'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions = {
+  body?: never;
+  path: ({
+  achievement_id: number;
+});
+  query?: never;
+  headers?: never;
+}
 
 export const deleteCoinEarningAchievementAchievementsAchievementIdDeleteMutationKey = () => [{ url: '/achievements/:achievement_id' }] as const
 
 export function deleteCoinEarningAchievementAchievementsAchievementIdDeleteMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = deleteCoinEarningAchievementAchievementsAchievementIdDeleteMutationKey()
-  return mutationOptions<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus204, ResponseErrorConfig<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus422>, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, TContext>({
+  return mutationOptions<unknown, ResponseErrorConfig<HTTPValidationError>, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, TContext>({
     mutationKey,
     mutationFn: async({ path }) => {
       return deleteCoinEarningAchievementAchievementsAchievementIdDelete({ ...config, path, throwOnError: true }).unwrap()
@@ -26,18 +35,18 @@ export function deleteCoinEarningAchievementAchievementsAchievementIdDeleteMutat
  * @summary Delete Coin Earning Achievement
  */
 export function useDeleteCoinEarningAchievementAchievementsAchievementIdDelete<TContext>(options: {
-  mutation?: UseMutationOptions<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus204, ResponseErrorConfig<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus422>, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<unknown, ResponseErrorConfig<HTTPValidationError>, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? deleteCoinEarningAchievementAchievementsAchievementIdDeleteMutationKey()
 
-  const baseOptions = deleteCoinEarningAchievementAchievementsAchievementIdDeleteMutationOptions(config) as UseMutationOptions<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus204, ResponseErrorConfig<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus422>, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, TContext>
+  const baseOptions = deleteCoinEarningAchievementAchievementsAchievementIdDeleteMutationOptions(config) as UseMutationOptions<unknown, ResponseErrorConfig<HTTPValidationError>, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, TContext>
 
-  return useMutation<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus204, ResponseErrorConfig<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus422>, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, TContext>({
+  return useMutation<unknown, ResponseErrorConfig<HTTPValidationError>, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus204, ResponseErrorConfig<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteStatus422>, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, TContext>
+  }, queryClient) as UseMutationResult<unknown, ResponseErrorConfig<HTTPValidationError>, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, TContext>
 }

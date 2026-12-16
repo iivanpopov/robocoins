@@ -4,18 +4,32 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetAllRewardsRewardsGetOptions, GetAllRewardsRewardsGetStatus200, GetAllRewardsRewardsGetStatus422 } from '../types/GetAllRewardsRewardsGet'
+import type { CourseCategoryKey } from '../types/CourseCategory'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { RewardResponse } from '../types/RewardResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getAllRewardsRewardsGet } from '../clients/getAllRewardsRewardsGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetAllRewardsRewardsGetOptions = {
+  body?: never;
+  path?: never;
+  query?: ({
+  course_category?: CourseCategoryKey | null;
+});
+  headers?: never;
+}
+
+type GetAllRewardsRewardsGetStatus200 = RewardResponse[]
+
 export const getAllRewardsRewardsGetQueryKey = ({ query }: Omit<GetAllRewardsRewardsGetOptions, 'headers'> = {}) => [{ url: '/rewards' }, ...(query ? [query] : [])] as const
 
-type GetAllRewardsRewardsGetQueryKey = ReturnType<typeof getAllRewardsRewardsGetQueryKey>
+export type GetAllRewardsRewardsGetQueryKey = ReturnType<typeof getAllRewardsRewardsGetQueryKey>
 
 export function getAllRewardsRewardsGetQueryOptions({ query }: GetAllRewardsRewardsGetOptions = {}, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getAllRewardsRewardsGetQueryKey({ query })
-  return queryOptions<GetAllRewardsRewardsGetStatus200, ResponseErrorConfig<GetAllRewardsRewardsGetStatus422>, GetAllRewardsRewardsGetStatus200, typeof queryKey>({
+  return queryOptions<GetAllRewardsRewardsGetStatus200, ResponseErrorConfig<HTTPValidationError>, GetAllRewardsRewardsGetStatus200, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getAllRewardsRewardsGet({ ...config, query, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -28,7 +42,7 @@ export function getAllRewardsRewardsGetQueryOptions({ query }: GetAllRewardsRewa
  * @summary Get All Rewards
  */
 export function useGetAllRewardsRewardsGet<TData = GetAllRewardsRewardsGetStatus200, TQueryData = GetAllRewardsRewardsGetStatus200, TQueryKey extends QueryKey = GetAllRewardsRewardsGetQueryKey>({ query }: { query?: GetAllRewardsRewardsGetOptions['query'] | (() => GetAllRewardsRewardsGetOptions['query']) } = {}, options: {
-  query?: Partial<QueryObserverOptions<GetAllRewardsRewardsGetStatus200, ResponseErrorConfig<GetAllRewardsRewardsGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+  query?: Partial<QueryObserverOptions<GetAllRewardsRewardsGetStatus200, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +54,7 @@ export function useGetAllRewardsRewardsGet<TData = GetAllRewardsRewardsGetStatus
    ...getAllRewardsRewardsGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetAllRewardsRewardsGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

@@ -12,7 +12,8 @@ import { Route as rootRouteImport } from './../src/routes/__root'
 import { Route as AuthRouteRouteImport } from './../src/routes/_auth/route'
 import { Route as AuthorizedRouteRouteImport } from './../src/routes/_authorized/route'
 import { Route as AuthRegisterRouteRouteImport } from './../src/routes/_auth/register/route'
-import { Route as AuthorizedNavigationRouteImport } from './../src/routes/_authorized/_navigation'
+import { Route as AuthorizedAdminRouteImport } from './../src/routes/_authorized/_admin'
+import { Route as AuthorizedStudentRouteImport } from './../src/routes/_authorized/_student'
 import { Route as AuthorizedTeacherRouteImport } from './../src/routes/_authorized/_teacher'
 import { Route as AuthorizedDailyMissionRouteRouteImport } from './../src/routes/_authorized/daily-mission/route'
 import { Route as AuthorizedProfileRouteRouteImport } from './../src/routes/_authorized/profile/route'
@@ -20,71 +21,72 @@ import { Route as AuthLoginIndexRouteImport } from './../src/routes/_auth/login/
 import { Route as AuthRealNameIndexRouteImport } from './../src/routes/_auth/real-name/index'
 import { Route as AuthRegisterIndexRouteImport } from './../src/routes/_auth/register/index'
 import { Route as AuthReportIndexRouteImport } from './../src/routes/_auth/report/index'
-import { Route as AuthorizedNavigationAdminRouteImport } from './../src/routes/_authorized/_navigation/_admin'
-import { Route as AuthorizedNavigationStudentRouteImport } from './../src/routes/_authorized/_navigation/_student'
-import { Route as AuthorizedNavigationTeacherRouteImport } from './../src/routes/_authorized/_navigation/_teacher'
-import { Route as AuthorizedNavigationSettingsRouteRouteImport } from './../src/routes/_authorized/_navigation/settings/route'
+import { Route as AuthorizedAdminAdminRouteRouteImport } from './../src/routes/_authorized/_admin/admin/route'
+import { Route as AuthorizedStudentIndexRouteImport } from './../src/routes/_authorized/_student/index'
+import { Route as AuthorizedTeacherNavigationRouteImport } from './../src/routes/_authorized/_teacher/_navigation'
 import { Route as AuthorizedDailyMissionIndexRouteImport } from './../src/routes/_authorized/daily-mission/index'
 import { Route as AuthorizedProfileIndexRouteImport } from './../src/routes/_authorized/profile/index'
-import { Route as AuthorizedNavigationAdminAdminRouteRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/route'
-import { Route as AuthorizedNavigationStudentIndexRouteImport } from './../src/routes/_authorized/_navigation/_student/index'
-import { Route as AuthorizedNavigationSettingsIndexRouteImport } from './../src/routes/_authorized/_navigation/settings/index'
-import { Route as AuthorizedTeacherGroupGroupIdRouteImport } from './../src/routes/_authorized/_teacher/group/$groupId'
+import { Route as AuthorizedAdminAdminIndexRouteImport } from './../src/routes/_authorized/_admin/admin/index'
+import { Route as AuthorizedAdminAdminCatalogRouteRouteImport } from './../src/routes/_authorized/_admin/admin/catalog/route'
+import { Route as AuthorizedStudentAchievementsIndexRouteImport } from './../src/routes/_authorized/_student/achievements/index'
+import { Route as AuthorizedStudentHistoryIndexRouteImport } from './../src/routes/_authorized/_student/history/index'
+import { Route as AuthorizedStudentLeaderboardIndexRouteImport } from './../src/routes/_authorized/_student/leaderboard/index'
+import { Route as AuthorizedStudentSettingsIndexRouteImport } from './../src/routes/_authorized/_student/settings/index'
+import { Route as AuthorizedStudentShopIndexRouteImport } from './../src/routes/_authorized/_student/shop/index'
 import { Route as AuthorizedProfileStudentIdIndexRouteImport } from './../src/routes/_authorized/profile/$studentId/index'
 import { Route as AuthGoogleCallbackIndexRouteImport } from './../src/routes/auth/google/callback/index'
-import { Route as AuthorizedNavigationAdminAdminIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/index'
-import { Route as AuthorizedNavigationAdminAdminCatalogRouteRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/catalog/route'
-import { Route as AuthorizedNavigationStudentAchievementsIndexRouteImport } from './../src/routes/_authorized/_navigation/_student/achievements/index'
-import { Route as AuthorizedNavigationStudentHistoryIndexRouteImport } from './../src/routes/_authorized/_navigation/_student/history/index'
-import { Route as AuthorizedNavigationStudentLeaderboardIndexRouteImport } from './../src/routes/_authorized/_navigation/_student/leaderboard/index'
-import { Route as AuthorizedNavigationStudentShopIndexRouteImport } from './../src/routes/_authorized/_navigation/_student/shop/index'
-import { Route as AuthorizedNavigationTeacherGroupIndexRouteImport } from './../src/routes/_authorized/_navigation/_teacher/group/index'
+import { Route as AuthorizedAdminAdminAchievementsIndexRouteImport } from './../src/routes/_authorized/_admin/admin/achievements/index'
+import { Route as AuthorizedAdminAdminCatalogIndexRouteImport } from './../src/routes/_authorized/_admin/admin/catalog/index'
+import { Route as AuthorizedAdminAdminCoursesIndexRouteImport } from './../src/routes/_authorized/_admin/admin/courses/index'
+import { Route as AuthorizedAdminAdminGroupsIndexRouteImport } from './../src/routes/_authorized/_admin/admin/groups/index'
+import { Route as AuthorizedAdminAdminOperationsIndexRouteImport } from './../src/routes/_authorized/_admin/admin/operations/index'
+import { Route as AuthorizedAdminAdminPeopleIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/index'
+import { Route as AuthorizedAdminAdminSettingsIndexRouteImport } from './../src/routes/_authorized/_admin/admin/settings/index'
+import { Route as AuthorizedTeacherNavigationGroupIndexRouteImport } from './../src/routes/_authorized/_teacher/_navigation/group/index'
+import { Route as AuthorizedTeacherNavigationReasonsIndexRouteImport } from './../src/routes/_authorized/_teacher/_navigation/reasons/index'
+import { Route as AuthorizedTeacherGroupGroupIdIndexRouteImport } from './../src/routes/_authorized/_teacher/group/$groupId/index'
 import { Route as AuthorizedTeacherStudentStudentIdIndexRouteImport } from './../src/routes/_authorized/_teacher/student/$studentId/index'
-import { Route as AuthorizedNavigationAdminAdminAchievementsIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/achievements/index'
-import { Route as AuthorizedNavigationAdminAdminCatalogIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/catalog/index'
-import { Route as AuthorizedNavigationAdminAdminCoursesIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/courses/index'
-import { Route as AuthorizedNavigationAdminAdminGroupsIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/groups/index'
-import { Route as AuthorizedNavigationAdminAdminOperationsIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/operations/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/index'
+import { Route as AuthorizedAdminAdminAchievementsCreateIndexRouteImport } from './../src/routes/_authorized/_admin/admin/achievements/create/index'
+import { Route as AuthorizedAdminAdminCatalogRewardIdIndexRouteImport } from './../src/routes/_authorized/_admin/admin/catalog/$rewardId/index'
+import { Route as AuthorizedAdminAdminCatalogCreateIndexRouteImport } from './../src/routes/_authorized/_admin/admin/catalog/create/index'
+import { Route as AuthorizedAdminAdminCoursesCourseIdIndexRouteImport } from './../src/routes/_authorized/_admin/admin/courses/$courseId/index'
+import { Route as AuthorizedAdminAdminCoursesCategoriesIndexRouteImport } from './../src/routes/_authorized/_admin/admin/courses/categories/index'
+import { Route as AuthorizedAdminAdminCoursesCreateIndexRouteImport } from './../src/routes/_authorized/_admin/admin/courses/create/index'
+import { Route as AuthorizedAdminAdminGroupsGroupIdIndexRouteImport } from './../src/routes/_authorized/_admin/admin/groups/$groupId/index'
+import { Route as AuthorizedAdminAdminGroupsCreateIndexRouteImport } from './../src/routes/_authorized/_admin/admin/groups/create/index'
+import { Route as AuthorizedAdminAdminOperationsPracticeIndexRouteImport } from './../src/routes/_authorized/_admin/admin/operations/practice/index'
+import { Route as AuthorizedAdminAdminOperationsSettingsIndexRouteImport } from './../src/routes/_authorized/_admin/admin/operations/settings/index'
+import { Route as AuthorizedAdminAdminPeopleStudentsIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/students/index'
+import { Route as AuthorizedAdminAdminPeopleTeachersIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/teachers/index'
+import { Route as AuthorizedTeacherNavigationTeacherSettingsIndexRouteImport } from './../src/routes/_authorized/_teacher/_navigation/teacher/settings/index'
+import { Route as AuthorizedTeacherGroupGroupIdReasonsIndexRouteImport } from './../src/routes/_authorized/_teacher/group/$groupId/reasons/index'
 import { Route as AuthorizedTeacherStudentStudentIdEditIndexRouteImport } from './../src/routes/_authorized/_teacher/student/$studentId/edit/index'
-import { Route as AuthorizedNavigationAdminAdminAchievementsCreateIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/achievements/create/index'
-import { Route as AuthorizedNavigationAdminAdminCatalogRewardIdIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/catalog/$rewardId/index'
-import { Route as AuthorizedNavigationAdminAdminCatalogCreateIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/catalog/create/index'
-import { Route as AuthorizedNavigationAdminAdminCoursesCourseIdIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/courses/$courseId/index'
-import { Route as AuthorizedNavigationAdminAdminCoursesCategoriesIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/courses/categories/index'
-import { Route as AuthorizedNavigationAdminAdminCoursesCreateIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/courses/create/index'
-import { Route as AuthorizedNavigationAdminAdminGroupsGroupIdIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/groups/$groupId/index'
-import { Route as AuthorizedNavigationAdminAdminGroupsCreateIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/groups/create/index'
-import { Route as AuthorizedNavigationAdminAdminOperationsPracticeIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/operations/practice/index'
-import { Route as AuthorizedNavigationAdminAdminOperationsSettingsIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/operations/settings/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleStudentsIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/students/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleTeachersIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/teachers/index'
-import { Route as AuthorizedNavigationAdminAdminAchievementsAchievementIdDeleteIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/index'
-import { Route as AuthorizedNavigationAdminAdminCatalogRewardIdEditIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/catalog/$rewardId/edit/index'
-import { Route as AuthorizedNavigationAdminAdminCoursesCourseIdCategoryIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/courses/$courseId/category/index'
-import { Route as AuthorizedNavigationAdminAdminCoursesCourseIdDeleteIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/courses/$courseId/delete/index'
-import { Route as AuthorizedNavigationAdminAdminCoursesCourseIdRenameIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/courses/$courseId/rename/index'
-import { Route as AuthorizedNavigationAdminAdminCoursesCategoriesCreateIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/courses/categories/create/index'
-import { Route as AuthorizedNavigationAdminAdminGroupsGroupIdCourseIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/groups/$groupId/course/index'
-import { Route as AuthorizedNavigationAdminAdminGroupsGroupIdDeleteIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/groups/$groupId/delete/index'
-import { Route as AuthorizedNavigationAdminAdminGroupsGroupIdRenameIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/groups/$groupId/rename/index'
-import { Route as AuthorizedNavigationAdminAdminGroupsGroupIdStudentsIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/groups/$groupId/students/index'
-import { Route as AuthorizedNavigationAdminAdminGroupsGroupIdTeachersIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/groups/$groupId/teachers/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleStudentsStudentIdIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/students/$studentId/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleStudentsRegisterIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/students/register/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleTeachersUserIdIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/teachers/$userId/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleTeachersRegisterIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/teachers/register/index'
-import { Route as AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRouteImport } from './../src/routes/_authorized/_teacher/group/$groupId_/student/$studentId/history/index'
-import { Route as AuthorizedNavigationAdminAdminCoursesCategoriesCategoryRenameIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/courses/categories/$category/rename/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleStudentsStudentIdAccessIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/students/$studentId/access/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleStudentsStudentIdBalanceIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/students/$studentId/balance/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleStudentsStudentIdDeleteIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/students/$studentId/delete/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleStudentsStudentIdEditIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/students/$studentId/edit/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleStudentsStudentIdGroupsIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleStudentsStudentIdStreakIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/students/$studentId/streak/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleTeachersUserIdAccessIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/teachers/$userId/access/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleTeachersUserIdDeleteIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/teachers/$userId/delete/index'
-import { Route as AuthorizedNavigationAdminAdminPeopleTeachersUserIdRenameIndexRouteImport } from './../src/routes/_authorized/_navigation/_admin/admin/people/teachers/$userId/rename/index'
+import { Route as AuthorizedAdminAdminAchievementsAchievementIdDeleteIndexRouteImport } from './../src/routes/_authorized/_admin/admin/achievements/$achievementId/delete/index'
+import { Route as AuthorizedAdminAdminCatalogRewardIdEditIndexRouteImport } from './../src/routes/_authorized/_admin/admin/catalog/$rewardId/edit/index'
+import { Route as AuthorizedAdminAdminCoursesCourseIdCategoryIndexRouteImport } from './../src/routes/_authorized/_admin/admin/courses/$courseId/category/index'
+import { Route as AuthorizedAdminAdminCoursesCourseIdDeleteIndexRouteImport } from './../src/routes/_authorized/_admin/admin/courses/$courseId/delete/index'
+import { Route as AuthorizedAdminAdminCoursesCourseIdRenameIndexRouteImport } from './../src/routes/_authorized/_admin/admin/courses/$courseId/rename/index'
+import { Route as AuthorizedAdminAdminCoursesCategoriesCreateIndexRouteImport } from './../src/routes/_authorized/_admin/admin/courses/categories/create/index'
+import { Route as AuthorizedAdminAdminGroupsGroupIdCourseIndexRouteImport } from './../src/routes/_authorized/_admin/admin/groups/$groupId/course/index'
+import { Route as AuthorizedAdminAdminGroupsGroupIdDeleteIndexRouteImport } from './../src/routes/_authorized/_admin/admin/groups/$groupId/delete/index'
+import { Route as AuthorizedAdminAdminGroupsGroupIdRenameIndexRouteImport } from './../src/routes/_authorized/_admin/admin/groups/$groupId/rename/index'
+import { Route as AuthorizedAdminAdminGroupsGroupIdStudentsIndexRouteImport } from './../src/routes/_authorized/_admin/admin/groups/$groupId/students/index'
+import { Route as AuthorizedAdminAdminGroupsGroupIdTeachersIndexRouteImport } from './../src/routes/_authorized/_admin/admin/groups/$groupId/teachers/index'
+import { Route as AuthorizedAdminAdminPeopleStudentsStudentIdIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/students/$studentId/index'
+import { Route as AuthorizedAdminAdminPeopleStudentsRegisterIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/students/register/index'
+import { Route as AuthorizedAdminAdminPeopleTeachersUserIdIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/teachers/$userId/index'
+import { Route as AuthorizedAdminAdminPeopleTeachersRegisterIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/teachers/register/index'
+import { Route as AuthorizedAdminAdminCoursesCategoriesCategoryRenameIndexRouteImport } from './../src/routes/_authorized/_admin/admin/courses/categories/$category/rename/index'
+import { Route as AuthorizedAdminAdminPeopleStudentsStudentIdAccessIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/students/$studentId/access/index'
+import { Route as AuthorizedAdminAdminPeopleStudentsStudentIdBalanceIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/students/$studentId/balance/index'
+import { Route as AuthorizedAdminAdminPeopleStudentsStudentIdDeleteIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/students/$studentId/delete/index'
+import { Route as AuthorizedAdminAdminPeopleStudentsStudentIdEditIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/students/$studentId/edit/index'
+import { Route as AuthorizedAdminAdminPeopleStudentsStudentIdGroupsIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/students/$studentId/groups/index'
+import { Route as AuthorizedAdminAdminPeopleStudentsStudentIdStreakIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/students/$studentId/streak/index'
+import { Route as AuthorizedAdminAdminPeopleTeachersUserIdAccessIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/teachers/$userId/access/index'
+import { Route as AuthorizedAdminAdminPeopleTeachersUserIdDeleteIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/teachers/$userId/delete/index'
+import { Route as AuthorizedAdminAdminPeopleTeachersUserIdRenameIndexRouteImport } from './../src/routes/_authorized/_admin/admin/people/teachers/$userId/rename/index'
+import { Route as AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRouteImport } from './../src/routes/_authorized/_teacher/group/$groupId/student/$studentId/history/index'
 
 const AuthRouteRoute = AuthRouteRouteImport.update({
   id: '/_auth',
@@ -99,8 +101,12 @@ const AuthRegisterRouteRoute = AuthRegisterRouteRouteImport.update({
   path: '/register',
   getParentRoute: () => AuthRouteRoute,
 } as any)
-const AuthorizedNavigationRoute = AuthorizedNavigationRouteImport.update({
-  id: '/_navigation',
+const AuthorizedAdminRoute = AuthorizedAdminRouteImport.update({
+  id: '/_admin',
+  getParentRoute: () => AuthorizedRouteRoute,
+} as any)
+const AuthorizedStudentRoute = AuthorizedStudentRouteImport.update({
+  id: '/_student',
   getParentRoute: () => AuthorizedRouteRoute,
 } as any)
 const AuthorizedTeacherRoute = AuthorizedTeacherRouteImport.update({
@@ -138,26 +144,21 @@ const AuthReportIndexRoute = AuthReportIndexRouteImport.update({
   path: '/report/',
   getParentRoute: () => AuthRouteRoute,
 } as any)
-const AuthorizedNavigationAdminRoute =
-  AuthorizedNavigationAdminRouteImport.update({
-    id: '/_admin',
-    getParentRoute: () => AuthorizedNavigationRoute,
+const AuthorizedAdminAdminRouteRoute =
+  AuthorizedAdminAdminRouteRouteImport.update({
+    id: '/admin',
+    path: '/admin',
+    getParentRoute: () => AuthorizedAdminRoute,
   } as any)
-const AuthorizedNavigationStudentRoute =
-  AuthorizedNavigationStudentRouteImport.update({
-    id: '/_student',
-    getParentRoute: () => AuthorizedNavigationRoute,
-  } as any)
-const AuthorizedNavigationTeacherRoute =
-  AuthorizedNavigationTeacherRouteImport.update({
-    id: '/_teacher',
-    getParentRoute: () => AuthorizedNavigationRoute,
-  } as any)
-const AuthorizedNavigationSettingsRouteRoute =
-  AuthorizedNavigationSettingsRouteRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => AuthorizedNavigationRoute,
+const AuthorizedStudentIndexRoute = AuthorizedStudentIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthorizedStudentRoute,
+} as any)
+const AuthorizedTeacherNavigationRoute =
+  AuthorizedTeacherNavigationRouteImport.update({
+    id: '/_navigation',
+    getParentRoute: () => AuthorizedTeacherRoute,
   } as any)
 const AuthorizedDailyMissionIndexRoute =
   AuthorizedDailyMissionIndexRouteImport.update({
@@ -170,29 +171,47 @@ const AuthorizedProfileIndexRoute = AuthorizedProfileIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthorizedProfileRouteRoute,
 } as any)
-const AuthorizedNavigationAdminAdminRouteRoute =
-  AuthorizedNavigationAdminAdminRouteRouteImport.update({
-    id: '/admin',
-    path: '/admin',
-    getParentRoute: () => AuthorizedNavigationAdminRoute,
-  } as any)
-const AuthorizedNavigationStudentIndexRoute =
-  AuthorizedNavigationStudentIndexRouteImport.update({
+const AuthorizedAdminAdminIndexRoute =
+  AuthorizedAdminAdminIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => AuthorizedNavigationStudentRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationSettingsIndexRoute =
-  AuthorizedNavigationSettingsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthorizedNavigationSettingsRouteRoute,
+const AuthorizedAdminAdminCatalogRouteRoute =
+  AuthorizedAdminAdminCatalogRouteRouteImport.update({
+    id: '/catalog',
+    path: '/catalog',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedTeacherGroupGroupIdRoute =
-  AuthorizedTeacherGroupGroupIdRouteImport.update({
-    id: '/group/$groupId',
-    path: '/group/$groupId',
-    getParentRoute: () => AuthorizedTeacherRoute,
+const AuthorizedStudentAchievementsIndexRoute =
+  AuthorizedStudentAchievementsIndexRouteImport.update({
+    id: '/achievements/',
+    path: '/achievements/',
+    getParentRoute: () => AuthorizedStudentRoute,
+  } as any)
+const AuthorizedStudentHistoryIndexRoute =
+  AuthorizedStudentHistoryIndexRouteImport.update({
+    id: '/history/',
+    path: '/history/',
+    getParentRoute: () => AuthorizedStudentRoute,
+  } as any)
+const AuthorizedStudentLeaderboardIndexRoute =
+  AuthorizedStudentLeaderboardIndexRouteImport.update({
+    id: '/leaderboard/',
+    path: '/leaderboard/',
+    getParentRoute: () => AuthorizedStudentRoute,
+  } as any)
+const AuthorizedStudentSettingsIndexRoute =
+  AuthorizedStudentSettingsIndexRouteImport.update({
+    id: '/settings/',
+    path: '/settings/',
+    getParentRoute: () => AuthorizedStudentRoute,
+  } as any)
+const AuthorizedStudentShopIndexRoute =
+  AuthorizedStudentShopIndexRouteImport.update({
+    id: '/shop/',
+    path: '/shop/',
+    getParentRoute: () => AuthorizedStudentRoute,
   } as any)
 const AuthorizedProfileStudentIdIndexRoute =
   AuthorizedProfileStudentIdIndexRouteImport.update({
@@ -205,47 +224,65 @@ const AuthGoogleCallbackIndexRoute = AuthGoogleCallbackIndexRouteImport.update({
   path: '/auth/google/callback/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthorizedNavigationAdminAdminIndexRoute =
-  AuthorizedNavigationAdminAdminIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-  } as any)
-const AuthorizedNavigationAdminAdminCatalogRouteRoute =
-  AuthorizedNavigationAdminAdminCatalogRouteRouteImport.update({
-    id: '/catalog',
-    path: '/catalog',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-  } as any)
-const AuthorizedNavigationStudentAchievementsIndexRoute =
-  AuthorizedNavigationStudentAchievementsIndexRouteImport.update({
+const AuthorizedAdminAdminAchievementsIndexRoute =
+  AuthorizedAdminAdminAchievementsIndexRouteImport.update({
     id: '/achievements/',
     path: '/achievements/',
-    getParentRoute: () => AuthorizedNavigationStudentRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationStudentHistoryIndexRoute =
-  AuthorizedNavigationStudentHistoryIndexRouteImport.update({
-    id: '/history/',
-    path: '/history/',
-    getParentRoute: () => AuthorizedNavigationStudentRoute,
+const AuthorizedAdminAdminCatalogIndexRoute =
+  AuthorizedAdminAdminCatalogIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthorizedAdminAdminCatalogRouteRoute,
   } as any)
-const AuthorizedNavigationStudentLeaderboardIndexRoute =
-  AuthorizedNavigationStudentLeaderboardIndexRouteImport.update({
-    id: '/leaderboard/',
-    path: '/leaderboard/',
-    getParentRoute: () => AuthorizedNavigationStudentRoute,
+const AuthorizedAdminAdminCoursesIndexRoute =
+  AuthorizedAdminAdminCoursesIndexRouteImport.update({
+    id: '/courses/',
+    path: '/courses/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationStudentShopIndexRoute =
-  AuthorizedNavigationStudentShopIndexRouteImport.update({
-    id: '/shop/',
-    path: '/shop/',
-    getParentRoute: () => AuthorizedNavigationStudentRoute,
+const AuthorizedAdminAdminGroupsIndexRoute =
+  AuthorizedAdminAdminGroupsIndexRouteImport.update({
+    id: '/groups/',
+    path: '/groups/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationTeacherGroupIndexRoute =
-  AuthorizedNavigationTeacherGroupIndexRouteImport.update({
+const AuthorizedAdminAdminOperationsIndexRoute =
+  AuthorizedAdminAdminOperationsIndexRouteImport.update({
+    id: '/operations/',
+    path: '/operations/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminPeopleIndexRoute =
+  AuthorizedAdminAdminPeopleIndexRouteImport.update({
+    id: '/people/',
+    path: '/people/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminSettingsIndexRoute =
+  AuthorizedAdminAdminSettingsIndexRouteImport.update({
+    id: '/settings/',
+    path: '/settings/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedTeacherNavigationGroupIndexRoute =
+  AuthorizedTeacherNavigationGroupIndexRouteImport.update({
     id: '/group/',
     path: '/group/',
-    getParentRoute: () => AuthorizedNavigationTeacherRoute,
+    getParentRoute: () => AuthorizedTeacherNavigationRoute,
+  } as any)
+const AuthorizedTeacherNavigationReasonsIndexRoute =
+  AuthorizedTeacherNavigationReasonsIndexRouteImport.update({
+    id: '/reasons/',
+    path: '/reasons/',
+    getParentRoute: () => AuthorizedTeacherNavigationRoute,
+  } as any)
+const AuthorizedTeacherGroupGroupIdIndexRoute =
+  AuthorizedTeacherGroupGroupIdIndexRouteImport.update({
+    id: '/group/$groupId/',
+    path: '/group/$groupId/',
+    getParentRoute: () => AuthorizedTeacherRoute,
   } as any)
 const AuthorizedTeacherStudentStudentIdIndexRoute =
   AuthorizedTeacherStudentStudentIdIndexRouteImport.update({
@@ -253,41 +290,89 @@ const AuthorizedTeacherStudentStudentIdIndexRoute =
     path: '/student/$studentId/',
     getParentRoute: () => AuthorizedTeacherRoute,
   } as any)
-const AuthorizedNavigationAdminAdminAchievementsIndexRoute =
-  AuthorizedNavigationAdminAdminAchievementsIndexRouteImport.update({
-    id: '/achievements/',
-    path: '/achievements/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+const AuthorizedAdminAdminAchievementsCreateIndexRoute =
+  AuthorizedAdminAdminAchievementsCreateIndexRouteImport.update({
+    id: '/achievements/create/',
+    path: '/achievements/create/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminCatalogIndexRoute =
-  AuthorizedNavigationAdminAdminCatalogIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminCatalogRouteRoute,
+const AuthorizedAdminAdminCatalogRewardIdIndexRoute =
+  AuthorizedAdminAdminCatalogRewardIdIndexRouteImport.update({
+    id: '/$rewardId/',
+    path: '/$rewardId/',
+    getParentRoute: () => AuthorizedAdminAdminCatalogRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminCoursesIndexRoute =
-  AuthorizedNavigationAdminAdminCoursesIndexRouteImport.update({
-    id: '/courses/',
-    path: '/courses/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+const AuthorizedAdminAdminCatalogCreateIndexRoute =
+  AuthorizedAdminAdminCatalogCreateIndexRouteImport.update({
+    id: '/create/',
+    path: '/create/',
+    getParentRoute: () => AuthorizedAdminAdminCatalogRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminGroupsIndexRoute =
-  AuthorizedNavigationAdminAdminGroupsIndexRouteImport.update({
-    id: '/groups/',
-    path: '/groups/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+const AuthorizedAdminAdminCoursesCourseIdIndexRoute =
+  AuthorizedAdminAdminCoursesCourseIdIndexRouteImport.update({
+    id: '/courses/$courseId/',
+    path: '/courses/$courseId/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminOperationsIndexRoute =
-  AuthorizedNavigationAdminAdminOperationsIndexRouteImport.update({
-    id: '/operations/',
-    path: '/operations/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+const AuthorizedAdminAdminCoursesCategoriesIndexRoute =
+  AuthorizedAdminAdminCoursesCategoriesIndexRouteImport.update({
+    id: '/courses/categories/',
+    path: '/courses/categories/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminPeopleIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleIndexRouteImport.update({
-    id: '/people/',
-    path: '/people/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+const AuthorizedAdminAdminCoursesCreateIndexRoute =
+  AuthorizedAdminAdminCoursesCreateIndexRouteImport.update({
+    id: '/courses/create/',
+    path: '/courses/create/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminGroupsGroupIdIndexRoute =
+  AuthorizedAdminAdminGroupsGroupIdIndexRouteImport.update({
+    id: '/groups/$groupId/',
+    path: '/groups/$groupId/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminGroupsCreateIndexRoute =
+  AuthorizedAdminAdminGroupsCreateIndexRouteImport.update({
+    id: '/groups/create/',
+    path: '/groups/create/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminOperationsPracticeIndexRoute =
+  AuthorizedAdminAdminOperationsPracticeIndexRouteImport.update({
+    id: '/operations/practice/',
+    path: '/operations/practice/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminOperationsSettingsIndexRoute =
+  AuthorizedAdminAdminOperationsSettingsIndexRouteImport.update({
+    id: '/operations/settings/',
+    path: '/operations/settings/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminPeopleStudentsIndexRoute =
+  AuthorizedAdminAdminPeopleStudentsIndexRouteImport.update({
+    id: '/people/students/',
+    path: '/people/students/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminPeopleTeachersIndexRoute =
+  AuthorizedAdminAdminPeopleTeachersIndexRouteImport.update({
+    id: '/people/teachers/',
+    path: '/people/teachers/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedTeacherNavigationTeacherSettingsIndexRoute =
+  AuthorizedTeacherNavigationTeacherSettingsIndexRouteImport.update({
+    id: '/teacher/settings/',
+    path: '/teacher/settings/',
+    getParentRoute: () => AuthorizedTeacherNavigationRoute,
+  } as any)
+const AuthorizedTeacherGroupGroupIdReasonsIndexRoute =
+  AuthorizedTeacherGroupGroupIdReasonsIndexRouteImport.update({
+    id: '/group/$groupId/reasons/',
+    path: '/group/$groupId/reasons/',
+    getParentRoute: () => AuthorizedTeacherRoute,
   } as any)
 const AuthorizedTeacherStudentStudentIdEditIndexRoute =
   AuthorizedTeacherStudentStudentIdEditIndexRouteImport.update({
@@ -295,392 +380,305 @@ const AuthorizedTeacherStudentStudentIdEditIndexRoute =
     path: '/student/$studentId/edit/',
     getParentRoute: () => AuthorizedTeacherRoute,
   } as any)
-const AuthorizedNavigationAdminAdminAchievementsCreateIndexRoute =
-  AuthorizedNavigationAdminAdminAchievementsCreateIndexRouteImport.update({
-    id: '/achievements/create/',
-    path: '/achievements/create/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+const AuthorizedAdminAdminAchievementsAchievementIdDeleteIndexRoute =
+  AuthorizedAdminAdminAchievementsAchievementIdDeleteIndexRouteImport.update({
+    id: '/achievements/$achievementId/delete/',
+    path: '/achievements/$achievementId/delete/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminCatalogRewardIdIndexRoute =
-  AuthorizedNavigationAdminAdminCatalogRewardIdIndexRouteImport.update({
-    id: '/$rewardId/',
-    path: '/$rewardId/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminCatalogRouteRoute,
-  } as any)
-const AuthorizedNavigationAdminAdminCatalogCreateIndexRoute =
-  AuthorizedNavigationAdminAdminCatalogCreateIndexRouteImport.update({
-    id: '/create/',
-    path: '/create/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminCatalogRouteRoute,
-  } as any)
-const AuthorizedNavigationAdminAdminCoursesCourseIdIndexRoute =
-  AuthorizedNavigationAdminAdminCoursesCourseIdIndexRouteImport.update({
-    id: '/courses/$courseId/',
-    path: '/courses/$courseId/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-  } as any)
-const AuthorizedNavigationAdminAdminCoursesCategoriesIndexRoute =
-  AuthorizedNavigationAdminAdminCoursesCategoriesIndexRouteImport.update({
-    id: '/courses/categories/',
-    path: '/courses/categories/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-  } as any)
-const AuthorizedNavigationAdminAdminCoursesCreateIndexRoute =
-  AuthorizedNavigationAdminAdminCoursesCreateIndexRouteImport.update({
-    id: '/courses/create/',
-    path: '/courses/create/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-  } as any)
-const AuthorizedNavigationAdminAdminGroupsGroupIdIndexRoute =
-  AuthorizedNavigationAdminAdminGroupsGroupIdIndexRouteImport.update({
-    id: '/groups/$groupId/',
-    path: '/groups/$groupId/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-  } as any)
-const AuthorizedNavigationAdminAdminGroupsCreateIndexRoute =
-  AuthorizedNavigationAdminAdminGroupsCreateIndexRouteImport.update({
-    id: '/groups/create/',
-    path: '/groups/create/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-  } as any)
-const AuthorizedNavigationAdminAdminOperationsPracticeIndexRoute =
-  AuthorizedNavigationAdminAdminOperationsPracticeIndexRouteImport.update({
-    id: '/operations/practice/',
-    path: '/operations/practice/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-  } as any)
-const AuthorizedNavigationAdminAdminOperationsSettingsIndexRoute =
-  AuthorizedNavigationAdminAdminOperationsSettingsIndexRouteImport.update({
-    id: '/operations/settings/',
-    path: '/operations/settings/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-  } as any)
-const AuthorizedNavigationAdminAdminPeopleStudentsIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleStudentsIndexRouteImport.update({
-    id: '/people/students/',
-    path: '/people/students/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-  } as any)
-const AuthorizedNavigationAdminAdminPeopleTeachersIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleTeachersIndexRouteImport.update({
-    id: '/people/teachers/',
-    path: '/people/teachers/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-  } as any)
-const AuthorizedNavigationAdminAdminAchievementsAchievementIdDeleteIndexRoute =
-  AuthorizedNavigationAdminAdminAchievementsAchievementIdDeleteIndexRouteImport.update(
-    {
-      id: '/achievements/$achievementId/delete/',
-      path: '/achievements/$achievementId/delete/',
-      getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-    } as any,
-  )
-const AuthorizedNavigationAdminAdminCatalogRewardIdEditIndexRoute =
-  AuthorizedNavigationAdminAdminCatalogRewardIdEditIndexRouteImport.update({
+const AuthorizedAdminAdminCatalogRewardIdEditIndexRoute =
+  AuthorizedAdminAdminCatalogRewardIdEditIndexRouteImport.update({
     id: '/$rewardId/edit/',
     path: '/$rewardId/edit/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminCatalogRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminCatalogRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminCoursesCourseIdCategoryIndexRoute =
-  AuthorizedNavigationAdminAdminCoursesCourseIdCategoryIndexRouteImport.update({
+const AuthorizedAdminAdminCoursesCourseIdCategoryIndexRoute =
+  AuthorizedAdminAdminCoursesCourseIdCategoryIndexRouteImport.update({
     id: '/courses/$courseId/category/',
     path: '/courses/$courseId/category/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminCoursesCourseIdDeleteIndexRoute =
-  AuthorizedNavigationAdminAdminCoursesCourseIdDeleteIndexRouteImport.update({
+const AuthorizedAdminAdminCoursesCourseIdDeleteIndexRoute =
+  AuthorizedAdminAdminCoursesCourseIdDeleteIndexRouteImport.update({
     id: '/courses/$courseId/delete/',
     path: '/courses/$courseId/delete/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminCoursesCourseIdRenameIndexRoute =
-  AuthorizedNavigationAdminAdminCoursesCourseIdRenameIndexRouteImport.update({
+const AuthorizedAdminAdminCoursesCourseIdRenameIndexRoute =
+  AuthorizedAdminAdminCoursesCourseIdRenameIndexRouteImport.update({
     id: '/courses/$courseId/rename/',
     path: '/courses/$courseId/rename/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminCoursesCategoriesCreateIndexRoute =
-  AuthorizedNavigationAdminAdminCoursesCategoriesCreateIndexRouteImport.update({
+const AuthorizedAdminAdminCoursesCategoriesCreateIndexRoute =
+  AuthorizedAdminAdminCoursesCategoriesCreateIndexRouteImport.update({
     id: '/courses/categories/create/',
     path: '/courses/categories/create/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminGroupsGroupIdCourseIndexRoute =
-  AuthorizedNavigationAdminAdminGroupsGroupIdCourseIndexRouteImport.update({
+const AuthorizedAdminAdminGroupsGroupIdCourseIndexRoute =
+  AuthorizedAdminAdminGroupsGroupIdCourseIndexRouteImport.update({
     id: '/groups/$groupId/course/',
     path: '/groups/$groupId/course/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminGroupsGroupIdDeleteIndexRoute =
-  AuthorizedNavigationAdminAdminGroupsGroupIdDeleteIndexRouteImport.update({
+const AuthorizedAdminAdminGroupsGroupIdDeleteIndexRoute =
+  AuthorizedAdminAdminGroupsGroupIdDeleteIndexRouteImport.update({
     id: '/groups/$groupId/delete/',
     path: '/groups/$groupId/delete/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminGroupsGroupIdRenameIndexRoute =
-  AuthorizedNavigationAdminAdminGroupsGroupIdRenameIndexRouteImport.update({
+const AuthorizedAdminAdminGroupsGroupIdRenameIndexRoute =
+  AuthorizedAdminAdminGroupsGroupIdRenameIndexRouteImport.update({
     id: '/groups/$groupId/rename/',
     path: '/groups/$groupId/rename/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminGroupsGroupIdStudentsIndexRoute =
-  AuthorizedNavigationAdminAdminGroupsGroupIdStudentsIndexRouteImport.update({
+const AuthorizedAdminAdminGroupsGroupIdStudentsIndexRoute =
+  AuthorizedAdminAdminGroupsGroupIdStudentsIndexRouteImport.update({
     id: '/groups/$groupId/students/',
     path: '/groups/$groupId/students/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminGroupsGroupIdTeachersIndexRoute =
-  AuthorizedNavigationAdminAdminGroupsGroupIdTeachersIndexRouteImport.update({
+const AuthorizedAdminAdminGroupsGroupIdTeachersIndexRoute =
+  AuthorizedAdminAdminGroupsGroupIdTeachersIndexRouteImport.update({
     id: '/groups/$groupId/teachers/',
     path: '/groups/$groupId/teachers/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminPeopleStudentsStudentIdIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdIndexRouteImport.update({
+const AuthorizedAdminAdminPeopleStudentsStudentIdIndexRoute =
+  AuthorizedAdminAdminPeopleStudentsStudentIdIndexRouteImport.update({
     id: '/people/students/$studentId/',
     path: '/people/students/$studentId/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminPeopleStudentsRegisterIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleStudentsRegisterIndexRouteImport.update({
+const AuthorizedAdminAdminPeopleStudentsRegisterIndexRoute =
+  AuthorizedAdminAdminPeopleStudentsRegisterIndexRouteImport.update({
     id: '/people/students/register/',
     path: '/people/students/register/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminPeopleTeachersUserIdIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleTeachersUserIdIndexRouteImport.update({
+const AuthorizedAdminAdminPeopleTeachersUserIdIndexRoute =
+  AuthorizedAdminAdminPeopleTeachersUserIdIndexRouteImport.update({
     id: '/people/teachers/$userId/',
     path: '/people/teachers/$userId/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
-const AuthorizedNavigationAdminAdminPeopleTeachersRegisterIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleTeachersRegisterIndexRouteImport.update({
+const AuthorizedAdminAdminPeopleTeachersRegisterIndexRoute =
+  AuthorizedAdminAdminPeopleTeachersRegisterIndexRouteImport.update({
     id: '/people/teachers/register/',
     path: '/people/teachers/register/',
-    getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminCoursesCategoriesCategoryRenameIndexRoute =
+  AuthorizedAdminAdminCoursesCategoriesCategoryRenameIndexRouteImport.update({
+    id: '/courses/categories/$category/rename/',
+    path: '/courses/categories/$category/rename/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminPeopleStudentsStudentIdAccessIndexRoute =
+  AuthorizedAdminAdminPeopleStudentsStudentIdAccessIndexRouteImport.update({
+    id: '/people/students/$studentId/access/',
+    path: '/people/students/$studentId/access/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminPeopleStudentsStudentIdBalanceIndexRoute =
+  AuthorizedAdminAdminPeopleStudentsStudentIdBalanceIndexRouteImport.update({
+    id: '/people/students/$studentId/balance/',
+    path: '/people/students/$studentId/balance/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminPeopleStudentsStudentIdDeleteIndexRoute =
+  AuthorizedAdminAdminPeopleStudentsStudentIdDeleteIndexRouteImport.update({
+    id: '/people/students/$studentId/delete/',
+    path: '/people/students/$studentId/delete/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminPeopleStudentsStudentIdEditIndexRoute =
+  AuthorizedAdminAdminPeopleStudentsStudentIdEditIndexRouteImport.update({
+    id: '/people/students/$studentId/edit/',
+    path: '/people/students/$studentId/edit/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminPeopleStudentsStudentIdGroupsIndexRoute =
+  AuthorizedAdminAdminPeopleStudentsStudentIdGroupsIndexRouteImport.update({
+    id: '/people/students/$studentId/groups/',
+    path: '/people/students/$studentId/groups/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminPeopleStudentsStudentIdStreakIndexRoute =
+  AuthorizedAdminAdminPeopleStudentsStudentIdStreakIndexRouteImport.update({
+    id: '/people/students/$studentId/streak/',
+    path: '/people/students/$studentId/streak/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminPeopleTeachersUserIdAccessIndexRoute =
+  AuthorizedAdminAdminPeopleTeachersUserIdAccessIndexRouteImport.update({
+    id: '/people/teachers/$userId/access/',
+    path: '/people/teachers/$userId/access/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminPeopleTeachersUserIdDeleteIndexRoute =
+  AuthorizedAdminAdminPeopleTeachersUserIdDeleteIndexRouteImport.update({
+    id: '/people/teachers/$userId/delete/',
+    path: '/people/teachers/$userId/delete/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
+  } as any)
+const AuthorizedAdminAdminPeopleTeachersUserIdRenameIndexRoute =
+  AuthorizedAdminAdminPeopleTeachersUserIdRenameIndexRouteImport.update({
+    id: '/people/teachers/$userId/rename/',
+    path: '/people/teachers/$userId/rename/',
+    getParentRoute: () => AuthorizedAdminAdminRouteRoute,
   } as any)
 const AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRoute =
   AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRouteImport.update({
-    id: '/group/$groupId_/student/$studentId/history/',
+    id: '/group/$groupId/student/$studentId/history/',
     path: '/group/$groupId/student/$studentId/history/',
     getParentRoute: () => AuthorizedTeacherRoute,
   } as any)
-const AuthorizedNavigationAdminAdminCoursesCategoriesCategoryRenameIndexRoute =
-  AuthorizedNavigationAdminAdminCoursesCategoriesCategoryRenameIndexRouteImport.update(
-    {
-      id: '/courses/categories/$category/rename/',
-      path: '/courses/categories/$category/rename/',
-      getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-    } as any,
-  )
-const AuthorizedNavigationAdminAdminPeopleStudentsStudentIdAccessIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdAccessIndexRouteImport.update(
-    {
-      id: '/people/students/$studentId/access/',
-      path: '/people/students/$studentId/access/',
-      getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-    } as any,
-  )
-const AuthorizedNavigationAdminAdminPeopleStudentsStudentIdBalanceIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdBalanceIndexRouteImport.update(
-    {
-      id: '/people/students/$studentId/balance/',
-      path: '/people/students/$studentId/balance/',
-      getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-    } as any,
-  )
-const AuthorizedNavigationAdminAdminPeopleStudentsStudentIdDeleteIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdDeleteIndexRouteImport.update(
-    {
-      id: '/people/students/$studentId/delete/',
-      path: '/people/students/$studentId/delete/',
-      getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-    } as any,
-  )
-const AuthorizedNavigationAdminAdminPeopleStudentsStudentIdEditIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdEditIndexRouteImport.update(
-    {
-      id: '/people/students/$studentId/edit/',
-      path: '/people/students/$studentId/edit/',
-      getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-    } as any,
-  )
-const AuthorizedNavigationAdminAdminPeopleStudentsStudentIdGroupsIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdGroupsIndexRouteImport.update(
-    {
-      id: '/people/students/$studentId/groups/',
-      path: '/people/students/$studentId/groups/',
-      getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-    } as any,
-  )
-const AuthorizedNavigationAdminAdminPeopleStudentsStudentIdStreakIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdStreakIndexRouteImport.update(
-    {
-      id: '/people/students/$studentId/streak/',
-      path: '/people/students/$studentId/streak/',
-      getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-    } as any,
-  )
-const AuthorizedNavigationAdminAdminPeopleTeachersUserIdAccessIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleTeachersUserIdAccessIndexRouteImport.update(
-    {
-      id: '/people/teachers/$userId/access/',
-      path: '/people/teachers/$userId/access/',
-      getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-    } as any,
-  )
-const AuthorizedNavigationAdminAdminPeopleTeachersUserIdDeleteIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleTeachersUserIdDeleteIndexRouteImport.update(
-    {
-      id: '/people/teachers/$userId/delete/',
-      path: '/people/teachers/$userId/delete/',
-      getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-    } as any,
-  )
-const AuthorizedNavigationAdminAdminPeopleTeachersUserIdRenameIndexRoute =
-  AuthorizedNavigationAdminAdminPeopleTeachersUserIdRenameIndexRouteImport.update(
-    {
-      id: '/people/teachers/$userId/rename/',
-      path: '/people/teachers/$userId/rename/',
-      getParentRoute: () => AuthorizedNavigationAdminAdminRouteRoute,
-    } as any,
-  )
 
 export interface FileRoutesByFullPath {
-  '/': typeof AuthorizedNavigationStudentIndexRoute
+  '/': typeof AuthorizedStudentIndexRoute
   '/register': typeof AuthRegisterRouteRouteWithChildren
   '/daily-mission': typeof AuthorizedDailyMissionRouteRouteWithChildren
   '/profile': typeof AuthorizedProfileRouteRouteWithChildren
-  '/settings': typeof AuthorizedNavigationSettingsRouteRouteWithChildren
+  '/admin': typeof AuthorizedAdminAdminRouteRouteWithChildren
   '/login/': typeof AuthLoginIndexRoute
   '/real-name/': typeof AuthRealNameIndexRoute
   '/register/': typeof AuthRegisterIndexRoute
   '/report/': typeof AuthReportIndexRoute
   '/daily-mission/': typeof AuthorizedDailyMissionIndexRoute
   '/profile/': typeof AuthorizedProfileIndexRoute
-  '/admin': typeof AuthorizedNavigationAdminAdminRouteRouteWithChildren
-  '/group/$groupId': typeof AuthorizedTeacherGroupGroupIdRoute
-  '/settings/': typeof AuthorizedNavigationSettingsIndexRoute
+  '/admin/catalog': typeof AuthorizedAdminAdminCatalogRouteRouteWithChildren
+  '/admin/': typeof AuthorizedAdminAdminIndexRoute
+  '/achievements/': typeof AuthorizedStudentAchievementsIndexRoute
+  '/history/': typeof AuthorizedStudentHistoryIndexRoute
+  '/leaderboard/': typeof AuthorizedStudentLeaderboardIndexRoute
+  '/settings/': typeof AuthorizedStudentSettingsIndexRoute
+  '/shop/': typeof AuthorizedStudentShopIndexRoute
   '/profile/$studentId/': typeof AuthorizedProfileStudentIdIndexRoute
   '/auth/google/callback/': typeof AuthGoogleCallbackIndexRoute
-  '/admin/catalog': typeof AuthorizedNavigationAdminAdminCatalogRouteRouteWithChildren
-  '/admin/': typeof AuthorizedNavigationAdminAdminIndexRoute
-  '/achievements/': typeof AuthorizedNavigationStudentAchievementsIndexRoute
-  '/history/': typeof AuthorizedNavigationStudentHistoryIndexRoute
-  '/leaderboard/': typeof AuthorizedNavigationStudentLeaderboardIndexRoute
-  '/shop/': typeof AuthorizedNavigationStudentShopIndexRoute
-  '/group/': typeof AuthorizedNavigationTeacherGroupIndexRoute
+  '/admin/achievements/': typeof AuthorizedAdminAdminAchievementsIndexRoute
+  '/admin/catalog/': typeof AuthorizedAdminAdminCatalogIndexRoute
+  '/admin/courses/': typeof AuthorizedAdminAdminCoursesIndexRoute
+  '/admin/groups/': typeof AuthorizedAdminAdminGroupsIndexRoute
+  '/admin/operations/': typeof AuthorizedAdminAdminOperationsIndexRoute
+  '/admin/people/': typeof AuthorizedAdminAdminPeopleIndexRoute
+  '/admin/settings/': typeof AuthorizedAdminAdminSettingsIndexRoute
+  '/group/': typeof AuthorizedTeacherNavigationGroupIndexRoute
+  '/reasons/': typeof AuthorizedTeacherNavigationReasonsIndexRoute
+  '/group/$groupId/': typeof AuthorizedTeacherGroupGroupIdIndexRoute
   '/student/$studentId/': typeof AuthorizedTeacherStudentStudentIdIndexRoute
-  '/admin/achievements/': typeof AuthorizedNavigationAdminAdminAchievementsIndexRoute
-  '/admin/catalog/': typeof AuthorizedNavigationAdminAdminCatalogIndexRoute
-  '/admin/courses/': typeof AuthorizedNavigationAdminAdminCoursesIndexRoute
-  '/admin/groups/': typeof AuthorizedNavigationAdminAdminGroupsIndexRoute
-  '/admin/operations/': typeof AuthorizedNavigationAdminAdminOperationsIndexRoute
-  '/admin/people/': typeof AuthorizedNavigationAdminAdminPeopleIndexRoute
+  '/admin/achievements/create/': typeof AuthorizedAdminAdminAchievementsCreateIndexRoute
+  '/admin/catalog/$rewardId/': typeof AuthorizedAdminAdminCatalogRewardIdIndexRoute
+  '/admin/catalog/create/': typeof AuthorizedAdminAdminCatalogCreateIndexRoute
+  '/admin/courses/$courseId/': typeof AuthorizedAdminAdminCoursesCourseIdIndexRoute
+  '/admin/courses/categories/': typeof AuthorizedAdminAdminCoursesCategoriesIndexRoute
+  '/admin/courses/create/': typeof AuthorizedAdminAdminCoursesCreateIndexRoute
+  '/admin/groups/$groupId/': typeof AuthorizedAdminAdminGroupsGroupIdIndexRoute
+  '/admin/groups/create/': typeof AuthorizedAdminAdminGroupsCreateIndexRoute
+  '/admin/operations/practice/': typeof AuthorizedAdminAdminOperationsPracticeIndexRoute
+  '/admin/operations/settings/': typeof AuthorizedAdminAdminOperationsSettingsIndexRoute
+  '/admin/people/students/': typeof AuthorizedAdminAdminPeopleStudentsIndexRoute
+  '/admin/people/teachers/': typeof AuthorizedAdminAdminPeopleTeachersIndexRoute
+  '/teacher/settings/': typeof AuthorizedTeacherNavigationTeacherSettingsIndexRoute
+  '/group/$groupId/reasons/': typeof AuthorizedTeacherGroupGroupIdReasonsIndexRoute
   '/student/$studentId/edit/': typeof AuthorizedTeacherStudentStudentIdEditIndexRoute
-  '/admin/achievements/create/': typeof AuthorizedNavigationAdminAdminAchievementsCreateIndexRoute
-  '/admin/catalog/$rewardId/': typeof AuthorizedNavigationAdminAdminCatalogRewardIdIndexRoute
-  '/admin/catalog/create/': typeof AuthorizedNavigationAdminAdminCatalogCreateIndexRoute
-  '/admin/courses/$courseId/': typeof AuthorizedNavigationAdminAdminCoursesCourseIdIndexRoute
-  '/admin/courses/categories/': typeof AuthorizedNavigationAdminAdminCoursesCategoriesIndexRoute
-  '/admin/courses/create/': typeof AuthorizedNavigationAdminAdminCoursesCreateIndexRoute
-  '/admin/groups/$groupId/': typeof AuthorizedNavigationAdminAdminGroupsGroupIdIndexRoute
-  '/admin/groups/create/': typeof AuthorizedNavigationAdminAdminGroupsCreateIndexRoute
-  '/admin/operations/practice/': typeof AuthorizedNavigationAdminAdminOperationsPracticeIndexRoute
-  '/admin/operations/settings/': typeof AuthorizedNavigationAdminAdminOperationsSettingsIndexRoute
-  '/admin/people/students/': typeof AuthorizedNavigationAdminAdminPeopleStudentsIndexRoute
-  '/admin/people/teachers/': typeof AuthorizedNavigationAdminAdminPeopleTeachersIndexRoute
-  '/admin/achievements/$achievementId/delete/': typeof AuthorizedNavigationAdminAdminAchievementsAchievementIdDeleteIndexRoute
-  '/admin/catalog/$rewardId/edit/': typeof AuthorizedNavigationAdminAdminCatalogRewardIdEditIndexRoute
-  '/admin/courses/$courseId/category/': typeof AuthorizedNavigationAdminAdminCoursesCourseIdCategoryIndexRoute
-  '/admin/courses/$courseId/delete/': typeof AuthorizedNavigationAdminAdminCoursesCourseIdDeleteIndexRoute
-  '/admin/courses/$courseId/rename/': typeof AuthorizedNavigationAdminAdminCoursesCourseIdRenameIndexRoute
-  '/admin/courses/categories/create/': typeof AuthorizedNavigationAdminAdminCoursesCategoriesCreateIndexRoute
-  '/admin/groups/$groupId/course/': typeof AuthorizedNavigationAdminAdminGroupsGroupIdCourseIndexRoute
-  '/admin/groups/$groupId/delete/': typeof AuthorizedNavigationAdminAdminGroupsGroupIdDeleteIndexRoute
-  '/admin/groups/$groupId/rename/': typeof AuthorizedNavigationAdminAdminGroupsGroupIdRenameIndexRoute
-  '/admin/groups/$groupId/students/': typeof AuthorizedNavigationAdminAdminGroupsGroupIdStudentsIndexRoute
-  '/admin/groups/$groupId/teachers/': typeof AuthorizedNavigationAdminAdminGroupsGroupIdTeachersIndexRoute
-  '/admin/people/students/$studentId/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdIndexRoute
-  '/admin/people/students/register/': typeof AuthorizedNavigationAdminAdminPeopleStudentsRegisterIndexRoute
-  '/admin/people/teachers/$userId/': typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdIndexRoute
-  '/admin/people/teachers/register/': typeof AuthorizedNavigationAdminAdminPeopleTeachersRegisterIndexRoute
+  '/admin/achievements/$achievementId/delete/': typeof AuthorizedAdminAdminAchievementsAchievementIdDeleteIndexRoute
+  '/admin/catalog/$rewardId/edit/': typeof AuthorizedAdminAdminCatalogRewardIdEditIndexRoute
+  '/admin/courses/$courseId/category/': typeof AuthorizedAdminAdminCoursesCourseIdCategoryIndexRoute
+  '/admin/courses/$courseId/delete/': typeof AuthorizedAdminAdminCoursesCourseIdDeleteIndexRoute
+  '/admin/courses/$courseId/rename/': typeof AuthorizedAdminAdminCoursesCourseIdRenameIndexRoute
+  '/admin/courses/categories/create/': typeof AuthorizedAdminAdminCoursesCategoriesCreateIndexRoute
+  '/admin/groups/$groupId/course/': typeof AuthorizedAdminAdminGroupsGroupIdCourseIndexRoute
+  '/admin/groups/$groupId/delete/': typeof AuthorizedAdminAdminGroupsGroupIdDeleteIndexRoute
+  '/admin/groups/$groupId/rename/': typeof AuthorizedAdminAdminGroupsGroupIdRenameIndexRoute
+  '/admin/groups/$groupId/students/': typeof AuthorizedAdminAdminGroupsGroupIdStudentsIndexRoute
+  '/admin/groups/$groupId/teachers/': typeof AuthorizedAdminAdminGroupsGroupIdTeachersIndexRoute
+  '/admin/people/students/$studentId/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdIndexRoute
+  '/admin/people/students/register/': typeof AuthorizedAdminAdminPeopleStudentsRegisterIndexRoute
+  '/admin/people/teachers/$userId/': typeof AuthorizedAdminAdminPeopleTeachersUserIdIndexRoute
+  '/admin/people/teachers/register/': typeof AuthorizedAdminAdminPeopleTeachersRegisterIndexRoute
+  '/admin/courses/categories/$category/rename/': typeof AuthorizedAdminAdminCoursesCategoriesCategoryRenameIndexRoute
+  '/admin/people/students/$studentId/access/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdAccessIndexRoute
+  '/admin/people/students/$studentId/balance/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdBalanceIndexRoute
+  '/admin/people/students/$studentId/delete/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdDeleteIndexRoute
+  '/admin/people/students/$studentId/edit/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdEditIndexRoute
+  '/admin/people/students/$studentId/groups/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdGroupsIndexRoute
+  '/admin/people/students/$studentId/streak/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdStreakIndexRoute
+  '/admin/people/teachers/$userId/access/': typeof AuthorizedAdminAdminPeopleTeachersUserIdAccessIndexRoute
+  '/admin/people/teachers/$userId/delete/': typeof AuthorizedAdminAdminPeopleTeachersUserIdDeleteIndexRoute
+  '/admin/people/teachers/$userId/rename/': typeof AuthorizedAdminAdminPeopleTeachersUserIdRenameIndexRoute
   '/group/$groupId/student/$studentId/history/': typeof AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRoute
-  '/admin/courses/categories/$category/rename/': typeof AuthorizedNavigationAdminAdminCoursesCategoriesCategoryRenameIndexRoute
-  '/admin/people/students/$studentId/access/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdAccessIndexRoute
-  '/admin/people/students/$studentId/balance/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdBalanceIndexRoute
-  '/admin/people/students/$studentId/delete/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdDeleteIndexRoute
-  '/admin/people/students/$studentId/edit/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdEditIndexRoute
-  '/admin/people/students/$studentId/groups/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdGroupsIndexRoute
-  '/admin/people/students/$studentId/streak/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdStreakIndexRoute
-  '/admin/people/teachers/$userId/access/': typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdAccessIndexRoute
-  '/admin/people/teachers/$userId/delete/': typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdDeleteIndexRoute
-  '/admin/people/teachers/$userId/rename/': typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdRenameIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof AuthorizedNavigationStudentIndexRoute
+  '/': typeof AuthorizedStudentIndexRoute
   '/login': typeof AuthLoginIndexRoute
   '/real-name': typeof AuthRealNameIndexRoute
   '/register': typeof AuthRegisterIndexRoute
   '/report': typeof AuthReportIndexRoute
   '/daily-mission': typeof AuthorizedDailyMissionIndexRoute
   '/profile': typeof AuthorizedProfileIndexRoute
-  '/group/$groupId': typeof AuthorizedTeacherGroupGroupIdRoute
-  '/settings': typeof AuthorizedNavigationSettingsIndexRoute
+  '/admin': typeof AuthorizedAdminAdminIndexRoute
+  '/achievements': typeof AuthorizedStudentAchievementsIndexRoute
+  '/history': typeof AuthorizedStudentHistoryIndexRoute
+  '/leaderboard': typeof AuthorizedStudentLeaderboardIndexRoute
+  '/settings': typeof AuthorizedStudentSettingsIndexRoute
+  '/shop': typeof AuthorizedStudentShopIndexRoute
   '/profile/$studentId': typeof AuthorizedProfileStudentIdIndexRoute
   '/auth/google/callback': typeof AuthGoogleCallbackIndexRoute
-  '/admin': typeof AuthorizedNavigationAdminAdminIndexRoute
-  '/achievements': typeof AuthorizedNavigationStudentAchievementsIndexRoute
-  '/history': typeof AuthorizedNavigationStudentHistoryIndexRoute
-  '/leaderboard': typeof AuthorizedNavigationStudentLeaderboardIndexRoute
-  '/shop': typeof AuthorizedNavigationStudentShopIndexRoute
-  '/group': typeof AuthorizedNavigationTeacherGroupIndexRoute
+  '/admin/achievements': typeof AuthorizedAdminAdminAchievementsIndexRoute
+  '/admin/catalog': typeof AuthorizedAdminAdminCatalogIndexRoute
+  '/admin/courses': typeof AuthorizedAdminAdminCoursesIndexRoute
+  '/admin/groups': typeof AuthorizedAdminAdminGroupsIndexRoute
+  '/admin/operations': typeof AuthorizedAdminAdminOperationsIndexRoute
+  '/admin/people': typeof AuthorizedAdminAdminPeopleIndexRoute
+  '/admin/settings': typeof AuthorizedAdminAdminSettingsIndexRoute
+  '/group': typeof AuthorizedTeacherNavigationGroupIndexRoute
+  '/reasons': typeof AuthorizedTeacherNavigationReasonsIndexRoute
+  '/group/$groupId': typeof AuthorizedTeacherGroupGroupIdIndexRoute
   '/student/$studentId': typeof AuthorizedTeacherStudentStudentIdIndexRoute
-  '/admin/achievements': typeof AuthorizedNavigationAdminAdminAchievementsIndexRoute
-  '/admin/catalog': typeof AuthorizedNavigationAdminAdminCatalogIndexRoute
-  '/admin/courses': typeof AuthorizedNavigationAdminAdminCoursesIndexRoute
-  '/admin/groups': typeof AuthorizedNavigationAdminAdminGroupsIndexRoute
-  '/admin/operations': typeof AuthorizedNavigationAdminAdminOperationsIndexRoute
-  '/admin/people': typeof AuthorizedNavigationAdminAdminPeopleIndexRoute
+  '/admin/achievements/create': typeof AuthorizedAdminAdminAchievementsCreateIndexRoute
+  '/admin/catalog/$rewardId': typeof AuthorizedAdminAdminCatalogRewardIdIndexRoute
+  '/admin/catalog/create': typeof AuthorizedAdminAdminCatalogCreateIndexRoute
+  '/admin/courses/$courseId': typeof AuthorizedAdminAdminCoursesCourseIdIndexRoute
+  '/admin/courses/categories': typeof AuthorizedAdminAdminCoursesCategoriesIndexRoute
+  '/admin/courses/create': typeof AuthorizedAdminAdminCoursesCreateIndexRoute
+  '/admin/groups/$groupId': typeof AuthorizedAdminAdminGroupsGroupIdIndexRoute
+  '/admin/groups/create': typeof AuthorizedAdminAdminGroupsCreateIndexRoute
+  '/admin/operations/practice': typeof AuthorizedAdminAdminOperationsPracticeIndexRoute
+  '/admin/operations/settings': typeof AuthorizedAdminAdminOperationsSettingsIndexRoute
+  '/admin/people/students': typeof AuthorizedAdminAdminPeopleStudentsIndexRoute
+  '/admin/people/teachers': typeof AuthorizedAdminAdminPeopleTeachersIndexRoute
+  '/teacher/settings': typeof AuthorizedTeacherNavigationTeacherSettingsIndexRoute
+  '/group/$groupId/reasons': typeof AuthorizedTeacherGroupGroupIdReasonsIndexRoute
   '/student/$studentId/edit': typeof AuthorizedTeacherStudentStudentIdEditIndexRoute
-  '/admin/achievements/create': typeof AuthorizedNavigationAdminAdminAchievementsCreateIndexRoute
-  '/admin/catalog/$rewardId': typeof AuthorizedNavigationAdminAdminCatalogRewardIdIndexRoute
-  '/admin/catalog/create': typeof AuthorizedNavigationAdminAdminCatalogCreateIndexRoute
-  '/admin/courses/$courseId': typeof AuthorizedNavigationAdminAdminCoursesCourseIdIndexRoute
-  '/admin/courses/categories': typeof AuthorizedNavigationAdminAdminCoursesCategoriesIndexRoute
-  '/admin/courses/create': typeof AuthorizedNavigationAdminAdminCoursesCreateIndexRoute
-  '/admin/groups/$groupId': typeof AuthorizedNavigationAdminAdminGroupsGroupIdIndexRoute
-  '/admin/groups/create': typeof AuthorizedNavigationAdminAdminGroupsCreateIndexRoute
-  '/admin/operations/practice': typeof AuthorizedNavigationAdminAdminOperationsPracticeIndexRoute
-  '/admin/operations/settings': typeof AuthorizedNavigationAdminAdminOperationsSettingsIndexRoute
-  '/admin/people/students': typeof AuthorizedNavigationAdminAdminPeopleStudentsIndexRoute
-  '/admin/people/teachers': typeof AuthorizedNavigationAdminAdminPeopleTeachersIndexRoute
-  '/admin/achievements/$achievementId/delete': typeof AuthorizedNavigationAdminAdminAchievementsAchievementIdDeleteIndexRoute
-  '/admin/catalog/$rewardId/edit': typeof AuthorizedNavigationAdminAdminCatalogRewardIdEditIndexRoute
-  '/admin/courses/$courseId/category': typeof AuthorizedNavigationAdminAdminCoursesCourseIdCategoryIndexRoute
-  '/admin/courses/$courseId/delete': typeof AuthorizedNavigationAdminAdminCoursesCourseIdDeleteIndexRoute
-  '/admin/courses/$courseId/rename': typeof AuthorizedNavigationAdminAdminCoursesCourseIdRenameIndexRoute
-  '/admin/courses/categories/create': typeof AuthorizedNavigationAdminAdminCoursesCategoriesCreateIndexRoute
-  '/admin/groups/$groupId/course': typeof AuthorizedNavigationAdminAdminGroupsGroupIdCourseIndexRoute
-  '/admin/groups/$groupId/delete': typeof AuthorizedNavigationAdminAdminGroupsGroupIdDeleteIndexRoute
-  '/admin/groups/$groupId/rename': typeof AuthorizedNavigationAdminAdminGroupsGroupIdRenameIndexRoute
-  '/admin/groups/$groupId/students': typeof AuthorizedNavigationAdminAdminGroupsGroupIdStudentsIndexRoute
-  '/admin/groups/$groupId/teachers': typeof AuthorizedNavigationAdminAdminGroupsGroupIdTeachersIndexRoute
-  '/admin/people/students/$studentId': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdIndexRoute
-  '/admin/people/students/register': typeof AuthorizedNavigationAdminAdminPeopleStudentsRegisterIndexRoute
-  '/admin/people/teachers/$userId': typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdIndexRoute
-  '/admin/people/teachers/register': typeof AuthorizedNavigationAdminAdminPeopleTeachersRegisterIndexRoute
+  '/admin/achievements/$achievementId/delete': typeof AuthorizedAdminAdminAchievementsAchievementIdDeleteIndexRoute
+  '/admin/catalog/$rewardId/edit': typeof AuthorizedAdminAdminCatalogRewardIdEditIndexRoute
+  '/admin/courses/$courseId/category': typeof AuthorizedAdminAdminCoursesCourseIdCategoryIndexRoute
+  '/admin/courses/$courseId/delete': typeof AuthorizedAdminAdminCoursesCourseIdDeleteIndexRoute
+  '/admin/courses/$courseId/rename': typeof AuthorizedAdminAdminCoursesCourseIdRenameIndexRoute
+  '/admin/courses/categories/create': typeof AuthorizedAdminAdminCoursesCategoriesCreateIndexRoute
+  '/admin/groups/$groupId/course': typeof AuthorizedAdminAdminGroupsGroupIdCourseIndexRoute
+  '/admin/groups/$groupId/delete': typeof AuthorizedAdminAdminGroupsGroupIdDeleteIndexRoute
+  '/admin/groups/$groupId/rename': typeof AuthorizedAdminAdminGroupsGroupIdRenameIndexRoute
+  '/admin/groups/$groupId/students': typeof AuthorizedAdminAdminGroupsGroupIdStudentsIndexRoute
+  '/admin/groups/$groupId/teachers': typeof AuthorizedAdminAdminGroupsGroupIdTeachersIndexRoute
+  '/admin/people/students/$studentId': typeof AuthorizedAdminAdminPeopleStudentsStudentIdIndexRoute
+  '/admin/people/students/register': typeof AuthorizedAdminAdminPeopleStudentsRegisterIndexRoute
+  '/admin/people/teachers/$userId': typeof AuthorizedAdminAdminPeopleTeachersUserIdIndexRoute
+  '/admin/people/teachers/register': typeof AuthorizedAdminAdminPeopleTeachersRegisterIndexRoute
+  '/admin/courses/categories/$category/rename': typeof AuthorizedAdminAdminCoursesCategoriesCategoryRenameIndexRoute
+  '/admin/people/students/$studentId/access': typeof AuthorizedAdminAdminPeopleStudentsStudentIdAccessIndexRoute
+  '/admin/people/students/$studentId/balance': typeof AuthorizedAdminAdminPeopleStudentsStudentIdBalanceIndexRoute
+  '/admin/people/students/$studentId/delete': typeof AuthorizedAdminAdminPeopleStudentsStudentIdDeleteIndexRoute
+  '/admin/people/students/$studentId/edit': typeof AuthorizedAdminAdminPeopleStudentsStudentIdEditIndexRoute
+  '/admin/people/students/$studentId/groups': typeof AuthorizedAdminAdminPeopleStudentsStudentIdGroupsIndexRoute
+  '/admin/people/students/$studentId/streak': typeof AuthorizedAdminAdminPeopleStudentsStudentIdStreakIndexRoute
+  '/admin/people/teachers/$userId/access': typeof AuthorizedAdminAdminPeopleTeachersUserIdAccessIndexRoute
+  '/admin/people/teachers/$userId/delete': typeof AuthorizedAdminAdminPeopleTeachersUserIdDeleteIndexRoute
+  '/admin/people/teachers/$userId/rename': typeof AuthorizedAdminAdminPeopleTeachersUserIdRenameIndexRoute
   '/group/$groupId/student/$studentId/history': typeof AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRoute
-  '/admin/courses/categories/$category/rename': typeof AuthorizedNavigationAdminAdminCoursesCategoriesCategoryRenameIndexRoute
-  '/admin/people/students/$studentId/access': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdAccessIndexRoute
-  '/admin/people/students/$studentId/balance': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdBalanceIndexRoute
-  '/admin/people/students/$studentId/delete': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdDeleteIndexRoute
-  '/admin/people/students/$studentId/edit': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdEditIndexRoute
-  '/admin/people/students/$studentId/groups': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdGroupsIndexRoute
-  '/admin/people/students/$studentId/streak': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdStreakIndexRoute
-  '/admin/people/teachers/$userId/access': typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdAccessIndexRoute
-  '/admin/people/teachers/$userId/delete': typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdDeleteIndexRoute
-  '/admin/people/teachers/$userId/rename': typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdRenameIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -689,77 +687,79 @@ export interface FileRoutesById {
   '/_auth/register': typeof AuthRegisterRouteRouteWithChildren
   '/_authorized/daily-mission': typeof AuthorizedDailyMissionRouteRouteWithChildren
   '/_authorized/profile': typeof AuthorizedProfileRouteRouteWithChildren
-  '/_authorized/_navigation': typeof AuthorizedNavigationRouteWithChildren
+  '/_authorized/_admin': typeof AuthorizedAdminRouteWithChildren
+  '/_authorized/_student': typeof AuthorizedStudentRouteWithChildren
   '/_authorized/_teacher': typeof AuthorizedTeacherRouteWithChildren
-  '/_authorized/_navigation/settings': typeof AuthorizedNavigationSettingsRouteRouteWithChildren
-  '/_authorized/_navigation/_admin': typeof AuthorizedNavigationAdminRouteWithChildren
-  '/_authorized/_navigation/_student': typeof AuthorizedNavigationStudentRouteWithChildren
-  '/_authorized/_navigation/_teacher': typeof AuthorizedNavigationTeacherRouteWithChildren
+  '/_authorized/_admin/admin': typeof AuthorizedAdminAdminRouteRouteWithChildren
+  '/_authorized/_teacher/_navigation': typeof AuthorizedTeacherNavigationRouteWithChildren
   '/_auth/login/': typeof AuthLoginIndexRoute
   '/_auth/real-name/': typeof AuthRealNameIndexRoute
   '/_auth/register/': typeof AuthRegisterIndexRoute
   '/_auth/report/': typeof AuthReportIndexRoute
+  '/_authorized/_student/': typeof AuthorizedStudentIndexRoute
   '/_authorized/daily-mission/': typeof AuthorizedDailyMissionIndexRoute
   '/_authorized/profile/': typeof AuthorizedProfileIndexRoute
-  '/_authorized/_navigation/_admin/admin': typeof AuthorizedNavigationAdminAdminRouteRouteWithChildren
-  '/_authorized/_teacher/group/$groupId': typeof AuthorizedTeacherGroupGroupIdRoute
-  '/_authorized/_navigation/_student/': typeof AuthorizedNavigationStudentIndexRoute
-  '/_authorized/_navigation/settings/': typeof AuthorizedNavigationSettingsIndexRoute
+  '/_authorized/_admin/admin/catalog': typeof AuthorizedAdminAdminCatalogRouteRouteWithChildren
+  '/_authorized/_admin/admin/': typeof AuthorizedAdminAdminIndexRoute
+  '/_authorized/_student/achievements/': typeof AuthorizedStudentAchievementsIndexRoute
+  '/_authorized/_student/history/': typeof AuthorizedStudentHistoryIndexRoute
+  '/_authorized/_student/leaderboard/': typeof AuthorizedStudentLeaderboardIndexRoute
+  '/_authorized/_student/settings/': typeof AuthorizedStudentSettingsIndexRoute
+  '/_authorized/_student/shop/': typeof AuthorizedStudentShopIndexRoute
   '/_authorized/profile/$studentId/': typeof AuthorizedProfileStudentIdIndexRoute
   '/auth/google/callback/': typeof AuthGoogleCallbackIndexRoute
-  '/_authorized/_navigation/_admin/admin/catalog': typeof AuthorizedNavigationAdminAdminCatalogRouteRouteWithChildren
-  '/_authorized/_navigation/_admin/admin/': typeof AuthorizedNavigationAdminAdminIndexRoute
-  '/_authorized/_navigation/_student/achievements/': typeof AuthorizedNavigationStudentAchievementsIndexRoute
-  '/_authorized/_navigation/_student/history/': typeof AuthorizedNavigationStudentHistoryIndexRoute
-  '/_authorized/_navigation/_student/leaderboard/': typeof AuthorizedNavigationStudentLeaderboardIndexRoute
-  '/_authorized/_navigation/_student/shop/': typeof AuthorizedNavigationStudentShopIndexRoute
-  '/_authorized/_navigation/_teacher/group/': typeof AuthorizedNavigationTeacherGroupIndexRoute
+  '/_authorized/_admin/admin/achievements/': typeof AuthorizedAdminAdminAchievementsIndexRoute
+  '/_authorized/_admin/admin/catalog/': typeof AuthorizedAdminAdminCatalogIndexRoute
+  '/_authorized/_admin/admin/courses/': typeof AuthorizedAdminAdminCoursesIndexRoute
+  '/_authorized/_admin/admin/groups/': typeof AuthorizedAdminAdminGroupsIndexRoute
+  '/_authorized/_admin/admin/operations/': typeof AuthorizedAdminAdminOperationsIndexRoute
+  '/_authorized/_admin/admin/people/': typeof AuthorizedAdminAdminPeopleIndexRoute
+  '/_authorized/_admin/admin/settings/': typeof AuthorizedAdminAdminSettingsIndexRoute
+  '/_authorized/_teacher/_navigation/group/': typeof AuthorizedTeacherNavigationGroupIndexRoute
+  '/_authorized/_teacher/_navigation/reasons/': typeof AuthorizedTeacherNavigationReasonsIndexRoute
+  '/_authorized/_teacher/group/$groupId/': typeof AuthorizedTeacherGroupGroupIdIndexRoute
   '/_authorized/_teacher/student/$studentId/': typeof AuthorizedTeacherStudentStudentIdIndexRoute
-  '/_authorized/_navigation/_admin/admin/achievements/': typeof AuthorizedNavigationAdminAdminAchievementsIndexRoute
-  '/_authorized/_navigation/_admin/admin/catalog/': typeof AuthorizedNavigationAdminAdminCatalogIndexRoute
-  '/_authorized/_navigation/_admin/admin/courses/': typeof AuthorizedNavigationAdminAdminCoursesIndexRoute
-  '/_authorized/_navigation/_admin/admin/groups/': typeof AuthorizedNavigationAdminAdminGroupsIndexRoute
-  '/_authorized/_navigation/_admin/admin/operations/': typeof AuthorizedNavigationAdminAdminOperationsIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/': typeof AuthorizedNavigationAdminAdminPeopleIndexRoute
+  '/_authorized/_admin/admin/achievements/create/': typeof AuthorizedAdminAdminAchievementsCreateIndexRoute
+  '/_authorized/_admin/admin/catalog/$rewardId/': typeof AuthorizedAdminAdminCatalogRewardIdIndexRoute
+  '/_authorized/_admin/admin/catalog/create/': typeof AuthorizedAdminAdminCatalogCreateIndexRoute
+  '/_authorized/_admin/admin/courses/$courseId/': typeof AuthorizedAdminAdminCoursesCourseIdIndexRoute
+  '/_authorized/_admin/admin/courses/categories/': typeof AuthorizedAdminAdminCoursesCategoriesIndexRoute
+  '/_authorized/_admin/admin/courses/create/': typeof AuthorizedAdminAdminCoursesCreateIndexRoute
+  '/_authorized/_admin/admin/groups/$groupId/': typeof AuthorizedAdminAdminGroupsGroupIdIndexRoute
+  '/_authorized/_admin/admin/groups/create/': typeof AuthorizedAdminAdminGroupsCreateIndexRoute
+  '/_authorized/_admin/admin/operations/practice/': typeof AuthorizedAdminAdminOperationsPracticeIndexRoute
+  '/_authorized/_admin/admin/operations/settings/': typeof AuthorizedAdminAdminOperationsSettingsIndexRoute
+  '/_authorized/_admin/admin/people/students/': typeof AuthorizedAdminAdminPeopleStudentsIndexRoute
+  '/_authorized/_admin/admin/people/teachers/': typeof AuthorizedAdminAdminPeopleTeachersIndexRoute
+  '/_authorized/_teacher/_navigation/teacher/settings/': typeof AuthorizedTeacherNavigationTeacherSettingsIndexRoute
+  '/_authorized/_teacher/group/$groupId/reasons/': typeof AuthorizedTeacherGroupGroupIdReasonsIndexRoute
   '/_authorized/_teacher/student/$studentId/edit/': typeof AuthorizedTeacherStudentStudentIdEditIndexRoute
-  '/_authorized/_navigation/_admin/admin/achievements/create/': typeof AuthorizedNavigationAdminAdminAchievementsCreateIndexRoute
-  '/_authorized/_navigation/_admin/admin/catalog/$rewardId/': typeof AuthorizedNavigationAdminAdminCatalogRewardIdIndexRoute
-  '/_authorized/_navigation/_admin/admin/catalog/create/': typeof AuthorizedNavigationAdminAdminCatalogCreateIndexRoute
-  '/_authorized/_navigation/_admin/admin/courses/$courseId/': typeof AuthorizedNavigationAdminAdminCoursesCourseIdIndexRoute
-  '/_authorized/_navigation/_admin/admin/courses/categories/': typeof AuthorizedNavigationAdminAdminCoursesCategoriesIndexRoute
-  '/_authorized/_navigation/_admin/admin/courses/create/': typeof AuthorizedNavigationAdminAdminCoursesCreateIndexRoute
-  '/_authorized/_navigation/_admin/admin/groups/$groupId/': typeof AuthorizedNavigationAdminAdminGroupsGroupIdIndexRoute
-  '/_authorized/_navigation/_admin/admin/groups/create/': typeof AuthorizedNavigationAdminAdminGroupsCreateIndexRoute
-  '/_authorized/_navigation/_admin/admin/operations/practice/': typeof AuthorizedNavigationAdminAdminOperationsPracticeIndexRoute
-  '/_authorized/_navigation/_admin/admin/operations/settings/': typeof AuthorizedNavigationAdminAdminOperationsSettingsIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/students/': typeof AuthorizedNavigationAdminAdminPeopleStudentsIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/teachers/': typeof AuthorizedNavigationAdminAdminPeopleTeachersIndexRoute
-  '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/': typeof AuthorizedNavigationAdminAdminAchievementsAchievementIdDeleteIndexRoute
-  '/_authorized/_navigation/_admin/admin/catalog/$rewardId/edit/': typeof AuthorizedNavigationAdminAdminCatalogRewardIdEditIndexRoute
-  '/_authorized/_navigation/_admin/admin/courses/$courseId/category/': typeof AuthorizedNavigationAdminAdminCoursesCourseIdCategoryIndexRoute
-  '/_authorized/_navigation/_admin/admin/courses/$courseId/delete/': typeof AuthorizedNavigationAdminAdminCoursesCourseIdDeleteIndexRoute
-  '/_authorized/_navigation/_admin/admin/courses/$courseId/rename/': typeof AuthorizedNavigationAdminAdminCoursesCourseIdRenameIndexRoute
-  '/_authorized/_navigation/_admin/admin/courses/categories/create/': typeof AuthorizedNavigationAdminAdminCoursesCategoriesCreateIndexRoute
-  '/_authorized/_navigation/_admin/admin/groups/$groupId/course/': typeof AuthorizedNavigationAdminAdminGroupsGroupIdCourseIndexRoute
-  '/_authorized/_navigation/_admin/admin/groups/$groupId/delete/': typeof AuthorizedNavigationAdminAdminGroupsGroupIdDeleteIndexRoute
-  '/_authorized/_navigation/_admin/admin/groups/$groupId/rename/': typeof AuthorizedNavigationAdminAdminGroupsGroupIdRenameIndexRoute
-  '/_authorized/_navigation/_admin/admin/groups/$groupId/students/': typeof AuthorizedNavigationAdminAdminGroupsGroupIdStudentsIndexRoute
-  '/_authorized/_navigation/_admin/admin/groups/$groupId/teachers/': typeof AuthorizedNavigationAdminAdminGroupsGroupIdTeachersIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/students/register/': typeof AuthorizedNavigationAdminAdminPeopleStudentsRegisterIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/': typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/teachers/register/': typeof AuthorizedNavigationAdminAdminPeopleTeachersRegisterIndexRoute
-  '/_authorized/_teacher/group/$groupId_/student/$studentId/history/': typeof AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRoute
-  '/_authorized/_navigation/_admin/admin/courses/categories/$category/rename/': typeof AuthorizedNavigationAdminAdminCoursesCategoriesCategoryRenameIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/access/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdAccessIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/balance/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdBalanceIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/delete/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdDeleteIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/edit/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdEditIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdGroupsIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/students/$studentId/streak/': typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdStreakIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/access/': typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdAccessIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/delete/': typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdDeleteIndexRoute
-  '/_authorized/_navigation/_admin/admin/people/teachers/$userId/rename/': typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdRenameIndexRoute
+  '/_authorized/_admin/admin/achievements/$achievementId/delete/': typeof AuthorizedAdminAdminAchievementsAchievementIdDeleteIndexRoute
+  '/_authorized/_admin/admin/catalog/$rewardId/edit/': typeof AuthorizedAdminAdminCatalogRewardIdEditIndexRoute
+  '/_authorized/_admin/admin/courses/$courseId/category/': typeof AuthorizedAdminAdminCoursesCourseIdCategoryIndexRoute
+  '/_authorized/_admin/admin/courses/$courseId/delete/': typeof AuthorizedAdminAdminCoursesCourseIdDeleteIndexRoute
+  '/_authorized/_admin/admin/courses/$courseId/rename/': typeof AuthorizedAdminAdminCoursesCourseIdRenameIndexRoute
+  '/_authorized/_admin/admin/courses/categories/create/': typeof AuthorizedAdminAdminCoursesCategoriesCreateIndexRoute
+  '/_authorized/_admin/admin/groups/$groupId/course/': typeof AuthorizedAdminAdminGroupsGroupIdCourseIndexRoute
+  '/_authorized/_admin/admin/groups/$groupId/delete/': typeof AuthorizedAdminAdminGroupsGroupIdDeleteIndexRoute
+  '/_authorized/_admin/admin/groups/$groupId/rename/': typeof AuthorizedAdminAdminGroupsGroupIdRenameIndexRoute
+  '/_authorized/_admin/admin/groups/$groupId/students/': typeof AuthorizedAdminAdminGroupsGroupIdStudentsIndexRoute
+  '/_authorized/_admin/admin/groups/$groupId/teachers/': typeof AuthorizedAdminAdminGroupsGroupIdTeachersIndexRoute
+  '/_authorized/_admin/admin/people/students/$studentId/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdIndexRoute
+  '/_authorized/_admin/admin/people/students/register/': typeof AuthorizedAdminAdminPeopleStudentsRegisterIndexRoute
+  '/_authorized/_admin/admin/people/teachers/$userId/': typeof AuthorizedAdminAdminPeopleTeachersUserIdIndexRoute
+  '/_authorized/_admin/admin/people/teachers/register/': typeof AuthorizedAdminAdminPeopleTeachersRegisterIndexRoute
+  '/_authorized/_admin/admin/courses/categories/$category/rename/': typeof AuthorizedAdminAdminCoursesCategoriesCategoryRenameIndexRoute
+  '/_authorized/_admin/admin/people/students/$studentId/access/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdAccessIndexRoute
+  '/_authorized/_admin/admin/people/students/$studentId/balance/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdBalanceIndexRoute
+  '/_authorized/_admin/admin/people/students/$studentId/delete/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdDeleteIndexRoute
+  '/_authorized/_admin/admin/people/students/$studentId/edit/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdEditIndexRoute
+  '/_authorized/_admin/admin/people/students/$studentId/groups/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdGroupsIndexRoute
+  '/_authorized/_admin/admin/people/students/$studentId/streak/': typeof AuthorizedAdminAdminPeopleStudentsStudentIdStreakIndexRoute
+  '/_authorized/_admin/admin/people/teachers/$userId/access/': typeof AuthorizedAdminAdminPeopleTeachersUserIdAccessIndexRoute
+  '/_authorized/_admin/admin/people/teachers/$userId/delete/': typeof AuthorizedAdminAdminPeopleTeachersUserIdDeleteIndexRoute
+  '/_authorized/_admin/admin/people/teachers/$userId/rename/': typeof AuthorizedAdminAdminPeopleTeachersUserIdRenameIndexRoute
+  '/_authorized/_teacher/group/$groupId/student/$studentId/history/': typeof AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -768,33 +768,33 @@ export interface FileRouteTypes {
     | '/register'
     | '/daily-mission'
     | '/profile'
-    | '/settings'
+    | '/admin'
     | '/login/'
     | '/real-name/'
     | '/register/'
     | '/report/'
     | '/daily-mission/'
     | '/profile/'
-    | '/admin'
-    | '/group/$groupId'
-    | '/settings/'
-    | '/profile/$studentId/'
-    | '/auth/google/callback/'
     | '/admin/catalog'
     | '/admin/'
     | '/achievements/'
     | '/history/'
     | '/leaderboard/'
+    | '/settings/'
     | '/shop/'
-    | '/group/'
-    | '/student/$studentId/'
+    | '/profile/$studentId/'
+    | '/auth/google/callback/'
     | '/admin/achievements/'
     | '/admin/catalog/'
     | '/admin/courses/'
     | '/admin/groups/'
     | '/admin/operations/'
     | '/admin/people/'
-    | '/student/$studentId/edit/'
+    | '/admin/settings/'
+    | '/group/'
+    | '/reasons/'
+    | '/group/$groupId/'
+    | '/student/$studentId/'
     | '/admin/achievements/create/'
     | '/admin/catalog/$rewardId/'
     | '/admin/catalog/create/'
@@ -807,6 +807,9 @@ export interface FileRouteTypes {
     | '/admin/operations/settings/'
     | '/admin/people/students/'
     | '/admin/people/teachers/'
+    | '/teacher/settings/'
+    | '/group/$groupId/reasons/'
+    | '/student/$studentId/edit/'
     | '/admin/achievements/$achievementId/delete/'
     | '/admin/catalog/$rewardId/edit/'
     | '/admin/courses/$courseId/category/'
@@ -822,7 +825,6 @@ export interface FileRouteTypes {
     | '/admin/people/students/register/'
     | '/admin/people/teachers/$userId/'
     | '/admin/people/teachers/register/'
-    | '/group/$groupId/student/$studentId/history/'
     | '/admin/courses/categories/$category/rename/'
     | '/admin/people/students/$studentId/access/'
     | '/admin/people/students/$studentId/balance/'
@@ -833,6 +835,7 @@ export interface FileRouteTypes {
     | '/admin/people/teachers/$userId/access/'
     | '/admin/people/teachers/$userId/delete/'
     | '/admin/people/teachers/$userId/rename/'
+    | '/group/$groupId/student/$studentId/history/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -842,24 +845,25 @@ export interface FileRouteTypes {
     | '/report'
     | '/daily-mission'
     | '/profile'
-    | '/group/$groupId'
-    | '/settings'
-    | '/profile/$studentId'
-    | '/auth/google/callback'
     | '/admin'
     | '/achievements'
     | '/history'
     | '/leaderboard'
+    | '/settings'
     | '/shop'
-    | '/group'
-    | '/student/$studentId'
+    | '/profile/$studentId'
+    | '/auth/google/callback'
     | '/admin/achievements'
     | '/admin/catalog'
     | '/admin/courses'
     | '/admin/groups'
     | '/admin/operations'
     | '/admin/people'
-    | '/student/$studentId/edit'
+    | '/admin/settings'
+    | '/group'
+    | '/reasons'
+    | '/group/$groupId'
+    | '/student/$studentId'
     | '/admin/achievements/create'
     | '/admin/catalog/$rewardId'
     | '/admin/catalog/create'
@@ -872,6 +876,9 @@ export interface FileRouteTypes {
     | '/admin/operations/settings'
     | '/admin/people/students'
     | '/admin/people/teachers'
+    | '/teacher/settings'
+    | '/group/$groupId/reasons'
+    | '/student/$studentId/edit'
     | '/admin/achievements/$achievementId/delete'
     | '/admin/catalog/$rewardId/edit'
     | '/admin/courses/$courseId/category'
@@ -887,7 +894,6 @@ export interface FileRouteTypes {
     | '/admin/people/students/register'
     | '/admin/people/teachers/$userId'
     | '/admin/people/teachers/register'
-    | '/group/$groupId/student/$studentId/history'
     | '/admin/courses/categories/$category/rename'
     | '/admin/people/students/$studentId/access'
     | '/admin/people/students/$studentId/balance'
@@ -898,6 +904,7 @@ export interface FileRouteTypes {
     | '/admin/people/teachers/$userId/access'
     | '/admin/people/teachers/$userId/delete'
     | '/admin/people/teachers/$userId/rename'
+    | '/group/$groupId/student/$studentId/history'
   id:
     | '__root__'
     | '/_auth'
@@ -905,77 +912,79 @@ export interface FileRouteTypes {
     | '/_auth/register'
     | '/_authorized/daily-mission'
     | '/_authorized/profile'
-    | '/_authorized/_navigation'
+    | '/_authorized/_admin'
+    | '/_authorized/_student'
     | '/_authorized/_teacher'
-    | '/_authorized/_navigation/settings'
-    | '/_authorized/_navigation/_admin'
-    | '/_authorized/_navigation/_student'
-    | '/_authorized/_navigation/_teacher'
+    | '/_authorized/_admin/admin'
+    | '/_authorized/_teacher/_navigation'
     | '/_auth/login/'
     | '/_auth/real-name/'
     | '/_auth/register/'
     | '/_auth/report/'
+    | '/_authorized/_student/'
     | '/_authorized/daily-mission/'
     | '/_authorized/profile/'
-    | '/_authorized/_navigation/_admin/admin'
-    | '/_authorized/_teacher/group/$groupId'
-    | '/_authorized/_navigation/_student/'
-    | '/_authorized/_navigation/settings/'
+    | '/_authorized/_admin/admin/catalog'
+    | '/_authorized/_admin/admin/'
+    | '/_authorized/_student/achievements/'
+    | '/_authorized/_student/history/'
+    | '/_authorized/_student/leaderboard/'
+    | '/_authorized/_student/settings/'
+    | '/_authorized/_student/shop/'
     | '/_authorized/profile/$studentId/'
     | '/auth/google/callback/'
-    | '/_authorized/_navigation/_admin/admin/catalog'
-    | '/_authorized/_navigation/_admin/admin/'
-    | '/_authorized/_navigation/_student/achievements/'
-    | '/_authorized/_navigation/_student/history/'
-    | '/_authorized/_navigation/_student/leaderboard/'
-    | '/_authorized/_navigation/_student/shop/'
-    | '/_authorized/_navigation/_teacher/group/'
+    | '/_authorized/_admin/admin/achievements/'
+    | '/_authorized/_admin/admin/catalog/'
+    | '/_authorized/_admin/admin/courses/'
+    | '/_authorized/_admin/admin/groups/'
+    | '/_authorized/_admin/admin/operations/'
+    | '/_authorized/_admin/admin/people/'
+    | '/_authorized/_admin/admin/settings/'
+    | '/_authorized/_teacher/_navigation/group/'
+    | '/_authorized/_teacher/_navigation/reasons/'
+    | '/_authorized/_teacher/group/$groupId/'
     | '/_authorized/_teacher/student/$studentId/'
-    | '/_authorized/_navigation/_admin/admin/achievements/'
-    | '/_authorized/_navigation/_admin/admin/catalog/'
-    | '/_authorized/_navigation/_admin/admin/courses/'
-    | '/_authorized/_navigation/_admin/admin/groups/'
-    | '/_authorized/_navigation/_admin/admin/operations/'
-    | '/_authorized/_navigation/_admin/admin/people/'
+    | '/_authorized/_admin/admin/achievements/create/'
+    | '/_authorized/_admin/admin/catalog/$rewardId/'
+    | '/_authorized/_admin/admin/catalog/create/'
+    | '/_authorized/_admin/admin/courses/$courseId/'
+    | '/_authorized/_admin/admin/courses/categories/'
+    | '/_authorized/_admin/admin/courses/create/'
+    | '/_authorized/_admin/admin/groups/$groupId/'
+    | '/_authorized/_admin/admin/groups/create/'
+    | '/_authorized/_admin/admin/operations/practice/'
+    | '/_authorized/_admin/admin/operations/settings/'
+    | '/_authorized/_admin/admin/people/students/'
+    | '/_authorized/_admin/admin/people/teachers/'
+    | '/_authorized/_teacher/_navigation/teacher/settings/'
+    | '/_authorized/_teacher/group/$groupId/reasons/'
     | '/_authorized/_teacher/student/$studentId/edit/'
-    | '/_authorized/_navigation/_admin/admin/achievements/create/'
-    | '/_authorized/_navigation/_admin/admin/catalog/$rewardId/'
-    | '/_authorized/_navigation/_admin/admin/catalog/create/'
-    | '/_authorized/_navigation/_admin/admin/courses/$courseId/'
-    | '/_authorized/_navigation/_admin/admin/courses/categories/'
-    | '/_authorized/_navigation/_admin/admin/courses/create/'
-    | '/_authorized/_navigation/_admin/admin/groups/$groupId/'
-    | '/_authorized/_navigation/_admin/admin/groups/create/'
-    | '/_authorized/_navigation/_admin/admin/operations/practice/'
-    | '/_authorized/_navigation/_admin/admin/operations/settings/'
-    | '/_authorized/_navigation/_admin/admin/people/students/'
-    | '/_authorized/_navigation/_admin/admin/people/teachers/'
-    | '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/'
-    | '/_authorized/_navigation/_admin/admin/catalog/$rewardId/edit/'
-    | '/_authorized/_navigation/_admin/admin/courses/$courseId/category/'
-    | '/_authorized/_navigation/_admin/admin/courses/$courseId/delete/'
-    | '/_authorized/_navigation/_admin/admin/courses/$courseId/rename/'
-    | '/_authorized/_navigation/_admin/admin/courses/categories/create/'
-    | '/_authorized/_navigation/_admin/admin/groups/$groupId/course/'
-    | '/_authorized/_navigation/_admin/admin/groups/$groupId/delete/'
-    | '/_authorized/_navigation/_admin/admin/groups/$groupId/rename/'
-    | '/_authorized/_navigation/_admin/admin/groups/$groupId/students/'
-    | '/_authorized/_navigation/_admin/admin/groups/$groupId/teachers/'
-    | '/_authorized/_navigation/_admin/admin/people/students/$studentId/'
-    | '/_authorized/_navigation/_admin/admin/people/students/register/'
-    | '/_authorized/_navigation/_admin/admin/people/teachers/$userId/'
-    | '/_authorized/_navigation/_admin/admin/people/teachers/register/'
-    | '/_authorized/_teacher/group/$groupId_/student/$studentId/history/'
-    | '/_authorized/_navigation/_admin/admin/courses/categories/$category/rename/'
-    | '/_authorized/_navigation/_admin/admin/people/students/$studentId/access/'
-    | '/_authorized/_navigation/_admin/admin/people/students/$studentId/balance/'
-    | '/_authorized/_navigation/_admin/admin/people/students/$studentId/delete/'
-    | '/_authorized/_navigation/_admin/admin/people/students/$studentId/edit/'
-    | '/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/'
-    | '/_authorized/_navigation/_admin/admin/people/students/$studentId/streak/'
-    | '/_authorized/_navigation/_admin/admin/people/teachers/$userId/access/'
-    | '/_authorized/_navigation/_admin/admin/people/teachers/$userId/delete/'
-    | '/_authorized/_navigation/_admin/admin/people/teachers/$userId/rename/'
+    | '/_authorized/_admin/admin/achievements/$achievementId/delete/'
+    | '/_authorized/_admin/admin/catalog/$rewardId/edit/'
+    | '/_authorized/_admin/admin/courses/$courseId/category/'
+    | '/_authorized/_admin/admin/courses/$courseId/delete/'
+    | '/_authorized/_admin/admin/courses/$courseId/rename/'
+    | '/_authorized/_admin/admin/courses/categories/create/'
+    | '/_authorized/_admin/admin/groups/$groupId/course/'
+    | '/_authorized/_admin/admin/groups/$groupId/delete/'
+    | '/_authorized/_admin/admin/groups/$groupId/rename/'
+    | '/_authorized/_admin/admin/groups/$groupId/students/'
+    | '/_authorized/_admin/admin/groups/$groupId/teachers/'
+    | '/_authorized/_admin/admin/people/students/$studentId/'
+    | '/_authorized/_admin/admin/people/students/register/'
+    | '/_authorized/_admin/admin/people/teachers/$userId/'
+    | '/_authorized/_admin/admin/people/teachers/register/'
+    | '/_authorized/_admin/admin/courses/categories/$category/rename/'
+    | '/_authorized/_admin/admin/people/students/$studentId/access/'
+    | '/_authorized/_admin/admin/people/students/$studentId/balance/'
+    | '/_authorized/_admin/admin/people/students/$studentId/delete/'
+    | '/_authorized/_admin/admin/people/students/$studentId/edit/'
+    | '/_authorized/_admin/admin/people/students/$studentId/groups/'
+    | '/_authorized/_admin/admin/people/students/$studentId/streak/'
+    | '/_authorized/_admin/admin/people/teachers/$userId/access/'
+    | '/_authorized/_admin/admin/people/teachers/$userId/delete/'
+    | '/_authorized/_admin/admin/people/teachers/$userId/rename/'
+    | '/_authorized/_teacher/group/$groupId/student/$studentId/history/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1007,11 +1016,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRegisterRouteRouteImport
       parentRoute: typeof AuthRouteRoute
     }
-    '/_authorized/_navigation': {
-      id: '/_authorized/_navigation'
+    '/_authorized/_admin': {
+      id: '/_authorized/_admin'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof AuthorizedNavigationRouteImport
+      preLoaderRoute: typeof AuthorizedAdminRouteImport
+      parentRoute: typeof AuthorizedRouteRoute
+    }
+    '/_authorized/_student': {
+      id: '/_authorized/_student'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthorizedStudentRouteImport
       parentRoute: typeof AuthorizedRouteRoute
     }
     '/_authorized/_teacher': {
@@ -1063,33 +1079,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthReportIndexRouteImport
       parentRoute: typeof AuthRouteRoute
     }
-    '/_authorized/_navigation/_admin': {
-      id: '/_authorized/_navigation/_admin'
+    '/_authorized/_admin/admin': {
+      id: '/_authorized/_admin/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthorizedAdminAdminRouteRouteImport
+      parentRoute: typeof AuthorizedAdminRoute
+    }
+    '/_authorized/_student/': {
+      id: '/_authorized/_student/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof AuthorizedStudentIndexRouteImport
+      parentRoute: typeof AuthorizedStudentRoute
+    }
+    '/_authorized/_teacher/_navigation': {
+      id: '/_authorized/_teacher/_navigation'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminRouteImport
-      parentRoute: typeof AuthorizedNavigationRoute
-    }
-    '/_authorized/_navigation/_student': {
-      id: '/_authorized/_navigation/_student'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthorizedNavigationStudentRouteImport
-      parentRoute: typeof AuthorizedNavigationRoute
-    }
-    '/_authorized/_navigation/_teacher': {
-      id: '/_authorized/_navigation/_teacher'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthorizedNavigationTeacherRouteImport
-      parentRoute: typeof AuthorizedNavigationRoute
-    }
-    '/_authorized/_navigation/settings': {
-      id: '/_authorized/_navigation/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AuthorizedNavigationSettingsRouteRouteImport
-      parentRoute: typeof AuthorizedNavigationRoute
+      preLoaderRoute: typeof AuthorizedTeacherNavigationRouteImport
+      parentRoute: typeof AuthorizedTeacherRoute
     }
     '/_authorized/daily-mission/': {
       id: '/_authorized/daily-mission/'
@@ -1105,33 +1114,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthorizedProfileIndexRouteImport
       parentRoute: typeof AuthorizedProfileRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin': {
-      id: '/_authorized/_navigation/_admin/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminRouteRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminRoute
-    }
-    '/_authorized/_navigation/_student/': {
-      id: '/_authorized/_navigation/_student/'
+    '/_authorized/_admin/admin/': {
+      id: '/_authorized/_admin/admin/'
       path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof AuthorizedNavigationStudentIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationStudentRoute
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthorizedAdminAdminIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/settings/': {
-      id: '/_authorized/_navigation/settings/'
-      path: '/'
+    '/_authorized/_admin/admin/catalog': {
+      id: '/_authorized/_admin/admin/catalog'
+      path: '/catalog'
+      fullPath: '/admin/catalog'
+      preLoaderRoute: typeof AuthorizedAdminAdminCatalogRouteRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_student/achievements/': {
+      id: '/_authorized/_student/achievements/'
+      path: '/achievements'
+      fullPath: '/achievements/'
+      preLoaderRoute: typeof AuthorizedStudentAchievementsIndexRouteImport
+      parentRoute: typeof AuthorizedStudentRoute
+    }
+    '/_authorized/_student/history/': {
+      id: '/_authorized/_student/history/'
+      path: '/history'
+      fullPath: '/history/'
+      preLoaderRoute: typeof AuthorizedStudentHistoryIndexRouteImport
+      parentRoute: typeof AuthorizedStudentRoute
+    }
+    '/_authorized/_student/leaderboard/': {
+      id: '/_authorized/_student/leaderboard/'
+      path: '/leaderboard'
+      fullPath: '/leaderboard/'
+      preLoaderRoute: typeof AuthorizedStudentLeaderboardIndexRouteImport
+      parentRoute: typeof AuthorizedStudentRoute
+    }
+    '/_authorized/_student/settings/': {
+      id: '/_authorized/_student/settings/'
+      path: '/settings'
       fullPath: '/settings/'
-      preLoaderRoute: typeof AuthorizedNavigationSettingsIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationSettingsRouteRoute
+      preLoaderRoute: typeof AuthorizedStudentSettingsIndexRouteImport
+      parentRoute: typeof AuthorizedStudentRoute
     }
-    '/_authorized/_teacher/group/$groupId': {
-      id: '/_authorized/_teacher/group/$groupId'
-      path: '/group/$groupId'
-      fullPath: '/group/$groupId'
-      preLoaderRoute: typeof AuthorizedTeacherGroupGroupIdRouteImport
-      parentRoute: typeof AuthorizedTeacherRoute
+    '/_authorized/_student/shop/': {
+      id: '/_authorized/_student/shop/'
+      path: '/shop'
+      fullPath: '/shop/'
+      preLoaderRoute: typeof AuthorizedStudentShopIndexRouteImport
+      parentRoute: typeof AuthorizedStudentRoute
     }
     '/_authorized/profile/$studentId/': {
       id: '/_authorized/profile/$studentId/'
@@ -1147,54 +1177,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthGoogleCallbackIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authorized/_navigation/_admin/admin/': {
-      id: '/_authorized/_navigation/_admin/admin/'
-      path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/catalog': {
-      id: '/_authorized/_navigation/_admin/admin/catalog'
-      path: '/catalog'
-      fullPath: '/admin/catalog'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCatalogRouteRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_student/achievements/': {
-      id: '/_authorized/_navigation/_student/achievements/'
+    '/_authorized/_admin/admin/achievements/': {
+      id: '/_authorized/_admin/admin/achievements/'
       path: '/achievements'
-      fullPath: '/achievements/'
-      preLoaderRoute: typeof AuthorizedNavigationStudentAchievementsIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationStudentRoute
+      fullPath: '/admin/achievements/'
+      preLoaderRoute: typeof AuthorizedAdminAdminAchievementsIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_student/history/': {
-      id: '/_authorized/_navigation/_student/history/'
-      path: '/history'
-      fullPath: '/history/'
-      preLoaderRoute: typeof AuthorizedNavigationStudentHistoryIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationStudentRoute
+    '/_authorized/_admin/admin/catalog/': {
+      id: '/_authorized/_admin/admin/catalog/'
+      path: '/'
+      fullPath: '/admin/catalog/'
+      preLoaderRoute: typeof AuthorizedAdminAdminCatalogIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminCatalogRouteRoute
     }
-    '/_authorized/_navigation/_student/leaderboard/': {
-      id: '/_authorized/_navigation/_student/leaderboard/'
-      path: '/leaderboard'
-      fullPath: '/leaderboard/'
-      preLoaderRoute: typeof AuthorizedNavigationStudentLeaderboardIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationStudentRoute
+    '/_authorized/_admin/admin/courses/': {
+      id: '/_authorized/_admin/admin/courses/'
+      path: '/courses'
+      fullPath: '/admin/courses/'
+      preLoaderRoute: typeof AuthorizedAdminAdminCoursesIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_student/shop/': {
-      id: '/_authorized/_navigation/_student/shop/'
-      path: '/shop'
-      fullPath: '/shop/'
-      preLoaderRoute: typeof AuthorizedNavigationStudentShopIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationStudentRoute
+    '/_authorized/_admin/admin/groups/': {
+      id: '/_authorized/_admin/admin/groups/'
+      path: '/groups'
+      fullPath: '/admin/groups/'
+      preLoaderRoute: typeof AuthorizedAdminAdminGroupsIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_teacher/group/': {
-      id: '/_authorized/_navigation/_teacher/group/'
+    '/_authorized/_admin/admin/operations/': {
+      id: '/_authorized/_admin/admin/operations/'
+      path: '/operations'
+      fullPath: '/admin/operations/'
+      preLoaderRoute: typeof AuthorizedAdminAdminOperationsIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/people/': {
+      id: '/_authorized/_admin/admin/people/'
+      path: '/people'
+      fullPath: '/admin/people/'
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/settings/': {
+      id: '/_authorized/_admin/admin/settings/'
+      path: '/settings'
+      fullPath: '/admin/settings/'
+      preLoaderRoute: typeof AuthorizedAdminAdminSettingsIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_teacher/_navigation/group/': {
+      id: '/_authorized/_teacher/_navigation/group/'
       path: '/group'
       fullPath: '/group/'
-      preLoaderRoute: typeof AuthorizedNavigationTeacherGroupIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationTeacherRoute
+      preLoaderRoute: typeof AuthorizedTeacherNavigationGroupIndexRouteImport
+      parentRoute: typeof AuthorizedTeacherNavigationRoute
+    }
+    '/_authorized/_teacher/_navigation/reasons/': {
+      id: '/_authorized/_teacher/_navigation/reasons/'
+      path: '/reasons'
+      fullPath: '/reasons/'
+      preLoaderRoute: typeof AuthorizedTeacherNavigationReasonsIndexRouteImport
+      parentRoute: typeof AuthorizedTeacherNavigationRoute
+    }
+    '/_authorized/_teacher/group/$groupId/': {
+      id: '/_authorized/_teacher/group/$groupId/'
+      path: '/group/$groupId'
+      fullPath: '/group/$groupId/'
+      preLoaderRoute: typeof AuthorizedTeacherGroupGroupIdIndexRouteImport
+      parentRoute: typeof AuthorizedTeacherRoute
     }
     '/_authorized/_teacher/student/$studentId/': {
       id: '/_authorized/_teacher/student/$studentId/'
@@ -1203,47 +1254,103 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthorizedTeacherStudentStudentIdIndexRouteImport
       parentRoute: typeof AuthorizedTeacherRoute
     }
-    '/_authorized/_navigation/_admin/admin/achievements/': {
-      id: '/_authorized/_navigation/_admin/admin/achievements/'
-      path: '/achievements'
-      fullPath: '/admin/achievements/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminAchievementsIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+    '/_authorized/_admin/admin/achievements/create/': {
+      id: '/_authorized/_admin/admin/achievements/create/'
+      path: '/achievements/create'
+      fullPath: '/admin/achievements/create/'
+      preLoaderRoute: typeof AuthorizedAdminAdminAchievementsCreateIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/catalog/': {
-      id: '/_authorized/_navigation/_admin/admin/catalog/'
-      path: '/'
-      fullPath: '/admin/catalog/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCatalogIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminCatalogRouteRoute
+    '/_authorized/_admin/admin/catalog/$rewardId/': {
+      id: '/_authorized/_admin/admin/catalog/$rewardId/'
+      path: '/$rewardId'
+      fullPath: '/admin/catalog/$rewardId/'
+      preLoaderRoute: typeof AuthorizedAdminAdminCatalogRewardIdIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminCatalogRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/courses/': {
-      id: '/_authorized/_navigation/_admin/admin/courses/'
-      path: '/courses'
-      fullPath: '/admin/courses/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCoursesIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+    '/_authorized/_admin/admin/catalog/create/': {
+      id: '/_authorized/_admin/admin/catalog/create/'
+      path: '/create'
+      fullPath: '/admin/catalog/create/'
+      preLoaderRoute: typeof AuthorizedAdminAdminCatalogCreateIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminCatalogRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/groups/': {
-      id: '/_authorized/_navigation/_admin/admin/groups/'
-      path: '/groups'
-      fullPath: '/admin/groups/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminGroupsIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+    '/_authorized/_admin/admin/courses/$courseId/': {
+      id: '/_authorized/_admin/admin/courses/$courseId/'
+      path: '/courses/$courseId'
+      fullPath: '/admin/courses/$courseId/'
+      preLoaderRoute: typeof AuthorizedAdminAdminCoursesCourseIdIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/operations/': {
-      id: '/_authorized/_navigation/_admin/admin/operations/'
-      path: '/operations'
-      fullPath: '/admin/operations/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminOperationsIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+    '/_authorized/_admin/admin/courses/categories/': {
+      id: '/_authorized/_admin/admin/courses/categories/'
+      path: '/courses/categories'
+      fullPath: '/admin/courses/categories/'
+      preLoaderRoute: typeof AuthorizedAdminAdminCoursesCategoriesIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/people/': {
-      id: '/_authorized/_navigation/_admin/admin/people/'
-      path: '/people'
-      fullPath: '/admin/people/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+    '/_authorized/_admin/admin/courses/create/': {
+      id: '/_authorized/_admin/admin/courses/create/'
+      path: '/courses/create'
+      fullPath: '/admin/courses/create/'
+      preLoaderRoute: typeof AuthorizedAdminAdminCoursesCreateIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/groups/$groupId/': {
+      id: '/_authorized/_admin/admin/groups/$groupId/'
+      path: '/groups/$groupId'
+      fullPath: '/admin/groups/$groupId/'
+      preLoaderRoute: typeof AuthorizedAdminAdminGroupsGroupIdIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/groups/create/': {
+      id: '/_authorized/_admin/admin/groups/create/'
+      path: '/groups/create'
+      fullPath: '/admin/groups/create/'
+      preLoaderRoute: typeof AuthorizedAdminAdminGroupsCreateIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/operations/practice/': {
+      id: '/_authorized/_admin/admin/operations/practice/'
+      path: '/operations/practice'
+      fullPath: '/admin/operations/practice/'
+      preLoaderRoute: typeof AuthorizedAdminAdminOperationsPracticeIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/operations/settings/': {
+      id: '/_authorized/_admin/admin/operations/settings/'
+      path: '/operations/settings'
+      fullPath: '/admin/operations/settings/'
+      preLoaderRoute: typeof AuthorizedAdminAdminOperationsSettingsIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/people/students/': {
+      id: '/_authorized/_admin/admin/people/students/'
+      path: '/people/students'
+      fullPath: '/admin/people/students/'
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleStudentsIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/people/teachers/': {
+      id: '/_authorized/_admin/admin/people/teachers/'
+      path: '/people/teachers'
+      fullPath: '/admin/people/teachers/'
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleTeachersIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_teacher/_navigation/teacher/settings/': {
+      id: '/_authorized/_teacher/_navigation/teacher/settings/'
+      path: '/teacher/settings'
+      fullPath: '/teacher/settings/'
+      preLoaderRoute: typeof AuthorizedTeacherNavigationTeacherSettingsIndexRouteImport
+      parentRoute: typeof AuthorizedTeacherNavigationRoute
+    }
+    '/_authorized/_teacher/group/$groupId/reasons/': {
+      id: '/_authorized/_teacher/group/$groupId/reasons/'
+      path: '/group/$groupId/reasons'
+      fullPath: '/group/$groupId/reasons/'
+      preLoaderRoute: typeof AuthorizedTeacherGroupGroupIdReasonsIndexRouteImport
+      parentRoute: typeof AuthorizedTeacherRoute
     }
     '/_authorized/_teacher/student/$studentId/edit/': {
       id: '/_authorized/_teacher/student/$studentId/edit/'
@@ -1252,271 +1359,187 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthorizedTeacherStudentStudentIdEditIndexRouteImport
       parentRoute: typeof AuthorizedTeacherRoute
     }
-    '/_authorized/_navigation/_admin/admin/achievements/create/': {
-      id: '/_authorized/_navigation/_admin/admin/achievements/create/'
-      path: '/achievements/create'
-      fullPath: '/admin/achievements/create/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminAchievementsCreateIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/catalog/$rewardId/': {
-      id: '/_authorized/_navigation/_admin/admin/catalog/$rewardId/'
-      path: '/$rewardId'
-      fullPath: '/admin/catalog/$rewardId/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCatalogRewardIdIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminCatalogRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/catalog/create/': {
-      id: '/_authorized/_navigation/_admin/admin/catalog/create/'
-      path: '/create'
-      fullPath: '/admin/catalog/create/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCatalogCreateIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminCatalogRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/courses/$courseId/': {
-      id: '/_authorized/_navigation/_admin/admin/courses/$courseId/'
-      path: '/courses/$courseId'
-      fullPath: '/admin/courses/$courseId/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCoursesCourseIdIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/courses/categories/': {
-      id: '/_authorized/_navigation/_admin/admin/courses/categories/'
-      path: '/courses/categories'
-      fullPath: '/admin/courses/categories/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCoursesCategoriesIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/courses/create/': {
-      id: '/_authorized/_navigation/_admin/admin/courses/create/'
-      path: '/courses/create'
-      fullPath: '/admin/courses/create/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCoursesCreateIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/groups/$groupId/': {
-      id: '/_authorized/_navigation/_admin/admin/groups/$groupId/'
-      path: '/groups/$groupId'
-      fullPath: '/admin/groups/$groupId/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminGroupsGroupIdIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/groups/create/': {
-      id: '/_authorized/_navigation/_admin/admin/groups/create/'
-      path: '/groups/create'
-      fullPath: '/admin/groups/create/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminGroupsCreateIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/operations/practice/': {
-      id: '/_authorized/_navigation/_admin/admin/operations/practice/'
-      path: '/operations/practice'
-      fullPath: '/admin/operations/practice/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminOperationsPracticeIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/operations/settings/': {
-      id: '/_authorized/_navigation/_admin/admin/operations/settings/'
-      path: '/operations/settings'
-      fullPath: '/admin/operations/settings/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminOperationsSettingsIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/people/students/': {
-      id: '/_authorized/_navigation/_admin/admin/people/students/'
-      path: '/people/students'
-      fullPath: '/admin/people/students/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/people/teachers/': {
-      id: '/_authorized/_navigation/_admin/admin/people/teachers/'
-      path: '/people/teachers'
-      fullPath: '/admin/people/teachers/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleTeachersIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/': {
-      id: '/_authorized/_navigation/_admin/admin/achievements/$achievementId/delete/'
+    '/_authorized/_admin/admin/achievements/$achievementId/delete/': {
+      id: '/_authorized/_admin/admin/achievements/$achievementId/delete/'
       path: '/achievements/$achievementId/delete'
       fullPath: '/admin/achievements/$achievementId/delete/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminAchievementsAchievementIdDeleteIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminAchievementsAchievementIdDeleteIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/catalog/$rewardId/edit/': {
-      id: '/_authorized/_navigation/_admin/admin/catalog/$rewardId/edit/'
+    '/_authorized/_admin/admin/catalog/$rewardId/edit/': {
+      id: '/_authorized/_admin/admin/catalog/$rewardId/edit/'
       path: '/$rewardId/edit'
       fullPath: '/admin/catalog/$rewardId/edit/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCatalogRewardIdEditIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminCatalogRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminCatalogRewardIdEditIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminCatalogRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/courses/$courseId/category/': {
-      id: '/_authorized/_navigation/_admin/admin/courses/$courseId/category/'
+    '/_authorized/_admin/admin/courses/$courseId/category/': {
+      id: '/_authorized/_admin/admin/courses/$courseId/category/'
       path: '/courses/$courseId/category'
       fullPath: '/admin/courses/$courseId/category/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCoursesCourseIdCategoryIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminCoursesCourseIdCategoryIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/courses/$courseId/delete/': {
-      id: '/_authorized/_navigation/_admin/admin/courses/$courseId/delete/'
+    '/_authorized/_admin/admin/courses/$courseId/delete/': {
+      id: '/_authorized/_admin/admin/courses/$courseId/delete/'
       path: '/courses/$courseId/delete'
       fullPath: '/admin/courses/$courseId/delete/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCoursesCourseIdDeleteIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminCoursesCourseIdDeleteIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/courses/$courseId/rename/': {
-      id: '/_authorized/_navigation/_admin/admin/courses/$courseId/rename/'
+    '/_authorized/_admin/admin/courses/$courseId/rename/': {
+      id: '/_authorized/_admin/admin/courses/$courseId/rename/'
       path: '/courses/$courseId/rename'
       fullPath: '/admin/courses/$courseId/rename/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCoursesCourseIdRenameIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminCoursesCourseIdRenameIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/courses/categories/create/': {
-      id: '/_authorized/_navigation/_admin/admin/courses/categories/create/'
+    '/_authorized/_admin/admin/courses/categories/create/': {
+      id: '/_authorized/_admin/admin/courses/categories/create/'
       path: '/courses/categories/create'
       fullPath: '/admin/courses/categories/create/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCoursesCategoriesCreateIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminCoursesCategoriesCreateIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/groups/$groupId/course/': {
-      id: '/_authorized/_navigation/_admin/admin/groups/$groupId/course/'
+    '/_authorized/_admin/admin/groups/$groupId/course/': {
+      id: '/_authorized/_admin/admin/groups/$groupId/course/'
       path: '/groups/$groupId/course'
       fullPath: '/admin/groups/$groupId/course/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminGroupsGroupIdCourseIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminGroupsGroupIdCourseIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/groups/$groupId/delete/': {
-      id: '/_authorized/_navigation/_admin/admin/groups/$groupId/delete/'
+    '/_authorized/_admin/admin/groups/$groupId/delete/': {
+      id: '/_authorized/_admin/admin/groups/$groupId/delete/'
       path: '/groups/$groupId/delete'
       fullPath: '/admin/groups/$groupId/delete/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminGroupsGroupIdDeleteIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminGroupsGroupIdDeleteIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/groups/$groupId/rename/': {
-      id: '/_authorized/_navigation/_admin/admin/groups/$groupId/rename/'
+    '/_authorized/_admin/admin/groups/$groupId/rename/': {
+      id: '/_authorized/_admin/admin/groups/$groupId/rename/'
       path: '/groups/$groupId/rename'
       fullPath: '/admin/groups/$groupId/rename/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminGroupsGroupIdRenameIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminGroupsGroupIdRenameIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/groups/$groupId/students/': {
-      id: '/_authorized/_navigation/_admin/admin/groups/$groupId/students/'
+    '/_authorized/_admin/admin/groups/$groupId/students/': {
+      id: '/_authorized/_admin/admin/groups/$groupId/students/'
       path: '/groups/$groupId/students'
       fullPath: '/admin/groups/$groupId/students/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminGroupsGroupIdStudentsIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminGroupsGroupIdStudentsIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/groups/$groupId/teachers/': {
-      id: '/_authorized/_navigation/_admin/admin/groups/$groupId/teachers/'
+    '/_authorized/_admin/admin/groups/$groupId/teachers/': {
+      id: '/_authorized/_admin/admin/groups/$groupId/teachers/'
       path: '/groups/$groupId/teachers'
       fullPath: '/admin/groups/$groupId/teachers/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminGroupsGroupIdTeachersIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminGroupsGroupIdTeachersIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/people/students/$studentId/': {
-      id: '/_authorized/_navigation/_admin/admin/people/students/$studentId/'
+    '/_authorized/_admin/admin/people/students/$studentId/': {
+      id: '/_authorized/_admin/admin/people/students/$studentId/'
       path: '/people/students/$studentId'
       fullPath: '/admin/people/students/$studentId/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/people/students/register/': {
-      id: '/_authorized/_navigation/_admin/admin/people/students/register/'
+    '/_authorized/_admin/admin/people/students/register/': {
+      id: '/_authorized/_admin/admin/people/students/register/'
       path: '/people/students/register'
       fullPath: '/admin/people/students/register/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsRegisterIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleStudentsRegisterIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/people/teachers/$userId/': {
-      id: '/_authorized/_navigation/_admin/admin/people/teachers/$userId/'
+    '/_authorized/_admin/admin/people/teachers/$userId/': {
+      id: '/_authorized/_admin/admin/people/teachers/$userId/'
       path: '/people/teachers/$userId'
       fullPath: '/admin/people/teachers/$userId/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleTeachersUserIdIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_navigation/_admin/admin/people/teachers/register/': {
-      id: '/_authorized/_navigation/_admin/admin/people/teachers/register/'
+    '/_authorized/_admin/admin/people/teachers/register/': {
+      id: '/_authorized/_admin/admin/people/teachers/register/'
       path: '/people/teachers/register'
       fullPath: '/admin/people/teachers/register/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleTeachersRegisterIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleTeachersRegisterIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
     }
-    '/_authorized/_teacher/group/$groupId_/student/$studentId/history/': {
-      id: '/_authorized/_teacher/group/$groupId_/student/$studentId/history/'
+    '/_authorized/_admin/admin/courses/categories/$category/rename/': {
+      id: '/_authorized/_admin/admin/courses/categories/$category/rename/'
+      path: '/courses/categories/$category/rename'
+      fullPath: '/admin/courses/categories/$category/rename/'
+      preLoaderRoute: typeof AuthorizedAdminAdminCoursesCategoriesCategoryRenameIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/people/students/$studentId/access/': {
+      id: '/_authorized/_admin/admin/people/students/$studentId/access/'
+      path: '/people/students/$studentId/access'
+      fullPath: '/admin/people/students/$studentId/access/'
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdAccessIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/people/students/$studentId/balance/': {
+      id: '/_authorized/_admin/admin/people/students/$studentId/balance/'
+      path: '/people/students/$studentId/balance'
+      fullPath: '/admin/people/students/$studentId/balance/'
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdBalanceIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/people/students/$studentId/delete/': {
+      id: '/_authorized/_admin/admin/people/students/$studentId/delete/'
+      path: '/people/students/$studentId/delete'
+      fullPath: '/admin/people/students/$studentId/delete/'
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdDeleteIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/people/students/$studentId/edit/': {
+      id: '/_authorized/_admin/admin/people/students/$studentId/edit/'
+      path: '/people/students/$studentId/edit'
+      fullPath: '/admin/people/students/$studentId/edit/'
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdEditIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/people/students/$studentId/groups/': {
+      id: '/_authorized/_admin/admin/people/students/$studentId/groups/'
+      path: '/people/students/$studentId/groups'
+      fullPath: '/admin/people/students/$studentId/groups/'
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdGroupsIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/people/students/$studentId/streak/': {
+      id: '/_authorized/_admin/admin/people/students/$studentId/streak/'
+      path: '/people/students/$studentId/streak'
+      fullPath: '/admin/people/students/$studentId/streak/'
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdStreakIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/people/teachers/$userId/access/': {
+      id: '/_authorized/_admin/admin/people/teachers/$userId/access/'
+      path: '/people/teachers/$userId/access'
+      fullPath: '/admin/people/teachers/$userId/access/'
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleTeachersUserIdAccessIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/people/teachers/$userId/delete/': {
+      id: '/_authorized/_admin/admin/people/teachers/$userId/delete/'
+      path: '/people/teachers/$userId/delete'
+      fullPath: '/admin/people/teachers/$userId/delete/'
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleTeachersUserIdDeleteIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_admin/admin/people/teachers/$userId/rename/': {
+      id: '/_authorized/_admin/admin/people/teachers/$userId/rename/'
+      path: '/people/teachers/$userId/rename'
+      fullPath: '/admin/people/teachers/$userId/rename/'
+      preLoaderRoute: typeof AuthorizedAdminAdminPeopleTeachersUserIdRenameIndexRouteImport
+      parentRoute: typeof AuthorizedAdminAdminRouteRoute
+    }
+    '/_authorized/_teacher/group/$groupId/student/$studentId/history/': {
+      id: '/_authorized/_teacher/group/$groupId/student/$studentId/history/'
       path: '/group/$groupId/student/$studentId/history'
       fullPath: '/group/$groupId/student/$studentId/history/'
       preLoaderRoute: typeof AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRouteImport
       parentRoute: typeof AuthorizedTeacherRoute
-    }
-    '/_authorized/_navigation/_admin/admin/courses/categories/$category/rename/': {
-      id: '/_authorized/_navigation/_admin/admin/courses/categories/$category/rename/'
-      path: '/courses/categories/$category/rename'
-      fullPath: '/admin/courses/categories/$category/rename/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminCoursesCategoriesCategoryRenameIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/people/students/$studentId/access/': {
-      id: '/_authorized/_navigation/_admin/admin/people/students/$studentId/access/'
-      path: '/people/students/$studentId/access'
-      fullPath: '/admin/people/students/$studentId/access/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdAccessIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/people/students/$studentId/balance/': {
-      id: '/_authorized/_navigation/_admin/admin/people/students/$studentId/balance/'
-      path: '/people/students/$studentId/balance'
-      fullPath: '/admin/people/students/$studentId/balance/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdBalanceIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/people/students/$studentId/delete/': {
-      id: '/_authorized/_navigation/_admin/admin/people/students/$studentId/delete/'
-      path: '/people/students/$studentId/delete'
-      fullPath: '/admin/people/students/$studentId/delete/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdDeleteIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/people/students/$studentId/edit/': {
-      id: '/_authorized/_navigation/_admin/admin/people/students/$studentId/edit/'
-      path: '/people/students/$studentId/edit'
-      fullPath: '/admin/people/students/$studentId/edit/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdEditIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/': {
-      id: '/_authorized/_navigation/_admin/admin/people/students/$studentId/groups/'
-      path: '/people/students/$studentId/groups'
-      fullPath: '/admin/people/students/$studentId/groups/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdGroupsIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/people/students/$studentId/streak/': {
-      id: '/_authorized/_navigation/_admin/admin/people/students/$studentId/streak/'
-      path: '/people/students/$studentId/streak'
-      fullPath: '/admin/people/students/$studentId/streak/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdStreakIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/people/teachers/$userId/access/': {
-      id: '/_authorized/_navigation/_admin/admin/people/teachers/$userId/access/'
-      path: '/people/teachers/$userId/access'
-      fullPath: '/admin/people/teachers/$userId/access/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdAccessIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/people/teachers/$userId/delete/': {
-      id: '/_authorized/_navigation/_admin/admin/people/teachers/$userId/delete/'
-      path: '/people/teachers/$userId/delete'
-      fullPath: '/admin/people/teachers/$userId/delete/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdDeleteIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
-    }
-    '/_authorized/_navigation/_admin/admin/people/teachers/$userId/rename/': {
-      id: '/_authorized/_navigation/_admin/admin/people/teachers/$userId/rename/'
-      path: '/people/teachers/$userId/rename'
-      fullPath: '/admin/people/teachers/$userId/rename/'
-      preLoaderRoute: typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdRenameIndexRouteImport
-      parentRoute: typeof AuthorizedNavigationAdminAdminRouteRoute
     }
   }
 }
@@ -1580,268 +1603,239 @@ const AuthorizedProfileRouteRouteWithChildren =
     AuthorizedProfileRouteRouteChildren,
   )
 
-interface AuthorizedNavigationSettingsRouteRouteChildren {
-  AuthorizedNavigationSettingsIndexRoute: typeof AuthorizedNavigationSettingsIndexRoute
+interface AuthorizedAdminAdminCatalogRouteRouteChildren {
+  AuthorizedAdminAdminCatalogIndexRoute: typeof AuthorizedAdminAdminCatalogIndexRoute
+  AuthorizedAdminAdminCatalogRewardIdIndexRoute: typeof AuthorizedAdminAdminCatalogRewardIdIndexRoute
+  AuthorizedAdminAdminCatalogCreateIndexRoute: typeof AuthorizedAdminAdminCatalogCreateIndexRoute
+  AuthorizedAdminAdminCatalogRewardIdEditIndexRoute: typeof AuthorizedAdminAdminCatalogRewardIdEditIndexRoute
 }
 
-const AuthorizedNavigationSettingsRouteRouteChildren: AuthorizedNavigationSettingsRouteRouteChildren =
+const AuthorizedAdminAdminCatalogRouteRouteChildren: AuthorizedAdminAdminCatalogRouteRouteChildren =
   {
-    AuthorizedNavigationSettingsIndexRoute:
-      AuthorizedNavigationSettingsIndexRoute,
+    AuthorizedAdminAdminCatalogIndexRoute:
+      AuthorizedAdminAdminCatalogIndexRoute,
+    AuthorizedAdminAdminCatalogRewardIdIndexRoute:
+      AuthorizedAdminAdminCatalogRewardIdIndexRoute,
+    AuthorizedAdminAdminCatalogCreateIndexRoute:
+      AuthorizedAdminAdminCatalogCreateIndexRoute,
+    AuthorizedAdminAdminCatalogRewardIdEditIndexRoute:
+      AuthorizedAdminAdminCatalogRewardIdEditIndexRoute,
   }
 
-const AuthorizedNavigationSettingsRouteRouteWithChildren =
-  AuthorizedNavigationSettingsRouteRoute._addFileChildren(
-    AuthorizedNavigationSettingsRouteRouteChildren,
+const AuthorizedAdminAdminCatalogRouteRouteWithChildren =
+  AuthorizedAdminAdminCatalogRouteRoute._addFileChildren(
+    AuthorizedAdminAdminCatalogRouteRouteChildren,
   )
 
-interface AuthorizedNavigationAdminAdminCatalogRouteRouteChildren {
-  AuthorizedNavigationAdminAdminCatalogIndexRoute: typeof AuthorizedNavigationAdminAdminCatalogIndexRoute
-  AuthorizedNavigationAdminAdminCatalogRewardIdIndexRoute: typeof AuthorizedNavigationAdminAdminCatalogRewardIdIndexRoute
-  AuthorizedNavigationAdminAdminCatalogCreateIndexRoute: typeof AuthorizedNavigationAdminAdminCatalogCreateIndexRoute
-  AuthorizedNavigationAdminAdminCatalogRewardIdEditIndexRoute: typeof AuthorizedNavigationAdminAdminCatalogRewardIdEditIndexRoute
+interface AuthorizedAdminAdminRouteRouteChildren {
+  AuthorizedAdminAdminCatalogRouteRoute: typeof AuthorizedAdminAdminCatalogRouteRouteWithChildren
+  AuthorizedAdminAdminIndexRoute: typeof AuthorizedAdminAdminIndexRoute
+  AuthorizedAdminAdminAchievementsIndexRoute: typeof AuthorizedAdminAdminAchievementsIndexRoute
+  AuthorizedAdminAdminCoursesIndexRoute: typeof AuthorizedAdminAdminCoursesIndexRoute
+  AuthorizedAdminAdminGroupsIndexRoute: typeof AuthorizedAdminAdminGroupsIndexRoute
+  AuthorizedAdminAdminOperationsIndexRoute: typeof AuthorizedAdminAdminOperationsIndexRoute
+  AuthorizedAdminAdminPeopleIndexRoute: typeof AuthorizedAdminAdminPeopleIndexRoute
+  AuthorizedAdminAdminSettingsIndexRoute: typeof AuthorizedAdminAdminSettingsIndexRoute
+  AuthorizedAdminAdminAchievementsCreateIndexRoute: typeof AuthorizedAdminAdminAchievementsCreateIndexRoute
+  AuthorizedAdminAdminCoursesCourseIdIndexRoute: typeof AuthorizedAdminAdminCoursesCourseIdIndexRoute
+  AuthorizedAdminAdminCoursesCategoriesIndexRoute: typeof AuthorizedAdminAdminCoursesCategoriesIndexRoute
+  AuthorizedAdminAdminCoursesCreateIndexRoute: typeof AuthorizedAdminAdminCoursesCreateIndexRoute
+  AuthorizedAdminAdminGroupsGroupIdIndexRoute: typeof AuthorizedAdminAdminGroupsGroupIdIndexRoute
+  AuthorizedAdminAdminGroupsCreateIndexRoute: typeof AuthorizedAdminAdminGroupsCreateIndexRoute
+  AuthorizedAdminAdminOperationsPracticeIndexRoute: typeof AuthorizedAdminAdminOperationsPracticeIndexRoute
+  AuthorizedAdminAdminOperationsSettingsIndexRoute: typeof AuthorizedAdminAdminOperationsSettingsIndexRoute
+  AuthorizedAdminAdminPeopleStudentsIndexRoute: typeof AuthorizedAdminAdminPeopleStudentsIndexRoute
+  AuthorizedAdminAdminPeopleTeachersIndexRoute: typeof AuthorizedAdminAdminPeopleTeachersIndexRoute
+  AuthorizedAdminAdminAchievementsAchievementIdDeleteIndexRoute: typeof AuthorizedAdminAdminAchievementsAchievementIdDeleteIndexRoute
+  AuthorizedAdminAdminCoursesCourseIdCategoryIndexRoute: typeof AuthorizedAdminAdminCoursesCourseIdCategoryIndexRoute
+  AuthorizedAdminAdminCoursesCourseIdDeleteIndexRoute: typeof AuthorizedAdminAdminCoursesCourseIdDeleteIndexRoute
+  AuthorizedAdminAdminCoursesCourseIdRenameIndexRoute: typeof AuthorizedAdminAdminCoursesCourseIdRenameIndexRoute
+  AuthorizedAdminAdminCoursesCategoriesCreateIndexRoute: typeof AuthorizedAdminAdminCoursesCategoriesCreateIndexRoute
+  AuthorizedAdminAdminGroupsGroupIdCourseIndexRoute: typeof AuthorizedAdminAdminGroupsGroupIdCourseIndexRoute
+  AuthorizedAdminAdminGroupsGroupIdDeleteIndexRoute: typeof AuthorizedAdminAdminGroupsGroupIdDeleteIndexRoute
+  AuthorizedAdminAdminGroupsGroupIdRenameIndexRoute: typeof AuthorizedAdminAdminGroupsGroupIdRenameIndexRoute
+  AuthorizedAdminAdminGroupsGroupIdStudentsIndexRoute: typeof AuthorizedAdminAdminGroupsGroupIdStudentsIndexRoute
+  AuthorizedAdminAdminGroupsGroupIdTeachersIndexRoute: typeof AuthorizedAdminAdminGroupsGroupIdTeachersIndexRoute
+  AuthorizedAdminAdminPeopleStudentsStudentIdIndexRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdIndexRoute
+  AuthorizedAdminAdminPeopleStudentsRegisterIndexRoute: typeof AuthorizedAdminAdminPeopleStudentsRegisterIndexRoute
+  AuthorizedAdminAdminPeopleTeachersUserIdIndexRoute: typeof AuthorizedAdminAdminPeopleTeachersUserIdIndexRoute
+  AuthorizedAdminAdminPeopleTeachersRegisterIndexRoute: typeof AuthorizedAdminAdminPeopleTeachersRegisterIndexRoute
+  AuthorizedAdminAdminCoursesCategoriesCategoryRenameIndexRoute: typeof AuthorizedAdminAdminCoursesCategoriesCategoryRenameIndexRoute
+  AuthorizedAdminAdminPeopleStudentsStudentIdAccessIndexRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdAccessIndexRoute
+  AuthorizedAdminAdminPeopleStudentsStudentIdBalanceIndexRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdBalanceIndexRoute
+  AuthorizedAdminAdminPeopleStudentsStudentIdDeleteIndexRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdDeleteIndexRoute
+  AuthorizedAdminAdminPeopleStudentsStudentIdEditIndexRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdEditIndexRoute
+  AuthorizedAdminAdminPeopleStudentsStudentIdGroupsIndexRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdGroupsIndexRoute
+  AuthorizedAdminAdminPeopleStudentsStudentIdStreakIndexRoute: typeof AuthorizedAdminAdminPeopleStudentsStudentIdStreakIndexRoute
+  AuthorizedAdminAdminPeopleTeachersUserIdAccessIndexRoute: typeof AuthorizedAdminAdminPeopleTeachersUserIdAccessIndexRoute
+  AuthorizedAdminAdminPeopleTeachersUserIdDeleteIndexRoute: typeof AuthorizedAdminAdminPeopleTeachersUserIdDeleteIndexRoute
+  AuthorizedAdminAdminPeopleTeachersUserIdRenameIndexRoute: typeof AuthorizedAdminAdminPeopleTeachersUserIdRenameIndexRoute
 }
 
-const AuthorizedNavigationAdminAdminCatalogRouteRouteChildren: AuthorizedNavigationAdminAdminCatalogRouteRouteChildren =
+const AuthorizedAdminAdminRouteRouteChildren: AuthorizedAdminAdminRouteRouteChildren =
   {
-    AuthorizedNavigationAdminAdminCatalogIndexRoute:
-      AuthorizedNavigationAdminAdminCatalogIndexRoute,
-    AuthorizedNavigationAdminAdminCatalogRewardIdIndexRoute:
-      AuthorizedNavigationAdminAdminCatalogRewardIdIndexRoute,
-    AuthorizedNavigationAdminAdminCatalogCreateIndexRoute:
-      AuthorizedNavigationAdminAdminCatalogCreateIndexRoute,
-    AuthorizedNavigationAdminAdminCatalogRewardIdEditIndexRoute:
-      AuthorizedNavigationAdminAdminCatalogRewardIdEditIndexRoute,
+    AuthorizedAdminAdminCatalogRouteRoute:
+      AuthorizedAdminAdminCatalogRouteRouteWithChildren,
+    AuthorizedAdminAdminIndexRoute: AuthorizedAdminAdminIndexRoute,
+    AuthorizedAdminAdminAchievementsIndexRoute:
+      AuthorizedAdminAdminAchievementsIndexRoute,
+    AuthorizedAdminAdminCoursesIndexRoute:
+      AuthorizedAdminAdminCoursesIndexRoute,
+    AuthorizedAdminAdminGroupsIndexRoute: AuthorizedAdminAdminGroupsIndexRoute,
+    AuthorizedAdminAdminOperationsIndexRoute:
+      AuthorizedAdminAdminOperationsIndexRoute,
+    AuthorizedAdminAdminPeopleIndexRoute: AuthorizedAdminAdminPeopleIndexRoute,
+    AuthorizedAdminAdminSettingsIndexRoute:
+      AuthorizedAdminAdminSettingsIndexRoute,
+    AuthorizedAdminAdminAchievementsCreateIndexRoute:
+      AuthorizedAdminAdminAchievementsCreateIndexRoute,
+    AuthorizedAdminAdminCoursesCourseIdIndexRoute:
+      AuthorizedAdminAdminCoursesCourseIdIndexRoute,
+    AuthorizedAdminAdminCoursesCategoriesIndexRoute:
+      AuthorizedAdminAdminCoursesCategoriesIndexRoute,
+    AuthorizedAdminAdminCoursesCreateIndexRoute:
+      AuthorizedAdminAdminCoursesCreateIndexRoute,
+    AuthorizedAdminAdminGroupsGroupIdIndexRoute:
+      AuthorizedAdminAdminGroupsGroupIdIndexRoute,
+    AuthorizedAdminAdminGroupsCreateIndexRoute:
+      AuthorizedAdminAdminGroupsCreateIndexRoute,
+    AuthorizedAdminAdminOperationsPracticeIndexRoute:
+      AuthorizedAdminAdminOperationsPracticeIndexRoute,
+    AuthorizedAdminAdminOperationsSettingsIndexRoute:
+      AuthorizedAdminAdminOperationsSettingsIndexRoute,
+    AuthorizedAdminAdminPeopleStudentsIndexRoute:
+      AuthorizedAdminAdminPeopleStudentsIndexRoute,
+    AuthorizedAdminAdminPeopleTeachersIndexRoute:
+      AuthorizedAdminAdminPeopleTeachersIndexRoute,
+    AuthorizedAdminAdminAchievementsAchievementIdDeleteIndexRoute:
+      AuthorizedAdminAdminAchievementsAchievementIdDeleteIndexRoute,
+    AuthorizedAdminAdminCoursesCourseIdCategoryIndexRoute:
+      AuthorizedAdminAdminCoursesCourseIdCategoryIndexRoute,
+    AuthorizedAdminAdminCoursesCourseIdDeleteIndexRoute:
+      AuthorizedAdminAdminCoursesCourseIdDeleteIndexRoute,
+    AuthorizedAdminAdminCoursesCourseIdRenameIndexRoute:
+      AuthorizedAdminAdminCoursesCourseIdRenameIndexRoute,
+    AuthorizedAdminAdminCoursesCategoriesCreateIndexRoute:
+      AuthorizedAdminAdminCoursesCategoriesCreateIndexRoute,
+    AuthorizedAdminAdminGroupsGroupIdCourseIndexRoute:
+      AuthorizedAdminAdminGroupsGroupIdCourseIndexRoute,
+    AuthorizedAdminAdminGroupsGroupIdDeleteIndexRoute:
+      AuthorizedAdminAdminGroupsGroupIdDeleteIndexRoute,
+    AuthorizedAdminAdminGroupsGroupIdRenameIndexRoute:
+      AuthorizedAdminAdminGroupsGroupIdRenameIndexRoute,
+    AuthorizedAdminAdminGroupsGroupIdStudentsIndexRoute:
+      AuthorizedAdminAdminGroupsGroupIdStudentsIndexRoute,
+    AuthorizedAdminAdminGroupsGroupIdTeachersIndexRoute:
+      AuthorizedAdminAdminGroupsGroupIdTeachersIndexRoute,
+    AuthorizedAdminAdminPeopleStudentsStudentIdIndexRoute:
+      AuthorizedAdminAdminPeopleStudentsStudentIdIndexRoute,
+    AuthorizedAdminAdminPeopleStudentsRegisterIndexRoute:
+      AuthorizedAdminAdminPeopleStudentsRegisterIndexRoute,
+    AuthorizedAdminAdminPeopleTeachersUserIdIndexRoute:
+      AuthorizedAdminAdminPeopleTeachersUserIdIndexRoute,
+    AuthorizedAdminAdminPeopleTeachersRegisterIndexRoute:
+      AuthorizedAdminAdminPeopleTeachersRegisterIndexRoute,
+    AuthorizedAdminAdminCoursesCategoriesCategoryRenameIndexRoute:
+      AuthorizedAdminAdminCoursesCategoriesCategoryRenameIndexRoute,
+    AuthorizedAdminAdminPeopleStudentsStudentIdAccessIndexRoute:
+      AuthorizedAdminAdminPeopleStudentsStudentIdAccessIndexRoute,
+    AuthorizedAdminAdminPeopleStudentsStudentIdBalanceIndexRoute:
+      AuthorizedAdminAdminPeopleStudentsStudentIdBalanceIndexRoute,
+    AuthorizedAdminAdminPeopleStudentsStudentIdDeleteIndexRoute:
+      AuthorizedAdminAdminPeopleStudentsStudentIdDeleteIndexRoute,
+    AuthorizedAdminAdminPeopleStudentsStudentIdEditIndexRoute:
+      AuthorizedAdminAdminPeopleStudentsStudentIdEditIndexRoute,
+    AuthorizedAdminAdminPeopleStudentsStudentIdGroupsIndexRoute:
+      AuthorizedAdminAdminPeopleStudentsStudentIdGroupsIndexRoute,
+    AuthorizedAdminAdminPeopleStudentsStudentIdStreakIndexRoute:
+      AuthorizedAdminAdminPeopleStudentsStudentIdStreakIndexRoute,
+    AuthorizedAdminAdminPeopleTeachersUserIdAccessIndexRoute:
+      AuthorizedAdminAdminPeopleTeachersUserIdAccessIndexRoute,
+    AuthorizedAdminAdminPeopleTeachersUserIdDeleteIndexRoute:
+      AuthorizedAdminAdminPeopleTeachersUserIdDeleteIndexRoute,
+    AuthorizedAdminAdminPeopleTeachersUserIdRenameIndexRoute:
+      AuthorizedAdminAdminPeopleTeachersUserIdRenameIndexRoute,
   }
 
-const AuthorizedNavigationAdminAdminCatalogRouteRouteWithChildren =
-  AuthorizedNavigationAdminAdminCatalogRouteRoute._addFileChildren(
-    AuthorizedNavigationAdminAdminCatalogRouteRouteChildren,
+const AuthorizedAdminAdminRouteRouteWithChildren =
+  AuthorizedAdminAdminRouteRoute._addFileChildren(
+    AuthorizedAdminAdminRouteRouteChildren,
   )
 
-interface AuthorizedNavigationAdminAdminRouteRouteChildren {
-  AuthorizedNavigationAdminAdminCatalogRouteRoute: typeof AuthorizedNavigationAdminAdminCatalogRouteRouteWithChildren
-  AuthorizedNavigationAdminAdminIndexRoute: typeof AuthorizedNavigationAdminAdminIndexRoute
-  AuthorizedNavigationAdminAdminAchievementsIndexRoute: typeof AuthorizedNavigationAdminAdminAchievementsIndexRoute
-  AuthorizedNavigationAdminAdminCoursesIndexRoute: typeof AuthorizedNavigationAdminAdminCoursesIndexRoute
-  AuthorizedNavigationAdminAdminGroupsIndexRoute: typeof AuthorizedNavigationAdminAdminGroupsIndexRoute
-  AuthorizedNavigationAdminAdminOperationsIndexRoute: typeof AuthorizedNavigationAdminAdminOperationsIndexRoute
-  AuthorizedNavigationAdminAdminPeopleIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleIndexRoute
-  AuthorizedNavigationAdminAdminAchievementsCreateIndexRoute: typeof AuthorizedNavigationAdminAdminAchievementsCreateIndexRoute
-  AuthorizedNavigationAdminAdminCoursesCourseIdIndexRoute: typeof AuthorizedNavigationAdminAdminCoursesCourseIdIndexRoute
-  AuthorizedNavigationAdminAdminCoursesCategoriesIndexRoute: typeof AuthorizedNavigationAdminAdminCoursesCategoriesIndexRoute
-  AuthorizedNavigationAdminAdminCoursesCreateIndexRoute: typeof AuthorizedNavigationAdminAdminCoursesCreateIndexRoute
-  AuthorizedNavigationAdminAdminGroupsGroupIdIndexRoute: typeof AuthorizedNavigationAdminAdminGroupsGroupIdIndexRoute
-  AuthorizedNavigationAdminAdminGroupsCreateIndexRoute: typeof AuthorizedNavigationAdminAdminGroupsCreateIndexRoute
-  AuthorizedNavigationAdminAdminOperationsPracticeIndexRoute: typeof AuthorizedNavigationAdminAdminOperationsPracticeIndexRoute
-  AuthorizedNavigationAdminAdminOperationsSettingsIndexRoute: typeof AuthorizedNavigationAdminAdminOperationsSettingsIndexRoute
-  AuthorizedNavigationAdminAdminPeopleStudentsIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsIndexRoute
-  AuthorizedNavigationAdminAdminPeopleTeachersIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleTeachersIndexRoute
-  AuthorizedNavigationAdminAdminAchievementsAchievementIdDeleteIndexRoute: typeof AuthorizedNavigationAdminAdminAchievementsAchievementIdDeleteIndexRoute
-  AuthorizedNavigationAdminAdminCoursesCourseIdCategoryIndexRoute: typeof AuthorizedNavigationAdminAdminCoursesCourseIdCategoryIndexRoute
-  AuthorizedNavigationAdminAdminCoursesCourseIdDeleteIndexRoute: typeof AuthorizedNavigationAdminAdminCoursesCourseIdDeleteIndexRoute
-  AuthorizedNavigationAdminAdminCoursesCourseIdRenameIndexRoute: typeof AuthorizedNavigationAdminAdminCoursesCourseIdRenameIndexRoute
-  AuthorizedNavigationAdminAdminCoursesCategoriesCreateIndexRoute: typeof AuthorizedNavigationAdminAdminCoursesCategoriesCreateIndexRoute
-  AuthorizedNavigationAdminAdminGroupsGroupIdCourseIndexRoute: typeof AuthorizedNavigationAdminAdminGroupsGroupIdCourseIndexRoute
-  AuthorizedNavigationAdminAdminGroupsGroupIdDeleteIndexRoute: typeof AuthorizedNavigationAdminAdminGroupsGroupIdDeleteIndexRoute
-  AuthorizedNavigationAdminAdminGroupsGroupIdRenameIndexRoute: typeof AuthorizedNavigationAdminAdminGroupsGroupIdRenameIndexRoute
-  AuthorizedNavigationAdminAdminGroupsGroupIdStudentsIndexRoute: typeof AuthorizedNavigationAdminAdminGroupsGroupIdStudentsIndexRoute
-  AuthorizedNavigationAdminAdminGroupsGroupIdTeachersIndexRoute: typeof AuthorizedNavigationAdminAdminGroupsGroupIdTeachersIndexRoute
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdIndexRoute
-  AuthorizedNavigationAdminAdminPeopleStudentsRegisterIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsRegisterIndexRoute
-  AuthorizedNavigationAdminAdminPeopleTeachersUserIdIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdIndexRoute
-  AuthorizedNavigationAdminAdminPeopleTeachersRegisterIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleTeachersRegisterIndexRoute
-  AuthorizedNavigationAdminAdminCoursesCategoriesCategoryRenameIndexRoute: typeof AuthorizedNavigationAdminAdminCoursesCategoriesCategoryRenameIndexRoute
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdAccessIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdAccessIndexRoute
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdBalanceIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdBalanceIndexRoute
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdDeleteIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdDeleteIndexRoute
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdEditIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdEditIndexRoute
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdGroupsIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdGroupsIndexRoute
-  AuthorizedNavigationAdminAdminPeopleStudentsStudentIdStreakIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleStudentsStudentIdStreakIndexRoute
-  AuthorizedNavigationAdminAdminPeopleTeachersUserIdAccessIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdAccessIndexRoute
-  AuthorizedNavigationAdminAdminPeopleTeachersUserIdDeleteIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdDeleteIndexRoute
-  AuthorizedNavigationAdminAdminPeopleTeachersUserIdRenameIndexRoute: typeof AuthorizedNavigationAdminAdminPeopleTeachersUserIdRenameIndexRoute
+interface AuthorizedAdminRouteChildren {
+  AuthorizedAdminAdminRouteRoute: typeof AuthorizedAdminAdminRouteRouteWithChildren
 }
 
-const AuthorizedNavigationAdminAdminRouteRouteChildren: AuthorizedNavigationAdminAdminRouteRouteChildren =
+const AuthorizedAdminRouteChildren: AuthorizedAdminRouteChildren = {
+  AuthorizedAdminAdminRouteRoute: AuthorizedAdminAdminRouteRouteWithChildren,
+}
+
+const AuthorizedAdminRouteWithChildren = AuthorizedAdminRoute._addFileChildren(
+  AuthorizedAdminRouteChildren,
+)
+
+interface AuthorizedStudentRouteChildren {
+  AuthorizedStudentIndexRoute: typeof AuthorizedStudentIndexRoute
+  AuthorizedStudentAchievementsIndexRoute: typeof AuthorizedStudentAchievementsIndexRoute
+  AuthorizedStudentHistoryIndexRoute: typeof AuthorizedStudentHistoryIndexRoute
+  AuthorizedStudentLeaderboardIndexRoute: typeof AuthorizedStudentLeaderboardIndexRoute
+  AuthorizedStudentSettingsIndexRoute: typeof AuthorizedStudentSettingsIndexRoute
+  AuthorizedStudentShopIndexRoute: typeof AuthorizedStudentShopIndexRoute
+}
+
+const AuthorizedStudentRouteChildren: AuthorizedStudentRouteChildren = {
+  AuthorizedStudentIndexRoute: AuthorizedStudentIndexRoute,
+  AuthorizedStudentAchievementsIndexRoute:
+    AuthorizedStudentAchievementsIndexRoute,
+  AuthorizedStudentHistoryIndexRoute: AuthorizedStudentHistoryIndexRoute,
+  AuthorizedStudentLeaderboardIndexRoute:
+    AuthorizedStudentLeaderboardIndexRoute,
+  AuthorizedStudentSettingsIndexRoute: AuthorizedStudentSettingsIndexRoute,
+  AuthorizedStudentShopIndexRoute: AuthorizedStudentShopIndexRoute,
+}
+
+const AuthorizedStudentRouteWithChildren =
+  AuthorizedStudentRoute._addFileChildren(AuthorizedStudentRouteChildren)
+
+interface AuthorizedTeacherNavigationRouteChildren {
+  AuthorizedTeacherNavigationGroupIndexRoute: typeof AuthorizedTeacherNavigationGroupIndexRoute
+  AuthorizedTeacherNavigationReasonsIndexRoute: typeof AuthorizedTeacherNavigationReasonsIndexRoute
+  AuthorizedTeacherNavigationTeacherSettingsIndexRoute: typeof AuthorizedTeacherNavigationTeacherSettingsIndexRoute
+}
+
+const AuthorizedTeacherNavigationRouteChildren: AuthorizedTeacherNavigationRouteChildren =
   {
-    AuthorizedNavigationAdminAdminCatalogRouteRoute:
-      AuthorizedNavigationAdminAdminCatalogRouteRouteWithChildren,
-    AuthorizedNavigationAdminAdminIndexRoute:
-      AuthorizedNavigationAdminAdminIndexRoute,
-    AuthorizedNavigationAdminAdminAchievementsIndexRoute:
-      AuthorizedNavigationAdminAdminAchievementsIndexRoute,
-    AuthorizedNavigationAdminAdminCoursesIndexRoute:
-      AuthorizedNavigationAdminAdminCoursesIndexRoute,
-    AuthorizedNavigationAdminAdminGroupsIndexRoute:
-      AuthorizedNavigationAdminAdminGroupsIndexRoute,
-    AuthorizedNavigationAdminAdminOperationsIndexRoute:
-      AuthorizedNavigationAdminAdminOperationsIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleIndexRoute,
-    AuthorizedNavigationAdminAdminAchievementsCreateIndexRoute:
-      AuthorizedNavigationAdminAdminAchievementsCreateIndexRoute,
-    AuthorizedNavigationAdminAdminCoursesCourseIdIndexRoute:
-      AuthorizedNavigationAdminAdminCoursesCourseIdIndexRoute,
-    AuthorizedNavigationAdminAdminCoursesCategoriesIndexRoute:
-      AuthorizedNavigationAdminAdminCoursesCategoriesIndexRoute,
-    AuthorizedNavigationAdminAdminCoursesCreateIndexRoute:
-      AuthorizedNavigationAdminAdminCoursesCreateIndexRoute,
-    AuthorizedNavigationAdminAdminGroupsGroupIdIndexRoute:
-      AuthorizedNavigationAdminAdminGroupsGroupIdIndexRoute,
-    AuthorizedNavigationAdminAdminGroupsCreateIndexRoute:
-      AuthorizedNavigationAdminAdminGroupsCreateIndexRoute,
-    AuthorizedNavigationAdminAdminOperationsPracticeIndexRoute:
-      AuthorizedNavigationAdminAdminOperationsPracticeIndexRoute,
-    AuthorizedNavigationAdminAdminOperationsSettingsIndexRoute:
-      AuthorizedNavigationAdminAdminOperationsSettingsIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleStudentsIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleStudentsIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleTeachersIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleTeachersIndexRoute,
-    AuthorizedNavigationAdminAdminAchievementsAchievementIdDeleteIndexRoute:
-      AuthorizedNavigationAdminAdminAchievementsAchievementIdDeleteIndexRoute,
-    AuthorizedNavigationAdminAdminCoursesCourseIdCategoryIndexRoute:
-      AuthorizedNavigationAdminAdminCoursesCourseIdCategoryIndexRoute,
-    AuthorizedNavigationAdminAdminCoursesCourseIdDeleteIndexRoute:
-      AuthorizedNavigationAdminAdminCoursesCourseIdDeleteIndexRoute,
-    AuthorizedNavigationAdminAdminCoursesCourseIdRenameIndexRoute:
-      AuthorizedNavigationAdminAdminCoursesCourseIdRenameIndexRoute,
-    AuthorizedNavigationAdminAdminCoursesCategoriesCreateIndexRoute:
-      AuthorizedNavigationAdminAdminCoursesCategoriesCreateIndexRoute,
-    AuthorizedNavigationAdminAdminGroupsGroupIdCourseIndexRoute:
-      AuthorizedNavigationAdminAdminGroupsGroupIdCourseIndexRoute,
-    AuthorizedNavigationAdminAdminGroupsGroupIdDeleteIndexRoute:
-      AuthorizedNavigationAdminAdminGroupsGroupIdDeleteIndexRoute,
-    AuthorizedNavigationAdminAdminGroupsGroupIdRenameIndexRoute:
-      AuthorizedNavigationAdminAdminGroupsGroupIdRenameIndexRoute,
-    AuthorizedNavigationAdminAdminGroupsGroupIdStudentsIndexRoute:
-      AuthorizedNavigationAdminAdminGroupsGroupIdStudentsIndexRoute,
-    AuthorizedNavigationAdminAdminGroupsGroupIdTeachersIndexRoute:
-      AuthorizedNavigationAdminAdminGroupsGroupIdTeachersIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleStudentsStudentIdIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleStudentsStudentIdIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleStudentsRegisterIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleStudentsRegisterIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleTeachersUserIdIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleTeachersUserIdIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleTeachersRegisterIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleTeachersRegisterIndexRoute,
-    AuthorizedNavigationAdminAdminCoursesCategoriesCategoryRenameIndexRoute:
-      AuthorizedNavigationAdminAdminCoursesCategoriesCategoryRenameIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleStudentsStudentIdAccessIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleStudentsStudentIdAccessIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleStudentsStudentIdBalanceIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleStudentsStudentIdBalanceIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleStudentsStudentIdDeleteIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleStudentsStudentIdDeleteIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleStudentsStudentIdEditIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleStudentsStudentIdEditIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleStudentsStudentIdGroupsIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleStudentsStudentIdGroupsIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleStudentsStudentIdStreakIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleStudentsStudentIdStreakIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleTeachersUserIdAccessIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleTeachersUserIdAccessIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleTeachersUserIdDeleteIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleTeachersUserIdDeleteIndexRoute,
-    AuthorizedNavigationAdminAdminPeopleTeachersUserIdRenameIndexRoute:
-      AuthorizedNavigationAdminAdminPeopleTeachersUserIdRenameIndexRoute,
+    AuthorizedTeacherNavigationGroupIndexRoute:
+      AuthorizedTeacherNavigationGroupIndexRoute,
+    AuthorizedTeacherNavigationReasonsIndexRoute:
+      AuthorizedTeacherNavigationReasonsIndexRoute,
+    AuthorizedTeacherNavigationTeacherSettingsIndexRoute:
+      AuthorizedTeacherNavigationTeacherSettingsIndexRoute,
   }
 
-const AuthorizedNavigationAdminAdminRouteRouteWithChildren =
-  AuthorizedNavigationAdminAdminRouteRoute._addFileChildren(
-    AuthorizedNavigationAdminAdminRouteRouteChildren,
+const AuthorizedTeacherNavigationRouteWithChildren =
+  AuthorizedTeacherNavigationRoute._addFileChildren(
+    AuthorizedTeacherNavigationRouteChildren,
   )
-
-interface AuthorizedNavigationAdminRouteChildren {
-  AuthorizedNavigationAdminAdminRouteRoute: typeof AuthorizedNavigationAdminAdminRouteRouteWithChildren
-}
-
-const AuthorizedNavigationAdminRouteChildren: AuthorizedNavigationAdminRouteChildren =
-  {
-    AuthorizedNavigationAdminAdminRouteRoute:
-      AuthorizedNavigationAdminAdminRouteRouteWithChildren,
-  }
-
-const AuthorizedNavigationAdminRouteWithChildren =
-  AuthorizedNavigationAdminRoute._addFileChildren(
-    AuthorizedNavigationAdminRouteChildren,
-  )
-
-interface AuthorizedNavigationStudentRouteChildren {
-  AuthorizedNavigationStudentIndexRoute: typeof AuthorizedNavigationStudentIndexRoute
-  AuthorizedNavigationStudentAchievementsIndexRoute: typeof AuthorizedNavigationStudentAchievementsIndexRoute
-  AuthorizedNavigationStudentHistoryIndexRoute: typeof AuthorizedNavigationStudentHistoryIndexRoute
-  AuthorizedNavigationStudentLeaderboardIndexRoute: typeof AuthorizedNavigationStudentLeaderboardIndexRoute
-  AuthorizedNavigationStudentShopIndexRoute: typeof AuthorizedNavigationStudentShopIndexRoute
-}
-
-const AuthorizedNavigationStudentRouteChildren: AuthorizedNavigationStudentRouteChildren =
-  {
-    AuthorizedNavigationStudentIndexRoute:
-      AuthorizedNavigationStudentIndexRoute,
-    AuthorizedNavigationStudentAchievementsIndexRoute:
-      AuthorizedNavigationStudentAchievementsIndexRoute,
-    AuthorizedNavigationStudentHistoryIndexRoute:
-      AuthorizedNavigationStudentHistoryIndexRoute,
-    AuthorizedNavigationStudentLeaderboardIndexRoute:
-      AuthorizedNavigationStudentLeaderboardIndexRoute,
-    AuthorizedNavigationStudentShopIndexRoute:
-      AuthorizedNavigationStudentShopIndexRoute,
-  }
-
-const AuthorizedNavigationStudentRouteWithChildren =
-  AuthorizedNavigationStudentRoute._addFileChildren(
-    AuthorizedNavigationStudentRouteChildren,
-  )
-
-interface AuthorizedNavigationTeacherRouteChildren {
-  AuthorizedNavigationTeacherGroupIndexRoute: typeof AuthorizedNavigationTeacherGroupIndexRoute
-}
-
-const AuthorizedNavigationTeacherRouteChildren: AuthorizedNavigationTeacherRouteChildren =
-  {
-    AuthorizedNavigationTeacherGroupIndexRoute:
-      AuthorizedNavigationTeacherGroupIndexRoute,
-  }
-
-const AuthorizedNavigationTeacherRouteWithChildren =
-  AuthorizedNavigationTeacherRoute._addFileChildren(
-    AuthorizedNavigationTeacherRouteChildren,
-  )
-
-interface AuthorizedNavigationRouteChildren {
-  AuthorizedNavigationSettingsRouteRoute: typeof AuthorizedNavigationSettingsRouteRouteWithChildren
-  AuthorizedNavigationAdminRoute: typeof AuthorizedNavigationAdminRouteWithChildren
-  AuthorizedNavigationStudentRoute: typeof AuthorizedNavigationStudentRouteWithChildren
-  AuthorizedNavigationTeacherRoute: typeof AuthorizedNavigationTeacherRouteWithChildren
-}
-
-const AuthorizedNavigationRouteChildren: AuthorizedNavigationRouteChildren = {
-  AuthorizedNavigationSettingsRouteRoute:
-    AuthorizedNavigationSettingsRouteRouteWithChildren,
-  AuthorizedNavigationAdminRoute: AuthorizedNavigationAdminRouteWithChildren,
-  AuthorizedNavigationStudentRoute:
-    AuthorizedNavigationStudentRouteWithChildren,
-  AuthorizedNavigationTeacherRoute:
-    AuthorizedNavigationTeacherRouteWithChildren,
-}
-
-const AuthorizedNavigationRouteWithChildren =
-  AuthorizedNavigationRoute._addFileChildren(AuthorizedNavigationRouteChildren)
 
 interface AuthorizedTeacherRouteChildren {
-  AuthorizedTeacherGroupGroupIdRoute: typeof AuthorizedTeacherGroupGroupIdRoute
+  AuthorizedTeacherNavigationRoute: typeof AuthorizedTeacherNavigationRouteWithChildren
+  AuthorizedTeacherGroupGroupIdIndexRoute: typeof AuthorizedTeacherGroupGroupIdIndexRoute
   AuthorizedTeacherStudentStudentIdIndexRoute: typeof AuthorizedTeacherStudentStudentIdIndexRoute
+  AuthorizedTeacherGroupGroupIdReasonsIndexRoute: typeof AuthorizedTeacherGroupGroupIdReasonsIndexRoute
   AuthorizedTeacherStudentStudentIdEditIndexRoute: typeof AuthorizedTeacherStudentStudentIdEditIndexRoute
   AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRoute: typeof AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRoute
 }
 
 const AuthorizedTeacherRouteChildren: AuthorizedTeacherRouteChildren = {
-  AuthorizedTeacherGroupGroupIdRoute: AuthorizedTeacherGroupGroupIdRoute,
+  AuthorizedTeacherNavigationRoute:
+    AuthorizedTeacherNavigationRouteWithChildren,
+  AuthorizedTeacherGroupGroupIdIndexRoute:
+    AuthorizedTeacherGroupGroupIdIndexRoute,
   AuthorizedTeacherStudentStudentIdIndexRoute:
     AuthorizedTeacherStudentStudentIdIndexRoute,
+  AuthorizedTeacherGroupGroupIdReasonsIndexRoute:
+    AuthorizedTeacherGroupGroupIdReasonsIndexRoute,
   AuthorizedTeacherStudentStudentIdEditIndexRoute:
     AuthorizedTeacherStudentStudentIdEditIndexRoute,
   AuthorizedTeacherGroupGroupIdStudentStudentIdHistoryIndexRoute:
@@ -1854,7 +1848,8 @@ const AuthorizedTeacherRouteWithChildren =
 interface AuthorizedRouteRouteChildren {
   AuthorizedDailyMissionRouteRoute: typeof AuthorizedDailyMissionRouteRouteWithChildren
   AuthorizedProfileRouteRoute: typeof AuthorizedProfileRouteRouteWithChildren
-  AuthorizedNavigationRoute: typeof AuthorizedNavigationRouteWithChildren
+  AuthorizedAdminRoute: typeof AuthorizedAdminRouteWithChildren
+  AuthorizedStudentRoute: typeof AuthorizedStudentRouteWithChildren
   AuthorizedTeacherRoute: typeof AuthorizedTeacherRouteWithChildren
 }
 
@@ -1862,7 +1857,8 @@ const AuthorizedRouteRouteChildren: AuthorizedRouteRouteChildren = {
   AuthorizedDailyMissionRouteRoute:
     AuthorizedDailyMissionRouteRouteWithChildren,
   AuthorizedProfileRouteRoute: AuthorizedProfileRouteRouteWithChildren,
-  AuthorizedNavigationRoute: AuthorizedNavigationRouteWithChildren,
+  AuthorizedAdminRoute: AuthorizedAdminRouteWithChildren,
+  AuthorizedStudentRoute: AuthorizedStudentRouteWithChildren,
   AuthorizedTeacherRoute: AuthorizedTeacherRouteWithChildren,
 }
 

@@ -3,7 +3,7 @@ import { rememberLogin } from '#/routes/-lib/auth-storage'
 import { getHomePathByRole } from '#/routes/-lib/get-home-path'
 import { getSession } from '#/routes/-lib/get-session'
 
-import { LOGIN_PATH, SETTINGS_PATH } from '../-constants'
+import { LOGIN_PATH } from '../-constants'
 
 import { getLoginPath } from './get-login-path'
 import { getSettingsPath } from './get-settings-path'
@@ -18,16 +18,26 @@ export const resolveCallbackDestination = async (result: CallbackResult) => {
       rememberLogin()
       return getHomePathByRole(user.role)
     }
-    case 'linked':
-      return SETTINGS_PATH
-    case 'cancelled':
-      return result.flow === 'link' ? SETTINGS_PATH : LOGIN_PATH
+    case 'linked': {
+      const user = await getSession().catch(() => null)
+      return getSettingsPath(user?.role)
+    }
+    case 'cancelled': {
+      if (result.flow !== 'link') return LOGIN_PATH
+      const user = await getSession().catch(() => null)
+      return getSettingsPath(user?.role)
+    }
     case 'not_linked':
     case 'session_expired':
       return getLoginPath(result.status)
-    case 'already_linked':
-      return getSettingsPath(result.status)
-    default:
-      return result.flow === 'link' ? getSettingsPath('error') : getLoginPath('error')
+    case 'already_linked': {
+      const user = await getSession().catch(() => null)
+      return getSettingsPath(user?.role, result.status)
+    }
+    default: {
+      if (result.flow !== 'link') return getLoginPath('error')
+      const user = await getSession().catch(() => null)
+      return getSettingsPath(user?.role, 'error')
+    }
   }
 }

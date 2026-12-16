@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponses } from '../types/AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost'
+import type { GroupPracticeAwardResponse } from '../types/GroupPracticeAwardResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponses = {
+  '200': GroupPracticeAwardResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `POST /group/id/{group_id}/practice-completed`
  * @summary Award Group Practice Completed
  */
-export function awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost<ThrowOnError extends boolean = true>(options: Options<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, ThrowOnError>): Unwrappable<RequestResult<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponses, ThrowOnError>> {
+export function awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  group_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponses, ThrowOnError>({ method: 'POST', url: '/group/id/{group_id}/practice-completed', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponses, ThrowOnError>>(apiClient<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostResponses, ThrowOnError>({ method: 'POST', url: '/group/id/{group_id}/practice-completed', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

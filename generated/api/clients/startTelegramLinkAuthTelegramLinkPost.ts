@@ -4,15 +4,25 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { StartTelegramLinkAuthTelegramLinkPostOptions, StartTelegramLinkAuthTelegramLinkPostResponses } from '../types/StartTelegramLinkAuthTelegramLinkPost'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type StartTelegramLinkAuthTelegramLinkPostResponses = {
+  '200': ({
+  [key: string]: string;
+});
+}
 
 /**
  * `POST /auth/telegram/link`
  * @summary Start Telegram Link
  */
-export function startTelegramLinkAuthTelegramLinkPost<ThrowOnError extends boolean = true>(options: Options<StartTelegramLinkAuthTelegramLinkPostOptions, ThrowOnError> = {}): Unwrappable<RequestResult<StartTelegramLinkAuthTelegramLinkPostResponses, ThrowOnError>> {
+export function startTelegramLinkAuthTelegramLinkPost<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError> = {}): Unwrappable<RequestResult<StartTelegramLinkAuthTelegramLinkPostResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<StartTelegramLinkAuthTelegramLinkPostResponses, ThrowOnError>({ method: 'POST', url: '/auth/telegram/link', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<StartTelegramLinkAuthTelegramLinkPostResponses, ThrowOnError>>(apiClient<StartTelegramLinkAuthTelegramLinkPostResponses, ThrowOnError>({ method: 'POST', url: '/auth/telegram/link', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

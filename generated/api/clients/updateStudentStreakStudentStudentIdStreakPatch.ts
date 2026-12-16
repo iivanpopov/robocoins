@@ -4,15 +4,29 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { UpdateStudentStreakStudentStudentIdStreakPatchOptions, UpdateStudentStreakStudentStudentIdStreakPatchResponses } from '../types/UpdateStudentStreakStudentStudentIdStreakPatch'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StreakDaysUpdate } from '../types/StreakDaysUpdate'
+import type { StreakResponse } from '../types/StreakResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type UpdateStudentStreakStudentStudentIdStreakPatchResponses = {
+  '200': StreakResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `PATCH /student/{student_id}/streak`
  * @summary Update Student Streak
  */
-export function updateStudentStreakStudentStudentIdStreakPatch<ThrowOnError extends boolean = true>(options: Options<UpdateStudentStreakStudentStudentIdStreakPatchOptions, ThrowOnError>): Unwrappable<RequestResult<UpdateStudentStreakStudentStudentIdStreakPatchResponses, ThrowOnError>> {
+export function updateStudentStreakStudentStudentIdStreakPatch<ThrowOnError extends boolean = true>(options: Options<({
+  body: StreakDaysUpdate;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<UpdateStudentStreakStudentStudentIdStreakPatchResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<UpdateStudentStreakStudentStudentIdStreakPatchResponses, ThrowOnError>({ method: 'PATCH', url: '/student/{student_id}/streak', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<UpdateStudentStreakStudentStudentIdStreakPatchResponses, ThrowOnError>>(apiClient<UpdateStudentStreakStudentStudentIdStreakPatchResponses, ThrowOnError>({ method: 'PATCH', url: '/student/{student_id}/streak', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

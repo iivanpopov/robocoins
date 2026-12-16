@@ -4,18 +4,29 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetUserByIdUsersUserIdGetOptions, GetUserByIdUsersUserIdGetStatus200, GetUserByIdUsersUserIdGetStatus422 } from '../types/GetUserByIdUsersUserIdGet'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { UserResponse } from '../types/UserResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getUserByIdUsersUserIdGet } from '../clients/getUserByIdUsersUserIdGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetUserByIdUsersUserIdGetOptions = {
+  body?: never;
+  path: ({
+  user_id: number;
+});
+  query?: never;
+  headers?: never;
+}
+
 export const getUserByIdUsersUserIdGetQueryKey = ({ path }: Omit<GetUserByIdUsersUserIdGetOptions, 'headers'>) => [{ url: '/users/:user_id', params: path }] as const
 
-type GetUserByIdUsersUserIdGetQueryKey = ReturnType<typeof getUserByIdUsersUserIdGetQueryKey>
+export type GetUserByIdUsersUserIdGetQueryKey = ReturnType<typeof getUserByIdUsersUserIdGetQueryKey>
 
 export function getUserByIdUsersUserIdGetQueryOptions({ path }: GetUserByIdUsersUserIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getUserByIdUsersUserIdGetQueryKey({ path })
-  return queryOptions<GetUserByIdUsersUserIdGetStatus200, ResponseErrorConfig<GetUserByIdUsersUserIdGetStatus422>, GetUserByIdUsersUserIdGetStatus200, typeof queryKey>({
+  return queryOptions<UserResponse, ResponseErrorConfig<HTTPValidationError>, UserResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getUserByIdUsersUserIdGet({ ...config, path, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +38,8 @@ export function getUserByIdUsersUserIdGetQueryOptions({ path }: GetUserByIdUsers
  * `GET /users/{user_id}`
  * @summary Get User By Id
  */
-export function useGetUserByIdUsersUserIdGet<TData = GetUserByIdUsersUserIdGetStatus200, TQueryData = GetUserByIdUsersUserIdGetStatus200, TQueryKey extends QueryKey = GetUserByIdUsersUserIdGetQueryKey>({ path }: { path: GetUserByIdUsersUserIdGetOptions['path'] | (() => GetUserByIdUsersUserIdGetOptions['path']) }, options: {
-  query?: Partial<QueryObserverOptions<GetUserByIdUsersUserIdGetStatus200, ResponseErrorConfig<GetUserByIdUsersUserIdGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetUserByIdUsersUserIdGet<TData = UserResponse, TQueryData = UserResponse, TQueryKey extends QueryKey = GetUserByIdUsersUserIdGetQueryKey>({ path }: { path: GetUserByIdUsersUserIdGetOptions['path'] | (() => GetUserByIdUsersUserIdGetOptions['path']) }, options: {
+  query?: Partial<QueryObserverOptions<UserResponse, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +51,7 @@ export function useGetUserByIdUsersUserIdGet<TData = GetUserByIdUsersUserIdGetSt
    ...getUserByIdUsersUserIdGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetUserByIdUsersUserIdGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

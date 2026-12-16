@@ -4,16 +4,26 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus200, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus422 } from '../types/CancelStudentTransactionStudentTransactionsTransactionIdCancelPost'
+import type { BalanceChangeResponse } from '../types/BalanceChangeResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { cancelStudentTransactionStudentTransactionsTransactionIdCancelPost } from '../clients/cancelStudentTransactionStudentTransactionsTransactionIdCancelPost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions = {
+  body?: never;
+  path: ({
+  transaction_id: number;
+});
+  query?: never;
+  headers?: never;
+}
 
 export const cancelStudentTransactionStudentTransactionsTransactionIdCancelPostMutationKey = () => [{ url: '/student/transactions/:transaction_id/cancel' }] as const
 
 export function cancelStudentTransactionStudentTransactionsTransactionIdCancelPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = cancelStudentTransactionStudentTransactionsTransactionIdCancelPostMutationKey()
-  return mutationOptions<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus200, ResponseErrorConfig<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus422>, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, TContext>({
+  return mutationOptions<BalanceChangeResponse, ResponseErrorConfig<HTTPValidationError>, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, TContext>({
     mutationKey,
     mutationFn: async({ path }) => {
       return cancelStudentTransactionStudentTransactionsTransactionIdCancelPost({ ...config, path, throwOnError: true }).unwrap()
@@ -26,18 +36,18 @@ export function cancelStudentTransactionStudentTransactionsTransactionIdCancelPo
  * @summary Cancel Student Transaction
  */
 export function useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost<TContext>(options: {
-  mutation?: UseMutationOptions<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus200, ResponseErrorConfig<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus422>, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<BalanceChangeResponse, ResponseErrorConfig<HTTPValidationError>, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? cancelStudentTransactionStudentTransactionsTransactionIdCancelPostMutationKey()
 
-  const baseOptions = cancelStudentTransactionStudentTransactionsTransactionIdCancelPostMutationOptions(config) as UseMutationOptions<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus200, ResponseErrorConfig<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus422>, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, TContext>
+  const baseOptions = cancelStudentTransactionStudentTransactionsTransactionIdCancelPostMutationOptions(config) as UseMutationOptions<BalanceChangeResponse, ResponseErrorConfig<HTTPValidationError>, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, TContext>
 
-  return useMutation<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus200, ResponseErrorConfig<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus422>, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, TContext>({
+  return useMutation<BalanceChangeResponse, ResponseErrorConfig<HTTPValidationError>, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus200, ResponseErrorConfig<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostStatus422>, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, TContext>
+  }, queryClient) as UseMutationResult<BalanceChangeResponse, ResponseErrorConfig<HTTPValidationError>, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, TContext>
 }

@@ -1,4 +1,4 @@
-import { removeStorageItem, writeExpiringStorage } from '#/lib/local-storage'
+import { readExpiringStorage, removeStorageItem, writeExpiringStorage } from '#/lib/local-storage'
 import {
   DID_REGISTER_STORAGE_KEY,
   GOAL_PROGRESS_STORAGE_KEY,
@@ -10,6 +10,10 @@ import {
 export const rememberLogin = () => {
   removeStorageItem(REGISTER_DRAFT_STORAGE_KEY)
   writeExpiringStorage(DID_REGISTER_STORAGE_KEY, true, STORAGE_YEAR_TTL_IN_MS)
+}
+
+export const hasRememberedLogin = () => {
+  return readExpiringStorage(DID_REGISTER_STORAGE_KEY) === true
 }
 
 export const clearStudentStorage = () => {

@@ -4,16 +4,27 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions, EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus200, EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus422 } from '../types/EditStudentAvatarRingStudentStudentIdAvatarRingPatch'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentAvatarEditRequest } from '../types/StudentAvatarEditRequest'
+import type { StudentProfileResponse } from '../types/StudentProfileResponse'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { editStudentAvatarRingStudentStudentIdAvatarRingPatch } from '../clients/editStudentAvatarRingStudentStudentIdAvatarRingPatch'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions = {
+  body: StudentAvatarEditRequest;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
 
 export const editStudentAvatarRingStudentStudentIdAvatarRingPatchMutationKey = () => [{ url: '/student/:student_id/avatar-ring' }] as const
 
 export function editStudentAvatarRingStudentStudentIdAvatarRingPatchMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = editStudentAvatarRingStudentStudentIdAvatarRingPatchMutationKey()
-  return mutationOptions<EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus200, ResponseErrorConfig<EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus422>, EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions, TContext>({
+  return mutationOptions<StudentProfileResponse, ResponseErrorConfig<HTTPValidationError>, EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions, TContext>({
     mutationKey,
     mutationFn: async({ path, body }) => {
       return editStudentAvatarRingStudentStudentIdAvatarRingPatch({ ...config, path, body, throwOnError: true }).unwrap()
@@ -26,18 +37,18 @@ export function editStudentAvatarRingStudentStudentIdAvatarRingPatchMutationOpti
  * @summary Edit Student Avatar Ring
  */
 export function useEditStudentAvatarRingStudentStudentIdAvatarRingPatch<TContext>(options: {
-  mutation?: UseMutationOptions<EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus200, ResponseErrorConfig<EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus422>, EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<StudentProfileResponse, ResponseErrorConfig<HTTPValidationError>, EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? editStudentAvatarRingStudentStudentIdAvatarRingPatchMutationKey()
 
-  const baseOptions = editStudentAvatarRingStudentStudentIdAvatarRingPatchMutationOptions(config) as UseMutationOptions<EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus200, ResponseErrorConfig<EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus422>, EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions, TContext>
+  const baseOptions = editStudentAvatarRingStudentStudentIdAvatarRingPatchMutationOptions(config) as UseMutationOptions<StudentProfileResponse, ResponseErrorConfig<HTTPValidationError>, EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions, TContext>
 
-  return useMutation<EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus200, ResponseErrorConfig<EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus422>, EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions, TContext>({
+  return useMutation<StudentProfileResponse, ResponseErrorConfig<HTTPValidationError>, EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus200, ResponseErrorConfig<EditStudentAvatarRingStudentStudentIdAvatarRingPatchStatus422>, EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions, TContext>
+  }, queryClient) as UseMutationResult<StudentProfileResponse, ResponseErrorConfig<HTTPValidationError>, EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions, TContext>
 }

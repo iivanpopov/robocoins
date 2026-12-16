@@ -4,18 +4,29 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetGroupByNameGroupNameNameGetOptions, GetGroupByNameGroupNameNameGetStatus200, GetGroupByNameGroupNameNameGetStatus422 } from '../types/GetGroupByNameGroupNameNameGet'
+import type { GroupResponse } from '../types/GroupResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getGroupByNameGroupNameNameGet } from '../clients/getGroupByNameGroupNameNameGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetGroupByNameGroupNameNameGetOptions = {
+  body?: never;
+  path: ({
+  name: string;
+});
+  query?: never;
+  headers?: never;
+}
+
 export const getGroupByNameGroupNameNameGetQueryKey = ({ path }: Omit<GetGroupByNameGroupNameNameGetOptions, 'headers'>) => [{ url: '/group/name/:name', params: path }] as const
 
-type GetGroupByNameGroupNameNameGetQueryKey = ReturnType<typeof getGroupByNameGroupNameNameGetQueryKey>
+export type GetGroupByNameGroupNameNameGetQueryKey = ReturnType<typeof getGroupByNameGroupNameNameGetQueryKey>
 
 export function getGroupByNameGroupNameNameGetQueryOptions({ path }: GetGroupByNameGroupNameNameGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getGroupByNameGroupNameNameGetQueryKey({ path })
-  return queryOptions<GetGroupByNameGroupNameNameGetStatus200, ResponseErrorConfig<GetGroupByNameGroupNameNameGetStatus422>, GetGroupByNameGroupNameNameGetStatus200, typeof queryKey>({
+  return queryOptions<GroupResponse, ResponseErrorConfig<HTTPValidationError>, GroupResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getGroupByNameGroupNameNameGet({ ...config, path, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +38,8 @@ export function getGroupByNameGroupNameNameGetQueryOptions({ path }: GetGroupByN
  * `GET /group/name/{name}`
  * @summary Get Group By Name
  */
-export function useGetGroupByNameGroupNameNameGet<TData = GetGroupByNameGroupNameNameGetStatus200, TQueryData = GetGroupByNameGroupNameNameGetStatus200, TQueryKey extends QueryKey = GetGroupByNameGroupNameNameGetQueryKey>({ path }: { path: GetGroupByNameGroupNameNameGetOptions['path'] | (() => GetGroupByNameGroupNameNameGetOptions['path']) }, options: {
-  query?: Partial<QueryObserverOptions<GetGroupByNameGroupNameNameGetStatus200, ResponseErrorConfig<GetGroupByNameGroupNameNameGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetGroupByNameGroupNameNameGet<TData = GroupResponse, TQueryData = GroupResponse, TQueryKey extends QueryKey = GetGroupByNameGroupNameNameGetQueryKey>({ path }: { path: GetGroupByNameGroupNameNameGetOptions['path'] | (() => GetGroupByNameGroupNameNameGetOptions['path']) }, options: {
+  query?: Partial<QueryObserverOptions<GroupResponse, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +51,7 @@ export function useGetGroupByNameGroupNameNameGet<TData = GetGroupByNameGroupNam
    ...getGroupByNameGroupNameNameGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetGroupByNameGroupNameNameGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

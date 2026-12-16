@@ -259,7 +259,7 @@ test('Should clear student progress and replace settings in history on logout', 
   )
   await mockResponse(page, { path: '/api/auth/google/status', body: { linked: false } })
   await mockResponse(page, { path: '/api/auth/logout', body: { status: 'success' } })
-  await page.goto('/settings')
+  await page.goto('/teacher/settings')
   const historyLength = await page.evaluate(() => window.history.length)
   await page.getByRole('button', { name: 'Вийти', exact: true }).click()
   await Promise.all([
@@ -290,7 +290,7 @@ test('Should reject the next protected navigation immediately after a 401', asyn
     status: 401,
     body: { detail: 'Expired' },
   })
-  await page.goto('/settings')
+  await page.goto('/teacher/settings')
   await expect(page.getByText('Не вдалося перевірити підключення Google.')).toBeVisible()
   await page.getByRole('button', { name: 'Групи' }).click()
   await expect(page).toHaveURL('/login')

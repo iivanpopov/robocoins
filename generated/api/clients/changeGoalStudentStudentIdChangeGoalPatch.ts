@@ -4,15 +4,29 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { ChangeGoalStudentStudentIdChangeGoalPatchOptions, ChangeGoalStudentStudentIdChangeGoalPatchResponses } from '../types/ChangeGoalStudentStudentIdChangeGoalPatch'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentGoalChangeRequest } from '../types/StudentGoalChangeRequest'
+import type { StudentGoalChangeResponse } from '../types/StudentGoalChangeResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type ChangeGoalStudentStudentIdChangeGoalPatchResponses = {
+  '200': StudentGoalChangeResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `PATCH /student/{student_id}/change-goal`
  * @summary Change Goal
  */
-export function changeGoalStudentStudentIdChangeGoalPatch<ThrowOnError extends boolean = true>(options: Options<ChangeGoalStudentStudentIdChangeGoalPatchOptions, ThrowOnError>): Unwrappable<RequestResult<ChangeGoalStudentStudentIdChangeGoalPatchResponses, ThrowOnError>> {
+export function changeGoalStudentStudentIdChangeGoalPatch<ThrowOnError extends boolean = true>(options: Options<({
+  body: StudentGoalChangeRequest;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<ChangeGoalStudentStudentIdChangeGoalPatchResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<ChangeGoalStudentStudentIdChangeGoalPatchResponses, ThrowOnError>({ method: 'PATCH', url: '/student/{student_id}/change-goal', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<ChangeGoalStudentStudentIdChangeGoalPatchResponses, ThrowOnError>>(apiClient<ChangeGoalStudentStudentIdChangeGoalPatchResponses, ThrowOnError>({ method: 'PATCH', url: '/student/{student_id}/change-goal', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

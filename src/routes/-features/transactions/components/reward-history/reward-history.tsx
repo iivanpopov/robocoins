@@ -64,7 +64,7 @@ export const RewardHistory = (props: RewardHistoryProps) => {
             </strong>
             <ul className={styles.reasons}>
               {(transaction.reason ?? []).map((reason, i) => (
-                <li key={`${reason}-${i}`}>{t.unsafe(`reason.${reason}`)}</li>
+                <li key={`${reason}-${i}`}>{t.unsafe(`reason.${reason}`, { fallback: reason })}</li>
               ))}
               {!transaction.reason?.length && <li>{t('history.no-reason')}</li>}
             </ul>

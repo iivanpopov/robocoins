@@ -7,6 +7,7 @@ import { fractalStructureRule } from './rules/fractal-structure'
 import { namingConventionsRule } from './rules/naming-conventions'
 import { noClassModifiersRule } from './rules/no-class-modifiers'
 import { noCommentsRule } from './rules/no-comments'
+import { noDynamicValibotSchemaRule } from './rules/no-dynamic-valibot-schema'
 import { noJsxTernaryRule } from './rules/no-jsx-ternary'
 import { noObjectDestructuringRule } from './rules/no-object-destructuring'
 import { noReactNamespaceRule } from './rules/no-react-namespace'
@@ -21,6 +22,7 @@ import { pageSectionSpacingRule } from './rules/page-section-spacing'
 import { preferDoubleNotRule } from './rules/prefer-double-not'
 import { preferMutateAsyncRule } from './rules/prefer-mutate-async'
 import { preferTruthyLengthCheckRule } from './rules/prefer-truthy-length-check'
+import { schemaTypePlacementRule } from './rules/schema-type-placement'
 import { sliceExportsRule } from './rules/slice-exports'
 
 const plugin = definePlugin({
@@ -33,6 +35,7 @@ const plugin = definePlugin({
     'naming-conventions': namingConventionsRule,
     'no-class-modifiers': noClassModifiersRule,
     'no-comments': noCommentsRule,
+    'no-dynamic-valibot-schema': noDynamicValibotSchemaRule,
     'no-jsx-ternary': noJsxTernaryRule,
     'no-object-destructuring': noObjectDestructuringRule,
     'no-react-namespace': noReactNamespaceRule,
@@ -47,12 +50,14 @@ const plugin = definePlugin({
     'prefer-double-not': preferDoubleNotRule,
     'prefer-mutate-async': preferMutateAsyncRule,
     'prefer-truthy-length-check': preferTruthyLengthCheckRule,
+    'schema-type-placement': schemaTypePlacementRule,
     'slice-exports': sliceExportsRule,
   },
 })
 
 const ARCHITECTURE_RULES: NonNullable<OxlintConfig['rules']> = {
   'robocoins/fractal-structure': 'error',
+  'robocoins/no-dynamic-valibot-schema': 'error',
   'robocoins/no-slice-barrel': 'error',
   'robocoins/no-test-anti-patterns': 'error',
   'robocoins/no-tuple-return': 'error',
@@ -77,6 +82,7 @@ const STYLE_RULES: NonNullable<OxlintConfig['rules']> = {
   'robocoins/page-section-spacing': 'error',
   'robocoins/prefer-double-not': 'error',
   'robocoins/prefer-truthy-length-check': 'error',
+  'robocoins/schema-type-placement': 'error',
 }
 
 const TEST_FILES = ['**/*.{test,browser}.{ts,tsx}', 'test/**/*.{ts,tsx}']
@@ -127,6 +133,7 @@ export const robocoinsArchitectureConfig: OxlintConfig = {
       rules: {
         'no-restricted-imports': 'off',
         'robocoins/fractal-structure': 'off',
+        'robocoins/no-dynamic-valibot-schema': 'off',
         'robocoins/no-slice-barrel': 'off',
         'robocoins/no-tuple-return': 'off',
         'robocoins/one-component-per-file': 'off',
@@ -156,6 +163,7 @@ export const robocoinsStyleConfig: OxlintConfig = {
         'robocoins/page-section-spacing': 'off',
         'robocoins/prefer-double-not': 'off',
         'robocoins/prefer-truthy-length-check': 'off',
+        'robocoins/schema-type-placement': 'off',
       },
     },
   ],

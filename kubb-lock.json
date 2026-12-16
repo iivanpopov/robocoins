@@ -1,0 +1,1485 @@
+{
+  "lockfileVersion": 1,
+  "files": {
+    "generated/api/.kubb/auth.ts": {
+      "source": "5a9f613ef5bbef0606396a92a0b95daf125e7f5330a01d3652c9cb2b5dd8a1c9",
+      "output": "5c6028d46a485a3879bfb45bb16a3b9ff98b2a7f59e3fa1917542562a0425b34"
+    },
+    "generated/api/.kubb/client.ts": {
+      "source": "d6b76ed769346ba6184cf054b7c5b369e8921341f2ac5f5e911d4343de684dd2",
+      "output": "cf0cf91bd95d0e46ad42ce146c009584b335403e65f013c0eddf9f3e68269017"
+    },
+    "generated/api/.kubb/config.ts": {
+      "source": "9288648320d72de46d9adf96b74b04448bfeffcc69a0e0193060c8defc0532af",
+      "output": "b2bfaecfa135a8bc63226d4767b2d4d27cc937915144e9c3e5f32d5591912f26"
+    },
+    "generated/api/.kubb/core.ts": {
+      "source": "e33c9661cda9c73cde7747fcce78c7181dd248db7211dfb9129b6b0152e99017",
+      "output": "a51983a6a922e41f26fd82e4e341748812fb93a1ad4ee091f21811d1e47fc934"
+    },
+    "generated/api/.kubb/mediaTypes.ts": {
+      "source": "ed4fdd9e186fd29aec0cc3593907b3078ee272ab2e2359fa541353df5b200fb8",
+      "output": "9f8a79be36149d25306b1826e4d63a286120cd01738df97c9de6a7126e45be1c"
+    },
+    "generated/api/.kubb/retry.ts": {
+      "source": "be0328b82225593af47ba7bced5f6689b346cdbd3201187c830df6749fafeee0",
+      "output": "d254e8dd621ac53233cb1c41fa0c1b17cc7276e8756437a4d313cc123ba0f2b4"
+    },
+    "generated/api/.kubb/serializers.ts": {
+      "source": "cadd8471b1434c93978ae30987f3115be4d78b7d33a031cea9a71305b0baf2dd",
+      "output": "5efa7d998d67f19662c72c12fdeff527231133f0cbebdea8050df3de7f1c245e"
+    },
+    "generated/api/.kubb/serializers/path.ts": {
+      "source": "a4b22f7235c3d86fe456a1c22b9c1bb498a550ee365c7485e4ee5edb950b0a86",
+      "output": "ce589bf98bc43a94632bea3f2f43e8db650ffcda2e6e2fa33d6a1415d677a020"
+    },
+    "generated/api/.kubb/serializers/query.ts": {
+      "source": "51854b1abd847bd77f1554ff7015ee6b636ffe03bb0f3629cb715b9caa500d27",
+      "output": "ca92fba814bc63ce7331c5a3cfba01cd987b46c22f70c849d60a710a7d8f859a"
+    },
+    "generated/api/.kubb/standardSchema.ts": {
+      "source": "54dc00c98eff1279aae087236d94e8389737176a3b655d0548ca58f90b20ddda",
+      "output": "ad30140d6ca9f564ef43d83ab2a03b797e3b1b173c403b62bd31a0b180123f95"
+    },
+    "generated/api/.kubb/types.ts": {
+      "source": "327041caaea90170027f100bd7ab000566175ce3a2dd80592beea507807c500d",
+      "output": "4706b48f38a2472b43f6b43d3b1277f1be063dc831e5c0e25b87a264050042cf"
+    },
+    "generated/api/.kubb/withQueryKey.ts": {
+      "source": "8c67c2d91ab68e12fa4236b3b8e0b40203116b2db59401c6cc7f42f5818dec0f",
+      "output": "c3e6f89d85e9d2a6d3ca00ef1e300f63f3c3da57bda342bf42f255194afe7126"
+    },
+    "generated/api/clients/answerDailyTaskDailyStudentIdDailyTaskAnswerPost.ts": {
+      "source": "b308b87a21df3c0e8699638bdec6e9dfa469bc1e048e494cb628be6cf03208d0",
+      "output": "cf68f153e0c045d3aa5d5af9b840c80a96357c3c9affbecade93986ef695ae72"
+    },
+    "generated/api/clients/answerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPost.ts": {
+      "source": "4f35795dba1259132de4595ede98f103d3e0d156c0b44967547ea2639bf13987",
+      "output": "ea349c0f0a29391b25e3792552fd001ff1429567d8235139af27d3f2d2dfbd34"
+    },
+    "generated/api/clients/assignGroupStudentGroupIdGroupIdStudentPut.ts": {
+      "source": "d65930d98637be4d852defb44ad8a73d8315547287da4a91a807daf269eb7b6f",
+      "output": "95360cc9c354ed330c7ae2a3884e5f208adee4fe8f2b1f3fcdd236d1d36f029d"
+    },
+    "generated/api/clients/assignGroupTeachersGroupIdGroupIdTeachersPut.ts": {
+      "source": "661b92e69672ff690da290748de0375893541be741d2510ef9dcb13de3d8d9c6",
+      "output": "c637a62ce98a457d35027b789356b82677a77d543a1cdbfafade94413c5b6336"
+    },
+    "generated/api/clients/awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost.ts": {
+      "source": "b5fe79250ef25fc439bdf029997f3250f58d69afef094e625a2ce178df81a860",
+      "output": "55da1be0d68dc6080d9a398fb8cf54a7fab493e9bc188c35739b9695d9e6236e"
+    },
+    "generated/api/clients/buyRewardRewardsBuyPost.ts": {
+      "source": "33f9d634cbdcb71f6312f65b496f221be4f5f225a91d5071176909cbbfebb73f",
+      "output": "ea74b0e750d4ac019d973af8e69a43d837efbe5d4b5e1311d6430632a463418a"
+    },
+    "generated/api/clients/cancelStudentTransactionStudentTransactionsTransactionIdCancelPost.ts": {
+      "source": "7bbb234320b63e007acb81e3f1b993d1a8be7643d90e1098426dbcc76f184ff5",
+      "output": "960018e80e77302756b8392b39a6b7c838176ba7eb1b10e4d00c346ede5cc248"
+    },
+    "generated/api/clients/changeGoalStudentStudentIdChangeGoalPatch.ts": {
+      "source": "6c886ec75d7f9060e640e2ca51b58e84a98f34a1174419a87de5ab40c99bf17b",
+      "output": "0cef3a09bd8539233acf4a27dcc6e56124d40f8bc9bd50dbfc1177b855da466f"
+    },
+    "generated/api/clients/changeStudentBalanceStudentStudentIdBalanceTransactionsPost.ts": {
+      "source": "bf518c327b82e6f987097c237630fe183b43a2d49b7cc0955cd5b3a35b906a34",
+      "output": "75b9733d36d5da616c3580267511a33879f0540383d599d99b2d241023b02ed5"
+    },
+    "generated/api/clients/createCoinEarningAchievementAchievementsPost.ts": {
+      "source": "d4a7f9932a8370742afae77362e044dcc30443bd1e5f51d0c88933d7b4985be0",
+      "output": "8cb0f1195986b4f7f6825b7d0954b4488a0c345cc7cc7e4a4c83ba5da4217cca"
+    },
+    "generated/api/clients/createCourseCoursePost.ts": {
+      "source": "1c8b74c3713b038e969920bb271fbc7d7bd57c8a6c2852295863a5210b03c14d",
+      "output": "1b5d0b645546b7f6ed84b130feb58808cf4a1146810e9ea6b95937b61fc0d397"
+    },
+    "generated/api/clients/createGroupGroupCreatePost.ts": {
+      "source": "09aaf4a286e4d156ff99a88701591cbc1fea9175b8d37493ac40c974bc236bf0",
+      "output": "466b4b55f5504c8ee319e2500c866f0092c4c8a8d48bb161b971aa68fdd50302"
+    },
+    "generated/api/clients/createRewardRewardsPost.ts": {
+      "source": "498c7515cf251b5394d6be841292c0bab49c40f30fb1d9e3ebd0f9760b51034d",
+      "output": "f80a09f2d935772d474643ded1a7b75e09b1ed8bc6785e59b8dd93263c1f5f4c"
+    },
+    "generated/api/clients/createStudentStudentRegisterPost.ts": {
+      "source": "bffaa1db6c79a2d3fd59202b97061a09bef66aa655047198cda429df6f3c1ceb",
+      "output": "8d6c5238626abfb243e64e6214b3c4e875497c00e803a1da6650a8bbd00c7d13"
+    },
+    "generated/api/clients/deleteCoinEarningAchievementAchievementsAchievementIdDelete.ts": {
+      "source": "ca432a7171375d4533abc9c860d829b95c87042c768ceac1b018510b25451843",
+      "output": "eaa7292b844c4072ea7b4b41a93bdfda84d13601225952447ecc98586aa3f041"
+    },
+    "generated/api/clients/editStudentAvatarRingStudentStudentIdAvatarRingPatch.ts": {
+      "source": "5196ea066dca92eac45c5991cc75a8746f4ccba3dbdde37bd8415674745f0c23",
+      "output": "037d74bad46f315ae80202c9dbfcebe6ebb6ae8cbd4c14ec4b0dc9b2120c335c"
+    },
+    "generated/api/clients/editStudentAvatarStudentStudentIdAvatarPatch.ts": {
+      "source": "ff21266128cca2913b803dbff9aa8d679c147d83022d25cf195c2e4c99050d24",
+      "output": "8e182d90f54e0381708885a305b56c076330c52ba25e2d790986e067e345c8d3"
+    },
+    "generated/api/clients/editStudentNicknameStudentStudentIdNicknamePatch.ts": {
+      "source": "99710cfab08ec301c1e53caa82d86c314c12f9a68c7310e553bdac6e9799b0e6",
+      "output": "878f1db350904abf697746c5325bca4c3b75ffa11e0681607e6aec999e6812fb"
+    },
+    "generated/api/clients/endStudentStreakStudentStudentIdStreakEndPost.ts": {
+      "source": "15c93594256a10bfc8977161434890d216029d8f9c15b90aa37b21bc5f4afc0b",
+      "output": "51c18d36709c5db52ef5c59fbbb7021664153a97ef4119bbb27c4503857a1d23"
+    },
+    "generated/api/clients/getAchievementsAchievementsGet.ts": {
+      "source": "9a68a02a967c5456e7f6946279b2e1167f3f8273adc2350f858192c9f7838cba",
+      "output": "c8e174098417125f9f605723892e2969166a5310ae7d52a9c74a14d5de50c0bc"
+    },
+    "generated/api/clients/getAllRewardsRewardsGet.ts": {
+      "source": "a14326817a7c5feac6093ad8587cd299844b10c9d9a63e6b7a5e281b357073fc",
+      "output": "26ee5aaed5894f15f87e03c2be229112a5795dbf08c2bd26f9e29c678612edf4"
+    },
+    "generated/api/clients/getAllStudentsStudentGet.ts": {
+      "source": "45a1332016f833cfa6f0506450e5d459fe36cc96d564d2a8ebd0d3a69c7a3c33",
+      "output": "649c6731e108e1aa1b6679c0e2fa4a4d98e3519043b724e94776377896bfa3fc"
+    },
+    "generated/api/clients/getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet.ts": {
+      "source": "5fec19e979441349e06b47b8767a9caff81b1fa1711ecd679174743f610e9445",
+      "output": "fd4efeb76a57ee055890b8dbed80e9ebe8ceaa16acc0e7bf84c7b416928aa71e"
+    },
+    "generated/api/clients/getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet.ts": {
+      "source": "7c0d779f58e926e97059776851f40a7902bbb398e59e0d04de1db7379fcbf018",
+      "output": "9074b8938cb616ec2cd9846f548364b5ef1f8e56ef1032b422d44f05acdc2621"
+    },
+    "generated/api/clients/getBalanceLeaderboardStudentLeaderboardBalanceGet.ts": {
+      "source": "93c59040125e37980cd49bb6bd6d22247a68663f16bd1f48d6de44d2f6bd727a",
+      "output": "28f62cbd49a1037bcfb55620ce376581a4c8ef2d1668f5ee8899d2973c0d5fda"
+    },
+    "generated/api/clients/getCoursesByCategoryCourseCategoryCategoryGet.ts": {
+      "source": "c36536ac955ab3545fb07195a0af6d3eceed929d256dc72f449413644f40c9f0",
+      "output": "77457f92ec44b0c5268e3c5449b5f78bc1e0b1eac5266fb77e2f0c9ee60c81f7"
+    },
+    "generated/api/clients/getCoursesCourseGet.ts": {
+      "source": "8ac92de4cdb89a3514cf6fd4156a5baacd6c15178ae12124752644cfe6942061",
+      "output": "0db188706f4aea2c7fcf21516a312cdc27c44a8b35b6974f6608111935cf6ec0"
+    },
+    "generated/api/clients/getCurrentUserAuthMeGet.ts": {
+      "source": "c1e4e197a3d65c9ed42c5d1ab14a989ce22a38f59edae6db30fbd62ed0ee007e",
+      "output": "153e812fdd9dcd96ac105ec43f0146d23021941988d9bcf33d648d305e94a6be"
+    },
+    "generated/api/clients/getDailyTaskDailyStudentIdDailyTaskGet.ts": {
+      "source": "5e92d84e07f3ea14a7827cee2185bbd9e4ffa7f55e5744497cc16326ad0155c4",
+      "output": "94b557f6dc3ee57b5b6447d1d050b767045363fc30dbd3a758bb911e0be5bbbf"
+    },
+    "generated/api/clients/getDailyTaskTestTasksDailyStudentIdDevTasksGet.ts": {
+      "source": "3c0f22b411a77ce44004711a8c39ca10fdfa333d2e0bb2958d3eb3671aaee28a",
+      "output": "602274662ee0b5eee2eeedb1feb7bf642ce8dafaac500b8ffc3cf99e694194b4"
+    },
+    "generated/api/clients/getDailyTasksDailyStudentIdDailyTasksGet.ts": {
+      "source": "4e97a0d40ce7a9fa4f12c143c9d7013e7c7c8255637e1b6eefe10f4ad7b3156b",
+      "output": "123ff2f1d25cc2abf581f9e1e0163ea7e455ae6e669cc7bb6061930298d6117d"
+    },
+    "generated/api/clients/getGoogleLinkStatusAuthGoogleStatusGet.ts": {
+      "source": "2da3f01c272fc623bf828acb93453a3748ede7448c1146e5c531594b220f7ea1",
+      "output": "fe1755ca7ce4e15c676e5ee0e0bdc2b248b2aa4797e613c5a64dcb65240e3928"
+    },
+    "generated/api/clients/getGoogleOauthStatusesAuthGoogleStatusesGet.ts": {
+      "source": "468c292277220574df0283205fa145528d175182a9345c762bfdbdb1eae9f8f4",
+      "output": "f18d3736eecf5076277333c826b80a067310d995491da5af647880da594042b3"
+    },
+    "generated/api/clients/getGroupByIdGroupIdGroupIdGet.ts": {
+      "source": "41c61efd302487c09496191a540caae56160437a9450bd71d6c550f37ca576bb",
+      "output": "604c1f57139a943684d2800e88a438bf89bb2b41fbe6e33be5fd85ffe64ca0ad"
+    },
+    "generated/api/clients/getGroupByNameGroupNameNameGet.ts": {
+      "source": "7c7062f70d32a9f290ee5c5ca087ed3c533439aa54f4a0e9c0757f0b749e4cf6",
+      "output": "91730cc7ea759684a54abeb46c89185be539787969fca3187134ee77f20ad5aa"
+    },
+    "generated/api/clients/getGroupsByCourseIdGroupCourseCourseIdGet.ts": {
+      "source": "397c476f689df2db2d7a99f0ea5152580d7ea21313733cea1d76846682157300",
+      "output": "23433c88cae9c50734fdca8b115f02829b2a55ea5192cff783bc2c3a3b710c87"
+    },
+    "generated/api/clients/getMyRewardPurchasesRewardsPurchasesGet.ts": {
+      "source": "1b7cf66002ba32b119db11474eb5832b7d1692d838c20f144698bb66bca718ef",
+      "output": "b55c07d5101108295cf5b63c218eddb5afdad034eac629b16abef6f37aae1291"
+    },
+    "generated/api/clients/getOpenRegistrationAdminSettingsOpenRegistrationGet.ts": {
+      "source": "aa62883526e683e2bca406eb71e80d28b411ca1d2534655d9bec1412dd7935d8",
+      "output": "fb924c814c1425a3576199fb08596a75e750d861b001760b3554b4c91b9215f3"
+    },
+    "generated/api/clients/getProcurementForecastProcurementForecastDataGet.ts": {
+      "source": "006484a09a1146693364d5246e457122d5a3519211e1bfb1b46e17aed9e38119",
+      "output": "6f2d3a2536360082df123c66904526e4e033322cb8631fe0b623fb19f68731a8"
+    },
+    "generated/api/clients/getShopRewardShopRewardIdGet.ts": {
+      "source": "ba53031785208f6baffea6c65740b652c78ece7f4983a3f4e8e1f02f18d8c066",
+      "output": "e3c6d90e9d6c2e08ee06ce2b945a1c7527cc5fd549aae01e0ee68720563ab4e0"
+    },
+    "generated/api/clients/getShopRewardsShopGet.ts": {
+      "source": "285d78e9bc0d7e19da22c072947fcede51e68f0a49f0fa9e569edebba5a55a74",
+      "output": "b71c24af2410bb245a31895f46a2577f150a9de1e580433ff48b490b487826f3"
+    },
+    "generated/api/clients/getStudentAchievementProgressStudentStudentIdAchievementsGet.ts": {
+      "source": "c9ee6a61be8be91d67eef2fcd960fa703f7b13495a53331981aa93c0983a6ce2",
+      "output": "40b421e471dec191be804dd3556f929dec2228c05fc8ad385bcd28f8952b4b73"
+    },
+    "generated/api/clients/getStudentBalanceByIdStudentStudentIdBalanceGet.ts": {
+      "source": "ad405a567acd0d353af44006e2b9e4469f482f6837b9b8cf19854a53a4ff1c31",
+      "output": "2ccbcb0f11c7045f784db9cec054933f6a4ed0c065e62ada5fb016519b4b7751"
+    },
+    "generated/api/clients/getStudentByIdStudentStudentIdGet.ts": {
+      "source": "71d3cbe0106477dbf6c2fccd62d892f8f6212bdf2579d39cf0d787499bb139fd",
+      "output": "44edd95dcaf3291ae4225274458e48ef945f5bdacaaa70117211100b9c69d8c8"
+    },
+    "generated/api/clients/getStudentCredentialsAuthMeCredentialsGet.ts": {
+      "source": "79eca105afff3d3dcd392b061c9fb2ff0b9b4e0037eb47b41dc295c14c3ec5ee",
+      "output": "66b50a45e51f97629528bc282dbc9485f95ce1c4de8e628b6d15f902f5c4a40e"
+    },
+    "generated/api/clients/getStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet.ts": {
+      "source": "1dc59d2a3a0f265da6490e8c3b6e705ac22b8d62467d549ffe886323d12f021a",
+      "output": "7312406ea0047e807e40c3d21f88c80b7d1b7cecd5855c3360afc6c20f20f80c"
+    },
+    "generated/api/clients/getStudentLongestStreakStudentStudentIdLongestStreakGet.ts": {
+      "source": "af97e6f31ca1d1efa1a365c913963c5b43ed490728873b214550f8cc384a2673",
+      "output": "9d1289d4930f569fab2cda0eab113e942890b485eb86180b9a0c12ed2ccfa432"
+    },
+    "generated/api/clients/getStudentRewardProgressStudentStudentIdRewardProgressGet.ts": {
+      "source": "23c247324f81f2851e8872b06dd4cb39780453512d04089092ea33a5e511c81a",
+      "output": "7aefa5946891ae1f950fd4467336d87619b516840f2e43bc22903280242f8455"
+    },
+    "generated/api/clients/getStudentStreakStudentStudentIdStreakGet.ts": {
+      "source": "110807611fbb0fd0c6f8c6bedcab7d0657ef6371b95dd777312ce430d4c70680",
+      "output": "0557dccce68ecf711a0f139a4210e754351cc80bf01a3530eab8a9fc844e4482"
+    },
+    "generated/api/clients/getStudentTransactionHistoryStudentStudentIdTransactionsGet.ts": {
+      "source": "8011edb796fef5118de0f9792d6ceb6fe156b2aaf04b560f15c17abb0c9d5e9c",
+      "output": "a4619b7135bf8870e042d528b2f54d36f7514aba69541f3076167fe20fee003d"
+    },
+    "generated/api/clients/getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGet.ts": {
+      "source": "c7a02a50538e6411e931885aedd696ade2d27bea9dffd39c3f83c94be4284671",
+      "output": "16cb8caa0609d431e753a8ff069cb2895a8fd32ed32b02c96e4b3f5a4cabbf39"
+    },
+    "generated/api/clients/getTeacherGroupsTeacherGroupsGet.ts": {
+      "source": "6b19e013258fa53defdb373c5eb7dd50d1cc6321979bc0c271e8784e392c6ced",
+      "output": "7b9f886f8a5f9f6cf97ece9e4ec56ee2e9ac5283ff8a3701da8f3526ca14136a"
+    },
+    "generated/api/clients/getTeacherProfileTeacherTeacherIdGet.ts": {
+      "source": "5f8d64a317e7e76593d0c7c8b4ed9b7eaacf04f0561b378e136d4ad0d663063d",
+      "output": "b92019a89b08c12a50ab6cb90eb7143e31fb129438d50afd3d75ebc30ed711f4"
+    },
+    "generated/api/clients/getTelegramLinkStatusAuthTelegramStatusGet.ts": {
+      "source": "d969daacb975a32f79b45d47a49de980ef27da26cb2ba62bef7e0311c6059fe1",
+      "output": "6392e4257f45e684314f7ae50f0c546b2fc10da66c367c5985dcf37c65f3d6c7"
+    },
+    "generated/api/clients/getUserByIdUsersUserIdGet.ts": {
+      "source": "f83faf4f3b39fba766dc17006d87c1ede8d4a2e9ba0f0ab6befa31145d3e5188",
+      "output": "9e8db6f904db2c2b0d30e1ecb0419b89f37aff87b311c563e0b4250e36f8891d"
+    },
+    "generated/api/clients/getUsersUsersGet.ts": {
+      "source": "629d64fee52e97c31e91813036c6819ceb33833b007f9fd8b3a471d1519ad63c",
+      "output": "8db650d1d8f6ebcfecefbab21ab5c0733f560f34979106b759ceabee474159dc"
+    },
+    "generated/api/clients/index.ts": {
+      "source": "eeac70d60cf5f20fdc1b07f5c9d9db9b93f79d794a87a79953ad28e50bb7b045",
+      "output": "7135e4e4be50746edd4d0d85e7acc6169cdce145bb917f936a054062dab392af"
+    },
+    "generated/api/clients/loginAuthLoginPost.ts": {
+      "source": "2e6ed2296dc41b59facdecdc75dae16b1067e8b349e63558861abca956d379a2",
+      "output": "f6fd4b8053b5b8f59d00b3caf854dc54443af8ac776b3541acb6c4c1c7bae164"
+    },
+    "generated/api/clients/logoutAuthLogoutPost.ts": {
+      "source": "9122adaa0af2f7cf129e5611432269007911e79377849e8d335e88256df1ec1f",
+      "output": "42bb5a578329d45b17cb07d6273010a0d32c44ad755681085bbb77cb1dd3c1cb"
+    },
+    "generated/api/clients/regenarateStudentAccessCodeStudentStudentIdAccessCodePatch.ts": {
+      "source": "51802e1dbbde667c1496323472db80376e3ef97dc58010cf123d3cca19950b4a",
+      "output": "85762c345103db8de4d7bbdb2698a2e957ebe383ac3bf30d61fb60259f3f00a0"
+    },
+    "generated/api/clients/registerTeacherTeacherRegisterPost.ts": {
+      "source": "864ead52c961411899b5c486506eb9b83240b6088bd2e1ce9e9882341f6eb95e",
+      "output": "69de2e54fd145c1eea0d18da497870b0347e159a36c8942cab3630efeb2a9bb2"
+    },
+    "generated/api/clients/removeGoogleLinkAuthGoogleLinkDelete.ts": {
+      "source": "e20656829a65b1e5fdc45b32c7a0a72949817fb510a96974d1ea62705ce633c8",
+      "output": "1d2bf197763e80f2ccd0ff4bb89ade8040c0695f10c9490af9d1336da809e7e9"
+    },
+    "generated/api/clients/removeGroupStudentGroupIdGroupIdStudentStudentIdDelete.ts": {
+      "source": "f95e4349c48866095bb35f8afc5dd1afaab9a4c5dfd63109425dfdf15d67fdb9",
+      "output": "d22a5aca0718ab388f7bb7394411159a007258edd22789778021e6e86a4bd667"
+    },
+    "generated/api/clients/removeTelegramLinkAuthTelegramLinkDelete.ts": {
+      "source": "595add2c6a15f8a62bd75a0d6033d3b9c2a6dda607bfaa5cce7539308c1737db",
+      "output": "5933776ba078a1bf7af584dbc3138e1128529e56e455d65e4614e094ed91feb7"
+    },
+    "generated/api/clients/rootGet.ts": {
+      "source": "b4cfaac028d132fdf29ccaaebec0001868df5385026049f4cfd611603880033e",
+      "output": "86390063e168e6b1a3c8873fe6202e1eae6e8dbedb6c708245afc94296acfc5b"
+    },
+    "generated/api/clients/showStudentCredentialsStudentStudentIdCredentialsGet.ts": {
+      "source": "d8bbe24d212f59a95798cc5993156071021638418d4e2bb3b25e82941b255f65",
+      "output": "6c0e0dca8ec3365649a3fb77e4995b9b5686efbdd9b245398f30b444f60414a7"
+    },
+    "generated/api/clients/startGoogleLinkAuthGoogleLinkPost.ts": {
+      "source": "728bca9208eabfe2d7d6d51932f548bdcf87e5eb0d1fedaef7832c252dd316d9",
+      "output": "e0720a63e28810e7caa88f527cde06e9a5c79de477a7ded57fbb952f1e8ebdbc"
+    },
+    "generated/api/clients/startStudentStreakStudentStudentIdStreakStartPost.ts": {
+      "source": "9597058fe621c6f95cd5e42a63484c664bca7576147efcac92ae242df245e68a",
+      "output": "339066838e9c2bf2d87440e8cc873aecb13da84f39216142734a14d9bd75924d"
+    },
+    "generated/api/clients/startTelegramLinkAuthTelegramLinkPost.ts": {
+      "source": "87e551b892565f554bac920d52aeb68396e4dd0c4511f8ca15a8f75cf16d1b6c",
+      "output": "2f7cde02aadd46eba3e765cb42b75589640bcb1aad018df57da537146b2d425b"
+    },
+    "generated/api/clients/updateOpenRegistrationAdminSettingsOpenRegistrationPut.ts": {
+      "source": "090bc958bfc2471e9d9ca7d28bf437195114fa0cc98baa24235cb7a7fc3dbd16",
+      "output": "6c247dd78796286ecaf9e0adaf319dc067057ce7986f2c9ea606ef2a31dd413f"
+    },
+    "generated/api/clients/updateStudentStreakStudentStudentIdStreakPatch.ts": {
+      "source": "30e6675614a0779f591b188ffe15cfea109e70f81ed6927a7b7530dfd00fe2c9",
+      "output": "37b4ec6148f1051179c12bed8ca4fdc6b1d26206891162460197b63ad9d89ccb"
+    },
+    "generated/api/hooks/index.ts": {
+      "source": "babfa9c536c1f73c10a0a350f701bdc231c03ba5d39bf7ef1a20075ab9ab31d5",
+      "output": "a5642b63147c9f993f143021175c11c80ebb2df5ecb833560ede8d1b632b675b"
+    },
+    "generated/api/hooks/useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost.ts": {
+      "source": "39c0c75f8c10456e3a042a1169093752efada78c1059a3500147184a571f044d",
+      "output": "4da71722a40d0e4ec728aab1fe57647cabd23db7b32416efee559406e7e3256a"
+    },
+    "generated/api/hooks/useAnswerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPost.ts": {
+      "source": "d1162f3967ad5b3ce05518d77d5dd579b85f2c57ad5d52d79974b33c28bad047",
+      "output": "4dbcc248ed2d36d84c28d6882a744aad7771e8d98490e50d4f87b835d7bda529"
+    },
+    "generated/api/hooks/useAssignGroupStudentGroupIdGroupIdStudentPut.ts": {
+      "source": "64b5e2c3fd7a5938711cb414a1c8e0a62d6c34ffe3f7a4a36d94f0dd919c2c9b",
+      "output": "b0c5cc2a1996e399be0ee11ba78e14aea6c8a71f9436dd4de79ba4018dbf08a9"
+    },
+    "generated/api/hooks/useAssignGroupTeachersGroupIdGroupIdTeachersPut.ts": {
+      "source": "9bf3cccd4824af77b3d97a4ff16a0633683732ada32dacfdfb5e3ff86e0f5587",
+      "output": "f45a7ce37cc657396b3d81efd82ed7e2262d98d6928a47e9940aee4a159f5004"
+    },
+    "generated/api/hooks/useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost.ts": {
+      "source": "ca045e6851fa7f39bb0d204d9ddcdd0a22e58d6b319276c116c8649d7dfe5ff7",
+      "output": "ac036e3bc4181ddb81af96a26f6657ad7347cc48fee81bbdaf7c511ab25d52a9"
+    },
+    "generated/api/hooks/useBuyRewardRewardsBuyPost.ts": {
+      "source": "000e3dcdb3e439d0906941229f13264686f401107553a56cdae2ae98ba7f3a99",
+      "output": "08180dc382ca22f50f6e5eebc4e15bbb46ed8afbea1d95b64aaed2e000aa396c"
+    },
+    "generated/api/hooks/useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost.ts": {
+      "source": "43dee85cdd4848d47d6810f495bf947e35dc46162ca749652ca8973e2aa64113",
+      "output": "d08023ecefe8f447e9463275f92eec28ac10d60f8ea3fc393ee962c242156f4e"
+    },
+    "generated/api/hooks/useChangeGoalStudentStudentIdChangeGoalPatch.ts": {
+      "source": "e323865944f6cf88032b4b1c487db25a84b8c68995f6437c0e3465019a6b4afc",
+      "output": "98c69794f098da88f1914e8c9f033cdb4253323cb404b89564b884eaa722bfd6"
+    },
+    "generated/api/hooks/useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost.ts": {
+      "source": "3e6d5538d7240654d6c2ed0595695912ea65e002735858acc2a0feff98f818d9",
+      "output": "c5329dbaf68bdf807b22610df5a145f7275475b036dd89e69b1700831c89406d"
+    },
+    "generated/api/hooks/useCreateCoinEarningAchievementAchievementsPost.ts": {
+      "source": "5b9a137443916b73aa58985b0e79530df7d2ab43d7db2a2027e8ff5fb09a8c63",
+      "output": "0817dda1436dcf54a026c980a1f1922ed916723892841769cd04cc538819b69e"
+    },
+    "generated/api/hooks/useCreateCourseCoursePost.ts": {
+      "source": "d459b5e04eff465fa876c32a434138e1fa3ca2d0705d4e5e9d69d13437f6de89",
+      "output": "2d2f07e10f40d0f2657cbbf4f83b7e1411fb96e7318fc28dc4cbba455c37e25a"
+    },
+    "generated/api/hooks/useCreateGroupGroupCreatePost.ts": {
+      "source": "3b7dada5c2b33d9808f8dc414b7d3298adec08fb9f53d23032a3e5e87447d2c5",
+      "output": "cc07ad5d4d730821d1de5583ac9f241610cca2337150ac88dd4a19e560ff37cb"
+    },
+    "generated/api/hooks/useCreateRewardRewardsPost.ts": {
+      "source": "76335ccc933a58b6e3244d53088054c1b6d043331865914bb05df83f24872bda",
+      "output": "45a9dc20c7db30c519b4b10799ee32f5b7f6343d037913d40dae5468f908c9ec"
+    },
+    "generated/api/hooks/useCreateStudentStudentRegisterPost.ts": {
+      "source": "ff32506897d5d3fe3a63c72448d52e0d7943c478c68a902557abb4427fdc6b93",
+      "output": "2856d894fa35e891cdf4b48efc55d7612085f81ec4e8f3195594e9ee8ee1e97a"
+    },
+    "generated/api/hooks/useDeleteCoinEarningAchievementAchievementsAchievementIdDelete.ts": {
+      "source": "3176b4c839b2413ffb0dd276ea69e3885196fbc8ff53d4d67e566c26ef9399b2",
+      "output": "c868ffd99d5ec5178d6325140466ac496f31c0a9fa43dde2fc6c63bc18e6c563"
+    },
+    "generated/api/hooks/useEditStudentAvatarRingStudentStudentIdAvatarRingPatch.ts": {
+      "source": "0d4d50dba4eb54436388dc0e9b384c9cc99d53923b041300aab996ed74c2dcda",
+      "output": "7544b14932842c5270f9a27c9dd005e3d36e85084564974cbb286821c822d0b6"
+    },
+    "generated/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch.ts": {
+      "source": "76c986bd71a3248b38daece048707215324379ff3fbb8b0e533a8324d545250f",
+      "output": "fe391e646b1b76f5620ce6c1d226be5432732987ae090e1d4b404d49f1204308"
+    },
+    "generated/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch.ts": {
+      "source": "e1e576da3a2592a920d6a0f9104dddb034384e4e6a0776cab5615967b42aeb66",
+      "output": "7d0bcf211f7c8c6a0d735e8b27b0ade35546341281a44bbdaf29c2b92dd19755"
+    },
+    "generated/api/hooks/useEndStudentStreakStudentStudentIdStreakEndPost.ts": {
+      "source": "3dd1bdf546a9ea5019e8a1444ed64709541c3d49119dc9fd32856fe20905c720",
+      "output": "29874acc30be8ad56d1c1e9b69e313615ce92f7ea3623185d23d91351125316f"
+    },
+    "generated/api/hooks/useGetAchievementsAchievementsGet.ts": {
+      "source": "b9a66cf44837bac70ae5dada97c5cfe2b479478c1ce57328c4873901f7087daa",
+      "output": "4f85b2d95012a5f0bce29ff6c4d854bc3c13c71d121d958ad758afc12cefb648"
+    },
+    "generated/api/hooks/useGetAllRewardsRewardsGet.ts": {
+      "source": "278e8414bc245e79301de4a6a24b944ab6570c93bd4ce0444a357b9f5395ca8f",
+      "output": "12f3b48117b8f245ca828ec9491c969beb15d772791e34b170afed0d46e66b25"
+    },
+    "generated/api/hooks/useGetAllStudentsStudentGet.ts": {
+      "source": "b0af58664501f218cbb5ca46a512a95d815e3df98eaf3af0a81f27e8576f1b8d",
+      "output": "fc3a1a1c92d3405f4a5a2d9fa7a9cae101acb4ba0de5e83d66ad72e226df1929"
+    },
+    "generated/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet.ts": {
+      "source": "041c2dbf79af673f0bedc06a82a45c80e2e1fe216b35142328ac9a7455b8c275",
+      "output": "3f0a97ae466fac4cc1c7a4832fbd8369127351b16c4154f7c98eedcb9869eb36"
+    },
+    "generated/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet.ts": {
+      "source": "508381630511e6519f44b3234f009b74823f57744d8c067ceff68e3baaf98b65",
+      "output": "09b153cff312a3245d9dc5cb7cfc978b9a41dc4aba94490a1585de817a2f65b4"
+    },
+    "generated/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet.ts": {
+      "source": "433f89cf0e4dd44db4c3d695bf39ace419914150a19dc1a797603cc294cbacf2",
+      "output": "8129980656bc5b7944604fb5ddc7a09b48d4381f45abc4985c533256b33168e1"
+    },
+    "generated/api/hooks/useGetCoursesByCategoryCourseCategoryCategoryGet.ts": {
+      "source": "421102fe5a88ec8e72fc3cc0554c0606c35069d2caf14f8d8b123791225ffec5",
+      "output": "971a776e3ec512c6810065ad1308381af8966d788fb415215ca818e3a8b5ff3e"
+    },
+    "generated/api/hooks/useGetCoursesCourseGet.ts": {
+      "source": "63669b0176242cb601f3277ca1104bbb9c720ed4c8e6ffdc78a6d640a5f911be",
+      "output": "b66354f2e1a229941c935aecea3e4efa014ed7230ae13c1644c8d1b307b2943c"
+    },
+    "generated/api/hooks/useGetCurrentUserAuthMeGet.ts": {
+      "source": "147aa722bf2ae3ad04f6ad0beda452a4ecab3432bb8a44f844df8e5d82ffbcd2",
+      "output": "d062779f3b2f696bb5a255d0f00540e12f29e3af79649e674fd463b4d491b2f5"
+    },
+    "generated/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet.ts": {
+      "source": "7c9d22af7e6de543a1b2c717bb66b4a8efe13693503663f9b9123ce4b4560bec",
+      "output": "a0a4c55ba101dfc9e73fa5c175dd1655863bc44bb9056a42ffa6b9bb95f996f6"
+    },
+    "generated/api/hooks/useGetDailyTaskTestTasksDailyStudentIdDevTasksGet.ts": {
+      "source": "9fe275690e928964ee593309809f8d5a39945f9475a1a7eb286532a039c411de",
+      "output": "bff089c6a72ab75d3b12c56fd7790e175286cc418a0b83933959c0a6979b7f3f"
+    },
+    "generated/api/hooks/useGetDailyTasksDailyStudentIdDailyTasksGet.ts": {
+      "source": "b5f57ee5cf4330c1b69116951b9e5f44e6e77f34b9df551c23aa466f816e5863",
+      "output": "5e24e24cecccea6e6702e160ae24084ac62a24ffd5c65bb2c2c7deb4a09249c2"
+    },
+    "generated/api/hooks/useGetGoogleLinkStatusAuthGoogleStatusGet.ts": {
+      "source": "01851a99cc39e8fef80149419aa7c5353fd07636ab9b610948ad8cd1143aaa58",
+      "output": "65a86552e5d5f0d6714ef41c6d7ba2a9ff343de567c05fed8fa5ab1229159654"
+    },
+    "generated/api/hooks/useGetGoogleOauthStatusesAuthGoogleStatusesGet.ts": {
+      "source": "dd15fb6eb3c94f300ac2eb7ed29a37deb50e0d61abcdc4ca8fb27bee14fdf4dc",
+      "output": "ed86c5c41a7d3d5bf2f79c4c4a3235cd5a4cf3529deeb1925e5b807fee582677"
+    },
+    "generated/api/hooks/useGetGroupByIdGroupIdGroupIdGet.ts": {
+      "source": "161fd39b2a5121397541d2d082bdfde830e3fa698931dc9d64ef098ac33e37d4",
+      "output": "8f7c62b3bb3ee8bfc7bb45d530f7e9708e4d0f4180e52452e3cafc5d35e46362"
+    },
+    "generated/api/hooks/useGetGroupByNameGroupNameNameGet.ts": {
+      "source": "f38a6d8764e56039e7a4ae6542be47614fa76d24b8beab2cd602da7802082e52",
+      "output": "a0178075513fa7ff7493fbf02f4169b297544d085d62557e06c757f4089bceeb"
+    },
+    "generated/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet.ts": {
+      "source": "ff53fe9de633fae9107e70850ea71a619bdcc36c9e17f3a93340e9d207ab486e",
+      "output": "4737e7eb2c70337f4f63fe12dff708d5ea5e45207fc78243766d19fd76a42c18"
+    },
+    "generated/api/hooks/useGetMyRewardPurchasesRewardsPurchasesGet.ts": {
+      "source": "3433450405b888cc2219c6e463a756866751c56889894e0809ebbebd465526fb",
+      "output": "d7e90a61f290d059530c40609a7d7e88c7b5c350b5abcf06ea4068a2af2a26b0"
+    },
+    "generated/api/hooks/useGetOpenRegistrationAdminSettingsOpenRegistrationGet.ts": {
+      "source": "e19cea45cfd7f49f94beb274658b2ebd27a92e87a0b9085b9b437590c0041393",
+      "output": "81f647520b5c53fa229b4a47bf937053dc8e50728a133c8126d6c0ed9be06f5a"
+    },
+    "generated/api/hooks/useGetProcurementForecastProcurementForecastDataGet.ts": {
+      "source": "6038f6519198ea3f9e4387ac5a80ae17b9eb9b9a6af629e5831cfebddfce6295",
+      "output": "afaa6f84fe335325fbc60ccd3b79516c013f444ed5c400f62ae89f99938a3d00"
+    },
+    "generated/api/hooks/useGetShopRewardShopRewardIdGet.ts": {
+      "source": "7d012dfe49cb5b23500826d42fcc7a2a3d06446f502f901c519cd4f8ea20ad9f",
+      "output": "7d7f70d4794976f18cfc987b283df42ec4563563cd363678f185660745a607e8"
+    },
+    "generated/api/hooks/useGetShopRewardsShopGet.ts": {
+      "source": "cd992ee4f838d9c7c2cfc6b0c19aa4c0727504cd24f6e85fa0c16bd563caf547",
+      "output": "1bca468c7dc45d291cf97a31efd704e27315c588b7dbd0ae076291d31cb18016"
+    },
+    "generated/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet.ts": {
+      "source": "93283018df24b51025b70928f133d23db59106cc234c3cdac5e19d0d7b7f759c",
+      "output": "a6119c2e02e6902692d472d56858e81e00c16c693345dfd2e9eabd1fcded7a02"
+    },
+    "generated/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet.ts": {
+      "source": "de47006ef4e6ad719592dfdcf012a13d783dd7854653fe77c324688eed51bb01",
+      "output": "e31f8b8dc9e56620d7fc64a6e24dbf0e5aa7e84ffd914ebbabbb8be5b5eb72fc"
+    },
+    "generated/api/hooks/useGetStudentByIdStudentStudentIdGet.ts": {
+      "source": "f77273ddbdf35cbde913f1ff3ad7e6ce82e804533a01285c54723d7fdbce1cb3",
+      "output": "12c0ad08ff509b900a06c6cb8ffd12ce4a87f3d844b8b8a0cd97071f1e458b74"
+    },
+    "generated/api/hooks/useGetStudentCredentialsAuthMeCredentialsGet.ts": {
+      "source": "03239fc8183ea0a48dab71a1ff077e451009c7bcf241e685adaa808428c28a08",
+      "output": "8cb82137c22508837d030045eb7578ab195b0bb93a9fbcc5156a57a082945b71"
+    },
+    "generated/api/hooks/useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet.ts": {
+      "source": "f4f1b2d83a2f9e32852b83c9c599d583b8f8c38f41fd55bcbe023fddc6365dd4",
+      "output": "70e679f26ecdf021408cb4cbc516c27a741594394f1eaff45f8c7db462b9d614"
+    },
+    "generated/api/hooks/useGetStudentLongestStreakStudentStudentIdLongestStreakGet.ts": {
+      "source": "070661ae8ffccf1b7cae21ed3112e962a5d98cefad811044e1ef873cbd1da1d1",
+      "output": "66056339748f317b1b36ebdf37f0138dfd277738d564ee056a569d009616f27b"
+    },
+    "generated/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet.ts": {
+      "source": "54af186e9eada67748693dfa788c8b7394ef4d3f71597e8f4fd792f9ebae4eca",
+      "output": "32684291ca8b4d83624a68a10c7258759ea9c71ba23ffd7166d41ba66cbcb019"
+    },
+    "generated/api/hooks/useGetStudentStreakStudentStudentIdStreakGet.ts": {
+      "source": "53fbd7b85e49b92751724b06af51f55d90baf834ba88455544d7633dbb26d1a6",
+      "output": "2e01bc79c40c69be44789a10e5bf7cfdccd51c637a30715c08814d8a3c0214fa"
+    },
+    "generated/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet.ts": {
+      "source": "2d616d525460287d9ff321583575b410eed8b6571087c6ec872451d2749fe852",
+      "output": "c01c264e636e3877e35957c29927a3fa36c6bbfcfaab3ce3850a7d43ce2066b4"
+    },
+    "generated/api/hooks/useGetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGet.ts": {
+      "source": "71853d3edaf373e94e34fc539c15d905c0fd232892ea173e0cc8024986e36b66",
+      "output": "e3be80612e27f93eb37be8cdd3a057e7c3988942a71fdc6d12511e19bd4c4704"
+    },
+    "generated/api/hooks/useGetTeacherGroupsTeacherGroupsGet.ts": {
+      "source": "465b75e89e90c077970b3a4d7c830da9c0d339e0e819669d49714e3ebe90bddc",
+      "output": "02efd8d7bbc8ab654b24ea96f089a32004d4f1ef0de757bc906d72bdcb048e32"
+    },
+    "generated/api/hooks/useGetTeacherProfileTeacherTeacherIdGet.ts": {
+      "source": "7986fc54a195683f8f89c911b890bf5500f677e1c6f04c829370f9aa138b4366",
+      "output": "205da7bb3126d84cbc03396adfb2beefb48c666fbeedb38ea8a1d72489a30928"
+    },
+    "generated/api/hooks/useGetTelegramLinkStatusAuthTelegramStatusGet.ts": {
+      "source": "c9e70aa11943b6c1d1ef7a9fb604a7498228317849a4a00e6f5b112b70603b09",
+      "output": "883b09766c1c04ce1461f275ae13efed846d746869792c87be0d6565f9641953"
+    },
+    "generated/api/hooks/useGetUserByIdUsersUserIdGet.ts": {
+      "source": "eb42289ce5903c98f1a11eaec320b58dffea98a322b5b2ca15cd015cc714d41d",
+      "output": "6752a69b069e9d8900e91cf310594269d01462f6d758184a29f8081a990a1e04"
+    },
+    "generated/api/hooks/useGetUsersUsersGet.ts": {
+      "source": "d12406192ef466f82f60180cf6bec2ffebc09f9311df66f8916225a8cb7efb94",
+      "output": "368478a80b97a3af9ff1dd6298fda2cb55609480c6304fca5d287b3d15dd9567"
+    },
+    "generated/api/hooks/useLoginAuthLoginPost.ts": {
+      "source": "82f16e0307f571d841d687b183475515d558ed8f29e26a708ad428eb591841f4",
+      "output": "ac8e0df1324beaa53d04277e32522f71c78883c4c6258d092b418087e8f79945"
+    },
+    "generated/api/hooks/useLogoutAuthLogoutPost.ts": {
+      "source": "40e7f8108938e34b3537b16bff049e8f5acb8d68a00393378161bcd74536ddfe",
+      "output": "857612f6bca5fc1d96a22d8bfadc8b5b9212b87138f76fad7fa0dada00efbcb2"
+    },
+    "generated/api/hooks/useRegenarateStudentAccessCodeStudentStudentIdAccessCodePatch.ts": {
+      "source": "e663baeb249ca9e96f4340bc1a04eebf9f38b3d30663052fd21e69ddcafbd036",
+      "output": "872ce011dbb5528d4eebfa4b44c25654dc05611d100d833d1e4d07a8636a7b23"
+    },
+    "generated/api/hooks/useRegisterTeacherTeacherRegisterPost.ts": {
+      "source": "01c274bf4965883273fad08f5cc7935d580ea86d152d2f6bd156e19d7a859342",
+      "output": "6fbd1c527518973c0e79d86512da4c51469e5abde9006f86eb3fb6a6a4da9cc2"
+    },
+    "generated/api/hooks/useRemoveGoogleLinkAuthGoogleLinkDelete.ts": {
+      "source": "172638ef1947e8db9aa7343d18114968afa4b10f1a63acaddfd4382db8beb789",
+      "output": "d2ece31a442d9740150133dffb8b4b186ec208ed07295ee84f0729c6ba3b13b0"
+    },
+    "generated/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete.ts": {
+      "source": "5a9ef9ed0aec75f6b0eb389b4b44ebba0f79aa05fab3a844e5d7db8f9cb0faa3",
+      "output": "85bb382d3dd7cdc9a75cd09f8e187e2b4d6034c608de05208c7f121df7976c6a"
+    },
+    "generated/api/hooks/useRemoveTelegramLinkAuthTelegramLinkDelete.ts": {
+      "source": "78ffd266b16713204ef6610cff3b058c01ba2bc99ddeef2fdd033de7823b4e3c",
+      "output": "eb217433255308668dec1f99857c4e8c8ca2ee0bcacdc7876dd4ca346ec16b6d"
+    },
+    "generated/api/hooks/useRootGet.ts": {
+      "source": "2dde55edfcfcb5a0d78f82e6c173e781cd2a6e9164fd32bcd0c824dc86eb7323",
+      "output": "eda2d99ddd8195f058f2e0cdbf79b2cca597bb832a3c6fd886a13db52febc205"
+    },
+    "generated/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet.ts": {
+      "source": "356e395afd7a5c93351e21ed058fcca6b32aba0ab3fee0e66815e2903ac1a62a",
+      "output": "23b2488e405e4cedb53515d1c02c6eaf1a55aea411b3ea5c88c022b3d72e7f7e"
+    },
+    "generated/api/hooks/useStartGoogleLinkAuthGoogleLinkPost.ts": {
+      "source": "4f655cae9d26e2d2d5234fbdc3c4a03e2308f6c0f121f958e055d76d4755fe6b",
+      "output": "ea817ce4c0caa5913a08a68efa3107d4f450d6d1bfed2c2a68b3ba445697acb2"
+    },
+    "generated/api/hooks/useStartStudentStreakStudentStudentIdStreakStartPost.ts": {
+      "source": "050e56bc0101b66b328b11f793cb3bf3c9d2c13a901fb2943431d9e9ecfeea58",
+      "output": "16d2fb6b270a968f6f97abb72d47dfe3f57a2c87bf74f58929f09c58774d6617"
+    },
+    "generated/api/hooks/useStartTelegramLinkAuthTelegramLinkPost.ts": {
+      "source": "3f997b202acc9e93a6be9b865821124c74e5f21a10534d9d0422287d702ebf3b",
+      "output": "172b6f5fdfe398b929533468f686ad1760cc6170eae043a7f41b466daa881ebd"
+    },
+    "generated/api/hooks/useUpdateOpenRegistrationAdminSettingsOpenRegistrationPut.ts": {
+      "source": "692ccce7921167c510663e0f3dd9925033b491ae02c6abbf6ffec3d0649d28b9",
+      "output": "cf1656b10a35b43c97b3abbf7f4eb91cad01b50b7f11be9bd74c6cd4bf97c34b"
+    },
+    "generated/api/hooks/useUpdateStudentStreakStudentStudentIdStreakPatch.ts": {
+      "source": "a75da0579db5960781dadecd23e153316ab84e73192f6caf2c5277f68fcea197",
+      "output": "87fdeca9420c723deef402853d82510fa6ab8c7933a9f9b4c2738072e4305d56"
+    },
+    "generated/api/types/AchievementCreateRequest.ts": {
+      "source": "3e9e7537b2adb40dccd66043811fae60f472aa82a943933250401a521f8283a5",
+      "output": "70b1509d201e2f86c5ea7cda33b86740675b0d3384341f6c9bb3ca1bf50fc050"
+    },
+    "generated/api/types/AchievementResponse.ts": {
+      "source": "bfb42a3e18cead2fb5d31cd54e9f84fd4dfca2fa11e32ff09b956beefe00eecd",
+      "output": "362b1aaa2bfcdb5fe81112010899d209699a2a0e578be00624ecd1940d9dd028"
+    },
+    "generated/api/types/AchievementType.ts": {
+      "source": "543565794a606468c064962beb6b071faedf66e46d479e0a27644169077293ec",
+      "output": "7a46da1f439f3debe2a3828be02d108fe0627a10d83b1e32dab5dd81e281112a"
+    },
+    "generated/api/types/AdminProfileResponse.ts": {
+      "source": "e4fb6b563ab9e4ad1095a78dd43b17af351c888e5be8fceab0159830d0ecdb7a",
+      "output": "7101a12bf7fb7746772adb01da1ef2e8277a2bbf119c31ff42e1cbe68a2eaf8d"
+    },
+    "generated/api/types/BalanceChangeReasonItem.ts": {
+      "source": "fe0e0dfed3752d3c2e7a3fa653cd78389c0e59b03440c07ce10dc17007d3073f",
+      "output": "9171bca667a341bd01904a3eeb6fe0e75a28af2a5bbe46dc8140cd1547acf54d"
+    },
+    "generated/api/types/BalanceChangeReasons.ts": {
+      "source": "503ce12c7bf0c99b75b216ba6862d3fa55d8df34747528aff124883a5d95f1bb",
+      "output": "3d955849d6c41bfb86cf83c23f6c3ff613e3aa613f76096704e0e8d2cdb05662"
+    },
+    "generated/api/types/BalanceChangeReasonsResponse.ts": {
+      "source": "1dae8605d8dc56f0f5da50811c6a66517fe40d4cd60051f9f4c82d80d58b339a",
+      "output": "6959e05fd4d46571e60eeba58d848325a49d3797a928c7bbdf163c4aba5bdc25"
+    },
+    "generated/api/types/BalanceChangeRequest.ts": {
+      "source": "37972e653e1ec830c951c0fc56ec19dfda52befc8b3d4b354343d7ab787b7e76",
+      "output": "ba2173d249996e112c3fd4e1ba6bff9952bc1f0a4b9a1ad224bd8f7a1f01ce96"
+    },
+    "generated/api/types/BalanceChangeResponse.ts": {
+      "source": "7e44dab9c05c72166a48bc0fe7b5ed3428f9147e61a110459a30326e376f1ca0",
+      "output": "f50597aae5e03d158ee9e096a3bd51a6737d0e9e74aed145642e0cc2fa1c276c"
+    },
+    "generated/api/types/BalanceChangeType.ts": {
+      "source": "02aa27436da03f960deb361a16aaec0f3dba3d94693bbb169248699819a1ef9c",
+      "output": "bcb33f904075fe8d97ae5cb37b85774c802ce549ca66b8b0ea2b121b461718cf"
+    },
+    "generated/api/types/BalanceHistoryResponse.ts": {
+      "source": "23bcfd766b4efab18cca8ef5211285a2c19f0ef034f2be5722b2d388bd3c03f0",
+      "output": "cb8af901757691f5a99f73d0d334d853e17c9283a3488827988cadbacbf7ec0b"
+    },
+    "generated/api/types/BalanceLeaderboardEntry.ts": {
+      "source": "6774e91eda3c7ed60061bbd6b11bc84f06500c3635277af4a13b72b1d015913c",
+      "output": "8a253e4bc700c36d12ed38638df995c74f571146bf081452818ba4307e525183"
+    },
+    "generated/api/types/BalanceLeaderboardRankResponse.ts": {
+      "source": "91e6f90c046ba64fdec776cc0dd8b587815f37fe907489c6f7b5f5828d6668c8",
+      "output": "744247b295a71a9d79121651ef4ba2ce827ab2de0838f4fa51da5aab1525b2d5"
+    },
+    "generated/api/types/BalanceLeaderboardResponse.ts": {
+      "source": "beb891b377b95c61d45d172129afd247c25e4044aeffc2c4a1b7e15193f769b6",
+      "output": "51345acc28c355725165acbaba0d56a4c9fd4479c66a59dca25a8484876a4187"
+    },
+    "generated/api/types/BalanceResponse.ts": {
+      "source": "6e5d09be0d22f8a4932c07d7c39d6d53ad5c69dccb56cd32a12a835b6c012a3d",
+      "output": "1f4e629f64e830fa19371c8da2e01eb66db84255cface88c5ca5718d303edae0"
+    },
+    "generated/api/types/BalanceTransactionResponse.ts": {
+      "source": "0c548cef3018c0ba23288681592227b5181e9a8f1be311fc87e2b7b3c9f45d5d",
+      "output": "6d79be04fdb9d81d518cccb260e629aa823a287d5305b215de929f8099df50e1"
+    },
+    "generated/api/types/CoinAchievementProgressItem.ts": {
+      "source": "82e602bc69a0ea078ecb61d5f8fac4dbe7a92779e8d3ce4cab22e156959e7154",
+      "output": "5a09f86dd75f2d099c8f343177eafde8f76f72285fcac1cd571c0c92032f1818"
+    },
+    "generated/api/types/CourseCategory.ts": {
+      "source": "aa391942299d92e84ae48c11f00e23cd926c2d55aadc0f1a3d0dfcaa04dd3825",
+      "output": "8dd311fb43e16f5f6ec977daf7e10e592b0155f11d6090b5524b10ec114825b0"
+    },
+    "generated/api/types/CourseCreateRequest.ts": {
+      "source": "f41b57e8174ef8a3667011504d183bbccfd145f016c8715470eb31b5cfe8b04b",
+      "output": "10d72c691aace3a9299b47d156bf161927afa74c3339fe16c8480b2f2fc3a2db"
+    },
+    "generated/api/types/CourseGroupResponse.ts": {
+      "source": "aa7d0077a2b5bb7685b81c5ac4ee9e7fb5d47399498071e03e09d83513ec1104",
+      "output": "6b7b9006c4c2032deea70e0cad24226d56dd14ce856598bc008b613e57a60691"
+    },
+    "generated/api/types/CourseResponse.ts": {
+      "source": "ed50687e227aa0cd6940ab215707431afbd40296b4253e89cf482e3eb77a4672",
+      "output": "1cb08c4049182e681f9d22797f90fff16672636367998985002e447b4f09b8fe"
+    },
+    "generated/api/types/CreateRewardRequest.ts": {
+      "source": "6a619d949ea3c8373b967adc3e77e9617a9eed78a1b33a41153469bb653d210e",
+      "output": "009259eeb65b921afb7c8278cb07b69ffd826dd786737a9c478af326df1d91f0"
+    },
+    "generated/api/types/DailyTaskAnswer.ts": {
+      "source": "18940a23da6a266f608aa91542ea6527b89d0013b63fcca5b86988bfcfcac32e",
+      "output": "16d1a98b375fb856607b4af24c9f360f2aa3432e6c836306bed03da76ec981b0"
+    },
+    "generated/api/types/DailyTaskAnswerResponse.ts": {
+      "source": "e71f9401bbb10d518a8b89cef9132ceba2541e8cf79444d6f29896956d0cc081",
+      "output": "0218de00016d73372f7592bb9784f651c147636a7c27df6c19553b776d448ddf"
+    },
+    "generated/api/types/DailyTaskResponse.ts": {
+      "source": "8f810774958c06457b47c33def00885eef026250bbdc547e4556a10a41137948",
+      "output": "9a2e3190ae0dc17cdd2cedee873107c244e683fce389ce7c20b3c102124917c8"
+    },
+    "generated/api/types/DailyTaskTestAnswerResponse.ts": {
+      "source": "357f21ed38d6aee958c2b29c3fe4ce623bbec28d8dcfe8220c8d0b6d7ae0fc2c",
+      "output": "cc8e71b263b6a9db0d076b7e526a0c199a088cd017ba854a09985843b2cd33cb"
+    },
+    "generated/api/types/DailyTaskTestResponse.ts": {
+      "source": "30b2866fddb170b103139b3f5da2a1c5b7dfd369625d83ad5dc157fb0371cb27",
+      "output": "23941ac7bbb609f36237444d28e80ab9cdd69e8785c4f5dd64500d030f4c6a9b"
+    },
+    "generated/api/types/GoogleAuthorizationResponse.ts": {
+      "source": "2ad86a1440585c22fa36394a28bc707125c34fdcc698773f51ebc3ca0c12f0a9",
+      "output": "62efbbe2bd663a4252f15733ec33f7b3fd5e2c37fe54e5583529170e96d504da"
+    },
+    "generated/api/types/GoogleLinkStatusResponse.ts": {
+      "source": "fedb5505a9af9a0b3984bf8373e3df91632d24d7c1ce249f98d1077fa58fc001",
+      "output": "3ea5ecaa38035d609950a6e2b3426b77bc8614bfed6c5655fb004b5b27c51440"
+    },
+    "generated/api/types/GoogleOAuthStatus.ts": {
+      "source": "d51c59e9561d44fa67f706b3900d1a00ee5203b84d89143140757d912fdd6c9f",
+      "output": "bd1c51bd89b6e1a0f50c5c54310b901561ee8b1fbc15d5332b296cb37d851f27"
+    },
+    "generated/api/types/GoogleOAuthStatusesResponse.ts": {
+      "source": "7ea593f8b0b634743a061155236ecae6f1c3fd38d27ce0f210d96034fa054496",
+      "output": "6e8bae0a21a3cc517319007c24d09cc33d6f6af2515afac2fd35a7b1fef27ff0"
+    },
+    "generated/api/types/GroupCreateRequest.ts": {
+      "source": "782100a8a9ab67867aa5add426d24eaf37c09a120433a9dcceb0ebd93478bfca",
+      "output": "a048ad29047eef5427bb82df47402bc10876c6728f2c25fb6d390057c19aeed1"
+    },
+    "generated/api/types/GroupPracticeAwardResponse.ts": {
+      "source": "074276fecc6fe8b9b9cc8ed64ed2a000ee342d971668d5609bb02a15e08ae92e",
+      "output": "9d7babbaf30b7272b779233d4a656857cec2cf0dbc030c6960a566fa4b547305"
+    },
+    "generated/api/types/GroupPracticeAwardStudent.ts": {
+      "source": "3c39e10e99254a23737261cc704b31f7b934dc8cb3461cd670282bec1a6452e1",
+      "output": "0d90bf3d6026331549baaa12cdf5adb241756be68a966c9c344e3fdad3610e53"
+    },
+    "generated/api/types/GroupResponse.ts": {
+      "source": "625c7277b16cf349033ed47c137be4a846999443d019b7bfc8ebf15d8ec2ca95",
+      "output": "385fc3a278b33d07fb779cd6bcf1375bc7fbede0fc483d50f0d68dafc45b4b8a"
+    },
+    "generated/api/types/GroupStudentAssignmentRequest.ts": {
+      "source": "6a8162d8a773ee5a59ee988f69a00da8a965fa8bf476345590c3bc53100debb3",
+      "output": "f33c4368895bfd42f837c5816fabe79a31b647190a180dd8bfd3727dabb862a6"
+    },
+    "generated/api/types/HTTPValidationError.ts": {
+      "source": "99132ab808a7132ad224596ae45da6dd2c95a2be6f18ade036fdefce63a72814",
+      "output": "86b745c0b5792d858f85fa33a5191be87b63f02b6c5fd257b8a81f24acaccd3b"
+    },
+    "generated/api/types/LoginUser.ts": {
+      "source": "65fd6ca60fa5c71cc4f337a537f37857505f19a2d77399f91aa1796f3ed5cb05",
+      "output": "8e1d00e3e4de56105fefa16fb9215fe6aa2d510af3f50686aefe8e8266b8647c"
+    },
+    "generated/api/types/LongestStreakResponse.ts": {
+      "source": "c83d059f63133b4b09ee68fb844aea375f9718325b9197dd5645c7ad6b4a2fa3",
+      "output": "b5fc0e930fbebfc735ffa2f5e1adcbc50ba5f25fa43328898094ef5e23aa5fb1"
+    },
+    "generated/api/types/PurchasedRewardStatus.ts": {
+      "source": "5a0d27f7a5a148b0589a9e3c303ce6b6ef56c9d0544564a06da28c6e9f6738a4",
+      "output": "49572795b6f2579d4f199bd6431f1b44ddc2eda79696a23cf3988562bf6191bd"
+    },
+    "generated/api/types/RegistrationSettingRequest.ts": {
+      "source": "41554941e2878cf34ded552cfdc02e28628eccb70e6584ab4b70f7901483c22e",
+      "output": "b8c2a5212cd9759c7ec42ea85685c714ec05685f6f359afadfad56715d1eb59f"
+    },
+    "generated/api/types/RegistrationSettingResponse.ts": {
+      "source": "4b559382c1e25fbe93731c8e1b3eccf1780271765ca15160217b16d4560368e3",
+      "output": "7faf9fb53eda00de2f50a4d91578ef0aa859a10a19e7fbacad4518ca970e6fb5"
+    },
+    "generated/api/types/RewardBuyRequest.ts": {
+      "source": "e9e690786906cb473acb22d96ef6cb1e08ed8fa776074b404c46c1fa6f2523c2",
+      "output": "94b154b7533647c747b249f00e95010cb08ca843d6c3860f51e0ebea86a6f767"
+    },
+    "generated/api/types/RewardBuyResponse.ts": {
+      "source": "efe78b22769fbc263c23b1902a44ec6c182f2c81c8decf0e1a9c77bf1b3cd746",
+      "output": "5a299435e4969f82299197fa3f6825079c25fc46300ec6fe981fb400bf7b5abf"
+    },
+    "generated/api/types/RewardCreationResponse.ts": {
+      "source": "b8fcb9cb4d8585dfa8eb26e4000105b7aed9acb698992762f6b20b1b67dd0d91",
+      "output": "81a2a3af08782d8a3605ca0cc250c65200379f7e9ac12f6f7c3f96011b6e1e4b"
+    },
+    "generated/api/types/RewardProgressResponse.ts": {
+      "source": "29b10931850d36691cde8b4974e3dee3027aa09521198425f899139ede14a392",
+      "output": "c76371237ba86a0d864ff0c263fefbbaa2f951d0578e5479d025dc8b484f2a31"
+    },
+    "generated/api/types/RewardResponse.ts": {
+      "source": "2dee0b0fe74816ff3cc93453d0ca57046738b0ff217df4219b97df5672ed83cc",
+      "output": "d3d48e028ab6ddb15b2159f36667e6ab332a43cbfb58818af1a42489375e21a5"
+    },
+    "generated/api/types/RewardType.ts": {
+      "source": "6fd1a9e48603108d214f243fdcedbd4458263379d1d3be719ddff3706a34bd92",
+      "output": "fe296ba0ff85d4993ec29cf5b92da1389e797d603d30ec9622c71a6d91e166c5"
+    },
+    "generated/api/types/StreakDaysUpdate.ts": {
+      "source": "003e1f781849904359bddb8711108fc9c8fa114599b760f2c6cf5f948762a49e",
+      "output": "5ad0d7a1afdc6911c42b3ddc821931fd5ad842ed2e7813edb580a0d5e6a4315d"
+    },
+    "generated/api/types/StreakResponse.ts": {
+      "source": "ade4993776445a52b70fe7e6d658035fdf946c3117881f2d50a0ed14c38c98da",
+      "output": "4fb8eb2ba7178429f9219f7f667c1a5902af25e22caafa0467f9c9675bc08342"
+    },
+    "generated/api/types/StudentAchievementProgressResponse.ts": {
+      "source": "802ddb391cb8ee2385ba45521678c99c9459946bd98b503c66c2d3622d9fc273",
+      "output": "fec4facd2872d58f9e3dd642def5a74a367e026a0c1c1b572d4d84fa8686519a"
+    },
+    "generated/api/types/StudentAvatarEditRequest.ts": {
+      "source": "9864e590118ab79ceb780f3c65faf724bafb86570bd29527dbb5c4d8ffc558f9",
+      "output": "c5febaa0c933840791da38b0f725badee5cad40e8ff877619b8ff49ee1667433"
+    },
+    "generated/api/types/StudentCreateRequest.ts": {
+      "source": "b791f445e685e5882f20fb98fa2ad7f1209d8721fd148444ded60054befc2bd4",
+      "output": "6f841a79e3d97065e16dcbb65dc91a57b76cd4d23635ce4e7c5abda9758e53c2"
+    },
+    "generated/api/types/StudentCredentialsResponse.ts": {
+      "source": "dd3d4e2ced3863fd30d00bd2c790ae093e12ee78d3e013c3e3c741b98c19c8d2",
+      "output": "fd4acd3669a10ec262be0d1d1be844856ff80b368277ef66ec1bd7e2a925f438"
+    },
+    "generated/api/types/StudentGoalChangeRequest.ts": {
+      "source": "ead51f7af439b5cb3ae35cd5d2e542b3da866e08b61ce3de7814e7d662493130",
+      "output": "254b246b47b7e3f64a6ea2f700eb4bce8ce10901a5fed1ffcb9fcc9487c5cfae"
+    },
+    "generated/api/types/StudentGoalChangeResponse.ts": {
+      "source": "2ce418a3de890a907a04e07966554e544e86668e3dc2f813cad18934facb5339",
+      "output": "ee0830e7f533dac13c77576bddd12bbfe77675d8e036db7e89f167bb0a366423"
+    },
+    "generated/api/types/StudentNicknameEditRequest.ts": {
+      "source": "210ee1715393de98b6df984d5bda386eff2be387b28697548a2c5f4cfde114dc",
+      "output": "b872b60e3ae515057eeb60b05ec93958255ef8fcf2402711fc0f09e9b4ce6ea5"
+    },
+    "generated/api/types/StudentProfileResponse.ts": {
+      "source": "3318be6d0be30d1913a838df0911abd657ef254d07b5a2b0ec91141796247672",
+      "output": "b1ddfcd55ff3c6316899229a25a9db2cb68481b59176dd8df9d4010cc8144b99"
+    },
+    "generated/api/types/StudentPurchasedRewardResponse.ts": {
+      "source": "ad34f3c19d735ad2e96e2adcd7d7f102825403feede9236b7446097d6046b1c2",
+      "output": "86d2171fb357095874e9fb60dd8db91f9bb97c73833731f8f1f28288355bfaed"
+    },
+    "generated/api/types/StudentResponse.ts": {
+      "source": "8057884abddc436c421ce680526ab59606176d1dd1dea602be0175f83286d508",
+      "output": "b51bb4780c538427f19e40e23b6bf28457e4999b6fb62dbd91458ef56e163b04"
+    },
+    "generated/api/types/TaskType.ts": {
+      "source": "840b20b9a14ab61e2d1944644e88c17d1a613a387ccfc45f4ed73ca2200f5c97",
+      "output": "c26752953c56355745e2afb2ca231623896a93a3542b9b25857db7695f51c1c8"
+    },
+    "generated/api/types/TeacherAssignmentRequest.ts": {
+      "source": "6298285c208ca0592429e415cd309d5253403176473fc5b343b709b23b0bc139",
+      "output": "616daf5a0601c87da52ceb93b972cfa48d4f7593430946044d7f670d1ad8f1a7"
+    },
+    "generated/api/types/TeacherGroupProfile.ts": {
+      "source": "ecb50a6caa95f45346ec4ec95606fea1bed1e47bec0f829fbfff74823630e7e3",
+      "output": "678035f28980c908c32db336df9c16bb7c67fbe6f03628780806e728001c0c9b"
+    },
+    "generated/api/types/TeacherProfileResponse.ts": {
+      "source": "e3f7e718c7d0adc7367644cff29110699f594a1dabd699ea1900d79187f5d556",
+      "output": "f30861f583ca050c9d729036d2f440bb7accb05f91145090d1aeb228dbf75e87"
+    },
+    "generated/api/types/TeacherRegistrationRequest.ts": {
+      "source": "833af367ceae59790f36f1392234ef6a919b779dda25e4255a16c74b8a72437b",
+      "output": "db6fe0d1a0dd4a71dbf800c205d47e6ac63ce4e333232239b350a6e11efcb6a9"
+    },
+    "generated/api/types/TeacherRegistrationResponse.ts": {
+      "source": "d33a75b311c09944f7c0ab25cf05fae0add01d3036808103574332c466e699ab",
+      "output": "7e4a3a62ee1e2bb53eed8771024b9add1b53dc16e5c8b900a78ad557e6460ca6"
+    },
+    "generated/api/types/UserLoginRequest.ts": {
+      "source": "d7e86d2a25c96c002e94d8027aacd9b13632b453a9b21ac8629dc2361101aece",
+      "output": "6ea5db07b92095090faf524e1ab8718a2be75768111ce893ac4b63d078466910"
+    },
+    "generated/api/types/UserLoginResponse.ts": {
+      "source": "bd9ba1977bbac76b4a4885d5e75fe0850da07787e3bc9b348fa4d5d06e66f3f7",
+      "output": "4c9015b70b7f8c10c53ebf38ba1e7005d3d767dc083e8ae76086606dc303bdba"
+    },
+    "generated/api/types/UserLogoutResponse.ts": {
+      "source": "11a35b6cd7aec6979e27da81ba5eefa94d8ae3d3e1ca126549f7d3674483e138",
+      "output": "b18c6ec526dfab6b8e6df2ba21fd15d1be25b607c3a150fcb0c9eeaa1e101f7f"
+    },
+    "generated/api/types/UserResponse.ts": {
+      "source": "91fb5f7767f4533601cabf3e669f61953e5cfaccef46844fa688e53baabf1623",
+      "output": "582226d0df38e9a8099090778f8c8d0fc0e0de8a265b0d97f3f5883be6ef3584"
+    },
+    "generated/api/types/UserRole.ts": {
+      "source": "5ffcaacf533531eb1aa87341768e9c802fb8edee5bd7cf52493bf981af7255e4",
+      "output": "896bde39ac01e0276646f18f43bbf3c9bd9c01efa863ee7b6f888806f5f34f89"
+    },
+    "generated/api/types/ValidationError.ts": {
+      "source": "28cbb52be3d1a588676e3f98fc6710ad1438dff523de726da0186dccef5f9f13",
+      "output": "9d29c65d49c54595b96489e0b23ca235a11e96cc7404ffbc87536e9a25e6cd24"
+    },
+    "generated/api/types/index.ts": {
+      "source": "7223720ef3993c214185cc5c2c89e1b0ec89bddbaa2c3cbfc5353d4c3a6e5aff",
+      "output": "f1481e919abc8414629bd6af056c8e0e79710ef954ed095eb312224288882369"
+    },
+    "generated/api/valibot/HTTPValidationErrorSchema.ts": {
+      "source": "92b96013d1848370a66c20902de23457a345204d4973a98594d0624861bcde86",
+      "output": "966933e970453bba0a5eee6d97371e96c5708e4801a4001cddb64ef25258970e"
+    },
+    "generated/api/valibot/achievementCreateRequestSchema.ts": {
+      "source": "4e51d20578a62bf23d1a3074611afd8e16f6f3143c77335aca3ae2101da23406",
+      "output": "ce966835156e4af5914a344aecf198fe0c720b42552c96ca196b7ec21e7e1397"
+    },
+    "generated/api/valibot/achievementResponseSchema.ts": {
+      "source": "3e6e45d8374ca727c320823f786fe544fe1d283945d89c97e686893cd2c5a9d7",
+      "output": "c05cc2a16c22c7bb512b5260c449dafcf6cea906c5448bda11afe2bffcb5dde7"
+    },
+    "generated/api/valibot/achievementTypeSchema.ts": {
+      "source": "4d296c0bdf0a2747354f484d68d5457c8d6b876c42c5a794700ddaf1b6ce1c58",
+      "output": "17f81d87bce7e500ab50cd07f5a30c6c3f05cee4d38d3e8493902f3206533dce"
+    },
+    "generated/api/valibot/adminProfileResponseSchema.ts": {
+      "source": "0d389854b9b8ac0d6a9c8b2bc95c5eda545ec4573a6b7216db694bf33451ca67",
+      "output": "f11dbda74302724f0db42b05d4eda324653eb61087e79a3d8b28b1b67345f702"
+    },
+    "generated/api/valibot/answerDailyTaskDailyStudentIdDailyTaskAnswerPostSchema.ts": {
+      "source": "6445f18acd7434cc3f1a84c6f0f7c5f939fb9d83bd83ca000b5887a09a5ab63a",
+      "output": "b31f653b2ecec2b42bf546d78ea66a09f567172750ab76d5a1064f324de5800c"
+    },
+    "generated/api/valibot/answerDailyTaskTestTaskDailyStudentIdDevTasksTaskIdAnswerPostSchema.ts": {
+      "source": "624890cc3fe29d5df5faf830d21ec19bb16674633ab69e49d9ee4cd391c70d15",
+      "output": "f6339dd898dc1718c5856be12b9297d8dc7c2b90da384526649ba1621607db47"
+    },
+    "generated/api/valibot/assignGroupStudentGroupIdGroupIdStudentPutSchema.ts": {
+      "source": "5cb975d3ec896abf447bc72dbdbaf8c5adfd8a989f52a1ef7efd2487fcd77940",
+      "output": "d98924312d325cc849153b46b5015d261e3d2e6cd1d286be0be38396e39d943c"
+    },
+    "generated/api/valibot/assignGroupTeachersGroupIdGroupIdTeachersPutSchema.ts": {
+      "source": "f9813c1abb6ef2ae89707532bacc3fa2e214973118857a492f245937d249b908",
+      "output": "dc84d73a572c7314d05b955b5597b30c3c8d11b0bd7ce502c748b3fae36e0d3d"
+    },
+    "generated/api/valibot/awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostSchema.ts": {
+      "source": "9fca265dbbb30f827135f0b67da9bfcd395011ac0249c9be0aced646af9b1f4c",
+      "output": "d13f0ca7fad564e88d8eeadd735fcde2f53fead9d3ed0f07edc7ddfca90d1642"
+    },
+    "generated/api/valibot/balanceChangeReasonItemSchema.ts": {
+      "source": "effe590a0cd6191ed037546c25442e89d294a3ac3f83655237eed2fb6451319c",
+      "output": "129cd12287b1b93c3fff576ef642823094c35d7328d60b217a4c95d712aef027"
+    },
+    "generated/api/valibot/balanceChangeReasonsResponseSchema.ts": {
+      "source": "a177b662be274f8bf8c4cbdef2b0d0084d2fa3487da0f7217227b53be2c82735",
+      "output": "7cae7bbd216e101bb52693d6caaf7b2b6a5ade5bc32702acfaa619260a68dbb1"
+    },
+    "generated/api/valibot/balanceChangeReasonsSchema.ts": {
+      "source": "5e44b4d374b8af88be17396cef587d33d8ded82f6fa112f804e0c690f89d7338",
+      "output": "a716187fc7a947393b59a27a83434878369d952fddd490dd88b85b21183d8add"
+    },
+    "generated/api/valibot/balanceChangeRequestSchema.ts": {
+      "source": "e9f7350643a5c7438ac088aaabb40eacb916cf175d5db3bfdb51c88284d42eb1",
+      "output": "fd734b40688371faf8a99b7fb6524ec72fa2c51a7ae15e909edffdf7bb368be7"
+    },
+    "generated/api/valibot/balanceChangeResponseSchema.ts": {
+      "source": "796f31b14044a7dcf7b6ba27042d88a107f9614f233d88e52879fd4ac80930ad",
+      "output": "481a59a877176b4c88e8e8386edcda24afe02ec7e0abb4abd4e671ee13adb61a"
+    },
+    "generated/api/valibot/balanceChangeTypeSchema.ts": {
+      "source": "c5b271f4735d36bcf8085960c7d2b6ca283675ff840fc7edb9df12ff53bab972",
+      "output": "6099f476ef1d5e90bb2fc66f8b3c7a1f192da5fa94868ce124dbde23140142c0"
+    },
+    "generated/api/valibot/balanceHistoryResponseSchema.ts": {
+      "source": "3ad1b1bce56109afbdf19703c9445720d65113637ab50d65502c2e0efebed57c",
+      "output": "d3b0ba7e59f9c33d4405509e72f252967ae00b9402145707a88a3a4e6b73dac8"
+    },
+    "generated/api/valibot/balanceLeaderboardEntrySchema.ts": {
+      "source": "94c38e3dd7d57b15f7340c8e02e83893506cc7a7c568481ba1220a012a377b1c",
+      "output": "f718b3a70786b77036e46c6e3e18b34feb7f456b8ea29c00f7ad7b9a0391480a"
+    },
+    "generated/api/valibot/balanceLeaderboardRankResponseSchema.ts": {
+      "source": "3e2ab722d6778f5abc3d5f2334b5e8b00e7b14a4ad7f090da968020e7b3d07ec",
+      "output": "b403baea3eced5f38b882a8b35ff5ab9b2aba4ce76bd06231b618d53097cc218"
+    },
+    "generated/api/valibot/balanceLeaderboardResponseSchema.ts": {
+      "source": "ebcc8e2131f136679c6b931d71710bee876e0edf5a091663210670819d278bef",
+      "output": "cbe9edf805099785fe4bdd7e9023625d687f56851220dfe10b7475106f276d3d"
+    },
+    "generated/api/valibot/balanceResponseSchema.ts": {
+      "source": "be9dd1272d2922a9b48130a14b38122125baa71165fb5205597000a52841b89b",
+      "output": "ca4e3606ed0174afb975390f344702697fb697b826ad943323eab003e16fdcc3"
+    },
+    "generated/api/valibot/balanceTransactionResponseSchema.ts": {
+      "source": "ebe489ec3730d747543a6695972dc674e44e39433d48e6f78a8555e564517326",
+      "output": "cf448c04f5909aa18617e210e5e87b60895481dde6e40660269fe3da9f0dcd42"
+    },
+    "generated/api/valibot/buyRewardRewardsBuyPostSchema.ts": {
+      "source": "b75b1ad088d63c1a6714f1b9de4d7d53a009c88eadc22074f815c782d1604f19",
+      "output": "2bb49abc369fdffcfc5466d2033da6249de0acb70a419c4de33d972a7b83b17d"
+    },
+    "generated/api/valibot/cancelStudentTransactionStudentTransactionsTransactionIdCancelPostSchema.ts": {
+      "source": "3cd4cd54241c94d67ecfd93fb5e636087c4e2b86e9191e7a3e60d882a765639b",
+      "output": "2978de0571d9a489266970c339f384684a681cd218ef74458e81d7d2c4d5d82d"
+    },
+    "generated/api/valibot/changeGoalStudentStudentIdChangeGoalPatchSchema.ts": {
+      "source": "539b541dac7b2b822cf09afc84a3c09cab375ccc81c3195d04878aaf02ccb5cc",
+      "output": "646bfd0d0ef9d275832ec3c78f514e2b82b4b36fb1b20f180d71db4c45237372"
+    },
+    "generated/api/valibot/changeStudentBalanceStudentStudentIdBalanceTransactionsPostSchema.ts": {
+      "source": "9be0f271337422d8296321f715292b4075af232593cd853e7b789d38247d594f",
+      "output": "a01258779c8a79f033314627c912a6a781cdc61ae52b147c34cf6ffe7165b1fb"
+    },
+    "generated/api/valibot/coinAchievementProgressItemSchema.ts": {
+      "source": "f40aca9cb65094c4e6a3590e0137729767e96a3083a4c6c5c31566020b83036a",
+      "output": "cefcc8b54963c244c9197445934e616004354357ab4bbefce2c3175ece72f216"
+    },
+    "generated/api/valibot/courseCategorySchema.ts": {
+      "source": "b031c412366f8963acf67326db191561f8cd863ec40bb5cfada62a35e3b38af8",
+      "output": "98222ab7f51908f76b6137f711cdc0518a486deb179d249b0b2a16e1c3d2a631"
+    },
+    "generated/api/valibot/courseCreateRequestSchema.ts": {
+      "source": "d00911bc68388f913eee4ea143e662dd4d9d8d40a0f5fb7e599139298682da3c",
+      "output": "8be69163877f41e1f8b4920e58bffd203bffd461e5abbf1764dfdc301ce2add4"
+    },
+    "generated/api/valibot/courseGroupResponseSchema.ts": {
+      "source": "e0f5bde9e0b24d1f5f20c15d16064466a7e84741b10b32a5899647ca36afb525",
+      "output": "b53cc54c4c736991f7e386ac3bf1ce21ca13d18e9d504358da31951590f7be1c"
+    },
+    "generated/api/valibot/courseResponseSchema.ts": {
+      "source": "044a2e967c78f342561ae5170fcdbc33413b2c5d14124f36bc45dd9aa9a78b0f",
+      "output": "b87b5e955799579d96eec79a7a44af3f46185b6d5875976dcddd868ea700a4f9"
+    },
+    "generated/api/valibot/createCoinEarningAchievementAchievementsPostSchema.ts": {
+      "source": "4f577ae1fb2d42f59cd7c2cca0156cee2bab5da8358ca9abe9f3f6dbae1dcfef",
+      "output": "dd6e8a2ce7f88b3b1656cd07451d3d11daa6914a69e8e97ae9f55b8c2e2dfb34"
+    },
+    "generated/api/valibot/createCourseCoursePostSchema.ts": {
+      "source": "f8b478f6c24557c09d3a35d7b36071d6c3269ef2dcb3886f72a71550e590ce9e",
+      "output": "7a5e965f683228fc1b84594e8ea86189dffbbf4a98af76952eccf4661f762008"
+    },
+    "generated/api/valibot/createGroupGroupCreatePostSchema.ts": {
+      "source": "5542605ac8817fd92481f6ae125aa0d6572ace93a539c3095a4709d2241fe707",
+      "output": "e38c93dbf6350cb4a59e007702a82c2560b2c5f9474142a850fa9ea746febcc4"
+    },
+    "generated/api/valibot/createRewardRequestSchema.ts": {
+      "source": "b74d4c6573ec0f66b414669f8c3e8f2e137f97f538f37710b27d5c9f502336a2",
+      "output": "28781187168023f2ebd1b7dcd25674a04a4450fb48dbed12ff86ca1d394723ed"
+    },
+    "generated/api/valibot/createRewardRewardsPostSchema.ts": {
+      "source": "fae343340042328a8751ba94e4768cf056144787adc468fb66359085336745ed",
+      "output": "1110adcf17fec114cb0c8cf4ca4560137fc13e6463502415e9fe9a749d47950f"
+    },
+    "generated/api/valibot/createStudentStudentRegisterPostSchema.ts": {
+      "source": "95167edc7265d44c15841f6f3c5afca74c34de0d41d8b57f77b9b437b227bf7a",
+      "output": "65f16d781f9d61d984b0eaabbf2b5dcf282ddca087d770e526caef33dfc3a1d2"
+    },
+    "generated/api/valibot/dailyTaskAnswerResponseSchema.ts": {
+      "source": "1a06affab29b7c5dce52b4b8c75676fb0fcfcae75b445d0222466bb6bada3c07",
+      "output": "fb24fe1565b09ae6dff0ffd093220e9d12ceda318922e8d1a30a2b86804d4441"
+    },
+    "generated/api/valibot/dailyTaskAnswerSchema.ts": {
+      "source": "1c46661aabf29ffa2ae9030ef39c7ee4032e2b12a5df66e2968bd2e0529fb2eb",
+      "output": "9db3ee698ce09fdb7cef228e3a8e56425a2135ea63b2c236327490332adabd75"
+    },
+    "generated/api/valibot/dailyTaskResponseSchema.ts": {
+      "source": "c1ff0bd2be27b51a2e74463615eead2c42bcd55bb49c6ab80f657f1dbb6d495a",
+      "output": "bff2b6f165cb2de5ccc3088bdda9612035640fe288175ec64f24cf2f8cbaa37a"
+    },
+    "generated/api/valibot/dailyTaskTestAnswerResponseSchema.ts": {
+      "source": "889d24409e4ed4110a0786227068556040d5b767dc08278ba97fbd56791426d2",
+      "output": "d38ad8b110b706f062d5d723857dd1cf7ee013f242772f3b54d0f09df3d59b27"
+    },
+    "generated/api/valibot/dailyTaskTestResponseSchema.ts": {
+      "source": "70ae6a467b3999a46ad730ea8219041b1f47376646d31a00bc8c31c940177ee5",
+      "output": "80ea56022235c593a420ab08f222fa47682242d66abe4054d6771fe130f159fe"
+    },
+    "generated/api/valibot/deleteCoinEarningAchievementAchievementsAchievementIdDeleteSchema.ts": {
+      "source": "70a2b022ecb95dfecb3cc59b67a01e6d8dd84c713373e68db8fb33233db43ddd",
+      "output": "944d685f796ca48f47205355b439367dcad5c47ae4278dbd331012d3f61c0a5b"
+    },
+    "generated/api/valibot/editStudentAvatarRingStudentStudentIdAvatarRingPatchSchema.ts": {
+      "source": "a431fbb36375ffc33f0e854c3fac20e9e3872559cd067a4ee0178f5d6aad18af",
+      "output": "5226192adf2cfef5e6c934540c7d8576a1b6338d6682c2d6f738505eb9aac16d"
+    },
+    "generated/api/valibot/editStudentAvatarStudentStudentIdAvatarPatchSchema.ts": {
+      "source": "67365a3eb5b76fb2ed1a761bd12b230ac44d0c8f5c47a69b1d08eafbdc05eb39",
+      "output": "297d5de16244ef6b4999743fe391a08693c9c7c381d5490d595370b9c3a150d9"
+    },
+    "generated/api/valibot/editStudentNicknameStudentStudentIdNicknamePatchSchema.ts": {
+      "source": "648fa6bcd57d43b2156bb627a3a624f5723ef46dc9b50b998344e869ecc51e3f",
+      "output": "56b1596aa698024da4a9623b83cb0729b68461327178cd19374af47627036bca"
+    },
+    "generated/api/valibot/endStudentStreakStudentStudentIdStreakEndPostSchema.ts": {
+      "source": "a5ec5bc45746eb6e88bda69b3a7ef5408b6ed6422136101011edefe3da872a27",
+      "output": "64745a6357e9608393b7efa1dc5badecb0a7d3676b71a94f90d2b9e286212a94"
+    },
+    "generated/api/valibot/getAchievementsAchievementsGetSchema.ts": {
+      "source": "c2c4f8745eeef7d7ccfbcbde7459dfafb48aadc35181fee8c2cee783b88ddd3a",
+      "output": "c02cdfa4a84a68380488ff0b61ddc7cdf232148af0529b82f21977a11b906a01"
+    },
+    "generated/api/valibot/getAllRewardsRewardsGetSchema.ts": {
+      "source": "689a13d4287cd8825a219864415083c9f60bbb1af537bcf67e215cd8803ea753",
+      "output": "20567f1c581dfd32698fff1a7f55edb2285a6e721a8974c8b8010d0ee63b935d"
+    },
+    "generated/api/valibot/getAllStudentsStudentGetSchema.ts": {
+      "source": "d10008408b11d06e350e896a7698333e252abf61855a23d2b53805f50123a803",
+      "output": "38625d4162828a7673aa4b56cffbf66e940acfb7f96bebb331df1e4b7380ac0c"
+    },
+    "generated/api/valibot/getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetSchema.ts": {
+      "source": "011d24b438aac7ee0622a64a198c6b13d289290f00be378202646fa4cbb6aa83",
+      "output": "e30161bde7112881d602c3901c82d6bce4997b4c7167e19453b341f8cb73484b"
+    },
+    "generated/api/valibot/getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetSchema.ts": {
+      "source": "12ab5026a5fa8dcad3ef7c5be698645290e7056e17cfaffa965ca12c3f455526",
+      "output": "f31aee64ed3cc782643526fbcf74d3eb0dd80e931d0931197609a1d7ca748d06"
+    },
+    "generated/api/valibot/getBalanceLeaderboardStudentLeaderboardBalanceGetSchema.ts": {
+      "source": "4604a5bfe9a49bf6140966d225d4d7093cca1ca1d529e0e0c0ac4e77a7e3da20",
+      "output": "822338d149a8e5d5a4246c42405de7f540d1619367b2a97d099b2a96d80d2a19"
+    },
+    "generated/api/valibot/getCoursesByCategoryCourseCategoryCategoryGetSchema.ts": {
+      "source": "faeeb53cba49636316f58e96c6a6ab35ebe8554ab342791304ca839f56e977b6",
+      "output": "079fa0e6f50ee57653cd9c63481704ec8869ec7cee6f08946627feb5303c6384"
+    },
+    "generated/api/valibot/getCoursesCourseGetSchema.ts": {
+      "source": "969c313f340de41ee726d503e5a51cc5a6cea10262da834a38536f97695fa5db",
+      "output": "accf2098c2634d7de86da7f538183159ec7bf49b0a4bac677e24ce711d3ec41c"
+    },
+    "generated/api/valibot/getCurrentUserAuthMeGetSchema.ts": {
+      "source": "11bac790b34570de251a3df3aa626c382a88b4aa764c2570cb6362410b02a7b9",
+      "output": "2fe0d0d2db9ffcc24b1179d58388b1e8fab1f92285c40395dd1662c5406b9632"
+    },
+    "generated/api/valibot/getDailyTaskDailyStudentIdDailyTaskGetSchema.ts": {
+      "source": "b4d271e019f53651e9e4147c01648d5704345e4a8bca13c75a5de5cafb5827b2",
+      "output": "1bf8c65739469fe886de0cbd1264bf0e53a468ac57426f738a763b39a9d8a02f"
+    },
+    "generated/api/valibot/getDailyTaskTestTasksDailyStudentIdDevTasksGetSchema.ts": {
+      "source": "46609142f7b6e53cf54cea8e65af409d2650950c9889f3acb661f3780b1703e6",
+      "output": "e0d58bb4972297f5a4ccf30964cc6912ec418edfbfa2696c7818cc01b8e84915"
+    },
+    "generated/api/valibot/getDailyTasksDailyStudentIdDailyTasksGetSchema.ts": {
+      "source": "9c7f81b9d7eaf949899245f21f05b8249ccb7c91fb797b15215d1b65611be74d",
+      "output": "3db0a34dc86c432dcfe4abd842c02a5464764a1a3445556647884a062d7029d9"
+    },
+    "generated/api/valibot/getGoogleLinkStatusAuthGoogleStatusGetSchema.ts": {
+      "source": "c48f21dd61b666bbaa0d3947ad9704e53dde2e864dda43425d91fba285e31b52",
+      "output": "f6f5fa578728970cffece961666f7ce739fa51866d265fb21a6c34971e074005"
+    },
+    "generated/api/valibot/getGoogleOauthStatusesAuthGoogleStatusesGetSchema.ts": {
+      "source": "bf9a21c019111afeafb8ede4ec2f350a95cc78cb51b70005f5a56c0257bf95d9",
+      "output": "7a325a6c0cfc11220cef75b8fefb96942be255daf9b65a7ba96b91e9eb06aa92"
+    },
+    "generated/api/valibot/getGroupByIdGroupIdGroupIdGetSchema.ts": {
+      "source": "370cf6328a771bce4484c2f5505701d3b8b62334648a2a2263fac7dce0f56d1c",
+      "output": "158ff0d165bf38b80a1139880274f4ec04839c2059a476702eee4af439c9d1e1"
+    },
+    "generated/api/valibot/getGroupByNameGroupNameNameGetSchema.ts": {
+      "source": "be45816246cf041e4ed9b5266939ba715b00f96b5533a05251139fbc997679ef",
+      "output": "cd10568567a990cf3551b85eed0f400c674f591d3214049a5581018baff3a6d7"
+    },
+    "generated/api/valibot/getGroupsByCourseIdGroupCourseCourseIdGetSchema.ts": {
+      "source": "90ea7fb7b2293da21046b2a72fe5a6b2559d631315fdca75b38938c246ea2589",
+      "output": "7691adb07a89985a2c390c384f09b626fbf19b81de4a8866cdcbb3ec3734aece"
+    },
+    "generated/api/valibot/getMyRewardPurchasesRewardsPurchasesGetSchema.ts": {
+      "source": "174346efd6f0d48fcd406b4f8094146b2de71a9309e7dc8945676f9aa4a1a318",
+      "output": "c5db09ec9ffca4e686c31e34121660f7428c524c73f3601c32ad6dc937a3f2bb"
+    },
+    "generated/api/valibot/getOpenRegistrationAdminSettingsOpenRegistrationGetSchema.ts": {
+      "source": "9390a25153ea9b2b8a0688236de70aa02b1bdcef6d2fe7d1ebd647b83495db23",
+      "output": "e8f3832fd0c4f77d181d94a4450b4762d365c5f3331432ed94bf43f88f5a185b"
+    },
+    "generated/api/valibot/getProcurementForecastProcurementForecastDataGetSchema.ts": {
+      "source": "567a84db2615cab2bdaf53b7e3344868c0dec7322c18f334e92a15317c6ff15e",
+      "output": "4a999c38d8afee4468dc17622d2badeb8522e4029f6415c6ca1702015a7e69b7"
+    },
+    "generated/api/valibot/getShopRewardShopRewardIdGetSchema.ts": {
+      "source": "d4164ad6b91c206bcbf8dbf3d62604e8d5958c88070aa1b1c1a9cb0b96a487a9",
+      "output": "020c83134445a961138d0fb360c17977ead616295d10e9f781cb5c64c21ddbe3"
+    },
+    "generated/api/valibot/getShopRewardsShopGetSchema.ts": {
+      "source": "2273bf1545656871c9c17edd074bba246f51d91a98570faa8904137e9de7583c",
+      "output": "bd3c0d399839ece042b510a011319108f21282166f74579176587939170211cd"
+    },
+    "generated/api/valibot/getStudentAchievementProgressStudentStudentIdAchievementsGetSchema.ts": {
+      "source": "060fc62b2034c00dd9292daa9373ed34f497d9442c737fc04b475ac4debb930e",
+      "output": "bbea9c9848e0a7bdb3a659ba77f3bc301556508ff51d278f99b8778ebc00d6d0"
+    },
+    "generated/api/valibot/getStudentBalanceByIdStudentStudentIdBalanceGetSchema.ts": {
+      "source": "a2db6acc266761494b81811e1bd25230d2c2b41e9e73977eee0f164c7e177b50",
+      "output": "eff209fb68b7a3999f8acdd119f2043e1e18761ad04ff44b216e05849f5ab8d9"
+    },
+    "generated/api/valibot/getStudentByIdStudentStudentIdGetSchema.ts": {
+      "source": "628059001b21883d249d16bf1773294afe60cebbdbe93a92ffc3ec439fedf4a4",
+      "output": "0a234cb7325433a9a2b2330d1c98468c93fc98ef4eb005c4ff46f4c78b1d150e"
+    },
+    "generated/api/valibot/getStudentCredentialsAuthMeCredentialsGetSchema.ts": {
+      "source": "42fd776749584690523058e541fdd62037cc34c8dabed63a12f753acc3cdd178",
+      "output": "c36d32b596f2d3c67f369e8863000d8f6ad80c41be11354755615fb2ccc10106"
+    },
+    "generated/api/valibot/getStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGetSchema.ts": {
+      "source": "9d9b88ec2fb949c33568f7c7694f8dee79da905b083139148ee209f4c0eda90c",
+      "output": "39ba7dd6005e1a978cc1068ea3789379b9f6609e1e16d5283b6482b88aeba0eb"
+    },
+    "generated/api/valibot/getStudentLongestStreakStudentStudentIdLongestStreakGetSchema.ts": {
+      "source": "7fc461b30e2f174e64d98b1adb9b9a694c6f6013c3a6543503c5f67223213bf6",
+      "output": "76a43c0b38b292202a340dd81cd6aa3d62246f3ff963a0091387c9df184000fc"
+    },
+    "generated/api/valibot/getStudentRewardProgressStudentStudentIdRewardProgressGetSchema.ts": {
+      "source": "2cd2aa504b779099320f9b679febd50975829ec39bd68a7055f45f65b17719d1",
+      "output": "ca66066c6e43998799b9131d3d94111714908fb1250a52ce996b717505a01804"
+    },
+    "generated/api/valibot/getStudentStreakStudentStudentIdStreakGetSchema.ts": {
+      "source": "1143e215cff8c082dd5e8e3a9881cf259863e64e3c48fde0b8318af6450def13",
+      "output": "69a823bf0a2e89bb270f3fd0afb88dd767f04ed76312e929bd5de0d7e9be2699"
+    },
+    "generated/api/valibot/getStudentTransactionHistoryStudentStudentIdTransactionsGetSchema.ts": {
+      "source": "4626184174756d797090c789c684bb315bcb430f9c1cd6a22366bf04cd83551e",
+      "output": "39357d645671bfa97a4582b89c05dc9d676ca5ca9b389f8d79c18b3ef6c25e57"
+    },
+    "generated/api/valibot/getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetSchema.ts": {
+      "source": "9c086e7939c45354007a8bfb2a603b828f26b047ade3d3dd2b8f3fb88caed901",
+      "output": "fef0e3355dbc114e1f6a7b2e9c55717f50c3bb561d42c47e1d82ed0ca14263d5"
+    },
+    "generated/api/valibot/getTeacherGroupsTeacherGroupsGetSchema.ts": {
+      "source": "edd1e51968be8bc0590fbd9077330272f6b33765a6285781a5c13ac5c5782ecf",
+      "output": "86ef6aa6d0ff3e22b415dd0308cc987e3b1a5605cd8fe943dbe1351ecb631b87"
+    },
+    "generated/api/valibot/getTeacherProfileTeacherTeacherIdGetSchema.ts": {
+      "source": "0b0a2186d3e244efaf134fa87ef01feb9fa3f049b3a14c2f1b9066eff9382bd6",
+      "output": "13e8264ca738846bfe15b48f615b7040291bb365415900381d0498a78bf6f4bd"
+    },
+    "generated/api/valibot/getTelegramLinkStatusAuthTelegramStatusGetSchema.ts": {
+      "source": "6d035c0594c1ceb004a5f9a3ede241dcaa9cc1bffc19e9bc4d01936f9c442329",
+      "output": "a5ce553d015b98433bbdde3e9bad522a3e8b99fc8d75fde56e3dc86470e6a053"
+    },
+    "generated/api/valibot/getUserByIdUsersUserIdGetSchema.ts": {
+      "source": "686761b9055bc9290e9e51a4b3139e8feb4f70e0aadbd8110ec8c120483b18f1",
+      "output": "2eb0b7b27023d241b7027a2f1281ef00a9fcc249761c2bdd5ea5cbb3ca487902"
+    },
+    "generated/api/valibot/getUsersUsersGetSchema.ts": {
+      "source": "8c4a229f3b221217455badb839dbbf87db969d39001f9067ac563132c24cea72",
+      "output": "2b78000b4294d19f205366869936193a51a3356155b18451a2a98d3903614308"
+    },
+    "generated/api/valibot/googleAuthorizationResponseSchema.ts": {
+      "source": "f4fda8ed087d5baf0a273cf9cc0a4b7fa0e9710bbf43e3be29f51a5db56281aa",
+      "output": "4e17066d210fe17234989e96979ea8917e338235fefc1a325cb141610de3e21c"
+    },
+    "generated/api/valibot/googleLinkStatusResponseSchema.ts": {
+      "source": "bcf43c50b5da146397e270c997a1b13b36dab4be5660da0bfa7782eb85fe5438",
+      "output": "d92f77d22b9f71323a67dcd90b165ab11ad71a55416b0225a09dfd86790cdd23"
+    },
+    "generated/api/valibot/googleOAuthStatusSchema.ts": {
+      "source": "d5db6695cadbbc7e950a5ac6185645cf7c72b56e99d797744920a8d4a41cdf11",
+      "output": "f2881b10307a9e3174fe2b6c5df78534247ac8355e0c3931b23a14264f4ffb3f"
+    },
+    "generated/api/valibot/googleOAuthStatusesResponseSchema.ts": {
+      "source": "314068a64f8155747131198f6e682e0e8e1151bbaaf729d18050877b83a99733",
+      "output": "6fcfb7de1ed405f38adba77ad21a2b933bf88cbe3da7180e069e8074b04e21b7"
+    },
+    "generated/api/valibot/groupCreateRequestSchema.ts": {
+      "source": "c292b3b417772b9d1c82d0b0ba6be52c62d1edfbd61b7993b00b9b0931bab898",
+      "output": "1eb527b5a106d05e356a4e12be81d339c2a61ff7236f0cd0c2f54a32567e34fb"
+    },
+    "generated/api/valibot/groupPracticeAwardResponseSchema.ts": {
+      "source": "333f032f1da9cc3f8448f50182e9d68c7c6c85d04ad90a1d5e14ff2f728ce08c",
+      "output": "37e81567dbaf0a8462a847c2547e020f41d615575a602e6da606ef141a68283c"
+    },
+    "generated/api/valibot/groupPracticeAwardStudentSchema.ts": {
+      "source": "51e3439fcfc9ea8dd717a2d9e3ab63573c7e8ad8f778d41eed30e987f1f10efb",
+      "output": "0f1e049efc3a56c2105ee29cb6016cc651676abe16cbf15d0ad5491cf530a55a"
+    },
+    "generated/api/valibot/groupResponseSchema.ts": {
+      "source": "2d45a4370e3fbbffcd8f7e0089ad2c2206c1e460af56530840255b93356caec4",
+      "output": "094b426d3cc5d2daf33b48c5c2d441515f48b3effcf679e2d1e5af89f436be13"
+    },
+    "generated/api/valibot/groupStudentAssignmentRequestSchema.ts": {
+      "source": "4dc600289e042eb46fb7ae4ba3f72a3dedfa1cdf722fc87fee3311a641581567",
+      "output": "4b50c317f0272d65949f92890f7887be1a42e60bcd80bf308ada9eded7704229"
+    },
+    "generated/api/valibot/index.ts": {
+      "source": "c415f6ff1dcd0e79f89b26c8acaf51b9cb6a364fae77663dd63c42611fc4331e",
+      "output": "6443d75558b78b8815271ea1ec8913fe8203db823237a48380e1ae38c326cc50"
+    },
+    "generated/api/valibot/loginAuthLoginPostSchema.ts": {
+      "source": "4d549d225987fe29a7475219310a53a2275ac906eb4c0ccae5c2a2dcc6ffee08",
+      "output": "99a05280b62f0522c6417bd34690a2f73c3ba5fed9195170c7427317a8e4f56e"
+    },
+    "generated/api/valibot/loginUserSchema.ts": {
+      "source": "a2206651bccbbc963a3b46523fb17fc42481cba56f81a84521f1a456f5bc16d9",
+      "output": "baac7307a07d0d5e8ec84ab295d6bee3ccd494e24e2da516f30b666f7e242821"
+    },
+    "generated/api/valibot/logoutAuthLogoutPostSchema.ts": {
+      "source": "d7c85c341c7195161c48eda31779ed889c1bf3f92c2bcc3b3b6358b8096932ff",
+      "output": "146b4cc0664b9779ba5b56d076ca5c176e0c3db07d0bf3ac4091807959dd3a20"
+    },
+    "generated/api/valibot/longestStreakResponseSchema.ts": {
+      "source": "69b1aa472f25d08a044f9a61102f8f645e313aeddfa16eb2abba3c547280af05",
+      "output": "551cf47604ced21104be332be907667dac0b7fdf099706107b3789d86f1ad6b4"
+    },
+    "generated/api/valibot/purchasedRewardStatusSchema.ts": {
+      "source": "850b5890412c8e5fa5dff9617aba3085599b4e66ccdf7bfb08ccf270ed447596",
+      "output": "7cf963e299945941d1ba0f042ac467651edcca301b70b11868c86edf13d6b173"
+    },
+    "generated/api/valibot/regenarateStudentAccessCodeStudentStudentIdAccessCodePatchSchema.ts": {
+      "source": "5024714818b97a9c0ad57fe9846c91a4b343fed43c9ba44814b983b0ba62d5f2",
+      "output": "c7b933ceb235e68c30be994504d348b806f83f8cc7e42c9daaa33316eb622bf2"
+    },
+    "generated/api/valibot/registerTeacherTeacherRegisterPostSchema.ts": {
+      "source": "5b1d29e5dc3491fb5fea43de706e90d28a7c992c0b05500b8826736bde01849b",
+      "output": "bccbd20b2914ea7734934fd53f86552b1802c05bf3fe2d64f183e3c30c054182"
+    },
+    "generated/api/valibot/registrationSettingRequestSchema.ts": {
+      "source": "62beedfcd7f6f8383f5382835d04f7d844e11d2e9158e7027cb8cd36c70082cf",
+      "output": "3ff75aa73d7952ba3ce2f9fdd54b7f9f1f3be9c63d9b275cc79e0c9abb1eb5e4"
+    },
+    "generated/api/valibot/registrationSettingResponseSchema.ts": {
+      "source": "0f2ff7e33b3701331c02296bc3d1724e11103fdab8f8dfef711b5c7a6f0007c2",
+      "output": "72541a375ef372f9e22a57da303535ff1a0f82ea4a858bb4dc7dce91303ad764"
+    },
+    "generated/api/valibot/removeGoogleLinkAuthGoogleLinkDeleteSchema.ts": {
+      "source": "4414f1a97177af4bc60c312a0893a6d766602252fb3bfebe893159eea4aa529f",
+      "output": "0c5f0fe929218e5ed0aa0d43052bdc37798ea976d8dbebc3aa7e43656dd10732"
+    },
+    "generated/api/valibot/removeGroupStudentGroupIdGroupIdStudentStudentIdDeleteSchema.ts": {
+      "source": "0e0ffd7c5ad0dc709a535a7b16f393402e05eb03756a703f3de8d433b954571c",
+      "output": "fc640d95154fffedd67f94cb88dbac3ab6d75207736bb8584a41c03dd7555520"
+    },
+    "generated/api/valibot/removeTelegramLinkAuthTelegramLinkDeleteSchema.ts": {
+      "source": "4f568720fa5dffd55e1099dd208480e6b72fc40395bf103b69057d9c1f992e20",
+      "output": "9a79156b2bc5023c9234da064ad07b8f122f5323ef705100ed1d30934a6edfec"
+    },
+    "generated/api/valibot/rewardBuyRequestSchema.ts": {
+      "source": "857d0a02a4bd1606262069b9d8f26dfe49e4cb6c78571bef71fb15b7ae4b59f4",
+      "output": "f3074614b07c1b3c84ebe22373240b6526826e8c710dd3724cf8b36d95312f67"
+    },
+    "generated/api/valibot/rewardBuyResponseSchema.ts": {
+      "source": "25ff1f5b5f6a020c717f3e3ab2867cca07e75539aafc18cfcb09fd249bb00c37",
+      "output": "c6212b29c72cd52c590a8f214b514486a10a7bf05762d6e218412acbf15b8193"
+    },
+    "generated/api/valibot/rewardCreationResponseSchema.ts": {
+      "source": "070aa776c098e31ecd1d6eacfc5ea8c335112c67ae2367d4b05f003071930730",
+      "output": "8cdb323a39c5b02a4ec15deefde3421a3f0ea8c10d7f633bcc8ef2301f675e2a"
+    },
+    "generated/api/valibot/rewardProgressResponseSchema.ts": {
+      "source": "9256b0b0b720e58a3d07572ecbbfc746136dac64470a134b8e4b741c2743205e",
+      "output": "a13181696617553da96fd85dc4130c3898aaed8daf588099ecbe67d96e30762a"
+    },
+    "generated/api/valibot/rewardResponseSchema.ts": {
+      "source": "bd33308332f625359d4844471a84bb039e06b7e93ef66bbe3ebab394943ce3db",
+      "output": "0a76f36986927b1b24f8658f90bf970eb18e88023b34958cc83c65b667ae273c"
+    },
+    "generated/api/valibot/rewardTypeSchema.ts": {
+      "source": "b3e9f8afeaa49cd5056b2532b6d1431ee021a2c2359592fe594610261d9de604",
+      "output": "49830b286e71365ef5bc414271cf208619663a15c9bd8dec68bf2ad24ee528d1"
+    },
+    "generated/api/valibot/rootGetSchema.ts": {
+      "source": "25940db2c8030a0ea8fb283bc22f68a8cb16dc0a5facf8bf8f596ac60d933cb6",
+      "output": "aa34686d93ce78e56a56858140e9b2e7999061e8de59505e492da6ae83f45330"
+    },
+    "generated/api/valibot/showStudentCredentialsStudentStudentIdCredentialsGetSchema.ts": {
+      "source": "eb7490d1d899e231e15eb4ee34e57d173349cbbab09bced32c8bb97efd598b5e",
+      "output": "9f0cd0c10bf24d62e87f642a37d8c09649974156cc645b493caa7de148921927"
+    },
+    "generated/api/valibot/startGoogleLinkAuthGoogleLinkPostSchema.ts": {
+      "source": "870ba35ad67e573908bf89560cc47cbaa802922b77c4de6ad83a57fc5fe6d9f8",
+      "output": "2dec09bb987992175ea61af50960ac7a2277d9094615bf3afa307b4bf537adca"
+    },
+    "generated/api/valibot/startStudentStreakStudentStudentIdStreakStartPostSchema.ts": {
+      "source": "ff78937f9adfb4233dc2c407005aacc3b0c62c8d902a57d02a86b021f37f2787",
+      "output": "63b82f3dec9388c791a7aaa55ca9c4946b0969761c389f60a26827e38b50ae69"
+    },
+    "generated/api/valibot/startTelegramLinkAuthTelegramLinkPostSchema.ts": {
+      "source": "9f77a18adb5c68ece8bcc8fade71575aec47958e660d82552e036a53b3c6dd5d",
+      "output": "a30c7306ca0614722561112c7bb31859bed277c395c771e5e109b44a8e5afc53"
+    },
+    "generated/api/valibot/streakDaysUpdateSchema.ts": {
+      "source": "5763029381e5f76391ad6c8583b60ab97f00c86747633280dbb5de19362e7e5e",
+      "output": "6f92dc75b7dbdb3f946f822b625348c91b640d865026e80729bd505a23d87d35"
+    },
+    "generated/api/valibot/streakResponseSchema.ts": {
+      "source": "31739e01fbfa8d2a16fd07a3466212b11cd5aa90aa2ab0329cee669bff097e44",
+      "output": "c0991f59d8a003c3db133534d568d7625a6fe33283ca3a8dbdf04d7f8283b2d6"
+    },
+    "generated/api/valibot/studentAchievementProgressResponseSchema.ts": {
+      "source": "3ee5b623f730708f7219248517c92e1cc1dd5bc442023034fa31c9596d383b2c",
+      "output": "379a19a3d83eb1c4dd89f1aeda8d7872286ad9cff755f6e83f3738d9050a534a"
+    },
+    "generated/api/valibot/studentAvatarEditRequestSchema.ts": {
+      "source": "6b645e82d53b68bb17390734dc56073540ef471bacf25132d373123460a73a7f",
+      "output": "1e222bd27a1b6cbf73ea5c36b830c7522272ce2a3a77ea86744e995591c735ae"
+    },
+    "generated/api/valibot/studentCreateRequestSchema.ts": {
+      "source": "e2a734bbc8d504876b2d19cfb10f012b720466b939907b536bde0ef2bf704e34",
+      "output": "8492c854001e99fefda250dfc3c82a893a1a6de70b7342ead78bb1d5d4f0adb4"
+    },
+    "generated/api/valibot/studentCredentialsResponseSchema.ts": {
+      "source": "6b5da0d7af49ea0793d787c852bed268228691a4211512f4afd8e813c6e74998",
+      "output": "f41c2d6759a22e9c2e96f4a9b2744c85b2195a7863cdcbd88fcf6ceb59d58af9"
+    },
+    "generated/api/valibot/studentGoalChangeRequestSchema.ts": {
+      "source": "04244bfa00bb694187cca82eb18cdf1ce51a9e6072da31e036b6d7e0496380d8",
+      "output": "9a16cc0bf505bb3e908a8fd6b6fcc055d03a253badc017176eea07e5c65e6042"
+    },
+    "generated/api/valibot/studentGoalChangeResponseSchema.ts": {
+      "source": "afe67ee60a3a80720f7603cfdce315a8a6dfbd84861d4b5bee8b632e7cc316fd",
+      "output": "6e90fbd9506f1421485475585834f8a6b24e8ba7385a69632ffd723261276167"
+    },
+    "generated/api/valibot/studentNicknameEditRequestSchema.ts": {
+      "source": "313f63b55b1b23e5b1c4e0f7bd0c63537fe74d8b24ac4317bc3a1d7f276b4016",
+      "output": "a14b264b6d8680d51dbab57f166136f42b67d812cc34f9513f8fbff25db790a5"
+    },
+    "generated/api/valibot/studentProfileResponseSchema.ts": {
+      "source": "fe3a2423f0cc880faea0bf20182ee875bc524195cc5cab063eabbae787b88a64",
+      "output": "204b70bc3d8093e4f1e8d760d1d8868fecb19ef4f4dcd38d04257b73d35b222a"
+    },
+    "generated/api/valibot/studentPurchasedRewardResponseSchema.ts": {
+      "source": "440122697cf1baf45330bdc3d40938b499f63ce65430ac645794793f659e7b4d",
+      "output": "f312786932843be963d0f0cd844d2c4946d6c96f04062dfad772d43ed21afb8c"
+    },
+    "generated/api/valibot/studentResponseSchema.ts": {
+      "source": "f41a8bdba7dcbc4f0c4d63a36d7420568bf8bdcaab464d2b473d13cbdc37faa5",
+      "output": "ac8d677331023944874195a6ecbaec4802ec3b4f942c276001617933bc35cb42"
+    },
+    "generated/api/valibot/taskTypeSchema.ts": {
+      "source": "9639b716be4f841540562333a8aedeca623b5d214e31a0d8ef3a1269d2b9e430",
+      "output": "d058aac324c60dd30f35f006b719411ae73dfc1647353e1a50480ffe7b555a75"
+    },
+    "generated/api/valibot/teacherAssignmentRequestSchema.ts": {
+      "source": "16c88129beda4c35d41a92622b37a41319e8e310efcad2020a9bf592a1ae32fd",
+      "output": "0a6193fcbee5367aacf58fdd2c69238affb950b2267ff12f870208a638e02c8e"
+    },
+    "generated/api/valibot/teacherGroupProfileSchema.ts": {
+      "source": "62040d83aa30ae10fd9c19f59274b4b4eb200321ab20993401591ae348224628",
+      "output": "cb6eeb2b934935fd0bd38c29bde6dee8bded338e609ccdc66b4707ec10cc6ecd"
+    },
+    "generated/api/valibot/teacherProfileResponseSchema.ts": {
+      "source": "7cc74d8845c681af8e30087b80dc65006a74dcecc2c6ebbbe3f42192593fa852",
+      "output": "e10928e0bcecc2c0b01d9ff8ee04e75fc45f8276a08ba3b04e85cc425c1f4240"
+    },
+    "generated/api/valibot/teacherRegistrationRequestSchema.ts": {
+      "source": "685e119b243ba618f417da5cd180788ce4430d4c7acc5228829cac3008493d49",
+      "output": "e7e6db2594e103ba1de54ed186c591b84d561154a2b2c94f31eca002277a1bc7"
+    },
+    "generated/api/valibot/teacherRegistrationResponseSchema.ts": {
+      "source": "1029de29320c96c620b14f19ebffe1f591167fb13ee7f66020e89f4bff3e0c87",
+      "output": "26d0d259e2d281cd99f31cf1be8cd172ad8237bcce4067ecbfe3250431d097e9"
+    },
+    "generated/api/valibot/updateOpenRegistrationAdminSettingsOpenRegistrationPutSchema.ts": {
+      "source": "a21d58a10ec43a02af3728717db0496a98606889bc3f5752e7a1fe89e8a04c9b",
+      "output": "48e2861ea250a8e4b93ca7db7ced87d64ca6b6154c04ba643e88ded9747812ac"
+    },
+    "generated/api/valibot/updateStudentStreakStudentStudentIdStreakPatchSchema.ts": {
+      "source": "402688c94ec3b4a0bfa5262c27c7fdf5a78a1216ee1c53cc0f9f685b71be61b4",
+      "output": "70a721b91b11411e7806f02ab8391116d4647c2b15dd0dfa5188ba995429e342"
+    },
+    "generated/api/valibot/userLoginRequestSchema.ts": {
+      "source": "1d984fec8c1a14f3b65962c373c0459841ce232489584958b561a988eda30c2c",
+      "output": "1cb9007f2589c2594d148127ed297201ea4376312237750e6f53a73e9beeeb92"
+    },
+    "generated/api/valibot/userLoginResponseSchema.ts": {
+      "source": "105a50e32d45f24e3107643ba2efd3fea85caea91dfea86160381902d1ff3bc1",
+      "output": "871dfbe6d5c7eea18663e4ab7c0717f5a87f0830a6c0ca76d46ae470aa91923e"
+    },
+    "generated/api/valibot/userLogoutResponseSchema.ts": {
+      "source": "96bf0f2cdba232b10804cab0edbb8ae9b43f1aa2ea454cac3cd4fb7dfa226a7b",
+      "output": "786981f197f0a2a7914bdeab7f0ed9717152f4be73afcc60215baace793248a6"
+    },
+    "generated/api/valibot/userResponseSchema.ts": {
+      "source": "be4ce5251f29cc0742375d44e384fda1c57bdaf6f402e7bee17fa62bd7ebf8f9",
+      "output": "d5c159d54e836e6a99a66d73723c2fa7af5b034fba0503d7418a4e7d34528dc5"
+    },
+    "generated/api/valibot/userRoleSchema.ts": {
+      "source": "da35bce79abf9b5b9f59cc946205b6b8964408cda18886775cda3f56331f10e0",
+      "output": "eba5e49ba453a112cf22941a7631feb2785ff6f508daef88eacd3300f74c61c9"
+    },
+    "generated/api/valibot/validationErrorSchema.ts": {
+      "source": "7c44526fc13e6538c03db5cdc8b6d863f9f4a02b98216ce37e932436b327fb78",
+      "output": "34af5ef33fd46aa5a9b030ec7346de58faec2066d7239df6d080512792d85f74"
+    }
+  }
+}

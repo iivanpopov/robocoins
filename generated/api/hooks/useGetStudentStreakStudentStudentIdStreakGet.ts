@@ -4,18 +4,29 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetStudentStreakStudentStudentIdStreakGetOptions, GetStudentStreakStudentStudentIdStreakGetStatus200, GetStudentStreakStudentStudentIdStreakGetStatus422 } from '../types/GetStudentStreakStudentStudentIdStreakGet'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StreakResponse } from '../types/StreakResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getStudentStreakStudentStudentIdStreakGet } from '../clients/getStudentStreakStudentStudentIdStreakGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetStudentStreakStudentStudentIdStreakGetOptions = {
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
+
 export const getStudentStreakStudentStudentIdStreakGetQueryKey = ({ path }: Omit<GetStudentStreakStudentStudentIdStreakGetOptions, 'headers'>) => [{ url: '/student/:student_id/streak', params: path }] as const
 
-type GetStudentStreakStudentStudentIdStreakGetQueryKey = ReturnType<typeof getStudentStreakStudentStudentIdStreakGetQueryKey>
+export type GetStudentStreakStudentStudentIdStreakGetQueryKey = ReturnType<typeof getStudentStreakStudentStudentIdStreakGetQueryKey>
 
 export function getStudentStreakStudentStudentIdStreakGetQueryOptions({ path }: GetStudentStreakStudentStudentIdStreakGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getStudentStreakStudentStudentIdStreakGetQueryKey({ path })
-  return queryOptions<GetStudentStreakStudentStudentIdStreakGetStatus200, ResponseErrorConfig<GetStudentStreakStudentStudentIdStreakGetStatus422>, GetStudentStreakStudentStudentIdStreakGetStatus200, typeof queryKey>({
+  return queryOptions<StreakResponse, ResponseErrorConfig<HTTPValidationError>, StreakResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getStudentStreakStudentStudentIdStreakGet({ ...config, path, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +38,8 @@ export function getStudentStreakStudentStudentIdStreakGetQueryOptions({ path }: 
  * `GET /student/{student_id}/streak`
  * @summary Get Student Streak
  */
-export function useGetStudentStreakStudentStudentIdStreakGet<TData = GetStudentStreakStudentStudentIdStreakGetStatus200, TQueryData = GetStudentStreakStudentStudentIdStreakGetStatus200, TQueryKey extends QueryKey = GetStudentStreakStudentStudentIdStreakGetQueryKey>({ path }: { path: GetStudentStreakStudentStudentIdStreakGetOptions['path'] | (() => GetStudentStreakStudentStudentIdStreakGetOptions['path']) }, options: {
-  query?: Partial<QueryObserverOptions<GetStudentStreakStudentStudentIdStreakGetStatus200, ResponseErrorConfig<GetStudentStreakStudentStudentIdStreakGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetStudentStreakStudentStudentIdStreakGet<TData = StreakResponse, TQueryData = StreakResponse, TQueryKey extends QueryKey = GetStudentStreakStudentStudentIdStreakGetQueryKey>({ path }: { path: GetStudentStreakStudentStudentIdStreakGetOptions['path'] | (() => GetStudentStreakStudentStudentIdStreakGetOptions['path']) }, options: {
+  query?: Partial<QueryObserverOptions<StreakResponse, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +51,7 @@ export function useGetStudentStreakStudentStudentIdStreakGet<TData = GetStudentS
    ...getStudentStreakStudentStudentIdStreakGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetStudentStreakStudentStudentIdStreakGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

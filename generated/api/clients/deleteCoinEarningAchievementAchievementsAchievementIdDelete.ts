@@ -4,15 +4,27 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, DeleteCoinEarningAchievementAchievementsAchievementIdDeleteResponses } from '../types/DeleteCoinEarningAchievementAchievementsAchievementIdDelete'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type DeleteCoinEarningAchievementAchievementsAchievementIdDeleteResponses = {
+  '204': unknown;
+  '422': HTTPValidationError;
+}
 
 /**
  * `DELETE /achievements/{achievement_id}`
  * @summary Delete Coin Earning Achievement
  */
-export function deleteCoinEarningAchievementAchievementsAchievementIdDelete<ThrowOnError extends boolean = true>(options: Options<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteOptions, ThrowOnError>): Unwrappable<RequestResult<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteResponses, ThrowOnError>> {
+export function deleteCoinEarningAchievementAchievementsAchievementIdDelete<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  achievement_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteResponses, ThrowOnError>({ method: 'DELETE', url: '/achievements/{achievement_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteResponses, ThrowOnError>>(apiClient<DeleteCoinEarningAchievementAchievementsAchievementIdDeleteResponses, ThrowOnError>({ method: 'DELETE', url: '/achievements/{achievement_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

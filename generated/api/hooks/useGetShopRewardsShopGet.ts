@@ -4,18 +4,32 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetShopRewardsShopGetOptions, GetShopRewardsShopGetStatus200, GetShopRewardsShopGetStatus422 } from '../types/GetShopRewardsShopGet'
+import type { CourseCategoryKey } from '../types/CourseCategory'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { RewardResponse } from '../types/RewardResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getShopRewardsShopGet } from '../clients/getShopRewardsShopGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetShopRewardsShopGetOptions = {
+  body?: never;
+  path?: never;
+  query?: ({
+  course_category?: CourseCategoryKey | null;
+});
+  headers?: never;
+}
+
+type GetShopRewardsShopGetStatus200 = RewardResponse[]
+
 export const getShopRewardsShopGetQueryKey = ({ query }: Omit<GetShopRewardsShopGetOptions, 'headers'> = {}) => [{ url: '/shop' }, ...(query ? [query] : [])] as const
 
-type GetShopRewardsShopGetQueryKey = ReturnType<typeof getShopRewardsShopGetQueryKey>
+export type GetShopRewardsShopGetQueryKey = ReturnType<typeof getShopRewardsShopGetQueryKey>
 
 export function getShopRewardsShopGetQueryOptions({ query }: GetShopRewardsShopGetOptions = {}, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getShopRewardsShopGetQueryKey({ query })
-  return queryOptions<GetShopRewardsShopGetStatus200, ResponseErrorConfig<GetShopRewardsShopGetStatus422>, GetShopRewardsShopGetStatus200, typeof queryKey>({
+  return queryOptions<GetShopRewardsShopGetStatus200, ResponseErrorConfig<HTTPValidationError>, GetShopRewardsShopGetStatus200, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getShopRewardsShopGet({ ...config, query, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -28,7 +42,7 @@ export function getShopRewardsShopGetQueryOptions({ query }: GetShopRewardsShopG
  * @summary Get Shop Rewards
  */
 export function useGetShopRewardsShopGet<TData = GetShopRewardsShopGetStatus200, TQueryData = GetShopRewardsShopGetStatus200, TQueryKey extends QueryKey = GetShopRewardsShopGetQueryKey>({ query }: { query?: GetShopRewardsShopGetOptions['query'] | (() => GetShopRewardsShopGetOptions['query']) } = {}, options: {
-  query?: Partial<QueryObserverOptions<GetShopRewardsShopGetStatus200, ResponseErrorConfig<GetShopRewardsShopGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+  query?: Partial<QueryObserverOptions<GetShopRewardsShopGetStatus200, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +54,7 @@ export function useGetShopRewardsShopGet<TData = GetShopRewardsShopGetStatus200,
    ...getShopRewardsShopGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetShopRewardsShopGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

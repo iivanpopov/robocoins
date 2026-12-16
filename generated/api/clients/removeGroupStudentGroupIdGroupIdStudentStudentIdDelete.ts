@@ -4,15 +4,29 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponses } from '../types/RemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
+import type { GroupResponse } from '../types/GroupResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponses = {
+  '200': GroupResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `DELETE /group/id/{group_id}/student/{student_id}`
  * @summary Remove Group Student
  */
-export function removeGroupStudentGroupIdGroupIdStudentStudentIdDelete<ThrowOnError extends boolean = true>(options: Options<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, ThrowOnError>): Unwrappable<RequestResult<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponses, ThrowOnError>> {
+export function removeGroupStudentGroupIdGroupIdStudentStudentIdDelete<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  group_id: number;
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponses, ThrowOnError>({ method: 'DELETE', url: '/group/id/{group_id}/student/{student_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponses, ThrowOnError>>(apiClient<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteResponses, ThrowOnError>({ method: 'DELETE', url: '/group/id/{group_id}/student/{student_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

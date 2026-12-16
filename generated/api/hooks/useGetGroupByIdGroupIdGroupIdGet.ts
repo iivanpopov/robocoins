@@ -4,18 +4,29 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetGroupByIdGroupIdGroupIdGetOptions, GetGroupByIdGroupIdGroupIdGetStatus200, GetGroupByIdGroupIdGroupIdGetStatus422 } from '../types/GetGroupByIdGroupIdGroupIdGet'
+import type { GroupResponse } from '../types/GroupResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getGroupByIdGroupIdGroupIdGet } from '../clients/getGroupByIdGroupIdGroupIdGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetGroupByIdGroupIdGroupIdGetOptions = {
+  body?: never;
+  path: ({
+  group_id: number;
+});
+  query?: never;
+  headers?: never;
+}
+
 export const getGroupByIdGroupIdGroupIdGetQueryKey = ({ path }: Omit<GetGroupByIdGroupIdGroupIdGetOptions, 'headers'>) => [{ url: '/group/id/:group_id', params: path }] as const
 
-type GetGroupByIdGroupIdGroupIdGetQueryKey = ReturnType<typeof getGroupByIdGroupIdGroupIdGetQueryKey>
+export type GetGroupByIdGroupIdGroupIdGetQueryKey = ReturnType<typeof getGroupByIdGroupIdGroupIdGetQueryKey>
 
 export function getGroupByIdGroupIdGroupIdGetQueryOptions({ path }: GetGroupByIdGroupIdGroupIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getGroupByIdGroupIdGroupIdGetQueryKey({ path })
-  return queryOptions<GetGroupByIdGroupIdGroupIdGetStatus200, ResponseErrorConfig<GetGroupByIdGroupIdGroupIdGetStatus422>, GetGroupByIdGroupIdGroupIdGetStatus200, typeof queryKey>({
+  return queryOptions<GroupResponse, ResponseErrorConfig<HTTPValidationError>, GroupResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getGroupByIdGroupIdGroupIdGet({ ...config, path, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +38,8 @@ export function getGroupByIdGroupIdGroupIdGetQueryOptions({ path }: GetGroupById
  * `GET /group/id/{group_id}`
  * @summary Get Group By Id
  */
-export function useGetGroupByIdGroupIdGroupIdGet<TData = GetGroupByIdGroupIdGroupIdGetStatus200, TQueryData = GetGroupByIdGroupIdGroupIdGetStatus200, TQueryKey extends QueryKey = GetGroupByIdGroupIdGroupIdGetQueryKey>({ path }: { path: GetGroupByIdGroupIdGroupIdGetOptions['path'] | (() => GetGroupByIdGroupIdGroupIdGetOptions['path']) }, options: {
-  query?: Partial<QueryObserverOptions<GetGroupByIdGroupIdGroupIdGetStatus200, ResponseErrorConfig<GetGroupByIdGroupIdGroupIdGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetGroupByIdGroupIdGroupIdGet<TData = GroupResponse, TQueryData = GroupResponse, TQueryKey extends QueryKey = GetGroupByIdGroupIdGroupIdGetQueryKey>({ path }: { path: GetGroupByIdGroupIdGroupIdGetOptions['path'] | (() => GetGroupByIdGroupIdGroupIdGetOptions['path']) }, options: {
+  query?: Partial<QueryObserverOptions<GroupResponse, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +51,7 @@ export function useGetGroupByIdGroupIdGroupIdGet<TData = GetGroupByIdGroupIdGrou
    ...getGroupByIdGroupIdGroupIdGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetGroupByIdGroupIdGroupIdGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

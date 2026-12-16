@@ -8,12 +8,10 @@ import type { BalanceTransactionResponse } from './BalanceTransactionResponse'
 export type BalanceChangeResponse = {
   /**
    * @default 'success'
-   * @type string | undefined
    */
   status?: string;
   /**
    * @default 200
-   * @type integer | undefined
    */
   code?: number;
   balance: number;

@@ -10,6 +10,7 @@ export const BalanceChangeReasons = {
   DisciplineBreakdown: 'discipline_breakdown',
   MiddleLevelViolation: 'middle_level_violation',
   SeriousViolation: 'serious_violation',
+  RewardPurchase: 'reward_purchase',
 } as const;
 
 export type BalanceChangeReasonsKey = (typeof BalanceChangeReasons)[keyof typeof BalanceChangeReasons]

@@ -4,18 +4,30 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions, GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus200, GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus422 } from '../types/GetBalanceLeaderboardStudentLeaderboardBalanceGet'
+import type { BalanceLeaderboardResponse } from '../types/BalanceLeaderboardResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getBalanceLeaderboardStudentLeaderboardBalanceGet } from '../clients/getBalanceLeaderboardStudentLeaderboardBalanceGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions = {
+  body?: never;
+  path?: never;
+  query?: ({
+  limit?: number;
+  offset?: number;
+});
+  headers?: never;
+}
+
 export const getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey = ({ query }: Omit<GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions, 'headers'> = {}) => [{ url: '/student/leaderboard/balance' }, ...(query ? [query] : [])] as const
 
-type GetBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey = ReturnType<typeof getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey>
+export type GetBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey = ReturnType<typeof getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey>
 
 export function getBalanceLeaderboardStudentLeaderboardBalanceGetQueryOptions({ query }: GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions = {}, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey({ query })
-  return queryOptions<GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus200, ResponseErrorConfig<GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus422>, GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus200, typeof queryKey>({
+  return queryOptions<BalanceLeaderboardResponse, ResponseErrorConfig<HTTPValidationError>, BalanceLeaderboardResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getBalanceLeaderboardStudentLeaderboardBalanceGet({ ...config, query, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +39,8 @@ export function getBalanceLeaderboardStudentLeaderboardBalanceGetQueryOptions({ 
  * `GET /student/leaderboard/balance`
  * @summary Get Balance Leaderboard
  */
-export function useGetBalanceLeaderboardStudentLeaderboardBalanceGet<TData = GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus200, TQueryData = GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus200, TQueryKey extends QueryKey = GetBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey>({ query }: { query?: GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions['query'] | (() => GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions['query']) } = {}, options: {
-  query?: Partial<QueryObserverOptions<GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus200, ResponseErrorConfig<GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetBalanceLeaderboardStudentLeaderboardBalanceGet<TData = BalanceLeaderboardResponse, TQueryData = BalanceLeaderboardResponse, TQueryKey extends QueryKey = GetBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey>({ query }: { query?: GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions['query'] | (() => GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions['query']) } = {}, options: {
+  query?: Partial<QueryObserverOptions<BalanceLeaderboardResponse, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +52,7 @@ export function useGetBalanceLeaderboardStudentLeaderboardBalanceGet<TData = Get
    ...getBalanceLeaderboardStudentLeaderboardBalanceGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetBalanceLeaderboardStudentLeaderboardBalanceGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

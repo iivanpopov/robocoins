@@ -4,16 +4,27 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus200, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus422 } from '../types/ChangeStudentBalanceStudentStudentIdBalanceTransactionsPost'
+import type { BalanceChangeRequest } from '../types/BalanceChangeRequest'
+import type { BalanceChangeResponse } from '../types/BalanceChangeResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { changeStudentBalanceStudentStudentIdBalanceTransactionsPost } from '../clients/changeStudentBalanceStudentStudentIdBalanceTransactionsPost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions = {
+  body: BalanceChangeRequest;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
 
 export const changeStudentBalanceStudentStudentIdBalanceTransactionsPostMutationKey = () => [{ url: '/student/:student_id/balance/transactions' }] as const
 
 export function changeStudentBalanceStudentStudentIdBalanceTransactionsPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = changeStudentBalanceStudentStudentIdBalanceTransactionsPostMutationKey()
-  return mutationOptions<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus200, ResponseErrorConfig<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus422>, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, TContext>({
+  return mutationOptions<BalanceChangeResponse, ResponseErrorConfig<HTTPValidationError>, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, TContext>({
     mutationKey,
     mutationFn: async({ path, body }) => {
       return changeStudentBalanceStudentStudentIdBalanceTransactionsPost({ ...config, path, body, throwOnError: true }).unwrap()
@@ -26,18 +37,18 @@ export function changeStudentBalanceStudentStudentIdBalanceTransactionsPostMutat
  * @summary Change Student Balance
  */
 export function useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost<TContext>(options: {
-  mutation?: UseMutationOptions<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus200, ResponseErrorConfig<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus422>, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<BalanceChangeResponse, ResponseErrorConfig<HTTPValidationError>, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? changeStudentBalanceStudentStudentIdBalanceTransactionsPostMutationKey()
 
-  const baseOptions = changeStudentBalanceStudentStudentIdBalanceTransactionsPostMutationOptions(config) as UseMutationOptions<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus200, ResponseErrorConfig<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus422>, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, TContext>
+  const baseOptions = changeStudentBalanceStudentStudentIdBalanceTransactionsPostMutationOptions(config) as UseMutationOptions<BalanceChangeResponse, ResponseErrorConfig<HTTPValidationError>, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, TContext>
 
-  return useMutation<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus200, ResponseErrorConfig<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus422>, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, TContext>({
+  return useMutation<BalanceChangeResponse, ResponseErrorConfig<HTTPValidationError>, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus200, ResponseErrorConfig<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostStatus422>, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, TContext>
+  }, queryClient) as UseMutationResult<BalanceChangeResponse, ResponseErrorConfig<HTTPValidationError>, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, TContext>
 }

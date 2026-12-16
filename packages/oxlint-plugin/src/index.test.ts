@@ -458,6 +458,57 @@ export const load = () => import('#/routes/-schemas/name')`,
 export const user = v.string()
 `,
   )
+  writeFixture(
+    'src/schemas/factory-schema.ts',
+    `import * as v from 'valibot'
+export const createAmountSchema = (msg: string) => v.pipe(v.string(), v.minLength(1, msg))
+`,
+  )
+  writeFixture(
+    'src/hooks/use-dynamic-schema.ts',
+    `import * as v from 'valibot'
+declare const useForm: (opts: { schema: unknown }) => unknown
+declare const createSchema: () => unknown
+declare const t: (key: string) => string
+export const useDynamicSchema = () => {
+  const inlineSchema = v.object({ name: v.pipe(v.string(), v.minLength(1, t('name.required'))) })
+  return useForm({ schema: createSchema() }) ?? inlineSchema
+}
+`,
+  )
+  writeFixture(
+    'src/lib/static-schema-good.ts',
+    `import * as v from 'valibot'
+declare const useForm: (opts: { schema: unknown }) => unknown
+export const StaticFormSchema = v.object({
+  amount: v.pipe(v.string(), v.minLength(1, 'amount.required')),
+})
+export const parseStatic = (value: unknown) => v.safeParse(StaticFormSchema, value)
+export const runForm = () => useForm({ schema: StaticFormSchema })
+`,
+  )
+
+  writeFixture(
+    'src/schemas/type-placement-bad.ts',
+    `import * as v from 'valibot'
+export const FirstSchema = v.object({ name: v.string() })
+export const SecondSchema = v.object({ count: v.number() })
+export type First = v.InferOutput<typeof FirstSchema>
+export type FirstInput = v.InferInput<typeof FirstSchema>
+export type Second = v.InferOutput<typeof SecondSchema>
+`,
+  )
+  writeFixture(
+    'src/schemas/type-placement-good.ts',
+    `import * as v from 'valibot'
+export const FirstSchema = v.object({ name: v.string() })
+export type First = v.InferOutput<typeof FirstSchema>
+export type FirstInput = v.InferInput<typeof FirstSchema>
+
+export const SecondSchema = v.object({ count: v.number() })
+export type Second = v.InferOutput<typeof SecondSchema>
+`,
+  )
 
   let rawOutput = ''
   try {
@@ -500,7 +551,7 @@ afterAll(() => {
   }
 })
 
-it('exports architecture, style, and combined presets covering all 20 rules without overlap', () => {
+it('exports architecture, style, and combined presets covering all 22 rules without overlap', () => {
   const allPluginRules = Object.keys(plugin.rules).map((rule) => `robocoins/${rule}`)
   const archRules = Object.keys(robocoinsArchitectureConfig.rules ?? {}).filter((rule) =>
     rule.startsWith('robocoins/'),
@@ -512,7 +563,7 @@ it('exports architecture, style, and combined presets covering all 20 rules with
     rule.startsWith('robocoins/'),
   )
 
-  expect(allPluginRules).toHaveLength(20)
+  expect(allPluginRules).toHaveLength(22)
   expect(archRules.filter((rule) => styleRules.includes(rule))).toEqual([])
   expect([...archRules, ...styleRules].toSorted()).toEqual(allPluginRules.toSorted())
   expect(combinedRules.toSorted()).toEqual(allPluginRules.toSorted())
@@ -691,4 +742,22 @@ it('enforces slice-exports for hooks, constants, enums, and schemas', () => {
   expect(getRuleCodes('src/constants/status.ts')).toContain('robocoins(slice-exports)')
   expect(getRuleCodes('src/schemas/index.ts')).toContain('robocoins(slice-exports)')
   expect(getRuleCodes('src/schemas/bad-schema.ts')).toContain('robocoins(slice-exports)')
+  expect(getRuleCodes('src/schemas/factory-schema.ts')).toContain('robocoins(slice-exports)')
+})
+
+it('enforces no-dynamic-valibot-schema on factories, hook schemas, t() messages, and useForm calls', () => {
+  expect(getRuleCodes('src/schemas/factory-schema.ts')).toContain(
+    'robocoins(no-dynamic-valibot-schema)',
+  )
+  const hookCodes = getRuleCodes('src/hooks/use-dynamic-schema.ts')
+  expect(hookCodes.filter((code) => code === 'robocoins(no-dynamic-valibot-schema)')).toHaveLength(
+    3,
+  )
+  expect(getRuleCodes('src/lib/static-schema-good.ts')).toEqual([])
+})
+
+it('enforces schema-type-placement immediately after each schema', () => {
+  const badCodes = getRuleCodes('src/schemas/type-placement-bad.ts')
+  expect(badCodes.filter((code) => code === 'robocoins(schema-type-placement)')).toHaveLength(3)
+  expect(getRuleCodes('src/schemas/type-placement-good.ts')).toEqual([])
 })

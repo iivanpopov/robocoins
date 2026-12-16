@@ -4,18 +4,29 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions, GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus200, GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus422 } from '../types/GetStudentLongestStreakStudentStudentIdLongestStreakGet'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { LongestStreakResponse } from '../types/LongestStreakResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getStudentLongestStreakStudentStudentIdLongestStreakGet } from '../clients/getStudentLongestStreakStudentStudentIdLongestStreakGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions = {
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
+
 export const getStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey = ({ path }: Omit<GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions, 'headers'>) => [{ url: '/student/:student_id/longest-streak', params: path }] as const
 
-type GetStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey = ReturnType<typeof getStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey>
+export type GetStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey = ReturnType<typeof getStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey>
 
 export function getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions({ path }: GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey({ path })
-  return queryOptions<GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus200, ResponseErrorConfig<GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus422>, GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus200, typeof queryKey>({
+  return queryOptions<LongestStreakResponse, ResponseErrorConfig<HTTPValidationError>, LongestStreakResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getStudentLongestStreakStudentStudentIdLongestStreakGet({ ...config, path, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +38,8 @@ export function getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOpti
  * `GET /student/{student_id}/longest-streak`
  * @summary Get Student Longest Streak
  */
-export function useGetStudentLongestStreakStudentStudentIdLongestStreakGet<TData = GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus200, TQueryData = GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus200, TQueryKey extends QueryKey = GetStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey>({ path }: { path: GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions['path'] | (() => GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions['path']) }, options: {
-  query?: Partial<QueryObserverOptions<GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus200, ResponseErrorConfig<GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetStudentLongestStreakStudentStudentIdLongestStreakGet<TData = LongestStreakResponse, TQueryData = LongestStreakResponse, TQueryKey extends QueryKey = GetStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey>({ path }: { path: GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions['path'] | (() => GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions['path']) }, options: {
+  query?: Partial<QueryObserverOptions<LongestStreakResponse, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +51,7 @@ export function useGetStudentLongestStreakStudentStudentIdLongestStreakGet<TData
    ...getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetStudentLongestStreakStudentStudentIdLongestStreakGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

@@ -7,7 +7,7 @@ export type BalanceLeaderboardEntry = {
   rank: number;
   student_id: number;
   name: string;
-  avatar?: string | (null | null);
+  avatar?: string | null;
   balance: number;
   course_names: string[];
 }

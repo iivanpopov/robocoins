@@ -4,15 +4,27 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { CreateCoinEarningAchievementAchievementsPostOptions, CreateCoinEarningAchievementAchievementsPostResponses } from '../types/CreateCoinEarningAchievementAchievementsPost'
+import type { AchievementCreateRequest } from '../types/AchievementCreateRequest'
+import type { AchievementResponse } from '../types/AchievementResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type CreateCoinEarningAchievementAchievementsPostResponses = {
+  '201': AchievementResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `POST /achievements`
  * @summary Create Coin Earning Achievement
  */
-export function createCoinEarningAchievementAchievementsPost<ThrowOnError extends boolean = true>(options: Options<CreateCoinEarningAchievementAchievementsPostOptions, ThrowOnError>): Unwrappable<RequestResult<CreateCoinEarningAchievementAchievementsPostResponses, ThrowOnError>> {
+export function createCoinEarningAchievementAchievementsPost<ThrowOnError extends boolean = true>(options: Options<({
+  body: AchievementCreateRequest;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<CreateCoinEarningAchievementAchievementsPostResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<CreateCoinEarningAchievementAchievementsPostResponses, ThrowOnError>({ method: 'POST', url: '/achievements', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<CreateCoinEarningAchievementAchievementsPostResponses, ThrowOnError>>(apiClient<CreateCoinEarningAchievementAchievementsPostResponses, ThrowOnError>({ method: 'POST', url: '/achievements', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

@@ -4,18 +4,19 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetStudentCredentialsAuthMeCredentialsGetStatus200 } from '../types/GetStudentCredentialsAuthMeCredentialsGet'
+import type { StudentCredentialsResponse } from '../types/StudentCredentialsResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getStudentCredentialsAuthMeCredentialsGet } from '../clients/getStudentCredentialsAuthMeCredentialsGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
 export const getStudentCredentialsAuthMeCredentialsGetQueryKey = () => [{ url: '/auth/me/credentials' }] as const
 
-type GetStudentCredentialsAuthMeCredentialsGetQueryKey = ReturnType<typeof getStudentCredentialsAuthMeCredentialsGetQueryKey>
+export type GetStudentCredentialsAuthMeCredentialsGetQueryKey = ReturnType<typeof getStudentCredentialsAuthMeCredentialsGetQueryKey>
 
 export function getStudentCredentialsAuthMeCredentialsGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getStudentCredentialsAuthMeCredentialsGetQueryKey()
-  return queryOptions<GetStudentCredentialsAuthMeCredentialsGetStatus200, ResponseErrorConfig<Error>, GetStudentCredentialsAuthMeCredentialsGetStatus200, typeof queryKey>({
+  return queryOptions<StudentCredentialsResponse, ResponseErrorConfig<Error>, StudentCredentialsResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getStudentCredentialsAuthMeCredentialsGet({ ...config, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -28,8 +29,8 @@ export function getStudentCredentialsAuthMeCredentialsGetQueryOptions(config: Pa
  * @description Students can view only their own credentials
  * @summary Get Student Credentials
  */
-export function useGetStudentCredentialsAuthMeCredentialsGet<TData = GetStudentCredentialsAuthMeCredentialsGetStatus200, TQueryData = GetStudentCredentialsAuthMeCredentialsGetStatus200, TQueryKey extends QueryKey = GetStudentCredentialsAuthMeCredentialsGetQueryKey>(options: {
-  query?: Partial<QueryObserverOptions<GetStudentCredentialsAuthMeCredentialsGetStatus200, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetStudentCredentialsAuthMeCredentialsGet<TData = StudentCredentialsResponse, TQueryData = StudentCredentialsResponse, TQueryKey extends QueryKey = GetStudentCredentialsAuthMeCredentialsGetQueryKey>(options: {
+  query?: Partial<QueryObserverOptions<StudentCredentialsResponse, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -42,7 +43,5 @@ export function useGetStudentCredentialsAuthMeCredentialsGet<TData = GetStudentC
    queryKey,
   } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<Error>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

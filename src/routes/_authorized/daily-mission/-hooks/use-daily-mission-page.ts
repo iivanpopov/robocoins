@@ -5,19 +5,13 @@ import { useRef, useState, type ChangeEvent, type SyntheticEvent } from 'react'
 import type { DailyTaskAnswer, DailyTaskResponse, StudentProfileResponse } from '#/api/types'
 
 import { useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost } from '#/api/hooks/useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost'
-import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryKey } from '#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet'
-import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from '#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet'
 import { getCurrentUserAuthMeGetQueryKey } from '#/api/hooks/useGetCurrentUserAuthMeGet'
 import {
   getDailyTaskDailyStudentIdDailyTaskGetQueryKey,
   useGetDailyTaskDailyStudentIdDailyTaskGet,
 } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
-import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
-import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
-import { getStudentByIdStudentStudentIdGetQueryKey } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import { getStudentStreakStudentStudentIdStreakGetQueryKey } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
-import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
+import { invalidateStudentBalanceQueries } from '#/routes/_authorized/-lib/invalidate-student-balance-queries'
 
 export const useDailyMissionPage = () => {
   const context = useRouteContext({ from: '/_authorized/daily-mission/' })
@@ -84,21 +78,14 @@ export const useDailyMissionPage = () => {
         getDailyTaskDailyStudentIdDailyTaskGetQueryKey({ path }),
         (task) => task && { ...task, completed_at: result.completed_at, reward: result.reward },
       )
-      await Promise.all(
-        [
+      await invalidateStudentBalanceQueries(queryClient, path.student_id, {
+        extraKeys: [
           getDailyTaskDailyStudentIdDailyTaskGetQueryKey({ path }),
           getStudentStreakStudentStudentIdStreakGetQueryKey({ path }),
-          getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey({ path }),
-          getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey({ path }),
-          getStudentByIdStudentStudentIdGetQueryKey({ path }),
-          getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({ path }),
-          getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({ path }),
-          getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey(),
-          getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryKey({ path }),
           getCurrentUserAuthMeGetQueryKey(),
           ['session'],
-        ].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
-      )
+        ],
+      })
       await router.invalidate()
     } catch {
       await taskQuery.refetch()

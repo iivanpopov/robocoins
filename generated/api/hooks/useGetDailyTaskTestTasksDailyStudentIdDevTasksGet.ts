@@ -4,18 +4,31 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions, GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus422 } from '../types/GetDailyTaskTestTasksDailyStudentIdDevTasksGet'
+import type { DailyTaskTestResponse } from '../types/DailyTaskTestResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getDailyTaskTestTasksDailyStudentIdDevTasksGet } from '../clients/getDailyTaskTestTasksDailyStudentIdDevTasksGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions = {
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
+
+type GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200 = DailyTaskTestResponse[]
+
 export const getDailyTaskTestTasksDailyStudentIdDevTasksGetQueryKey = ({ path }: Omit<GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions, 'headers'>) => [{ url: '/daily/:student_id/dev-tasks', params: path }] as const
 
-type GetDailyTaskTestTasksDailyStudentIdDevTasksGetQueryKey = ReturnType<typeof getDailyTaskTestTasksDailyStudentIdDevTasksGetQueryKey>
+export type GetDailyTaskTestTasksDailyStudentIdDevTasksGetQueryKey = ReturnType<typeof getDailyTaskTestTasksDailyStudentIdDevTasksGetQueryKey>
 
 export function getDailyTaskTestTasksDailyStudentIdDevTasksGetQueryOptions({ path }: GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getDailyTaskTestTasksDailyStudentIdDevTasksGetQueryKey({ path })
-  return queryOptions<GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, ResponseErrorConfig<GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus422>, GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, typeof queryKey>({
+  return queryOptions<GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, ResponseErrorConfig<HTTPValidationError>, GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getDailyTaskTestTasksDailyStudentIdDevTasksGet({ ...config, path, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -28,7 +41,7 @@ export function getDailyTaskTestTasksDailyStudentIdDevTasksGetQueryOptions({ pat
  * @summary Get Daily Task Test Tasks
  */
 export function useGetDailyTaskTestTasksDailyStudentIdDevTasksGet<TData = GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, TQueryData = GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, TQueryKey extends QueryKey = GetDailyTaskTestTasksDailyStudentIdDevTasksGetQueryKey>({ path }: { path: GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions['path'] | (() => GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions['path']) }, options: {
-  query?: Partial<QueryObserverOptions<GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, ResponseErrorConfig<GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+  query?: Partial<QueryObserverOptions<GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus200, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +53,7 @@ export function useGetDailyTaskTestTasksDailyStudentIdDevTasksGet<TData = GetDai
    ...getDailyTaskTestTasksDailyStudentIdDevTasksGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetDailyTaskTestTasksDailyStudentIdDevTasksGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

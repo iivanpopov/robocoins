@@ -4,15 +4,29 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions, GetBalanceLeaderboardStudentLeaderboardBalanceGetResponses } from '../types/GetBalanceLeaderboardStudentLeaderboardBalanceGet'
+import type { BalanceLeaderboardResponse } from '../types/BalanceLeaderboardResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetBalanceLeaderboardStudentLeaderboardBalanceGetResponses = {
+  '200': BalanceLeaderboardResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /student/leaderboard/balance`
  * @summary Get Balance Leaderboard
  */
-export function getBalanceLeaderboardStudentLeaderboardBalanceGet<ThrowOnError extends boolean = true>(options: Options<GetBalanceLeaderboardStudentLeaderboardBalanceGetOptions, ThrowOnError> = {}): Unwrappable<RequestResult<GetBalanceLeaderboardStudentLeaderboardBalanceGetResponses, ThrowOnError>> {
+export function getBalanceLeaderboardStudentLeaderboardBalanceGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path?: never;
+  query?: ({
+  limit?: number;
+  offset?: number;
+});
+  headers?: never;
+}), ThrowOnError> = {}): Unwrappable<RequestResult<GetBalanceLeaderboardStudentLeaderboardBalanceGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetBalanceLeaderboardStudentLeaderboardBalanceGetResponses, ThrowOnError>({ method: 'GET', url: '/student/leaderboard/balance', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetBalanceLeaderboardStudentLeaderboardBalanceGetResponses, ThrowOnError>>(apiClient<GetBalanceLeaderboardStudentLeaderboardBalanceGetResponses, ThrowOnError>({ method: 'GET', url: '/student/leaderboard/balance', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

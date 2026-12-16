@@ -4,14 +4,18 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetProcurementForecastProcurementForecastDataGetStatus200 } from '../types/GetProcurementForecastProcurementForecastDataGet'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getProcurementForecastProcurementForecastDataGet } from '../clients/getProcurementForecastProcurementForecastDataGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetProcurementForecastProcurementForecastDataGetStatus200 = {
+  [key: string]: unknown;
+}
+
 export const getProcurementForecastProcurementForecastDataGetQueryKey = () => [{ url: '/procurement-forecast/data' }] as const
 
-type GetProcurementForecastProcurementForecastDataGetQueryKey = ReturnType<typeof getProcurementForecastProcurementForecastDataGetQueryKey>
+export type GetProcurementForecastProcurementForecastDataGetQueryKey = ReturnType<typeof getProcurementForecastProcurementForecastDataGetQueryKey>
 
 export function getProcurementForecastProcurementForecastDataGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getProcurementForecastProcurementForecastDataGetQueryKey()
@@ -41,7 +45,5 @@ export function useGetProcurementForecastProcurementForecastDataGet<TData = GetP
    queryKey,
   } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<Error>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

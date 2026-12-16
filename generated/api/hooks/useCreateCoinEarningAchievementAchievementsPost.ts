@@ -4,16 +4,25 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { CreateCoinEarningAchievementAchievementsPostOptions, CreateCoinEarningAchievementAchievementsPostStatus201, CreateCoinEarningAchievementAchievementsPostStatus422 } from '../types/CreateCoinEarningAchievementAchievementsPost'
+import type { AchievementCreateRequest } from '../types/AchievementCreateRequest'
+import type { AchievementResponse } from '../types/AchievementResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { createCoinEarningAchievementAchievementsPost } from '../clients/createCoinEarningAchievementAchievementsPost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type CreateCoinEarningAchievementAchievementsPostOptions = {
+  body: AchievementCreateRequest;
+  path?: never;
+  query?: never;
+  headers?: never;
+}
 
 export const createCoinEarningAchievementAchievementsPostMutationKey = () => [{ url: '/achievements' }] as const
 
 export function createCoinEarningAchievementAchievementsPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = createCoinEarningAchievementAchievementsPostMutationKey()
-  return mutationOptions<CreateCoinEarningAchievementAchievementsPostStatus201, ResponseErrorConfig<CreateCoinEarningAchievementAchievementsPostStatus422>, CreateCoinEarningAchievementAchievementsPostOptions, TContext>({
+  return mutationOptions<AchievementResponse, ResponseErrorConfig<HTTPValidationError>, CreateCoinEarningAchievementAchievementsPostOptions, TContext>({
     mutationKey,
     mutationFn: async({ body }) => {
       return createCoinEarningAchievementAchievementsPost({ ...config, body, throwOnError: true }).unwrap()
@@ -26,18 +35,18 @@ export function createCoinEarningAchievementAchievementsPostMutationOptions<TCon
  * @summary Create Coin Earning Achievement
  */
 export function useCreateCoinEarningAchievementAchievementsPost<TContext>(options: {
-  mutation?: UseMutationOptions<CreateCoinEarningAchievementAchievementsPostStatus201, ResponseErrorConfig<CreateCoinEarningAchievementAchievementsPostStatus422>, CreateCoinEarningAchievementAchievementsPostOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<AchievementResponse, ResponseErrorConfig<HTTPValidationError>, CreateCoinEarningAchievementAchievementsPostOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? createCoinEarningAchievementAchievementsPostMutationKey()
 
-  const baseOptions = createCoinEarningAchievementAchievementsPostMutationOptions(config) as UseMutationOptions<CreateCoinEarningAchievementAchievementsPostStatus201, ResponseErrorConfig<CreateCoinEarningAchievementAchievementsPostStatus422>, CreateCoinEarningAchievementAchievementsPostOptions, TContext>
+  const baseOptions = createCoinEarningAchievementAchievementsPostMutationOptions(config) as UseMutationOptions<AchievementResponse, ResponseErrorConfig<HTTPValidationError>, CreateCoinEarningAchievementAchievementsPostOptions, TContext>
 
-  return useMutation<CreateCoinEarningAchievementAchievementsPostStatus201, ResponseErrorConfig<CreateCoinEarningAchievementAchievementsPostStatus422>, CreateCoinEarningAchievementAchievementsPostOptions, TContext>({
+  return useMutation<AchievementResponse, ResponseErrorConfig<HTTPValidationError>, CreateCoinEarningAchievementAchievementsPostOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<CreateCoinEarningAchievementAchievementsPostStatus201, ResponseErrorConfig<CreateCoinEarningAchievementAchievementsPostStatus422>, CreateCoinEarningAchievementAchievementsPostOptions, TContext>
+  }, queryClient) as UseMutationResult<AchievementResponse, ResponseErrorConfig<HTTPValidationError>, CreateCoinEarningAchievementAchievementsPostOptions, TContext>
 }

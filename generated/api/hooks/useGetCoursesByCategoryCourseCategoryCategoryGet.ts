@@ -4,18 +4,32 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetCoursesByCategoryCourseCategoryCategoryGetOptions, GetCoursesByCategoryCourseCategoryCategoryGetStatus200, GetCoursesByCategoryCourseCategoryCategoryGetStatus422 } from '../types/GetCoursesByCategoryCourseCategoryCategoryGet'
+import type { CourseCategoryKey } from '../types/CourseCategory'
+import type { CourseResponse } from '../types/CourseResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getCoursesByCategoryCourseCategoryCategoryGet } from '../clients/getCoursesByCategoryCourseCategoryCategoryGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetCoursesByCategoryCourseCategoryCategoryGetOptions = {
+  body?: never;
+  path: ({
+  category: CourseCategoryKey;
+});
+  query?: never;
+  headers?: never;
+}
+
+type GetCoursesByCategoryCourseCategoryCategoryGetStatus200 = CourseResponse[]
+
 export const getCoursesByCategoryCourseCategoryCategoryGetQueryKey = ({ path }: Omit<GetCoursesByCategoryCourseCategoryCategoryGetOptions, 'headers'>) => [{ url: '/course/category/:category', params: path }] as const
 
-type GetCoursesByCategoryCourseCategoryCategoryGetQueryKey = ReturnType<typeof getCoursesByCategoryCourseCategoryCategoryGetQueryKey>
+export type GetCoursesByCategoryCourseCategoryCategoryGetQueryKey = ReturnType<typeof getCoursesByCategoryCourseCategoryCategoryGetQueryKey>
 
 export function getCoursesByCategoryCourseCategoryCategoryGetQueryOptions({ path }: GetCoursesByCategoryCourseCategoryCategoryGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getCoursesByCategoryCourseCategoryCategoryGetQueryKey({ path })
-  return queryOptions<GetCoursesByCategoryCourseCategoryCategoryGetStatus200, ResponseErrorConfig<GetCoursesByCategoryCourseCategoryCategoryGetStatus422>, GetCoursesByCategoryCourseCategoryCategoryGetStatus200, typeof queryKey>({
+  return queryOptions<GetCoursesByCategoryCourseCategoryCategoryGetStatus200, ResponseErrorConfig<HTTPValidationError>, GetCoursesByCategoryCourseCategoryCategoryGetStatus200, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getCoursesByCategoryCourseCategoryCategoryGet({ ...config, path, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -28,7 +42,7 @@ export function getCoursesByCategoryCourseCategoryCategoryGetQueryOptions({ path
  * @summary Get Courses By Category
  */
 export function useGetCoursesByCategoryCourseCategoryCategoryGet<TData = GetCoursesByCategoryCourseCategoryCategoryGetStatus200, TQueryData = GetCoursesByCategoryCourseCategoryCategoryGetStatus200, TQueryKey extends QueryKey = GetCoursesByCategoryCourseCategoryCategoryGetQueryKey>({ path }: { path: GetCoursesByCategoryCourseCategoryCategoryGetOptions['path'] | (() => GetCoursesByCategoryCourseCategoryCategoryGetOptions['path']) }, options: {
-  query?: Partial<QueryObserverOptions<GetCoursesByCategoryCourseCategoryCategoryGetStatus200, ResponseErrorConfig<GetCoursesByCategoryCourseCategoryCategoryGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+  query?: Partial<QueryObserverOptions<GetCoursesByCategoryCourseCategoryCategoryGetStatus200, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +54,7 @@ export function useGetCoursesByCategoryCourseCategoryCategoryGet<TData = GetCour
    ...getCoursesByCategoryCourseCategoryCategoryGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetCoursesByCategoryCourseCategoryCategoryGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

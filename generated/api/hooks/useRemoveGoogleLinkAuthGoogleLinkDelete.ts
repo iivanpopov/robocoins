@@ -4,7 +4,7 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { RemoveGoogleLinkAuthGoogleLinkDeleteStatus200 } from '../types/RemoveGoogleLinkAuthGoogleLinkDelete'
+import type { GoogleLinkStatusResponse } from '../types/GoogleLinkStatusResponse'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { removeGoogleLinkAuthGoogleLinkDelete } from '../clients/removeGoogleLinkAuthGoogleLinkDelete'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
@@ -13,7 +13,7 @@ export const removeGoogleLinkAuthGoogleLinkDeleteMutationKey = () => [{ url: '/a
 
 export function removeGoogleLinkAuthGoogleLinkDeleteMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = removeGoogleLinkAuthGoogleLinkDeleteMutationKey()
-  return mutationOptions<RemoveGoogleLinkAuthGoogleLinkDeleteStatus200, ResponseErrorConfig<Error>, undefined, TContext>({
+  return mutationOptions<GoogleLinkStatusResponse, ResponseErrorConfig<Error>, undefined, TContext>({
     mutationKey,
     mutationFn: async(_) => {
       return removeGoogleLinkAuthGoogleLinkDelete({ ...config, throwOnError: true }).unwrap()
@@ -26,18 +26,18 @@ export function removeGoogleLinkAuthGoogleLinkDeleteMutationOptions<TContext = u
  * @summary Remove Google Link
  */
 export function useRemoveGoogleLinkAuthGoogleLinkDelete<TContext>(options: {
-  mutation?: UseMutationOptions<RemoveGoogleLinkAuthGoogleLinkDeleteStatus200, ResponseErrorConfig<Error>, undefined, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<GoogleLinkStatusResponse, ResponseErrorConfig<Error>, undefined, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? removeGoogleLinkAuthGoogleLinkDeleteMutationKey()
 
-  const baseOptions = removeGoogleLinkAuthGoogleLinkDeleteMutationOptions(config) as UseMutationOptions<RemoveGoogleLinkAuthGoogleLinkDeleteStatus200, ResponseErrorConfig<Error>, undefined, TContext>
+  const baseOptions = removeGoogleLinkAuthGoogleLinkDeleteMutationOptions(config) as UseMutationOptions<GoogleLinkStatusResponse, ResponseErrorConfig<Error>, undefined, TContext>
 
-  return useMutation<RemoveGoogleLinkAuthGoogleLinkDeleteStatus200, ResponseErrorConfig<Error>, undefined, TContext>({
+  return useMutation<GoogleLinkStatusResponse, ResponseErrorConfig<Error>, undefined, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<RemoveGoogleLinkAuthGoogleLinkDeleteStatus200, ResponseErrorConfig<Error>, undefined, TContext>
+  }, queryClient) as UseMutationResult<GoogleLinkStatusResponse, ResponseErrorConfig<Error>, undefined, TContext>
 }
