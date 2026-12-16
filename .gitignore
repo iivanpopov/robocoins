@@ -12,3 +12,4 @@ dist
 .playwright-libs/
 playwright-report/
 test-results/
+.wrangler/

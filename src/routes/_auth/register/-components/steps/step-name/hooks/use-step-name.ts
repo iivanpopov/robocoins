@@ -1,4 +1,3 @@
-import { BlockedReason } from '@robocoins/profanity-filter'
 import { useNavigate } from '@tanstack/react-router'
 
 import { useForm } from '#/hooks/use-form'
@@ -6,6 +5,7 @@ import { useForm } from '#/hooks/use-form'
 import { RegisterStep } from '../../../../-constants'
 import { RegisterNameSchema } from '../../../../-schemas'
 import { useRegisterDraft } from '../../../register-provider'
+import { BlockedReason } from '../lib/profanity-filter'
 import { resolveNameReason } from '../lib/resolve-name-reason'
 
 export const useStepName = () => {

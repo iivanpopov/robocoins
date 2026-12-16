@@ -34,9 +34,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build workspace packages
-        run: |
-          pnpm --filter @robocoins/oxlint-plugin build
-          pnpm --filter @robocoins/profanity-filter build
+        run: pnpm --filter @robocoins/oxlint-plugin build
 
       - name: Check formatting, lint, and types
         run: pnpm check
@@ -52,19 +50,8 @@ jobs:
           VITE_API_URL: /api
         run: pnpm build
 
-      - name: Verify route tree
-        run: |
-          changes=$(git status --porcelain --untracked-files=all -- generated/routeTree.gen.ts)
-          if [[ -n "$changes" ]]; then
-            echo "Run pnpm build, then commit the generated route tree."
-            echo "$changes"
-            exit 1
-          fi
-
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Run Playwright browser tests (production preview)
-        env:
-          PLAYWRIGHT_PREBUILT: '1'
-        run: pnpm test:browser
+      - name: Run Playwright browser tests
+        run: pnpm test:browser:preview

@@ -17,14 +17,14 @@
     "check": "vp check",
     "test:unit": "vp test",
     "test:unit:watch": "vp test watch",
-    "test:browser": "playwright test",
+    "test:browser": "VITE_API_URL=/api VITE_SENTRY_DSN= SENTRY_AUTH_TOKEN= pnpm build && playwright test",
+    "test:browser:preview": "playwright test",
     "prepare": "lefthook install --reset-hooks-path"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@kanjou/core": "^0.6.1",
     "@kanjou/react": "^0.6.1",
-    "@robocoins/profanity-filter": "workspace:*",
     "@sentry/react": "^11.16.0",
     "@tanstack/react-query": "^5.108.3",
     "@tanstack/react-router": "^1.170.46",
