@@ -17,6 +17,7 @@ import {
 } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
 import { useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete } from '#/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
 import { toast } from '#/components/ui'
+import { invalidateQueries } from '#/lib/invalidate-queries'
 import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
 
 import type { GroupOptions, GroupSelection } from '../lib/group-assignment'
@@ -80,15 +81,11 @@ export const useStudentGroupAssignment = (props: StudentGroupAssignmentProps) =>
   }
 
   const invalidateAfterAssignment = async () => {
-    await Promise.all([
-      queryClient.invalidateQueries({ queryKey: [{ url: '/group/id/:group_id' }] }),
-      queryClient.invalidateQueries({
-        queryKey: getStudentByIdStudentStudentIdGetQueryKey({
-          path: { student_id: props.studentId },
-        }),
-      }),
-      queryClient.invalidateQueries({ queryKey: getTeacherGroupsTeacherGroupsGetQueryKey() }),
-      queryClient.invalidateQueries({ queryKey: getAllStudentsStudentGetQueryKey() }),
+    await invalidateQueries(queryClient, [
+      [{ url: '/group/id/:group_id' }],
+      getStudentByIdStudentStudentIdGetQueryKey({ path: { student_id: props.studentId } }),
+      getTeacherGroupsTeacherGroupsGetQueryKey(),
+      getAllStudentsStudentGetQueryKey(),
     ])
   }
 

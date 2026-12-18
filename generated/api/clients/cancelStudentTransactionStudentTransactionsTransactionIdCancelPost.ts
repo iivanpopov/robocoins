@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponses } from '../types/CancelStudentTransactionStudentTransactionsTransactionIdCancelPost'
+import type { BalanceChangeResponse } from '../types/BalanceChangeResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponses = {
+  '200': BalanceChangeResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `POST /student/transactions/{transaction_id}/cancel`
  * @summary Cancel Student Transaction
  */
-export function cancelStudentTransactionStudentTransactionsTransactionIdCancelPost<ThrowOnError extends boolean = true>(options: Options<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostOptions, ThrowOnError>): Unwrappable<RequestResult<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponses, ThrowOnError>> {
+export function cancelStudentTransactionStudentTransactionsTransactionIdCancelPost<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  transaction_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponses, ThrowOnError>({ method: 'POST', url: '/student/transactions/{transaction_id}/cancel', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponses, ThrowOnError>>(apiClient<CancelStudentTransactionStudentTransactionsTransactionIdCancelPostResponses, ThrowOnError>({ method: 'POST', url: '/student/transactions/{transaction_id}/cancel', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

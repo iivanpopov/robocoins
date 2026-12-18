@@ -8,7 +8,6 @@
   min-height: 100%;
   padding: var(--spacing-xl) var(--page-padding-inline)
     var(--page-bottom-inset, calc(var(--spacing-xl) + env(safe-area-inset-bottom, 0px)));
-  margin: 0 auto;
 }
 
 .header {

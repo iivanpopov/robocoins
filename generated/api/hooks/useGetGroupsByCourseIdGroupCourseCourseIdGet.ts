@@ -4,18 +4,31 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetGroupsByCourseIdGroupCourseCourseIdGetOptions, GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, GetGroupsByCourseIdGroupCourseCourseIdGetStatus422 } from '../types/GetGroupsByCourseIdGroupCourseCourseIdGet'
+import type { GroupResponse } from '../types/GroupResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getGroupsByCourseIdGroupCourseCourseIdGet } from '../clients/getGroupsByCourseIdGroupCourseCourseIdGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetGroupsByCourseIdGroupCourseCourseIdGetOptions = {
+  body?: never;
+  path: ({
+  course_id: number;
+});
+  query?: never;
+  headers?: never;
+}
+
+type GetGroupsByCourseIdGroupCourseCourseIdGetStatus200 = GroupResponse[]
+
 export const getGroupsByCourseIdGroupCourseCourseIdGetQueryKey = ({ path }: Omit<GetGroupsByCourseIdGroupCourseCourseIdGetOptions, 'headers'>) => [{ url: '/group/course/:course_id', params: path }] as const
 
-type GetGroupsByCourseIdGroupCourseCourseIdGetQueryKey = ReturnType<typeof getGroupsByCourseIdGroupCourseCourseIdGetQueryKey>
+export type GetGroupsByCourseIdGroupCourseCourseIdGetQueryKey = ReturnType<typeof getGroupsByCourseIdGroupCourseCourseIdGetQueryKey>
 
 export function getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions({ path }: GetGroupsByCourseIdGroupCourseCourseIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getGroupsByCourseIdGroupCourseCourseIdGetQueryKey({ path })
-  return queryOptions<GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, ResponseErrorConfig<GetGroupsByCourseIdGroupCourseCourseIdGetStatus422>, GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, typeof queryKey>({
+  return queryOptions<GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, ResponseErrorConfig<HTTPValidationError>, GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getGroupsByCourseIdGroupCourseCourseIdGet({ ...config, path, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -28,7 +41,7 @@ export function getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions({ path }: 
  * @summary Get Groups By Course Id
  */
 export function useGetGroupsByCourseIdGroupCourseCourseIdGet<TData = GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, TQueryData = GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, TQueryKey extends QueryKey = GetGroupsByCourseIdGroupCourseCourseIdGetQueryKey>({ path }: { path: GetGroupsByCourseIdGroupCourseCourseIdGetOptions['path'] | (() => GetGroupsByCourseIdGroupCourseCourseIdGetOptions['path']) }, options: {
-  query?: Partial<QueryObserverOptions<GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, ResponseErrorConfig<GetGroupsByCourseIdGroupCourseCourseIdGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+  query?: Partial<QueryObserverOptions<GetGroupsByCourseIdGroupCourseCourseIdGetStatus200, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +53,7 @@ export function useGetGroupsByCourseIdGroupCourseCourseIdGet<TData = GetGroupsBy
    ...getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetGroupsByCourseIdGroupCourseCourseIdGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

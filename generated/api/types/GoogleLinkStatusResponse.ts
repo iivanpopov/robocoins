@@ -5,5 +5,5 @@
 
 export type GoogleLinkStatusResponse = {
   linked: boolean;
-  email?: string | (null | null);
+  email?: string | null;
 }

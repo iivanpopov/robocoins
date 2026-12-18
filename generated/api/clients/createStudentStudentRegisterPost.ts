@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { CreateStudentStudentRegisterPostOptions, CreateStudentStudentRegisterPostResponses } from '../types/CreateStudentStudentRegisterPost'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentCreateRequest } from '../types/StudentCreateRequest'
+import type { StudentResponse } from '../types/StudentResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type CreateStudentStudentRegisterPostResponses = {
+  '200': StudentResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `POST /student/register`
+ * @description Create a new student. If the user is not authenticated teacher then, open registration must be enabled.
  * @summary Create Student
  */
-export function createStudentStudentRegisterPost<ThrowOnError extends boolean = true>(options: Options<CreateStudentStudentRegisterPostOptions, ThrowOnError>): Unwrappable<RequestResult<CreateStudentStudentRegisterPostResponses, ThrowOnError>> {
+export function createStudentStudentRegisterPost<ThrowOnError extends boolean = true>(options: Options<({
+  body: StudentCreateRequest;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<CreateStudentStudentRegisterPostResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<CreateStudentStudentRegisterPostResponses, ThrowOnError>({ method: 'POST', url: '/student/register', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<CreateStudentStudentRegisterPostResponses, ThrowOnError>>(apiClient<CreateStudentStudentRegisterPostResponses, ThrowOnError>({ method: 'POST', url: '/student/register', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

@@ -1,6 +1,7 @@
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginReactQuery } from '@kubb/plugin-react-query'
 import { pluginTs } from '@kubb/plugin-ts'
+import { pluginValibot } from '@kubb/plugin-valibot'
 import { defineConfig } from 'kubb/config'
 
 import 'dotenv/config'
@@ -12,5 +13,6 @@ export default defineConfig({
     pluginTs({ enum: { constCasing: 'pascalCase', keyCasing: 'pascalCase' } }),
     pluginFetch({ baseURL: '/api' }),
     pluginReactQuery({ hooks: true }),
+    pluginValibot(),
   ],
 })

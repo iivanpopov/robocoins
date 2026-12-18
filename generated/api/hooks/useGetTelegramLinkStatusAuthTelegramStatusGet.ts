@@ -4,14 +4,18 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetTelegramLinkStatusAuthTelegramStatusGetStatus200 } from '../types/GetTelegramLinkStatusAuthTelegramStatusGet'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getTelegramLinkStatusAuthTelegramStatusGet } from '../clients/getTelegramLinkStatusAuthTelegramStatusGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetTelegramLinkStatusAuthTelegramStatusGetStatus200 = {
+  [key: string]: number | boolean | null;
+}
+
 export const getTelegramLinkStatusAuthTelegramStatusGetQueryKey = () => [{ url: '/auth/telegram/status' }] as const
 
-type GetTelegramLinkStatusAuthTelegramStatusGetQueryKey = ReturnType<typeof getTelegramLinkStatusAuthTelegramStatusGetQueryKey>
+export type GetTelegramLinkStatusAuthTelegramStatusGetQueryKey = ReturnType<typeof getTelegramLinkStatusAuthTelegramStatusGetQueryKey>
 
 export function getTelegramLinkStatusAuthTelegramStatusGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getTelegramLinkStatusAuthTelegramStatusGetQueryKey()
@@ -41,7 +45,5 @@ export function useGetTelegramLinkStatusAuthTelegramStatusGet<TData = GetTelegra
    queryKey,
   } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<Error>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

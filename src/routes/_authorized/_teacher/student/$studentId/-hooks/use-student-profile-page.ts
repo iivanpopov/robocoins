@@ -48,6 +48,15 @@ export const useStudentProfilePage = () => {
       void teacherGroupsQuery.refetch()
   }
 
+  const handleViewHistory = () => {
+    const targetGroupId = fromGroupId ?? studentQuery.data?.group_ids[0]
+    if (!targetGroupId) return
+    void navigate({
+      to: '/group/$groupId/student/$studentId/history',
+      params: { groupId: targetGroupId, studentId },
+    })
+  }
+
   const profile = studentQuery.data ?? null
   const avatar = AVATARS.find((candidate) => candidate === profile?.avatar) ?? AVATARS[0]
   const avatarRing = profile?.avatar_ring ?? null
@@ -69,6 +78,7 @@ export const useStudentProfilePage = () => {
 
   return {
     state: {
+      fromGroupId,
       profile,
       avatar,
       avatarRing,
@@ -82,6 +92,7 @@ export const useStudentProfilePage = () => {
       handleBack,
       handleEdit,
       handleRetry,
+      handleViewHistory,
     },
   }
 }

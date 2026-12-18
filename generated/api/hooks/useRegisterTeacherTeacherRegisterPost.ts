@@ -4,16 +4,25 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { RegisterTeacherTeacherRegisterPostOptions, RegisterTeacherTeacherRegisterPostStatus200, RegisterTeacherTeacherRegisterPostStatus422 } from '../types/RegisterTeacherTeacherRegisterPost'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { TeacherRegistrationRequest } from '../types/TeacherRegistrationRequest'
+import type { TeacherRegistrationResponse } from '../types/TeacherRegistrationResponse'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { registerTeacherTeacherRegisterPost } from '../clients/registerTeacherTeacherRegisterPost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type RegisterTeacherTeacherRegisterPostOptions = {
+  body: TeacherRegistrationRequest;
+  path?: never;
+  query?: never;
+  headers?: never;
+}
 
 export const registerTeacherTeacherRegisterPostMutationKey = () => [{ url: '/teacher/register' }] as const
 
 export function registerTeacherTeacherRegisterPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = registerTeacherTeacherRegisterPostMutationKey()
-  return mutationOptions<RegisterTeacherTeacherRegisterPostStatus200, ResponseErrorConfig<RegisterTeacherTeacherRegisterPostStatus422>, RegisterTeacherTeacherRegisterPostOptions, TContext>({
+  return mutationOptions<TeacherRegistrationResponse, ResponseErrorConfig<HTTPValidationError>, RegisterTeacherTeacherRegisterPostOptions, TContext>({
     mutationKey,
     mutationFn: async({ body }) => {
       return registerTeacherTeacherRegisterPost({ ...config, body, throwOnError: true }).unwrap()
@@ -26,18 +35,18 @@ export function registerTeacherTeacherRegisterPostMutationOptions<TContext = unk
  * @summary Register Teacher
  */
 export function useRegisterTeacherTeacherRegisterPost<TContext>(options: {
-  mutation?: UseMutationOptions<RegisterTeacherTeacherRegisterPostStatus200, ResponseErrorConfig<RegisterTeacherTeacherRegisterPostStatus422>, RegisterTeacherTeacherRegisterPostOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<TeacherRegistrationResponse, ResponseErrorConfig<HTTPValidationError>, RegisterTeacherTeacherRegisterPostOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? registerTeacherTeacherRegisterPostMutationKey()
 
-  const baseOptions = registerTeacherTeacherRegisterPostMutationOptions(config) as UseMutationOptions<RegisterTeacherTeacherRegisterPostStatus200, ResponseErrorConfig<RegisterTeacherTeacherRegisterPostStatus422>, RegisterTeacherTeacherRegisterPostOptions, TContext>
+  const baseOptions = registerTeacherTeacherRegisterPostMutationOptions(config) as UseMutationOptions<TeacherRegistrationResponse, ResponseErrorConfig<HTTPValidationError>, RegisterTeacherTeacherRegisterPostOptions, TContext>
 
-  return useMutation<RegisterTeacherTeacherRegisterPostStatus200, ResponseErrorConfig<RegisterTeacherTeacherRegisterPostStatus422>, RegisterTeacherTeacherRegisterPostOptions, TContext>({
+  return useMutation<TeacherRegistrationResponse, ResponseErrorConfig<HTTPValidationError>, RegisterTeacherTeacherRegisterPostOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<RegisterTeacherTeacherRegisterPostStatus200, ResponseErrorConfig<RegisterTeacherTeacherRegisterPostStatus422>, RegisterTeacherTeacherRegisterPostOptions, TContext>
+  }, queryClient) as UseMutationResult<TeacherRegistrationResponse, ResponseErrorConfig<HTTPValidationError>, RegisterTeacherTeacherRegisterPostOptions, TContext>
 }

@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchResponses } from '../types/RegenarateStudentAccessCodeStudentStudentIdAccessCodePatch'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentCredentialsResponse } from '../types/StudentCredentialsResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchResponses = {
+  '200': StudentCredentialsResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `PATCH /student/{student_id}/access_code`
  * @summary Regenarate Student Access Code
  */
-export function regenarateStudentAccessCodeStudentStudentIdAccessCodePatch<ThrowOnError extends boolean = true>(options: Options<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, ThrowOnError>): Unwrappable<RequestResult<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchResponses, ThrowOnError>> {
+export function regenarateStudentAccessCodeStudentStudentIdAccessCodePatch<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchResponses, ThrowOnError>({ method: 'PATCH', url: '/student/{student_id}/access_code', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchResponses, ThrowOnError>>(apiClient<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchResponses, ThrowOnError>({ method: 'PATCH', url: '/student/{student_id}/access_code', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

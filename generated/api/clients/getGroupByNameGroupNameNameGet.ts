@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetGroupByNameGroupNameNameGetOptions, GetGroupByNameGroupNameNameGetResponses } from '../types/GetGroupByNameGroupNameNameGet'
+import type { GroupResponse } from '../types/GroupResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetGroupByNameGroupNameNameGetResponses = {
+  '200': GroupResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /group/name/{name}`
  * @summary Get Group By Name
  */
-export function getGroupByNameGroupNameNameGet<ThrowOnError extends boolean = true>(options: Options<GetGroupByNameGroupNameNameGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetGroupByNameGroupNameNameGetResponses, ThrowOnError>> {
+export function getGroupByNameGroupNameNameGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  name: string;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<GetGroupByNameGroupNameNameGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetGroupByNameGroupNameNameGetResponses, ThrowOnError>({ method: 'GET', url: '/group/name/{name}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetGroupByNameGroupNameNameGetResponses, ThrowOnError>>(apiClient<GetGroupByNameGroupNameNameGetResponses, ThrowOnError>({ method: 'GET', url: '/group/name/{name}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

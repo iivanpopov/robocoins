@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetOptions, GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetResponses } from '../types/GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet'
+import type { BalanceLeaderboardRankResponse } from '../types/BalanceLeaderboardRankResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetResponses = {
+  '200': BalanceLeaderboardRankResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /student/leaderboard/balance/{student_id}`
  * @summary Get Balance Leaderboard Rank
  */
-export function getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet<ThrowOnError extends boolean = true>(options: Options<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetResponses, ThrowOnError>> {
+export function getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetResponses, ThrowOnError>({ method: 'GET', url: '/student/leaderboard/balance/{student_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetResponses, ThrowOnError>>(apiClient<GetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetResponses, ThrowOnError>({ method: 'GET', url: '/student/leaderboard/balance/{student_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

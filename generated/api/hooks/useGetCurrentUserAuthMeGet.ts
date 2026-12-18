@@ -4,14 +4,19 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetCurrentUserAuthMeGetStatus200 } from '../types/GetCurrentUserAuthMeGet'
+import type { AdminProfileResponse } from '../types/AdminProfileResponse'
+import type { StudentProfileResponse } from '../types/StudentProfileResponse'
+import type { TeacherProfileResponse } from '../types/TeacherProfileResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getCurrentUserAuthMeGet } from '../clients/getCurrentUserAuthMeGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetCurrentUserAuthMeGetStatus200 = StudentProfileResponse | TeacherProfileResponse | AdminProfileResponse
+
 export const getCurrentUserAuthMeGetQueryKey = () => [{ url: '/auth/me' }] as const
 
-type GetCurrentUserAuthMeGetQueryKey = ReturnType<typeof getCurrentUserAuthMeGetQueryKey>
+export type GetCurrentUserAuthMeGetQueryKey = ReturnType<typeof getCurrentUserAuthMeGetQueryKey>
 
 export function getCurrentUserAuthMeGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getCurrentUserAuthMeGetQueryKey()
@@ -41,7 +46,5 @@ export function useGetCurrentUserAuthMeGet<TData = GetCurrentUserAuthMeGetStatus
    queryKey,
   } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<Error>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

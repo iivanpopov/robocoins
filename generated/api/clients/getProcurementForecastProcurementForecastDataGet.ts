@@ -4,15 +4,25 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetProcurementForecastProcurementForecastDataGetOptions, GetProcurementForecastProcurementForecastDataGetResponses } from '../types/GetProcurementForecastProcurementForecastDataGet'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetProcurementForecastProcurementForecastDataGetResponses = {
+  '200': ({
+  [key: string]: unknown;
+});
+}
 
 /**
  * `GET /procurement-forecast/data`
  * @summary Get Procurement Forecast
  */
-export function getProcurementForecastProcurementForecastDataGet<ThrowOnError extends boolean = true>(options: Options<GetProcurementForecastProcurementForecastDataGetOptions, ThrowOnError> = {}): Unwrappable<RequestResult<GetProcurementForecastProcurementForecastDataGetResponses, ThrowOnError>> {
+export function getProcurementForecastProcurementForecastDataGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError> = {}): Unwrappable<RequestResult<GetProcurementForecastProcurementForecastDataGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetProcurementForecastProcurementForecastDataGetResponses, ThrowOnError>({ method: 'GET', url: '/procurement-forecast/data', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetProcurementForecastProcurementForecastDataGetResponses, ThrowOnError>>(apiClient<GetProcurementForecastProcurementForecastDataGetResponses, ThrowOnError>({ method: 'GET', url: '/procurement-forecast/data', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

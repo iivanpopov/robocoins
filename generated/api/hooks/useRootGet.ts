@@ -4,18 +4,18 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { RootGetStatus200 } from '../types/RootGet'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { rootGet } from '../clients/rootGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
 export const rootGetQueryKey = () => [{ url: '/' }] as const
 
-type RootGetQueryKey = ReturnType<typeof rootGetQueryKey>
+export type RootGetQueryKey = ReturnType<typeof rootGetQueryKey>
 
 export function rootGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = rootGetQueryKey()
-  return queryOptions<RootGetStatus200, ResponseErrorConfig<Error>, RootGetStatus200, typeof queryKey>({
+  return queryOptions<unknown, ResponseErrorConfig<Error>, unknown, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return rootGet({ ...config, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +27,8 @@ export function rootGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' |
  * `GET /`
  * @summary Root
  */
-export function useRootGet<TData = RootGetStatus200, TQueryData = RootGetStatus200, TQueryKey extends QueryKey = RootGetQueryKey>(options: {
-  query?: Partial<QueryObserverOptions<RootGetStatus200, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useRootGet<TData = unknown, TQueryData = unknown, TQueryKey extends QueryKey = RootGetQueryKey>(options: {
+  query?: Partial<QueryObserverOptions<unknown, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -41,7 +41,5 @@ export function useRootGet<TData = RootGetStatus200, TQueryData = RootGetStatus2
    queryKey,
   } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<Error>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

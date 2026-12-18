@@ -4,15 +4,27 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { CreateCourseCoursePostOptions, CreateCourseCoursePostResponses } from '../types/CreateCourseCoursePost'
+import type { CourseCreateRequest } from '../types/CourseCreateRequest'
+import type { CourseResponse } from '../types/CourseResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type CreateCourseCoursePostResponses = {
+  '201': CourseResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `POST /course`
  * @summary Create Course
  */
-export function createCourseCoursePost<ThrowOnError extends boolean = true>(options: Options<CreateCourseCoursePostOptions, ThrowOnError>): Unwrappable<RequestResult<CreateCourseCoursePostResponses, ThrowOnError>> {
+export function createCourseCoursePost<ThrowOnError extends boolean = true>(options: Options<({
+  body: CourseCreateRequest;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<CreateCourseCoursePostResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<CreateCourseCoursePostResponses, ThrowOnError>({ method: 'POST', url: '/course', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<CreateCourseCoursePostResponses, ThrowOnError>>(apiClient<CreateCourseCoursePostResponses, ThrowOnError>({ method: 'POST', url: '/course', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

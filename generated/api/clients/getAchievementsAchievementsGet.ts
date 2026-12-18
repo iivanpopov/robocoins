@@ -4,15 +4,24 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetAchievementsAchievementsGetOptions, GetAchievementsAchievementsGetResponses } from '../types/GetAchievementsAchievementsGet'
+import type { AchievementResponse } from '../types/AchievementResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetAchievementsAchievementsGetResponses = {
+  '200': (AchievementResponse[]);
+}
 
 /**
  * `GET /achievements`
  * @summary Get Achievements
  */
-export function getAchievementsAchievementsGet<ThrowOnError extends boolean = true>(options: Options<GetAchievementsAchievementsGetOptions, ThrowOnError> = {}): Unwrappable<RequestResult<GetAchievementsAchievementsGetResponses, ThrowOnError>> {
+export function getAchievementsAchievementsGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError> = {}): Unwrappable<RequestResult<GetAchievementsAchievementsGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetAchievementsAchievementsGetResponses, ThrowOnError>({ method: 'GET', url: '/achievements', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetAchievementsAchievementsGetResponses, ThrowOnError>>(apiClient<GetAchievementsAchievementsGetResponses, ThrowOnError>({ method: 'GET', url: '/achievements', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

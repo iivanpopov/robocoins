@@ -4,18 +4,31 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetOptions, GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus422 } from '../types/GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGet'
+import type { CourseGroupResponse } from '../types/CourseGroupResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGet } from '../clients/getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetOptions = {
+  body?: never;
+  path: ({
+  course_id: number;
+});
+  query?: never;
+  headers?: never;
+}
+
+type GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200 = CourseGroupResponse[]
+
 export const getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryKey = ({ path }: Omit<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetOptions, 'headers'>) => [{ url: '/teacher/course/:course_id/groups', params: path }] as const
 
-type GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryKey = ReturnType<typeof getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryKey>
+export type GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryKey = ReturnType<typeof getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryKey>
 
 export function getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryOptions({ path }: GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryKey({ path })
-  return queryOptions<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, ResponseErrorConfig<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus422>, GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, typeof queryKey>({
+  return queryOptions<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, ResponseErrorConfig<HTTPValidationError>, GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGet({ ...config, path, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -28,7 +41,7 @@ export function getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryOptio
  * @summary Get Teacher Groups By Course
  */
 export function useGetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGet<TData = GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, TQueryData = GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, TQueryKey extends QueryKey = GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryKey>({ path }: { path: GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetOptions['path'] | (() => GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetOptions['path']) }, options: {
-  query?: Partial<QueryObserverOptions<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, ResponseErrorConfig<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+  query?: Partial<QueryObserverOptions<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus200, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +53,7 @@ export function useGetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGet<TData 
    ...getTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetTeacherGroupsByCourseTeacherCourseCourseIdGroupsGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

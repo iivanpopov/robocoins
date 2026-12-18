@@ -4,15 +4,27 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { CreateRewardRewardsPostOptions, CreateRewardRewardsPostResponses } from '../types/CreateRewardRewardsPost'
+import type { CreateRewardRequest } from '../types/CreateRewardRequest'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { RewardCreationResponse } from '../types/RewardCreationResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type CreateRewardRewardsPostResponses = {
+  '200': RewardCreationResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `POST /rewards`
  * @summary Create Reward
  */
-export function createRewardRewardsPost<ThrowOnError extends boolean = true>(options: Options<CreateRewardRewardsPostOptions, ThrowOnError>): Unwrappable<RequestResult<CreateRewardRewardsPostResponses, ThrowOnError>> {
+export function createRewardRewardsPost<ThrowOnError extends boolean = true>(options: Options<({
+  body: CreateRewardRequest;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<CreateRewardRewardsPostResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<CreateRewardRewardsPostResponses, ThrowOnError>({ method: 'POST', url: '/rewards', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<CreateRewardRewardsPostResponses, ThrowOnError>>(apiClient<CreateRewardRewardsPostResponses, ThrowOnError>({ method: 'POST', url: '/rewards', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

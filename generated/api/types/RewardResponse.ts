@@ -10,7 +10,7 @@ export type RewardResponse = {
   id: number;
   name: string;
   price: number;
-  description: string | (null | null);
+  description: string | null;
   type: RewardTypeKey;
-  course_category: CourseCategoryKey | (null | null);
+  course_category: CourseCategoryKey | null;
 }

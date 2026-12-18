@@ -4,18 +4,32 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions, GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200, GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus422 } from '../types/GetStudentTransactionHistoryStudentStudentIdTransactionsGet'
+import type { BalanceHistoryResponse } from '../types/BalanceHistoryResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGet } from '../clients/getStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions = {
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: ({
+  limit?: number;
+  offset?: number;
+});
+  headers?: never;
+}
+
 export const getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey = ({ path, query }: Omit<GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions, 'headers'>) => [{ url: '/student/:student_id/transactions', params: path }, ...(query ? [query] : [])] as const
 
-type GetStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey = ReturnType<typeof getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey>
+export type GetStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey = ReturnType<typeof getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey>
 
 export function getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions({ path, query }: GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({ path, query })
-  return queryOptions<GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200, ResponseErrorConfig<GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus422>, GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200, typeof queryKey>({
+  return queryOptions<BalanceHistoryResponse, ResponseErrorConfig<HTTPValidationError>, BalanceHistoryResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getStudentTransactionHistoryStudentStudentIdTransactionsGet({ ...config, path, query, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +41,8 @@ export function getStudentTransactionHistoryStudentStudentIdTransactionsGetQuery
  * `GET /student/{student_id}/transactions`
  * @summary Get Student Transaction History
  */
-export function useGetStudentTransactionHistoryStudentStudentIdTransactionsGet<TData = GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200, TQueryData = GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200, TQueryKey extends QueryKey = GetStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey>({ path, query }: { path: GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions['path'] | (() => GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions['path']); query?: GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions['query'] | (() => GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions['query']) }, options: {
-  query?: Partial<QueryObserverOptions<GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus200, ResponseErrorConfig<GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetStudentTransactionHistoryStudentStudentIdTransactionsGet<TData = BalanceHistoryResponse, TQueryData = BalanceHistoryResponse, TQueryKey extends QueryKey = GetStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey>({ path, query }: { path: GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions['path'] | (() => GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions['path']); query?: GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions['query'] | (() => GetStudentTransactionHistoryStudentStudentIdTransactionsGetOptions['query']) }, options: {
+  query?: Partial<QueryObserverOptions<BalanceHistoryResponse, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +54,7 @@ export function useGetStudentTransactionHistoryStudentStudentIdTransactionsGet<T
    ...getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetStudentTransactionHistoryStudentStudentIdTransactionsGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

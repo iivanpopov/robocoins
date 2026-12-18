@@ -6,12 +6,10 @@
 export type BalanceResponse = {
   /**
    * @default 'success'
-   * @type string | undefined
    */
   status?: string;
   /**
    * @default 200
-   * @type integer | undefined
    */
   code?: number;
   balance: number;

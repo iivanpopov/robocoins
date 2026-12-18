@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetShopRewardShopRewardIdGetOptions, GetShopRewardShopRewardIdGetResponses } from '../types/GetShopRewardShopRewardIdGet'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { RewardResponse } from '../types/RewardResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetShopRewardShopRewardIdGetResponses = {
+  '200': RewardResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /shop/{reward_id}`
  * @summary Get Shop Reward
  */
-export function getShopRewardShopRewardIdGet<ThrowOnError extends boolean = true>(options: Options<GetShopRewardShopRewardIdGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetShopRewardShopRewardIdGetResponses, ThrowOnError>> {
+export function getShopRewardShopRewardIdGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  reward_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<GetShopRewardShopRewardIdGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetShopRewardShopRewardIdGetResponses, ThrowOnError>({ method: 'GET', url: '/shop/{reward_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetShopRewardShopRewardIdGetResponses, ThrowOnError>>(apiClient<GetShopRewardShopRewardIdGetResponses, ThrowOnError>({ method: 'GET', url: '/shop/{reward_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

@@ -4,16 +4,26 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { StartStudentStreakStudentStudentIdStreakStartPostOptions, StartStudentStreakStudentStudentIdStreakStartPostStatus200, StartStudentStreakStudentStudentIdStreakStartPostStatus422 } from '../types/StartStudentStreakStudentStudentIdStreakStartPost'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StreakResponse } from '../types/StreakResponse'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { startStudentStreakStudentStudentIdStreakStartPost } from '../clients/startStudentStreakStudentStudentIdStreakStartPost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type StartStudentStreakStudentStudentIdStreakStartPostOptions = {
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
 
 export const startStudentStreakStudentStudentIdStreakStartPostMutationKey = () => [{ url: '/student/:student_id/streak/start' }] as const
 
 export function startStudentStreakStudentStudentIdStreakStartPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = startStudentStreakStudentStudentIdStreakStartPostMutationKey()
-  return mutationOptions<StartStudentStreakStudentStudentIdStreakStartPostStatus200, ResponseErrorConfig<StartStudentStreakStudentStudentIdStreakStartPostStatus422>, StartStudentStreakStudentStudentIdStreakStartPostOptions, TContext>({
+  return mutationOptions<StreakResponse, ResponseErrorConfig<HTTPValidationError>, StartStudentStreakStudentStudentIdStreakStartPostOptions, TContext>({
     mutationKey,
     mutationFn: async({ path }) => {
       return startStudentStreakStudentStudentIdStreakStartPost({ ...config, path, throwOnError: true }).unwrap()
@@ -26,18 +36,18 @@ export function startStudentStreakStudentStudentIdStreakStartPostMutationOptions
  * @summary Start Student Streak
  */
 export function useStartStudentStreakStudentStudentIdStreakStartPost<TContext>(options: {
-  mutation?: UseMutationOptions<StartStudentStreakStudentStudentIdStreakStartPostStatus200, ResponseErrorConfig<StartStudentStreakStudentStudentIdStreakStartPostStatus422>, StartStudentStreakStudentStudentIdStreakStartPostOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<StreakResponse, ResponseErrorConfig<HTTPValidationError>, StartStudentStreakStudentStudentIdStreakStartPostOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? startStudentStreakStudentStudentIdStreakStartPostMutationKey()
 
-  const baseOptions = startStudentStreakStudentStudentIdStreakStartPostMutationOptions(config) as UseMutationOptions<StartStudentStreakStudentStudentIdStreakStartPostStatus200, ResponseErrorConfig<StartStudentStreakStudentStudentIdStreakStartPostStatus422>, StartStudentStreakStudentStudentIdStreakStartPostOptions, TContext>
+  const baseOptions = startStudentStreakStudentStudentIdStreakStartPostMutationOptions(config) as UseMutationOptions<StreakResponse, ResponseErrorConfig<HTTPValidationError>, StartStudentStreakStudentStudentIdStreakStartPostOptions, TContext>
 
-  return useMutation<StartStudentStreakStudentStudentIdStreakStartPostStatus200, ResponseErrorConfig<StartStudentStreakStudentStudentIdStreakStartPostStatus422>, StartStudentStreakStudentStudentIdStreakStartPostOptions, TContext>({
+  return useMutation<StreakResponse, ResponseErrorConfig<HTTPValidationError>, StartStudentStreakStudentStudentIdStreakStartPostOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<StartStudentStreakStudentStudentIdStreakStartPostStatus200, ResponseErrorConfig<StartStudentStreakStudentStudentIdStreakStartPostStatus422>, StartStudentStreakStudentStudentIdStreakStartPostOptions, TContext>
+  }, queryClient) as UseMutationResult<StreakResponse, ResponseErrorConfig<HTTPValidationError>, StartStudentStreakStudentStudentIdStreakStartPostOptions, TContext>
 }

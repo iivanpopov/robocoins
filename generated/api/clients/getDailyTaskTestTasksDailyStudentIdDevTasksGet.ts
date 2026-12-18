@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions, GetDailyTaskTestTasksDailyStudentIdDevTasksGetResponses } from '../types/GetDailyTaskTestTasksDailyStudentIdDevTasksGet'
+import type { DailyTaskTestResponse } from '../types/DailyTaskTestResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetDailyTaskTestTasksDailyStudentIdDevTasksGetResponses = {
+  '200': (DailyTaskTestResponse[]);
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /daily/{student_id}/dev-tasks`
  * @summary Get Daily Task Test Tasks
  */
-export function getDailyTaskTestTasksDailyStudentIdDevTasksGet<ThrowOnError extends boolean = true>(options: Options<GetDailyTaskTestTasksDailyStudentIdDevTasksGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetDailyTaskTestTasksDailyStudentIdDevTasksGetResponses, ThrowOnError>> {
+export function getDailyTaskTestTasksDailyStudentIdDevTasksGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<GetDailyTaskTestTasksDailyStudentIdDevTasksGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetDailyTaskTestTasksDailyStudentIdDevTasksGetResponses, ThrowOnError>({ method: 'GET', url: '/daily/{student_id}/dev-tasks', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetDailyTaskTestTasksDailyStudentIdDevTasksGetResponses, ThrowOnError>>(apiClient<GetDailyTaskTestTasksDailyStudentIdDevTasksGetResponses, ThrowOnError>({ method: 'GET', url: '/daily/{student_id}/dev-tasks', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

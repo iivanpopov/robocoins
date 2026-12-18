@@ -4,15 +4,24 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { RemoveGoogleLinkAuthGoogleLinkDeleteOptions, RemoveGoogleLinkAuthGoogleLinkDeleteResponses } from '../types/RemoveGoogleLinkAuthGoogleLinkDelete'
+import type { GoogleLinkStatusResponse } from '../types/GoogleLinkStatusResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type RemoveGoogleLinkAuthGoogleLinkDeleteResponses = {
+  '200': GoogleLinkStatusResponse;
+}
 
 /**
  * `DELETE /auth/google/link`
  * @summary Remove Google Link
  */
-export function removeGoogleLinkAuthGoogleLinkDelete<ThrowOnError extends boolean = true>(options: Options<RemoveGoogleLinkAuthGoogleLinkDeleteOptions, ThrowOnError> = {}): Unwrappable<RequestResult<RemoveGoogleLinkAuthGoogleLinkDeleteResponses, ThrowOnError>> {
+export function removeGoogleLinkAuthGoogleLinkDelete<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError> = {}): Unwrappable<RequestResult<RemoveGoogleLinkAuthGoogleLinkDeleteResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<RemoveGoogleLinkAuthGoogleLinkDeleteResponses, ThrowOnError>({ method: 'DELETE', url: '/auth/google/link', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<RemoveGoogleLinkAuthGoogleLinkDeleteResponses, ThrowOnError>>(apiClient<RemoveGoogleLinkAuthGoogleLinkDeleteResponses, ThrowOnError>({ method: 'DELETE', url: '/auth/google/link', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

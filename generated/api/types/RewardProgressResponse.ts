@@ -8,16 +8,14 @@ import type { RewardResponse } from './RewardResponse'
 export type RewardProgressResponse = {
   /**
    * @default 'success'
-   * @type string | undefined
    */
   status?: string;
   /**
    * @default 200
-   * @type integer | undefined
    */
   code?: number;
   balance: number;
-  current_goal: RewardResponse | (null | null);
-  coins_remaining: number | (null | null);
-  progress_percent: number | (null | null);
+  current_goal: RewardResponse | null;
+  coins_remaining: number | null;
+  progress_percent: number | null;
 }

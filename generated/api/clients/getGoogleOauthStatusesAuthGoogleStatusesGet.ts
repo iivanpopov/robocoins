@@ -4,15 +4,24 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetGoogleOauthStatusesAuthGoogleStatusesGetOptions, GetGoogleOauthStatusesAuthGoogleStatusesGetResponses } from '../types/GetGoogleOauthStatusesAuthGoogleStatusesGet'
+import type { GoogleOAuthStatusesResponse } from '../types/GoogleOAuthStatusesResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetGoogleOauthStatusesAuthGoogleStatusesGetResponses = {
+  '200': GoogleOAuthStatusesResponse;
+}
 
 /**
  * `GET /auth/google/statuses`
  * @summary Get Google Oauth Statuses
  */
-export function getGoogleOauthStatusesAuthGoogleStatusesGet<ThrowOnError extends boolean = true>(options: Options<GetGoogleOauthStatusesAuthGoogleStatusesGetOptions, ThrowOnError> = {}): Unwrappable<RequestResult<GetGoogleOauthStatusesAuthGoogleStatusesGetResponses, ThrowOnError>> {
+export function getGoogleOauthStatusesAuthGoogleStatusesGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError> = {}): Unwrappable<RequestResult<GetGoogleOauthStatusesAuthGoogleStatusesGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetGoogleOauthStatusesAuthGoogleStatusesGetResponses, ThrowOnError>({ method: 'GET', url: '/auth/google/statuses', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetGoogleOauthStatusesAuthGoogleStatusesGetResponses, ThrowOnError>>(apiClient<GetGoogleOauthStatusesAuthGoogleStatusesGetResponses, ThrowOnError>({ method: 'GET', url: '/auth/google/statuses', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

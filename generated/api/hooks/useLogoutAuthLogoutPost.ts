@@ -4,7 +4,7 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { LogoutAuthLogoutPostStatus200 } from '../types/LogoutAuthLogoutPost'
+import type { UserLogoutResponse } from '../types/UserLogoutResponse'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { logoutAuthLogoutPost } from '../clients/logoutAuthLogoutPost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
@@ -13,7 +13,7 @@ export const logoutAuthLogoutPostMutationKey = () => [{ url: '/auth/logout' }] a
 
 export function logoutAuthLogoutPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = logoutAuthLogoutPostMutationKey()
-  return mutationOptions<LogoutAuthLogoutPostStatus200, ResponseErrorConfig<Error>, undefined, TContext>({
+  return mutationOptions<UserLogoutResponse, ResponseErrorConfig<Error>, undefined, TContext>({
     mutationKey,
     mutationFn: async(_) => {
       return logoutAuthLogoutPost({ ...config, throwOnError: true }).unwrap()
@@ -26,18 +26,18 @@ export function logoutAuthLogoutPostMutationOptions<TContext = unknown>(config: 
  * @summary Logout
  */
 export function useLogoutAuthLogoutPost<TContext>(options: {
-  mutation?: UseMutationOptions<LogoutAuthLogoutPostStatus200, ResponseErrorConfig<Error>, undefined, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<UserLogoutResponse, ResponseErrorConfig<Error>, undefined, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? logoutAuthLogoutPostMutationKey()
 
-  const baseOptions = logoutAuthLogoutPostMutationOptions(config) as UseMutationOptions<LogoutAuthLogoutPostStatus200, ResponseErrorConfig<Error>, undefined, TContext>
+  const baseOptions = logoutAuthLogoutPostMutationOptions(config) as UseMutationOptions<UserLogoutResponse, ResponseErrorConfig<Error>, undefined, TContext>
 
-  return useMutation<LogoutAuthLogoutPostStatus200, ResponseErrorConfig<Error>, undefined, TContext>({
+  return useMutation<UserLogoutResponse, ResponseErrorConfig<Error>, undefined, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<LogoutAuthLogoutPostStatus200, ResponseErrorConfig<Error>, undefined, TContext>
+  }, queryClient) as UseMutationResult<UserLogoutResponse, ResponseErrorConfig<Error>, undefined, TContext>
 }

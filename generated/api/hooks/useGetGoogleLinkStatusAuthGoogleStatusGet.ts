@@ -4,18 +4,19 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetGoogleLinkStatusAuthGoogleStatusGetStatus200 } from '../types/GetGoogleLinkStatusAuthGoogleStatusGet'
+import type { GoogleLinkStatusResponse } from '../types/GoogleLinkStatusResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getGoogleLinkStatusAuthGoogleStatusGet } from '../clients/getGoogleLinkStatusAuthGoogleStatusGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
 export const getGoogleLinkStatusAuthGoogleStatusGetQueryKey = () => [{ url: '/auth/google/status' }] as const
 
-type GetGoogleLinkStatusAuthGoogleStatusGetQueryKey = ReturnType<typeof getGoogleLinkStatusAuthGoogleStatusGetQueryKey>
+export type GetGoogleLinkStatusAuthGoogleStatusGetQueryKey = ReturnType<typeof getGoogleLinkStatusAuthGoogleStatusGetQueryKey>
 
 export function getGoogleLinkStatusAuthGoogleStatusGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getGoogleLinkStatusAuthGoogleStatusGetQueryKey()
-  return queryOptions<GetGoogleLinkStatusAuthGoogleStatusGetStatus200, ResponseErrorConfig<Error>, GetGoogleLinkStatusAuthGoogleStatusGetStatus200, typeof queryKey>({
+  return queryOptions<GoogleLinkStatusResponse, ResponseErrorConfig<Error>, GoogleLinkStatusResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getGoogleLinkStatusAuthGoogleStatusGet({ ...config, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +28,8 @@ export function getGoogleLinkStatusAuthGoogleStatusGetQueryOptions(config: Parti
  * `GET /auth/google/status`
  * @summary Get Google Link Status
  */
-export function useGetGoogleLinkStatusAuthGoogleStatusGet<TData = GetGoogleLinkStatusAuthGoogleStatusGetStatus200, TQueryData = GetGoogleLinkStatusAuthGoogleStatusGetStatus200, TQueryKey extends QueryKey = GetGoogleLinkStatusAuthGoogleStatusGetQueryKey>(options: {
-  query?: Partial<QueryObserverOptions<GetGoogleLinkStatusAuthGoogleStatusGetStatus200, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetGoogleLinkStatusAuthGoogleStatusGet<TData = GoogleLinkStatusResponse, TQueryData = GoogleLinkStatusResponse, TQueryKey extends QueryKey = GetGoogleLinkStatusAuthGoogleStatusGetQueryKey>(options: {
+  query?: Partial<QueryObserverOptions<GoogleLinkStatusResponse, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -41,7 +42,5 @@ export function useGetGoogleLinkStatusAuthGoogleStatusGet<TData = GetGoogleLinkS
    queryKey,
   } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<Error>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

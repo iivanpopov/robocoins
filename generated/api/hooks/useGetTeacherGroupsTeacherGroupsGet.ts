@@ -4,14 +4,17 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetTeacherGroupsTeacherGroupsGetStatus200 } from '../types/GetTeacherGroupsTeacherGroupsGet'
+import type { CourseGroupResponse } from '../types/CourseGroupResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getTeacherGroupsTeacherGroupsGet } from '../clients/getTeacherGroupsTeacherGroupsGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetTeacherGroupsTeacherGroupsGetStatus200 = CourseGroupResponse[]
+
 export const getTeacherGroupsTeacherGroupsGetQueryKey = () => [{ url: '/teacher/groups' }] as const
 
-type GetTeacherGroupsTeacherGroupsGetQueryKey = ReturnType<typeof getTeacherGroupsTeacherGroupsGetQueryKey>
+export type GetTeacherGroupsTeacherGroupsGetQueryKey = ReturnType<typeof getTeacherGroupsTeacherGroupsGetQueryKey>
 
 export function getTeacherGroupsTeacherGroupsGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getTeacherGroupsTeacherGroupsGetQueryKey()
@@ -41,7 +44,5 @@ export function useGetTeacherGroupsTeacherGroupsGet<TData = GetTeacherGroupsTeac
    queryKey,
   } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<Error>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

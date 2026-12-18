@@ -1,4 +1,4 @@
-import { useQueryClient, type QueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate, useParams, useSearch } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import * as v from 'valibot'
@@ -8,6 +8,7 @@ import type { StudentNicknameEditRequest } from '#/api/types'
 import { useEditStudentAvatarRingStudentStudentIdAvatarRingPatch } from '#/api/hooks/useEditStudentAvatarRingStudentStudentIdAvatarRingPatch'
 import { useEditStudentAvatarStudentStudentIdAvatarPatch } from '#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch'
 import { useEditStudentNicknameStudentStudentIdNicknamePatch } from '#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch'
+import { getAllStudentsStudentGetQueryKey } from '#/api/hooks/useGetAllStudentsStudentGet'
 import {
   getStudentByIdStudentStudentIdGetQueryKey,
   useGetStudentByIdStudentStudentIdGet,
@@ -21,6 +22,7 @@ import {
   useShowStudentCredentialsStudentStudentIdCredentialsGet,
 } from '#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet'
 import { useDisclosure } from '#/hooks/use-disclosure'
+import { invalidateQueries } from '#/lib/invalidate-queries'
 import {
   AVATARS,
   type AvailableAvatarRing,
@@ -97,10 +99,11 @@ export const useStudentEditPage = () => {
     },
   })
 
-  const invalidateStudentQueries = (client: QueryClient) => {
-    return Promise.all([
-      client.invalidateQueries({ queryKey: [{ url: '/group/id/:group_id' }] }),
-      client.invalidateQueries({ queryKey: [{ url: '/student' }] }),
+  const invalidateStudentProfile = (path: { student_id: number }) => {
+    return invalidateQueries(queryClient, [
+      getStudentByIdStudentStudentIdGetQueryKey({ path }),
+      getAllStudentsStudentGetQueryKey(),
+      [{ url: '/group/id/:group_id' }],
     ])
   }
 
@@ -123,12 +126,7 @@ export const useStudentEditPage = () => {
       const data = await nicknameMutation.mutateAsync({ path, body })
       queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
       setNicknameDraft(null)
-      await Promise.all([
-        queryClient.invalidateQueries({
-          queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path }),
-        }),
-        invalidateStudentQueries(queryClient),
-      ])
+      await invalidateStudentProfile(path)
     } catch {
       return
     }
@@ -142,12 +140,7 @@ export const useStudentEditPage = () => {
       if (fieldVersionsRef.current.avatar !== version) return
       queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
       setAvatarDraft(null)
-      await Promise.all([
-        queryClient.invalidateQueries({
-          queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path }),
-        }),
-        invalidateStudentQueries(queryClient),
-      ])
+      await invalidateStudentProfile(path)
     } catch {
       return
     } finally {
@@ -163,12 +156,7 @@ export const useStudentEditPage = () => {
       if (fieldVersionsRef.current.ring !== version) return
       queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
       setAvatarRingDraft(null)
-      await Promise.all([
-        queryClient.invalidateQueries({
-          queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path }),
-        }),
-        invalidateStudentQueries(queryClient),
-      ])
+      await invalidateStudentProfile(path)
     } catch {
       return
     } finally {
@@ -271,11 +259,11 @@ export const useStudentEditPage = () => {
   }
 
   const handleBack = () => {
-    if (fromGroupId) {
-      void navigate({ to: '/group/$groupId', params: { groupId: String(fromGroupId) } })
-      return
-    }
-    void navigate({ to: '/group' })
+    void navigate({
+      to: '/student/$studentId',
+      params: { studentId },
+      search: { fromGroupId: fromGroupId ?? undefined },
+    })
   }
 
   const handleAssignmentSuccess = () => {

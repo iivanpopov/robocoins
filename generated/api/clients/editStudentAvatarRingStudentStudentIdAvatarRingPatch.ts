@@ -4,15 +4,29 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions, EditStudentAvatarRingStudentStudentIdAvatarRingPatchResponses } from '../types/EditStudentAvatarRingStudentStudentIdAvatarRingPatch'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentAvatarEditRequest } from '../types/StudentAvatarEditRequest'
+import type { StudentProfileResponse } from '../types/StudentProfileResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type EditStudentAvatarRingStudentStudentIdAvatarRingPatchResponses = {
+  '200': StudentProfileResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `PATCH /student/{student_id}/avatar-ring`
  * @summary Edit Student Avatar Ring
  */
-export function editStudentAvatarRingStudentStudentIdAvatarRingPatch<ThrowOnError extends boolean = true>(options: Options<EditStudentAvatarRingStudentStudentIdAvatarRingPatchOptions, ThrowOnError>): Unwrappable<RequestResult<EditStudentAvatarRingStudentStudentIdAvatarRingPatchResponses, ThrowOnError>> {
+export function editStudentAvatarRingStudentStudentIdAvatarRingPatch<ThrowOnError extends boolean = true>(options: Options<({
+  body: StudentAvatarEditRequest;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<EditStudentAvatarRingStudentStudentIdAvatarRingPatchResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<EditStudentAvatarRingStudentStudentIdAvatarRingPatchResponses, ThrowOnError>({ method: 'PATCH', url: '/student/{student_id}/avatar-ring', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<EditStudentAvatarRingStudentStudentIdAvatarRingPatchResponses, ThrowOnError>>(apiClient<EditStudentAvatarRingStudentStudentIdAvatarRingPatchResponses, ThrowOnError>({ method: 'PATCH', url: '/student/{student_id}/avatar-ring', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

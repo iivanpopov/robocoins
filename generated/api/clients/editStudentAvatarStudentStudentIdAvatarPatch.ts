@@ -4,15 +4,29 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { EditStudentAvatarStudentStudentIdAvatarPatchOptions, EditStudentAvatarStudentStudentIdAvatarPatchResponses } from '../types/EditStudentAvatarStudentStudentIdAvatarPatch'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentAvatarEditRequest } from '../types/StudentAvatarEditRequest'
+import type { StudentProfileResponse } from '../types/StudentProfileResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type EditStudentAvatarStudentStudentIdAvatarPatchResponses = {
+  '200': StudentProfileResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `PATCH /student/{student_id}/avatar`
  * @summary Edit Student Avatar
  */
-export function editStudentAvatarStudentStudentIdAvatarPatch<ThrowOnError extends boolean = true>(options: Options<EditStudentAvatarStudentStudentIdAvatarPatchOptions, ThrowOnError>): Unwrappable<RequestResult<EditStudentAvatarStudentStudentIdAvatarPatchResponses, ThrowOnError>> {
+export function editStudentAvatarStudentStudentIdAvatarPatch<ThrowOnError extends boolean = true>(options: Options<({
+  body: StudentAvatarEditRequest;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<EditStudentAvatarStudentStudentIdAvatarPatchResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<EditStudentAvatarStudentStudentIdAvatarPatchResponses, ThrowOnError>({ method: 'PATCH', url: '/student/{student_id}/avatar', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<EditStudentAvatarStudentStudentIdAvatarPatchResponses, ThrowOnError>>(apiClient<EditStudentAvatarStudentStudentIdAvatarPatchResponses, ThrowOnError>({ method: 'PATCH', url: '/student/{student_id}/avatar', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

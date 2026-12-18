@@ -22,7 +22,7 @@ export const GoogleOAuthCallbackSchema = v.object({
 })
 
 export const GoogleLoginNoticeSchema = v.picklist(['not_linked', 'session_expired', 'error'])
-export const GoogleSettingsNoticeSchema = v.picklist(['already_linked', 'error'])
-
 export type GoogleLoginNotice = v.InferOutput<typeof GoogleLoginNoticeSchema>
+
+export const GoogleSettingsNoticeSchema = v.picklist(['already_linked', 'error'])
 export type GoogleSettingsNotice = v.InferOutput<typeof GoogleSettingsNoticeSchema>

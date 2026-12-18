@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetStudentStreakStudentStudentIdStreakGetOptions, GetStudentStreakStudentStudentIdStreakGetResponses } from '../types/GetStudentStreakStudentStudentIdStreakGet'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StreakResponse } from '../types/StreakResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetStudentStreakStudentStudentIdStreakGetResponses = {
+  '200': StreakResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /student/{student_id}/streak`
  * @summary Get Student Streak
  */
-export function getStudentStreakStudentStudentIdStreakGet<ThrowOnError extends boolean = true>(options: Options<GetStudentStreakStudentStudentIdStreakGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetStudentStreakStudentStudentIdStreakGetResponses, ThrowOnError>> {
+export function getStudentStreakStudentStudentIdStreakGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<GetStudentStreakStudentStudentIdStreakGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetStudentStreakStudentStudentIdStreakGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/streak', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetStudentStreakStudentStudentIdStreakGetResponses, ThrowOnError>>(apiClient<GetStudentStreakStudentStudentIdStreakGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/streak', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

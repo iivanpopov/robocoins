@@ -4,10 +4,13 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { StartTelegramLinkAuthTelegramLinkPostStatus200 } from '../types/StartTelegramLinkAuthTelegramLinkPost'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { startTelegramLinkAuthTelegramLinkPost } from '../clients/startTelegramLinkAuthTelegramLinkPost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type StartTelegramLinkAuthTelegramLinkPostStatus200 = {
+  [key: string]: string;
+}
 
 export const startTelegramLinkAuthTelegramLinkPostMutationKey = () => [{ url: '/auth/telegram/link' }] as const
 

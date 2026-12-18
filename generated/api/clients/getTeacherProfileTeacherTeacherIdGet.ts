@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetTeacherProfileTeacherTeacherIdGetOptions, GetTeacherProfileTeacherTeacherIdGetResponses } from '../types/GetTeacherProfileTeacherTeacherIdGet'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { TeacherProfileResponse } from '../types/TeacherProfileResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetTeacherProfileTeacherTeacherIdGetResponses = {
+  '200': TeacherProfileResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /teacher/{teacher_id}`
  * @summary Get Teacher Profile
  */
-export function getTeacherProfileTeacherTeacherIdGet<ThrowOnError extends boolean = true>(options: Options<GetTeacherProfileTeacherTeacherIdGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetTeacherProfileTeacherTeacherIdGetResponses, ThrowOnError>> {
+export function getTeacherProfileTeacherTeacherIdGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  teacher_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<GetTeacherProfileTeacherTeacherIdGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetTeacherProfileTeacherTeacherIdGetResponses, ThrowOnError>({ method: 'GET', url: '/teacher/{teacher_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetTeacherProfileTeacherTeacherIdGetResponses, ThrowOnError>>(apiClient<GetTeacherProfileTeacherTeacherIdGetResponses, ThrowOnError>({ method: 'GET', url: '/teacher/{teacher_id}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

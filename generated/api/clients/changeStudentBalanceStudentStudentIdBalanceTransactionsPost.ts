@@ -4,15 +4,29 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponses } from '../types/ChangeStudentBalanceStudentStudentIdBalanceTransactionsPost'
+import type { BalanceChangeRequest } from '../types/BalanceChangeRequest'
+import type { BalanceChangeResponse } from '../types/BalanceChangeResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponses = {
+  '200': BalanceChangeResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `POST /student/{student_id}/balance/transactions`
  * @summary Change Student Balance
  */
-export function changeStudentBalanceStudentStudentIdBalanceTransactionsPost<ThrowOnError extends boolean = true>(options: Options<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostOptions, ThrowOnError>): Unwrappable<RequestResult<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponses, ThrowOnError>> {
+export function changeStudentBalanceStudentStudentIdBalanceTransactionsPost<ThrowOnError extends boolean = true>(options: Options<({
+  body: BalanceChangeRequest;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponses, ThrowOnError>({ method: 'POST', url: '/student/{student_id}/balance/transactions', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponses, ThrowOnError>>(apiClient<ChangeStudentBalanceStudentStudentIdBalanceTransactionsPostResponses, ThrowOnError>({ method: 'POST', url: '/student/{student_id}/balance/transactions', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

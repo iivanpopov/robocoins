@@ -4,7 +4,7 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { StartGoogleLinkAuthGoogleLinkPostStatus200 } from '../types/StartGoogleLinkAuthGoogleLinkPost'
+import type { GoogleAuthorizationResponse } from '../types/GoogleAuthorizationResponse'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { startGoogleLinkAuthGoogleLinkPost } from '../clients/startGoogleLinkAuthGoogleLinkPost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
@@ -13,7 +13,7 @@ export const startGoogleLinkAuthGoogleLinkPostMutationKey = () => [{ url: '/auth
 
 export function startGoogleLinkAuthGoogleLinkPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = startGoogleLinkAuthGoogleLinkPostMutationKey()
-  return mutationOptions<StartGoogleLinkAuthGoogleLinkPostStatus200, ResponseErrorConfig<Error>, undefined, TContext>({
+  return mutationOptions<GoogleAuthorizationResponse, ResponseErrorConfig<Error>, undefined, TContext>({
     mutationKey,
     mutationFn: async(_) => {
       return startGoogleLinkAuthGoogleLinkPost({ ...config, throwOnError: true }).unwrap()
@@ -26,18 +26,18 @@ export function startGoogleLinkAuthGoogleLinkPostMutationOptions<TContext = unkn
  * @summary Start Google Link
  */
 export function useStartGoogleLinkAuthGoogleLinkPost<TContext>(options: {
-  mutation?: UseMutationOptions<StartGoogleLinkAuthGoogleLinkPostStatus200, ResponseErrorConfig<Error>, undefined, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<GoogleAuthorizationResponse, ResponseErrorConfig<Error>, undefined, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? startGoogleLinkAuthGoogleLinkPostMutationKey()
 
-  const baseOptions = startGoogleLinkAuthGoogleLinkPostMutationOptions(config) as UseMutationOptions<StartGoogleLinkAuthGoogleLinkPostStatus200, ResponseErrorConfig<Error>, undefined, TContext>
+  const baseOptions = startGoogleLinkAuthGoogleLinkPostMutationOptions(config) as UseMutationOptions<GoogleAuthorizationResponse, ResponseErrorConfig<Error>, undefined, TContext>
 
-  return useMutation<StartGoogleLinkAuthGoogleLinkPostStatus200, ResponseErrorConfig<Error>, undefined, TContext>({
+  return useMutation<GoogleAuthorizationResponse, ResponseErrorConfig<Error>, undefined, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<StartGoogleLinkAuthGoogleLinkPostStatus200, ResponseErrorConfig<Error>, undefined, TContext>
+  }, queryClient) as UseMutationResult<GoogleAuthorizationResponse, ResponseErrorConfig<Error>, undefined, TContext>
 }

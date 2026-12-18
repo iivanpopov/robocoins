@@ -4,18 +4,19 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetStatus200 } from '../types/GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
+import type { BalanceChangeReasonsResponse } from '../types/BalanceChangeReasonsResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '../clients/getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
 export const getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryKey = () => [{ url: '/ext/balance/balanceChangeReasons' }] as const
 
-type GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryKey = ReturnType<typeof getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryKey>
+export type GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryKey = ReturnType<typeof getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryKey>
 
 export function getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryKey()
-  return queryOptions<GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetStatus200, ResponseErrorConfig<Error>, GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetStatus200, typeof queryKey>({
+  return queryOptions<BalanceChangeReasonsResponse, ResponseErrorConfig<Error>, BalanceChangeReasonsResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet({ ...config, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +28,8 @@ export function getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOpt
  * `GET /ext/balance/balanceChangeReasons`
  * @summary Get Balance Change Reasons
  */
-export function useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet<TData = GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetStatus200, TQueryData = GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetStatus200, TQueryKey extends QueryKey = GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryKey>(options: {
-  query?: Partial<QueryObserverOptions<GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetStatus200, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet<TData = BalanceChangeReasonsResponse, TQueryData = BalanceChangeReasonsResponse, TQueryKey extends QueryKey = GetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryKey>(options: {
+  query?: Partial<QueryObserverOptions<BalanceChangeReasonsResponse, ResponseErrorConfig<Error>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -41,7 +42,5 @@ export function useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet<TDat
    queryKey,
   } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<Error>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

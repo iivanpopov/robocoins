@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetStudentRewardProgressStudentStudentIdRewardProgressGetOptions, GetStudentRewardProgressStudentStudentIdRewardProgressGetResponses } from '../types/GetStudentRewardProgressStudentStudentIdRewardProgressGet'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { RewardProgressResponse } from '../types/RewardProgressResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetStudentRewardProgressStudentStudentIdRewardProgressGetResponses = {
+  '200': RewardProgressResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /student/{student_id}/reward-progress`
  * @summary Get Student Reward Progress
  */
-export function getStudentRewardProgressStudentStudentIdRewardProgressGet<ThrowOnError extends boolean = true>(options: Options<GetStudentRewardProgressStudentStudentIdRewardProgressGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetStudentRewardProgressStudentStudentIdRewardProgressGetResponses, ThrowOnError>> {
+export function getStudentRewardProgressStudentStudentIdRewardProgressGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<GetStudentRewardProgressStudentStudentIdRewardProgressGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetStudentRewardProgressStudentStudentIdRewardProgressGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/reward-progress', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetStudentRewardProgressStudentStudentIdRewardProgressGetResponses, ThrowOnError>>(apiClient<GetStudentRewardProgressStudentStudentIdRewardProgressGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/reward-progress', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

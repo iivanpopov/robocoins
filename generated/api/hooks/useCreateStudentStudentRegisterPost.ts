@@ -4,16 +4,25 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { CreateStudentStudentRegisterPostOptions, CreateStudentStudentRegisterPostStatus200, CreateStudentStudentRegisterPostStatus422 } from '../types/CreateStudentStudentRegisterPost'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentCreateRequest } from '../types/StudentCreateRequest'
+import type { StudentResponse } from '../types/StudentResponse'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { createStudentStudentRegisterPost } from '../clients/createStudentStudentRegisterPost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type CreateStudentStudentRegisterPostOptions = {
+  body: StudentCreateRequest;
+  path?: never;
+  query?: never;
+  headers?: never;
+}
 
 export const createStudentStudentRegisterPostMutationKey = () => [{ url: '/student/register' }] as const
 
 export function createStudentStudentRegisterPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = createStudentStudentRegisterPostMutationKey()
-  return mutationOptions<CreateStudentStudentRegisterPostStatus200, ResponseErrorConfig<CreateStudentStudentRegisterPostStatus422>, CreateStudentStudentRegisterPostOptions, TContext>({
+  return mutationOptions<StudentResponse, ResponseErrorConfig<HTTPValidationError>, CreateStudentStudentRegisterPostOptions, TContext>({
     mutationKey,
     mutationFn: async({ body }) => {
       return createStudentStudentRegisterPost({ ...config, body, throwOnError: true }).unwrap()
@@ -23,21 +32,22 @@ export function createStudentStudentRegisterPostMutationOptions<TContext = unkno
 
 /**
  * `POST /student/register`
+ * @description Create a new student. If the user is not authenticated teacher then, open registration must be enabled.
  * @summary Create Student
  */
 export function useCreateStudentStudentRegisterPost<TContext>(options: {
-  mutation?: UseMutationOptions<CreateStudentStudentRegisterPostStatus200, ResponseErrorConfig<CreateStudentStudentRegisterPostStatus422>, CreateStudentStudentRegisterPostOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<StudentResponse, ResponseErrorConfig<HTTPValidationError>, CreateStudentStudentRegisterPostOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? createStudentStudentRegisterPostMutationKey()
 
-  const baseOptions = createStudentStudentRegisterPostMutationOptions(config) as UseMutationOptions<CreateStudentStudentRegisterPostStatus200, ResponseErrorConfig<CreateStudentStudentRegisterPostStatus422>, CreateStudentStudentRegisterPostOptions, TContext>
+  const baseOptions = createStudentStudentRegisterPostMutationOptions(config) as UseMutationOptions<StudentResponse, ResponseErrorConfig<HTTPValidationError>, CreateStudentStudentRegisterPostOptions, TContext>
 
-  return useMutation<CreateStudentStudentRegisterPostStatus200, ResponseErrorConfig<CreateStudentStudentRegisterPostStatus422>, CreateStudentStudentRegisterPostOptions, TContext>({
+  return useMutation<StudentResponse, ResponseErrorConfig<HTTPValidationError>, CreateStudentStudentRegisterPostOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<CreateStudentStudentRegisterPostStatus200, ResponseErrorConfig<CreateStudentStudentRegisterPostStatus422>, CreateStudentStudentRegisterPostOptions, TContext>
+  }, queryClient) as UseMutationResult<StudentResponse, ResponseErrorConfig<HTTPValidationError>, CreateStudentStudentRegisterPostOptions, TContext>
 }

@@ -4,15 +4,27 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { CreateGroupGroupCreatePostOptions, CreateGroupGroupCreatePostResponses } from '../types/CreateGroupGroupCreatePost'
+import type { GroupCreateRequest } from '../types/GroupCreateRequest'
+import type { GroupResponse } from '../types/GroupResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type CreateGroupGroupCreatePostResponses = {
+  '200': GroupResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `POST /group/create`
  * @summary Create Group
  */
-export function createGroupGroupCreatePost<ThrowOnError extends boolean = true>(options: Options<CreateGroupGroupCreatePostOptions, ThrowOnError>): Unwrappable<RequestResult<CreateGroupGroupCreatePostResponses, ThrowOnError>> {
+export function createGroupGroupCreatePost<ThrowOnError extends boolean = true>(options: Options<({
+  body: GroupCreateRequest;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<CreateGroupGroupCreatePostResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<CreateGroupGroupCreatePostResponses, ThrowOnError>({ method: 'POST', url: '/group/create', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<CreateGroupGroupCreatePostResponses, ThrowOnError>>(apiClient<CreateGroupGroupCreatePostResponses, ThrowOnError>({ method: 'POST', url: '/group/create', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

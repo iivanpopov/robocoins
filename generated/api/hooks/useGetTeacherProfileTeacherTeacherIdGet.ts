@@ -4,18 +4,29 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetTeacherProfileTeacherTeacherIdGetOptions, GetTeacherProfileTeacherTeacherIdGetStatus200, GetTeacherProfileTeacherTeacherIdGetStatus422 } from '../types/GetTeacherProfileTeacherTeacherIdGet'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { TeacherProfileResponse } from '../types/TeacherProfileResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getTeacherProfileTeacherTeacherIdGet } from '../clients/getTeacherProfileTeacherTeacherIdGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetTeacherProfileTeacherTeacherIdGetOptions = {
+  body?: never;
+  path: ({
+  teacher_id: number;
+});
+  query?: never;
+  headers?: never;
+}
+
 export const getTeacherProfileTeacherTeacherIdGetQueryKey = ({ path }: Omit<GetTeacherProfileTeacherTeacherIdGetOptions, 'headers'>) => [{ url: '/teacher/:teacher_id', params: path }] as const
 
-type GetTeacherProfileTeacherTeacherIdGetQueryKey = ReturnType<typeof getTeacherProfileTeacherTeacherIdGetQueryKey>
+export type GetTeacherProfileTeacherTeacherIdGetQueryKey = ReturnType<typeof getTeacherProfileTeacherTeacherIdGetQueryKey>
 
 export function getTeacherProfileTeacherTeacherIdGetQueryOptions({ path }: GetTeacherProfileTeacherTeacherIdGetOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getTeacherProfileTeacherTeacherIdGetQueryKey({ path })
-  return queryOptions<GetTeacherProfileTeacherTeacherIdGetStatus200, ResponseErrorConfig<GetTeacherProfileTeacherTeacherIdGetStatus422>, GetTeacherProfileTeacherTeacherIdGetStatus200, typeof queryKey>({
+  return queryOptions<TeacherProfileResponse, ResponseErrorConfig<HTTPValidationError>, TeacherProfileResponse, typeof queryKey>({
    queryKey,
    queryFn: async ({ signal }) => {
       return getTeacherProfileTeacherTeacherIdGet({ ...config, path, signal: config.signal ?? signal, throwOnError: true }).unwrap()
@@ -27,8 +38,8 @@ export function getTeacherProfileTeacherTeacherIdGetQueryOptions({ path }: GetTe
  * `GET /teacher/{teacher_id}`
  * @summary Get Teacher Profile
  */
-export function useGetTeacherProfileTeacherTeacherIdGet<TData = GetTeacherProfileTeacherTeacherIdGetStatus200, TQueryData = GetTeacherProfileTeacherTeacherIdGetStatus200, TQueryKey extends QueryKey = GetTeacherProfileTeacherTeacherIdGetQueryKey>({ path }: { path: GetTeacherProfileTeacherTeacherIdGetOptions['path'] | (() => GetTeacherProfileTeacherTeacherIdGetOptions['path']) }, options: {
-  query?: Partial<QueryObserverOptions<GetTeacherProfileTeacherTeacherIdGetStatus200, ResponseErrorConfig<GetTeacherProfileTeacherTeacherIdGetStatus422>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
+export function useGetTeacherProfileTeacherTeacherIdGet<TData = TeacherProfileResponse, TQueryData = TeacherProfileResponse, TQueryKey extends QueryKey = GetTeacherProfileTeacherTeacherIdGetQueryKey>({ path }: { path: GetTeacherProfileTeacherTeacherIdGetOptions['path'] | (() => GetTeacherProfileTeacherTeacherIdGetOptions['path']) }, options: {
+  query?: Partial<QueryObserverOptions<TeacherProfileResponse, ResponseErrorConfig<HTTPValidationError>, TData, TQueryData, TQueryKey>> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>
 } = {}) {
   const { query: queryConfig = {}, client: config = {} } = options ?? {}
@@ -40,9 +51,7 @@ export function useGetTeacherProfileTeacherTeacherIdGet<TData = GetTeacherProfil
    ...getTeacherProfileTeacherTeacherIdGetQueryOptions(resolvedParams, config),
    ...resolvedOptions,
    queryKey,
-  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<GetTeacherProfileTeacherTeacherIdGetStatus422>> & { queryKey: TQueryKey }
+  } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<HTTPValidationError>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

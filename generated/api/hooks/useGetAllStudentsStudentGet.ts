@@ -4,14 +4,17 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetAllStudentsStudentGetStatus200 } from '../types/GetAllStudentsStudentGet'
+import type { StudentProfileResponse } from '../types/StudentProfileResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getAllStudentsStudentGet } from '../clients/getAllStudentsStudentGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetAllStudentsStudentGetStatus200 = StudentProfileResponse[]
+
 export const getAllStudentsStudentGetQueryKey = () => [{ url: '/student' }] as const
 
-type GetAllStudentsStudentGetQueryKey = ReturnType<typeof getAllStudentsStudentGetQueryKey>
+export type GetAllStudentsStudentGetQueryKey = ReturnType<typeof getAllStudentsStudentGetQueryKey>
 
 export function getAllStudentsStudentGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getAllStudentsStudentGetQueryKey()
@@ -41,7 +44,5 @@ export function useGetAllStudentsStudentGet<TData = GetAllStudentsStudentGetStat
    queryKey,
   } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<Error>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

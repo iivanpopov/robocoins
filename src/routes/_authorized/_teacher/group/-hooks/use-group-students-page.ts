@@ -3,36 +3,28 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 
-import type { StudentProfileResponse } from '#/api/types'
-
 import { useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost } from '#/api/hooks/useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost'
 import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
 import {
   getGroupByIdGroupIdGroupIdGetQueryKey,
   useGetGroupByIdGroupIdGroupIdGet,
 } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
-import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
-import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
-import { getStudentByIdStudentStudentIdGetQueryKey } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
-import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
 import { toast } from '#/components/ui'
 import { useDisclosure } from '#/hooks/use-disclosure'
-import { type Avatar, AVATARS } from '#/routes/-constants'
+import { AVATARS } from '#/routes/-constants'
 import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { invalidateStudentBalanceQueries } from '#/routes/_authorized/-lib/invalidate-student-balance-queries'
 
 import { StudentSortOrder } from '../-constants'
 
 export const useGroupStudentsPage = () => {
-  const params = useParams({ from: '/_authorized/_teacher/group/$groupId' })
+  const params = useParams({ from: '/_authorized/_teacher/group/$groupId/' })
 
   const [searchQuery, setSearchQuery] = useState('')
   const [sortOrder, setSortOrder] = useState<StudentSortOrder>(StudentSortOrder.NameAsc)
-  const drawer = useDisclosure()
   const practiceDialog = useDisclosure()
-  const [selectedStudent, setSelectedStudent] = useState<
-    (StudentProfileResponse & { avatar: Avatar }) | null
-  >(null)
+  const awardDrawer = useDisclosure()
+  const [awardTarget, setAwardTarget] = useState<{ id: number; name: string } | null>(null)
   const [now] = useState(Date.now)
 
   const t = useTranslate()
@@ -71,42 +63,24 @@ export const useGroupStudentsPage = () => {
         title: t('group.practice.success', { count: data.affected_students }),
         type: 'success',
       })
-      await Promise.all([
-        queryClient.invalidateQueries({
-          queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({ path: groupPath }),
-        }),
-        ...data.students.flatMap((student) => {
-          const path = { student_id: student.student_id }
-          return [
-            queryClient.invalidateQueries({
-              queryKey: getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
-                path,
-              }),
-            }),
-            queryClient.invalidateQueries({
-              queryKey: getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey({ path }),
-            }),
-            queryClient.invalidateQueries({
-              queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path }),
-            }),
-            queryClient.invalidateQueries({
-              queryKey: getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey({
-                path,
-              }),
-            }),
-            queryClient.invalidateQueries({
-              queryKey: getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey({
-                path,
-              }),
-            }),
-          ]
-        }),
-      ])
+      await invalidateStudentBalanceQueries(
+        queryClient,
+        data.students.map((student) => student.student_id),
+      )
     } catch {
       void queryClient.invalidateQueries({
         queryKey: getGroupByIdGroupIdGroupIdGetQueryKey({ path: groupPath }),
       })
     }
+  }
+
+  const handleOpenAwardDrawer = (student: { id: number; name: string }) => {
+    setAwardTarget({ id: student.id, name: student.name })
+    awardDrawer.open()
+  }
+
+  const handleAwardDrawerOpenChange = (isOpen: boolean) => {
+    awardDrawer.toggle(isOpen)
   }
 
   const handleSearchChange = (query: string) => {
@@ -115,19 +89,6 @@ export const useGroupStudentsPage = () => {
 
   const handleSortChange = (nextSortOrder: StudentSortOrder) => {
     setSortOrder(nextSortOrder)
-  }
-
-  const handleSelectStudent = (student: StudentProfileResponse & { avatar: Avatar }) => {
-    setSelectedStudent(student)
-    drawer.open()
-  }
-
-  const handleDrawerOpenChange = (isOpen: boolean) => {
-    drawer.toggle(isOpen)
-  }
-
-  const handleDrawerOpenChangeComplete = (isOpen: boolean) => {
-    if (!isOpen) setSelectedStudent(null)
   }
 
   const handleRetry = () => {
@@ -160,12 +121,11 @@ export const useGroupStudentsPage = () => {
       groupId: Number(params.groupId),
       students: sortedStudents,
       hasStudents: !!sortedStudents.length,
-      selectedStudent:
-        students.find((student) => student.id === selectedStudent?.id) ?? selectedStudent,
       searchQuery,
       sortOrder,
-      isDrawerOpen: drawer.isOpen,
       isPracticeDialogOpen: practiceDialog.isOpen,
+      isAwardDrawerOpen: awardDrawer.isOpen,
+      awardTarget,
       studentsCount: students.length,
       canAwardPractice: groupQuery.isSuccess && !!students.length,
       isPending: groupQuery.isPending,
@@ -177,12 +137,11 @@ export const useGroupStudentsPage = () => {
     functions: {
       handleSearchChange,
       handleSortChange,
-      handleSelectStudent,
-      handleDrawerOpenChange,
-      handleDrawerOpenChangeComplete,
       handleRetry,
       handlePracticeDialogOpenChange,
       handleAwardPractice,
+      handleOpenAwardDrawer,
+      handleAwardDrawerOpenChange,
     },
   }
 }

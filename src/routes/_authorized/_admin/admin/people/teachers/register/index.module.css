@@ -1,0 +1,13 @@
+.header {
+  gap: var(--spacing-xl);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.form > button {
+  flex-shrink: 0;
+}

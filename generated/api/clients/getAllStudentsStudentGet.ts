@@ -4,15 +4,24 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetAllStudentsStudentGetOptions, GetAllStudentsStudentGetResponses } from '../types/GetAllStudentsStudentGet'
+import type { StudentProfileResponse } from '../types/StudentProfileResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetAllStudentsStudentGetResponses = {
+  '200': (StudentProfileResponse[]);
+}
 
 /**
  * `GET /student`
  * @summary Get All Students
  */
-export function getAllStudentsStudentGet<ThrowOnError extends boolean = true>(options: Options<GetAllStudentsStudentGetOptions, ThrowOnError> = {}): Unwrappable<RequestResult<GetAllStudentsStudentGetResponses, ThrowOnError>> {
+export function getAllStudentsStudentGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError> = {}): Unwrappable<RequestResult<GetAllStudentsStudentGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetAllStudentsStudentGetResponses, ThrowOnError>({ method: 'GET', url: '/student', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetAllStudentsStudentGetResponses, ThrowOnError>>(apiClient<GetAllStudentsStudentGetResponses, ThrowOnError>({ method: 'GET', url: '/student', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

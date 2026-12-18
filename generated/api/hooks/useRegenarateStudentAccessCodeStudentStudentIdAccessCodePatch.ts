@@ -4,16 +4,26 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus200, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus422 } from '../types/RegenarateStudentAccessCodeStudentStudentIdAccessCodePatch'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { StudentCredentialsResponse } from '../types/StudentCredentialsResponse'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { regenarateStudentAccessCodeStudentStudentIdAccessCodePatch } from '../clients/regenarateStudentAccessCodeStudentStudentIdAccessCodePatch'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions = {
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
 
 export const regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationKey = () => [{ url: '/student/:student_id/access_code' }] as const
 
 export function regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationKey()
-  return mutationOptions<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus200, ResponseErrorConfig<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus422>, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, TContext>({
+  return mutationOptions<StudentCredentialsResponse, ResponseErrorConfig<HTTPValidationError>, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, TContext>({
     mutationKey,
     mutationFn: async({ path }) => {
       return regenarateStudentAccessCodeStudentStudentIdAccessCodePatch({ ...config, path, throwOnError: true }).unwrap()
@@ -26,18 +36,18 @@ export function regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutati
  * @summary Regenarate Student Access Code
  */
 export function useRegenarateStudentAccessCodeStudentStudentIdAccessCodePatch<TContext>(options: {
-  mutation?: UseMutationOptions<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus200, ResponseErrorConfig<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus422>, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<StudentCredentialsResponse, ResponseErrorConfig<HTTPValidationError>, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationKey()
 
-  const baseOptions = regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationOptions(config) as UseMutationOptions<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus200, ResponseErrorConfig<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus422>, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, TContext>
+  const baseOptions = regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationOptions(config) as UseMutationOptions<StudentCredentialsResponse, ResponseErrorConfig<HTTPValidationError>, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, TContext>
 
-  return useMutation<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus200, ResponseErrorConfig<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus422>, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, TContext>({
+  return useMutation<StudentCredentialsResponse, ResponseErrorConfig<HTTPValidationError>, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus200, ResponseErrorConfig<RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchStatus422>, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, TContext>
+  }, queryClient) as UseMutationResult<StudentCredentialsResponse, ResponseErrorConfig<HTTPValidationError>, RegenarateStudentAccessCodeStudentStudentIdAccessCodePatchOptions, TContext>
 }

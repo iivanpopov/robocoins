@@ -4,15 +4,25 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetTelegramLinkStatusAuthTelegramStatusGetOptions, GetTelegramLinkStatusAuthTelegramStatusGetResponses } from '../types/GetTelegramLinkStatusAuthTelegramStatusGet'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetTelegramLinkStatusAuthTelegramStatusGetResponses = {
+  '200': ({
+  [key: string]: number | boolean | null;
+});
+}
 
 /**
  * `GET /auth/telegram/status`
  * @summary Get Telegram Link Status
  */
-export function getTelegramLinkStatusAuthTelegramStatusGet<ThrowOnError extends boolean = true>(options: Options<GetTelegramLinkStatusAuthTelegramStatusGetOptions, ThrowOnError> = {}): Unwrappable<RequestResult<GetTelegramLinkStatusAuthTelegramStatusGetResponses, ThrowOnError>> {
+export function getTelegramLinkStatusAuthTelegramStatusGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError> = {}): Unwrappable<RequestResult<GetTelegramLinkStatusAuthTelegramStatusGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetTelegramLinkStatusAuthTelegramStatusGetResponses, ThrowOnError>({ method: 'GET', url: '/auth/telegram/status', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetTelegramLinkStatusAuthTelegramStatusGetResponses, ThrowOnError>>(apiClient<GetTelegramLinkStatusAuthTelegramStatusGetResponses, ThrowOnError>({ method: 'GET', url: '/auth/telegram/status', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

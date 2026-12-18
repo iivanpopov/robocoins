@@ -6,9 +6,7 @@
 export type DailyTaskAnswerResponse = {
   correct: boolean;
   /**
-   * @description
    * Format: `date-time`
-   * @type string
    */
   completed_at: string;
   reward: number;

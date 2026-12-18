@@ -4,15 +4,27 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { RegisterTeacherTeacherRegisterPostOptions, RegisterTeacherTeacherRegisterPostResponses } from '../types/RegisterTeacherTeacherRegisterPost'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { TeacherRegistrationRequest } from '../types/TeacherRegistrationRequest'
+import type { TeacherRegistrationResponse } from '../types/TeacherRegistrationResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type RegisterTeacherTeacherRegisterPostResponses = {
+  '200': TeacherRegistrationResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `POST /teacher/register`
  * @summary Register Teacher
  */
-export function registerTeacherTeacherRegisterPost<ThrowOnError extends boolean = true>(options: Options<RegisterTeacherTeacherRegisterPostOptions, ThrowOnError>): Unwrappable<RequestResult<RegisterTeacherTeacherRegisterPostResponses, ThrowOnError>> {
+export function registerTeacherTeacherRegisterPost<ThrowOnError extends boolean = true>(options: Options<({
+  body: TeacherRegistrationRequest;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<RegisterTeacherTeacherRegisterPostResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<RegisterTeacherTeacherRegisterPostResponses, ThrowOnError>({ method: 'POST', url: '/teacher/register', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<RegisterTeacherTeacherRegisterPostResponses, ThrowOnError>>(apiClient<RegisterTeacherTeacherRegisterPostResponses, ThrowOnError>({ method: 'POST', url: '/teacher/register', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

@@ -4,15 +4,25 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { RemoveTelegramLinkAuthTelegramLinkDeleteOptions, RemoveTelegramLinkAuthTelegramLinkDeleteResponses } from '../types/RemoveTelegramLinkAuthTelegramLinkDelete'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type RemoveTelegramLinkAuthTelegramLinkDeleteResponses = {
+  '200': ({
+  [key: string]: boolean;
+});
+}
 
 /**
  * `DELETE /auth/telegram/link`
  * @summary Remove Telegram Link
  */
-export function removeTelegramLinkAuthTelegramLinkDelete<ThrowOnError extends boolean = true>(options: Options<RemoveTelegramLinkAuthTelegramLinkDeleteOptions, ThrowOnError> = {}): Unwrappable<RequestResult<RemoveTelegramLinkAuthTelegramLinkDeleteResponses, ThrowOnError>> {
+export function removeTelegramLinkAuthTelegramLinkDelete<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError> = {}): Unwrappable<RequestResult<RemoveTelegramLinkAuthTelegramLinkDeleteResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<RemoveTelegramLinkAuthTelegramLinkDeleteResponses, ThrowOnError>({ method: 'DELETE', url: '/auth/telegram/link', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<RemoveTelegramLinkAuthTelegramLinkDeleteResponses, ThrowOnError>>(apiClient<RemoveTelegramLinkAuthTelegramLinkDeleteResponses, ThrowOnError>({ method: 'DELETE', url: '/auth/telegram/link', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

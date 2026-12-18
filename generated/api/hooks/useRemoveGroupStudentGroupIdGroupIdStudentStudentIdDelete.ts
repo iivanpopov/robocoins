@@ -4,16 +4,27 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus200, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus422 } from '../types/RemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
+import type { GroupResponse } from '../types/GroupResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { removeGroupStudentGroupIdGroupIdStudentStudentIdDelete } from '../clients/removeGroupStudentGroupIdGroupIdStudentStudentIdDelete'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions = {
+  body?: never;
+  path: ({
+  group_id: number;
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}
 
 export const removeGroupStudentGroupIdGroupIdStudentStudentIdDeleteMutationKey = () => [{ url: '/group/id/:group_id/student/:student_id' }] as const
 
 export function removeGroupStudentGroupIdGroupIdStudentStudentIdDeleteMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = removeGroupStudentGroupIdGroupIdStudentStudentIdDeleteMutationKey()
-  return mutationOptions<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus200, ResponseErrorConfig<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus422>, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, TContext>({
+  return mutationOptions<GroupResponse, ResponseErrorConfig<HTTPValidationError>, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, TContext>({
     mutationKey,
     mutationFn: async({ path }) => {
       return removeGroupStudentGroupIdGroupIdStudentStudentIdDelete({ ...config, path, throwOnError: true }).unwrap()
@@ -26,18 +37,18 @@ export function removeGroupStudentGroupIdGroupIdStudentStudentIdDeleteMutationOp
  * @summary Remove Group Student
  */
 export function useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete<TContext>(options: {
-  mutation?: UseMutationOptions<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus200, ResponseErrorConfig<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus422>, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<GroupResponse, ResponseErrorConfig<HTTPValidationError>, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? removeGroupStudentGroupIdGroupIdStudentStudentIdDeleteMutationKey()
 
-  const baseOptions = removeGroupStudentGroupIdGroupIdStudentStudentIdDeleteMutationOptions(config) as UseMutationOptions<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus200, ResponseErrorConfig<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus422>, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, TContext>
+  const baseOptions = removeGroupStudentGroupIdGroupIdStudentStudentIdDeleteMutationOptions(config) as UseMutationOptions<GroupResponse, ResponseErrorConfig<HTTPValidationError>, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, TContext>
 
-  return useMutation<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus200, ResponseErrorConfig<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus422>, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, TContext>({
+  return useMutation<GroupResponse, ResponseErrorConfig<HTTPValidationError>, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus200, ResponseErrorConfig<RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteStatus422>, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, TContext>
+  }, queryClient) as UseMutationResult<GroupResponse, ResponseErrorConfig<HTTPValidationError>, RemoveGroupStudentGroupIdGroupIdStudentStudentIdDeleteOptions, TContext>
 }

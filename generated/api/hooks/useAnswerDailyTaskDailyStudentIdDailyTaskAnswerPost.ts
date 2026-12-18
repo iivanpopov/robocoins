@@ -4,16 +4,29 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus200, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus422 } from '../types/AnswerDailyTaskDailyStudentIdDailyTaskAnswerPost'
+import type { DailyTaskAnswer } from '../types/DailyTaskAnswer'
+import type { DailyTaskAnswerResponse } from '../types/DailyTaskAnswerResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { answerDailyTaskDailyStudentIdDailyTaskAnswerPost } from '../clients/answerDailyTaskDailyStudentIdDailyTaskAnswerPost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions = {
+  body: DailyTaskAnswer;
+  path: ({
+  student_id: number;
+});
+  query?: ({
+  course_id?: number | null;
+});
+  headers?: never;
+}
 
 export const answerDailyTaskDailyStudentIdDailyTaskAnswerPostMutationKey = () => [{ url: '/daily/:student_id/daily-task/answer' }] as const
 
 export function answerDailyTaskDailyStudentIdDailyTaskAnswerPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = answerDailyTaskDailyStudentIdDailyTaskAnswerPostMutationKey()
-  return mutationOptions<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus200, ResponseErrorConfig<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus422>, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, TContext>({
+  return mutationOptions<DailyTaskAnswerResponse, ResponseErrorConfig<HTTPValidationError>, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, TContext>({
     mutationKey,
     mutationFn: async({ path, query, body }) => {
       return answerDailyTaskDailyStudentIdDailyTaskAnswerPost({ ...config, path, query, body, throwOnError: true }).unwrap()
@@ -26,18 +39,18 @@ export function answerDailyTaskDailyStudentIdDailyTaskAnswerPostMutationOptions<
  * @summary Answer Daily Task
  */
 export function useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost<TContext>(options: {
-  mutation?: UseMutationOptions<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus200, ResponseErrorConfig<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus422>, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<DailyTaskAnswerResponse, ResponseErrorConfig<HTTPValidationError>, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? answerDailyTaskDailyStudentIdDailyTaskAnswerPostMutationKey()
 
-  const baseOptions = answerDailyTaskDailyStudentIdDailyTaskAnswerPostMutationOptions(config) as UseMutationOptions<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus200, ResponseErrorConfig<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus422>, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, TContext>
+  const baseOptions = answerDailyTaskDailyStudentIdDailyTaskAnswerPostMutationOptions(config) as UseMutationOptions<DailyTaskAnswerResponse, ResponseErrorConfig<HTTPValidationError>, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, TContext>
 
-  return useMutation<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus200, ResponseErrorConfig<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus422>, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, TContext>({
+  return useMutation<DailyTaskAnswerResponse, ResponseErrorConfig<HTTPValidationError>, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus200, ResponseErrorConfig<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostStatus422>, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, TContext>
+  }, queryClient) as UseMutationResult<DailyTaskAnswerResponse, ResponseErrorConfig<HTTPValidationError>, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, TContext>
 }

@@ -4,15 +4,29 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetCoursesByCategoryCourseCategoryCategoryGetOptions, GetCoursesByCategoryCourseCategoryCategoryGetResponses } from '../types/GetCoursesByCategoryCourseCategoryCategoryGet'
+import type { CourseCategoryKey } from '../types/CourseCategory'
+import type { CourseResponse } from '../types/CourseResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetCoursesByCategoryCourseCategoryCategoryGetResponses = {
+  '200': (CourseResponse[]);
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /course/category/{category}`
  * @summary Get Courses By Category
  */
-export function getCoursesByCategoryCourseCategoryCategoryGet<ThrowOnError extends boolean = true>(options: Options<GetCoursesByCategoryCourseCategoryCategoryGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetCoursesByCategoryCourseCategoryCategoryGetResponses, ThrowOnError>> {
+export function getCoursesByCategoryCourseCategoryCategoryGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  category: CourseCategoryKey;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<GetCoursesByCategoryCourseCategoryCategoryGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetCoursesByCategoryCourseCategoryCategoryGetResponses, ThrowOnError>({ method: 'GET', url: '/course/category/{category}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetCoursesByCategoryCourseCategoryCategoryGetResponses, ThrowOnError>>(apiClient<GetCoursesByCategoryCourseCategoryCategoryGetResponses, ThrowOnError>({ method: 'GET', url: '/course/category/{category}', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

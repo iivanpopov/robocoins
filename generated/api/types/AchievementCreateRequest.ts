@@ -9,24 +9,20 @@ export type AchievementCreateRequest = {
   /**
    * @minLength 1
    * @maxLength 200
-   * @type string
    */
   name: string;
   /**
    * @minLength 1
    * @maxLength 1000
-   * @type string
    */
   description: string;
   /**
    * @minLength 1
    * @maxLength 32
-   * @type string
    */
   icon: string;
   /**
    * @default 'badge'
-   * @type string | undefined
    */
   type?: AchievementTypeKey;
   required_coins: number;

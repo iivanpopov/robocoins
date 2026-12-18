@@ -4,15 +4,24 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { StartGoogleLinkAuthGoogleLinkPostOptions, StartGoogleLinkAuthGoogleLinkPostResponses } from '../types/StartGoogleLinkAuthGoogleLinkPost'
+import type { GoogleAuthorizationResponse } from '../types/GoogleAuthorizationResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type StartGoogleLinkAuthGoogleLinkPostResponses = {
+  '200': GoogleAuthorizationResponse;
+}
 
 /**
  * `POST /auth/google/link`
  * @summary Start Google Link
  */
-export function startGoogleLinkAuthGoogleLinkPost<ThrowOnError extends boolean = true>(options: Options<StartGoogleLinkAuthGoogleLinkPostOptions, ThrowOnError> = {}): Unwrappable<RequestResult<StartGoogleLinkAuthGoogleLinkPostResponses, ThrowOnError>> {
+export function startGoogleLinkAuthGoogleLinkPost<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path?: never;
+  query?: never;
+  headers?: never;
+}), ThrowOnError> = {}): Unwrappable<RequestResult<StartGoogleLinkAuthGoogleLinkPostResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<StartGoogleLinkAuthGoogleLinkPostResponses, ThrowOnError>({ method: 'POST', url: '/auth/google/link', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<StartGoogleLinkAuthGoogleLinkPostResponses, ThrowOnError>>(apiClient<StartGoogleLinkAuthGoogleLinkPostResponses, ThrowOnError>({ method: 'POST', url: '/auth/google/link', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

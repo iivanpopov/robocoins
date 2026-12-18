@@ -4,15 +4,31 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostResponses } from '../types/AnswerDailyTaskDailyStudentIdDailyTaskAnswerPost'
+import type { DailyTaskAnswer } from '../types/DailyTaskAnswer'
+import type { DailyTaskAnswerResponse } from '../types/DailyTaskAnswerResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostResponses = {
+  '200': DailyTaskAnswerResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `POST /daily/{student_id}/daily-task/answer`
  * @summary Answer Daily Task
  */
-export function answerDailyTaskDailyStudentIdDailyTaskAnswerPost<ThrowOnError extends boolean = true>(options: Options<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostOptions, ThrowOnError>): Unwrappable<RequestResult<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostResponses, ThrowOnError>> {
+export function answerDailyTaskDailyStudentIdDailyTaskAnswerPost<ThrowOnError extends boolean = true>(options: Options<({
+  body: DailyTaskAnswer;
+  path: ({
+  student_id: number;
+});
+  query?: ({
+  course_id?: number | null;
+});
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostResponses, ThrowOnError>({ method: 'POST', url: '/daily/{student_id}/daily-task/answer', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostResponses, ThrowOnError>>(apiClient<AnswerDailyTaskDailyStudentIdDailyTaskAnswerPostResponses, ThrowOnError>({ method: 'POST', url: '/daily/{student_id}/daily-task/answer', contentType: { request: 'application/json' }, ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

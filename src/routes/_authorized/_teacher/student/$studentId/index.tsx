@@ -18,6 +18,7 @@ import { GroupCard } from '#/routes/_authorized/-components/group-card'
 import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
 import { StudentProfile } from '#/routes/_authorized/-components/student-profile'
 
+import { RecentTransactions } from './-components/recent-transactions'
 import { useStudentProfilePage } from './-hooks/use-student-profile-page'
 
 import styles from './index.module.css'
@@ -69,6 +70,13 @@ const StudentProfilePage = () => {
             avatarRing={state.avatarRing}
           />
           <StudentProfile.Balance balance={state.profile.balance} />
+          <RecentTransactions
+            studentId={state.profile.id}
+            studentName={state.profile.name}
+            groupId={state.fromGroupId}
+            isEnabled
+            onViewAll={functions.handleViewHistory}
+          />
           <AchievementsPreview.Root variant="profile">
             <AchievementsPreview.Header>
               <AchievementsPreview.Title>

@@ -4,16 +4,26 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus200, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus422 } from '../types/AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost'
+import type { GroupPracticeAwardResponse } from '../types/GroupPracticeAwardResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost } from '../clients/awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions = {
+  body?: never;
+  path: ({
+  group_id: number;
+});
+  query?: never;
+  headers?: never;
+}
 
 export const awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostMutationKey = () => [{ url: '/group/id/:group_id/practice-completed' }] as const
 
 export function awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostMutationKey()
-  return mutationOptions<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus200, ResponseErrorConfig<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus422>, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, TContext>({
+  return mutationOptions<GroupPracticeAwardResponse, ResponseErrorConfig<HTTPValidationError>, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, TContext>({
     mutationKey,
     mutationFn: async({ path }) => {
       return awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost({ ...config, path, throwOnError: true }).unwrap()
@@ -26,18 +36,18 @@ export function awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostMu
  * @summary Award Group Practice Completed
  */
 export function useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost<TContext>(options: {
-  mutation?: UseMutationOptions<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus200, ResponseErrorConfig<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus422>, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<GroupPracticeAwardResponse, ResponseErrorConfig<HTTPValidationError>, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostMutationKey()
 
-  const baseOptions = awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostMutationOptions(config) as UseMutationOptions<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus200, ResponseErrorConfig<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus422>, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, TContext>
+  const baseOptions = awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostMutationOptions(config) as UseMutationOptions<GroupPracticeAwardResponse, ResponseErrorConfig<HTTPValidationError>, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, TContext>
 
-  return useMutation<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus200, ResponseErrorConfig<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus422>, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, TContext>({
+  return useMutation<GroupPracticeAwardResponse, ResponseErrorConfig<HTTPValidationError>, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus200, ResponseErrorConfig<AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostStatus422>, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, TContext>
+  }, queryClient) as UseMutationResult<GroupPracticeAwardResponse, ResponseErrorConfig<HTTPValidationError>, AwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPostOptions, TContext>
 }

@@ -15,13 +15,11 @@ export type BalanceTransactionResponse = {
   student_id: number;
   operation: BalanceTransactionResponseOperationEnumKey;
   amount: number;
-  reason: string[] | (null | null);
-  cancelled_at?: string | (null | null);
-  cancelled_by_user_id?: number | (null | null);
+  reason: string[] | null;
+  cancelled_at?: string | null;
+  cancelled_by_user_id?: number | null;
   /**
-   * @description
    * Format: `date-time`
-   * @type string
    */
   created_at: string;
 }

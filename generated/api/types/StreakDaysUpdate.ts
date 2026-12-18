@@ -6,7 +6,6 @@
 export type StreakDaysUpdate = {
   /**
    * @minimum 0
-   * @type integer
    */
   days: number;
 }

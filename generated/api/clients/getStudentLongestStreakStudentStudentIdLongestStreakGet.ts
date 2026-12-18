@@ -4,15 +4,28 @@
 */
 
 import type { Options, Unwrappable, RequestResult } from '../.kubb/client'
-import type { GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions, GetStudentLongestStreakStudentStudentIdLongestStreakGetResponses } from '../types/GetStudentLongestStreakStudentStudentIdLongestStreakGet'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { LongestStreakResponse } from '../types/LongestStreakResponse'
 import { client, withUnwrap, resolveThrowOnError } from '../.kubb/client'
+
+type GetStudentLongestStreakStudentStudentIdLongestStreakGetResponses = {
+  '200': LongestStreakResponse;
+  '422': HTTPValidationError;
+}
 
 /**
  * `GET /student/{student_id}/longest-streak`
  * @summary Get Student Longest Streak
  */
-export function getStudentLongestStreakStudentStudentIdLongestStreakGet<ThrowOnError extends boolean = true>(options: Options<GetStudentLongestStreakStudentStudentIdLongestStreakGetOptions, ThrowOnError>): Unwrappable<RequestResult<GetStudentLongestStreakStudentStudentIdLongestStreakGetResponses, ThrowOnError>> {
+export function getStudentLongestStreakStudentStudentIdLongestStreakGet<ThrowOnError extends boolean = true>(options: Options<({
+  body?: never;
+  path: ({
+  student_id: number;
+});
+  query?: never;
+  headers?: never;
+}), ThrowOnError>): Unwrappable<RequestResult<GetStudentLongestStreakStudentStudentIdLongestStreakGetResponses, ThrowOnError>> {
   const { client: apiClient = client, ...config } = options
 
-  return withUnwrap(apiClient<GetStudentLongestStreakStudentStudentIdLongestStreakGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/longest-streak', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
+  return withUnwrap<RequestResult<GetStudentLongestStreakStudentStudentIdLongestStreakGetResponses, ThrowOnError>>(apiClient<GetStudentLongestStreakStudentStudentIdLongestStreakGetResponses, ThrowOnError>({ method: 'GET', url: '/student/{student_id}/longest-streak', ...config, throwOnError: resolveThrowOnError(config.throwOnError, true) }))
 }

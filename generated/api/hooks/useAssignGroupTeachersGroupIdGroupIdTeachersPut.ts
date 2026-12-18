@@ -4,16 +4,27 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { AssignGroupTeachersGroupIdGroupIdTeachersPutOptions, AssignGroupTeachersGroupIdGroupIdTeachersPutStatus200, AssignGroupTeachersGroupIdGroupIdTeachersPutStatus422 } from '../types/AssignGroupTeachersGroupIdGroupIdTeachersPut'
+import type { GroupResponse } from '../types/GroupResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
+import type { TeacherAssignmentRequest } from '../types/TeacherAssignmentRequest'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { assignGroupTeachersGroupIdGroupIdTeachersPut } from '../clients/assignGroupTeachersGroupIdGroupIdTeachersPut'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type AssignGroupTeachersGroupIdGroupIdTeachersPutOptions = {
+  body: TeacherAssignmentRequest;
+  path: ({
+  group_id: number;
+});
+  query?: never;
+  headers?: never;
+}
 
 export const assignGroupTeachersGroupIdGroupIdTeachersPutMutationKey = () => [{ url: '/group/id/:group_id/teachers' }] as const
 
 export function assignGroupTeachersGroupIdGroupIdTeachersPutMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = assignGroupTeachersGroupIdGroupIdTeachersPutMutationKey()
-  return mutationOptions<AssignGroupTeachersGroupIdGroupIdTeachersPutStatus200, ResponseErrorConfig<AssignGroupTeachersGroupIdGroupIdTeachersPutStatus422>, AssignGroupTeachersGroupIdGroupIdTeachersPutOptions, TContext>({
+  return mutationOptions<GroupResponse, ResponseErrorConfig<HTTPValidationError>, AssignGroupTeachersGroupIdGroupIdTeachersPutOptions, TContext>({
     mutationKey,
     mutationFn: async({ path, body }) => {
       return assignGroupTeachersGroupIdGroupIdTeachersPut({ ...config, path, body, throwOnError: true }).unwrap()
@@ -26,18 +37,18 @@ export function assignGroupTeachersGroupIdGroupIdTeachersPutMutationOptions<TCon
  * @summary Assign Group Teachers
  */
 export function useAssignGroupTeachersGroupIdGroupIdTeachersPut<TContext>(options: {
-  mutation?: UseMutationOptions<AssignGroupTeachersGroupIdGroupIdTeachersPutStatus200, ResponseErrorConfig<AssignGroupTeachersGroupIdGroupIdTeachersPutStatus422>, AssignGroupTeachersGroupIdGroupIdTeachersPutOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<GroupResponse, ResponseErrorConfig<HTTPValidationError>, AssignGroupTeachersGroupIdGroupIdTeachersPutOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? assignGroupTeachersGroupIdGroupIdTeachersPutMutationKey()
 
-  const baseOptions = assignGroupTeachersGroupIdGroupIdTeachersPutMutationOptions(config) as UseMutationOptions<AssignGroupTeachersGroupIdGroupIdTeachersPutStatus200, ResponseErrorConfig<AssignGroupTeachersGroupIdGroupIdTeachersPutStatus422>, AssignGroupTeachersGroupIdGroupIdTeachersPutOptions, TContext>
+  const baseOptions = assignGroupTeachersGroupIdGroupIdTeachersPutMutationOptions(config) as UseMutationOptions<GroupResponse, ResponseErrorConfig<HTTPValidationError>, AssignGroupTeachersGroupIdGroupIdTeachersPutOptions, TContext>
 
-  return useMutation<AssignGroupTeachersGroupIdGroupIdTeachersPutStatus200, ResponseErrorConfig<AssignGroupTeachersGroupIdGroupIdTeachersPutStatus422>, AssignGroupTeachersGroupIdGroupIdTeachersPutOptions, TContext>({
+  return useMutation<GroupResponse, ResponseErrorConfig<HTTPValidationError>, AssignGroupTeachersGroupIdGroupIdTeachersPutOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<AssignGroupTeachersGroupIdGroupIdTeachersPutStatus200, ResponseErrorConfig<AssignGroupTeachersGroupIdGroupIdTeachersPutStatus422>, AssignGroupTeachersGroupIdGroupIdTeachersPutOptions, TContext>
+  }, queryClient) as UseMutationResult<GroupResponse, ResponseErrorConfig<HTTPValidationError>, AssignGroupTeachersGroupIdGroupIdTeachersPutOptions, TContext>
 }

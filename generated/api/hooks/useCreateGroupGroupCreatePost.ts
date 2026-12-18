@@ -4,16 +4,25 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { CreateGroupGroupCreatePostOptions, CreateGroupGroupCreatePostStatus200, CreateGroupGroupCreatePostStatus422 } from '../types/CreateGroupGroupCreatePost'
+import type { GroupCreateRequest } from '../types/GroupCreateRequest'
+import type { GroupResponse } from '../types/GroupResponse'
+import type { HTTPValidationError } from '../types/HTTPValidationError'
 import type { UseMutationOptions, UseMutationResult, QueryClient } from '@tanstack/react-query'
 import { createGroupGroupCreatePost } from '../clients/createGroupGroupCreatePost'
 import { mutationOptions, useMutation } from '@tanstack/react-query'
+
+type CreateGroupGroupCreatePostOptions = {
+  body: GroupCreateRequest;
+  path?: never;
+  query?: never;
+  headers?: never;
+}
 
 export const createGroupGroupCreatePostMutationKey = () => [{ url: '/group/create' }] as const
 
 export function createGroupGroupCreatePostMutationOptions<TContext = unknown>(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const mutationKey = createGroupGroupCreatePostMutationKey()
-  return mutationOptions<CreateGroupGroupCreatePostStatus200, ResponseErrorConfig<CreateGroupGroupCreatePostStatus422>, CreateGroupGroupCreatePostOptions, TContext>({
+  return mutationOptions<GroupResponse, ResponseErrorConfig<HTTPValidationError>, CreateGroupGroupCreatePostOptions, TContext>({
     mutationKey,
     mutationFn: async({ body }) => {
       return createGroupGroupCreatePost({ ...config, body, throwOnError: true }).unwrap()
@@ -26,18 +35,18 @@ export function createGroupGroupCreatePostMutationOptions<TContext = unknown>(co
  * @summary Create Group
  */
 export function useCreateGroupGroupCreatePost<TContext>(options: {
-  mutation?: UseMutationOptions<CreateGroupGroupCreatePostStatus200, ResponseErrorConfig<CreateGroupGroupCreatePostStatus422>, CreateGroupGroupCreatePostOptions, TContext> & { client?: QueryClient },
+  mutation?: UseMutationOptions<GroupResponse, ResponseErrorConfig<HTTPValidationError>, CreateGroupGroupCreatePostOptions, TContext> & { client?: QueryClient },
   client?: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>>,
 } = {}) {
   const { mutation = {}, client: config = {} } = options ?? {}
   const { client: queryClient, ...mutationOptions } = mutation;
   const mutationKey = mutationOptions.mutationKey ?? createGroupGroupCreatePostMutationKey()
 
-  const baseOptions = createGroupGroupCreatePostMutationOptions(config) as UseMutationOptions<CreateGroupGroupCreatePostStatus200, ResponseErrorConfig<CreateGroupGroupCreatePostStatus422>, CreateGroupGroupCreatePostOptions, TContext>
+  const baseOptions = createGroupGroupCreatePostMutationOptions(config) as UseMutationOptions<GroupResponse, ResponseErrorConfig<HTTPValidationError>, CreateGroupGroupCreatePostOptions, TContext>
 
-  return useMutation<CreateGroupGroupCreatePostStatus200, ResponseErrorConfig<CreateGroupGroupCreatePostStatus422>, CreateGroupGroupCreatePostOptions, TContext>({
+  return useMutation<GroupResponse, ResponseErrorConfig<HTTPValidationError>, CreateGroupGroupCreatePostOptions, TContext>({
     ...baseOptions,
     mutationKey,
     ...mutationOptions,
-  }, queryClient) as UseMutationResult<CreateGroupGroupCreatePostStatus200, ResponseErrorConfig<CreateGroupGroupCreatePostStatus422>, CreateGroupGroupCreatePostOptions, TContext>
+  }, queryClient) as UseMutationResult<GroupResponse, ResponseErrorConfig<HTTPValidationError>, CreateGroupGroupCreatePostOptions, TContext>
 }

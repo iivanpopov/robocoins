@@ -4,14 +4,17 @@
 */
 
 import type { RequestConfig, ResponseErrorConfig } from '../.kubb/client'
-import type { GetCoursesCourseGetStatus200 } from '../types/GetCoursesCourseGet'
+import type { CourseResponse } from '../types/CourseResponse'
 import type { QueryKey, QueryClient, QueryObserverOptions, UseQueryResult } from '@tanstack/react-query'
+import { withQueryKey } from '../.kubb/withQueryKey'
 import { getCoursesCourseGet } from '../clients/getCoursesCourseGet'
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
+type GetCoursesCourseGetStatus200 = CourseResponse[]
+
 export const getCoursesCourseGetQueryKey = () => [{ url: '/course' }] as const
 
-type GetCoursesCourseGetQueryKey = ReturnType<typeof getCoursesCourseGetQueryKey>
+export type GetCoursesCourseGetQueryKey = ReturnType<typeof getCoursesCourseGetQueryKey>
 
 export function getCoursesCourseGetQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = getCoursesCourseGetQueryKey()
@@ -41,7 +44,5 @@ export function useGetCoursesCourseGet<TData = GetCoursesCourseGetStatus200, TQu
    queryKey,
   } as unknown as QueryObserverOptions, queryClient) as UseQueryResult<TData, ResponseErrorConfig<Error>> & { queryKey: TQueryKey }
 
-  queryResult.queryKey = queryKey as TQueryKey
-
-  return queryResult
+  return withQueryKey(queryResult, queryKey as TQueryKey)
 }

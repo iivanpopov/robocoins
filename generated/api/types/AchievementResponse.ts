@@ -12,5 +12,5 @@ export type AchievementResponse = {
   icon: string;
   type: AchievementTypeKey;
   category: string;
-  required_coins: number | (null | null);
+  required_coins: number | null;
 }

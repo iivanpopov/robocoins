@@ -48,3 +48,19 @@ it('Should return null when key is missing, JSON is invalid, or value fails sche
   writeExpiringStorage('wrong-shape', { id: 'bad' }, 10_000)
   expect(readExpiringStorage('wrong-shape', EntrySchema)).toBeNull()
 })
+
+it('Should read raw value without schema before TTL expires and remove expired entry', () => {
+  expect(readExpiringStorage('missing-raw')).toBeNull()
+
+  localStorage.setItem('broken-raw', '{not-json')
+  expect(readExpiringStorage('broken-raw')).toBeNull()
+
+  writeExpiringStorage('flag', true, 10_000)
+
+  expect(readExpiringStorage('flag')).toBe(true)
+
+  vi.advanceTimersByTime(10_000)
+
+  expect(readExpiringStorage('flag')).toBeNull()
+  expect(localStorage.getItem('flag')).toBeNull()
+})
