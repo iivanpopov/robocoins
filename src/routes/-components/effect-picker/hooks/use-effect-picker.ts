@@ -1,9 +1,9 @@
 import { useTranslate } from '@kanjou/react'
 
 import {
+  type AvailableAvatarRing,
   AVATAR_RING_CATALOGUE,
   type AvatarRing,
-  type AvailableAvatarRing,
 } from '#/routes/-constants'
 import { isAvatarRingAvailable } from '#/routes/-lib/avatar-ring'
 

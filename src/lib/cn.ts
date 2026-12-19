@@ -3,14 +3,7 @@ interface ClassDictionary {
   [id: string]: any
 }
 type ClassValue =
-  | ClassArray
-  | ClassDictionary
-  | string
-  | number
-  | bigint
-  | null
-  | boolean
-  | undefined
+  ClassArray | ClassDictionary | string | number | bigint | null | boolean | undefined
 
 const resolve = (value: ClassValue): string => {
   if (!value) return ''

@@ -14,9 +14,9 @@ export const useWeeklyLeaderboard = (pageSize: number) => {
   const context = useRouteContext({ from: '/_authorized' })
 
   const leaderboardQuery = useInfiniteQuery(getWeeklyLeaderboardQueryOptions(pageSize))
-  const rankQuery = useQuery(getWeeklyLeaderboardRankQueryOptions(context.user!.id))
+  const rankQuery = useQuery(getWeeklyLeaderboardRankQueryOptions(context.user.id))
   const neighborhoodQuery = useQuery(
-    getWeeklyLeaderboardNeighborQueryOptions(context.user!.id, rankQuery.data?.rank ?? null),
+    getWeeklyLeaderboardNeighborQueryOptions(context.user.id, rankQuery.data?.rank ?? null),
   )
 
   const handleLoadMore = () => {

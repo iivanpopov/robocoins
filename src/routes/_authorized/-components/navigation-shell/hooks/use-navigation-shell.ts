@@ -1,4 +1,4 @@
-import { useNavigate, type NavigateOptions } from '@tanstack/react-router'
+import { type NavigateOptions, useNavigate } from '@tanstack/react-router'
 
 import { useResolvedPathname } from '#/routes/-hooks/use-resolved-pathname'
 import { getTabViewTransition } from '#/routes/-lib/get-tab-view-transition'

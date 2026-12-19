@@ -18,10 +18,10 @@ import {
 import { useDisclosure } from '#/hooks/use-disclosure'
 import { invalidateQueries } from '#/lib/invalidate-queries'
 import {
-  AVATARS,
   type AvailableAvatarRing,
   type Avatar,
   type AvatarRing,
+  AVATARS,
 } from '#/routes/-constants'
 import { isAvatarRing, isAvatarRingAvailable } from '#/routes/-lib/avatar-ring'
 import { StudentNicknameSchema } from '#/routes/-schemas'

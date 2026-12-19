@@ -85,7 +85,7 @@ export const Route = createFileRoute('/_authorized/profile/$studentId/')({
           path: { student_id: params.studentId },
         }),
       )
-      .catch((error) => {
+      .catch((error: unknown) => {
         if (isNotFoundError(error)) throw notFound({ data: error })
         throw error
       })

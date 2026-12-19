@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useRef, useState, type SyntheticEvent } from 'react'
+import { type SyntheticEvent, useRef, useState } from 'react'
 
 import { useCreateCoinEarningAchievementAchievementsPost } from '#/api/hooks/useCreateCoinEarningAchievementAchievementsPost'
 import { getAchievementsAchievementsGetQueryKey } from '#/api/hooks/useGetAchievementsAchievementsGet'

@@ -1,10 +1,11 @@
+import { expect, it, mock } from 'bun:test'
+
 import type { BaseSyntheticEvent } from 'react'
 
 import { act, renderHook } from '@testing-library/react'
 import * as v from 'valibot'
-import { expect, it, vi } from 'vite-plus/test'
 
-import { type UseFormOptions, useForm } from './use-form'
+import { useForm, type UseFormOptions } from './use-form'
 
 interface ProfileValues {
   first: string
@@ -468,9 +469,9 @@ it('Should prevent default event on handleSubmit and work when called without an
     }),
   )
 
-  const preventDefault = vi.fn()
+  const preventDefault = mock()
   const syntheticEvent = { preventDefault } as unknown as BaseSyntheticEvent
-  const onValid = vi.fn()
+  const onValid = mock()
 
   await act(async () => {
     await result.current.handleSubmit(onValid)(syntheticEvent)
@@ -493,7 +494,7 @@ it('Should submit raw values to onValid when schema is omitted', async () => {
       initialValues: { first: '  Ada  ', last: 'Lovelace' },
     }),
   )
-  const onValid = vi.fn()
+  const onValid = mock()
 
   await act(async () => {
     await result.current.handleSubmit(onValid)()
@@ -510,7 +511,7 @@ it('Should pass schema-transformed values to onValid and clear stale errors', as
       schema: ProfileSchema,
     }),
   )
-  const onValid = vi.fn()
+  const onValid = mock()
 
   act(() => {
     result.current.setError('first', 'stale-error')
@@ -531,9 +532,9 @@ it('Should populate first issue per field, call onInvalid, and skip onValid when
       schema: ProfileSchema,
     }),
   )
-  const onValid = vi.fn()
-  const onInvalid = vi.fn()
-  const syntheticEvent = { preventDefault: vi.fn() } as unknown as BaseSyntheticEvent
+  const onValid = mock()
+  const onInvalid = mock()
+  const syntheticEvent = { preventDefault: mock() } as unknown as BaseSyntheticEvent
 
   await act(async () => {
     await result.current.handleSubmit(onValid, onInvalid)(syntheticEvent)
@@ -568,8 +569,8 @@ it('Should skip onValid and call onInvalid when schema fails with a root-level i
       schema: RootCheckSchema,
     }),
   )
-  const onValid = vi.fn()
-  const onInvalid = vi.fn()
+  const onValid = mock()
+  const onInvalid = mock()
 
   await act(async () => {
     await result.current.handleSubmit(onValid, onInvalid)()
@@ -586,7 +587,7 @@ it('Should submit the latest values updated synchronously before handleSubmit', 
       schema: ProfileSchema,
     }),
   )
-  const onValid = vi.fn()
+  const onValid = mock()
 
   await act(async () => {
     result.current.handleChange('first', 'Ada')
@@ -655,7 +656,7 @@ it('Should toggle isSubmitting across async onInvalid and reset it on rejection'
   let submitPromise: Promise<void> | undefined
 
   act(() => {
-    submitPromise = result.current.handleSubmit(vi.fn(), () => successDeferred.promise)()
+    submitPromise = result.current.handleSubmit(mock(), () => successDeferred.promise)()
   })
 
   expect(result.current.isSubmitting).toBe(true)
@@ -672,7 +673,7 @@ it('Should toggle isSubmitting across async onInvalid and reset it on rejection'
 
   act(() => {
     submitPromise = result.current
-      .handleSubmit(vi.fn(), () => failureDeferred.promise)()
+      .handleSubmit(mock(), () => failureDeferred.promise)()
       .catch((error) => {
         rejectedError = error
       })
@@ -705,7 +706,7 @@ it('Should map nested object and array schema issues to their top-level field ke
     }),
   )
 
-  const onValid = vi.fn()
+  const onValid = mock()
 
   await act(async () => {
     await result.current.handleSubmit(onValid)()
@@ -752,8 +753,8 @@ it('Should validate the latest value updated synchronously before handleBlur', (
 })
 
 it('Should invoke the latest onChange callback with next values on handleChange', () => {
-  const firstOnChange = vi.fn()
-  const secondOnChange = vi.fn()
+  const firstOnChange = mock()
+  const secondOnChange = mock()
 
   const { result, rerender } = renderHook(
     (props: UseFormOptions<ProfileValues>) => useForm(props),
@@ -812,7 +813,7 @@ it('Should use updated schema and shouldValidateOnChange after rerender', async 
 
   expect(result.current.errors).toStrictEqual({ first: 'first-min-5' })
 
-  const onValid = vi.fn()
+  const onValid = mock()
   await act(async () => {
     await result.current.handleSubmit(onValid)()
   })
@@ -870,9 +871,9 @@ it('Should ignore concurrent handleSubmit calls while submission is in flight', 
   )
 
   const deferred = createDeferred()
-  const onValid = vi.fn(() => deferred.promise)
-  const firstPreventDefault = vi.fn()
-  const secondPreventDefault = vi.fn()
+  const onValid = mock(() => deferred.promise)
+  const firstPreventDefault = mock()
+  const secondPreventDefault = mock()
   const firstEvent = { preventDefault: firstPreventDefault } as unknown as BaseSyntheticEvent
   const secondEvent = { preventDefault: secondPreventDefault } as unknown as BaseSyntheticEvent
 

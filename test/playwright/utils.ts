@@ -1,13 +1,13 @@
 import {
   type BrowserContext,
   type Cookie,
+  expect,
   type Locator,
   type Page,
   type PageAssertionsToHaveScreenshotOptions,
   type Request,
   type Response,
   type Route,
-  expect,
 } from '@playwright/test'
 import { isPlainObject } from 'es-toolkit'
 import { isMatch } from 'es-toolkit/compat'
@@ -224,7 +224,7 @@ export const waitRequest = <Body = unknown>(
     if (method !== undefined && request.method() !== method) return false
     if (body !== undefined && body !== null) {
       try {
-        if (!isMatch(request.postDataJSON(), body)) return false
+        if (!isMatch(request.postDataJSON() as object, body)) return false
       } catch {
         return false
       }
@@ -264,7 +264,7 @@ export const waitResponse = <Body = unknown>(
     if (method !== undefined && response.request().method() !== method) return false
     if (body !== undefined && body !== null) {
       try {
-        if (!isMatch(await response.json(), body)) return false
+        if (!isMatch((await response.json()) as object, body)) return false
       } catch {
         return false
       }

@@ -4,11 +4,10 @@
   "formatter": [
     {
       "external": {
-        "command": "pnpm",
-        "arguments": ["exec", "vp", "fmt", "--stdin-filepath", "{buffer_path}"]
+        "command": "bun",
+        "arguments": ["fmt", "--no-script", "--stdin-filepath", "{buffer_path}"]
       }
     },
-    { "code_action": "source.fixAll.oxc" },
     { "code_action": "source.fixAll.stylelint" }
   ],
   "languages": {

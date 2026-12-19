@@ -1,5 +1,6 @@
+import { afterEach, beforeEach, expect, it, jest } from 'bun:test'
+
 import * as v from 'valibot'
-import { afterEach, beforeEach, expect, it, vi } from 'vite-plus/test'
 
 import { readExpiringStorage, writeExpiringStorage } from './local-storage'
 
@@ -10,19 +11,19 @@ const EntrySchema = v.object({
 
 beforeEach(() => {
   localStorage.clear()
-  vi.useFakeTimers()
-  vi.setSystemTime(new Date('2026-01-15T12:00:00Z'))
+  jest.useFakeTimers()
+  jest.setSystemTime(new Date('2026-01-15T12:00:00Z'))
 })
 
 afterEach(() => {
-  vi.useRealTimers()
+  jest.useRealTimers()
   localStorage.clear()
 })
 
 it('Should write and read validated value before TTL expires', () => {
   writeExpiringStorage('profile', { id: 1, name: 'Robo' }, 10_000)
 
-  vi.advanceTimersByTime(9_999)
+  jest.advanceTimersByTime(9_999)
 
   expect(readExpiringStorage('profile', EntrySchema)).toStrictEqual({ id: 1, name: 'Robo' })
 })
@@ -30,7 +31,7 @@ it('Should write and read validated value before TTL expires', () => {
 it('Should return null and remove item when TTL has expired', () => {
   writeExpiringStorage('profile', { id: 1, name: 'Robo' }, 10_000)
 
-  vi.advanceTimersByTime(10_000)
+  jest.advanceTimersByTime(10_000)
 
   expect(readExpiringStorage('profile', EntrySchema)).toBeNull()
   expect(localStorage.getItem('profile')).toBeNull()
@@ -59,7 +60,7 @@ it('Should read raw value without schema before TTL expires and remove expired e
 
   expect(readExpiringStorage('flag')).toBe(true)
 
-  vi.advanceTimersByTime(10_000)
+  jest.advanceTimersByTime(10_000)
 
   expect(readExpiringStorage('flag')).toBeNull()
   expect(localStorage.getItem('flag')).toBeNull()

@@ -1,4 +1,4 @@
-import { AVATAR_RING_CATALOGUE, type AvatarRing, type AvailableAvatarRing } from '../-constants'
+import { type AvailableAvatarRing, AVATAR_RING_CATALOGUE, type AvatarRing } from '../-constants'
 
 export const isAvatarRing = (value: string | null | undefined): value is AvatarRing => {
   return AVATAR_RING_CATALOGUE.some((option) => option.id === value)

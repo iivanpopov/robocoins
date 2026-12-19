@@ -2,9 +2,9 @@ import {
   BLOCKED_MEME_PHRASE_HASHES,
   BLOCKED_MEME_WORD_HASHES,
   BLOCKED_WORD_HASHES,
+  BlockedReason,
   CYRILLIC_HOMOGLYPH_MAP,
   LATIN_HOMOGLYPH_MAP,
-  BlockedReason,
 } from '../constants'
 
 import { hashWord } from './hash-word'

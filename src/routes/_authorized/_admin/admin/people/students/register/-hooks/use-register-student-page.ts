@@ -2,8 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 
-import type { StudentProfileResponse } from '#/api/types'
-import type { CourseCategoryKey } from '#/api/types'
+import type { CourseCategoryKey, StudentProfileResponse } from '#/api/types'
 
 import { useCreateStudentStudentRegisterPost } from '#/api/hooks/useCreateStudentStudentRegisterPost'
 import { getAllStudentsStudentGetQueryKey } from '#/api/hooks/useGetAllStudentsStudentGet'

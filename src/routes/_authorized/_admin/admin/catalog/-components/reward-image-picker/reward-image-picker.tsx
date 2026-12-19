@@ -5,7 +5,7 @@ import ImageBrokenBoldIcon from '~icons/ph/image-broken-bold'
 import LinkBoldIcon from '~icons/ph/link-bold'
 import UploadSimpleBoldIcon from '~icons/ph/upload-simple-bold'
 
-import { Field, Button, Input } from '#/components/ui'
+import { Button, Field, Input } from '#/components/ui'
 
 import type { RewardImagePickerModel } from '../../-hooks/use-reward-image-picker'
 

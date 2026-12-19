@@ -14,12 +14,7 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
-    "types": [
-      "vite/client",
-      "node",
-      "@testing-library/jest-dom/vitest",
-      "unplugin-icons/types/react"
-    ],
+    "types": ["vite/client", "bun", "node", "unplugin-icons/types/react"],
     "paths": {
       "#/*": ["./src/*"],
       "#/api/*": ["./generated/api/*"],

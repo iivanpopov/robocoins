@@ -4,7 +4,7 @@ import GearBoldIcon from '~icons/ph/gear-bold'
 import StarBoldIcon from '~icons/ph/star-bold'
 import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
 
-import { NavigationShell, type NavigationItem } from '../-components/navigation-shell'
+import { type NavigationItem, NavigationShell } from '../-components/navigation-shell'
 
 const TEACHER_NAVIGATION_ITEMS = [
   { to: '/teacher/settings', Icon: GearBoldIcon, label: 'navbar.settings' },

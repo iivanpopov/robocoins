@@ -1,5 +1,6 @@
+import { afterEach, beforeEach, expect, it, mock } from 'bun:test'
+
 import * as v from 'valibot'
-import { afterEach, beforeEach, expect, it, vi } from 'vite-plus/test'
 
 import { createStorageStore } from './create-storage-store'
 
@@ -65,7 +66,7 @@ it('Should persist valid direct and functional updates and notify subscribers', 
     schema: CounterSchema,
     fallback: FALLBACK,
   })
-  const listener = vi.fn()
+  const listener = mock()
   const unsubscribe = store.subscribe(listener)
 
   expect(store.set({ count: 2 })).toBe(true)
@@ -89,7 +90,7 @@ it('Should reject invalid updates without mutating state or notifying subscriber
   })
   store.set({ count: 4 })
 
-  const listener = vi.fn()
+  const listener = mock()
   const unsubscribe = store.subscribe(listener)
 
   expect(store.set({ count: -5 })).toBe(false)
@@ -106,7 +107,7 @@ it('Should stop notifying subscriber after unsubscribe', () => {
     schema: CounterSchema,
     fallback: FALLBACK,
   })
-  const listener = vi.fn()
+  const listener = mock()
   const unsubscribe = store.subscribe(listener)
 
   unsubscribe()
@@ -120,7 +121,7 @@ it('Should sync snapshot and notify subscribers on matching or clear storage eve
     schema: CounterSchema,
     fallback: FALLBACK,
   })
-  const listener = vi.fn()
+  const listener = mock()
   const unsubscribe = store.subscribe(listener)
 
   window.dispatchEvent(new StorageEvent('storage', { key: 'other-key' }))
@@ -147,19 +148,31 @@ it('Should handle storage read and write errors gracefully', () => {
     schema: CounterSchema,
     fallback: FALLBACK,
   })
-  const listener = vi.fn()
+  const listener = mock()
   const unsubscribe = store.subscribe(listener)
 
-  vi.spyOn(window.localStorage, 'getItem').mockImplementation(() => {
-    throw new Error('storage blocked')
+  const originalLocalStorage = Object.getOwnPropertyDescriptor(window, 'localStorage')
+  Object.defineProperty(window, 'localStorage', {
+    value: {
+      getItem: () => {
+        throw new Error('storage blocked')
+      },
+      setItem: () => {
+        throw new Error('quota exceeded')
+      },
+    },
+    configurable: true,
   })
-  expect(store.get()).toBe(FALLBACK)
 
-  vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
-    throw new Error('quota exceeded')
-  })
-  expect(store.set({ count: 2 })).toBe(false)
-  expect(listener).not.toHaveBeenCalled()
+  try {
+    expect(store.get()).toBe(FALLBACK)
+    expect(store.set({ count: 2 })).toBe(false)
+    expect(listener).not.toHaveBeenCalled()
+  } finally {
+    if (originalLocalStorage) {
+      Object.defineProperty(window, 'localStorage', originalLocalStorage)
+    }
+  }
 
   unsubscribe()
 })

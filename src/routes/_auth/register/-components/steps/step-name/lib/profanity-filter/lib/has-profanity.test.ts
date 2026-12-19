@@ -1,4 +1,4 @@
-import { afterEach, expect, it } from 'vite-plus/test'
+import { afterEach, expect, it } from 'bun:test'
 
 import {
   BLOCKED_MEME_PHRASE_HASHES,

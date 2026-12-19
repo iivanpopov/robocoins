@@ -1,6 +1,6 @@
 import LockSimpleBoldIcon from '~icons/ph/lock-simple-bold'
 
-import type { Avatar, AvailableAvatarRing, AvatarRing } from '#/routes/-constants'
+import type { AvailableAvatarRing, Avatar, AvatarRing } from '#/routes/-constants'
 
 import { UserAvatar } from '../user-avatar'
 import { VisualPicker } from '../visual-picker'

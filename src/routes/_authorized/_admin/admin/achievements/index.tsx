@@ -1,5 +1,5 @@
 import { useTranslate } from '@kanjou/react'
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
 import MedalBoldIcon from '~icons/ph/medal-bold'
 import PlusBoldIcon from '~icons/ph/plus-bold'

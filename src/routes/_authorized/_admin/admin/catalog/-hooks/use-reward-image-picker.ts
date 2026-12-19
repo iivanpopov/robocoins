@@ -1,10 +1,10 @@
 import {
+  type ChangeEvent,
+  type KeyboardEvent,
   useCallback,
   useEffect,
   useRef,
   useState,
-  type ChangeEvent,
-  type KeyboardEvent,
 } from 'react'
 import * as v from 'valibot'
 

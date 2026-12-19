@@ -10,7 +10,7 @@ import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
 
 import { getHomePathByRole } from '#/routes/-lib/get-home-path'
 
-import { NavigationShell, type NavigationItem } from './-components/navigation-shell'
+import { type NavigationItem, NavigationShell } from './-components/navigation-shell'
 
 const ADMIN_NAVIGATION_ITEMS = [
   { to: '/admin/settings', Icon: GearBoldIcon, label: 'navbar.settings' },

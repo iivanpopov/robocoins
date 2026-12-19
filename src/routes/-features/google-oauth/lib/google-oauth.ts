@@ -3,7 +3,7 @@ import * as v from 'valibot'
 import { client, type RequestConfig } from '#/api/.kubb/client'
 
 import { FLOW_STORAGE_KEY } from '../constants'
-import { GoogleOAuthCallbackSchema, GoogleOAuthStartSchema, GoogleLinkSchema } from '../schemas'
+import { GoogleLinkSchema, GoogleOAuthCallbackSchema, GoogleOAuthStartSchema } from '../schemas'
 
 type GoogleOAuthFlow = 'login' | 'link'
 

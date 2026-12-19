@@ -8,7 +8,7 @@ import PlanetBoldIcon from '~icons/ph/planet-bold'
 
 import { getHomePathByRole } from '#/routes/-lib/get-home-path'
 
-import { NavigationShell, type NavigationItem } from './-components/navigation-shell'
+import { type NavigationItem, NavigationShell } from './-components/navigation-shell'
 
 const STUDENT_NAVIGATION_ITEMS = [
   { to: '/settings', Icon: GearBoldIcon, label: 'navbar.settings' },

@@ -1,4 +1,4 @@
-import { memo, useId, type Ref } from 'react'
+import { memo, type Ref, useId } from 'react'
 
 const STRIPS = [
   { x: 0, width: 50, top: 36, bottom: 944 },

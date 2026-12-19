@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it } from 'vite-plus/test'
+import { afterEach, beforeEach, expect, it } from 'bun:test'
 
 import { REASONS_STORAGE_KEY } from '../-constants'
 

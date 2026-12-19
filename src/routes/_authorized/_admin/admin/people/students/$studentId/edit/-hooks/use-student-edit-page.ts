@@ -9,7 +9,7 @@ import {
   useGetStudentByIdStudentStudentIdGet,
 } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useForm } from '#/hooks/use-form'
-import { AVATARS, type Avatar } from '#/routes/-constants'
+import { type Avatar, AVATARS } from '#/routes/-constants'
 
 import { invalidateStudentProfileCaches } from '../../-lib/invalidate-student-profile-caches'
 import { EditStudentAvatarStateSchema, EditStudentNicknameStateSchema } from '../../-schemas'

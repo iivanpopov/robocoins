@@ -28,13 +28,13 @@ jobs:
         uses: ./.github/actions/setup
 
       - name: Check formatting, lint, and types
-        run: pnpm check
+        run: bun run check
 
       - name: Lint CSS
-        run: pnpm lint:css
+        run: bun run lint:css
 
       - name: Run unit tests
-        run: pnpm test:unit
+        run: bun run test:unit
 
   e2e:
     name: Build & Browser Tests
@@ -53,11 +53,11 @@ jobs:
           VITE_API_URL: /api
           VITE_SENTRY_DSN: ''
           SENTRY_AUTH_TOKEN: ''
-        run: pnpm build
+        run: bun run build
 
       - name: Get Playwright version
         id: playwright-version
-        run: echo "version=$(node -p "require('./node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+        run: echo "version=$(bun -p "require('./node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
         id: playwright-cache
@@ -68,15 +68,15 @@ jobs:
 
       - name: Install Playwright Chromium shell and OS dependencies
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm exec playwright install --with-deps --only-shell chromium
+        run: bunx --bun playwright install --with-deps --only-shell chromium
 
       - name: Install Playwright OS dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm exec playwright install-deps chromium-headless-shell
+        run: bunx --bun playwright install-deps chromium-headless-shell
 
       - name: Run Playwright browser tests
         id: playwright-test
-        run: pnpm test:browser:preview
+        run: bun run test:browser:preview
 
       - name: Upload Playwright report
         if: ${{ !cancelled() && steps.playwright-test.outcome == 'failure' }}
