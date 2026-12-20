@@ -9,7 +9,7 @@ import { defineConfig, loadEnv } from 'vite'
 
 export default defineConfig((configEnv) => {
   const env = loadEnv(configEnv.mode, process.cwd(), '')
-  const isProduction = configEnv.mode === 'production'
+  const isSentryBuild = configEnv.command === 'build' && configEnv.mode !== 'analyze'
 
   return {
     resolve: {
@@ -53,7 +53,7 @@ export default defineConfig((configEnv) => {
             }),
           ]
         : []),
-      ...(isProduction
+      ...(isSentryBuild
         ? [
             sentryVitePlugin({
               authToken: env.SENTRY_AUTH_TOKEN,
@@ -64,14 +64,14 @@ export default defineConfig((configEnv) => {
                 excludeTracing: true,
               },
               sourcemaps: {
-                filesToDeleteAfterUpload: './dist/**/*.map',
+                delete: true,
               },
             }),
           ]
         : []),
     ],
     build: {
-      sourcemap: isProduction ? 'hidden' : true,
+      sourcemap: isSentryBuild ? 'hidden' : true,
       rolldownOptions: {
         checks: {
           moduleLevelDirective: false,
