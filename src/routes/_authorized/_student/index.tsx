@@ -22,10 +22,10 @@ import { DailyMission } from './-components/daily-mission'
 import { EarnWays } from './-components/earn-ways'
 import { GoalCard } from './-components/goal-card'
 import { HistoryPreview } from './-components/history-preview'
-import { LeaderboardPreview } from './-components/leaderboard'
 import {
   getWeeklyLeaderboardQueryOptions,
   getWeeklyLeaderboardRankQueryOptions,
+  LeaderboardPreview,
 } from './-components/leaderboard'
 import { Snowfall } from './-components/snowfall'
 import { StudentHeader } from './-components/student-header'

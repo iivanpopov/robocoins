@@ -1,20 +1,10 @@
 export type MembershipOperationMode = 'add' | 'transfer' | 'remove'
 
 export type MembershipAdditionStatus =
-  | 'pending'
-  | 'added'
-  | 'skipped'
-  | 'failed'
-  | 'unknown'
-  | 'notRequired'
+  'pending' | 'added' | 'skipped' | 'failed' | 'unknown' | 'notRequired'
 
 export type MembershipRemovalStatus =
-  | 'pending'
-  | 'waiting'
-  | 'removed'
-  | 'failed'
-  | 'unknown'
-  | 'notRequired'
+  'pending' | 'waiting' | 'removed' | 'failed' | 'unknown' | 'notRequired'
 
 export interface MembershipStudentCandidate {
   id: number

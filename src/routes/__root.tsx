@@ -1,4 +1,4 @@
-import { Outlet, createRootRoute } from '@tanstack/react-router'
+import { createRootRoute, Outlet } from '@tanstack/react-router'
 import { useLayoutEffect } from 'react'
 
 import { usePrefersReducedMotion } from '#/hooks/use-reduced-motion'

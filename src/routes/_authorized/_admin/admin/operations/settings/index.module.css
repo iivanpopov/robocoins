@@ -150,19 +150,3 @@
   line-height: 1.4;
   color: var(--muted-foreground);
 }
-
-@media (width >= 40rem) {
-  .page {
-    padding: var(--spacing-xl) var(--spacing-lg);
-  }
-
-  .draftRow {
-    flex-direction: row;
-    gap: var(--spacing-sm);
-  }
-
-  .draftRow dt {
-    flex: none;
-    width: 8rem;
-  }
-}

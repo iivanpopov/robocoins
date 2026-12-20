@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, type RefObject } from 'react'
+import { type RefObject, useCallback, useLayoutEffect, useRef } from 'react'
 
 import { clampMapOffset, getMapBounds, getMapPosition } from '../-lib/map-motion'
 import { getStarPositions } from '../-lib/star-positions'

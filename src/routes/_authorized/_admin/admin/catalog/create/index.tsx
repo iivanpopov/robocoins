@@ -1,5 +1,5 @@
 import { useTranslate } from '@kanjou/react'
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
 import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
 import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'

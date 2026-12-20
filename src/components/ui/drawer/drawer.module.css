@@ -89,7 +89,6 @@
     bottom: 0;
     left: 0;
     max-height: calc(100dvh - 3rem);
-    margin: 0 auto;
     border-radius: var(--control-radius) var(--control-radius) 0 0;
 
     &::after {
@@ -106,7 +105,6 @@
     right: 0;
     left: 0;
     max-height: calc(100dvh - 3rem);
-    margin: 0 auto;
     border-radius: 0 0 var(--control-radius) var(--control-radius);
 
     &::after {

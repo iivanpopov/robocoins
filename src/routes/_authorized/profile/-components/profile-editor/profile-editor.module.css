@@ -6,13 +6,13 @@
 
 .identity {
   display: flex;
-  gap: var(--spacing-lg);
-  align-items: center;
+  gap: var(--spacing-md);
+  align-items: flex-start;
   text-align: left;
 }
 
 .preview {
-  --avatar-size: 8rem;
+  --avatar-size: 6rem;
 
   flex-shrink: 0;
   animation: preview-select 220ms ease-out;
@@ -96,16 +96,5 @@
 @media (prefers-reduced-motion: reduce) {
   .preview {
     animation: none;
-  }
-}
-
-@media (width < 640px) {
-  .identity {
-    gap: var(--spacing-md);
-    align-items: flex-start;
-  }
-
-  .preview {
-    --avatar-size: 6rem;
   }
 }

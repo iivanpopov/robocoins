@@ -5,9 +5,9 @@ import type { RewardProgressResponse } from '#/api/types'
 import { prefersReducedMotion } from '#/lib/motion'
 
 import {
-  type GoalProgressSnapshot,
   getGoalProgressOrigin,
   getGoalProgressSnapshot,
+  type GoalProgressSnapshot,
   saveGoalProgressSnapshot,
 } from '../-lib/goal-progress'
 

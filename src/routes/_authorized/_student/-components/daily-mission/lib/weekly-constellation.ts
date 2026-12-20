@@ -591,14 +591,7 @@ const CONSTELLATIONS = [
 ] as const satisfies readonly Constellation[]
 
 export type TodayLabelPlacement =
-  | 'bottom'
-  | 'top'
-  | 'right'
-  | 'left'
-  | 'bottom-right'
-  | 'bottom-left'
-  | 'top-right'
-  | 'top-left'
+  'bottom' | 'top' | 'right' | 'left' | 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'
 
 type LabelBox = {
   x1: number

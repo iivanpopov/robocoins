@@ -1,5 +1,5 @@
 import { useTranslate } from '@kanjou/react'
-import { Link, createFileRoute, notFound } from '@tanstack/react-router'
+import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import * as v from 'valibot'
 
 import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'

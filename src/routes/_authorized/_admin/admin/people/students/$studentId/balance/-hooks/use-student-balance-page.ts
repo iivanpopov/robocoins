@@ -13,8 +13,8 @@ import { useGetStudentBalanceByIdStudentStudentIdBalanceGet } from '#/api/hooks/
 import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
 import { useGetStudentRewardProgressStudentStudentIdRewardProgressGet } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
 import {
-  BalanceChangeType,
   type BalanceChangeReasonsKey,
+  BalanceChangeType,
   type BalanceChangeTypeKey,
   type BalanceTransactionResponse,
 } from '#/api/types'

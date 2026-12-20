@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const BASE_URL = 'http://127.0.0.1:4173'
-const PREVIEW = 'pnpm exec vp preview --host 127.0.0.1 --port 4173 --strictPort'
+const PREVIEW = 'bun --bun vite preview --host 127.0.0.1 --port 4173 --strictPort'
 
 export default defineConfig({
   testDir: './test',

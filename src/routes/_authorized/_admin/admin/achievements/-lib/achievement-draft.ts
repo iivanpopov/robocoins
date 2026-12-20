@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { AchievementType, type AchievementCreateRequest } from '#/api/types'
+import { type AchievementCreateRequest, AchievementType } from '#/api/types'
 import { getAchievementArtworkIcon } from '#/routes/_authorized/-components/achievements'
 
 import {

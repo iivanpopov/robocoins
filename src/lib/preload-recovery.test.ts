@@ -1,4 +1,4 @@
-import { beforeEach, expect, it, vi } from 'vite-plus/test'
+import { beforeEach, expect, it, mock } from 'bun:test'
 
 import { initPreloadRecovery, shouldReloadOnPreloadError } from './preload-recovery'
 
@@ -22,7 +22,7 @@ it('allows reloading immediately when the URL changes', () => {
 })
 
 it('prevents default and triggers reload once on vite:preloadError', () => {
-  const onReload = vi.fn()
+  const onReload = mock()
   const unregister = initPreloadRecovery(onReload)
 
   const firstEvent = new Event('vite:preloadError', { cancelable: true })

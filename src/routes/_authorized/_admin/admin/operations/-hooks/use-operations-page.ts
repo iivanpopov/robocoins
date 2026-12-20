@@ -8,8 +8,8 @@ import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStuden
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
 import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
 import {
-  BalanceChangeType,
   type BalanceChangeReasonsKey,
+  BalanceChangeType,
   type BalanceChangeTypeKey,
 } from '#/api/types'
 import { UKRAINIAN_LOCALE } from '#/routes/-constants'

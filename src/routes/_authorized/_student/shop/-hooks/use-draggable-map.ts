@@ -1,4 +1,4 @@
-import { useEffect, useRef, type PointerEvent, type RefObject, type WheelEvent } from 'react'
+import { type PointerEvent, type RefObject, useEffect, useRef, type WheelEvent } from 'react'
 
 import { prefersReducedMotion } from '#/lib/motion'
 

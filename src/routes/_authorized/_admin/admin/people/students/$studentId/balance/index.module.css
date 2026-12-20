@@ -208,14 +208,3 @@
   color: var(--muted-foreground);
   text-align: center;
 }
-
-@media (width >= 40rem) {
-  .unknown {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .unknownDetails {
-    flex: 1;
-  }
-}

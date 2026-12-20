@@ -1,79 +1,17 @@
 import kanjou from '@kanjou/plugin/vite'
-import { robocoinsConfig } from '@robocoins/oxlint-plugin'
 import { sentryVitePlugin } from '@sentry/bundler-plugins/vite'
 import { redact } from '@tanstack/redact/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
 import { visualizer } from 'rollup-plugin-visualizer'
 import icons from 'unplugin-icons/vite'
-import { loadEnv } from 'vite'
-import { defineConfig } from 'vite-plus'
+import { defineConfig, loadEnv } from 'vite'
 
 export default defineConfig((configEnv) => {
   const env = loadEnv(configEnv.mode, process.cwd(), '')
-  const isProduction = configEnv.mode === 'production'
+  const isSentryBuild = configEnv.command === 'build' && configEnv.mode !== 'analyze'
 
   return {
-    fmt: {
-      semi: false,
-      singleQuote: true,
-      sortImports: {
-        customGroups: [
-          {
-            groupName: 'icons',
-            elementNamePattern: ['~icons/**', 'virtual:icons/**'],
-          },
-        ],
-        groups: [
-          'type-builtin',
-          'builtin',
-          'type-external',
-          'external',
-          'icons',
-          'type-internal',
-          'internal',
-          'type-parent',
-          'parent',
-          'type-sibling',
-          'sibling',
-          'type-index',
-          'index',
-          'style',
-          ['side_effect', 'side_effect_style'],
-          'unknown',
-        ],
-      },
-      ignorePatterns: [
-        'generated/**',
-        '.agents/**',
-        '.playwright-libs/**',
-        'playwright-report/**',
-        'test-results/**',
-      ],
-    },
-    lint: {
-      extends: [robocoinsConfig],
-      ignorePatterns: [
-        'generated/**',
-        '.agents/**',
-        '.playwright-libs/**',
-        'playwright-report/**',
-        'test-results/**',
-      ],
-      options: {
-        typeAware: true,
-        typeCheck: true,
-      },
-      categories: {
-        correctness: 'error',
-      },
-      plugins: ['react'],
-      rules: {
-        'react/exhaustive-deps': 'error',
-        'react/refs': 'error',
-        'typescript/no-unnecessary-type-conversion': 'error',
-      },
-    },
     resolve: {
       tsconfigPaths: true,
       dedupe: ['react', 'react-dom'],
@@ -115,7 +53,7 @@ export default defineConfig((configEnv) => {
             }),
           ]
         : []),
-      ...(isProduction
+      ...(isSentryBuild
         ? [
             sentryVitePlugin({
               authToken: env.SENTRY_AUTH_TOKEN,
@@ -126,32 +64,17 @@ export default defineConfig((configEnv) => {
                 excludeTracing: true,
               },
               sourcemaps: {
-                filesToDeleteAfterUpload: './dist/**/*.map',
+                delete: true,
               },
             }),
           ]
         : []),
     ],
     build: {
-      sourcemap: isProduction ? 'hidden' : true,
+      sourcemap: isSentryBuild ? 'hidden' : true,
       rolldownOptions: {
         checks: {
           moduleLevelDirective: false,
-        },
-      },
-    },
-    test: {
-      environment: 'happy-dom',
-      include: ['src/**/*.test.{ts,tsx}', 'packages/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
-      setupFiles: ['./test/unit/setup.ts'],
-      clearMocks: true,
-      restoreMocks: true,
-      alias: {
-        '@testing-library/react': '@testing-library/react/dist/@testing-library/react.esm.js',
-      },
-      server: {
-        deps: {
-          inline: true,
         },
       },
     },

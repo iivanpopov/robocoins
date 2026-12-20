@@ -4,7 +4,7 @@ import { readExpiringStorage, removeStorageItem, writeExpiringStorage } from '#/
 import { REGISTER_DRAFT_STORAGE_KEY } from '#/routes/-constants'
 
 import { REGISTER_DRAFT_TTL_IN_MS } from '../-constants'
-import { RegisterDraftSchema, type RegisterDraft } from '../-schemas'
+import { type RegisterDraft, RegisterDraftSchema } from '../-schemas'
 
 export const registerDraft = {
   get: () =>

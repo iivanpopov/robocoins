@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type AnimationEvent } from 'react'
+import { type AnimationEvent, useEffect, useRef, useState } from 'react'
 
 import type { RewardResponse } from '#/api/types/RewardResponse'
 

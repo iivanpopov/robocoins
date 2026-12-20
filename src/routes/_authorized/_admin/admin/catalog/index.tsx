@@ -1,5 +1,5 @@
 import { useTranslate } from '@kanjou/react'
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
 import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
 import PlusBoldIcon from '~icons/ph/plus-bold'

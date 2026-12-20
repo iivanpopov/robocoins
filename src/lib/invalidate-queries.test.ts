@@ -1,11 +1,12 @@
+import { expect, it, spyOn } from 'bun:test'
+
 import { QueryClient } from '@tanstack/react-query'
-import { expect, it, vi } from 'vite-plus/test'
 
 import { invalidateQueries } from './invalidate-queries'
 
 it('Should invalidate each valid query key and skip falsy entries', async () => {
   const queryClient = new QueryClient()
-  const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
+  const invalidateSpy = spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
 
   await invalidateQueries(queryClient, [
     ['first'],
@@ -26,7 +27,7 @@ it('Should invalidate each valid query key and skip falsy entries', async () => 
 
 it('Should not call invalidateQueries when all query keys are falsy or list is empty', async () => {
   const queryClient = new QueryClient()
-  const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
+  const invalidateSpy = spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
 
   await invalidateQueries(queryClient, [])
   await invalidateQueries(queryClient, [false, null, undefined])
@@ -36,7 +37,7 @@ it('Should not call invalidateQueries when all query keys are falsy or list is e
 
 it('Should forward invalidate options to every queryClient.invalidateQueries call', async () => {
   const queryClient = new QueryClient()
-  const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
+  const invalidateSpy = spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
   const options = { throwOnError: true, cancelRefetch: false }
 
   await invalidateQueries(queryClient, [['first'], ['second']], options)
@@ -49,7 +50,7 @@ it('Should forward invalidate options to every queryClient.invalidateQueries cal
 it('Should reject when queryClient.invalidateQueries rejects', async () => {
   const queryClient = new QueryClient()
   const error = new Error('refresh failed')
-  vi.spyOn(queryClient, 'invalidateQueries').mockRejectedValue(error)
+  spyOn(queryClient, 'invalidateQueries').mockRejectedValue(error)
 
   await expect(invalidateQueries(queryClient, [['first']])).rejects.toThrow(error)
 })

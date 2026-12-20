@@ -1,0 +1,138 @@
+[fmt]
+printWidth = 100
+semi = false
+singleQuote = true
+ignorePatterns = [
+  "generated/**",
+  ".agents/**",
+  ".playwright-libs/**",
+  "playwright-report/**",
+  "test-results/**",
+  "dist/**",
+]
+
+[fmt.sortImports]
+groups = [
+  "type-builtin",
+  "builtin",
+  "type-external",
+  "external",
+  "icons",
+  "type-internal",
+  "internal",
+  "type-parent",
+  "parent",
+  "type-sibling",
+  "sibling",
+  "type-index",
+  "index",
+  "style",
+  ["side_effect", "side_effect_style"],
+  "unknown",
+]
+
+[[fmt.sortImports.customGroups]]
+groupName = "icons"
+elementNamePattern = ["~icons/**", "virtual:icons/**"]
+
+[lint]
+typeAware = true
+plugins = ["react", "./packages/lint-plugin/src/index.ts"]
+ignorePatterns = [
+  "generated/**",
+  ".agents/**",
+  ".playwright-libs/**",
+  "playwright-report/**",
+  "test-results/**",
+  "dist/**",
+]
+
+[lint.categories]
+correctness = "error"
+
+[lint.rules]
+"jsx-a11y/*" = "off"
+"@typescript-eslint/only-throw-error" = "off"
+"@typescript-eslint/no-empty-object-type" = "off"
+"@typescript-eslint/no-explicit-any" = "off"
+"react/exhaustive-deps" = "error"
+"react/refs" = "error"
+"typescript/no-unnecessary-type-conversion" = "error"
+"func-style" = ["error", "expression", { overrides = { namedExports = "expression" } }]
+"prefer-arrow-callback" = "error"
+"robocoins/component-props-interface" = "error"
+"robocoins/fractal-structure" = "error"
+"robocoins/naming-conventions" = "error"
+"robocoins/no-class-modifiers" = "error"
+"robocoins/no-comments" = "error"
+"robocoins/no-dynamic-valibot-schema" = "error"
+"robocoins/no-jsx-ternary" = "error"
+"robocoins/no-object-destructuring" = "error"
+"robocoins/no-react-namespace" = "error"
+"robocoins/no-slice-barrel" = "error"
+"robocoins/no-string-class-concat" = "error"
+"robocoins/no-test-anti-patterns" = "error"
+"robocoins/no-tuple-return" = "error"
+"robocoins/one-component-per-file" = "error"
+"robocoins/page-hook-order" = "error"
+"robocoins/page-model-contract" = "error"
+"robocoins/page-section-spacing" = "error"
+"robocoins/prefer-double-not" = "error"
+"robocoins/prefer-mutate-async" = "error"
+"robocoins/prefer-truthy-length-check" = "error"
+"robocoins/schema-type-placement" = "error"
+"robocoins/slice-exports" = "error"
+
+[[lint.overrides]]
+files = ["src/**/*.{ts,tsx}"]
+
+[lint.overrides.rules]
+"no-restricted-imports" = [
+  "error",
+  { patterns = [
+    { group = ["#/routes/**", "#/api/**"], message = "Domain-agnostic code in src/* must not import from #/routes/* or #/api/*." },
+    { group = ["#/test", "#/test/**"], message = "Application code must not import from #/test/*." },
+  ] },
+]
+
+[[lint.overrides]]
+files = ["src/routes/**/*.{ts,tsx}", "src/main.tsx"]
+
+[lint.overrides.rules]
+"no-restricted-imports" = [
+  "error",
+  { patterns = [
+    { group = ["#/test", "#/test/**"], message = "Application code must not import from #/test/*." },
+  ] },
+]
+
+[[lint.overrides]]
+files = ["**/*.{test,browser}.{ts,tsx}", "test/**/*.{ts,tsx}"]
+
+[lint.overrides.rules]
+"no-restricted-imports" = "off"
+"robocoins/component-props-interface" = "off"
+"robocoins/fractal-structure" = "off"
+"robocoins/naming-conventions" = "off"
+"robocoins/no-class-modifiers" = "off"
+"robocoins/no-comments" = "off"
+"robocoins/no-dynamic-valibot-schema" = "off"
+"robocoins/no-jsx-ternary" = "off"
+"robocoins/no-object-destructuring" = "off"
+"robocoins/no-slice-barrel" = "off"
+"robocoins/no-string-class-concat" = "off"
+"robocoins/no-tuple-return" = "off"
+"robocoins/one-component-per-file" = "off"
+"robocoins/page-hook-order" = "off"
+"robocoins/page-model-contract" = "off"
+"robocoins/page-section-spacing" = "off"
+"robocoins/prefer-double-not" = "off"
+"robocoins/prefer-mutate-async" = "off"
+"robocoins/prefer-truthy-length-check" = "off"
+"robocoins/schema-type-placement" = "off"
+"robocoins/slice-exports" = "off"
+
+[test]
+preload = ["./test/unit/happydom.ts", "./test/unit/setup.ts"]
+clearMocks = true
+restoreMocks = true

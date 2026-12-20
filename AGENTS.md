@@ -92,5 +92,5 @@ Omit unused sections and separate the rest with blank lines. Move dependencies b
 
 ## Verification
 
-- Run `pnpm check` after each change.
-- For CSS changes, also run `pnpm lint:css`. If it reports warnings, try `pnpm lint:css --fix`, review the diff, then rerun both checks.
+- Run `bun run check` after each change.
+- For CSS changes, also run `bun run lint:css`. If it reports warnings, try `bun run lint:css -- --fix`, review the diff, then rerun both checks.

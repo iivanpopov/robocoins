@@ -312,7 +312,7 @@ export const Route = createFileRoute('/_authorized/_teacher/student/$studentId/e
           path: { student_id: props.params.studentId },
         }),
       )
-      .catch((error) => {
+      .catch((error: unknown) => {
         if (isNotFoundError(error)) throw notFound({ data: error })
         throw error
       })

@@ -1,7 +1,7 @@
 import { TranslateProvider } from '@kanjou/react'
 import { ErrorBoundary as SentryErrorBoundary, init as initSentry } from '@sentry/react'
 import { QueryClientProvider } from '@tanstack/react-query'
-import { RouterProvider, createRouter } from '@tanstack/react-router'
+import { createRouter, RouterProvider } from '@tanstack/react-router'
 import { DraftFunctions } from 'messageformat/functions'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'

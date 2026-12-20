@@ -16,12 +16,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-@media (width >= 40rem) {
-  .grid[data-layout='effect'] {
-    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
-  }
-}
-
 .tile {
   display: flex;
   flex-direction: column;

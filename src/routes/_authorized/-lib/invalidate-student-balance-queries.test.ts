@@ -1,5 +1,6 @@
+import { expect, it, spyOn } from 'bun:test'
+
 import { QueryClient } from '@tanstack/react-query'
-import { expect, it, vi } from 'vite-plus/test'
 
 import { getAllStudentsStudentGetQueryKey } from '#/api/hooks/useGetAllStudentsStudentGet'
 import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryKey } from '#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet'
@@ -37,7 +38,7 @@ const SHARED_BALANCE_KEYS = [
 
 it('Should invalidate all student and shared balance query keys for a single student by default', async () => {
   const queryClient = new QueryClient()
-  const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
+  const invalidateSpy = spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
 
   await invalidateStudentBalanceQueries(queryClient, 7)
 
@@ -50,7 +51,7 @@ it('Should invalidate all student and shared balance query keys for a single stu
 
 it('Should deduplicate student IDs when given an array', async () => {
   const queryClient = new QueryClient()
-  const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
+  const invalidateSpy = spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
 
   await invalidateStudentBalanceQueries(queryClient, [7, 7, 12])
 
@@ -64,7 +65,7 @@ it('Should deduplicate student IDs when given an array', async () => {
 
 it('Should append valid extraKeys and omit falsy entries', async () => {
   const queryClient = new QueryClient()
-  const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
+  const invalidateSpy = spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
 
   await invalidateStudentBalanceQueries(queryClient, 7, {
     extraKeys: [['session'], false, null, undefined],
@@ -80,7 +81,7 @@ it('Should append valid extraKeys and omit falsy entries', async () => {
 
 it('Should map shouldThrowOnError and shouldCancelRefetch to invalidate options', async () => {
   const queryClient = new QueryClient()
-  const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
+  const invalidateSpy = spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
 
   await invalidateStudentBalanceQueries(queryClient, 7, {
     shouldThrowOnError: true,

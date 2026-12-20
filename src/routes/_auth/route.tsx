@@ -1,5 +1,5 @@
 import { TranslateProvider } from '@kanjou/react'
-import { createFileRoute, redirect, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import messages from 'virtual:kanjou/uk/auth'
 
 import { validateGoogleLoginSearch } from '#/routes/-features/google-oauth'

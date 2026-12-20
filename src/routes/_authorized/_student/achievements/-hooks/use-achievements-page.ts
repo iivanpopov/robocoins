@@ -7,7 +7,7 @@ export const useAchievementsPage = () => {
   const context = useRouteContext({ from: '/_authorized/_student/achievements/' })
 
   const achievementsQuery = useGetStudentAchievementProgressStudentStudentIdAchievementsGet(
-    { path: { student_id: context.user!.id } },
+    { path: { student_id: context.user.id } },
     { query: { throwOnError: true, retry: false } },
   )
 
