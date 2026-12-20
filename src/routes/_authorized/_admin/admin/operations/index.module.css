@@ -84,13 +84,3 @@
   margin: 0;
   list-style: none;
 }
-
-@media (width >= 40rem) {
-  .page {
-    padding: var(--spacing-xl) var(--spacing-lg);
-  }
-
-  .summary {
-    justify-content: flex-start;
-  }
-}

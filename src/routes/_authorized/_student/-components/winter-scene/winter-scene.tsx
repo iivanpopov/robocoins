@@ -12,18 +12,6 @@ export const WinterScene = () => (
     strokeLinejoin="round"
   >
     <circle cx="145" cy="121" r="58" fill="var(--accent)" stroke="none" />
-    <g className={styles.grove}>
-      <path d="M44 196v61h14v-61zm270 0v61h14v-61z" fill="var(--background)" />
-      <path
-        d="M50 121 11 174h16l-29 40h21L-12 253h125l-32-39h21l-29-40h16Z"
-        fill="var(--success)"
-      />
-      <path d="m320 137-33 48h14l-26 33h16l-29 35h117l-29-35h16l-26-33h14Z" fill="var(--accent)" />
-      <g fill="var(--background)">
-        <path d="M50 121 25 155c11 5 18-5 29-3 7 1 12 6 21 4Zm-31 93c9 2 17-4 26-3 10 1 13 7 23 7 7 0 12-3 14-5l-8-10c-19 3-38-4-50 3Z" />
-        <path d="m320 137-22 32c9 2 16-4 23-3 8 1 12 5 21 3Zm-29 81c8 2 15-3 22-2 10 1 14 7 23 6 7-1 10-3 13-4l-8-10c-18 2-32-4-45 3Z" />
-      </g>
-    </g>
     <path
       d="M91 188q1-4 5-5l198-48q6-2 4 4l-23 101q-1 5-6 5H73q-5 0-3-5Z"
       fill="var(--foreground)"

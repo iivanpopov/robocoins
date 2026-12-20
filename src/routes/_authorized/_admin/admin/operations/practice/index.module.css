@@ -173,22 +173,3 @@
   line-height: 1.45;
   color: var(--error-text);
 }
-
-@media (width >= 40rem) {
-  .page {
-    padding: var(--spacing-xl) var(--spacing-lg);
-  }
-
-  .controls {
-    flex-direction: row;
-  }
-
-  .unknown {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .unknownDetails {
-    flex: 1;
-  }
-}
