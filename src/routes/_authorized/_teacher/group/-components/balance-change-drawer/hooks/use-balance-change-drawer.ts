@@ -1,21 +1,20 @@
-import { useTranslate } from '@kanjou/react'
-import { useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useQueryClient } from "@tanstack/react-query"
+import { useState } from "react"
 
-import type { BalanceChangeReasonsKey } from '#/api/types'
-
-import { useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost } from '#/api/hooks/useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost'
-import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { toast } from '#/components/ui'
-import { round } from '#/lib/round'
-import { invalidateStudentBalanceQueries } from '#/routes/_authorized/-lib/invalidate-student-balance-queries'
+import type { BalanceChangeReasonsKey } from "#/api/types"
+import { useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost } from "#/api/hooks/useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost"
+import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
+import { toast } from "#/components/ui"
+import { round } from "#/lib/round"
+import { invalidateStudentBalanceQueries } from "#/routes/_authorized/-lib/invalidate-student-balance-queries"
 import {
   AwardDirection,
   BALANCE_CHANGE_MAX_REWARD_TOTAL,
   STANDARD_REASON_AMOUNTS,
-} from '#/routes/_authorized/_teacher/-constants'
-import { useReasons } from '#/routes/_authorized/_teacher/-hooks/use-reasons'
-import { getGroupReasonsView } from '#/routes/_authorized/_teacher/-lib/reasons-store'
+} from "#/routes/_authorized/_teacher/-constants"
+import { useReasons } from "#/routes/_authorized/_teacher/-hooks/use-reasons"
+import { getGroupReasonsView } from "#/routes/_authorized/_teacher/-lib/reasons-store"
 
 interface UseBalanceChangeDrawerProps {
   studentId: number | null
@@ -60,7 +59,7 @@ export const useBalanceChangeDrawer = ({
           id: reason.id,
           title: reason.title,
           amount: reason.amount,
-          source: 'local' as const,
+          source: "local" as const,
         }))
 
   const isPlus = direction === AwardDirection.Reward
@@ -68,7 +67,7 @@ export const useBalanceChangeDrawer = ({
 
   const standardReasons = (reasonsQuery.data?.reasons ?? [])
     .filter(
-      (reason) => (isPlus && reason.type === 'reward') || (isMinus && reason.type === 'punish'),
+      (reason) => (isPlus && reason.type === "reward") || (isMinus && reason.type === "punish"),
     )
     .map((reason) => reason.reason)
 
@@ -147,7 +146,7 @@ export const useBalanceChangeDrawer = ({
 
       onOpenChange(false)
     } catch {
-      toast.add({ title: t('award.error'), type: 'error' })
+      toast.add({ title: t("award.error"), type: "error" })
     }
   }
 
@@ -165,8 +164,8 @@ export const useBalanceChangeDrawer = ({
     return round(standardTotal + amount, 1) > BALANCE_CHANGE_MAX_REWARD_TOTAL
   }
 
-  let reasonTone: 'error' | undefined
-  if (isMinus) reasonTone = 'error'
+  let reasonTone: "error" | undefined
+  if (isMinus) reasonTone = "error"
 
   return {
     state: {

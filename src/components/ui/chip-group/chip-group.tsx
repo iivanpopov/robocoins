@@ -1,12 +1,12 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react"
 
-import { cn } from '#/lib/cn'
+import { cn } from "#/lib/cn"
 
-import { Chip, type ChipProps } from '../chip'
+import { Chip, type ChipProps } from "../chip"
 
-import styles from './chip-group.module.css'
+import styles from "./chip-group.module.css"
 
-export interface ChipGroupRootProps extends ComponentProps<'div'> {
+export interface ChipGroupRootProps extends ComponentProps<"div"> {
   wrap?: boolean
 }
 

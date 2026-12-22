@@ -14,11 +14,11 @@
   font-size: 1.25rem;
 }
 
-.icon[data-tone='penalty'] {
+.icon[data-tone="penalty"] {
   color: var(--error-text);
 }
 
-.icon[data-tone='reward'] {
+.icon[data-tone="reward"] {
   color: var(--foreground);
 }
 

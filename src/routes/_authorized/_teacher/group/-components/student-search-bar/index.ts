@@ -1,1 +1,1 @@
-export * from './student-search-bar'
+export * from "./student-search-bar"

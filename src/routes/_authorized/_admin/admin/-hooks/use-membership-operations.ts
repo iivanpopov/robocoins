@@ -1,10 +1,10 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { useRef, useState } from 'react'
+import { useQueryClient } from "@tanstack/react-query"
+import { useRef, useState } from "react"
 
-import { useAssignGroupStudentGroupIdGroupIdStudentPut } from '#/api/hooks/useAssignGroupStudentGroupIdGroupIdStudentPut'
-import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete } from '#/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
-import { getHttpStatus } from '#/routes/-lib/request-error'
+import { useAssignGroupStudentGroupIdGroupIdStudentPut } from "#/api/hooks/useAssignGroupStudentGroupIdGroupIdStudentPut"
+import { getStudentByIdStudentStudentIdGetQueryOptions } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete } from "#/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete"
+import { getHttpStatus } from "#/routes/-lib/request-error"
 
 import type {
   MembershipAdditionStatus,
@@ -13,11 +13,10 @@ import type {
   MembershipOperationResult,
   MembershipRemovalStatus,
   MembershipStudentCandidate,
-} from '../-lib/membership'
+} from "../-lib/membership"
+import { invalidateMembershipCaches } from "../-lib/invalidate-membership-caches"
 
-import { invalidateMembershipCaches } from '../-lib/invalidate-membership-caches'
-
-type MembershipReadResult = 'member' | 'notMember' | 'unknown'
+type MembershipReadResult = "member" | "notMember" | "unknown"
 
 const createResult = (
   student: MembershipStudentCandidate,
@@ -26,12 +25,12 @@ const createResult = (
 ) => {
   if (previous) return { ...previous, studentName: student.name }
 
-  let addition: MembershipAdditionStatus = 'pending'
-  let removal: MembershipRemovalStatus = 'pending'
+  let addition: MembershipAdditionStatus = "pending"
+  let removal: MembershipRemovalStatus = "pending"
 
-  if (mode === 'add') removal = 'notRequired'
-  if (mode === 'remove') addition = 'notRequired'
-  if (mode === 'transfer') removal = 'waiting'
+  if (mode === "add") removal = "notRequired"
+  if (mode === "remove") addition = "notRequired"
+  if (mode === "transfer") removal = "waiting"
 
   return {
     studentId: student.id,
@@ -71,10 +70,10 @@ export const useMembershipOperations = () => {
         staleTime: 0,
         retry: false,
       })
-      if (student.group_ids.includes(groupId)) return 'member' as const
-      return 'notMember' as const
+      if (student.group_ids.includes(groupId)) return "member" as const
+      return "notMember" as const
     } catch {
-      return 'unknown' as const
+      return "unknown" as const
     }
   }
 
@@ -85,11 +84,11 @@ export const useMembershipOperations = () => {
   ) => {
     if (shouldReconcile) {
       const membership = await readMembership(student.id, targetGroupId)
-      if (membership === 'member') {
-        return { addition: 'skipped' as const, errorStatus: null }
+      if (membership === "member") {
+        return { addition: "skipped" as const, errorStatus: null }
       }
-      if (membership === 'unknown') {
-        return { addition: 'unknown' as const, errorStatus: null }
+      if (membership === "unknown") {
+        return { addition: "unknown" as const, errorStatus: null }
       }
     }
 
@@ -98,17 +97,17 @@ export const useMembershipOperations = () => {
         path: { group_id: targetGroupId },
         body: { student_id: student.id },
       })
-      return { addition: 'added' as const, errorStatus: null }
+      return { addition: "added" as const, errorStatus: null }
     } catch (error) {
       const membership = await readMembership(student.id, targetGroupId)
-      if (membership === 'member') return { addition: 'added' as const, errorStatus: null }
-      if (membership === 'unknown') {
+      if (membership === "member") return { addition: "added" as const, errorStatus: null }
+      if (membership === "unknown") {
         return {
-          addition: 'unknown' as const,
+          addition: "unknown" as const,
           errorStatus: getHttpStatus(error),
         }
       }
-      return { addition: 'failed' as const, errorStatus: getHttpStatus(error) }
+      return { addition: "failed" as const, errorStatus: getHttpStatus(error) }
     }
   }
 
@@ -119,11 +118,11 @@ export const useMembershipOperations = () => {
   ) => {
     if (shouldReconcile) {
       const membership = await readMembership(student.id, sourceGroupId)
-      if (membership === 'notMember') {
-        return { removal: 'removed' as const, errorStatus: null }
+      if (membership === "notMember") {
+        return { removal: "removed" as const, errorStatus: null }
       }
-      if (membership === 'unknown') {
-        return { removal: 'unknown' as const, errorStatus: null }
+      if (membership === "unknown") {
+        return { removal: "unknown" as const, errorStatus: null }
       }
     }
 
@@ -131,17 +130,17 @@ export const useMembershipOperations = () => {
       await removeStudentMutation.mutateAsync({
         path: { group_id: sourceGroupId, student_id: student.id },
       })
-      return { removal: 'removed' as const, errorStatus: null }
+      return { removal: "removed" as const, errorStatus: null }
     } catch (error) {
       const membership = await readMembership(student.id, sourceGroupId)
-      if (membership === 'notMember') return { removal: 'removed' as const, errorStatus: null }
-      if (membership === 'unknown') {
+      if (membership === "notMember") return { removal: "removed" as const, errorStatus: null }
+      if (membership === "unknown") {
         return {
-          removal: 'unknown' as const,
+          removal: "unknown" as const,
           errorStatus: getHttpStatus(error),
         }
       }
-      return { removal: 'failed' as const, errorStatus: getHttpStatus(error) }
+      return { removal: "failed" as const, errorStatus: getHttpStatus(error) }
     }
   }
 
@@ -170,16 +169,16 @@ export const useMembershipOperations = () => {
         if (!student || !result) continue
 
         if (
-          input.mode !== 'remove' &&
-          result.addition !== 'added' &&
-          result.addition !== 'skipped'
+          input.mode !== "remove" &&
+          result.addition !== "added" &&
+          result.addition !== "skipped"
         ) {
-          result = { ...result, addition: 'pending', additionErrorStatus: null }
+          result = { ...result, addition: "pending", additionErrorStatus: null }
           nextResults[index] = result
           setResults([...nextResults])
 
           if (input.targetGroupId === null) {
-            result = { ...result, addition: 'failed', additionErrorStatus: null }
+            result = { ...result, addition: "failed", additionErrorStatus: null }
           } else {
             const shouldReconcile = isRetry || student.groupIds.includes(input.targetGroupId)
             const outcome = await attemptAddition(student, input.targetGroupId, shouldReconcile)
@@ -191,28 +190,28 @@ export const useMembershipOperations = () => {
           }
 
           if (
-            input.mode === 'transfer' &&
-            result.addition !== 'added' &&
-            result.addition !== 'skipped'
+            input.mode === "transfer" &&
+            result.addition !== "added" &&
+            result.addition !== "skipped"
           ) {
-            result = { ...result, removal: 'waiting' }
+            result = { ...result, removal: "waiting" }
           }
-          if (input.mode === 'add') result = { ...result, removal: 'notRequired' }
+          if (input.mode === "add") result = { ...result, removal: "notRequired" }
 
           nextResults[index] = result
           setResults([...nextResults])
         }
 
         const additionConfirmed =
-          input.mode === 'remove' || result.addition === 'added' || result.addition === 'skipped'
+          input.mode === "remove" || result.addition === "added" || result.addition === "skipped"
 
         if (
-          input.mode !== 'add' &&
+          input.mode !== "add" &&
           additionConfirmed &&
-          result.removal !== 'removed' &&
+          result.removal !== "removed" &&
           input.sourceGroupId !== null
         ) {
-          result = { ...result, removal: 'pending', removalErrorStatus: null }
+          result = { ...result, removal: "pending", removalErrorStatus: null }
           nextResults[index] = result
           setResults([...nextResults])
 

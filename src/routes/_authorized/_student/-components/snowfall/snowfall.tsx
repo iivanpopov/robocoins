@@ -1,19 +1,19 @@
-import { useTranslate } from '@kanjou/react'
-import { type CSSProperties, useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { type CSSProperties, useState } from "react"
 
-import SnowflakeBoldIcon from '~icons/ph/snowflake-bold'
+import SnowflakeBoldIcon from "~icons/ph/snowflake-bold"
 
-import { Button } from '#/components/ui'
+import { Button } from "#/components/ui"
 
-import { SNOWFLAKES } from './constants'
+import { SNOWFLAKES } from "./constants"
 
-import styles from './snowfall.module.css'
+import styles from "./snowfall.module.css"
 
 export const Snowfall = () => {
   const [isPaused, setIsPaused] = useState(false)
 
   const t = useTranslate()
-  const label = isPaused ? t('winter.snow.resume') : t('winter.snow.pause')
+  const label = isPaused ? t("winter.snow.resume") : t("winter.snow.pause")
 
   const handleToggleSnowfall = () => {
     setIsPaused((wasPaused) => !wasPaused)
@@ -31,11 +31,11 @@ export const Snowfall = () => {
             className={styles.flake}
             style={
               {
-                '--flake-inline': snowflake.inline,
-                '--flake-block': snowflake.block,
-                '--flake-size': snowflake.size,
-                '--flake-duration': snowflake.duration,
-                '--flake-delay': snowflake.delay,
+                "--flake-inline": snowflake.inline,
+                "--flake-block": snowflake.block,
+                "--flake-size": snowflake.size,
+                "--flake-duration": snowflake.duration,
+                "--flake-delay": snowflake.delay,
               } as CSSProperties
             }
           />

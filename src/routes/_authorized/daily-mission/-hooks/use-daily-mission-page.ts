@@ -1,20 +1,19 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { useNavigate, useRouteContext, useRouter } from '@tanstack/react-router'
-import { type ChangeEvent, type SyntheticEvent, useRef, useState } from 'react'
+import { useQueryClient } from "@tanstack/react-query"
+import { useNavigate, useRouteContext, useRouter } from "@tanstack/react-router"
+import { type ChangeEvent, type SyntheticEvent, useRef, useState } from "react"
 
-import type { DailyTaskAnswer, DailyTaskResponse, StudentProfileResponse } from '#/api/types'
-
-import { useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost } from '#/api/hooks/useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost'
-import { getCurrentUserAuthMeGetQueryKey } from '#/api/hooks/useGetCurrentUserAuthMeGet'
+import type { DailyTaskAnswer, DailyTaskResponse, StudentProfileResponse } from "#/api/types"
+import { useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost } from "#/api/hooks/useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost"
+import { getCurrentUserAuthMeGetQueryKey } from "#/api/hooks/useGetCurrentUserAuthMeGet"
 import {
   getDailyTaskDailyStudentIdDailyTaskGetQueryKey,
   useGetDailyTaskDailyStudentIdDailyTaskGet,
-} from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
-import { getStudentStreakStudentStudentIdStreakGetQueryKey } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
-import { invalidateStudentBalanceQueries } from '#/routes/_authorized/-lib/invalidate-student-balance-queries'
+} from "#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet"
+import { getStudentStreakStudentStudentIdStreakGetQueryKey } from "#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet"
+import { invalidateStudentBalanceQueries } from "#/routes/_authorized/-lib/invalidate-student-balance-queries"
 
 export const useDailyMissionPage = () => {
-  const context = useRouteContext({ from: '/_authorized/daily-mission/' })
+  const context = useRouteContext({ from: "/_authorized/daily-mission/" })
   const navigate = useNavigate()
   const router = useRouter()
 
@@ -83,7 +82,7 @@ export const useDailyMissionPage = () => {
           getDailyTaskDailyStudentIdDailyTaskGetQueryKey({ path }),
           getStudentStreakStudentStudentIdStreakGetQueryKey({ path }),
           getCurrentUserAuthMeGetQueryKey(),
-          ['session'],
+          ["session"],
         ],
       })
       await router.invalidate()
@@ -95,7 +94,7 @@ export const useDailyMissionPage = () => {
   }
 
   const handleHome = () => {
-    void navigate({ to: '/' })
+    void navigate({ to: "/" })
   }
 
   const handleRetry = async () => {
@@ -105,12 +104,12 @@ export const useDailyMissionPage = () => {
 
   const task = taskQuery.data
   const answer =
-    selection?.taskId === task?.id && selection?.date === task?.date ? (selection?.value ?? '') : ''
+    selection?.taskId === task?.id && selection?.date === task?.date ? (selection?.value ?? "") : ""
   const isCompleted = !!(task?.completed_at || answerMutation.data?.correct)
   const options = task?.options ?? []
   const isSupported =
-    task?.type === 'text' ||
-    ((task?.type === 'multiple_choice' || task?.type === 'true_false') && !!options.length)
+    task?.type === "text" ||
+    ((task?.type === "multiple_choice" || task?.type === "true_false") && !!options.length)
   const isSubmitDisabled =
     !task ||
     !isSupported ||

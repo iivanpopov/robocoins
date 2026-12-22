@@ -1,8 +1,8 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import CoinBoldIcon from '~icons/ph/coin-bold'
+import CoinBoldIcon from "~icons/ph/coin-bold"
 
-import styles from './podium-points.module.css'
+import styles from "./podium-points.module.css"
 
 interface PodiumPointsProps {
   balance: number
@@ -14,9 +14,9 @@ export const PodiumPoints = ({ balance }: PodiumPointsProps) => {
   return (
     <strong
       className={styles.points}
-      aria-label={t('leaderboard.points.label', { count: balance })}
+      aria-label={t("leaderboard.points.label", { count: balance })}
     >
-      {t('coins.amount', { count: balance })}
+      {t("coins.amount", { count: balance })}
       <CoinBoldIcon className={styles.coin} />
     </strong>
   )

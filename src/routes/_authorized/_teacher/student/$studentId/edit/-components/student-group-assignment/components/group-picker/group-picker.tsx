@@ -1,22 +1,21 @@
-import { useTranslate } from '@kanjou/react'
-import { useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useState } from "react"
 
-import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
-import XBoldIcon from '~icons/ph/x-bold'
+import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
+import XBoldIcon from "~icons/ph/x-bold"
 
-import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
+import type { GroupCardData } from "#/routes/_authorized/-components/group-card"
+import { Drawer, InputGroup, Loader } from "#/components/ui"
+import { InlineError } from "#/routes/-components/inline-error"
+import { GroupCard } from "#/routes/_authorized/-components/group-card"
 
-import { Drawer, InputGroup, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components/inline-error'
-import { GroupCard } from '#/routes/_authorized/-components/group-card'
+import type { GroupOptions, GroupSelection } from "../../lib/group-assignment"
 
-import type { GroupOptions, GroupSelection } from '../../lib/group-assignment'
-
-import styles from './group-picker.module.css'
+import styles from "./group-picker.module.css"
 
 export interface GroupPickerProps {
   isOpen: boolean
-  mode: GroupSelection['kind']
+  mode: GroupSelection["kind"]
   options: GroupOptions
   onClose: () => void
   onRetry: () => void
@@ -26,7 +25,7 @@ export interface GroupPickerProps {
 export const GroupPicker = (props: GroupPickerProps) => {
   const t = useTranslate()
 
-  const [searchQuery, setSearchQuery] = useState('')
+  const [searchQuery, setSearchQuery] = useState("")
 
   const query = searchQuery.trim().toLowerCase()
   const filteredGroups = props.options.groups.filter(
@@ -38,7 +37,7 @@ export const GroupPicker = (props: GroupPickerProps) => {
 
   const handleOpenChange = (isOpen: boolean) => {
     if (!isOpen) {
-      setSearchQuery('')
+      setSearchQuery("")
       props.onClose()
     }
   }
@@ -57,16 +56,16 @@ export const GroupPicker = (props: GroupPickerProps) => {
           </InputGroup.Addon>
           <InputGroup.Input
             value={searchQuery}
-            placeholder={t('field.group-search.placeholder')}
+            placeholder={t("field.group-search.placeholder")}
             autoComplete="off"
             onChange={(event) => setSearchQuery(event.target.value)}
           />
           {!!searchQuery && (
             <InputGroup.Addon align="inline-end">
               <InputGroup.Button
-                onClick={() => setSearchQuery('')}
-                title={t('action.clear-search.title')}
-                aria-label={t('action.clear-search.title')}
+                onClick={() => setSearchQuery("")}
+                title={t("action.clear-search.title")}
+                aria-label={t("action.clear-search.title")}
               >
                 <XBoldIcon />
               </InputGroup.Button>
@@ -77,16 +76,16 @@ export const GroupPicker = (props: GroupPickerProps) => {
           {props.options.isPending && <Loader className={styles.loader} />}
           {props.options.isError && (
             <InlineError onRetry={props.onRetry} isRetrying={props.options.isRetrying}>
-              {t('group.error')}
+              {t("group.error")}
             </InlineError>
           )}
           {!props.options.isPending && !props.options.isError && !props.options.groups.length && (
-            <p className={styles.empty}>{t('student.edit.groups.target-empty')}</p>
+            <p className={styles.empty}>{t("student.edit.groups.target-empty")}</p>
           )}
           {!props.options.isPending &&
             !props.options.isError &&
             !!props.options.groups.length &&
-            !filteredGroups.length && <p className={styles.empty}>{t('student.empty')}</p>}
+            !filteredGroups.length && <p className={styles.empty}>{t("student.empty")}</p>}
           {filteredGroups.map((group) => (
             <GroupCard
               key={group.id}

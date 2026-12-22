@@ -1,16 +1,16 @@
-.marker[data-recency='recent'] {
+.marker[data-recency="recent"] {
   --recency-color: var(--error);
 }
 
-.marker[data-recency='warm'] {
+.marker[data-recency="warm"] {
   --recency-color: var(--brand);
 }
 
-.marker[data-recency='earlier'] {
+.marker[data-recency="earlier"] {
   --recency-color: var(--success);
 }
 
-.marker[data-recency='older'] {
+.marker[data-recency="older"] {
   --recency-color: var(--info);
 }
 

@@ -1,12 +1,12 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute } from '@tanstack/react-router'
-import * as v from 'valibot'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute } from "@tanstack/react-router"
+import * as v from "valibot"
 
-import { Loader } from '#/components/ui'
+import { Loader } from "#/components/ui"
 
-import { useGoogleCallbackPage } from './-hooks/use-google-callback-page'
+import { useGoogleCallbackPage } from "./-hooks/use-google-callback-page"
 
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const CallbackSearchSchema = v.object({
   code: v.optional(v.string()),
@@ -28,14 +28,14 @@ const GoogleCallbackPage = () => {
     <main className={styles.page}>
       <div role="status" className={styles.status}>
         <Loader />
-        {t('google.callback.loading')}
+        {t("google.callback.loading")}
       </div>
     </main>
   )
 }
 
-export const Route = createFileRoute('/auth/google/callback/')({
+export const Route = createFileRoute("/auth/google/callback/")({
   validateSearch: validateCallbackSearch,
-  head: () => ({ meta: [{ name: 'referrer', content: 'no-referrer' }] }),
+  head: () => ({ meta: [{ name: "referrer", content: "no-referrer" }] }),
   component: GoogleCallbackPage,
 })

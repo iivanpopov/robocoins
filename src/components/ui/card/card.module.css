@@ -33,7 +33,7 @@
   border-radius: inherit;
   transition: background-color 0.15s ease;
 
-  &[data-align='start'] {
+  &[data-align="start"] {
     align-items: flex-start;
   }
 
@@ -56,7 +56,7 @@
   }
 }
 
-.root[data-size='lg'] > .row {
+.root[data-size="lg"] > .row {
   gap: var(--spacing-lg);
   min-height: 5rem;
   padding: var(--spacing-lg);
@@ -66,7 +66,7 @@
   background: var(--muted);
 }
 
-.row[aria-pressed='true'] {
+.row[aria-pressed="true"] {
   background: var(--brand);
 }
 
@@ -120,21 +120,21 @@
   font-size: 1rem;
   color: var(--muted-foreground);
 
-  &[data-kind='expand'] {
+  &[data-kind="expand"] {
     transition: transform 0.15s ease;
   }
 
-  &[data-kind='select'] {
+  &[data-kind="select"] {
     visibility: hidden;
     color: var(--foreground);
   }
 }
 
-.root[open] > .row .indicator[data-kind='expand'] {
+.root[open] > .row .indicator[data-kind="expand"] {
   transform: rotate(180deg);
 }
 
-.row[aria-pressed='true'] .indicator[data-kind='select'] {
+.row[aria-pressed="true"] .indicator[data-kind="select"] {
   visibility: visible;
 }
 
@@ -153,14 +153,14 @@
   padding: 0 var(--spacing-lg) var(--spacing-md);
 }
 
-.root[data-size='lg'] > .row .title {
+.root[data-size="lg"] > .row .title {
   font-size: 1.125rem;
 }
 
-.root[data-size='lg'] > .row .description {
+.root[data-size="lg"] > .row .description {
   font-size: 0.875rem;
 }
 
-.root[data-size='lg'] > .row .indicator {
+.root[data-size="lg"] > .row .indicator {
   font-size: 1.25rem;
 }

@@ -1,23 +1,22 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link } from "@tanstack/react-router"
 
-import FunnelBoldIcon from '~icons/ph/funnel-bold'
-import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
-import PlusBoldIcon from '~icons/ph/plus-bold'
-import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
-import XBoldIcon from '~icons/ph/x-bold'
+import FunnelBoldIcon from "~icons/ph/funnel-bold"
+import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
+import PlusBoldIcon from "~icons/ph/plus-bold"
+import UsersThreeBoldIcon from "~icons/ph/users-three-bold"
+import XBoldIcon from "~icons/ph/x-bold"
 
-import { Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
-import { Page } from '#/routes/-components/page'
-import { RequestError } from '#/routes/-components/request-error'
-import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { Button, Combobox, IconButton, InputGroup, Loader } from "#/components/ui"
+import { Page } from "#/routes/-components/page"
+import { RequestError } from "#/routes/-components/request-error"
+import { formatGroupSchedule } from "#/routes/-lib/parse-group-schedule"
 
-import { GROUP_FILTER_ALL } from '../../-constants'
+import { GROUP_FILTER_ALL } from "../../-constants"
+import { StudentRow } from "./-components/student-row"
+import { useStudentsPage } from "./-hooks/use-students-page"
 
-import { StudentRow } from './-components/student-row'
-import { useStudentsPage } from './-hooks/use-students-page'
-
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const StudentsPage = () => {
   const { state, functions } = useStudentsPage()
@@ -28,12 +27,12 @@ const StudentsPage = () => {
     <Page.Root>
       <Page.Header className={styles.header}>
         <Page.Heading>
-          <Page.Title>{t('students.title')}</Page.Title>
+          <Page.Title>{t("students.title")}</Page.Title>
         </Page.Heading>
         <Page.Actions>
           <Button nativeButton={false} render={<Link to="/admin/people/students/register" />}>
             <PlusBoldIcon />
-            {t('students.register.action')}
+            {t("students.register.action")}
           </Button>
         </Page.Actions>
       </Page.Header>
@@ -47,16 +46,16 @@ const StudentsPage = () => {
             <InputGroup.Input
               type="search"
               value={state.search}
-              placeholder={t('students.search.placeholder')}
-              aria-label={t('students.search.placeholder')}
+              placeholder={t("students.search.placeholder")}
+              aria-label={t("students.search.placeholder")}
               onChange={(event) => functions.handleSearchChange(event.target.value)}
             />
             {!!state.search && (
               <InputGroup.Addon align="inline-end">
                 <InputGroup.Button
                   onClick={functions.handleClearSearch}
-                  aria-label={t('action.clear-search.title')}
-                  title={t('action.clear-search.title')}
+                  aria-label={t("action.clear-search.title")}
+                  title={t("action.clear-search.title")}
                 >
                   <XBoldIcon />
                 </InputGroup.Button>
@@ -64,8 +63,8 @@ const StudentsPage = () => {
             )}
           </InputGroup.Root>
           <IconButton
-            aria-label={t('filters.toggle')}
-            title={t('filters.toggle')}
+            aria-label={t("filters.toggle")}
+            title={t("filters.toggle")}
             aria-expanded={state.isFiltersOpen}
             aria-pressed={state.isFiltersOpen}
             onClick={functions.handleFiltersToggle}
@@ -82,18 +81,18 @@ const StudentsPage = () => {
               onValueChange={(category) =>
                 functions.handleCategorySelect(category ?? GROUP_FILTER_ALL)
               }
-              itemToStringLabel={(category) => t('course.category', { category })}
+              itemToStringLabel={(category) => t("course.category", { category })}
             >
               <Combobox.Input
-                placeholder={t('filters.all-categories')}
-                aria-label={t('students.filters.category')}
+                placeholder={t("filters.all-categories")}
+                aria-label={t("students.filters.category")}
                 showClear={!!state.selectedCategoryOption}
               />
               <Combobox.Content>
                 <Combobox.List>
                   {(category: (typeof state.categories)[number]) => (
                     <Combobox.Item key={category} value={category}>
-                      {t('course.category', { category })}
+                      {t("course.category", { category })}
                     </Combobox.Item>
                   )}
                 </Combobox.List>
@@ -109,8 +108,8 @@ const StudentsPage = () => {
               isItemEqualToValue={(course, value) => course.id === value.id}
             >
               <Combobox.Input
-                placeholder={t('filters.all-courses')}
-                aria-label={t('courses.title')}
+                placeholder={t("filters.all-courses")}
+                aria-label={t("courses.title")}
                 showClear={!!state.selectedCourse}
               />
               <Combobox.Content>
@@ -133,8 +132,8 @@ const StudentsPage = () => {
               isItemEqualToValue={(group, value) => group.id === value.id}
             >
               <Combobox.Input
-                placeholder={t('filters.all-groups')}
-                aria-label={t('groups.title')}
+                placeholder={t("filters.all-groups")}
+                aria-label={t("groups.title")}
                 showClear={!!state.selectedGroup}
               />
               <Combobox.Content>
@@ -155,7 +154,7 @@ const StudentsPage = () => {
       {state.isError && (
         <RequestError
           error={state.error}
-          fallback={t('students.error.load')}
+          fallback={t("students.error.load")}
           onRetry={functions.handleRetry}
           isRetrying={state.isRetrying}
         />
@@ -163,13 +162,13 @@ const StudentsPage = () => {
       {!state.isPending && !state.isError && !state.allCount && (
         <div className={styles.empty}>
           <UsersThreeBoldIcon className={styles.emptyIcon} />
-          <p>{t('students.empty')}</p>
+          <p>{t("students.empty")}</p>
         </div>
       )}
       {!state.isPending && !state.isError && !!state.allCount && !state.students.length && (
         <div className={styles.empty}>
           <MagnifyingGlassBoldIcon className={styles.emptyIcon} />
-          <p>{t('students.empty-filtered')}</p>
+          <p>{t("students.empty-filtered")}</p>
         </div>
       )}
       {!state.isPending && !state.isError && !!state.students.length && (
@@ -183,6 +182,6 @@ const StudentsPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_admin/admin/people/students/')({
+export const Route = createFileRoute("/_authorized/_admin/admin/people/students/")({
   component: StudentsPage,
 })

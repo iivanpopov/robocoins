@@ -1,16 +1,16 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link } from "@tanstack/react-router"
 
-import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
+import CaretRightBoldIcon from "~icons/ph/caret-right-bold"
 
-import { Loader } from '#/components/ui'
-import { LearningCard } from '#/routes/-components/learning-card'
-import { Page } from '#/routes/-components/page'
-import { RequestError } from '#/routes/-components/request-error'
+import { Loader } from "#/components/ui"
+import { LearningCard } from "#/routes/-components/learning-card"
+import { Page } from "#/routes/-components/page"
+import { RequestError } from "#/routes/-components/request-error"
 
-import { useCourseCategoriesPage } from './-hooks/use-course-categories-page'
+import { useCourseCategoriesPage } from "./-hooks/use-course-categories-page"
 
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const CourseCategoriesPage = () => {
   const { state, queries, functions } = useCourseCategoriesPage()
@@ -21,14 +21,14 @@ const CourseCategoriesPage = () => {
     <Page.Root>
       <Page.Header>
         <Page.Heading>
-          <Page.Title>{t('categories.title')}</Page.Title>
+          <Page.Title>{t("categories.title")}</Page.Title>
         </Page.Heading>
       </Page.Header>
       {state.isPending && <Loader grow />}
       {state.isError && (
         <RequestError
           error={queries.courses.error}
-          fallback={t('courses.error.load')}
+          fallback={t("courses.error.load")}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
         />
@@ -43,14 +43,14 @@ const CourseCategoriesPage = () => {
                   <LearningCard.Icon category={summary.category} />
                   <LearningCard.Content>
                     <LearningCard.Title>
-                      {t('course.category', { category: summary.category })}
+                      {t("course.category", { category: summary.category })}
                     </LearningCard.Title>
                   </LearningCard.Content>
                   <LearningCard.Indicator kind="expand" />
                 </LearningCard.Row>
                 <div className={styles.body}>
                   {!summary.courses.length && (
-                    <p className={styles.empty}>{t('admin.courses.categories.empty')}</p>
+                    <p className={styles.empty}>{t("admin.courses.categories.empty")}</p>
                   )}
                   {!!summary.courses.length && (
                     <ul className={styles.courses}>
@@ -78,6 +78,6 @@ const CourseCategoriesPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_admin/admin/courses/categories/')({
+export const Route = createFileRoute("/_authorized/_admin/admin/courses/categories/")({
   component: CourseCategoriesPage,
 })

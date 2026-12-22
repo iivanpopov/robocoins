@@ -1,1 +1,1 @@
-export { HistoryPreviewRow } from './history-preview-row'
+export { HistoryPreviewRow } from "./history-preview-row"

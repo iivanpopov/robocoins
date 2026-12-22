@@ -1,8 +1,8 @@
-import { Link, type NotFoundRouteProps } from '@tanstack/react-router'
+import { Link, type NotFoundRouteProps } from "@tanstack/react-router"
 
-import { Button } from '#/components/ui/button'
-import { ErrorPage } from '#/routes/-components/error-page'
-import { getRequestId } from '#/routes/-lib/api'
+import { Button } from "#/components/ui/button"
+import { ErrorPage } from "#/routes/-components/error-page"
+import { getRequestId } from "#/routes/-lib/api"
 
 export const StudentNotFound = ({ data }: NotFoundRouteProps) => {
   const requestId = getRequestId(data)

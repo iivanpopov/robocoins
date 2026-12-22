@@ -8,11 +8,11 @@
   border-radius: var(--control-radius);
 }
 
-.panel[data-tone='success'] {
+.panel[data-tone="success"] {
   background: var(--success);
 }
 
-.panel[data-tone='local'] {
+.panel[data-tone="local"] {
   background: var(--info);
 }
 

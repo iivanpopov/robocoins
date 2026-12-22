@@ -1,33 +1,32 @@
-import { useTranslate } from '@kanjou/react'
-import { useQueryClient } from '@tanstack/react-query'
-import { useRef, useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useQueryClient } from "@tanstack/react-query"
+import { useRef, useState } from "react"
 
-import { changeStudentBalanceStudentStudentIdBalanceTransactionsPost } from '#/api/clients/changeStudentBalanceStudentStudentIdBalanceTransactionsPost'
-import { useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost } from '#/api/hooks/useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost'
-import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStudentGet'
-import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
+import { changeStudentBalanceStudentStudentIdBalanceTransactionsPost } from "#/api/clients/changeStudentBalanceStudentStudentIdBalanceTransactionsPost"
+import { useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost } from "#/api/hooks/useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost"
+import { useGetAllStudentsStudentGet } from "#/api/hooks/useGetAllStudentsStudentGet"
+import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
+import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from "#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet"
 import {
   type BalanceChangeReasonsKey,
   BalanceChangeType,
   type BalanceChangeTypeKey,
-} from '#/api/types'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { invalidateStudentBalanceQueries } from '#/routes/_authorized/-lib/invalidate-student-balance-queries'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_admin/admin/-lib/get-student-transactions-query-options'
-import { runWithTimeout } from '#/routes/_authorized/_admin/admin/-lib/run-with-timeout'
+} from "#/api/types"
+import { UKRAINIAN_LOCALE } from "#/routes/-constants"
+import { invalidateStudentBalanceQueries } from "#/routes/_authorized/-lib/invalidate-student-balance-queries"
+import { getStudentTransactionsQueryOptions } from "#/routes/_authorized/_admin/admin/-lib/get-student-transactions-query-options"
+import { runWithTimeout } from "#/routes/_authorized/_admin/admin/-lib/run-with-timeout"
 
 import type {
   OperationBatchSnapshot,
   PendingOperation,
   StudentOperationResult,
-} from '../-lib/operations'
-
-import { OperationBatchKind } from '../-constants'
-import { getFinancialFailureOutcome } from '../-lib/get-financial-failure-outcome'
+} from "../-lib/operations"
+import { OperationBatchKind } from "../-constants"
+import { getFinancialFailureOutcome } from "../-lib/get-financial-failure-outcome"
 
 export const useOperationsPage = () => {
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState("")
   const [direction, setDirection] = useState<BalanceChangeTypeKey>(BalanceChangeType.Reward)
   const [selectedReasons, setSelectedReasons] = useState<BalanceChangeReasonsKey[]>([])
   const [selectedIds, setSelectedIds] = useState<number[]>([])
@@ -136,7 +135,7 @@ export const useOperationsPage = () => {
     if (isRunningRef.current || isRunning || !batchSnapshot) return
 
     const studentIds = results
-      .filter((result) => result.status === 'failure' && result.isRetryable)
+      .filter((result) => result.status === "failure" && result.isRetryable)
       .map((result) => result.studentId)
     if (!studentIds.length) return
 
@@ -173,9 +172,9 @@ export const useOperationsPage = () => {
 
   const handleCheckHistory = async (studentId: number) => {
     const result = results.find((currentResult) => currentResult.studentId === studentId)
-    if (!result || result.historyCheck === 'checking' || result.historyCheck === 'checked') return
+    if (!result || result.historyCheck === "checking" || result.historyCheck === "checked") return
 
-    updateResult(studentId, { historyCheck: 'checking', isHistoryAcknowledged: false })
+    updateResult(studentId, { historyCheck: "checking", isHistoryAcknowledged: false })
 
     try {
       const [balance] = await Promise.all([
@@ -192,19 +191,19 @@ export const useOperationsPage = () => {
       ])
 
       updateResult(studentId, {
-        historyCheck: 'checked',
+        historyCheck: "checked",
         isHistoryAcknowledged: false,
         balance: balance.balance,
       })
     } catch {
-      updateResult(studentId, { historyCheck: 'error', isHistoryAcknowledged: false })
+      updateResult(studentId, { historyCheck: "error", isHistoryAcknowledged: false })
     }
   }
 
   const handleAcknowledgeUnknownResults = () => {
     setResults((currentResults) =>
       currentResults.map((result) => {
-        if (result.status !== 'unknown' || result.historyCheck !== 'checked') return result
+        if (result.status !== "unknown" || result.historyCheck !== "checked") return result
         return { ...result, isHistoryAcknowledged: true }
       }),
     )
@@ -216,7 +215,7 @@ export const useOperationsPage = () => {
     setIsRefreshing(true)
     try {
       const studentIds = results
-        .filter((result) => result.status === 'success')
+        .filter((result) => result.status === "success")
         .map((result) => result.studentId)
       await invalidateStudentBalanceQueries(queryClient, studentIds, {
         shouldThrowOnError: true,
@@ -232,7 +231,7 @@ export const useOperationsPage = () => {
 
   const runBatch = async (
     studentIds: number[],
-    kind: PendingOperation['kind'],
+    kind: PendingOperation["kind"],
     snapshot: OperationBatchSnapshot,
   ) => {
     if (
@@ -258,7 +257,7 @@ export const useOperationsPage = () => {
           createPendingResult(
             studentId,
             studentNames.get(studentId) ??
-              t('admin.operations.student-fallback', { id: studentId }),
+              t("admin.operations.student-fallback", { id: studentId }),
           ),
         ),
       )
@@ -268,13 +267,13 @@ export const useOperationsPage = () => {
           if (!studentIds.includes(result.studentId)) return result
           return {
             ...result,
-            status: 'pending',
+            status: "pending",
             balance: null,
             transactionAmount: null,
             isSessionError: false,
             errorMessage: null,
             isRetryable: false,
-            historyCheck: 'idle',
+            historyCheck: "idle",
             isHistoryAcknowledged: false,
           }
         }),
@@ -291,28 +290,28 @@ export const useOperationsPage = () => {
         })
         successfulIds.push(studentId)
         updateResult(studentId, {
-          status: 'success',
+          status: "success",
           balance: response.balance,
           transactionAmount:
-            response.transaction.operation === 'deposit'
+            response.transaction.operation === "deposit"
               ? response.transaction.amount
               : -response.transaction.amount,
           isSessionError: false,
           errorMessage: null,
           isRetryable: false,
-          historyCheck: 'idle',
+          historyCheck: "idle",
           isHistoryAcknowledged: false,
         })
       } catch (error) {
         const outcome = getFinancialFailureOutcome(error)
         updateResult(studentId, {
-          status: outcome.isUnknown ? 'unknown' : 'failure',
+          status: outcome.isUnknown ? "unknown" : "failure",
           balance: null,
           transactionAmount: null,
           isSessionError: outcome.isSessionError,
           errorMessage: outcome.errorMessage,
           isRetryable: outcome.isRetryable,
-          historyCheck: 'idle',
+          historyCheck: "idle",
           isHistoryAcknowledged: false,
         })
       }
@@ -359,20 +358,20 @@ export const useOperationsPage = () => {
   const reasons = (reasonsQuery.data?.reasons ?? [])
     .filter((reason) => reason.type === direction)
     .map((reason) => reason.reason)
-  const successCount = results.filter((result) => result.status === 'success').length
-  const failureCount = results.filter((result) => result.status === 'failure').length
-  const unknownCount = results.filter((result) => result.status === 'unknown').length
+  const successCount = results.filter((result) => result.status === "success").length
+  const failureCount = results.filter((result) => result.status === "failure").length
+  const unknownCount = results.filter((result) => result.status === "unknown").length
   const retryableCount = results.filter(
-    (result) => result.status === 'failure' && result.isRetryable,
+    (result) => result.status === "failure" && result.isRetryable,
   ).length
   const unacknowledgedUnknownResults = results.filter(
-    (result) => result.status === 'unknown' && !result.isHistoryAcknowledged,
+    (result) => result.status === "unknown" && !result.isHistoryAcknowledged,
   )
   const hasUnresolvedUnknown = !!unacknowledgedUnknownResults.length
   const canAcknowledgeUnknown =
     !!unacknowledgedUnknownResults.length &&
-    unacknowledgedUnknownResults.every((result) => result.historyCheck === 'checked')
-  const pendingCount = results.filter((result) => result.status === 'pending').length
+    unacknowledgedUnknownResults.every((result) => result.historyCheck === "checked")
+  const pendingCount = results.filter((result) => result.status === "pending").length
 
   return {
     state: {
@@ -433,13 +432,13 @@ const createPendingResult = (studentId: number, studentName: string): StudentOpe
   return {
     studentId,
     studentName,
-    status: 'pending',
+    status: "pending",
     balance: null,
     transactionAmount: null,
     isSessionError: false,
     errorMessage: null,
     isRetryable: false,
-    historyCheck: 'idle',
+    historyCheck: "idle",
     isHistoryAcknowledged: false,
   }
 }

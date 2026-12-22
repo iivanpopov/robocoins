@@ -1,9 +1,8 @@
-import * as v from 'valibot'
+import * as v from "valibot"
 
-import type { RewardProgressResponse } from '#/api/types'
-
-import { readExpiringStorage, removeStorageItem, writeExpiringStorage } from '#/lib/local-storage'
-import { GOAL_PROGRESS_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants'
+import type { RewardProgressResponse } from "#/api/types"
+import { readExpiringStorage, removeStorageItem, writeExpiringStorage } from "#/lib/local-storage"
+import { GOAL_PROGRESS_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from "#/routes/-constants"
 
 const GoalProgressSnapshotSchema = v.object({
   goalId: v.number(),

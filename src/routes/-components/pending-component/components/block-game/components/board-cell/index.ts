@@ -1,1 +1,1 @@
-export { BoardCell } from './board-cell'
+export { BoardCell } from "./board-cell"

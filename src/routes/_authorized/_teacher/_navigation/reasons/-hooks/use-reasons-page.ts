@@ -1,15 +1,14 @@
-import { useState } from 'react'
+import { useState } from "react"
 
-import type { ReasonItem } from '#/routes/_authorized/_teacher/-schemas'
-
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { useReasons } from '#/routes/_authorized/_teacher/-hooks/use-reasons'
-import { normalizeReasonTitle } from '#/routes/_authorized/_teacher/-lib/normalize-reason-title'
+import type { ReasonItem } from "#/routes/_authorized/_teacher/-schemas"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { useReasons } from "#/routes/_authorized/_teacher/-hooks/use-reasons"
+import { normalizeReasonTitle } from "#/routes/_authorized/_teacher/-lib/normalize-reason-title"
 import {
   addGlobalReason,
   deleteGlobalReason,
   updateGlobalReason,
-} from '#/routes/_authorized/_teacher/-lib/reasons-store'
+} from "#/routes/_authorized/_teacher/-lib/reasons-store"
 
 export const useReasonsPage = () => {
   const store = useReasons()
@@ -68,7 +67,7 @@ export const useReasonsPage = () => {
       reasons: store.global,
       isFormOpen: formDrawer.isOpen,
       isEditing: !!editingReason,
-      initialTitle: editingReason?.title ?? '',
+      initialTitle: editingReason?.title ?? "",
       initialAmount: editingReason?.amount ?? null,
       existingTitles,
       isDeleteOpen: deleteDialog.isOpen,

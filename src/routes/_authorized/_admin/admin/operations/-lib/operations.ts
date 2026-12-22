@@ -1,10 +1,10 @@
-import type { BalanceChangeReasonsKey, BalanceChangeTypeKey } from '#/api/types'
+import type { BalanceChangeReasonsKey, BalanceChangeTypeKey } from "#/api/types"
 
-import type { OperationBatchKind } from '../-constants'
+import type { OperationBatchKind } from "../-constants"
 
-export type StudentOperationStatus = 'pending' | 'success' | 'failure' | 'unknown'
+export type StudentOperationStatus = "pending" | "success" | "failure" | "unknown"
 
-export type HistoryCheckStatus = 'idle' | 'checking' | 'checked' | 'error'
+export type HistoryCheckStatus = "idle" | "checking" | "checked" | "error"
 
 export interface OperationBatchSnapshot {
   direction: BalanceChangeTypeKey

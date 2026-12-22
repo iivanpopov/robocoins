@@ -1,21 +1,21 @@
-import useEmblaCarousel from 'embla-carousel-react'
-import { type ComponentProps, type KeyboardEvent, useCallback, useEffect, useState } from 'react'
+import useEmblaCarousel from "embla-carousel-react"
+import { type ComponentProps, type KeyboardEvent, useCallback, useEffect, useState } from "react"
 
-import { usePrefersReducedMotion } from '#/hooks/use-reduced-motion'
-import { cn } from '#/lib/cn'
-import { prefersReducedMotion } from '#/lib/motion'
+import { usePrefersReducedMotion } from "#/hooks/use-reduced-motion"
+import { cn } from "#/lib/cn"
+import { prefersReducedMotion } from "#/lib/motion"
 
-import { useCarousel } from './hooks/use-carousel'
-import { type CarouselApi, CarouselContext } from './lib/carousel-context'
+import { useCarousel } from "./hooks/use-carousel"
+import { type CarouselApi, CarouselContext } from "./lib/carousel-context"
 
-import styles from './carousel.module.css'
+import styles from "./carousel.module.css"
 
 export type { CarouselApi }
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
 export type CarouselOptions = UseCarouselParameters[0]
 export type CarouselPlugin = UseCarouselParameters[1]
 
-export interface CarouselProps extends ComponentProps<'div'> {
+export interface CarouselProps extends ComponentProps<"div"> {
   opts?: CarouselOptions
   plugins?: CarouselPlugin
   onApiChange?: (api: CarouselApi) => void
@@ -34,11 +34,11 @@ const CarouselRoot = ({
     {
       ...opts,
       ...(reducedMotion.isReduced && { duration: 0 }),
-      axis: 'x',
+      axis: "x",
       breakpoints: {
         ...opts?.breakpoints,
-        '(prefers-reduced-motion: reduce)': {
-          ...opts?.breakpoints?.['(prefers-reduced-motion: reduce)'],
+        "(prefers-reduced-motion: reduce)": {
+          ...opts?.breakpoints?.["(prefers-reduced-motion: reduce)"],
           duration: 0,
         },
       },
@@ -61,14 +61,14 @@ const CarouselRoot = ({
     }
 
     onSelect(api)
-    api.on('reInit', onSelect)
-    api.on('select', onSelect)
-    api.on('pointerUp', handlePointerUp)
+    api.on("reInit", onSelect)
+    api.on("select", onSelect)
+    api.on("pointerUp", handlePointerUp)
 
     return () => {
-      api.off('reInit', onSelect)
-      api.off('select', onSelect)
-      api.off('pointerUp', handlePointerUp)
+      api.off("reInit", onSelect)
+      api.off("select", onSelect)
+      api.off("pointerUp", handlePointerUp)
     }
   }, [api])
 
@@ -80,12 +80,12 @@ const CarouselRoot = ({
   )
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.target instanceof HTMLInputElement && event.target.type === 'radio') return
+    if (event.target instanceof HTMLInputElement && event.target.type === "radio") return
 
-    if (event.key === 'ArrowLeft') {
+    if (event.key === "ArrowLeft") {
       event.preventDefault()
       scrollPrev()
-    } else if (event.key === 'ArrowRight') {
+    } else if (event.key === "ArrowRight") {
       event.preventDefault()
       scrollNext()
     }
@@ -106,7 +106,7 @@ const CarouselRoot = ({
   )
 }
 
-export interface CarouselContentProps extends ComponentProps<'div'> {}
+export interface CarouselContentProps extends ComponentProps<"div"> {}
 
 const CarouselContent = ({ className, ...props }: CarouselContentProps) => {
   const carousel = useCarousel()
@@ -123,7 +123,7 @@ const CarouselContent = ({ className, ...props }: CarouselContentProps) => {
   )
 }
 
-export interface CarouselItemProps extends ComponentProps<'div'> {}
+export interface CarouselItemProps extends ComponentProps<"div"> {}
 
 const CarouselItem = ({ className, ...props }: CarouselItemProps) => {
   return (

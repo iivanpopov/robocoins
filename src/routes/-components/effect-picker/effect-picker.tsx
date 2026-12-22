@@ -1,11 +1,10 @@
-import LockSimpleBoldIcon from '~icons/ph/lock-simple-bold'
+import LockSimpleBoldIcon from "~icons/ph/lock-simple-bold"
 
-import type { AvailableAvatarRing, Avatar, AvatarRing } from '#/routes/-constants'
+import type { AvailableAvatarRing, Avatar, AvatarRing } from "#/routes/-constants"
 
-import { UserAvatar } from '../user-avatar'
-import { VisualPicker } from '../visual-picker'
-
-import { useEffectPicker } from './hooks/use-effect-picker'
+import { UserAvatar } from "../user-avatar"
+import { VisualPicker } from "../visual-picker"
+import { useEffectPicker } from "./hooks/use-effect-picker"
 
 export interface EffectPickerProps {
   name: string

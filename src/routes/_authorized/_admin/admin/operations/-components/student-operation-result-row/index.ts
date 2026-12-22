@@ -1,1 +1,1 @@
-export * from './student-operation-result-row'
+export * from "./student-operation-result-row"

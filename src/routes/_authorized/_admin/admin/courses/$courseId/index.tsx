@@ -1,20 +1,19 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
-import BooksBoldIcon from '~icons/ph/books-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import BooksBoldIcon from "~icons/ph/books-bold"
 
-import { Button, IconButton, Loader } from '#/components/ui'
-import { Page } from '#/routes/-components/page'
-import { RequestError } from '#/routes/-components/request-error'
+import { Button, IconButton, Loader } from "#/components/ui"
+import { Page } from "#/routes/-components/page"
+import { RequestError } from "#/routes/-components/request-error"
 
-import { CourseEmptyState } from '../-components/course-empty-state'
-import { CourseGroupRow } from '../-components/course-group-row'
-import { parseCourseIdParams } from '../-lib/parse-course-params'
+import { CourseEmptyState } from "../-components/course-empty-state"
+import { CourseGroupRow } from "../-components/course-group-row"
+import { parseCourseIdParams } from "../-lib/parse-course-params"
+import { useCourseDetailsPage } from "./-hooks/use-course-details-page"
 
-import { useCourseDetailsPage } from './-hooks/use-course-details-page'
-
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const CourseDetailsPage = () => {
   const { state, queries, functions } = useCourseDetailsPage()
@@ -27,18 +26,18 @@ const CourseDetailsPage = () => {
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/courses" />}
-          title={t('admin.courses.back')}
+          title={t("admin.courses.back")}
         >
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title>
-            {!state.course && t('courses.label')}
+            {!state.course && t("courses.label")}
             {!!state.course && state.course.name}
           </Page.Title>
           {!!state.course && (
             <Page.Description>
-              {t('course.category', { category: state.course.category })}
+              {t("course.category", { category: state.course.category })}
             </Page.Description>
           )}
         </Page.Heading>
@@ -47,7 +46,7 @@ const CourseDetailsPage = () => {
       {state.isCoursesError && (
         <RequestError
           error={queries.courses.error}
-          fallback={t('courses.error.load')}
+          fallback={t("courses.error.load")}
           onRetry={functions.handleRetryCourses}
           isRetrying={state.isCoursesFetching}
         />
@@ -55,11 +54,11 @@ const CourseDetailsPage = () => {
       {state.isNotFound && (
         <CourseEmptyState
           icon={BooksBoldIcon}
-          title={t('admin.courses.not-found.title')}
-          description={t('admin.courses.not-found.description')}
+          title={t("admin.courses.not-found.title")}
+          description={t("admin.courses.not-found.description")}
         >
           <Button nativeButton={false} render={<Link to="/admin/courses" />}>
-            {t('admin.courses.back')}
+            {t("admin.courses.back")}
           </Button>
         </CourseEmptyState>
       )}
@@ -67,18 +66,18 @@ const CourseDetailsPage = () => {
       {!!state.course && (
         <>
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>{t('groups.title')}</h2>
+            <h2 className={styles.sectionTitle}>{t("groups.title")}</h2>
             {state.isGroupsPending && <Loader />}
             {state.isGroupsError && (
               <RequestError
                 error={queries.groups.error}
-                fallback={t('admin.courses.error.groups')}
+                fallback={t("admin.courses.error.groups")}
                 onRetry={functions.handleRetryGroups}
                 isRetrying={state.isGroupsFetching}
               />
             )}
             {!state.isGroupsPending && !state.isGroupsError && !state.groups.length && (
-              <p className={styles.empty}>{t('admin.courses.detail.groups-empty')}</p>
+              <p className={styles.empty}>{t("admin.courses.detail.groups-empty")}</p>
             )}
             {!!state.groups.length && (
               <div className={styles.groups}>
@@ -94,7 +93,7 @@ const CourseDetailsPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_admin/admin/courses/$courseId/')({
+export const Route = createFileRoute("/_authorized/_admin/admin/courses/$courseId/")({
   params: { parse: (params) => parseCourseIdParams(params) },
   component: CourseDetailsPage,
 })

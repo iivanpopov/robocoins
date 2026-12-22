@@ -1,6 +1,6 @@
-import { useGetTeacherProfileTeacherTeacherIdGet } from '#/api/hooks/useGetTeacherProfileTeacherTeacherIdGet'
-import { useGetUserByIdUsersUserIdGet } from '#/api/hooks/useGetUserByIdUsersUserIdGet'
-import { isNotFoundError } from '#/routes/-lib/request-error'
+import { useGetTeacherProfileTeacherTeacherIdGet } from "#/api/hooks/useGetTeacherProfileTeacherTeacherIdGet"
+import { useGetUserByIdUsersUserIdGet } from "#/api/hooks/useGetUserByIdUsersUserIdGet"
+import { isNotFoundError } from "#/routes/-lib/request-error"
 
 export const useTeacherRecord = (teacherId: number) => {
   const accountQuery = useGetUserByIdUsersUserIdGet(
@@ -8,7 +8,7 @@ export const useTeacherRecord = (teacherId: number) => {
     { query: { throwOnError: true } },
   )
 
-  const canLoadProfile = accountQuery.isSuccess && accountQuery.data.role === 'teacher'
+  const canLoadProfile = accountQuery.isSuccess && accountQuery.data.role === "teacher"
 
   const profileQuery = useGetTeacherProfileTeacherTeacherIdGet(
     { path: { teacher_id: teacherId } },
@@ -28,17 +28,17 @@ export const useTeacherRecord = (teacherId: number) => {
   const error = accountQuery.error ?? profileQuery.error ?? null
   const profile = profileQuery.data ?? null
   const isMapped =
-    !!profile && profile.user_id === teacherId && (!profile.role || profile.role === 'teacher')
+    !!profile && profile.user_id === teacherId && (!profile.role || profile.role === "teacher")
   const isPending = accountQuery.isPending || (canLoadProfile && profileQuery.isPending)
   const isError = accountQuery.isError || profileQuery.isError
   const notFound = isNotFoundError(accountQuery.error) || isNotFoundError(profileQuery.error)
-  const notTeacher = accountQuery.isSuccess && accountQuery.data.role !== 'teacher'
+  const notTeacher = accountQuery.isSuccess && accountQuery.data.role !== "teacher"
   const isMismatch = profileQuery.isSuccess && !isMapped
 
   return {
     state: {
       teacherId,
-      name: accountQuery.data?.name ?? '',
+      name: accountQuery.data?.name ?? "",
       profile: isMapped ? profile : null,
       groups: isMapped ? (profile.groups ?? []) : [],
       isMapped,

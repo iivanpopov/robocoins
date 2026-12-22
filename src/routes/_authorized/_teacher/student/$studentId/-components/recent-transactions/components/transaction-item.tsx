@@ -1,17 +1,16 @@
-import { useTranslate } from '@kanjou/react'
-import { type AnimationEvent, useEffect, useRef, useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { type AnimationEvent, useEffect, useRef, useState } from "react"
 
-import ArrowCounterClockwiseBoldIcon from '~icons/ph/arrow-counter-clockwise-bold'
-import LockBoldIcon from '~icons/ph/lock-bold'
+import ArrowCounterClockwiseBoldIcon from "~icons/ph/arrow-counter-clockwise-bold"
+import LockBoldIcon from "~icons/ph/lock-bold"
 
-import type { BalanceTransactionResponse } from '#/api/types'
+import type { BalanceTransactionResponse } from "#/api/types"
+import { isTransactionCancellable } from "#/routes/-features/transactions"
+import { formatSignedAmount } from "#/routes/-lib/format-signed-amount"
 
-import { isTransactionCancellable } from '#/routes/-features/transactions'
-import { formatSignedAmount } from '#/routes/-lib/format-signed-amount'
+import { useTransactionTime } from "../hooks/use-transaction-time"
 
-import { useTransactionTime } from '../hooks/use-transaction-time'
-
-import styles from './transaction-item.module.css'
+import styles from "./transaction-item.module.css"
 
 interface TransactionItemProps {
   transaction: BalanceTransactionResponse
@@ -33,25 +32,25 @@ export const TransactionItem = ({
   const [isConfirming, setIsConfirming] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const backRef = useRef<HTMLButtonElement>(null)
-  const pendingFocusRef = useRef<'trigger' | 'confirmation' | null>(null)
+  const pendingFocusRef = useRef<"trigger" | "confirmation" | null>(null)
   const transactionTime = useTransactionTime(transaction.created_at)
 
   const isCancellable = isTransactionCancellable(transaction, true)
 
   const isLocked = !transaction.cancelled_at && !isCancellable
-  const isPlus = transaction.operation === 'deposit'
-  const amountTone = isPlus ? 'positive' : 'negative'
-  const cancelLabel = t('award.cancel.confirm.trigger', { amount: transaction.amount })
+  const isPlus = transaction.operation === "deposit"
+  const amountTone = isPlus ? "positive" : "negative"
+  const cancelLabel = t("award.cancel.confirm.trigger", { amount: transaction.amount })
 
   const handleOpenConfirmation = () => {
     if (!isEnabled || !isCancellable) return
 
-    pendingFocusRef.current = 'confirmation'
+    pendingFocusRef.current = "confirmation"
     setIsConfirming(true)
   }
 
   const handleCloseConfirmation = () => {
-    pendingFocusRef.current = 'trigger'
+    pendingFocusRef.current = "trigger"
     setIsConfirming(false)
   }
 
@@ -69,10 +68,10 @@ export const TransactionItem = ({
   }
 
   useEffect(() => {
-    if (isConfirming && pendingFocusRef.current === 'confirmation') {
+    if (isConfirming && pendingFocusRef.current === "confirmation") {
       backRef.current?.focus({ preventScroll: true })
     }
-    if (!isConfirming && pendingFocusRef.current === 'trigger') {
+    if (!isConfirming && pendingFocusRef.current === "trigger") {
       triggerRef.current?.focus({ preventScroll: true })
     }
     pendingFocusRef.current = null
@@ -94,7 +93,7 @@ export const TransactionItem = ({
             data-variant="dismiss"
             onClick={handleCloseConfirmation}
           >
-            {t('award.cancel.confirm.keep')}
+            {t("award.cancel.confirm.keep")}
           </button>
           <button
             type="button"
@@ -103,7 +102,7 @@ export const TransactionItem = ({
             disabled={!isEnabled || !isCancellable}
             onClick={handleConfirmCancel}
           >
-            {t('action.cancel')}
+            {t("action.cancel")}
           </button>
         </div>
       )}
@@ -116,11 +115,11 @@ export const TransactionItem = ({
           <span className={styles.reason}>
             {(transaction.reason ?? [])
               .map((reason) => t.unsafe(`reason.${reason}`, { fallback: reason }))
-              .join(', ')}
+              .join(", ")}
           </span>
           <time
             dateTime={transaction.created_at}
-            title={t('history.date', { date: new Date(transaction.created_at) })}
+            title={t("history.date", { date: new Date(transaction.created_at) })}
             className={styles.time}
           >
             {transactionTime.label}
@@ -129,7 +128,7 @@ export const TransactionItem = ({
         {isLocked && (
           <span
             aria-hidden="true"
-            title={t('award.cancel.locked')}
+            title={t("award.cancel.locked")}
             className={styles.lockIndicator}
           >
             <LockBoldIcon className={styles.triggerIcon} />

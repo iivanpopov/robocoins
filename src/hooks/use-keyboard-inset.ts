@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from "react"
 
 export const useKeyboardInset = () => {
   const [keyboardInset, setKeyboardInset] = useState(0)
@@ -12,14 +12,14 @@ export const useKeyboardInset = () => {
       setKeyboardInset(Math.round(inset))
     }
 
-    viewport.addEventListener('resize', handleViewportChange)
-    viewport.addEventListener('scroll', handleViewportChange)
-    window.addEventListener('resize', handleViewportChange)
+    viewport.addEventListener("resize", handleViewportChange)
+    viewport.addEventListener("scroll", handleViewportChange)
+    window.addEventListener("resize", handleViewportChange)
 
     return () => {
-      viewport.removeEventListener('resize', handleViewportChange)
-      viewport.removeEventListener('scroll', handleViewportChange)
-      window.removeEventListener('resize', handleViewportChange)
+      viewport.removeEventListener("resize", handleViewportChange)
+      viewport.removeEventListener("scroll", handleViewportChange)
+      window.removeEventListener("resize", handleViewportChange)
     }
   }, [])
 

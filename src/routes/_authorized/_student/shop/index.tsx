@@ -1,36 +1,33 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties } from "react"
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute } from "@tanstack/react-router"
+import * as v from "valibot"
 
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute } from '@tanstack/react-router'
-import * as v from 'valibot'
+import CaretLeftBoldIcon from "~icons/ph/caret-left-bold"
+import CoinBoldIcon from "~icons/ph/coin-bold"
+import CubeBoldIcon from "~icons/ph/cube-bold"
+import ListDashesBoldIcon from "~icons/ph/list-dashes-bold"
+import PlanetBoldIcon from "~icons/ph/planet-bold"
+import StarFourBoldIcon from "~icons/ph/star-four-bold"
 
-import CaretLeftBoldIcon from '~icons/ph/caret-left-bold'
-import CoinBoldIcon from '~icons/ph/coin-bold'
-import CubeBoldIcon from '~icons/ph/cube-bold'
-import ListDashesBoldIcon from '~icons/ph/list-dashes-bold'
-import PlanetBoldIcon from '~icons/ph/planet-bold'
-import StarFourBoldIcon from '~icons/ph/star-four-bold'
+import type { StudentProfileResponse } from "#/api/types"
+import { getShopRewardsShopGetQueryOptions } from "#/api/hooks/useGetShopRewardsShopGet"
+import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from "#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet"
+import { Button, Loader } from "#/components/ui"
+import { cn } from "#/lib/cn"
+import { InlineError } from "#/routes/-components/inline-error"
+import { queryClient } from "#/routes/-lib/query"
+import { SpaceBackground } from "#/routes/_authorized/-components/space-background"
 
-import type { StudentProfileResponse } from '#/api/types'
+import { getStudentRewardCategoriesQueryOptions } from "../-lib/reward-eligibility"
+import { RewardArtwork } from "./-components/reward-artwork"
+import { RewardSymbol } from "./-components/reward-symbol"
+import { useShopPage } from "./-hooks/use-shop-page"
 
-import { getShopRewardsShopGetQueryOptions } from '#/api/hooks/useGetShopRewardsShopGet'
-import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
-import { Button, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components/inline-error'
-import { queryClient } from '#/routes/-lib/query'
-import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
-
-import { getStudentRewardCategoriesQueryOptions } from '../-lib/reward-eligibility'
-
-import { RewardArtwork } from './-components/reward-artwork'
-import { RewardSymbol } from './-components/reward-symbol'
-import { useShopPage } from './-hooks/use-shop-page'
-
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const ShopSearchSchema = v.object({
-  from: v.optional(v.picklist(['goal'])),
+  from: v.optional(v.picklist(["goal"])),
 })
 
 const ShopPage = () => {
@@ -51,14 +48,14 @@ const ShopPage = () => {
         data-solid={(!state.isRewardActive && state.isListView) || undefined}
       >
         {!state.isRewardActive && (
-          <div className={styles.viewSwitch} role="group" aria-label={t('shop.view.label')}>
+          <div className={styles.viewSwitch} role="group" aria-label={t("shop.view.label")}>
             <Button
               type="button"
               aria-pressed={!state.isListView}
               onClick={functions.handleShowGalaxy}
             >
               <PlanetBoldIcon />
-              {t('shop.view.galaxy')}
+              {t("shop.view.galaxy")}
             </Button>
             <Button
               type="button"
@@ -66,12 +63,12 @@ const ShopPage = () => {
               onClick={functions.handleShowList}
             >
               <ListDashesBoldIcon />
-              {t('shop.view.list')}
+              {t("shop.view.list")}
             </Button>
           </div>
         )}
-        <div className={styles.balance} aria-label={t('shop.balance', { count: state.balance })}>
-          <span>{t('coins.amount', { count: state.balance })}</span>
+        <div className={styles.balance} aria-label={t("shop.balance", { count: state.balance })}>
+          <span>{t("coins.amount", { count: state.balance })}</span>
           <CoinBoldIcon />
         </div>
       </header>
@@ -83,7 +80,7 @@ const ShopPage = () => {
       {state.isCatalogError && (
         <div className={styles.catalogFeedback}>
           <InlineError onRetry={functions.handleRetryCatalog} isRetrying={state.isCatalogFetching}>
-            {t('error.description')}
+            {t("error.description")}
           </InlineError>
         </div>
       )}
@@ -118,21 +115,21 @@ const ShopPage = () => {
             }}
             onClick={(event) => functions.handleOpenReward(star, event)}
             onFocus={(event) => functions.handleFocusStar(star, event)}
-            style={{ '--glow': star.glow } as CSSProperties}
+            style={{ "--glow": star.glow } as CSSProperties}
             aria-label={star.reward.name}
-            aria-description={`${t(`shop.reward.type.${star.reward.type}`)} · ${t('shop.reward.cost')}: ${t('coins.amount', { count: star.reward.price })}`}
+            aria-description={`${t(`shop.reward.type.${star.reward.type}`)} · ${t("shop.reward.cost")}: ${t("coins.amount", { count: star.reward.price })}`}
           >
             <span className={styles.starVisual} aria-hidden="true">
-              {star.reward.type === 'privilege' && (
+              {star.reward.type === "privilege" && (
                 <StarFourBoldIcon className={styles.starPoint} />
               )}
-              {star.reward.type === 'reward' && <CubeBoldIcon className={styles.starPoint} />}
+              {star.reward.type === "reward" && <CubeBoldIcon className={styles.starPoint} />}
               <RewardSymbol reward={star.reward} className={styles.starSymbol} />
             </span>
             <span className={styles.starLabel} data-star-label="" aria-hidden="true">
               <span className={styles.starName}>{star.reward.name}</span>
               <span className={styles.starPrice}>
-                {t('coins.amount', { count: star.reward.price })}
+                {t("coins.amount", { count: star.reward.price })}
                 <CoinBoldIcon />
               </span>
             </span>
@@ -142,7 +139,7 @@ const ShopPage = () => {
       {state.isListView && (
         <section
           className={styles.catalog}
-          aria-label={t('shop.view.list')}
+          aria-label={t("shop.view.list")}
           inert={state.isRewardActive}
         >
           <ul className={styles.rewardList}>
@@ -160,7 +157,7 @@ const ShopPage = () => {
                     <span className={styles.cardName}>{reward.name}</span>
                     <span className={styles.cardType}>{t(`shop.reward.type.${reward.type}`)}</span>
                     <span className={styles.cardPrice}>
-                      {t('coins.amount', { count: reward.price })}
+                      {t("coins.amount", { count: reward.price })}
                       <CoinBoldIcon />
                     </span>
                   </span>
@@ -188,7 +185,7 @@ const ShopPage = () => {
               }}
             >
               <CaretLeftBoldIcon />
-              {t('shop.reward.back')}
+              {t("shop.reward.back")}
             </Button>
           </div>
           <div className={styles.detailScroll}>
@@ -196,14 +193,14 @@ const ShopPage = () => {
             <div className={styles.detailContent}>
               <div className={styles.rewardMeta}>
                 <span className={styles.rewardType}>
-                  {state.selectedReward.type === 'reward' && <CubeBoldIcon />}
-                  {state.selectedReward.type === 'privilege' && <StarFourBoldIcon />}
+                  {state.selectedReward.type === "reward" && <CubeBoldIcon />}
+                  {state.selectedReward.type === "privilege" && <StarFourBoldIcon />}
                   {t(`shop.reward.type.${state.selectedReward.type}`)}
                 </span>
                 {!!state.selectedReward.course_category &&
-                  state.selectedReward.course_category !== 'no category' && (
+                  state.selectedReward.course_category !== "no category" && (
                     <span className={styles.rewardCategory}>
-                      {t('course.category', { category: state.selectedReward.course_category })}
+                      {t("course.category", { category: state.selectedReward.course_category })}
                     </span>
                   )}
               </div>
@@ -213,7 +210,7 @@ const ShopPage = () => {
               )}
               {state.isGoalSuccess && (
                 <p role="status" aria-live="polite" className={styles.goalStatus}>
-                  {t('shop.reward.goal.success')}
+                  {t("shop.reward.goal.success")}
                 </p>
               )}
               {state.isGoalError && (
@@ -222,14 +219,14 @@ const ShopPage = () => {
                   isRetrying={state.isGoalSaving}
                   className={styles.goalError}
                 >
-                  {t('shop.reward.goal.error')}
+                  {t("shop.reward.goal.error")}
                 </InlineError>
               )}
             </div>
           </div>
           <div className={styles.detailFooter}>
             <div className={styles.price}>
-              {t('coins.amount', { count: state.selectedReward.price })}
+              {t("coins.amount", { count: state.selectedReward.price })}
               <CoinBoldIcon />
             </div>
             <div className={styles.detailActions}>
@@ -239,10 +236,10 @@ const ShopPage = () => {
                 disabled={state.isGoalBusy}
                 aria-busy={state.isGoalSaving}
               >
-                {state.goalAction === 'loading' && t('shop.reward.goal.loading')}
-                {state.goalAction === 'saving' && t('shop.reward.goal.saving')}
-                {state.goalAction === 'current' && t('shop.reward.goal.current')}
-                {state.goalAction === 'select' && t('shop.reward.goal.select')}
+                {state.goalAction === "loading" && t("shop.reward.goal.loading")}
+                {state.goalAction === "saving" && t("shop.reward.goal.saving")}
+                {state.goalAction === "current" && t("shop.reward.goal.current")}
+                {state.goalAction === "select" && t("shop.reward.goal.select")}
               </Button>
             </div>
           </div>
@@ -252,7 +249,7 @@ const ShopPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_student/shop/')({
+export const Route = createFileRoute("/_authorized/_student/shop/")({
   validateSearch: ShopSearchSchema,
   loader: async (props) => {
     const profile = props.context.user as StudentProfileResponse

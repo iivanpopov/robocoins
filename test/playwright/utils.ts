@@ -8,32 +8,32 @@ import {
   type Request,
   type Response,
   type Route,
-} from '@playwright/test'
-import { isPlainObject } from 'es-toolkit'
-import { isMatch } from 'es-toolkit/compat'
+} from "@playwright/test"
+import { isPlainObject } from "es-toolkit"
+import { isMatch } from "es-toolkit/compat"
 
-export const HTTP_METHODS = ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'] as const
+export const HTTP_METHODS = ["GET", "POST", "PATCH", "PUT", "DELETE"] as const
 export type RequestMethod = (typeof HTTP_METHODS)[number]
 
-type AddCookie = Parameters<BrowserContext['addCookies']>[0][number]
-type FulfillOptions = NonNullable<Parameters<Route['fulfill']>[0]>
-type RouteOptions = NonNullable<Parameters<Page['route']>[2]>
-type WaitForRequestOptions = NonNullable<Parameters<Page['waitForRequest']>[1]>
-type WaitForResponseOptions = NonNullable<Parameters<Page['waitForResponse']>[1]>
+type AddCookie = Parameters<BrowserContext["addCookies"]>[0][number]
+type FulfillOptions = NonNullable<Parameters<Route["fulfill"]>[0]>
+type RouteOptions = NonNullable<Parameters<Page["route"]>[2]>
+type WaitForRequestOptions = NonNullable<Parameters<Page["waitForRequest"]>[1]>
+type WaitForResponseOptions = NonNullable<Parameters<Page["waitForResponse"]>[1]>
 
 const ESCAPE_REGEXP = /[.*+?^${}()|[\]\\]/g
 const DEFAULT_VIEWPORT_WIDTH = 420
 
 const getRouteRegexp = (pattern: string, isExact = false): RegExp => {
   const source = pattern
-    .replace(ESCAPE_REGEXP, '\\$&')
-    .replace(/:[\w.-]+/g, '[^/?#]+')
-    .replace(/\\\*/g, '.*')
-  return new RegExp(`${isExact ? '^' : ''}${source}$`)
+    .replace(ESCAPE_REGEXP, "\\$&")
+    .replace(/:[\w.-]+/g, "[^/?#]+")
+    .replace(/\\\*/g, ".*")
+  return new RegExp(`${isExact ? "^" : ""}${source}$`)
 }
 
 const serializeStorageValue = (value: unknown): string => {
-  return typeof value === 'string' ? value : JSON.stringify(value)
+  return typeof value === "string" ? value : JSON.stringify(value)
 }
 
 const toLowerKeys = (headers: Record<string, string>): Record<string, string> => {
@@ -56,9 +56,9 @@ export const cookie = {
     page: Page,
     key: string,
     value: string,
-    options: Omit<AddCookie, 'name' | 'value'> = {},
+    options: Omit<AddCookie, "name" | "value"> = {},
   ): Promise<void> => {
-    const hasTarget = 'url' in options || 'domain' in options
+    const hasTarget = "url" in options || "domain" in options
     return page.context().addCookies([
       {
         name: key,
@@ -84,7 +84,7 @@ export const forceLoadLazyImages = (
 ): Promise<void> => {
   return page.evaluate(async (shouldDecode) => {
     const images = document.querySelectorAll('img[loading="lazy"]')
-    images.forEach((image) => image.setAttribute('loading', 'eager'))
+    images.forEach((image) => image.setAttribute("loading", "eager"))
     if (!shouldDecode) return
     await Promise.all(
       Array.from(images, (image) => {
@@ -135,7 +135,7 @@ export const localStorage = {
 
 export interface MockResponseOptions<Body = unknown> extends Omit<
   FulfillOptions,
-  'body' | 'json' | 'path'
+  "body" | "json" | "path"
 > {
   body?: Body
   path: RegExp | string
@@ -150,13 +150,13 @@ export const mockResponse = <Body = unknown>(
   const resolvedBody = body === undefined ? undefined : isJson ? JSON.stringify(body) : String(body)
 
   return page.route(
-    typeof path === 'string' ? getRouteRegexp(path) : path,
+    typeof path === "string" ? getRouteRegexp(path) : path,
     (route) => {
       return route.fulfill({
         status: 200,
         ...fulfill,
         ...(resolvedBody !== undefined ? { body: resolvedBody } : {}),
-        contentType: contentType ?? (isJson ? 'application/json' : undefined),
+        contentType: contentType ?? (isJson ? "application/json" : undefined),
       })
     },
     options,
@@ -170,9 +170,9 @@ export interface SnapshotOptions extends PageAssertionsToHaveScreenshotOptions {
 export const snapshot = async (
   page: Page,
   name: string,
-  { locator, animations = 'disabled', ...options }: SnapshotOptions = {},
+  { locator, animations = "disabled", ...options }: SnapshotOptions = {},
 ): Promise<void> => {
-  const target = typeof locator === 'string' ? page.locator(locator) : (locator ?? page)
+  const target = typeof locator === "string" ? page.locator(locator) : (locator ?? page)
   const width = page.viewportSize()?.width ?? DEFAULT_VIEWPORT_WIDTH
   await expect(target).toHaveScreenshot([name, `${width}.png`], {
     animations,
@@ -190,10 +190,10 @@ export const trackRequests = (
   page: Page,
   { path, methods = [...HTTP_METHODS], isExact = false }: TrackRequestsOptions,
 ): Request[] => {
-  const matcher = typeof path === 'string' ? getRouteRegexp(path, isExact) : path
+  const matcher = typeof path === "string" ? getRouteRegexp(path, isExact) : path
   const sentRequests: Request[] = []
 
-  page.on('request', (request) => {
+  page.on("request", (request) => {
     if (!methods.includes(request.method() as RequestMethod)) return
     if (matcher.test(request.url())) {
       sentRequests.push(request)
@@ -217,7 +217,7 @@ export const waitRequest = <Body = unknown>(
   { path, method, body, headers, query, isExact = false }: WaitRequestOptions<Body>,
   options?: WaitForRequestOptions,
 ): Promise<Request> => {
-  const matcher = typeof path === 'string' ? getRouteRegexp(path, isExact) : path
+  const matcher = typeof path === "string" ? getRouteRegexp(path, isExact) : path
 
   return page.waitForRequest((request) => {
     if (!matcher.test(request.url())) return false
@@ -256,7 +256,7 @@ export const waitResponse = <Body = unknown>(
   { path, status, method, body, isExact = false }: WaitResponseOptions<Body>,
   options?: WaitForResponseOptions,
 ): Promise<Response> => {
-  const matcher = typeof path === 'string' ? getRouteRegexp(path, isExact) : path
+  const matcher = typeof path === "string" ? getRouteRegexp(path, isExact) : path
 
   return page.waitForResponse(async (response) => {
     if (!matcher.test(response.url())) return false

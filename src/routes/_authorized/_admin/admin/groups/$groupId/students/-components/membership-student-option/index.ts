@@ -1,1 +1,1 @@
-export * from './membership-student-option'
+export * from "./membership-student-option"

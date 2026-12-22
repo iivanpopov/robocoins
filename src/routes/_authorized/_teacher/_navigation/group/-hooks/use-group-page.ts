@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useState } from "react"
 
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
-import { useGetTeacherGroupsTeacherGroupsGet } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
-import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
+import { useGetTeacherGroupsTeacherGroupsGet } from "#/api/hooks/useGetTeacherGroupsTeacherGroupsGet"
+import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from "#/routes/-constants"
+import { parseGroupSchedule } from "#/routes/-lib/parse-group-schedule"
 
-import { isGroupScheduleActive } from '../-lib/is-group-schedule-active'
+import { isGroupScheduleActive } from "../-lib/is-group-schedule-active"
 
 export const useGroupPage = () => {
   const [selectedTheme, setSelectedTheme] = useState<CourseCategoryFilter>(ALL_COURSE_CATEGORIES)

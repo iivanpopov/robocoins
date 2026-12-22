@@ -51,7 +51,7 @@
     left: 0;
     width: 100%;
     height: calc(var(--gap) + 1px);
-    content: '';
+    content: "";
   }
 
   &[data-expanded] {
@@ -72,23 +72,23 @@
     transform: translateY(-150%);
   }
 
-  &[data-ending-style][data-swipe-direction='down'] {
+  &[data-ending-style][data-swipe-direction="down"] {
     transform: translateY(calc(var(--toast-swipe-movement-y) + 150%));
   }
 
-  &[data-ending-style][data-swipe-direction='left'] {
+  &[data-ending-style][data-swipe-direction="left"] {
     transform: translateX(calc(var(--toast-swipe-movement-x) - 150%)) translateY(var(--offset-y));
   }
 
-  &[data-ending-style][data-swipe-direction='right'] {
+  &[data-ending-style][data-swipe-direction="right"] {
     transform: translateX(calc(var(--toast-swipe-movement-x) + 150%)) translateY(var(--offset-y));
   }
 
-  &[data-ending-style][data-swipe-direction='up'] {
+  &[data-ending-style][data-swipe-direction="up"] {
     transform: translateY(calc(var(--toast-swipe-movement-y) - 150%));
   }
 
-  &[data-type='error'] {
+  &[data-type="error"] {
     background: var(--error);
   }
 }
@@ -130,7 +130,7 @@
   overflow-wrap: anywhere;
 }
 
-.toast[data-type='error'] .description {
+.toast[data-type="error"] .description {
   font-size: 0.9375rem;
   color: var(--foreground);
 }
@@ -141,6 +141,6 @@
   color: var(--muted-foreground);
 }
 
-.toast[data-type='error'] .close {
+.toast[data-type="error"] .close {
   color: var(--foreground);
 }

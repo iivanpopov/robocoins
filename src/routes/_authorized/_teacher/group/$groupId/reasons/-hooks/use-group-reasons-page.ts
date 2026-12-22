@@ -1,12 +1,11 @@
-import { useParams } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useParams } from "@tanstack/react-router"
+import { useState } from "react"
 
-import type { ReasonItem } from '#/routes/_authorized/_teacher/-schemas'
-
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { useGroupReasons } from '#/routes/_authorized/_teacher/-hooks/use-group-reasons'
-import { useReasons } from '#/routes/_authorized/_teacher/-hooks/use-reasons'
-import { normalizeReasonTitle } from '#/routes/_authorized/_teacher/-lib/normalize-reason-title'
+import type { ReasonItem } from "#/routes/_authorized/_teacher/-schemas"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { useGroupReasons } from "#/routes/_authorized/_teacher/-hooks/use-group-reasons"
+import { useReasons } from "#/routes/_authorized/_teacher/-hooks/use-reasons"
+import { normalizeReasonTitle } from "#/routes/_authorized/_teacher/-lib/normalize-reason-title"
 import {
   addGroupReason,
   deleteGroupReason,
@@ -16,7 +15,7 @@ import {
   setGroupGlobalOverride,
   unhideGlobalReasonInGroup,
   updateGroupReason,
-} from '#/routes/_authorized/_teacher/-lib/reasons-store'
+} from "#/routes/_authorized/_teacher/-lib/reasons-store"
 
 interface OverrideTarget {
   id: string
@@ -26,7 +25,7 @@ interface OverrideTarget {
 }
 
 export const useGroupReasonsPage = () => {
-  const params = useParams({ from: '/_authorized/_teacher/group/$groupId/reasons/' })
+  const params = useParams({ from: "/_authorized/_teacher/group/$groupId/reasons/" })
   const groupId = params.groupId
 
   const store = useReasons()
@@ -130,7 +129,7 @@ export const useGroupReasonsPage = () => {
       hiddenGlobalReasons: view.hiddenGlobalReasons,
       isReasonDrawerOpen: reasonDrawer.isOpen,
       isEditingReason: !!editingReason,
-      initialReasonTitle: editingReason?.title ?? '',
+      initialReasonTitle: editingReason?.title ?? "",
       initialReasonAmount: editingReason?.amount ?? null,
       existingTitles,
       isOverrideDrawerOpen: overrideDrawer.isOpen,

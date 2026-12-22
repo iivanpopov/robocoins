@@ -1,6 +1,6 @@
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
+import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
 
-import { summarizeCategories } from '../../-lib/summarize-categories'
+import { summarizeCategories } from "../../-lib/summarize-categories"
 
 export const useCourseCategoriesPage = () => {
   const coursesQuery = useGetCoursesCourseGet({

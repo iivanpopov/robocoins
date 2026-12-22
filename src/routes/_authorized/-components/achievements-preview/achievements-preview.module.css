@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 0.25rem;
 
-  &[data-variant='profile'] {
+  &[data-variant="profile"] {
     margin: 0;
   }
 }
@@ -91,7 +91,7 @@
   color: var(--muted-foreground);
 }
 
-.badge[data-earned='false'] .badgeName {
+.badge[data-earned="false"] .badgeName {
   color: var(--muted-foreground);
 }
 

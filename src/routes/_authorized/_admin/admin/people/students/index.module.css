@@ -19,7 +19,7 @@
   min-width: 0;
 }
 
-.searchRow > [aria-pressed='true'] {
+.searchRow > [aria-pressed="true"] {
   color: var(--foreground);
 }
 

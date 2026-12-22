@@ -1,14 +1,14 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
+import CaretRightBoldIcon from "~icons/ph/caret-right-bold"
 
-import { Loader, SectionHeader } from '#/components/ui'
-import { InlineError } from '#/routes/-components/inline-error'
+import { Loader, SectionHeader } from "#/components/ui"
+import { InlineError } from "#/routes/-components/inline-error"
 
-import { TransactionItem } from './components/transaction-item'
-import { useRecentTransactions } from './hooks/use-recent-transactions'
+import { TransactionItem } from "./components/transaction-item"
+import { useRecentTransactions } from "./hooks/use-recent-transactions"
 
-import styles from './recent-transactions.module.css'
+import styles from "./recent-transactions.module.css"
 
 interface RecentTransactionsProps {
   studentId: number
@@ -27,35 +27,35 @@ export const RecentTransactions = (props: RecentTransactionsProps) => {
     <div className={styles.historySection}>
       <SectionHeader.Root render={<div />}>
         <SectionHeader.Title render={<span />} size="sm">
-          {t('award.history.title')}
+          {t("award.history.title")}
         </SectionHeader.Title>
         <SectionHeader.Action>
           <button
             type="button"
             className={styles.historyAll}
             onClick={props.onViewAll}
-            aria-label={t('history.title')}
+            aria-label={t("history.title")}
           >
-            {t('award.history.all')}
+            {t("award.history.all")}
             <CaretRightBoldIcon />
           </button>
         </SectionHeader.Action>
       </SectionHeader.Root>
       {queries.transactionsQuery.isPending && (
-        <Loader className={styles.loader} label={t('history.loading')} />
+        <Loader className={styles.loader} label={t("history.loading")} />
       )}
       {queries.transactionsQuery.isError && (
         <InlineError
           onRetry={functions.handleRetry}
           isRetrying={queries.transactionsQuery.isFetching}
         >
-          {t('group.error')}
+          {t("group.error")}
         </InlineError>
       )}
       {!queries.transactionsQuery.isPending &&
         !queries.transactionsQuery.isError &&
         !state.transactions.length && (
-          <div className={styles.historyEmpty}>{t('award.history.empty')}</div>
+          <div className={styles.historyEmpty}>{t("award.history.empty")}</div>
         )}
       <div className={styles.historyList}>
         {state.transactions.map((transaction) => (

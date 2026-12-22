@@ -1,9 +1,9 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import InfoBoldIcon from '~icons/ph/info-bold'
-import XBoldIcon from '~icons/ph/x-bold'
+import InfoBoldIcon from "~icons/ph/info-bold"
+import XBoldIcon from "~icons/ph/x-bold"
 
-import styles from './reward-action-notice.module.css'
+import styles from "./reward-action-notice.module.css"
 
 export interface RewardActionNoticeProps {
   title: string
@@ -25,7 +25,7 @@ export const RewardActionNotice = ({ title, description, onDismiss }: RewardActi
         <button
           type="button"
           className={styles.close}
-          aria-label={t('action.close')}
+          aria-label={t("action.close")}
           onClick={onDismiss}
         >
           <XBoldIcon />

@@ -1,12 +1,11 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import type { BalanceTransactionResponse } from '#/api/types'
+import type { BalanceTransactionResponse } from "#/api/types"
+import { getStudentTransactionHistoryStudentStudentIdTransactionsGet } from "#/api/clients/getStudentTransactionHistoryStudentStudentIdTransactionsGet"
+import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
+import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from "#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet"
 
-import { getStudentTransactionHistoryStudentStudentIdTransactionsGet } from '#/api/clients/getStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-
-import { getLessonRewards } from '../../../-lib/get-lesson-rewards'
+import { getLessonRewards } from "../../../-lib/get-lesson-rewards"
 
 const RECENT_REWARD_IN_MILLISECONDS = 60_000
 const WARM_REWARD_IN_MILLISECONDS = 2 * 60_000
@@ -52,7 +51,7 @@ export const useLessonRewards = (props: UseLessonRewardsProps) => {
   })
 
   const reasons = (reasonsQuery.data?.reasons ?? [])
-    .filter((reason) => reason.type === 'reward')
+    .filter((reason) => reason.type === "reward")
     .map((reason) => reason.reason)
   const now = Math.max(props.now, transactionsQuery.dataUpdatedAt)
   const rewards = getLessonRewards(
@@ -62,10 +61,10 @@ export const useLessonRewards = (props: UseLessonRewardsProps) => {
     now,
   ).map((reward) => {
     const elapsed = now - reward.latest
-    let recency: 'recent' | 'warm' | 'earlier' | 'older' = 'older'
-    if (elapsed < RECENT_REWARD_IN_MILLISECONDS) recency = 'recent'
-    else if (elapsed < WARM_REWARD_IN_MILLISECONDS) recency = 'warm'
-    else if (elapsed < EARLIER_REWARD_IN_MILLISECONDS) recency = 'earlier'
+    let recency: "recent" | "warm" | "earlier" | "older" = "older"
+    if (elapsed < RECENT_REWARD_IN_MILLISECONDS) recency = "recent"
+    else if (elapsed < WARM_REWARD_IN_MILLISECONDS) recency = "warm"
+    else if (elapsed < EARLIER_REWARD_IN_MILLISECONDS) recency = "earlier"
 
     return { ...reward, recency }
   })

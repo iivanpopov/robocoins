@@ -1,8 +1,8 @@
-import type { PropsWithChildren } from 'react'
+import type { PropsWithChildren } from "react"
 
-import { Typography } from '#/components/ui/typography'
+import { Typography } from "#/components/ui/typography"
 
-import styles from './error-page.module.css'
+import styles from "./error-page.module.css"
 
 const Root = ({ children }: PropsWithChildren) => (
   <main className={styles.root}>

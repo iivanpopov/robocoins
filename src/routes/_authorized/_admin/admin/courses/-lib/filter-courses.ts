@@ -1,6 +1,5 @@
-import type { CourseResponse } from '#/api/types'
-
-import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
+import type { CourseResponse } from "#/api/types"
+import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from "#/routes/-constants"
 
 export interface CourseFilter {
   query: string
@@ -8,7 +7,7 @@ export interface CourseFilter {
 }
 
 export const filterCourses = (courses: CourseResponse[], filter: CourseFilter) => {
-  const query = filter.query.trim().toLocaleLowerCase('uk')
+  const query = filter.query.trim().toLocaleLowerCase("uk")
 
   return courses
     .filter((course) => {
@@ -18,11 +17,11 @@ export const filterCourses = (courses: CourseResponse[], filter: CourseFilter) =
 
       if (!query) return true
 
-      if (course.name.toLocaleLowerCase('uk').includes(query)) return true
+      if (course.name.toLocaleLowerCase("uk").includes(query)) return true
 
       return (course.groups ?? []).some((group) =>
-        group.name.toLocaleLowerCase('uk').includes(query),
+        group.name.toLocaleLowerCase("uk").includes(query),
       )
     })
-    .sort((first, second) => first.name.localeCompare(second.name, 'uk'))
+    .sort((first, second) => first.name.localeCompare(second.name, "uk"))
 }

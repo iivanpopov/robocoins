@@ -1,34 +1,33 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link, useSearch } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link, useSearch } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
-import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
-import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
-import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
+import UsersThreeBoldIcon from "~icons/ph/users-three-bold"
+import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
 
-import { AlertDialog, Button, Combobox, IconButton, InputGroup, Loader } from '#/components/ui'
-import { Page } from '#/routes/-components/page'
-import { RequestError } from '#/routes/-components/request-error'
+import { AlertDialog, Button, Combobox, IconButton, InputGroup, Loader } from "#/components/ui"
+import { Page } from "#/routes/-components/page"
+import { RequestError } from "#/routes/-components/request-error"
 
-import { getOperationError } from '../-lib/get-operation-error'
-import { GROUP_FILTER_ALL } from '../../-constants'
+import { getOperationError } from "../-lib/get-operation-error"
+import { GROUP_FILTER_ALL } from "../../-constants"
+import { PracticeGroupOption } from "./-components/practice-group-option"
+import { PracticeResult } from "./-components/practice-result"
+import { usePracticePage } from "./-hooks/use-practice-page"
+import { PracticeSearchSchema } from "./-schemas"
 
-import { PracticeGroupOption } from './-components/practice-group-option'
-import { PracticeResult } from './-components/practice-result'
-import { usePracticePage } from './-hooks/use-practice-page'
-import { PracticeSearchSchema } from './-schemas'
-
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const PracticePage = () => {
   const search = useSearch({
-    from: '/_authorized/_admin/admin/operations/practice/',
+    from: "/_authorized/_admin/admin/operations/practice/",
   })
 
-  return <PracticeContent key={search.groupId ?? 'none'} />
+  return <PracticeContent key={search.groupId ?? "none"} />
 }
 
-export const Route = createFileRoute('/_authorized/_admin/admin/operations/practice/')({
+export const Route = createFileRoute("/_authorized/_admin/admin/operations/practice/")({
   validateSearch: PracticeSearchSchema,
   component: PracticePage,
 })
@@ -38,7 +37,7 @@ const PracticeContent = () => {
 
   const t = useTranslate()
 
-  const awardError = mutations.award.isError ? getOperationError(mutations.award.error, '') : ''
+  const awardError = mutations.award.isError ? getOperationError(mutations.award.error, "") : ""
   const awardErrorMessage = awardError ? t.unsafe(awardError) : undefined
 
   return (
@@ -47,21 +46,21 @@ const PracticeContent = () => {
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/operations" />}
-          title={t('admin.operations.back-to-list')}
+          title={t("admin.operations.back-to-list")}
         >
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading className={styles.heading}>
-          <Page.Title>{t('group.practice.title')}</Page.Title>
-          <Page.Description>{t('admin.operations.practice.description')}</Page.Description>
+          <Page.Title>{t("group.practice.title")}</Page.Title>
+          <Page.Description>{t("admin.operations.practice.description")}</Page.Description>
         </Page.Heading>
       </Page.Header>
 
       <article className={styles.card}>
         <header className={styles.cardHeader}>
-          <h2 className={styles.cardTitle}>{t('groups.select.placeholder')}</h2>
+          <h2 className={styles.cardTitle}>{t("groups.select.placeholder")}</h2>
           <p className={styles.cardDescription}>
-            {t('admin.operations.practice.select-description')}
+            {t("admin.operations.practice.select-description")}
           </p>
         </header>
 
@@ -69,7 +68,7 @@ const PracticeContent = () => {
         {state.coursesIsError && (
           <RequestError
             error={queries.courses.error}
-            fallback={t('courses.error.load')}
+            fallback={t("courses.error.load")}
             onRetry={functions.handleRetryCourses}
             isRetrying={state.coursesIsFetching}
           />
@@ -86,8 +85,8 @@ const PracticeContent = () => {
                   type="search"
                   value={state.query}
                   onChange={(event) => functions.handleQueryChange(event.target.value)}
-                  placeholder={t('admin.operations.practice.search-placeholder')}
-                  aria-label={t('groups.search.label')}
+                  placeholder={t("admin.operations.practice.search-placeholder")}
+                  aria-label={t("groups.search.label")}
                   autoComplete="off"
                 />
               </InputGroup.Root>
@@ -101,8 +100,8 @@ const PracticeContent = () => {
                 isItemEqualToValue={(course, value) => course.id === value.id}
               >
                 <Combobox.Input
-                  placeholder={t('filters.all-courses')}
-                  aria-label={t('filters.course')}
+                  placeholder={t("filters.all-courses")}
+                  aria-label={t("filters.course")}
                   showClear={!!state.selectedCourse}
                 />
                 <Combobox.Content>
@@ -121,7 +120,7 @@ const PracticeContent = () => {
             {state.groupsIsError && (
               <RequestError
                 error={state.groupsError}
-                fallback={t('groups.error.load')}
+                fallback={t("groups.error.load")}
                 onRetry={functions.handleRetryGroups}
                 isRetrying={state.groupsIsFetching}
               />
@@ -132,20 +131,20 @@ const PracticeContent = () => {
                 {!state.totalGroupCount && (
                   <div className={styles.empty}>
                     <UsersThreeBoldIcon />
-                    <p>{t('groups.empty')}</p>
+                    <p>{t("groups.empty")}</p>
                     <Button nativeButton={false} render={<Link to="/admin" />}>
-                      {t('navigation.groups')}
+                      {t("navigation.groups")}
                     </Button>
                   </div>
                 )}
                 {!!state.totalGroupCount && !state.groups.length && (
-                  <p className={styles.empty}>{t('groups.empty-filtered')}</p>
+                  <p className={styles.empty}>{t("groups.empty-filtered")}</p>
                 )}
                 {!!state.groups.length && (
                   <div
                     className={styles.groups}
                     role="group"
-                    aria-label={t('groups.select.placeholder')}
+                    aria-label={t("groups.select.placeholder")}
                   >
                     {state.groups.map((group) => (
                       <PracticeGroupOption
@@ -160,9 +159,9 @@ const PracticeContent = () => {
                 )}
                 {state.selectedGroupMissing && (
                   <div className={styles.warning} role="alert">
-                    <p>{t('admin.operations.practice.group-missing')}</p>
+                    <p>{t("admin.operations.practice.group-missing")}</p>
                     <Button variant="ghost" onClick={functions.handleClearGroup}>
-                      {t('admin.operations.practice.clear-selection')}
+                      {t("admin.operations.practice.clear-selection")}
                     </Button>
                   </div>
                 )}
@@ -181,14 +180,14 @@ const PracticeContent = () => {
             {state.groupIsError && (
               <RequestError
                 error={queries.group.error}
-                fallback={t('admin.operations.practice.group-error')}
+                fallback={t("admin.operations.practice.group-error")}
                 onRetry={functions.handleRetryGroup}
                 isRetrying={state.groupIsFetching}
               />
             )}
             {!state.groupIsPending && !state.groupIsError && (
               <p className={styles.selectedCount}>
-                {t('group.students-count', { count: state.groupStudentsCount })}
+                {t("group.students-count", { count: state.groupStudentsCount })}
               </p>
             )}
             <Button
@@ -198,16 +197,16 @@ const PracticeContent = () => {
               onClick={functions.handleRequestAward}
             >
               {state.isAwarding && <Loader />}
-              {t('admin.operations.practice.submit')}
+              {t("admin.operations.practice.submit")}
             </Button>
-            <p className={styles.note}>{t('admin.operations.practice.note')}</p>
+            <p className={styles.note}>{t("admin.operations.practice.note")}</p>
           </section>
         )}
 
         {mutations.award.isError && !state.unknownResult && (
           <RequestError
             error={mutations.award.error}
-            fallback={t('admin.operations.practice.error')}
+            fallback={t("admin.operations.practice.error")}
             message={awardErrorMessage}
           />
         )}
@@ -218,16 +217,16 @@ const PracticeContent = () => {
               <WarningCircleBoldIcon />
             </span>
             <div className={styles.unknownDetails}>
-              <h2 className={styles.unknownTitle}>{t('admin.balance.unknown.title')}</h2>
+              <h2 className={styles.unknownTitle}>{t("admin.balance.unknown.title")}</h2>
               <p className={styles.unknownDescription}>
-                {t('admin.operations.practice.unknown-description')}
+                {t("admin.operations.practice.unknown-description")}
               </p>
               {state.unknownHistoryChecked && (
-                <p className={styles.unknownSuccess}>{t('admin.balance.unknown.checked')}</p>
+                <p className={styles.unknownSuccess}>{t("admin.balance.unknown.checked")}</p>
               )}
               {state.unknownReadError && (
                 <p className={styles.unknownError} role="status">
-                  {t('admin.operations.practice.unknown-verify-error')}
+                  {t("admin.operations.practice.unknown-verify-error")}
                 </p>
               )}
             </div>
@@ -239,12 +238,12 @@ const PracticeContent = () => {
                 aria-busy={state.isVerifyingUnknown}
               >
                 {state.isVerifyingUnknown && <Loader />}
-                {t('admin.balance.unknown.verify')}
+                {t("admin.balance.unknown.verify")}
               </Button>
             )}
             {state.unknownHistoryChecked && (
               <Button variant="ghost" onClick={functions.handleAcknowledgeUnknown}>
-                {t('balance.acknowledge')}
+                {t("balance.acknowledge")}
               </Button>
             )}
           </section>
@@ -268,10 +267,10 @@ const PracticeContent = () => {
       <AlertDialog.Root open={state.isConfirmOpen} onOpenChange={functions.handleConfirmOpenChange}>
         <AlertDialog.Content>
           <AlertDialog.Header>
-            <AlertDialog.Title>{t('admin.operations.practice.confirm.title')}</AlertDialog.Title>
+            <AlertDialog.Title>{t("admin.operations.practice.confirm.title")}</AlertDialog.Title>
             {!!state.selectedGroup && (
               <AlertDialog.Description>
-                {t('admin.operations.practice.confirm.description', {
+                {t("admin.operations.practice.confirm.description", {
                   group: state.selectedGroup.name,
                   count: state.groupStudentsCount,
                 })}
@@ -280,7 +279,7 @@ const PracticeContent = () => {
           </AlertDialog.Header>
           <AlertDialog.Footer>
             <AlertDialog.Cancel disabled={state.isAwarding}>
-              {t('action.cancel')}
+              {t("action.cancel")}
             </AlertDialog.Cancel>
             <AlertDialog.Action
               onClick={functions.handleConfirmAward}
@@ -288,7 +287,7 @@ const PracticeContent = () => {
               aria-busy={state.isAwarding}
             >
               {state.isAwarding && <Loader />}
-              {t('action.award')}
+              {t("action.award")}
             </AlertDialog.Action>
           </AlertDialog.Footer>
         </AlertDialog.Content>

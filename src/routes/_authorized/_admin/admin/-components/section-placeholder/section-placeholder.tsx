@@ -1,8 +1,8 @@
-import HammerBoldIcon from '~icons/ph/hammer-bold'
+import HammerBoldIcon from "~icons/ph/hammer-bold"
 
-import { cn } from '#/lib/cn'
+import { cn } from "#/lib/cn"
 
-import styles from './section-placeholder.module.css'
+import styles from "./section-placeholder.module.css"
 
 export interface SectionPlaceholderProps {
   title: string

@@ -1,13 +1,12 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react"
+import { Select as SelectPrimitive } from "@base-ui/react/select"
 
-import { Select as SelectPrimitive } from '@base-ui/react/select'
+import CaretDownBoldIcon from "~icons/ph/caret-down-bold"
+import CheckBoldIcon from "~icons/ph/check-bold"
 
-import CaretDownBoldIcon from '~icons/ph/caret-down-bold'
-import CheckBoldIcon from '~icons/ph/check-bold'
+import { cn } from "#/lib/cn"
 
-import { cn } from '#/lib/cn'
-
-import styles from './select.module.css'
+import styles from "./select.module.css"
 
 const SelectGroup = (props: SelectPrimitive.Group.Props) => {
   return <SelectPrimitive.Group {...props} className={cn(styles.group, props.className)} />
@@ -18,10 +17,10 @@ const SelectValue = (props: SelectPrimitive.Value.Props) => {
 }
 
 interface SelectTriggerProps extends SelectPrimitive.Trigger.Props {
-  size?: 'sm' | 'md' | 'lg'
+  size?: "sm" | "md" | "lg"
 }
 
-const SelectTrigger = ({ size = 'md', className, children, ...props }: SelectTriggerProps) => {
+const SelectTrigger = ({ size = "md", className, children, ...props }: SelectTriggerProps) => {
   return (
     <SelectPrimitive.Trigger
       {...props}
@@ -37,7 +36,7 @@ const SelectTrigger = ({ size = 'md', className, children, ...props }: SelectTri
 interface SelectContentProps extends SelectPrimitive.Popup.Props {
   positioner?: Pick<
     SelectPrimitive.Positioner.Props,
-    'side' | 'sideOffset' | 'align' | 'alignOffset'
+    "side" | "sideOffset" | "align" | "alignOffset"
   >
 }
 
@@ -45,9 +44,9 @@ const SelectContent = ({ positioner, className, ...props }: SelectContentProps) 
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
-        side={positioner?.side ?? 'bottom'}
+        side={positioner?.side ?? "bottom"}
         sideOffset={positioner?.sideOffset ?? 6}
-        align={positioner?.align ?? 'center'}
+        align={positioner?.align ?? "center"}
         alignOffset={positioner?.alignOffset ?? 0}
         alignItemWithTrigger={false}
         className={styles.positioner}

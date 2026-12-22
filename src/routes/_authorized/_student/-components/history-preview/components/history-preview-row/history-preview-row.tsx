@@ -1,14 +1,14 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import CoinBoldIcon from '~icons/ph/coin-bold'
+import CoinBoldIcon from "~icons/ph/coin-bold"
 
-import { formatSignedAmount } from '#/routes/-lib/format-signed-amount'
+import { formatSignedAmount } from "#/routes/-lib/format-signed-amount"
 
-import { ReasonIcon } from '../../../reason-icon'
-import { getHistoryDateMessage } from '../../lib/history-date-message'
-import { type HistoryTransaction } from '../../lib/history-transaction'
+import { ReasonIcon } from "../../../reason-icon"
+import { getHistoryDateMessage } from "../../lib/history-date-message"
+import { type HistoryTransaction } from "../../lib/history-transaction"
 
-import styles from './history-preview-row.module.css'
+import styles from "./history-preview-row.module.css"
 
 interface HistoryPreviewRowProps {
   transaction: HistoryTransaction
@@ -20,7 +20,7 @@ export const HistoryPreviewRow = ({ transaction, date, today }: HistoryPreviewRo
   const t = useTranslate()
 
   const dateMessage = getHistoryDateMessage(date, today)
-  const tone = transaction.isDeposit ? 'reward' : 'penalty'
+  const tone = transaction.isDeposit ? "reward" : "penalty"
 
   return (
     <li
@@ -32,10 +32,10 @@ export const HistoryPreviewRow = ({ transaction, date, today }: HistoryPreviewRo
       </span>
       <span className={styles.body}>
         <span className={styles.reason}>
-          {!transaction.reason?.length && t('history.no-reason')}
+          {!transaction.reason?.length && t("history.no-reason")}
           {(transaction.reason ?? []).map((reason, i) => (
             <span key={`${reason}-${i}`}>
-              {i > 0 && ', '}
+              {i > 0 && ", "}
               {t.unsafe(`reason.${reason}`, { fallback: reason })}
             </span>
           ))}

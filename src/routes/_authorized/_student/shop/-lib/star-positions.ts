@@ -1,4 +1,4 @@
-import type { RewardResponse } from '#/api/types/RewardResponse'
+import type { RewardResponse } from "#/api/types/RewardResponse"
 
 export const getStarPositions = (rewards: RewardResponse[], seed: number) => {
   const stars: { reward: RewardResponse; x: number; y: number }[] = []

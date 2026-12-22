@@ -1,4 +1,4 @@
-import type { BalanceTransactionResponse } from '#/api/types'
+import type { BalanceTransactionResponse } from "#/api/types"
 
 export const getLessonRewards = (
   transactions: BalanceTransactionResponse[],
@@ -11,7 +11,7 @@ export const getLessonRewards = (
   for (const transaction of transactions) {
     const createdAt = new Date(transaction.created_at).getTime()
     if (
-      transaction.operation !== 'deposit' ||
+      transaction.operation !== "deposit" ||
       transaction.cancelled_at ||
       !Number.isFinite(createdAt) ||
       createdAt < windowStart ||

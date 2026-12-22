@@ -1,15 +1,15 @@
-import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query'
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query"
 
-import { getBalanceLeaderboardStudentLeaderboardBalanceGet } from '#/api/clients/getBalanceLeaderboardStudentLeaderboardBalanceGet'
-import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions } from '#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet'
-import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from '#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet'
+import { getBalanceLeaderboardStudentLeaderboardBalanceGet } from "#/api/clients/getBalanceLeaderboardStudentLeaderboardBalanceGet"
+import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions } from "#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet"
+import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from "#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet"
 
 export const getWeeklyLeaderboardQueryOptions = (pageSize: number) => {
   return infiniteQueryOptions({
     queryKey: [
       ...getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey(),
-      'weekly',
-      'infinite',
+      "weekly",
+      "infinite",
       pageSize,
     ],
     initialPageParam: 0,
@@ -44,7 +44,7 @@ export const getWeeklyLeaderboardNeighborQueryOptions = (
   return queryOptions({
     queryKey: [
       ...getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey(),
-      'neighbor',
+      "neighbor",
       studentId,
       rank,
     ],

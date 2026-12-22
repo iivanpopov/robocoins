@@ -1,47 +1,47 @@
-import fs from 'node:fs'
-import path from 'node:path'
+import fs from "node:fs"
+import path from "node:path"
 
-import { defineRule, type ESTree } from '@oxlint/plugins'
+import { defineRule, type ESTree } from "@oxlint/plugins"
 
-import { isKebabCase } from '../lib/naming'
-import { getSrcRelativePath } from '../lib/path'
+import { isKebabCase } from "../lib/naming"
+import { getSrcRelativePath } from "../lib/path"
 
 const FORBIDDEN_SLICES = new Set([
-  'utils',
-  'types',
-  'actions',
-  'helpers',
-  '-utils',
-  '-types',
-  '-actions',
-  '-helpers',
+  "utils",
+  "types",
+  "actions",
+  "helpers",
+  "-utils",
+  "-types",
+  "-actions",
+  "-helpers",
 ])
 const SLICE_DIRS = new Set([
-  'components',
-  'hooks',
-  'lib',
-  'constants',
-  'schemas',
-  '-components',
-  '-hooks',
-  '-lib',
-  '-constants',
-  '-schemas',
+  "components",
+  "hooks",
+  "lib",
+  "constants",
+  "schemas",
+  "-components",
+  "-hooks",
+  "-lib",
+  "-constants",
+  "-schemas",
 ])
 
 const isValidSegmentName = (segment: string, isFile: boolean): boolean => {
-  if (segment === '__root.tsx') {
+  if (segment === "__root.tsx") {
     return true
   }
-  const baseName = isFile ? segment.split('.')[0] : segment
+  const baseName = isFile ? segment.split(".")[0] : segment
   if (!baseName) {
     return false
   }
-  if (baseName.startsWith('$')) {
+  if (baseName.startsWith("$")) {
     const stripped = baseName.slice(1)
     return /^[a-z][a-zA-Z0-9-]*_?$/.test(stripped)
   }
-  if (baseName.startsWith('_') || baseName.startsWith('-')) {
+  if (baseName.startsWith("_") || baseName.startsWith("-")) {
     const stripped = baseName.slice(1)
     return !!stripped.length && isKebabCase(stripped)
   }
@@ -49,24 +49,24 @@ const isValidSegmentName = (segment: string, isFile: boolean): boolean => {
 }
 
 const isTypeOnlyStatement = (stmt: ESTree.Statement): boolean => {
-  if (stmt.type === 'TSTypeAliasDeclaration' || stmt.type === 'TSInterfaceDeclaration') {
+  if (stmt.type === "TSTypeAliasDeclaration" || stmt.type === "TSInterfaceDeclaration") {
     return true
   }
-  if (stmt.type === 'ImportDeclaration') {
-    return stmt.importKind === 'type'
+  if (stmt.type === "ImportDeclaration") {
+    return stmt.importKind === "type"
   }
-  if (stmt.type === 'ExportNamedDeclaration') {
-    if (stmt.exportKind === 'type') {
+  if (stmt.type === "ExportNamedDeclaration") {
+    if (stmt.exportKind === "type") {
       return true
     }
     if (
       stmt.declaration &&
-      (stmt.declaration.type === 'TSTypeAliasDeclaration' ||
-        stmt.declaration.type === 'TSInterfaceDeclaration')
+      (stmt.declaration.type === "TSTypeAliasDeclaration" ||
+        stmt.declaration.type === "TSInterfaceDeclaration")
     ) {
       return true
     }
-    if (!stmt.declaration && stmt.specifiers.every((spec) => spec.exportKind === 'type')) {
+    if (!stmt.declaration && stmt.specifiers.every((spec) => spec.exportKind === "type")) {
       return true
     }
   }
@@ -74,28 +74,28 @@ const isTypeOnlyStatement = (stmt: ESTree.Statement): boolean => {
 }
 
 const resolveSrcImportPath = (currentSrcRel: string, source: string): string | null => {
-  if (source.startsWith('#/')) {
-    return path.posix.normalize(source.slice(2)).replace(/\/$/, '')
+  if (source.startsWith("#/")) {
+    return path.posix.normalize(source.slice(2)).replace(/\/$/, "")
   }
   if (!/^\.\.?(?:\/|$)/.test(source)) {
     return null
   }
-  const target = path.posix.join(path.posix.dirname(currentSrcRel), source).replace(/\/$/, '')
-  return target === '..' || target.startsWith('../') ? null : target
+  const target = path.posix.join(path.posix.dirname(currentSrcRel), source).replace(/\/$/, "")
+  return target === ".." || target.startsWith("../") ? null : target
 }
 
 const getModuleOwnerPrefix = (srcRelPath: string): string | null => {
-  const parts = srcRelPath.split('/')
+  const parts = srcRelPath.split("/")
   for (let i = parts.length - 2; i >= 0; i -= 1) {
     const part = parts[i]
     if (part !== undefined && SLICE_DIRS.has(part)) {
-      return parts.slice(0, i).join('/')
+      return parts.slice(0, i).join("/")
     }
   }
   return null
 }
 
-const ROUTE_LEAF_NAMES = new Set(['index', 'route', '__root'])
+const ROUTE_LEAF_NAMES = new Set(["index", "route", "__root"])
 
 const getFeatureName = (srcRelPath: string): string | null => {
   const match = /^routes\/-features\/([^/]+)(?:\/|$)/.exec(srcRelPath)
@@ -103,21 +103,26 @@ const getFeatureName = (srcRelPath: string): string | null => {
 }
 
 const isRouteBranchPath = (srcRelPath: string): boolean => {
-  if (!srcRelPath.startsWith('routes/')) {
+  if (!srcRelPath.startsWith("routes/")) {
     return false
   }
-  const rest = srcRelPath.slice('routes/'.length)
-  const firstSegment = rest.split('/')[0] ?? ''
-  return !!firstSegment.length && !firstSegment.startsWith('-')
+  const rest = srcRelPath.slice("routes/".length)
+  const firstSegment = rest.split("/")[0] ?? ""
+  return !!firstSegment.length && !firstSegment.startsWith("-")
 }
 
-const TS_TRANSPILER = new Bun.Transpiler({ loader: 'ts' })
-const TSX_TRANSPILER = new Bun.Transpiler({ loader: 'tsx' })
+const MODULE_SOURCE_RE =
+  /(?:(?:import|export)\s+(?:type\s+)?(?:[\s\S]*?\s+from\s+)?|import\s*\(\s*)["']([^"']+)["']/g
 
 const getModuleSources = (filePath: string) => {
-  const transpiler = filePath.endsWith('.tsx') ? TSX_TRANSPILER : TS_TRANSPILER
-  const imports = transpiler.scanImports(fs.readFileSync(filePath, 'utf8'))
-  return new Set(imports.map((entry) => entry.path))
+  const source = fs.readFileSync(filePath, "utf8")
+  const stripped = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "")
+  const imports = new Set<string>()
+  for (const match of stripped.matchAll(MODULE_SOURCE_RE)) {
+    const specifier = match[1]
+    if (specifier) imports.add(specifier)
+  }
+  return imports
 }
 
 const hasFeatureImportPath = (
@@ -131,13 +136,13 @@ const hasFeatureImportPath = (
   }
   visited.add(fromFeature)
 
-  const featureDir = path.join(cwd, 'src', 'routes', '-features', fromFeature)
+  const featureDir = path.join(cwd, "src", "routes", "-features", fromFeature)
   if (!fs.existsSync(featureDir)) return false
 
-  for (const file of fs.readdirSync(featureDir, { recursive: true, encoding: 'utf8' })) {
+  for (const file of fs.readdirSync(featureDir, { recursive: true, encoding: "utf8" })) {
     if (!/\.tsx?$/.test(file) || /\.(?:test|browser)\./.test(file)) continue
     const filePath = path.join(featureDir, file)
-    const rel = path.relative(path.join(cwd, 'src'), filePath).replaceAll('\\', '/')
+    const rel = path.relative(path.join(cwd, "src"), filePath).replaceAll("\\", "/")
     for (const specifier of getModuleSources(filePath)) {
       const resolved = resolveSrcImportPath(rel, specifier)
       if (!resolved) {
@@ -160,34 +165,34 @@ const hasFeatureImportPath = (
 }
 
 const getRouteOwnerPrefix = (srcRelPath: string, isFilePath: boolean): string | null => {
-  if (!srcRelPath.startsWith('routes/')) {
+  if (!srcRelPath.startsWith("routes/")) {
     return null
   }
-  const parts = srcRelPath.split('/')
+  const parts = srcRelPath.split("/")
   const limit = isFilePath ? parts.length - 1 : parts.length
   const routeParts: string[] = []
   for (let i = 0; i < limit; i += 1) {
     const part = parts[i]
-    if (part === undefined || part.startsWith('-')) {
+    if (part === undefined || part.startsWith("-")) {
       break
     }
     if (!isFilePath && i === parts.length - 1) {
-      const baseName = part.split('.')[0] ?? ''
-      if (part.includes('.') || ROUTE_LEAF_NAMES.has(baseName)) {
+      const baseName = part.split(".")[0] ?? ""
+      if (part.includes(".") || ROUTE_LEAF_NAMES.has(baseName)) {
         break
       }
     }
     routeParts.push(part)
   }
-  return routeParts.join('/')
+  return routeParts.join("/")
 }
 
 export const fractalStructureRule = defineRule({
   meta: {
-    type: 'suggestion',
+    type: "suggestion",
     docs: {
       description:
-        'Enforce kebab-case paths, allowed fractal slices, type-only src/types, and slice isolation',
+        "Enforce kebab-case paths, allowed fractal slices, type-only src/types, and slice isolation",
     },
     schema: [],
   },
@@ -198,7 +203,7 @@ export const fractalStructureRule = defineRule({
         return
       }
 
-      const segments = rel.split('/')
+      const segments = rel.split("/")
 
       for (let i = 0; i < segments.length; i += 1) {
         const segment = segments[i]
@@ -214,7 +219,7 @@ export const fractalStructureRule = defineRule({
           break
         }
         if (!isFile && FORBIDDEN_SLICES.has(segment)) {
-          const isRootTypes = i === 0 && segment === 'types'
+          const isRootTypes = i === 0 && segment === "types"
           if (!isRootTypes) {
             context.report({
               node: program,
@@ -225,12 +230,12 @@ export const fractalStructureRule = defineRule({
         }
       }
 
-      if (rel.startsWith('types/') && !rel.endsWith('.d.ts')) {
+      if (rel.startsWith("types/") && !rel.endsWith(".d.ts")) {
         for (const stmt of program.body) {
           if (!isTypeOnlyStatement(stmt)) {
             context.report({
               node: stmt,
-              message: 'Files in `src/types/` must contain only type declarations.',
+              message: "Files in `src/types/` must contain only type declarations.",
             })
             break
           }
@@ -244,14 +249,14 @@ export const fractalStructureRule = defineRule({
         return
       }
       const source = node.value
-      const isDomainAgnosticFile = !rel.startsWith('routes/') && rel !== 'main.tsx'
+      const isDomainAgnosticFile = !rel.startsWith("routes/") && rel !== "main.tsx"
       if (
         isDomainAgnosticFile &&
-        (source === '#/api' || source.startsWith('#/api/') || source.includes('generated/api'))
+        (source === "#/api" || source.startsWith("#/api/") || source.includes("generated/api"))
       ) {
         context.report({
           node,
-          message: 'Domain-agnostic `src/*` files must not import from `#/api/*`.',
+          message: "Domain-agnostic `src/*` files must not import from `#/api/*`.",
         })
         return
       }
@@ -280,18 +285,18 @@ export const fractalStructureRule = defineRule({
           return
         }
       }
-      if (rel === 'main.tsx') return
+      if (rel === "main.tsx") return
 
       if (
         isDomainAgnosticFile &&
-        (targetPath === 'routes' ||
-          targetPath.startsWith('routes/') ||
-          targetPath === 'api' ||
-          targetPath.startsWith('api/'))
+        (targetPath === "routes" ||
+          targetPath.startsWith("routes/") ||
+          targetPath === "api" ||
+          targetPath.startsWith("api/"))
       ) {
         context.report({
           node,
-          message: 'Domain-agnostic `src/*` files must not import from `#/routes/*` or `#/api/*`.',
+          message: "Domain-agnostic `src/*` files must not import from `#/routes/*` or `#/api/*`.",
         })
         return
       }
@@ -350,7 +355,7 @@ export const fractalStructureRule = defineRule({
       }
 
       const modulePath = targetPath === entry ? `${entry}/index.ts` : targetPath
-      const targetParts = modulePath.split('/')
+      const targetParts = modulePath.split("/")
       const sliceIndex = targetParts.slice(0, -1).findLastIndex((part) => SLICE_DIRS.has(part))
       if (sliceIndex <= 0) {
         return
@@ -359,13 +364,13 @@ export const fractalStructureRule = defineRule({
       const targetModuleOwner = getModuleOwnerPrefix(modulePath)
       if (
         !targetModuleOwner ||
-        targetModuleOwner === 'api' ||
-        targetModuleOwner.startsWith('api/')
+        targetModuleOwner === "api" ||
+        targetModuleOwner.startsWith("api/")
       ) {
         return
       }
 
-      const currentDir = rel.split('/').slice(0, -1).join('/')
+      const currentDir = rel.split("/").slice(0, -1).join("/")
       const isSameOrDescendant =
         currentDir === targetModuleOwner || currentDir.startsWith(`${targetModuleOwner}/`)
 
@@ -385,7 +390,7 @@ export const fractalStructureRule = defineRule({
         if (node.source) checkSource(node.source)
       },
       ImportExpression: (node) => {
-        if (node.source.type === 'Literal' && typeof node.source.value === 'string') {
+        if (node.source.type === "Literal" && typeof node.source.value === "string") {
           checkSource(node.source)
         }
       },

@@ -1,17 +1,15 @@
-import { useQueries } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useQueries } from "@tanstack/react-query"
+import { useState } from "react"
 
-import type { CourseCategoryKey } from '#/api/types'
+import type { CourseCategoryKey } from "#/api/types"
+import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
+import { getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions } from "#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet"
+import { useGetUsersUsersGet } from "#/api/hooks/useGetUsersUsersGet"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { UKRAINIAN_LOCALE } from "#/routes/-constants"
 
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
-import { getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions } from '#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet'
-import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-
-import type { AdminGroupRowData } from '../-components/admin-group-row'
-
-import { GROUP_FILTER_ALL } from '../-constants'
+import type { AdminGroupRowData } from "../-components/admin-group-row"
+import { GROUP_FILTER_ALL } from "../-constants"
 
 export interface AdminGroupTeacherOption {
   userId: number
@@ -19,7 +17,7 @@ export interface AdminGroupTeacherOption {
 }
 
 export const useAdminGroupsPage = () => {
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState("")
   const [courseFilter, setCourseFilter] = useState(GROUP_FILTER_ALL)
   const [categoryFilter, setCategoryFilter] = useState<string>(GROUP_FILTER_ALL)
   const [teacherFilter, setTeacherFilter] = useState(GROUP_FILTER_ALL)
@@ -57,7 +55,7 @@ export const useAdminGroupsPage = () => {
   }
 
   const handleClearFilters = () => {
-    setQuery('')
+    setQuery("")
     setCourseFilter(GROUP_FILTER_ALL)
     setCategoryFilter(GROUP_FILTER_ALL)
     setTeacherFilter(GROUP_FILTER_ALL)

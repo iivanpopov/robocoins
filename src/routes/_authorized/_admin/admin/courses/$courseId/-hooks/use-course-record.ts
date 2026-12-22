@@ -1,4 +1,4 @@
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
+import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
 
 export const useCourseRecord = (courseId: number) => {
   const coursesQuery = useGetCoursesCourseGet({

@@ -1,28 +1,28 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react"
 
-import { Typography } from '#/components/ui/typography'
-import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components/inline-error'
+import { Typography } from "#/components/ui/typography"
+import { cn } from "#/lib/cn"
+import { InlineError } from "#/routes/-components/inline-error"
 
-import styles from './auth-layout.module.css'
+import styles from "./auth-layout.module.css"
 
-const AuthLayoutRoot = (props: ComponentProps<'div'>) => {
+const AuthLayoutRoot = (props: ComponentProps<"div">) => {
   return <div {...props} className={cn(styles.root, props.className)} />
 }
 
-const AuthLayoutForm = (props: ComponentProps<'form'>) => {
+const AuthLayoutForm = (props: ComponentProps<"form">) => {
   return <form {...props} className={cn(styles.form, props.className)} />
 }
 
-const AuthLayoutTop = (props: ComponentProps<'div'>) => {
+const AuthLayoutTop = (props: ComponentProps<"div">) => {
   return <div {...props} className={cn(styles.top, props.className)} />
 }
 
-const AuthLayoutBottom = (props: ComponentProps<'div'>) => {
+const AuthLayoutBottom = (props: ComponentProps<"div">) => {
   return <div {...props} className={cn(styles.bottom, props.className)} />
 }
 
-const AuthLayoutFooter = ({ children }: Pick<ComponentProps<'div'>, 'children'>) => {
+const AuthLayoutFooter = ({ children }: Pick<ComponentProps<"div">, "children">) => {
   return (
     <Typography variant="caption" className={styles.footer}>
       {children}
@@ -30,7 +30,7 @@ const AuthLayoutFooter = ({ children }: Pick<ComponentProps<'div'>, 'children'>)
   )
 }
 
-const AuthLayoutTitle = (props: ComponentProps<'h1'>) => {
+const AuthLayoutTitle = (props: ComponentProps<"h1">) => {
   return <h1 {...props} className={cn(styles.title, props.className)} />
 }
 

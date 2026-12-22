@@ -1,15 +1,15 @@
-import { useNavigate } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
+import { useNavigate } from "@tanstack/react-router"
+import { useEffect, useState } from "react"
 
 import {
   REPORT_COOLDOWN_SECONDS,
   REPORT_COOLDOWN_TICK_MS,
   REPORT_SENDING_DELAY_MS,
   ReportPhase,
-} from '../-constants'
+} from "../-constants"
 
 export const useReportPage = () => {
-  const navigate = useNavigate({ from: '/report/' })
+  const navigate = useNavigate({ from: "/report/" })
 
   const [phase, setPhase] = useState<ReportPhase>(ReportPhase.Sending)
   const [cooldownSeconds, setCooldownSeconds] = useState(0)
@@ -20,7 +20,7 @@ export const useReportPage = () => {
 
   const handleReturn = async () => {
     await navigate({
-      to: '/register',
+      to: "/register",
     })
   }
 

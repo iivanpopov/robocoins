@@ -1,4 +1,4 @@
-import type { CoinAchievementProgressItem } from '#/api/types'
+import type { CoinAchievementProgressItem } from "#/api/types"
 
 export const sortAchievementsByThreshold = <
   Achievement extends { id: number; required_coins: number | null },
@@ -23,7 +23,7 @@ export const findNearestUnearnedAchievement = (
 }
 
 export const sortAchievementsForShowcase = <
-  Achievement extends Pick<CoinAchievementProgressItem, 'id' | 'required_coins' | 'earned'>,
+  Achievement extends Pick<CoinAchievementProgressItem, "id" | "required_coins" | "earned">,
 >(
   achievements: readonly Achievement[],
 ) => {

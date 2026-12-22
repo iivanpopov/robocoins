@@ -1,7 +1,6 @@
-import type { FocusEvent, MouseEvent } from 'react'
-
-import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useNavigate, useRouter } from '@tanstack/react-router'
+import type { FocusEvent, MouseEvent } from "react"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useNavigate, useRouter } from "@tanstack/react-router"
 import {
   useCallback,
   useEffect,
@@ -10,32 +9,30 @@ import {
   useMemo,
   useRef,
   useState,
-} from 'react'
+} from "react"
 
-import type { RewardResponse } from '#/api/types/RewardResponse'
-import type { StudentProfileResponse } from '#/api/types/StudentProfileResponse'
-
-import { useChangeGoalStudentStudentIdChangeGoalPatch } from '#/api/hooks/useChangeGoalStudentStudentIdChangeGoalPatch'
-import { getCurrentUserAuthMeGetQueryKey } from '#/api/hooks/useGetCurrentUserAuthMeGet'
-import { useGetShopRewardsShopGet } from '#/api/hooks/useGetShopRewardsShopGet'
-import { getStudentByIdStudentStudentIdGetQueryKey } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
+import type { RewardResponse } from "#/api/types/RewardResponse"
+import type { StudentProfileResponse } from "#/api/types/StudentProfileResponse"
+import { useChangeGoalStudentStudentIdChangeGoalPatch } from "#/api/hooks/useChangeGoalStudentStudentIdChangeGoalPatch"
+import { getCurrentUserAuthMeGetQueryKey } from "#/api/hooks/useGetCurrentUserAuthMeGet"
+import { useGetShopRewardsShopGet } from "#/api/hooks/useGetShopRewardsShopGet"
+import { getStudentByIdStudentStudentIdGetQueryKey } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
 import {
   getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey,
   useGetStudentRewardProgressStudentStudentIdRewardProgressGet,
-} from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
-import { invalidateQueries } from '#/lib/invalidate-queries'
+} from "#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet"
+import { invalidateQueries } from "#/lib/invalidate-queries"
 
-import { Route } from '..'
-import { getStarPositions } from '../-lib/star-positions'
+import { Route } from ".."
+import { getStarPositions } from "../-lib/star-positions"
 import {
   getStudentRewardCategoriesQueryOptions,
   isRewardEligible,
-} from '../../-lib/reward-eligibility'
-
-import { useCamera } from './use-camera'
-import { useDraggableMap } from './use-draggable-map'
-import { useMapAnimation } from './use-map-animation'
-import { useRewardSelection } from './use-reward-selection'
+} from "../../-lib/reward-eligibility"
+import { useCamera } from "./use-camera"
+import { useDraggableMap } from "./use-draggable-map"
+import { useMapAnimation } from "./use-map-animation"
+import { useRewardSelection } from "./use-reward-selection"
 
 export const useShopPage = () => {
   const galaxy = Route.useLoaderData()
@@ -48,7 +45,7 @@ export const useShopPage = () => {
   const starsRef = useRef<(ReturnType<typeof getStarPositions>[number] & { glow: number })[]>([])
   const rewardBackRef = useRef<HTMLButtonElement>(null)
   const selectedStarRef = useRef<HTMLButtonElement | null>(null)
-  const [view, setView] = useState<'galaxy' | 'list'>('galaxy')
+  const [view, setView] = useState<"galaxy" | "list">("galaxy")
   const [confirmedGoalId, setConfirmedGoalId] = useState<number | null>(null)
 
   const profile = context.user as StudentProfileResponse
@@ -104,9 +101,9 @@ export const useShopPage = () => {
   }, [starPositions])
 
   useEffect(() => {
-    if (rewardSelection.selection.phase === 'open')
+    if (rewardSelection.selection.phase === "open")
       rewardBackRef.current?.focus({ preventScroll: true })
-    if (rewardSelection.selection.phase === 'idle' && selectedStarRef.current) {
+    if (rewardSelection.selection.phase === "idle" && selectedStarRef.current) {
       selectedStarRef.current.focus({ preventScroll: true })
       selectedStarRef.current = null
     }
@@ -134,14 +131,14 @@ export const useShopPage = () => {
   const handleShowGalaxy = () => {
     if (rewardSelection.handleIsBlocked()) return
     draggableMap.handleStop()
-    setView('galaxy')
+    setView("galaxy")
     map.handleInvalidate()
   }
 
   const handleShowList = () => {
     if (rewardSelection.handleIsBlocked()) return
     draggableMap.handleStop()
-    setView('list')
+    setView("list")
   }
 
   const handleFocusStar = (
@@ -149,7 +146,7 @@ export const useShopPage = () => {
     event: FocusEvent<HTMLButtonElement>,
   ) => {
     if (rewardSelection.handleIsBlocked() || selectedStarRef.current) return
-    if (!event.currentTarget.matches(':focus-visible')) return
+    if (!event.currentTarget.matches(":focus-visible")) return
     draggableMap.handleStop()
     map.handleFocusStar(star)
   }
@@ -183,11 +180,11 @@ export const useShopPage = () => {
           path: { student_id: profile.id },
         }),
         getCurrentUserAuthMeGetQueryKey(),
-        ['session'],
+        ["session"],
       ])
       await router.invalidate()
-      if (search.from === 'goal') {
-        void navigate({ to: '/', viewTransition: { types: ['slide-backward'] } })
+      if (search.from === "goal") {
+        void navigate({ to: "/", viewTransition: { types: ["slide-backward"] } })
       }
     } catch {
       return
@@ -217,12 +214,12 @@ export const useShopPage = () => {
     !categoriesQuery.isSuccess ||
     !rewardsQuery.isSuccess
   const goalAction = goalQuery.isPending
-    ? 'loading'
+    ? "loading"
     : goalMutation.isPending
-      ? 'saving'
+      ? "saving"
       : isCurrentGoal
-        ? 'current'
-        : 'select'
+        ? "current"
+        : "select"
 
   const setRewardBack = useCallback((node: HTMLButtonElement | null) => {
     rewardBackRef.current = node
@@ -236,7 +233,7 @@ export const useShopPage = () => {
       rewardBack: setRewardBack,
     },
     state: {
-      isListView: view === 'list',
+      isListView: view === "list",
       rewards,
       isCatalogPending: rewardsQuery.isPending || categoriesQuery.isPending,
       isCatalogError: rewardsQuery.isError || categoriesQuery.isError,
@@ -244,12 +241,12 @@ export const useShopPage = () => {
       stars: starPositions,
       selectedReward,
       rewardDescription: selectedReward?.description?.trim(),
-      isRewardActive: rewardSelection.selection.phase !== 'idle',
+      isRewardActive: rewardSelection.selection.phase !== "idle",
       balance: profile.balance,
       isRewardVisible:
-        rewardSelection.selection.phase === 'open' || rewardSelection.selection.phase === 'closing',
-      isRewardOpen: rewardSelection.selection.phase === 'open',
-      isClosingReward: rewardSelection.selection.phase === 'closing',
+        rewardSelection.selection.phase === "open" || rewardSelection.selection.phase === "closing",
+      isRewardOpen: rewardSelection.selection.phase === "open",
+      isClosingReward: rewardSelection.selection.phase === "closing",
       isCurrentGoal,
       isGoalBusy,
       isGoalSaving: goalMutation.isPending,

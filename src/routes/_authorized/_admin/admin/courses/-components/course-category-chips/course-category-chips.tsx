@@ -1,16 +1,15 @@
-import { useTranslate } from '@kanjou/react'
-import { createContext, type ReactNode, use, useMemo } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { createContext, type ReactNode, use, useMemo } from "react"
 
-import type { CourseCategoryKey } from '#/api/types'
+import type { CourseCategoryKey } from "#/api/types"
+import { ChipGroup } from "#/components/ui"
+import { cn } from "#/lib/cn"
+import { ThemedChip } from "#/routes/-components/themed-chip"
+import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from "#/routes/-constants"
 
-import { ChipGroup } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { ThemedChip } from '#/routes/-components/themed-chip'
-import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from '#/routes/-constants'
+import { COURSE_CATEGORIES } from "../../-constants"
 
-import { COURSE_CATEGORIES } from '../../-constants'
-
-import styles from './course-category-chips.module.css'
+import styles from "./course-category-chips.module.css"
 
 interface CourseCategoryChipsContextValue {
   value: CourseCategoryFilter
@@ -67,7 +66,7 @@ const All = ({ count = 0 }: CourseCategoryChipsAllProps) => {
       selected={context.value === ALL_COURSE_CATEGORIES}
       onClick={() => context.onSelect(ALL_COURSE_CATEGORIES)}
     >
-      {t('admin.courses.filter.all', { count })}
+      {t("admin.courses.filter.all", { count })}
     </ChipGroup.Item>
   )
 }
@@ -91,7 +90,7 @@ const Categories = ({ counts }: CourseCategoryChipsCategoriesProps) => {
           selected={context.value === category}
           onClick={() => context.onSelect(category)}
         >
-          {t('course.category', { category })}
+          {t("course.category", { category })}
           {!!counts && <span className={styles.count}>({counts[category]})</span>}
         </ThemedChip>
       ))}

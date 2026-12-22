@@ -1,7 +1,7 @@
-import { type RefObject, useCallback, useLayoutEffect, useRef } from 'react'
+import { type RefObject, useCallback, useLayoutEffect, useRef } from "react"
 
-import { clampMapOffset, getMapBounds, getMapPosition } from '../-lib/map-motion'
-import { getStarPositions } from '../-lib/star-positions'
+import { clampMapOffset, getMapBounds, getMapPosition } from "../-lib/map-motion"
+import { getStarPositions } from "../-lib/star-positions"
 
 type Star = ReturnType<typeof getStarPositions>[number] & { glow: number }
 
@@ -30,7 +30,7 @@ export const useMapAnimation = (starsRef: RefObject<Star[]>) => {
     for (const star of starsRef.current) {
       const label = starElementsRef.current
         .get(star.reward.id)
-        ?.querySelector<HTMLElement>('[data-star-label]')
+        ?.querySelector<HTMLElement>("[data-star-label]")
       if (label) {
         let measurement = labelMeasurementsRef.current.get(label)
         if (!measurement || measurement.text !== label.textContent) {
@@ -81,9 +81,9 @@ export const useMapAnimation = (starsRef: RefObject<Star[]>) => {
       const x = (((position.x - 50) * camera.zoom + camera.x) * size.width) / 100
       const y = (((position.y - 50) * camera.zoom + camera.y) * size.height) / 100
       element.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`
-      element.style.visibility = 'visible'
+      element.style.visibility = "visible"
       const visualSize = Math.round(26 * scale * camera.zoom)
-      element.style.setProperty('--star-size', `${visualSize}px`)
+      element.style.setProperty("--star-size", `${visualSize}px`)
       const near = String(scale >= 1)
       if (element.dataset.near !== near) element.dataset.near = near
       visuals.push({
@@ -174,21 +174,21 @@ export const useMapAnimation = (starsRef: RefObject<Star[]>) => {
 
     for (const visual of visuals) {
       const obscured = obscuredVisuals.has(visual.element)
-      visual.element.style.setProperty('--marker-opacity', String(Number(!obscured)))
+      visual.element.style.setProperty("--marker-opacity", String(Number(!obscured)))
       visual.element.style.zIndex = String(Number(visual.element === priority?.owner))
-      visual.element.style.pointerEvents = 'auto'
-      if (obscured) visual.element.style.pointerEvents = 'none'
+      visual.element.style.pointerEvents = "auto"
+      if (obscured) visual.element.style.pointerEvents = "none"
     }
 
     for (const element of labelElements) {
       const hidden = String(!visibleLabels.some((label) => label.element === element))
-      if (element.getAttribute('aria-hidden') !== hidden)
-        element.setAttribute('aria-hidden', hidden)
+      if (element.getAttribute("aria-hidden") !== hidden)
+        element.setAttribute("aria-hidden", hidden)
     }
 
     for (const label of visibleLabels) {
       label.element.style.translate = `${label.translateX}px ${label.translate}px`
-      label.element.style.setProperty('--label-opacity', String(label.opacity))
+      label.element.style.setProperty("--label-opacity", String(label.opacity))
     }
 
     if (backgroundRef.current) {
@@ -223,10 +223,10 @@ export const useMapAnimation = (starsRef: RefObject<Star[]>) => {
     handleResize()
     const observer = new ResizeObserver(handleResize)
     observer.observe(map)
-    document.fonts.addEventListener('loadingdone', handleResize)
+    document.fonts.addEventListener("loadingdone", handleResize)
     return () => {
       observer.disconnect()
-      document.fonts.removeEventListener('loadingdone', handleResize)
+      document.fonts.removeEventListener("loadingdone", handleResize)
       if (frameRef.current !== null) cancelAnimationFrame(frameRef.current)
       frameRef.current = null
     }

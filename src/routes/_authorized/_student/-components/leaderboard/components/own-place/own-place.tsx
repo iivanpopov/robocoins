@@ -1,12 +1,12 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import CoinBoldIcon from '~icons/ph/coin-bold'
+import CoinBoldIcon from "~icons/ph/coin-bold"
 
-import { Progress } from '#/components/ui'
+import { Progress } from "#/components/ui"
 
-import { getPersonalRank } from '../../lib/personal-rank'
+import { getPersonalRank } from "../../lib/personal-rank"
 
-import styles from './own-place.module.css'
+import styles from "./own-place.module.css"
 
 const TOP_VISIBLE_RANK = 10
 
@@ -28,25 +28,25 @@ export const OwnPlace = ({ rank, balance }: OwnPlaceProps) => {
   const nextRankLabel = personalRank.next ? t(personalRank.next) : null
 
   return (
-    <article className={styles.own} aria-label={t('leaderboard.place')}>
+    <article className={styles.own} aria-label={t("leaderboard.place")}>
       <div className={styles.top}>
         <strong className={styles.rankTitle}>{currentRankLabel}</strong>
         {isTopTen && (
           <span className={styles.place}>
-            #{rank} {t('leaderboard.own.place')}
+            #{rank} {t("leaderboard.own.place")}
           </span>
         )}
       </div>
       {!!nextRankLabel && (
         <p className={styles.gap}>
           {t.rich(
-            'leaderboard.own.rank.next',
+            "leaderboard.own.rank.next",
             { count: personalRank.remaining, next: nextRankLabel },
             { components: { coin: CoinIcon } },
           )}
         </p>
       )}
-      {!nextRankLabel && <p className={styles.gap}>{t('leaderboard.own.rank.max')}</p>}
+      {!nextRankLabel && <p className={styles.gap}>{t("leaderboard.own.rank.max")}</p>}
       <Progress max={100} value={personalRank.progressPercent} aria-label={currentRankLabel} />
     </article>
   )

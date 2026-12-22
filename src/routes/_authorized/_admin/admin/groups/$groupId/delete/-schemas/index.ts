@@ -1,1 +1,1 @@
-export * from './delete-group-confirmation'
+export * from "./delete-group-confirmation"

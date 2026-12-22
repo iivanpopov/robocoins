@@ -1,7 +1,7 @@
-import { Checkbox } from '#/components/ui'
-import { UserCard } from '#/routes/-components/user-card'
+import { Checkbox } from "#/components/ui"
+import { UserCard } from "#/routes/-components/user-card"
 
-import type { MembershipStudentCandidate } from '../../../../../-lib/membership'
+import type { MembershipStudentCandidate } from "../../../../../-lib/membership"
 
 export interface MembershipStudentOptionProps {
   id: string
@@ -13,7 +13,7 @@ export interface MembershipStudentOptionProps {
 }
 
 export const MembershipStudentOption = (props: MembershipStudentOptionProps) => {
-  const handleCheckedChange = (value: boolean | 'indeterminate') => {
+  const handleCheckedChange = (value: boolean | "indeterminate") => {
     props.onCheckedChange(props.student.id, value === true)
   }
 

@@ -1,13 +1,12 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react"
+import { Toast as ToastPrimitive } from "@base-ui/react/toast"
+import { useTranslate } from "@kanjou/react"
 
-import { Toast as ToastPrimitive } from '@base-ui/react/toast'
-import { useTranslate } from '@kanjou/react'
+import { Button } from "#/components/ui/button"
 
-import { Button } from '#/components/ui/button'
+import { toast } from "./lib/toast-manager"
 
-import { toast } from './lib/toast-manager'
-
-import styles from './toast.module.css'
+import styles from "./toast.module.css"
 
 const Toast = ({ ...props }: ToastPrimitive.Root.Props) => {
   return <ToastPrimitive.Root className={styles.toast} {...props} />
@@ -30,12 +29,12 @@ const ToastClose = ({ children, ...props }: ToastPrimitive.Close.Props) => {
 
   return (
     <ToastPrimitive.Close
-      aria-label={t('action.close')}
+      aria-label={t("action.close")}
       className={styles.close}
       render={<Button variant="ghost" />}
       {...props}
     >
-      {children ?? '×'}
+      {children ?? "×"}
     </ToastPrimitive.Close>
   )
 }

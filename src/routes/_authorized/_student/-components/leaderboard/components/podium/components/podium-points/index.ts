@@ -1,1 +1,1 @@
-export { PodiumPoints } from './podium-points'
+export { PodiumPoints } from "./podium-points"

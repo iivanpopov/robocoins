@@ -1,28 +1,27 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react"
+import { useRender } from "@base-ui/react/use-render"
+import { useTranslate } from "@kanjou/react"
+import { Link } from "@tanstack/react-router"
 
-import { useRender } from '@base-ui/react/use-render'
-import { useTranslate } from '@kanjou/react'
-import { Link } from '@tanstack/react-router'
+import CaretRightBoldIcon from "~icons/ph/caret-right-bold"
 
-import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
-
-import { useGetStudentAchievementProgressStudentStudentIdAchievementsGet } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
-import { useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet } from '#/api/hooks/useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet'
-import { Button, Loader, Progress, SectionHeader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components/inline-error'
-import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
-import { clampAchievementProgress } from '#/routes/_authorized/-lib/clamp-achievement-progress'
+import { useGetStudentAchievementProgressStudentStudentIdAchievementsGet } from "#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet"
+import { useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet } from "#/api/hooks/useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet"
+import { Button, Loader, Progress, SectionHeader } from "#/components/ui"
+import { cn } from "#/lib/cn"
+import { InlineError } from "#/routes/-components/inline-error"
+import { AchievementArtwork } from "#/routes/_authorized/-components/achievements"
+import { clampAchievementProgress } from "#/routes/_authorized/-lib/clamp-achievement-progress"
 import {
   findNearestUnearnedAchievement,
   sortAchievementsByThreshold,
   sortAchievementsForShowcase,
-} from '#/routes/_authorized/-lib/sort-achievements-by-threshold'
+} from "#/routes/_authorized/-lib/sort-achievements-by-threshold"
 
-import styles from './achievements-preview.module.css'
+import styles from "./achievements-preview.module.css"
 
-export interface AchievementsPreviewRootProps extends useRender.ComponentProps<'section'> {
-  variant?: 'preview' | 'profile'
+export interface AchievementsPreviewRootProps extends useRender.ComponentProps<"section"> {
+  variant?: "preview" | "profile"
 }
 
 export interface AchievementsPreviewContentProps {
@@ -32,17 +31,17 @@ export interface AchievementsPreviewContentProps {
 
 const Root = ({ variant, className, render, ...props }: AchievementsPreviewRootProps) => {
   return useRender({
-    defaultTagName: 'section',
+    defaultTagName: "section",
     render,
     props: {
-      'data-variant': variant,
+      "data-variant": variant,
       ...props,
       className: cn(styles.preview, className),
     },
   })
 }
 
-const Header = (props: ComponentProps<'div'>) => {
+const Header = (props: ComponentProps<"div">) => {
   return (
     <SectionHeader.Root
       render={<div />}
@@ -52,7 +51,7 @@ const Header = (props: ComponentProps<'div'>) => {
   )
 }
 
-const Title = (props: ComponentProps<'h2'>) => {
+const Title = (props: ComponentProps<"h2">) => {
   return <SectionHeader.Title {...props} className={cn(styles.title, props.className)} />
 }
 
@@ -66,7 +65,7 @@ const AllLink = () => {
       nativeButton={false}
       render={<Link to="/achievements" />}
     >
-      {t('achievements.preview.all')}
+      {t("achievements.preview.all")}
       <CaretRightBoldIcon />
     </Button>
   )
@@ -76,7 +75,7 @@ const Content = ({
   studentId,
   layout,
   limit,
-}: AchievementsPreviewContentProps & { layout: 'preview' | 'collection' }) => {
+}: AchievementsPreviewContentProps & { layout: "preview" | "collection" }) => {
   const t = useTranslate()
 
   const achievementsQuery = useGetStudentAchievementProgressStudentStudentIdAchievementsGet(
@@ -95,28 +94,28 @@ const Content = ({
     ? clampAchievementProgress(nextAchievement.progress_percent)
     : 0
   const visibleAchievements =
-    layout === 'collection' ? achievements : earnedAchievements.slice(0, limit)
+    layout === "collection" ? achievements : earnedAchievements.slice(0, limit)
 
   return (
     <>
       {achievementsQuery.isPending && (
-        <Loader grow role="status" aria-label={t('achievements.loading')} />
+        <Loader grow role="status" aria-label={t("achievements.loading")} />
       )}
 
       {achievementsQuery.isError && (
         <InlineError onRetry={handleRetry} isRetrying={achievementsQuery.isFetching}>
-          {t('achievements.error')}
+          {t("achievements.error")}
         </InlineError>
       )}
 
       {achievementsQuery.isSuccess && !achievements.length && (
-        <p className={styles.empty}>{t('achievements.empty')}</p>
+        <p className={styles.empty}>{t("achievements.empty")}</p>
       )}
 
       {achievementsQuery.isSuccess && !!achievements.length && (
         <>
           <p className={styles.summary}>
-            {t('achievements.earned-count', {
+            {t("achievements.earned-count", {
               earned: earnedAchievements.length,
               total: achievements.length,
             })}
@@ -138,15 +137,15 @@ const Content = ({
                   />
                   <span className={styles.badgeName}>{achievement.name}</span>
                   <span className={styles.badgeStatus}>
-                    {achievement.earned && t('achievements.earned')}
-                    {!achievement.earned && t('achievements.locked')}
+                    {achievement.earned && t("achievements.earned")}
+                    {!achievement.earned && t("achievements.locked")}
                   </span>
                 </li>
               ))}
             </ul>
           )}
 
-          {!earnedAchievements.length && layout === 'preview' && !!nextAchievement && (
+          {!earnedAchievements.length && layout === "preview" && !!nextAchievement && (
             <div className={styles.next}>
               <AchievementArtwork
                 requiredCoins={nextAchievement.required_coins}
@@ -157,13 +156,13 @@ const Content = ({
                 <div className={styles.nextHeader}>
                   <span className={styles.nextName}>{nextAchievement.name}</span>
                   <span className={styles.nextPercent}>
-                    {t('achievements.progress', { percent: nextProgress })}
+                    {t("achievements.progress", { percent: nextProgress })}
                   </span>
                 </div>
                 <Progress
                   max={100}
                   value={nextProgress}
-                  aria-label={t('achievements.progress.label', { percent: nextProgress })}
+                  aria-label={t("achievements.progress.label", { percent: nextProgress })}
                 />
               </div>
             </div>
@@ -178,11 +177,11 @@ const Preview = ({ studentId, limit }: AchievementsPreviewContentProps) => {
   return <Content studentId={studentId} limit={limit} layout="preview" />
 }
 
-const Collection = ({ studentId }: Pick<AchievementsPreviewContentProps, 'studentId'>) => {
+const Collection = ({ studentId }: Pick<AchievementsPreviewContentProps, "studentId">) => {
   return <Content studentId={studentId} layout="collection" />
 }
 
-const Earned = ({ studentId }: Pick<AchievementsPreviewContentProps, 'studentId'>) => {
+const Earned = ({ studentId }: Pick<AchievementsPreviewContentProps, "studentId">) => {
   const t = useTranslate()
 
   const earnedQuery = useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet(
@@ -199,17 +198,17 @@ const Earned = ({ studentId }: Pick<AchievementsPreviewContentProps, 'studentId'
   return (
     <>
       {earnedQuery.isPending && (
-        <Loader grow role="status" aria-label={t('achievements.loading')} />
+        <Loader grow role="status" aria-label={t("achievements.loading")} />
       )}
 
       {earnedQuery.isError && (
         <InlineError onRetry={handleRetry} isRetrying={earnedQuery.isFetching}>
-          {t('achievements.error')}
+          {t("achievements.error")}
         </InlineError>
       )}
 
       {earnedQuery.isSuccess && !achievements.length && (
-        <p className={styles.empty}>{t('achievements.earned.empty')}</p>
+        <p className={styles.empty}>{t("achievements.earned.empty")}</p>
       )}
 
       {earnedQuery.isSuccess && !!achievements.length && (
@@ -223,7 +222,7 @@ const Earned = ({ studentId }: Pick<AchievementsPreviewContentProps, 'studentId'
             >
               <AchievementArtwork requiredCoins={achievement.required_coins} isEarned size="md" />
               <span className={styles.badgeName}>{achievement.name}</span>
-              <span className={styles.badgeStatus}>{t('achievements.earned')}</span>
+              <span className={styles.badgeStatus}>{t("achievements.earned")}</span>
             </li>
           ))}
         </ul>

@@ -1,10 +1,9 @@
-import { afterEach, beforeEach, expect, it, mock } from 'bun:test'
+import * as v from "valibot"
+import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test"
 
-import * as v from 'valibot'
+import { createStorageStore } from "./create-storage-store"
 
-import { createStorageStore } from './create-storage-store'
-
-const STORAGE_KEY = 'test-counter'
+const STORAGE_KEY = "test-counter"
 
 const CounterSchema = v.object({
   count: v.pipe(v.number(), v.minValue(0)),
@@ -20,7 +19,7 @@ afterEach(() => {
   localStorage.clear()
 })
 
-it('Should return fallback when storage is empty, malformed JSON, or invalid against schema', () => {
+it("Should return fallback when storage is empty, malformed JSON, or invalid against schema", () => {
   const store = createStorageStore({
     key: STORAGE_KEY,
     schema: CounterSchema,
@@ -29,7 +28,7 @@ it('Should return fallback when storage is empty, malformed JSON, or invalid aga
 
   expect(store.get()).toBe(FALLBACK)
 
-  const invalidEntries = ['{broken', JSON.stringify({ count: -1 }), JSON.stringify({ wrong: true })]
+  const invalidEntries = ["{broken", JSON.stringify({ count: -1 }), JSON.stringify({ wrong: true })]
 
   invalidEntries.forEach((raw) => {
     localStorage.setItem(STORAGE_KEY, raw)
@@ -38,7 +37,7 @@ it('Should return fallback when storage is empty, malformed JSON, or invalid aga
   })
 })
 
-it('Should cache snapshot reference until stored value changes or resetCache is called', () => {
+it("Should cache snapshot reference until stored value changes or resetCache is called", () => {
   const store = createStorageStore({
     key: STORAGE_KEY,
     schema: CounterSchema,
@@ -60,13 +59,13 @@ it('Should cache snapshot reference until stored value changes or resetCache is 
   expect(afterReset).not.toBe(first)
 })
 
-it('Should persist valid direct and functional updates and notify subscribers', () => {
+it("Should persist valid direct and functional updates and notify subscribers", () => {
   const store = createStorageStore({
     key: STORAGE_KEY,
     schema: CounterSchema,
     fallback: FALLBACK,
   })
-  const listener = mock()
+  const listener = vi.fn()
   const unsubscribe = store.subscribe(listener)
 
   expect(store.set({ count: 2 })).toBe(true)
@@ -82,7 +81,7 @@ it('Should persist valid direct and functional updates and notify subscribers', 
   unsubscribe()
 })
 
-it('Should reject invalid updates without mutating state or notifying subscribers', () => {
+it("Should reject invalid updates without mutating state or notifying subscribers", () => {
   const store = createStorageStore({
     key: STORAGE_KEY,
     schema: CounterSchema,
@@ -90,7 +89,7 @@ it('Should reject invalid updates without mutating state or notifying subscriber
   })
   store.set({ count: 4 })
 
-  const listener = mock()
+  const listener = vi.fn()
   const unsubscribe = store.subscribe(listener)
 
   expect(store.set({ count: -5 })).toBe(false)
@@ -101,13 +100,13 @@ it('Should reject invalid updates without mutating state or notifying subscriber
   unsubscribe()
 })
 
-it('Should stop notifying subscriber after unsubscribe', () => {
+it("Should stop notifying subscriber after unsubscribe", () => {
   const store = createStorageStore({
     key: STORAGE_KEY,
     schema: CounterSchema,
     fallback: FALLBACK,
   })
-  const listener = mock()
+  const listener = vi.fn()
   const unsubscribe = store.subscribe(listener)
 
   unsubscribe()
@@ -115,50 +114,50 @@ it('Should stop notifying subscriber after unsubscribe', () => {
   expect(listener).not.toHaveBeenCalled()
 })
 
-it('Should sync snapshot and notify subscribers on matching or clear storage events and ignore unrelated keys', () => {
+it("Should sync snapshot and notify subscribers on matching or clear storage events and ignore unrelated keys", () => {
   const store = createStorageStore({
     key: STORAGE_KEY,
     schema: CounterSchema,
     fallback: FALLBACK,
   })
-  const listener = mock()
+  const listener = vi.fn()
   const unsubscribe = store.subscribe(listener)
 
-  window.dispatchEvent(new StorageEvent('storage', { key: 'other-key' }))
+  window.dispatchEvent(new StorageEvent("storage", { key: "other-key" }))
   expect(listener).not.toHaveBeenCalled()
 
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ count: 9 }))
-  window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY }))
+  window.dispatchEvent(new StorageEvent("storage", { key: STORAGE_KEY }))
   expect(listener).toHaveBeenCalledTimes(1)
   expect(store.get()).toStrictEqual({ count: 9 })
 
   localStorage.clear()
-  window.dispatchEvent(new StorageEvent('storage', { key: null }))
+  window.dispatchEvent(new StorageEvent("storage", { key: null }))
   expect(listener).toHaveBeenCalledTimes(2)
   expect(store.get()).toBe(FALLBACK)
 
   unsubscribe()
-  window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY }))
+  window.dispatchEvent(new StorageEvent("storage", { key: STORAGE_KEY }))
   expect(listener).toHaveBeenCalledTimes(2)
 })
 
-it('Should handle storage read and write errors gracefully', () => {
+it("Should handle storage read and write errors gracefully", () => {
   const store = createStorageStore({
     key: STORAGE_KEY,
     schema: CounterSchema,
     fallback: FALLBACK,
   })
-  const listener = mock()
+  const listener = vi.fn()
   const unsubscribe = store.subscribe(listener)
 
-  const originalLocalStorage = Object.getOwnPropertyDescriptor(window, 'localStorage')
-  Object.defineProperty(window, 'localStorage', {
+  const originalLocalStorage = Object.getOwnPropertyDescriptor(window, "localStorage")
+  Object.defineProperty(window, "localStorage", {
     value: {
       getItem: () => {
-        throw new Error('storage blocked')
+        throw new Error("storage blocked")
       },
       setItem: () => {
-        throw new Error('quota exceeded')
+        throw new Error("quota exceeded")
       },
     },
     configurable: true,
@@ -170,7 +169,7 @@ it('Should handle storage read and write errors gracefully', () => {
     expect(listener).not.toHaveBeenCalled()
   } finally {
     if (originalLocalStorage) {
-      Object.defineProperty(window, 'localStorage', originalLocalStorage)
+      Object.defineProperty(window, "localStorage", originalLocalStorage)
     }
   }
 

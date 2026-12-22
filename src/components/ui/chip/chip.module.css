@@ -25,24 +25,24 @@
     opacity: 0.5;
   }
 
-  &[data-size='md'] {
+  &[data-size="md"] {
     height: var(--control-md);
     padding: 0 var(--spacing-md);
     font-size: 0.9375rem;
   }
 
-  &[data-size='lg'] {
+  &[data-size="lg"] {
     height: var(--control-lg);
     padding: 0 1.25rem;
     font-size: 1rem;
   }
 
-  &[data-tone='brand'][aria-pressed='true'] {
+  &[data-tone="brand"][aria-pressed="true"] {
     color: var(--brand-foreground);
     background: var(--brand);
   }
 
-  &[data-tone='error'][aria-pressed='true'] {
+  &[data-tone="error"][aria-pressed="true"] {
     color: var(--error-foreground);
     background: var(--error);
   }

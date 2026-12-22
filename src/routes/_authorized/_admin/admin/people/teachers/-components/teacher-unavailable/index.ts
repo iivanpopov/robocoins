@@ -1,1 +1,1 @@
-export * from './teacher-unavailable'
+export * from "./teacher-unavailable"

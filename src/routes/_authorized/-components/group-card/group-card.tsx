@@ -1,11 +1,9 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react"
+import { useTranslate } from "@kanjou/react"
 
-import { useTranslate } from '@kanjou/react'
-
-import type { CourseCategoryKey } from '#/api/types'
-
-import { LearningCard, type LearningCardRowProps } from '#/routes/-components/learning-card'
-import { type Weekday, WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
+import type { CourseCategoryKey } from "#/api/types"
+import { LearningCard, type LearningCardRowProps } from "#/routes/-components/learning-card"
+import { type Weekday, WEEKDAY_TRANSLATION_KEYS } from "#/routes/-constants"
 
 export interface GroupCardSchedule {
   weekday?: Weekday
@@ -25,7 +23,7 @@ export interface GroupCardProps {
   group: GroupCardData
   className?: string
   actions?: ReactNode
-  render?: LearningCardRowProps['render']
+  render?: LearningCardRowProps["render"]
 }
 
 export const GroupCard = ({ className, render, group, actions }: GroupCardProps) => {
@@ -39,13 +37,13 @@ export const GroupCard = ({ className, render, group, actions }: GroupCardProps)
           <LearningCard.Title>{group.courseName}</LearningCard.Title>
           <LearningCard.Description>
             {!!group.schedule.weekday && <>{t(WEEKDAY_TRANSLATION_KEYS[group.schedule.weekday])}</>}
-            {!!group.schedule.weekday && !!group.schedule.time && ', '}
+            {!!group.schedule.weekday && !!group.schedule.time && ", "}
             {group.schedule.time}
           </LearningCard.Description>
         </LearningCard.Content>
         {group.studentsCount !== undefined && (
           <LearningCard.Meta>
-            {t('group.students-count', { count: group.studentsCount })}
+            {t("group.students-count", { count: group.studentsCount })}
           </LearningCard.Meta>
         )}
       </LearningCard.Row>

@@ -1,6 +1,6 @@
-import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
+import type { GroupCardData } from "#/routes/_authorized/-components/group-card"
 
-export type GroupSelection = { kind: 'add' } | { kind: 'transfer'; source: GroupCardData }
+export type GroupSelection = { kind: "add" } | { kind: "transfer"; source: GroupCardData }
 
 export interface GroupOptions {
   groups: GroupCardData[]

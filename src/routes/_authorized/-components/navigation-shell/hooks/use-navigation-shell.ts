@@ -1,9 +1,9 @@
-import { type NavigateOptions, useNavigate } from '@tanstack/react-router'
+import { type NavigateOptions, useNavigate } from "@tanstack/react-router"
 
-import { useResolvedPathname } from '#/routes/-hooks/use-resolved-pathname'
-import { getTabViewTransition } from '#/routes/-lib/get-tab-view-transition'
+import { useResolvedPathname } from "#/routes/-hooks/use-resolved-pathname"
+import { getTabViewTransition } from "#/routes/-lib/get-tab-view-transition"
 
-import { getActivePath, type NavigationItem } from '../lib/get-active-path'
+import { getActivePath, type NavigationItem } from "../lib/get-active-path"
 
 export const useNavigationShell = (items: readonly NavigationItem[]) => {
   const navigate = useNavigate()
@@ -11,9 +11,9 @@ export const useNavigationShell = (items: readonly NavigationItem[]) => {
 
   const activePath = getActivePath(items, currentPath)
 
-  const handleNavigate = (to: NonNullable<NavigateOptions['to']>) => {
+  const handleNavigate = (to: NonNullable<NavigateOptions["to"]>) => {
     const item = items.find((candidate) => candidate.to === to)
-    let target: NonNullable<NavigateOptions['to']> = to
+    let target: NonNullable<NavigateOptions["to"]> = to
     if (item?.path) target = item.path
     if (target === currentPath) return
 

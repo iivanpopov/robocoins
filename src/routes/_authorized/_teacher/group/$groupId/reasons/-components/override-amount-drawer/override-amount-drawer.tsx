@@ -1,8 +1,8 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import { Drawer } from '#/components/ui'
+import { Drawer } from "#/components/ui"
 
-import { OverrideAmountFormBody } from './components/override-amount-form-body'
+import { OverrideAmountFormBody } from "./components/override-amount-form-body"
 
 export interface OverrideAmountDrawerProps {
   isOpen: boolean
@@ -31,9 +31,9 @@ export const OverrideAmountDrawer = ({
     <Drawer.Root open={isOpen} onOpenChange={onOpenChange} showSwipeHandle>
       <Drawer.Content>
         <Drawer.Header>
-          <Drawer.Title>{t('reasons.form.override.title', { title: reasonTitle })}</Drawer.Title>
+          <Drawer.Title>{t("reasons.form.override.title", { title: reasonTitle })}</Drawer.Title>
           <Drawer.Description>
-            {t('reasons.form.override.description', { amount: baseAmount })}
+            {t("reasons.form.override.description", { amount: baseAmount })}
           </Drawer.Description>
         </Drawer.Header>
         <OverrideAmountFormBody

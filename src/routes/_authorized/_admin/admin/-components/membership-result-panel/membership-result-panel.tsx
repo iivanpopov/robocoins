@@ -1,17 +1,17 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import ListChecksBoldIcon from '~icons/ph/list-checks-bold'
+import ListChecksBoldIcon from "~icons/ph/list-checks-bold"
 
-import { Button, Loader } from '#/components/ui'
+import { Button, Loader } from "#/components/ui"
 
 import type {
   MembershipAdditionStatus,
   MembershipOperationMode,
   MembershipOperationResult,
   MembershipRemovalStatus,
-} from '../../-lib/membership'
+} from "../../-lib/membership"
 
-import styles from './membership-result-panel.module.css'
+import styles from "./membership-result-panel.module.css"
 
 export interface MembershipResultPanelProps {
   mode: MembershipOperationMode
@@ -28,14 +28,14 @@ export const MembershipResultPanel = (props: MembershipResultPanelProps) => {
   const t = useTranslate()
 
   const hasFailures = props.results.some(
-    (result) => result.addition === 'failed' || result.removal === 'failed',
+    (result) => result.addition === "failed" || result.removal === "failed",
   )
   const hasUnknown = props.results.some(
-    (result) => result.addition === 'unknown' || result.removal === 'unknown',
+    (result) => result.addition === "unknown" || result.removal === "unknown",
   )
   const hasPartial = props.results.some(
     (result) =>
-      (result.addition === 'added' || result.addition === 'skipped') && result.removal === 'failed',
+      (result.addition === "added" || result.addition === "skipped") && result.removal === "failed",
   )
   const hasSessionFailure = props.results.some(
     (result) => result.additionErrorStatus === 401 || result.removalErrorStatus === 401,
@@ -45,42 +45,42 @@ export const MembershipResultPanel = (props: MembershipResultPanelProps) => {
   )
   const hasRetryable = hasFailures || hasUnknown
 
-  let title = t('admin.membership.result.add.title')
-  let description = t('admin.membership.result.add.description', {
-    target: props.targetGroupName ?? '',
+  let title = t("admin.membership.result.add.title")
+  let description = t("admin.membership.result.add.description", {
+    target: props.targetGroupName ?? "",
   })
 
-  if (props.mode === 'transfer') {
-    title = t('admin.membership.result.transfer.title')
-    description = t('admin.membership.result.transfer.description', {
-      source: props.sourceGroupName ?? '',
-      target: props.targetGroupName ?? '',
+  if (props.mode === "transfer") {
+    title = t("admin.membership.result.transfer.title")
+    description = t("admin.membership.result.transfer.description", {
+      source: props.sourceGroupName ?? "",
+      target: props.targetGroupName ?? "",
     })
   }
 
-  if (props.mode === 'remove') {
-    title = t('admin.membership.result.remove.title')
-    description = t('admin.membership.result.remove.description', {
-      source: props.sourceGroupName ?? '',
+  if (props.mode === "remove") {
+    title = t("admin.membership.result.remove.title")
+    description = t("admin.membership.result.remove.description", {
+      source: props.sourceGroupName ?? "",
     })
   }
 
   const getAdditionLabel = (status: MembershipAdditionStatus) => {
-    if (status === 'pending') return t('admin.membership.addition.pending')
-    if (status === 'added') return t('admin.membership.addition.added')
-    if (status === 'skipped') return t('admin.membership.addition.skipped')
-    if (status === 'failed') return t('admin.membership.addition.failed')
-    if (status === 'unknown') return t('admin.membership.status.unknown')
-    return t('admin.membership.status.not-required')
+    if (status === "pending") return t("admin.membership.addition.pending")
+    if (status === "added") return t("admin.membership.addition.added")
+    if (status === "skipped") return t("admin.membership.addition.skipped")
+    if (status === "failed") return t("admin.membership.addition.failed")
+    if (status === "unknown") return t("admin.membership.status.unknown")
+    return t("admin.membership.status.not-required")
   }
 
   const getRemovalLabel = (status: MembershipRemovalStatus) => {
-    if (status === 'pending') return t('admin.membership.removal.pending')
-    if (status === 'waiting') return t('admin.membership.removal.waiting')
-    if (status === 'removed') return t('admin.membership.removal.removed')
-    if (status === 'failed') return t('admin.membership.removal.failed')
-    if (status === 'unknown') return t('admin.membership.status.unknown')
-    return t('admin.membership.status.not-required')
+    if (status === "pending") return t("admin.membership.removal.pending")
+    if (status === "waiting") return t("admin.membership.removal.waiting")
+    if (status === "removed") return t("admin.membership.removal.removed")
+    if (status === "failed") return t("admin.membership.removal.failed")
+    if (status === "unknown") return t("admin.membership.status.unknown")
+    return t("admin.membership.status.not-required")
   }
 
   return (
@@ -98,15 +98,15 @@ export const MembershipResultPanel = (props: MembershipResultPanelProps) => {
           <li key={result.studentId} className={styles.row}>
             <span className={styles.name}>{result.studentName}</span>
             <span className={styles.stages}>
-              {props.mode !== 'remove' && (
+              {props.mode !== "remove" && (
                 <span className={styles.stage} data-status={result.addition}>
-                  <span className={styles.stageLabel}>{t('admin.membership.status.addition')}</span>
+                  <span className={styles.stageLabel}>{t("admin.membership.status.addition")}</span>
                   <strong className={styles.stageValue}>{getAdditionLabel(result.addition)}</strong>
                 </span>
               )}
-              {props.mode !== 'add' && (
+              {props.mode !== "add" && (
                 <span className={styles.stage} data-status={result.removal}>
-                  <span className={styles.stageLabel}>{t('admin.membership.status.removal')}</span>
+                  <span className={styles.stageLabel}>{t("admin.membership.status.removal")}</span>
                   <strong className={styles.stageValue}>{getRemovalLabel(result.removal)}</strong>
                 </span>
               )}
@@ -117,27 +117,27 @@ export const MembershipResultPanel = (props: MembershipResultPanelProps) => {
 
       {hasPartial && (
         <p role="alert" className={styles.partial}>
-          {t('admin.membership.result.partial')}
+          {t("admin.membership.result.partial")}
         </p>
       )}
       {hasFailures && (
         <p role="alert" className={styles.failure}>
-          {t('admin.membership.result.failure')}
+          {t("admin.membership.result.failure")}
         </p>
       )}
       {hasUnknown && (
         <p role="alert" className={styles.unknown}>
-          {t('admin.membership.result.unknown')}
+          {t("admin.membership.result.unknown")}
         </p>
       )}
       {hasSessionFailure && (
         <p role="alert" className={styles.failure}>
-          {t('admin.membership.result.session')}
+          {t("admin.membership.result.session")}
         </p>
       )}
       {hasForbiddenFailure && (
         <p role="alert" className={styles.failure}>
-          {t('admin.membership.result.forbidden')}
+          {t("admin.membership.result.forbidden")}
         </p>
       )}
 
@@ -150,15 +150,15 @@ export const MembershipResultPanel = (props: MembershipResultPanelProps) => {
             aria-busy={props.isOperating}
           >
             {props.isOperating && <Loader />}
-            {t('admin.membership.result.retry')}
+            {t("admin.membership.result.retry")}
           </Button>
         )}
         <Button type="button" variant="ghost" onClick={props.onReset} disabled={props.isOperating}>
-          {t('admin.membership.result.reset')}
+          {t("admin.membership.result.reset")}
         </Button>
         {hasSessionFailure && (
           <Button type="button" variant="ghost" onClick={props.onLogin}>
-            {t('navigation.login')}
+            {t("navigation.login")}
           </Button>
         )}
       </div>

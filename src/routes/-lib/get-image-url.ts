@@ -1,16 +1,16 @@
-import type { Avatar } from '../-constants'
+import type { Avatar } from "../-constants"
 
 const IMAGE_DIRECTORIES = {
-  avatar: 'avatar',
-  product: 'products',
+  avatar: "avatar",
+  product: "products",
 } as const
 
 export const getAvatarUrl = (avatar: Avatar) => {
-  return getImageUrl('avatar', avatar)
+  return getImageUrl("avatar", avatar)
 }
 
 export const getProductUrl = (product: string) => {
-  return getImageUrl('product', product)
+  return getImageUrl("product", product)
 }
 
 const getImageUrl = (directory: keyof typeof IMAGE_DIRECTORIES, name: string) => {

@@ -1,1 +1,1 @@
-export { RewardArtwork } from './reward-artwork'
+export { RewardArtwork } from "./reward-artwork"

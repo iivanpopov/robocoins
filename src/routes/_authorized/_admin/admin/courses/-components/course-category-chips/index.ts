@@ -1,1 +1,1 @@
-export * from './course-category-chips'
+export * from "./course-category-chips"

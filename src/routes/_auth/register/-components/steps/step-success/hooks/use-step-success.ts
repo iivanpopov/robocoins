@@ -1,9 +1,9 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import { useLoginAuthLoginPost } from '#/api/hooks'
-import { toast } from '#/components/ui/toast'
+import { useLoginAuthLoginPost } from "#/api/hooks"
+import { toast } from "#/components/ui/toast"
 
-import { useRegisterDraft } from '../../../register-provider'
+import { useRegisterDraft } from "../../../register-provider"
 
 export const useStepSuccess = () => {
   const register = useRegisterDraft()
@@ -15,9 +15,9 @@ export const useStepSuccess = () => {
 
     try {
       await loginMutation.mutateAsync({ body: { code: register.accessCode } })
-      window.location.assign('/')
+      window.location.assign("/")
     } catch {
-      toast.add({ title: t('error.profile-entry-failed'), type: 'error' })
+      toast.add({ title: t("error.profile-entry-failed"), type: "error" })
     }
   }
 

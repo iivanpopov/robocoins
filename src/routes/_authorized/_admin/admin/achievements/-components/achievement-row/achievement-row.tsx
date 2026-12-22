@@ -1,15 +1,14 @@
-import { useTranslate } from '@kanjou/react'
-import { Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { Link } from "@tanstack/react-router"
 
-import CoinBoldIcon from '~icons/ph/coin-bold'
-import TrashBoldIcon from '~icons/ph/trash-bold'
+import CoinBoldIcon from "~icons/ph/coin-bold"
+import TrashBoldIcon from "~icons/ph/trash-bold"
 
-import type { AchievementResponse } from '#/api/types'
+import type { AchievementResponse } from "#/api/types"
+import { Card, IconButton } from "#/components/ui"
+import { AchievementArtwork } from "#/routes/_authorized/-components/achievements"
 
-import { Card, IconButton } from '#/components/ui'
-import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
-
-import styles from './achievement-row.module.css'
+import styles from "./achievement-row.module.css"
 
 export interface AchievementRowProps {
   achievement: AchievementResponse
@@ -33,15 +32,15 @@ export const AchievementRow = ({ achievement }: AchievementRowProps) => {
         <Card.Meta>
           {achievement.required_coins !== null && (
             <span className={styles.coins}>
-              {t('coins.amount', { count: achievement.required_coins })}
+              {t("coins.amount", { count: achievement.required_coins })}
               <CoinBoldIcon />
             </span>
           )}
           <IconButton
             variant="ghost"
             nativeButton={false}
-            aria-label={t('admin.achievements.list.delete')}
-            title={t('admin.achievements.list.delete')}
+            aria-label={t("admin.achievements.list.delete")}
+            title={t("admin.achievements.list.delete")}
             render={
               <Link
                 to="/admin/achievements/$achievementId/delete"

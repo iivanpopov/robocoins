@@ -1,19 +1,19 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute } from "@tanstack/react-router"
 
-import PlusBoldIcon from '~icons/ph/plus-bold'
-import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+import PlusBoldIcon from "~icons/ph/plus-bold"
+import UsersThreeBoldIcon from "~icons/ph/users-three-bold"
 
-import { Button, Loader } from '#/components/ui'
-import { Page } from '#/routes/-components/page'
-import { RequestError } from '#/routes/-components/request-error'
-import { isForbiddenError } from '#/routes/-lib/request-error'
+import { Button, Loader } from "#/components/ui"
+import { Page } from "#/routes/-components/page"
+import { RequestError } from "#/routes/-components/request-error"
+import { isForbiddenError } from "#/routes/-lib/request-error"
 
-import { TeacherRow } from './-components/teacher-row'
-import { TeacherSearch } from './-components/teacher-search'
-import { useTeachersPage } from './-hooks/use-teachers-page'
+import { TeacherRow } from "./-components/teacher-row"
+import { TeacherSearch } from "./-components/teacher-search"
+import { useTeachersPage } from "./-hooks/use-teachers-page"
 
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const TeachersPage = () => {
   const { state, queries, functions } = useTeachersPage()
@@ -21,19 +21,19 @@ const TeachersPage = () => {
   const t = useTranslate()
 
   const errorMessage = isForbiddenError(queries.users.error)
-    ? t('admin.teachers.error.forbidden')
+    ? t("admin.teachers.error.forbidden")
     : undefined
 
   return (
     <Page.Root>
       <Page.Header className={styles.header}>
         <Page.Heading>
-          <Page.Title>{t('teachers.title')}</Page.Title>
+          <Page.Title>{t("teachers.title")}</Page.Title>
         </Page.Heading>
         <Page.Actions>
           <Button type="button" onClick={functions.handleRegister}>
             <PlusBoldIcon />
-            {t('action.register')}
+            {t("action.register")}
           </Button>
         </Page.Actions>
       </Page.Header>
@@ -47,7 +47,7 @@ const TeachersPage = () => {
       {state.isError && (
         <RequestError
           error={queries.users.error}
-          fallback={t('admin.teachers.error')}
+          fallback={t("admin.teachers.error")}
           message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isRetrying}
@@ -57,8 +57,8 @@ const TeachersPage = () => {
         <div className={styles.empty}>
           <UsersThreeBoldIcon />
           <p>
-            {state.hasSearch && t('admin.teachers.search.empty')}
-            {!state.hasSearch && t('teachers.empty')}
+            {state.hasSearch && t("admin.teachers.search.empty")}
+            {!state.hasSearch && t("teachers.empty")}
           </p>
         </div>
       )}
@@ -73,6 +73,6 @@ const TeachersPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_admin/admin/people/teachers/')({
+export const Route = createFileRoute("/_authorized/_admin/admin/people/teachers/")({
   component: TeachersPage,
 })

@@ -1,4 +1,4 @@
-import { getISOWeek } from '#/lib/date'
+import { getISOWeek } from "#/lib/date"
 
 type Satellite = readonly [number, number]
 
@@ -10,7 +10,7 @@ type ConstellationStar = {
 }
 
 type Constellation = {
-  name: 'robot' | 'gamepad' | 'rocket' | 'code' | 'circuit' | 'idea' | 'orbit' | 'plane'
+  name: "robot" | "gamepad" | "rocket" | "code" | "circuit" | "idea" | "orbit" | "plane"
   stars: readonly [
     ConstellationStar,
     ConstellationStar,
@@ -24,7 +24,7 @@ type Constellation = {
 
 const CONSTELLATIONS = [
   {
-    name: 'robot',
+    name: "robot",
     stars: [
       {
         x: 300,
@@ -97,7 +97,7 @@ const CONSTELLATIONS = [
     ],
   },
   {
-    name: 'gamepad',
+    name: "gamepad",
     stars: [
       {
         x: 170,
@@ -175,7 +175,7 @@ const CONSTELLATIONS = [
     ],
   },
   {
-    name: 'rocket',
+    name: "rocket",
     stars: [
       {
         x: 300,
@@ -245,7 +245,7 @@ const CONSTELLATIONS = [
     ],
   },
   {
-    name: 'code',
+    name: "code",
     stars: [
       {
         x: 195,
@@ -309,7 +309,7 @@ const CONSTELLATIONS = [
     ],
   },
   {
-    name: 'circuit',
+    name: "circuit",
     stars: [
       {
         x: 300,
@@ -381,7 +381,7 @@ const CONSTELLATIONS = [
     ],
   },
   {
-    name: 'idea',
+    name: "idea",
     stars: [
       {
         x: 300,
@@ -452,7 +452,7 @@ const CONSTELLATIONS = [
     ],
   },
   {
-    name: 'orbit',
+    name: "orbit",
     stars: [
       {
         x: 300,
@@ -521,7 +521,7 @@ const CONSTELLATIONS = [
     ],
   },
   {
-    name: 'plane',
+    name: "plane",
     stars: [
       {
         x: 505,
@@ -591,7 +591,14 @@ const CONSTELLATIONS = [
 ] as const satisfies readonly Constellation[]
 
 export type TodayLabelPlacement =
-  'bottom' | 'top' | 'right' | 'left' | 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'
+  | "bottom"
+  | "top"
+  | "right"
+  | "left"
+  | "bottom-right"
+  | "bottom-left"
+  | "top-right"
+  | "top-left"
 
 type LabelBox = {
   x1: number
@@ -620,35 +627,35 @@ const LABEL_SIZES = [
 ] as const
 
 const LABEL_PLACEMENTS: readonly TodayLabelPlacement[] = [
-  'bottom',
-  'top',
-  'right',
-  'left',
-  'bottom-right',
-  'bottom-left',
-  'top-right',
-  'top-left',
+  "bottom",
+  "top",
+  "right",
+  "left",
+  "bottom-right",
+  "bottom-left",
+  "top-right",
+  "top-left",
 ]
 
 const getPlacementAnchor = (star: ConstellationStar, placement: TodayLabelPlacement) => {
   const radius = STAR_BASE_RADIUS * star.scale
 
-  if (placement === 'bottom') {
+  if (placement === "bottom") {
     return { x: star.x, y: star.y + radius + LABEL_GAP, tx: -0.5, ty: 0 }
   }
-  if (placement === 'top') {
+  if (placement === "top") {
     return { x: star.x, y: star.y - radius - LABEL_GAP, tx: -0.5, ty: -1 }
   }
-  if (placement === 'right') {
+  if (placement === "right") {
     return { x: star.x + radius + LABEL_GAP, y: star.y, tx: 0, ty: -0.5 }
   }
-  if (placement === 'left') {
+  if (placement === "left") {
     return { x: star.x - radius - LABEL_GAP, y: star.y, tx: -1, ty: -0.5 }
   }
-  if (placement === 'bottom-right') {
+  if (placement === "bottom-right") {
     return { x: star.x + radius + LABEL_GAP, y: star.y + radius * DIAGONAL_Y_FACTOR, tx: 0, ty: 0 }
   }
-  if (placement === 'bottom-left') {
+  if (placement === "bottom-left") {
     return {
       x: star.x - radius - LABEL_GAP,
       y: star.y + radius * DIAGONAL_Y_FACTOR,
@@ -656,7 +663,7 @@ const getPlacementAnchor = (star: ConstellationStar, placement: TodayLabelPlacem
       ty: 0,
     }
   }
-  if (placement === 'top-right') {
+  if (placement === "top-right") {
     return {
       x: star.x + radius + LABEL_GAP,
       y: star.y - radius * DIAGONAL_Y_FACTOR,

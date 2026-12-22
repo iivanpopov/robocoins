@@ -1,16 +1,15 @@
-import { useParams } from '@tanstack/react-router'
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useParams } from "@tanstack/react-router"
+import { useEffect, useEffectEvent, useRef, useState } from "react"
 
-import type { CourseCategoryKey } from '#/api/types'
+import type { CourseCategoryKey } from "#/api/types"
+import { useForm } from "#/hooks/use-form"
 
-import { useForm } from '#/hooks/use-form'
-
-import { useCourseRecord } from '../../-hooks/use-course-record'
-import { ChangeCourseCategoryStateSchema } from '../../../-schemas'
+import { useCourseRecord } from "../../-hooks/use-course-record"
+import { ChangeCourseCategoryStateSchema } from "../../../-schemas"
 
 export const useCourseCategoryPage = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/courses/$courseId/category/',
+    from: "/_authorized/_admin/admin/courses/$courseId/category/",
   })
 
   const courseId = params.courseId
@@ -21,13 +20,13 @@ export const useCourseCategoryPage = () => {
   const courseData = useCourseRecord(courseId)
 
   const form = useForm<{ category: CourseCategoryKey }>({
-    initialValues: { category: courseData.course?.category ?? 'embedded' },
+    initialValues: { category: courseData.course?.category ?? "embedded" },
     schema: ChangeCourseCategoryStateSchema,
     shouldValidateOnChange: true,
   })
 
   const handleSyncCategory = useEffectEvent((category: CourseCategoryKey) => {
-    form.handleChange('category', category)
+    form.handleChange("category", category)
   })
 
   useEffect(() => {

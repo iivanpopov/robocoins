@@ -1,6 +1,6 @@
-import * as v from 'valibot'
+import * as v from "valibot"
 
-import { TeacherNameSchema } from './teacher-name'
+import { TeacherNameSchema } from "./teacher-name"
 
 export const TeacherRegistrationSchema = v.object({
   name: TeacherNameSchema,

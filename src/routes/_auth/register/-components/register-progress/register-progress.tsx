@@ -1,10 +1,10 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import { Progress } from '#/components/ui'
+import { Progress } from "#/components/ui"
 
-import { RegisterStep, TOTAL_REGISTER_STEPS } from '../../-constants'
+import { RegisterStep, TOTAL_REGISTER_STEPS } from "../../-constants"
 
-import styles from './register-progress.module.css'
+import styles from "./register-progress.module.css"
 
 type ProgressStep = Exclude<RegisterStep, typeof RegisterStep.Success>
 
@@ -30,8 +30,8 @@ export const RegisterProgress = ({ step }: RegisterProgressProps) => {
       className={styles.root}
       max={TOTAL_REGISTER_STEPS}
       value={currentStep}
-      aria-label={t('step.progress.label')}
-      aria-valuetext={t('step.progress', { current: currentStep, total: TOTAL_REGISTER_STEPS })}
+      aria-label={t("step.progress.label")}
+      aria-valuetext={t("step.progress", { current: currentStep, total: TOTAL_REGISTER_STEPS })}
     />
   )
 }

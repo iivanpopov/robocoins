@@ -1,26 +1,25 @@
-import { useNavigate, useParams } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useNavigate, useParams } from "@tanstack/react-router"
+import { useState } from "react"
 
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
-import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { useDisclosure } from '#/hooks/use-disclosure'
+import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
+import { useGetStudentByIdStudentStudentIdGet } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { useDisclosure } from "#/hooks/use-disclosure"
 
-import type { MembershipStudentCandidate } from '../../../../../-lib/membership'
-
-import { useMembershipOperations } from '../../../../../-hooks/use-membership-operations'
-import { combineCourseGroups } from '../../../../../-lib/combine-course-groups'
+import type { MembershipStudentCandidate } from "../../../../../-lib/membership"
+import { useMembershipOperations } from "../../../../../-hooks/use-membership-operations"
+import { combineCourseGroups } from "../../../../../-lib/combine-course-groups"
 
 export const useStudentGroupsPage = () => {
   const navigate = useNavigate()
   const params = useParams({
-    from: '/_authorized/_admin/admin/people/students/$studentId/groups/',
+    from: "/_authorized/_admin/admin/people/students/$studentId/groups/",
   })
 
   const studentId = params.studentId
 
-  const [addTargetValue, setAddTargetValue] = useState('')
-  const [transferSourceValue, setTransferSourceValue] = useState('')
-  const [transferTargetValue, setTransferTargetValue] = useState('')
+  const [addTargetValue, setAddTargetValue] = useState("")
+  const [transferSourceValue, setTransferSourceValue] = useState("")
+  const [transferTargetValue, setTransferTargetValue] = useState("")
   const [removalGroupId, setRemovalGroupId] = useState<number | null>(null)
   const removeDialog = useDisclosure()
   const transferDialog = useDisclosure()
@@ -52,9 +51,9 @@ export const useStudentGroupsPage = () => {
   const handleAdd = () => {
     if (!studentCandidate || !addTargetGroup || membership.state.isOperating) return
 
-    setAddTargetValue('')
+    setAddTargetValue("")
     void membership.functions.handleRun({
-      mode: 'add',
+      mode: "add",
       sourceGroupId: null,
       targetGroupId: addTargetGroup.id,
       students: [studentCandidate],
@@ -78,7 +77,7 @@ export const useStudentGroupsPage = () => {
     removeDialog.close()
     setRemovalGroupId(null)
     void membership.functions.handleRun({
-      mode: 'remove',
+      mode: "remove",
       sourceGroupId: removalGroup.id,
       targetGroupId: null,
       students: [studentCandidate],
@@ -105,10 +104,10 @@ export const useStudentGroupsPage = () => {
     const sourceGroupId = sourceGroup.id
     const targetGroupId = transferTargetGroup.id
     transferDialog.close()
-    setTransferSourceValue('')
-    setTransferTargetValue('')
+    setTransferSourceValue("")
+    setTransferTargetValue("")
     void membership.functions.handleRun({
-      mode: 'transfer',
+      mode: "transfer",
       sourceGroupId,
       targetGroupId,
       students: [studentCandidate],
@@ -130,12 +129,12 @@ export const useStudentGroupsPage = () => {
   }
 
   const handleLogin = () => {
-    window.location.assign('/login')
+    window.location.assign("/login")
   }
 
   const handleBack = () => {
     void navigate({
-      to: '/admin/people/students/$studentId',
+      to: "/admin/people/students/$studentId",
       params: { studentId },
     })
   }

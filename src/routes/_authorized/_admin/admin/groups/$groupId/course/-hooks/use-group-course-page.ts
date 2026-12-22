@@ -1,15 +1,15 @@
-import { useParams } from '@tanstack/react-router'
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useParams } from "@tanstack/react-router"
+import { useEffect, useEffectEvent, useRef, useState } from "react"
 
-import { useForm } from '#/hooks/use-form'
-import { isNotFoundError } from '#/routes/-lib/request-error'
+import { useForm } from "#/hooks/use-form"
+import { isNotFoundError } from "#/routes/-lib/request-error"
 
-import { useGroupWithCourse } from '../../-hooks/use-group-with-course'
-import { ChangeGroupCourseStateSchema } from '../../../-schemas'
+import { useGroupWithCourse } from "../../-hooks/use-group-with-course"
+import { ChangeGroupCourseStateSchema } from "../../../-schemas"
 
 export const useGroupCoursePage = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/groups/$groupId/course/',
+    from: "/_authorized/_admin/admin/groups/$groupId/course/",
   })
 
   const groupId = params.groupId
@@ -20,13 +20,13 @@ export const useGroupCoursePage = () => {
   const groupData = useGroupWithCourse(groupId)
 
   const form = useForm({
-    initialValues: { courseId: '' },
+    initialValues: { courseId: "" },
     schema: ChangeGroupCourseStateSchema,
     shouldValidateOnChange: true,
   })
 
   const handleSyncCourse = useEffectEvent((courseId: string) => {
-    form.handleChange('courseId', courseId)
+    form.handleChange("courseId", courseId)
   })
 
   useEffect(() => {

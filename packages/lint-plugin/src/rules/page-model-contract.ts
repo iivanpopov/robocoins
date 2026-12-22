@@ -1,8 +1,8 @@
-import { defineRule, type ESTree } from '@oxlint/plugins'
+import { defineRule, type ESTree } from "@oxlint/plugins"
 
-import { normalizePath } from '../lib/path'
+import { normalizePath } from "../lib/path"
 
-const PAGE_MODEL_ORDER = ['refs', 'state', 'queries', 'mutations', 'functions', 'features']
+const PAGE_MODEL_ORDER = ["refs", "state", "queries", "mutations", "functions", "features"]
 
 const isPageModelHookFile = (filename: string): boolean => {
   const normalized = normalizePath(filename)
@@ -10,7 +10,7 @@ const isPageModelHookFile = (filename: string): boolean => {
 }
 
 const unwrapExpression = (expr: ESTree.Expression): ESTree.Expression => {
-  if (expr.type === 'TSAsExpression' || expr.type === 'TSSatisfiesExpression') {
+  if (expr.type === "TSAsExpression" || expr.type === "TSSatisfiesExpression") {
     return unwrapExpression(expr.expression)
   }
   return expr
@@ -22,15 +22,15 @@ const getReturnedObject = (
   if (!fn.body) {
     return null
   }
-  if (fn.body.type !== 'BlockStatement') {
+  if (fn.body.type !== "BlockStatement") {
     const unwrapped = unwrapExpression(fn.body)
-    return unwrapped.type === 'ObjectExpression' ? unwrapped : null
+    return unwrapped.type === "ObjectExpression" ? unwrapped : null
   }
   for (let i = fn.body.body.length - 1; i >= 0; i -= 1) {
     const stmt = fn.body.body[i]
-    if (stmt?.type === 'ReturnStatement' && stmt.argument) {
+    if (stmt?.type === "ReturnStatement" && stmt.argument) {
       const unwrapped = unwrapExpression(stmt.argument)
-      return unwrapped.type === 'ObjectExpression' ? unwrapped : null
+      return unwrapped.type === "ObjectExpression" ? unwrapped : null
     }
   }
   return null
@@ -43,8 +43,8 @@ const validatePageModelReturn = (
   let lastOrderIndex = -1
 
   for (const prop of obj.properties) {
-    if (prop.type !== 'Property' || prop.key.type !== 'Identifier') {
-      report(prop, 'Page model return object may only contain standard group properties.')
+    if (prop.type !== "Property" || prop.key.type !== "Identifier") {
+      report(prop, "Page model return object may only contain standard group properties.")
       continue
     }
 
@@ -53,7 +53,7 @@ const validatePageModelReturn = (
     if (orderIndex === -1) {
       report(
         prop.key,
-        `Invalid page model group "${groupName}". Allowed groups: ${PAGE_MODEL_ORDER.join(', ')}.`,
+        `Invalid page model group "${groupName}". Allowed groups: ${PAGE_MODEL_ORDER.join(", ")}.`,
       )
       continue
     }
@@ -61,14 +61,14 @@ const validatePageModelReturn = (
     if (orderIndex <= lastOrderIndex) {
       report(
         prop.key,
-        `Page model group "${groupName}" is out of order. Expected order: ${PAGE_MODEL_ORDER.join(' -> ')}.`,
+        `Page model group "${groupName}" is out of order. Expected order: ${PAGE_MODEL_ORDER.join(" -> ")}.`,
       )
     }
     lastOrderIndex = orderIndex
 
-    if (groupName === 'functions' && prop.value.type === 'ObjectExpression') {
+    if (groupName === "functions" && prop.value.type === "ObjectExpression") {
       for (const fnProp of prop.value.properties) {
-        if (fnProp.type !== 'Property' || fnProp.key.type !== 'Identifier') {
+        if (fnProp.type !== "Property" || fnProp.key.type !== "Identifier") {
           continue
         }
         if (!/^handle[A-Z]/.test(fnProp.key.name)) {
@@ -84,9 +84,9 @@ const validatePageModelReturn = (
 
 export const pageModelContractRule = defineRule({
   meta: {
-    type: 'suggestion',
+    type: "suggestion",
     docs: {
-      description: 'Enforce page model return group keys, order, and handle* names in functions',
+      description: "Enforce page model return group keys, order, and handle* names in functions",
     },
     schema: [],
   },
@@ -112,12 +112,12 @@ export const pageModelContractRule = defineRule({
         if (!isPageModelHookFile(context.filename)) {
           return
         }
-        if (node.id.type !== 'Identifier' || !node.init) {
+        if (node.id.type !== "Identifier" || !node.init) {
           return
         }
         if (
-          node.init.type === 'ArrowFunctionExpression' ||
-          node.init.type === 'FunctionExpression'
+          node.init.type === "ArrowFunctionExpression" ||
+          node.init.type === "FunctionExpression"
         ) {
           checkFunction(node.id.name, node.init)
         }

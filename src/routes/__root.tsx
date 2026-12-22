@@ -1,12 +1,11 @@
-import { createRootRoute, Outlet } from '@tanstack/react-router'
-import { useLayoutEffect } from 'react'
+import { createRootRoute, Outlet } from "@tanstack/react-router"
+import { useLayoutEffect } from "react"
 
-import { usePrefersReducedMotion } from '#/hooks/use-reduced-motion'
-import { NotFoundComponent } from '#/routes/-components/not-found-component'
+import { usePrefersReducedMotion } from "#/hooks/use-reduced-motion"
+import { NotFoundComponent } from "#/routes/-components/not-found-component"
 
-import styles from './__root.module.css'
-
-import '#/assets/styles/global.css'
+import styles from "./__root.module.css"
+import "#/assets/styles/global.css"
 
 const RootComponent = () => {
   const reducedMotion = usePrefersReducedMotion()

@@ -88,39 +88,39 @@
   color: var(--muted-foreground);
 }
 
-.stage[data-status='added'],
-.stage[data-status='removed'] {
+.stage[data-status="added"],
+.stage[data-status="removed"] {
   background: var(--success-surface);
 }
 
-.stage[data-status='added'] .stageValue,
-.stage[data-status='removed'] .stageValue {
+.stage[data-status="added"] .stageValue,
+.stage[data-status="removed"] .stageValue {
   color: var(--success-text);
 }
 
-.stage[data-status='failed'] {
+.stage[data-status="failed"] {
   background: color-mix(in srgb, var(--error) 10%, transparent);
 }
 
-.stage[data-status='failed'] .stageValue {
+.stage[data-status="failed"] .stageValue {
   color: var(--error-text);
 }
 
-.stage[data-status='pending'],
-.stage[data-status='waiting'] {
+.stage[data-status="pending"],
+.stage[data-status="waiting"] {
   background: color-mix(in srgb, var(--background), var(--brand) 16%);
 }
 
-.stage[data-status='pending'] .stageValue,
-.stage[data-status='waiting'] .stageValue {
+.stage[data-status="pending"] .stageValue,
+.stage[data-status="waiting"] .stageValue {
   color: var(--foreground);
 }
 
-.stage[data-status='unknown'] {
+.stage[data-status="unknown"] {
   background: color-mix(in srgb, var(--background), var(--brand) 16%);
 }
 
-.stage[data-status='unknown'] .stageValue {
+.stage[data-status="unknown"] .stageValue {
   color: var(--foreground);
 }
 

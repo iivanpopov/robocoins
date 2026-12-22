@@ -1,6 +1,6 @@
-import type { CourseCategoryKey, CourseResponse } from '#/api/types'
+import type { CourseCategoryKey, CourseResponse } from "#/api/types"
 
-import type { RegisterDraft } from '../-schemas'
+import type { RegisterDraft } from "../-schemas"
 
 export const getSelectedCoursesOutsideCategory = (
   courses: CourseResponse[],

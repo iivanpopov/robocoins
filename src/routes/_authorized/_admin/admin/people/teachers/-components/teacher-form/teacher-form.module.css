@@ -18,7 +18,7 @@
   border-radius: var(--control-radius);
 }
 
-.note > [aria-hidden='true'] {
+.note > [aria-hidden="true"] {
   flex-shrink: 0;
   font-size: 1.125rem;
   color: var(--foreground);

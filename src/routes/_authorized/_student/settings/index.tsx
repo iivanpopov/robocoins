@@ -1,13 +1,13 @@
-import { TranslateProvider } from '@kanjou/react'
-import { createFileRoute, useRouteContext, useSearch } from '@tanstack/react-router'
-import messages from 'virtual:kanjou/uk/settings'
+import { TranslateProvider } from "@kanjou/react"
+import { createFileRoute, useRouteContext, useSearch } from "@tanstack/react-router"
+import messages from "virtual:kanjou/uk/settings"
 
-import { validateGoogleSettingsSearch } from '#/routes/-features/google-oauth'
-import { SettingsScreen, StudentCredentialsField } from '#/routes/-features/settings'
+import { validateGoogleSettingsSearch } from "#/routes/-features/google-oauth"
+import { SettingsScreen, StudentCredentialsField } from "#/routes/-features/settings"
 
 const StudentSettingsPage = () => {
-  const context = useRouteContext({ from: '/_authorized' })
-  const search = useSearch({ from: '/_authorized/_student/settings/' })
+  const context = useRouteContext({ from: "/_authorized" })
+  const search = useSearch({ from: "/_authorized/_student/settings/" })
 
   const userId = context.user?.user_id ?? null
 
@@ -22,7 +22,7 @@ const StudentSettingsPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_student/settings/')({
+export const Route = createFileRoute("/_authorized/_student/settings/")({
   validateSearch: validateGoogleSettingsSearch,
   component: StudentSettingsPage,
 })

@@ -1,19 +1,18 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { useNavigate } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useQueryClient } from "@tanstack/react-query"
+import { useNavigate } from "@tanstack/react-router"
+import { useState } from "react"
 
-import type { CourseCategoryKey, StudentProfileResponse } from '#/api/types'
+import type { CourseCategoryKey, StudentProfileResponse } from "#/api/types"
+import { useCreateStudentStudentRegisterPost } from "#/api/hooks/useCreateStudentStudentRegisterPost"
+import { getAllStudentsStudentGetQueryKey } from "#/api/hooks/useGetAllStudentsStudentGet"
+import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
+import { useForm } from "#/hooks/use-form"
+import { AVATARS, UKRAINIAN_LOCALE } from "#/routes/-constants"
 
-import { useCreateStudentStudentRegisterPost } from '#/api/hooks/useCreateStudentStudentRegisterPost'
-import { getAllStudentsStudentGetQueryKey } from '#/api/hooks/useGetAllStudentsStudentGet'
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
-import { useForm } from '#/hooks/use-form'
-import { AVATARS, UKRAINIAN_LOCALE } from '#/routes/-constants'
-
-import { type RegisterStudentForm, RegisterStudentFormSchema } from '../-schemas'
-import { useCopyAccessCode } from '../../-hooks/use-copy-access-code'
-import { combineCourseGroups } from '../../-lib/combine-course-groups'
-import { invalidateStudentCaches } from '../../-lib/invalidate-student-caches'
+import { type RegisterStudentForm, RegisterStudentFormSchema } from "../-schemas"
+import { useCopyAccessCode } from "../../-hooks/use-copy-access-code"
+import { combineCourseGroups } from "../../-lib/combine-course-groups"
+import { invalidateStudentCaches } from "../../-lib/invalidate-student-caches"
 
 interface CreatedStudent {
   id: number
@@ -26,7 +25,7 @@ export const useRegisterStudentPage = () => {
   const queryClient = useQueryClient()
 
   const [created, setCreated] = useState<CreatedStudent | null>(null)
-  const [categoryFilter, setCategoryFilter] = useState<CourseCategoryKey | 'all'>('all')
+  const [categoryFilter, setCategoryFilter] = useState<CourseCategoryKey | "all">("all")
   const [courseFilter, setCourseFilter] = useState<number | null>(null)
 
   const coursesQuery = useGetCoursesCourseGet()
@@ -37,14 +36,14 @@ export const useRegisterStudentPage = () => {
     },
   })
 
-  const initialValues: RegisterStudentForm = { name: '', avatar: AVATARS[0], groupIds: [] }
+  const initialValues: RegisterStudentForm = { name: "", avatar: AVATARS[0], groupIds: [] }
   const form = useForm({
     initialValues,
     schema: RegisterStudentFormSchema,
     shouldValidateOnChange: true,
   })
 
-  const clipboard = useCopyAccessCode(created?.accessCode ?? '')
+  const clipboard = useCopyAccessCode(created?.accessCode ?? "")
   const studentName = form.values.name
 
   const handleSubmit = form.handleSubmit(async (value) => {
@@ -86,15 +85,15 @@ export const useRegisterStudentPage = () => {
 
   const handleGroupToggle = (groupId: number) => {
     if (createMutation.isPending || created) return
-    const groupIds = form.getValue('groupIds')
+    const groupIds = form.getValue("groupIds")
     const nextGroupIds = groupIds.includes(groupId)
       ? groupIds.filter((candidate) => candidate !== groupId)
       : [...groupIds, groupId]
-    form.handleChange('groupIds', nextGroupIds)
+    form.handleChange("groupIds", nextGroupIds)
   }
 
   const handleBack = () => {
-    void navigate({ to: '/admin/people/students' })
+    void navigate({ to: "/admin/people/students" })
   }
 
   const handleRetryGroups = () => {
@@ -104,7 +103,7 @@ export const useRegisterStudentPage = () => {
   const groups = combineCourseGroups(coursesQuery.data)
   const categories = [...new Set(groups.map((group) => group.category))]
   const categoryGroups = groups.filter(
-    (group) => categoryFilter === 'all' || group.category === categoryFilter,
+    (group) => categoryFilter === "all" || group.category === categoryFilter,
   )
   const courses = [
     ...new Map(
@@ -115,7 +114,7 @@ export const useRegisterStudentPage = () => {
     ).values(),
   ]
   const filteredGroups = groups.filter((group) => {
-    const matchesCategory = categoryFilter === 'all' || group.category === categoryFilter
+    const matchesCategory = categoryFilter === "all" || group.category === categoryFilter
     const matchesCourse = courseFilter === null || group.courseId === courseFilter
 
     return matchesCategory && matchesCourse
@@ -145,7 +144,7 @@ export const useRegisterStudentPage = () => {
       handleSubmit,
       handleRetrySubmit,
       handleGroupToggle,
-      handleCategoryChange: (category: CourseCategoryKey | 'all') => {
+      handleCategoryChange: (category: CourseCategoryKey | "all") => {
         setCategoryFilter(category)
         setCourseFilter(null)
       },

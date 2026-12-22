@@ -4,8 +4,8 @@ export const AMOUNT_INPUT_MAX_LENGTH = 12
 export const TARIFF_INPUT_MAX_LENGTH = 10
 
 export const OperationBatchKind = {
-  Initial: 'Initial',
-  Retry: 'Retry',
+  Initial: "Initial",
+  Retry: "Retry",
 } as const
 
 export type OperationBatchKind = (typeof OperationBatchKind)[keyof typeof OperationBatchKind]

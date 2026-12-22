@@ -1,9 +1,8 @@
-import type { UserRoleKey } from '#/api/types'
-import type { GoogleSettingsNotice } from '#/routes/-features/google-oauth'
+import type { UserRoleKey } from "#/api/types"
+import type { GoogleSettingsNotice } from "#/routes/-features/google-oauth"
+import { getSettingsPathByRole } from "#/routes/-lib/get-settings-path"
 
-import { getSettingsPathByRole } from '#/routes/-lib/get-settings-path'
-
-import { GOOGLE_NOTICE_PARAM } from '../-constants'
+import { GOOGLE_NOTICE_PARAM } from "../-constants"
 
 export const getSettingsPath = (role?: UserRoleKey, notice?: GoogleSettingsNotice) => {
   const basePath = getSettingsPathByRole(role)

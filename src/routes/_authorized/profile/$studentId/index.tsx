@@ -1,22 +1,22 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, notFound } from '@tanstack/react-router'
-import * as v from 'valibot'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, notFound } from "@tanstack/react-router"
+import * as v from "valibot"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
 
-import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { IconButton, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components/inline-error'
-import { Page } from '#/routes/-components/page'
-import { queryClient } from '#/routes/-lib/query'
-import { isNotFoundError } from '#/routes/-lib/request-error'
-import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
-import { StudentNotFound } from '#/routes/_authorized/-components/student-not-found'
-import { StudentProfile } from '#/routes/_authorized/-components/student-profile'
+import { getStudentByIdStudentStudentIdGetQueryOptions } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { IconButton, Loader } from "#/components/ui"
+import { InlineError } from "#/routes/-components/inline-error"
+import { Page } from "#/routes/-components/page"
+import { queryClient } from "#/routes/-lib/query"
+import { isNotFoundError } from "#/routes/-lib/request-error"
+import { AchievementsPreview } from "#/routes/_authorized/-components/achievements-preview"
+import { StudentNotFound } from "#/routes/_authorized/-components/student-not-found"
+import { StudentProfile } from "#/routes/_authorized/-components/student-profile"
 
-import { usePublicProfilePage } from './-hooks/use-public-profile-page'
+import { usePublicProfilePage } from "./-hooks/use-public-profile-page"
 
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const StudentParamsSchema = v.object({
   studentId: v.pipe(
@@ -37,14 +37,14 @@ const PublicProfilePage = () => {
     <StudentProfile.Root>
       <StudentProfile.Sky />
       <Page.Header position="center">
-        <IconButton onClick={functions.handleBack} title={t('history.back')}>
+        <IconButton onClick={functions.handleBack} title={t("history.back")}>
           <ArrowLeftBoldIcon />
         </IconButton>
       </Page.Header>
       {queries.student.isPending && <Loader grow className={styles.loader} />}
       {queries.student.isError && (
         <InlineError onRetry={functions.handleRetry} isRetrying={queries.student.isFetching}>
-          {t('group.error')}
+          {t("group.error")}
         </InlineError>
       )}
       {!!state.profile && (
@@ -58,7 +58,7 @@ const PublicProfilePage = () => {
           <AchievementsPreview.Root variant="profile">
             <AchievementsPreview.Header>
               <AchievementsPreview.Title>
-                {t('achievements.preview.title')}
+                {t("achievements.preview.title")}
               </AchievementsPreview.Title>
             </AchievementsPreview.Header>
             <AchievementsPreview.Earned studentId={state.profile.id} />
@@ -70,11 +70,11 @@ const PublicProfilePage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/profile/$studentId/')({
+export const Route = createFileRoute("/_authorized/profile/$studentId/")({
   params: {
     parse: (params) => {
       const result = v.safeParse(StudentParamsSchema, params)
-      if (!result.success) throw notFound({ routeId: '__root__' })
+      if (!result.success) throw notFound({ routeId: "__root__" })
       return result.output
     },
   },

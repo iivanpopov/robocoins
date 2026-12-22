@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react"
 
-import InfoBoldIcon from '~icons/ph/info-bold'
+import InfoBoldIcon from "~icons/ph/info-bold"
 
-import styles from './local-draft-notice.module.css'
+import styles from "./local-draft-notice.module.css"
 
 export interface LocalDraftNoticeProps {
   title: string

@@ -22,7 +22,7 @@
     color: var(--muted-foreground);
   }
 
-  &[aria-invalid='true'],
+  &[aria-invalid="true"],
   &[data-invalid] {
     background: var(--error-surface);
   }
@@ -33,11 +33,11 @@
     opacity: 0.5;
   }
 
-  &[data-ui-size='sm'] {
+  &[data-ui-size="sm"] {
     --control-size: var(--control-sm);
   }
 
-  &[data-ui-size='lg'] {
+  &[data-ui-size="lg"] {
     --control-size: var(--control-lg);
 
     font-size: 1.25rem;

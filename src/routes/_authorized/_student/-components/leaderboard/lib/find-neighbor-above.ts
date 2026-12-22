@@ -1,4 +1,4 @@
-import type { BalanceLeaderboardEntry } from '#/api/types'
+import type { BalanceLeaderboardEntry } from "#/api/types"
 
 export const findNeighborAbove = (entries: BalanceLeaderboardEntry[], rank: number) => {
   let closest: BalanceLeaderboardEntry | null = null

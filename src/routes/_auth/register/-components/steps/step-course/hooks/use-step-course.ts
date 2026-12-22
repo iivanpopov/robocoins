@@ -1,19 +1,18 @@
-import { useNavigate, useSearch } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useNavigate, useSearch } from "@tanstack/react-router"
+import { useState } from "react"
 
-import type { CourseCategoryKey } from '#/api/types'
+import type { CourseCategoryKey } from "#/api/types"
+import { useGetCoursesCourseGet } from "#/api/hooks"
 
-import { useGetCoursesCourseGet } from '#/api/hooks'
-
-import { RegisterStep } from '../../../../-constants'
-import { useRegisterCategoryStep } from '../../../../-hooks/use-register-category-step'
-import { filterGroupIdsByCourses } from '../../../../-lib/filter-group-ids'
-import { getSelectedCoursesOutsideCategory } from '../../../../-lib/get-selected-courses-outside-category'
-import { useRegisterDraft } from '../../../register-provider'
+import { RegisterStep } from "../../../../-constants"
+import { useRegisterCategoryStep } from "../../../../-hooks/use-register-category-step"
+import { filterGroupIdsByCourses } from "../../../../-lib/filter-group-ids"
+import { getSelectedCoursesOutsideCategory } from "../../../../-lib/get-selected-courses-outside-category"
+import { useRegisterDraft } from "../../../register-provider"
 
 export const useStepCourse = () => {
-  const navigate = useNavigate({ from: '/register' })
-  const search = useSearch({ from: '/_auth/register' })
+  const navigate = useNavigate({ from: "/register" })
+  const search = useSearch({ from: "/_auth/register" })
 
   const register = useRegisterDraft()
   const navigation = useRegisterCategoryStep()
@@ -42,7 +41,7 @@ export const useStepCourse = () => {
     }
     if (!selectedGroup) {
       void navigate({
-        search: { step: RegisterStep.Course, category: navigation.category, drawer: 'group' },
+        search: { step: RegisterStep.Course, category: navigation.category, drawer: "group" },
         resetScroll: false,
       })
       return
@@ -68,7 +67,7 @@ export const useStepCourse = () => {
       groupIds: filterGroupIdsByCourses(selectedCourses, register.state.groupIds),
     })
     await navigate({
-      search: { step: RegisterStep.Course, category: navigation.category, drawer: 'group' },
+      search: { step: RegisterStep.Course, category: navigation.category, drawer: "group" },
       resetScroll: false,
     })
   }
@@ -88,7 +87,7 @@ export const useStepCourse = () => {
       selectedCourseId: selectedCourse?.id,
       selectedGroup,
       hasSelectionError: errorCategory === navigation.category && !selectedCourse,
-      isDrawerOpen: search.drawer === 'group',
+      isDrawerOpen: search.drawer === "group",
       category: navigation.category,
       index: navigation.index,
       total: navigation.total,

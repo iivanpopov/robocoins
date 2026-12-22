@@ -1,1 +1,1 @@
-export { RegisterProgress } from './register-progress'
+export { RegisterProgress } from "./register-progress"

@@ -1,7 +1,7 @@
-import { useTranslate } from '@kanjou/react'
-import { Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { Link } from "@tanstack/react-router"
 
-import { UserCard } from '#/routes/-components/user-card'
+import { UserCard } from "#/routes/-components/user-card"
 
 export interface GroupTeacherRowProps {
   userId: number
@@ -18,9 +18,9 @@ export const GroupTeacherRow = ({ name, userId, className }: GroupTeacherRowProp
       <UserCard.Content>
         {!!name && <UserCard.Name>{name}</UserCard.Name>}
         {!name && (
-          <UserCard.Name>{t('admin.groups.teacher-unknown', { id: userId })}</UserCard.Name>
+          <UserCard.Name>{t("admin.groups.teacher-unknown", { id: userId })}</UserCard.Name>
         )}
-        <UserCard.Description>{t('role.teacher')}</UserCard.Description>
+        <UserCard.Description>{t("role.teacher")}</UserCard.Description>
       </UserCard.Content>
     </>
   )
@@ -40,7 +40,7 @@ export const GroupTeacherRow = ({ name, userId, className }: GroupTeacherRowProp
         <Link
           to="/admin/people/teachers/$userId"
           params={{ userId: userId }}
-          aria-label={t('profile.open-label', { name: name })}
+          aria-label={t("profile.open-label", { name: name })}
         />
       }
     >

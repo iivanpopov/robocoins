@@ -1,4 +1,4 @@
-export { Card } from './card'
+export { Card } from "./card"
 export type {
   CardActionsProps,
   CardBodyProps,
@@ -10,4 +10,4 @@ export type {
   CardRootProps,
   CardRowProps,
   CardTitleProps,
-} from './card'
+} from "./card"

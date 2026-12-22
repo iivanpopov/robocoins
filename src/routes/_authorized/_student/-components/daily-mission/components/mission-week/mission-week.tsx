@@ -1,17 +1,16 @@
-import { useTranslate } from '@kanjou/react'
-import { Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { Link } from "@tanstack/react-router"
 
-import StarFourBoldIcon from '~icons/ph/star-four-bold'
+import StarFourBoldIcon from "~icons/ph/star-four-bold"
 
-import type { DailyTaskResponse, StreakResponse } from '#/api/types'
+import type { DailyTaskResponse, StreakResponse } from "#/api/types"
+import { WEEKDAYS } from "#/routes/-constants"
+import { SpaceBackground } from "#/routes/_authorized/-components/space-background"
+import { getMissionWeek } from "#/routes/_authorized/-lib/get-mission-week"
 
-import { WEEKDAYS } from '#/routes/-constants'
-import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
-import { getMissionWeek } from '#/routes/_authorized/-lib/get-mission-week'
+import { getTodayLabelPosition, getWeeklyConstellation } from "../../lib/weekly-constellation"
 
-import { getTodayLabelPosition, getWeeklyConstellation } from '../../lib/weekly-constellation'
-
-import styles from '../../daily-mission.module.css'
+import styles from "../../daily-mission.module.css"
 
 interface MissionWeekProps {
   task?: DailyTaskResponse
@@ -34,7 +33,7 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
         className={styles.portal}
         style={{
           clipPath:
-            'polygon(0% 7%, 32% 7%, 38% 2%, 90% 2%, 96% 7%, 100% 7%, 100% 93%, 68% 93%, 62% 98%, 10% 98%, 4% 93%, 0% 93%)',
+            "polygon(0% 7%, 32% 7%, 38% 2%, 90% 2%, 96% 7%, 100% 7%, 100% 93%, 68% 93%, 62% 98%, 10% 98%, 4% 93%, 0% 93%)",
         }}
       >
         <SpaceBackground className={styles.portalSpace} variant="home" />
@@ -47,12 +46,12 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
               top: `${(todayLabel.y / 480) * 100}%`,
             }}
           >
-            {t('daily-mission.today')}
+            {t("daily-mission.today")}
           </span>
         )}
         <ol
           className={styles.stars}
-          aria-label={t('daily-mission.constellation.label', {
+          aria-label={t("daily-mission.constellation.label", {
             name: t(`daily-mission.constellation.${constellation.name}`),
           })}
         >
@@ -63,7 +62,7 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
             return (
               <li
                 key={day}
-                aria-current={i === weekday && 'date'}
+                aria-current={i === weekday && "date"}
                 className={styles.constellationNode}
                 data-past-unknown={(weekday !== undefined && i < weekday) || undefined}
                 data-today={i === weekday || undefined}
@@ -93,10 +92,10 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
                 </span>
                 <span className={styles.dayLabel}>
                   {t(day)}
-                  {i === weekday && t('daily-mission.day.today')}
-                  {!!week.completedDays[i] && t('daily-mission.day.completed')}
-                  {i === weekday && !isCompleted && t('daily-mission.day.pending')}
-                  {i !== weekday && !week.completedDays[i] && t('daily-mission.day.unlit')}
+                  {i === weekday && t("daily-mission.day.today")}
+                  {!!week.completedDays[i] && t("daily-mission.day.completed")}
+                  {i === weekday && !isCompleted && t("daily-mission.day.pending")}
+                  {i !== weekday && !week.completedDays[i] && t("daily-mission.day.unlit")}
                 </span>
               </li>
             )
@@ -115,10 +114,10 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
         <Link
           to="/daily-mission"
           className={styles.portalLink}
-          aria-label={t('daily-mission.start.label')}
+          aria-label={t("daily-mission.start.label")}
         />
       </div>
-      {!isCompleted && <p className={styles.hint}>{t('daily-mission.stars.hint')}</p>}
+      {!isCompleted && <p className={styles.hint}>{t("daily-mission.stars.hint")}</p>}
     </div>
   )
 }

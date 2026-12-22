@@ -1,2 +1,2 @@
-export { NavigationShell, type NavigationShellProps } from './navigation-shell'
-export type { NavigationItem } from './lib/get-active-path'
+export { NavigationShell, type NavigationShellProps } from "./navigation-shell"
+export type { NavigationItem } from "./lib/get-active-path"

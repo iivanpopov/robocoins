@@ -1,8 +1,8 @@
-import { type RefObject, useEffect, useRef } from 'react'
+import { type RefObject, useEffect, useRef } from "react"
 
-import { prefersReducedMotion } from '#/lib/motion'
+import { prefersReducedMotion } from "#/lib/motion"
 
-import { getCameraProgress } from '../-lib/map-motion'
+import { getCameraProgress } from "../-lib/map-motion"
 
 type Camera = { x: number; y: number; zoom: number }
 

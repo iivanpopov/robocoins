@@ -1,31 +1,31 @@
-import StarFourBoldIcon from '~icons/ph/star-four-bold'
+import StarFourBoldIcon from "~icons/ph/star-four-bold"
 
-import { Avatar, type AvatarProps } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { AVATARS } from '#/routes/-constants'
-import { isAvatarRing } from '#/routes/-lib/avatar-ring'
-import { getAvatarUrl } from '#/routes/-lib/get-image-url'
-import { getInitial } from '#/routes/-lib/get-initial'
+import { Avatar, type AvatarProps } from "#/components/ui"
+import { cn } from "#/lib/cn"
+import { AVATARS } from "#/routes/-constants"
+import { isAvatarRing } from "#/routes/-lib/avatar-ring"
+import { getAvatarUrl } from "#/routes/-lib/get-image-url"
+import { getInitial } from "#/routes/-lib/get-initial"
 
-import { FLAME_PATH } from './constants'
+import { FLAME_PATH } from "./constants"
 
-import styles from './user-avatar.module.css'
+import styles from "./user-avatar.module.css"
 
 export interface UserAvatarProps {
   name: string
   avatar?: string | null
   avatarRing?: string | null
-  size?: AvatarProps['size']
+  size?: AvatarProps["size"]
   className?: string
 }
 
 export const UserAvatar = ({ avatar, avatarRing, size, className, name }: UserAvatarProps) => {
   const knownAvatar = AVATARS.find((candidate) => candidate === avatar)
-  const ring = isAvatarRing(avatarRing) ? avatarRing : 'none'
+  const ring = isAvatarRing(avatarRing) ? avatarRing : "none"
 
   return (
     <Avatar.Root
-      size={size ?? 'md'}
+      size={size ?? "md"}
       className={cn(styles.avatar, className)}
       data-avatar-ring={ring}
     >
@@ -33,9 +33,9 @@ export const UserAvatar = ({ avatar, avatarRing, size, className, name }: UserAv
       <Avatar.Fallback role="img" aria-label={name}>
         {getInitial(name)}
       </Avatar.Fallback>
-      {ring !== 'none' && (
+      {ring !== "none" && (
         <span className={styles.effect} aria-hidden="true">
-          {ring === 'outline' && (
+          {ring === "outline" && (
             <span className={styles.fire} data-effect-part="flame">
               <svg
                 className={styles.flameShape}
@@ -51,13 +51,13 @@ export const UserAvatar = ({ avatar, avatarRing, size, className, name }: UserAv
               </svg>
             </span>
           )}
-          {ring === 'double' && (
+          {ring === "double" && (
             <span className={styles.aurora} data-effect-part="aurora">
               <span className={cn(styles.auroraBand, styles.bandTop)} />
               <span className={cn(styles.auroraBand, styles.bandBottom)} />
             </span>
           )}
-          {ring === 'star' && (
+          {ring === "star" && (
             <>
               <StarFourBoldIcon className={styles.starTop} />
               <StarFourBoldIcon className={styles.starRight} />

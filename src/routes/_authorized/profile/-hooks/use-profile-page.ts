@@ -1,44 +1,43 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { useBlocker, useNavigate, useRouteContext, useRouter } from '@tanstack/react-router'
-import { useEffect, useRef, useState } from 'react'
-import * as v from 'valibot'
+import { useQueryClient } from "@tanstack/react-query"
+import { useBlocker, useNavigate, useRouteContext, useRouter } from "@tanstack/react-router"
+import { useEffect, useRef, useState } from "react"
+import * as v from "valibot"
 
-import type { StudentProfileResponse } from '#/api/types'
-
-import { useEditStudentAvatarRingStudentStudentIdAvatarRingPatch } from '#/api/hooks/useEditStudentAvatarRingStudentStudentIdAvatarRingPatch'
-import { useEditStudentAvatarStudentStudentIdAvatarPatch } from '#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch'
-import { useEditStudentNicknameStudentStudentIdNicknamePatch } from '#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch'
-import { getAllStudentsStudentGetQueryKey } from '#/api/hooks/useGetAllStudentsStudentGet'
-import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from '#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet'
-import { getCurrentUserAuthMeGetQueryKey } from '#/api/hooks/useGetCurrentUserAuthMeGet'
+import type { StudentProfileResponse } from "#/api/types"
+import { useEditStudentAvatarRingStudentStudentIdAvatarRingPatch } from "#/api/hooks/useEditStudentAvatarRingStudentStudentIdAvatarRingPatch"
+import { useEditStudentAvatarStudentStudentIdAvatarPatch } from "#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch"
+import { useEditStudentNicknameStudentStudentIdNicknamePatch } from "#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch"
+import { getAllStudentsStudentGetQueryKey } from "#/api/hooks/useGetAllStudentsStudentGet"
+import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from "#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet"
+import { getCurrentUserAuthMeGetQueryKey } from "#/api/hooks/useGetCurrentUserAuthMeGet"
 import {
   getStudentByIdStudentStudentIdGetQueryKey,
   useGetStudentByIdStudentStudentIdGet,
-} from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { invalidateQueries } from '#/lib/invalidate-queries'
+} from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { invalidateQueries } from "#/lib/invalidate-queries"
 import {
   type AvailableAvatarRing,
   type Avatar,
   type AvatarRing,
   AVATARS,
-} from '#/routes/-constants'
-import { isAvatarRing, isAvatarRingAvailable } from '#/routes/-lib/avatar-ring'
-import { StudentNicknameSchema } from '#/routes/-schemas'
+} from "#/routes/-constants"
+import { isAvatarRing, isAvatarRingAvailable } from "#/routes/-lib/avatar-ring"
+import { StudentNicknameSchema } from "#/routes/-schemas"
 
 import {
   PROFILE_FIELDS,
   type ProfileEditorTab,
   type ProfileField,
   type ProfileFieldSaveState,
-} from '../-lib/profile-editor'
+} from "../-lib/profile-editor"
 
 const AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS = 400
 
 const INITIAL_FIELD_SAVE_STATES: Record<ProfileField, ProfileFieldSaveState> = {
-  nickname: 'idle',
-  avatar: 'idle',
-  ring: 'idle',
+  nickname: "idle",
+  avatar: "idle",
+  ring: "idle",
 }
 
 const getPersistedAvatar = (profile: StudentProfileResponse | null): Avatar => {
@@ -47,7 +46,7 @@ const getPersistedAvatar = (profile: StudentProfileResponse | null): Avatar => {
 
 const getPersistedRing = (profile: StudentProfileResponse | null): AvatarRing => {
   const ring = profile?.avatar_ring
-  return isAvatarRing(ring) ? ring : 'none'
+  return isAvatarRing(ring) ? ring : "none"
 }
 
 const hasProfileChanges = (
@@ -59,7 +58,7 @@ const hasProfileChanges = (
 ) => {
   return (
     isEditing &&
-    (nicknameDraft.trim() !== (profile?.name ?? '') ||
+    (nicknameDraft.trim() !== (profile?.name ?? "") ||
       avatarDraft !== getPersistedAvatar(profile) ||
       ringDraft !== getPersistedRing(profile))
   )
@@ -67,7 +66,7 @@ const hasProfileChanges = (
 
 export const useProfilePage = () => {
   const navigate = useNavigate()
-  const context = useRouteContext({ from: '/_authorized' })
+  const context = useRouteContext({ from: "/_authorized" })
   const router = useRouter()
   const queryClient = useQueryClient()
 
@@ -84,10 +83,10 @@ export const useProfilePage = () => {
   })
 
   const editing = useDisclosure()
-  const [activeTab, setActiveTab] = useState<ProfileEditorTab>('avatar')
-  const [nicknameDraft, setNicknameDraft] = useState('')
+  const [activeTab, setActiveTab] = useState<ProfileEditorTab>("avatar")
+  const [nicknameDraft, setNicknameDraft] = useState("")
   const [avatarDraft, setAvatarDraft] = useState<Avatar>(AVATARS[0])
-  const [ringDraft, setRingDraft] = useState<AvatarRing>('none')
+  const [ringDraft, setRingDraft] = useState<AvatarRing>("none")
   const [fieldSaveStates, setFieldSaveStates] =
     useState<Record<ProfileField, ProfileFieldSaveState>>(INITIAL_FIELD_SAVE_STATES)
 
@@ -133,7 +132,7 @@ export const useProfilePage = () => {
       handleCancelEditing()
       return
     }
-    void navigate({ to: '/' })
+    void navigate({ to: "/" })
   }
 
   const handleRetry = () => {
@@ -145,7 +144,7 @@ export const useProfilePage = () => {
     setNicknameDraft(profile.name)
     setAvatarDraft(persistedAvatar)
     setRingDraft(persistedRing)
-    setActiveTab('avatar')
+    setActiveTab("avatar")
     setFieldSaveStates(INITIAL_FIELD_SAVE_STATES)
     editing.open()
   }
@@ -157,7 +156,7 @@ export const useProfilePage = () => {
     setNicknameDraft(persistedNickname)
     setAvatarDraft(persistedAvatar)
     setRingDraft(persistedRing)
-    setActiveTab('avatar')
+    setActiveTab("avatar")
     setFieldSaveStates(INITIAL_FIELD_SAVE_STATES)
     editing.close()
   }
@@ -165,20 +164,20 @@ export const useProfilePage = () => {
   const handleNicknameChange = (value: string) => {
     if (nicknameMutation.isPending) return
     setNicknameDraft(value)
-    resetFieldSaveState('nickname')
+    resetFieldSaveState("nickname")
   }
 
   const savePersonalizationField = async (
-    field: 'avatar' | 'ring',
+    field: "avatar" | "ring",
     value: Avatar | AvailableAvatarRing,
     version: number,
   ) => {
     const path = { student_id: studentId }
     inFlightRef.current[field] += 1
-    setFieldSaveStates((current) => ({ ...current, [field]: 'pending' }))
+    setFieldSaveStates((current) => ({ ...current, [field]: "pending" }))
     try {
       const data =
-        field === 'avatar'
+        field === "avatar"
           ? await avatarMutation.mutateAsync({ path, body: { new_avatar: value } })
           : await ringMutation.mutateAsync({ path, body: { new_avatar: value } })
       if (fieldVersionsRef.current[field] !== version) return
@@ -186,11 +185,11 @@ export const useProfilePage = () => {
         getStudentByIdStudentStudentIdGetQueryKey({ path: { student_id: studentId } }),
         data,
       )
-      setFieldSaveStates((current) => ({ ...current, [field]: 'saved' }))
+      setFieldSaveStates((current) => ({ ...current, [field]: "saved" }))
       await syncProfileCaches()
     } catch {
       if (fieldVersionsRef.current[field] === version) {
-        setFieldSaveStates((current) => ({ ...current, [field]: 'error' }))
+        setFieldSaveStates((current) => ({ ...current, [field]: "error" }))
       }
     } finally {
       inFlightRef.current[field] -= 1
@@ -202,11 +201,11 @@ export const useProfilePage = () => {
     setAvatarDraft(avatar)
     clearTimeout(avatarTimeoutRef.current)
 
-    if (!inFlightRef.current.avatar) resetFieldSaveState('avatar')
+    if (!inFlightRef.current.avatar) resetFieldSaveState("avatar")
     if (avatar === persistedAvatar && !inFlightRef.current.avatar) return
 
     avatarTimeoutRef.current = setTimeout(() => {
-      void savePersonalizationField('avatar', avatar, version)
+      void savePersonalizationField("avatar", avatar, version)
     }, AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS)
   }
 
@@ -216,11 +215,11 @@ export const useProfilePage = () => {
     setRingDraft(ring)
     clearTimeout(ringTimeoutRef.current)
 
-    if (!inFlightRef.current.ring) resetFieldSaveState('ring')
+    if (!inFlightRef.current.ring) resetFieldSaveState("ring")
     if (ring === persistedRing && !inFlightRef.current.ring) return
 
     ringTimeoutRef.current = setTimeout(() => {
-      void savePersonalizationField('ring', ring, version)
+      void savePersonalizationField("ring", ring, version)
     }, AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS)
   }
 
@@ -232,19 +231,19 @@ export const useProfilePage = () => {
     if (nicknameMutation.isPending || !profile) return
     const result = v.safeParse(StudentNicknameSchema, nicknameDraft)
     if (!result.success) {
-      setFieldSaveStates((current) => ({ ...current, nickname: 'error' }))
+      setFieldSaveStates((current) => ({ ...current, nickname: "error" }))
       return
     }
     if (result.output === persistedNickname) {
       setNicknameDraft(persistedNickname)
-      resetFieldSaveState('nickname')
+      resetFieldSaveState("nickname")
       return
     }
     void saveNickname(result.output)
   }
 
   const saveNickname = async (nickname: string) => {
-    setFieldSaveStates((current) => ({ ...current, nickname: 'pending' }))
+    setFieldSaveStates((current) => ({ ...current, nickname: "pending" }))
     try {
       const data = await nicknameMutation.mutateAsync({
         path: { student_id: studentId },
@@ -255,10 +254,10 @@ export const useProfilePage = () => {
         data,
       )
       setNicknameDraft(data.name)
-      setFieldSaveStates((current) => ({ ...current, nickname: 'saved' }))
+      setFieldSaveStates((current) => ({ ...current, nickname: "saved" }))
       await syncProfileCaches()
     } catch {
-      setFieldSaveStates((current) => ({ ...current, nickname: 'error' }))
+      setFieldSaveStates((current) => ({ ...current, nickname: "error" }))
     }
   }
 
@@ -266,9 +265,9 @@ export const useProfilePage = () => {
     await invalidateQueries(queryClient, [
       getStudentByIdStudentStudentIdGetQueryKey({ path: { student_id: studentId } }),
       getCurrentUserAuthMeGetQueryKey(),
-      ['session'],
+      ["session"],
       getAllStudentsStudentGetQueryKey(),
-      [{ url: '/group/id/:group_id' }],
+      [{ url: "/group/id/:group_id" }],
       getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey(),
     ]).catch(() => undefined)
     await router.invalidate().catch(() => undefined)
@@ -276,33 +275,33 @@ export const useProfilePage = () => {
 
   const resetFieldSaveState = (field: ProfileField) => {
     setFieldSaveStates((current) =>
-      current[field] === 'idle' ? current : { ...current, [field]: 'idle' },
+      current[field] === "idle" ? current : { ...current, [field]: "idle" },
     )
   }
 
   const handleNavigationDialogOpenChange = (isOpen: boolean) => {
-    if (isOpen || blocker.status !== 'blocked') return
+    if (isOpen || blocker.status !== "blocked") return
     blocker.reset()
   }
 
   const handleConfirmNavigation = () => {
-    if (blocker.status !== 'blocked') return
+    if (blocker.status !== "blocked") return
     blocker.proceed()
   }
 
-  const persistedNickname = profile?.name ?? ''
+  const persistedNickname = profile?.name ?? ""
   const persistedAvatar = getPersistedAvatar(profile)
   const persistedRing = getPersistedRing(profile)
   const avatarRing = profile?.avatar_ring ?? null
   const isSaving =
-    PROFILE_FIELDS.some((field) => fieldSaveStates[field] === 'pending') ||
+    PROFILE_FIELDS.some((field) => fieldSaveStates[field] === "pending") ||
     avatarMutation.isPending ||
     ringMutation.isPending ||
     nicknameMutation.isPending
-  const isNicknameSaving = fieldSaveStates.nickname === 'pending'
+  const isNicknameSaving = fieldSaveStates.nickname === "pending"
   const isNicknameEmpty = !nicknameDraft.trim()
   const hasNicknameChanges = nicknameDraft.trim() !== persistedNickname
-  const isNavigationBlocked = blocker.status === 'blocked'
+  const isNavigationBlocked = blocker.status === "blocked"
 
   return {
     state: {

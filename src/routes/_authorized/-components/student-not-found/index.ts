@@ -1,1 +1,1 @@
-export { StudentNotFound } from './student-not-found'
+export { StudentNotFound } from "./student-not-found"

@@ -1,14 +1,14 @@
-import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
+import { useGetUsersUsersGet } from "#/api/hooks/useGetUsersUsersGet"
+import { UKRAINIAN_LOCALE } from "#/routes/-constants"
 
-import type { TeacherOption } from '../-lib/teacher-option'
+import type { TeacherOption } from "../-lib/teacher-option"
 
 export const useTeacherOptions = () => {
   const usersQuery = useGetUsersUsersGet()
 
   const options = (usersQuery.data ?? [])
     .flatMap((user) => {
-      if (user.role !== 'teacher') return []
+      if (user.role !== "teacher") return []
       return [{ userId: user.id, name: user.name } satisfies TeacherOption]
     })
     .toSorted((first, second) => {

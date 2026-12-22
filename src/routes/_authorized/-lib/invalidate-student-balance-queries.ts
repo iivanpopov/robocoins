@@ -1,15 +1,15 @@
-import type { InvalidateOptions, QueryClient } from '@tanstack/react-query'
+import type { InvalidateOptions, QueryClient } from "@tanstack/react-query"
 
-import { getAllStudentsStudentGetQueryKey } from '#/api/hooks/useGetAllStudentsStudentGet'
-import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryKey } from '#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet'
-import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from '#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet'
-import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
-import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
-import { getStudentByIdStudentStudentIdGetQueryKey } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
-import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import { getTeacherGroupsTeacherGroupsGetQueryKey } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
-import { invalidateQueries, type MaybeQueryKey } from '#/lib/invalidate-queries'
+import { getAllStudentsStudentGetQueryKey } from "#/api/hooks/useGetAllStudentsStudentGet"
+import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryKey } from "#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet"
+import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from "#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet"
+import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryKey } from "#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet"
+import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryKey } from "#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet"
+import { getStudentByIdStudentStudentIdGetQueryKey } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey } from "#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet"
+import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from "#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet"
+import { getTeacherGroupsTeacherGroupsGetQueryKey } from "#/api/hooks/useGetTeacherGroupsTeacherGroupsGet"
+import { invalidateQueries, type MaybeQueryKey } from "#/lib/invalidate-queries"
 
 export interface InvalidateStudentBalanceQueriesOptions {
   extraKeys?: readonly MaybeQueryKey[]
@@ -23,7 +23,7 @@ export const invalidateStudentBalanceQueries = (
   options: InvalidateStudentBalanceQueriesOptions = {},
 ) => {
   const uniqueStudentIds = Array.from(
-    new Set(typeof studentIds === 'number' ? [studentIds] : studentIds),
+    new Set(typeof studentIds === "number" ? [studentIds] : studentIds),
   )
 
   const invalidateOptions: InvalidateOptions | undefined =
@@ -52,10 +52,10 @@ export const invalidateStudentBalanceQueries = (
       getAllStudentsStudentGetQueryKey(),
       getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey(),
       getTeacherGroupsTeacherGroupsGetQueryKey(),
-      [{ url: '/group/id/:group_id' }],
-      [{ url: '/group/name/:name' }],
-      [{ url: '/group/course/:course_id' }],
-      [{ url: '/teacher/course/:course_id/groups' }],
+      [{ url: "/group/id/:group_id" }],
+      [{ url: "/group/name/:name" }],
+      [{ url: "/group/course/:course_id" }],
+      [{ url: "/teacher/course/:course_id/groups" }],
       ...(options.extraKeys ?? []),
     ],
     invalidateOptions,

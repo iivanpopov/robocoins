@@ -1,13 +1,12 @@
-import { useState } from 'react'
+import { useState } from "react"
 
-import type { CourseCategoryKey, RewardTypeKey } from '#/api/types'
+import type { CourseCategoryKey, RewardTypeKey } from "#/api/types"
+import { useGetAllRewardsRewardsGet } from "#/api/hooks/useGetAllRewardsRewardsGet"
 
-import { useGetAllRewardsRewardsGet } from '#/api/hooks/useGetAllRewardsRewardsGet'
-
-import { ALL_FILTER } from '../-constants'
+import { ALL_FILTER } from "../-constants"
 
 export const useCatalogPage = () => {
-  const [searchQuery, setSearchQuery] = useState('')
+  const [searchQuery, setSearchQuery] = useState("")
   const [category, setCategory] = useState<CourseCategoryKey | typeof ALL_FILTER>(ALL_FILTER)
   const [type, setType] = useState<RewardTypeKey | typeof ALL_FILTER>(ALL_FILTER)
 
@@ -20,7 +19,7 @@ export const useCatalogPage = () => {
   }
 
   const handleClearSearch = () => {
-    setSearchQuery('')
+    setSearchQuery("")
   }
 
   const handleCategoryChange = (nextCategory: CourseCategoryKey | typeof ALL_FILTER) => {
@@ -32,7 +31,7 @@ export const useCatalogPage = () => {
   }
 
   const handleResetFilters = () => {
-    setSearchQuery('')
+    setSearchQuery("")
     setCategory(ALL_FILTER)
     setType(ALL_FILTER)
   }
@@ -48,7 +47,7 @@ export const useCatalogPage = () => {
 
     return (
       reward.name.toLowerCase().includes(normalizedSearch) ||
-      (reward.description ?? '').toLowerCase().includes(normalizedSearch)
+      (reward.description ?? "").toLowerCase().includes(normalizedSearch)
     )
   })
 

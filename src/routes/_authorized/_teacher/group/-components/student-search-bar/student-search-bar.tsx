@@ -1,17 +1,16 @@
-import type { ChangeEvent } from 'react'
+import type { ChangeEvent } from "react"
+import { useTranslate } from "@kanjou/react"
 
-import { useTranslate } from '@kanjou/react'
+import ArrowsDownUpBoldIcon from "~icons/ph/arrows-down-up-bold"
+import CheckBoldIcon from "~icons/ph/check-bold"
+import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
+import XBoldIcon from "~icons/ph/x-bold"
 
-import ArrowsDownUpBoldIcon from '~icons/ph/arrows-down-up-bold'
-import CheckBoldIcon from '~icons/ph/check-bold'
-import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
-import XBoldIcon from '~icons/ph/x-bold'
+import { IconButton, InputGroup, Popover } from "#/components/ui"
 
-import { IconButton, InputGroup, Popover } from '#/components/ui'
+import { StudentSortOrder } from "../../-constants"
 
-import { StudentSortOrder } from '../../-constants'
-
-import styles from './student-search-bar.module.css'
+import styles from "./student-search-bar.module.css"
 
 export interface StudentSearchBarProps {
   searchQuery: string
@@ -22,10 +21,10 @@ export interface StudentSearchBarProps {
 
 const SORT_ORDERS = Object.values(StudentSortOrder)
 const SORT_TRANSLATION_KEYS = {
-  NameAsc: 'sort.name-asc',
-  NameDesc: 'sort.name-desc',
-  BalanceDesc: 'sort.balance-desc',
-  BalanceAsc: 'sort.balance-asc',
+  NameAsc: "sort.name-asc",
+  NameDesc: "sort.name-desc",
+  BalanceDesc: "sort.balance-desc",
+  BalanceAsc: "sort.balance-asc",
 } as const satisfies Record<StudentSortOrder, string>
 
 export const StudentSearchBar = ({
@@ -41,7 +40,7 @@ export const StudentSearchBar = ({
   }
 
   const handleClearSearch = () => {
-    onSearchChange('')
+    onSearchChange("")
   }
 
   const hasSearchValue = !!searchQuery
@@ -54,13 +53,13 @@ export const StudentSearchBar = ({
         </InputGroup.Addon>
         <InputGroup.Input
           type="text"
-          placeholder={t('field.student-search.placeholder')}
+          placeholder={t("field.student-search.placeholder")}
           value={searchQuery}
           onChange={handleInputChange}
         />
         {hasSearchValue && (
           <InputGroup.Addon align="inline-end">
-            <InputGroup.Button onClick={handleClearSearch} title={t('action.clear-search.title')}>
+            <InputGroup.Button onClick={handleClearSearch} title={t("action.clear-search.title")}>
               <XBoldIcon />
             </InputGroup.Button>
           </InputGroup.Addon>
@@ -68,12 +67,12 @@ export const StudentSearchBar = ({
       </InputGroup.Root>
 
       <Popover.Root>
-        <Popover.Trigger render={<IconButton title={t('sort.students')} />}>
+        <Popover.Trigger render={<IconButton title={t("sort.students")} />}>
           <ArrowsDownUpBoldIcon />
         </Popover.Trigger>
 
         <Popover.Content align="end">
-          <Popover.Title className={styles.popoverTitle}>{t('sort.title')}</Popover.Title>
+          <Popover.Title className={styles.popoverTitle}>{t("sort.title")}</Popover.Title>
           {SORT_ORDERS.map((order) => {
             const isActive = sortOrder === order
 

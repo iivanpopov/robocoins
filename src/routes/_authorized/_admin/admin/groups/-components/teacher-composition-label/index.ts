@@ -1,1 +1,1 @@
-export * from './teacher-composition-label'
+export * from "./teacher-composition-label"

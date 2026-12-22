@@ -1,6 +1,6 @@
-import { getHttpStatus } from '#/routes/-lib/request-error'
+import { getHttpStatus } from "#/routes/-lib/request-error"
 
-import { isUnknownResultError } from './is-unknown-result-error'
+import { isUnknownResultError } from "./is-unknown-result-error"
 
 const RETRYABLE_STATUSES = [400, 409, 422, 429]
 

@@ -1,14 +1,14 @@
-import { useTranslate } from '@kanjou/react'
-import { useQueryClient } from '@tanstack/react-query'
-import { useNavigate } from '@tanstack/react-router'
-import { useEffect, useRef, useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useQueryClient } from "@tanstack/react-query"
+import { useNavigate } from "@tanstack/react-router"
+import { useEffect, useRef, useState } from "react"
 
-import { getUsersUsersGetQueryKey } from '#/api/hooks/useGetUsersUsersGet'
-import { useRegisterTeacherTeacherRegisterPost } from '#/api/hooks/useRegisterTeacherTeacherRegisterPost'
-import { toast } from '#/components/ui'
-import { useForm } from '#/hooks/use-form'
+import { getUsersUsersGetQueryKey } from "#/api/hooks/useGetUsersUsersGet"
+import { useRegisterTeacherTeacherRegisterPost } from "#/api/hooks/useRegisterTeacherTeacherRegisterPost"
+import { toast } from "#/components/ui"
+import { useForm } from "#/hooks/use-form"
 
-import { TeacherRegistrationSchema } from '../-schemas'
+import { TeacherRegistrationSchema } from "../-schemas"
 
 export const useTeacherRegistrationPage = () => {
   const navigate = useNavigate()
@@ -26,7 +26,7 @@ export const useTeacherRegistrationPage = () => {
   })
 
   const form = useForm({
-    initialValues: { name: '' },
+    initialValues: { name: "" },
     schema: TeacherRegistrationSchema,
     shouldValidateOnChange: true,
     onChange: () => registerMutation.reset(),
@@ -50,7 +50,7 @@ export const useTeacherRegistrationPage = () => {
 
   const handleBack = () => {
     if (registerMutation.isPending) return
-    void navigate({ to: '/admin/people/teachers' })
+    void navigate({ to: "/admin/people/teachers" })
   }
 
   const handleRegisterAnother = () => {
@@ -67,7 +67,7 @@ export const useTeacherRegistrationPage = () => {
       if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current)
       copyTimeoutRef.current = setTimeout(() => setIsCopied(false), 2000)
     } catch {
-      toast.add({ title: t('admin.teachers.result.copy-error'), type: 'error' })
+      toast.add({ title: t("admin.teachers.result.copy-error"), type: "error" })
     }
   }
 

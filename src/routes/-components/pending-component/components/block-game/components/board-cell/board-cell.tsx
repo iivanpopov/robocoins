@@ -1,8 +1,8 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties } from "react"
 
-import { BOARD_INDICES, BOARD_SIZE } from '../../constants'
+import { BOARD_INDICES, BOARD_SIZE } from "../../constants"
 
-import styles from './board-cell.module.css'
+import styles from "./board-cell.module.css"
 
 interface BoardCellProps {
   index: number
@@ -19,8 +19,8 @@ export const BoardCell = ({ index, isFilled, flashDelay, isReducedMotion }: Boar
     flashDelay === undefined
       ? undefined
       : ({
-          '--flash-delay': `${flashDelay}ms`,
-          '--flash-duration': isReducedMotion ? '0ms' : '34ms',
+          "--flash-delay": `${flashDelay}ms`,
+          "--flash-duration": isReducedMotion ? "0ms" : "34ms",
         } as CSSProperties)
 
   return (

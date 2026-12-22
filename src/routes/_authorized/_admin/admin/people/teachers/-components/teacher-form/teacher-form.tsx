@@ -1,11 +1,11 @@
-import type { FormEvent, ReactNode } from 'react'
+import type { FormEvent, ReactNode } from "react"
 
-import InfoBoldIcon from '~icons/ph/info-bold'
+import InfoBoldIcon from "~icons/ph/info-bold"
 
-import { Button, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
+import { Button, Loader } from "#/components/ui"
+import { cn } from "#/lib/cn"
 
-import styles from './teacher-form.module.css'
+import styles from "./teacher-form.module.css"
 
 export interface TeacherFormProps {
   onSubmit: (event: FormEvent<HTMLFormElement>) => void

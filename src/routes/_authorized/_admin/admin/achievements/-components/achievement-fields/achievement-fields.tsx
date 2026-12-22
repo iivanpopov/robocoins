@@ -1,16 +1,15 @@
-import type { ChangeEvent } from 'react'
+import type { ChangeEvent } from "react"
+import { useTranslate } from "@kanjou/react"
 
-import { useTranslate } from '@kanjou/react'
-
-import { Field, Input, InputGroup } from '#/components/ui'
+import { Field, Input, InputGroup } from "#/components/ui"
 import {
   AchievementArtwork,
   getAchievementArtworkTier,
-} from '#/routes/_authorized/-components/achievements'
+} from "#/routes/_authorized/-components/achievements"
 
-import type { AchievementDraft, AchievementDraftErrors } from '../../-lib/achievement-draft'
+import type { AchievementDraft, AchievementDraftErrors } from "../../-lib/achievement-draft"
 
-import styles from './achievement-fields.module.css'
+import styles from "./achievement-fields.module.css"
 
 export interface AchievementFieldsProps {
   draft: AchievementDraft
@@ -42,15 +41,15 @@ export const AchievementFields = ({
     onChange({ ...draft, requiredCoins: event.target.value })
   }
 
-  const nameErrorId = errors.name ? 'achievement-name-error' : undefined
-  const descriptionErrorId = errors.description ? 'achievement-description-error' : undefined
-  const requiredCoinsErrorId = errors.requiredCoins ? 'achievement-required-coins-error' : undefined
+  const nameErrorId = errors.name ? "achievement-name-error" : undefined
+  const descriptionErrorId = errors.description ? "achievement-description-error" : undefined
+  const requiredCoinsErrorId = errors.requiredCoins ? "achievement-required-coins-error" : undefined
 
   return (
     <Field.Group>
       <Field>
         <Field.Label htmlFor="achievement-name">
-          {t('admin.achievements.form.name')} <span aria-hidden="true">*</span>
+          {t("admin.achievements.form.name")} <span aria-hidden="true">*</span>
         </Field.Label>
         <Input
           id="achievement-name"
@@ -62,7 +61,7 @@ export const AchievementFields = ({
           disabled={isDisabled}
           aria-invalid={!!errors.name}
           aria-describedby={nameErrorId}
-          placeholder={t('admin.achievements.form.name.placeholder')}
+          placeholder={t("admin.achievements.form.name.placeholder")}
           onChange={handleNameChange}
         />
         {!!errors.name && <Field.Error id="achievement-name-error">{t(errors.name)}</Field.Error>}
@@ -70,7 +69,7 @@ export const AchievementFields = ({
 
       <Field>
         <Field.Label htmlFor="achievement-description">
-          {t('admin.achievements.form.description')} <span aria-hidden="true">*</span>
+          {t("admin.achievements.form.description")} <span aria-hidden="true">*</span>
         </Field.Label>
         <InputGroup.Textarea
           id="achievement-description"
@@ -83,7 +82,7 @@ export const AchievementFields = ({
           disabled={isDisabled}
           aria-invalid={!!errors.description}
           aria-describedby={descriptionErrorId}
-          placeholder={t('admin.achievements.form.description.placeholder')}
+          placeholder={t("admin.achievements.form.description.placeholder")}
           onChange={handleDescriptionChange}
         />
         {!!errors.description && (
@@ -93,7 +92,7 @@ export const AchievementFields = ({
 
       <Field>
         <Field.Label htmlFor="achievement-required-coins">
-          {t('admin.achievements.form.required')}
+          {t("admin.achievements.form.required")}
         </Field.Label>
         <Input
           id="achievement-required-coins"
@@ -104,7 +103,7 @@ export const AchievementFields = ({
           disabled={isDisabled}
           aria-invalid={!!errors.requiredCoins}
           aria-describedby={requiredCoinsErrorId}
-          placeholder={t('admin.achievements.form.required.placeholder')}
+          placeholder={t("admin.achievements.form.required.placeholder")}
           onChange={handleRequiredCoinsChange}
         />
         {!!errors.requiredCoins && (
@@ -113,23 +112,23 @@ export const AchievementFields = ({
       </Field>
 
       <Field>
-        <Field.Label>{t('admin.achievements.form.preview')}</Field.Label>
+        <Field.Label>{t("admin.achievements.form.preview")}</Field.Label>
         <div className={styles.preview}>
           <AchievementArtwork requiredCoins={previewCoins} size="lg" />
           <div className={styles.previewBody}>
             {previewCoins !== null && <span className={styles.previewTier}>{t(tier.label)}</span>}
             {previewCoins !== null && (
-              <span>{t('achievements.required', { count: previewCoins })}</span>
+              <span>{t("achievements.required", { count: previewCoins })}</span>
             )}
-            {previewCoins === null && <span>{t('admin.achievements.form.preview.null')}</span>}
-            <span className={styles.note}>{t('admin.achievements.form.preview.note')}</span>
+            {previewCoins === null && <span>{t("admin.achievements.form.preview.null")}</span>}
+            <span className={styles.note}>{t("admin.achievements.form.preview.note")}</span>
           </div>
         </div>
       </Field>
 
       <Field>
-        <Field.Label>{t('admin.achievements.form.type')}</Field.Label>
-        <p className={styles.static}>{t('admin.achievements.form.type.badge')}</p>
+        <Field.Label>{t("admin.achievements.form.type")}</Field.Label>
+        <p className={styles.static}>{t("admin.achievements.form.type.badge")}</p>
       </Field>
     </Field.Group>
   )

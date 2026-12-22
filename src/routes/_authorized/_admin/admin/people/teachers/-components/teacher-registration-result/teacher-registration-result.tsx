@@ -1,16 +1,15 @@
-import { useTranslate } from '@kanjou/react'
-import { Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
-import CheckBoldIcon from '~icons/ph/check-bold'
-import CopyBoldIcon from '~icons/ph/copy-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import CheckBoldIcon from "~icons/ph/check-bold"
+import CopyBoldIcon from "~icons/ph/copy-bold"
 
-import type { TeacherRegistrationResponse } from '#/api/types'
+import type { TeacherRegistrationResponse } from "#/api/types"
+import { Button, IconButton } from "#/components/ui"
+import { Page } from "#/routes/-components/page"
 
-import { Button, IconButton } from '#/components/ui'
-import { Page } from '#/routes/-components/page'
-
-import styles from './teacher-registration-result.module.css'
+import styles from "./teacher-registration-result.module.css"
 
 export interface TeacherRegistrationResultProps {
   result: TeacherRegistrationResponse
@@ -27,8 +26,8 @@ export const TeacherRegistrationResult = ({
 }: TeacherRegistrationResultProps) => {
   const t = useTranslate()
 
-  let copyLabel = t('admin.teachers.result.copy')
-  if (isCopied) copyLabel = t('access.code.copied')
+  let copyLabel = t("admin.teachers.result.copy")
+  if (isCopied) copyLabel = t("access.code.copied")
 
   return (
     <Page.Root>
@@ -36,18 +35,18 @@ export const TeacherRegistrationResult = ({
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/people/teachers" />}
-          title={t('admin.teachers.result.list')}
+          title={t("admin.teachers.result.list")}
         >
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
-          <Page.Title>{t('admin.teachers.result.title')}</Page.Title>
+          <Page.Title>{t("admin.teachers.result.title")}</Page.Title>
           <Page.Description className={styles.name}>{result.name}</Page.Description>
         </Page.Heading>
       </Page.Header>
 
       <div className={styles.credentials}>
-        <span className={styles.label}>{t('access.code.label')}</span>
+        <span className={styles.label}>{t("access.code.label")}</span>
         <div className={styles.codeRow}>
           <code className={styles.code}>{result.access_code}</code>
           <IconButton
@@ -62,21 +61,21 @@ export const TeacherRegistrationResult = ({
           </IconButton>
         </div>
         <span className={styles.status} role="status" aria-live="polite">
-          {isCopied && t('access.code.copied')}
+          {isCopied && t("access.code.copied")}
         </span>
       </div>
 
-      <p className={styles.description}>{t('admin.teachers.result.description')}</p>
+      <p className={styles.description}>{t("admin.teachers.result.description")}</p>
 
       <div className={styles.actions}>
         <Button
           nativeButton={false}
           render={<Link to="/admin/people/teachers/$userId" params={{ userId: result.user_id }} />}
         >
-          {t('profile.open')}
+          {t("profile.open")}
         </Button>
         <Button type="button" variant="ghost" onClick={onRegisterAnother}>
-          {t('admin.teachers.result.another')}
+          {t("admin.teachers.result.another")}
         </Button>
       </div>
     </Page.Root>

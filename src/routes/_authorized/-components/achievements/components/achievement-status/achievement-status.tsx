@@ -1,7 +1,7 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import { Progress } from '#/components/ui'
-import { clampAchievementProgress } from '#/routes/_authorized/-lib/clamp-achievement-progress'
+import { Progress } from "#/components/ui"
+import { clampAchievementProgress } from "#/routes/_authorized/-lib/clamp-achievement-progress"
 
 export interface AchievementStatusProps {
   progressPercent: number
@@ -20,7 +20,7 @@ export const AchievementStatus = ({
       className={className}
       max={100}
       value={progressPercent}
-      aria-label={t('achievements.progress.label', { percent: progressPercent })}
+      aria-label={t("achievements.progress.label", { percent: progressPercent })}
     />
   )
 }

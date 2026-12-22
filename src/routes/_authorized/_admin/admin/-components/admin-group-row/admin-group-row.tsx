@@ -1,10 +1,9 @@
-import { useTranslate } from '@kanjou/react'
-import { Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { Link } from "@tanstack/react-router"
 
-import type { CourseCategoryKey } from '#/api/types'
-
-import { LearningCard } from '#/routes/-components/learning-card'
-import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import type { CourseCategoryKey } from "#/api/types"
+import { LearningCard } from "#/routes/-components/learning-card"
+import { formatGroupSchedule } from "#/routes/-lib/parse-group-schedule"
 
 export interface AdminGroupRowTeacher {
   userId: number
@@ -32,7 +31,7 @@ export const AdminGroupRow = ({ group, className }: AdminGroupRowProps) => {
     if (!teacher.name) return []
     return [teacher.name]
   })
-  const teacherLabel = teacherNames.join(', ')
+  const teacherLabel = teacherNames.join(", ")
   const groupLabel = formatGroupSchedule(group.name, t)
 
   return (
@@ -42,7 +41,7 @@ export const AdminGroupRow = ({ group, className }: AdminGroupRowProps) => {
           <Link
             to="/admin/groups/$groupId"
             params={{ groupId: group.id }}
-            aria-label={t('admin.groups.open', { name: groupLabel })}
+            aria-label={t("admin.groups.open", { name: groupLabel })}
           />
         }
       >
@@ -52,11 +51,11 @@ export const AdminGroupRow = ({ group, className }: AdminGroupRowProps) => {
           <LearningCard.Description>{group.courseName}</LearningCard.Description>
           <LearningCard.Description>
             {!!teacherLabel && teacherLabel}
-            {!teacherLabel && t('admin.groups.no-teacher')}
+            {!teacherLabel && t("admin.groups.no-teacher")}
           </LearningCard.Description>
         </LearningCard.Content>
         <LearningCard.Meta>
-          <span>{t('group.students-count', { count: group.studentsCount })}</span>
+          <span>{t("group.students-count", { count: group.studentsCount })}</span>
           <LearningCard.Indicator kind="navigate" />
         </LearningCard.Meta>
       </LearningCard.Row>

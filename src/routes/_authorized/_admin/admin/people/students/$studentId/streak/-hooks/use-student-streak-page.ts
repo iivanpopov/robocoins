@@ -1,31 +1,29 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { useParams } from '@tanstack/react-router'
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useQueryClient } from "@tanstack/react-query"
+import { useParams } from "@tanstack/react-router"
+import { useEffect, useEffectEvent, useRef, useState } from "react"
 
-import type { StreakResponse } from '#/api/types'
-
-import { useEndStudentStreakStudentStudentIdStreakEndPost } from '#/api/hooks/useEndStudentStreakStudentStudentIdStreakEndPost'
+import type { StreakResponse } from "#/api/types"
+import { useEndStudentStreakStudentStudentIdStreakEndPost } from "#/api/hooks/useEndStudentStreakStudentStudentIdStreakEndPost"
 import {
   getStudentLongestStreakStudentStudentIdLongestStreakGetQueryKey,
   useGetStudentLongestStreakStudentStudentIdLongestStreakGet,
-} from '#/api/hooks/useGetStudentLongestStreakStudentStudentIdLongestStreakGet'
+} from "#/api/hooks/useGetStudentLongestStreakStudentStudentIdLongestStreakGet"
 import {
   getStudentStreakStudentStudentIdStreakGetQueryKey,
   useGetStudentStreakStudentStudentIdStreakGet,
-} from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
-import { useStartStudentStreakStudentStudentIdStreakStartPost } from '#/api/hooks/useStartStudentStreakStudentStudentIdStreakStartPost'
-import { useUpdateStudentStreakStudentStudentIdStreakPatch } from '#/api/hooks/useUpdateStudentStreakStudentStudentIdStreakPatch'
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { useForm } from '#/hooks/use-form'
-import { isNotFoundError } from '#/routes/-lib/request-error'
+} from "#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet"
+import { useStartStudentStreakStudentStudentIdStreakStartPost } from "#/api/hooks/useStartStudentStreakStudentStudentIdStreakStartPost"
+import { useUpdateStudentStreakStudentStudentIdStreakPatch } from "#/api/hooks/useUpdateStudentStreakStudentStudentIdStreakPatch"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { useForm } from "#/hooks/use-form"
+import { isNotFoundError } from "#/routes/-lib/request-error"
 
-import type { StreakActionResult } from '../-lib/parse-streak-days'
-
-import { StreakDaysFormSchema } from '../-schemas'
+import type { StreakActionResult } from "../-lib/parse-streak-days"
+import { StreakDaysFormSchema } from "../-schemas"
 
 export const useStudentStreakPage = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/people/students/$studentId/streak/',
+    from: "/_authorized/_admin/admin/people/students/$studentId/streak/",
   })
 
   const [result, setResult] = useState<StreakActionResult | null>(null)
@@ -71,7 +69,7 @@ export const useStudentStreakPage = () => {
   })
 
   const form = useForm({
-    initialValues: { days: '' },
+    initialValues: { days: "" },
     schema: StreakDaysFormSchema,
     shouldValidateOnChange: true,
     onChange: () => {
@@ -87,31 +85,31 @@ export const useStudentStreakPage = () => {
     const streak = currentQuery.data
     if (!streak || isNotFoundError(currentQuery.error)) {
       syncedStreakKeyRef.current = null
-      handleResetDays('')
+      handleResetDays("")
       return
     }
-    const streakKey = streak.id !== null && streak.id !== undefined ? String(streak.id) : 'active'
+    const streakKey = streak.id !== null && streak.id !== undefined ? String(streak.id) : "active"
     if (syncedStreakKeyRef.current === streakKey) return
     syncedStreakKeyRef.current = streakKey
     handleResetDays(String(streak.days ?? 0))
   }, [currentQuery.data, currentQuery.error])
 
-  const clearOtherActionErrors = (action: 'start' | 'end' | 'update') => {
-    if (action !== 'start' && startMutation.isError) startMutation.reset()
-    if (action !== 'end' && endMutation.isError) endMutation.reset()
-    if (action !== 'update' && updateMutation.isError) updateMutation.reset()
+  const clearOtherActionErrors = (action: "start" | "end" | "update") => {
+    if (action !== "start" && startMutation.isError) startMutation.reset()
+    if (action !== "end" && endMutation.isError) endMutation.reset()
+    if (action !== "update" && updateMutation.isError) updateMutation.reset()
   }
 
   const handleStart = async () => {
     if (startMutation.isPending || endMutation.isPending || updateMutation.isPending) return
     if (isActive) return
 
-    clearOtherActionErrors('start')
+    clearOtherActionErrors("start")
     setResult(null)
     try {
       const streak = await startMutation.mutateAsync({ path: { student_id: params.studentId } })
       queryClient.setQueryData<StreakResponse>(currentQueryKey, streak)
-      setResult('started')
+      setResult("started")
       await queryClient.invalidateQueries({ queryKey: longestQueryKey }).catch(() => undefined)
     } catch {
       return
@@ -135,12 +133,12 @@ export const useStudentStreakPage = () => {
     if (!isActive || startMutation.isPending || endMutation.isPending) return
     if (updateMutation.isPending) return
 
-    clearOtherActionErrors('end')
+    clearOtherActionErrors("end")
     setResult(null)
     try {
       const streak = await endMutation.mutateAsync({ path: { student_id: params.studentId } })
       queryClient.setQueryData<StreakResponse>(currentQueryKey, streak)
-      setResult('ended')
+      setResult("ended")
       await queryClient.invalidateQueries({ queryKey: longestQueryKey }).catch(() => undefined)
     } catch {
       return
@@ -149,7 +147,7 @@ export const useStudentStreakPage = () => {
 
   const handleUpdateSubmit = form.handleSubmit(async (values) => {
     if (!isActive || isBusy) return
-    clearOtherActionErrors('update')
+    clearOtherActionErrors("update")
     setResult(null)
 
     try {
@@ -158,7 +156,7 @@ export const useStudentStreakPage = () => {
         body: { days: values.days },
       })
       queryClient.setQueryData<StreakResponse>(currentQueryKey, streak)
-      setResult('updated')
+      setResult("updated")
       await queryClient.invalidateQueries({ queryKey: longestQueryKey }).catch(() => undefined)
     } catch {
       return

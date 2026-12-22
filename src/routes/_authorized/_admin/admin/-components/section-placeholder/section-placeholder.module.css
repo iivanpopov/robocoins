@@ -10,7 +10,7 @@
   text-align: center;
 }
 
-.page > [aria-hidden='true'] {
+.page > [aria-hidden="true"] {
   font-size: 3rem;
   color: var(--muted-foreground);
 }

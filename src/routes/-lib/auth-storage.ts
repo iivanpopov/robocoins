@@ -1,11 +1,11 @@
-import { readExpiringStorage, removeStorageItem, writeExpiringStorage } from '#/lib/local-storage'
+import { readExpiringStorage, removeStorageItem, writeExpiringStorage } from "#/lib/local-storage"
 import {
   DID_REGISTER_STORAGE_KEY,
   GOAL_PROGRESS_STORAGE_KEY,
   LAST_LOG_ON_STORAGE_KEY,
   REGISTER_DRAFT_STORAGE_KEY,
   STORAGE_YEAR_TTL_IN_MS,
-} from '#/routes/-constants'
+} from "#/routes/-constants"
 
 export const rememberLogin = () => {
   removeStorageItem(REGISTER_DRAFT_STORAGE_KEY)

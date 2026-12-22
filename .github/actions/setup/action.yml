@@ -1,16 +1,22 @@
 name: Setup workspace
-description: Set up Bun and install dependencies
+description: Set up Node.js, pnpm, Vite+, and install dependencies
 
 runs:
   using: composite
   steps:
-    - name: Setup Bun
-      uses: oven-sh/setup-bun@v2
+    - name: Setup pnpm
+      uses: pnpm/action-setup@v4
       with:
-        bun-version: '1.5.0'
+        version: 11.20.0
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "26.5.0"
+        cache: pnpm
 
     - name: Install dependencies
       shell: bash
       env:
-        LEFTHOOK: '0'
-      run: bun install --frozen-lockfile
+        LEFTHOOK: "0"
+      run: pnpm install --frozen-lockfile

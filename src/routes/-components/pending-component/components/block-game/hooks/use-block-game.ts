@@ -1,8 +1,8 @@
-import { type PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { type PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from "react"
 
-import { usePrefersReducedMotion } from '#/hooks/use-reduced-motion'
+import { usePrefersReducedMotion } from "#/hooks/use-reduced-motion"
 
-import { BOARD_SIZE } from '../constants'
+import { BOARD_SIZE } from "../constants"
 import {
   createRound,
   getBoardOutline,
@@ -10,8 +10,8 @@ import {
   getNextPiece,
   getPieceSilhouette,
   getPlacement,
-} from '../lib/board'
-import { createClearParticles } from '../lib/create-clear-particles'
+} from "../lib/board"
+import { createClearParticles } from "../lib/create-clear-particles"
 
 const DRAG_DISTANCE = 4
 const LIFT_IN_CELLS = 0.65
@@ -194,8 +194,8 @@ export const useBlockGame = () => {
       }
     }
 
-    document.addEventListener('visibilitychange', handleVisibilityChange)
-    return () => document.removeEventListener('visibilitychange', handleVisibilityChange)
+    document.addEventListener("visibilitychange", handleVisibilityChange)
+    return () => document.removeEventListener("visibilitychange", handleVisibilityChange)
   }, [])
 
   useEffect(() => {

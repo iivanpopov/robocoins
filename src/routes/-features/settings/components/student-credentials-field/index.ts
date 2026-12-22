@@ -1,4 +1,4 @@
 export {
   StudentCredentialsField,
   type StudentCredentialsFieldProps,
-} from './student-credentials-field'
+} from "./student-credentials-field"

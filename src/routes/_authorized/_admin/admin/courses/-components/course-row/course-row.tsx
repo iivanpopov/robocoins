@@ -1,10 +1,9 @@
-import { useTranslate } from '@kanjou/react'
-import { Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { Link } from "@tanstack/react-router"
 
-import type { CourseResponse } from '#/api/types'
-
-import { LearningCard } from '#/routes/-components/learning-card'
-import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import type { CourseResponse } from "#/api/types"
+import { LearningCard } from "#/routes/-components/learning-card"
+import { formatGroupSchedule } from "#/routes/-lib/parse-group-schedule"
 
 export interface CourseRowProps {
   course: CourseResponse
@@ -17,7 +16,7 @@ export const CourseRow = ({ course, className }: CourseRowProps) => {
   const groupsCount = course.groups_count ?? course.groups?.length ?? 0
   const groupNames = (course.groups ?? [])
     .map((group) => formatGroupSchedule(group.name, t))
-    .join(' · ')
+    .join(" · ")
 
   return (
     <LearningCard.Root className={className}>
@@ -28,12 +27,12 @@ export const CourseRow = ({ course, className }: CourseRowProps) => {
         <LearningCard.Content>
           <LearningCard.Title>{course.name}</LearningCard.Title>
           <LearningCard.Description>
-            {t('course.category', { category: course.category })}
+            {t("course.category", { category: course.category })}
           </LearningCard.Description>
           {!!groupNames && <LearningCard.Description>{groupNames}</LearningCard.Description>}
         </LearningCard.Content>
         <LearningCard.Meta>
-          <span>{t('groups.count', { count: groupsCount })}</span>
+          <span>{t("groups.count", { count: groupsCount })}</span>
           <LearningCard.Indicator kind="navigate" />
         </LearningCard.Meta>
       </LearningCard.Row>

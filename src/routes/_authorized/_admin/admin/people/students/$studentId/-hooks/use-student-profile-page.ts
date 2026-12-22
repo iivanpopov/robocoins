@@ -1,15 +1,15 @@
-import { useNavigate, useParams } from '@tanstack/react-router'
+import { useNavigate, useParams } from "@tanstack/react-router"
 
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
-import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
+import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
+import { useGetStudentByIdStudentStudentIdGet } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { UKRAINIAN_LOCALE } from "#/routes/-constants"
 
-import { combineCourseGroups } from '../../-lib/combine-course-groups'
+import { combineCourseGroups } from "../../-lib/combine-course-groups"
 
 export const useStudentProfilePage = () => {
   const navigate = useNavigate()
   const params = useParams({
-    from: '/_authorized/_admin/admin/people/students/$studentId/',
+    from: "/_authorized/_admin/admin/people/students/$studentId/",
   })
 
   const studentQuery = useGetStudentByIdStudentStudentIdGet(
@@ -21,7 +21,7 @@ export const useStudentProfilePage = () => {
   const coursesQuery = useGetCoursesCourseGet()
 
   const handleBack = () => {
-    void navigate({ to: '/admin/people/students' })
+    void navigate({ to: "/admin/people/students" })
   }
 
   const handleRetry = () => {

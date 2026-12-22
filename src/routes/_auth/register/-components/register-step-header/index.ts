@@ -1,1 +1,1 @@
-export * from './register-step-header'
+export * from "./register-step-header"

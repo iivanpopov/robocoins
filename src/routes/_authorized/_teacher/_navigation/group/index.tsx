@@ -1,19 +1,19 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link } from "@tanstack/react-router"
 
-import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
-import { getTeacherGroupsTeacherGroupsGetQueryOptions } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
-import { ChipGroup, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components/inline-error'
-import { LearningCard } from '#/routes/-components/learning-card'
-import { Page } from '#/routes/-components/page'
-import { ThemedChip } from '#/routes/-components/themed-chip'
-import { ALL_COURSE_CATEGORIES, WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
-import { queryClient } from '#/routes/-lib/query'
+import { getCoursesCourseGetQueryOptions } from "#/api/hooks/useGetCoursesCourseGet"
+import { getTeacherGroupsTeacherGroupsGetQueryOptions } from "#/api/hooks/useGetTeacherGroupsTeacherGroupsGet"
+import { ChipGroup, Loader } from "#/components/ui"
+import { InlineError } from "#/routes/-components/inline-error"
+import { LearningCard } from "#/routes/-components/learning-card"
+import { Page } from "#/routes/-components/page"
+import { ThemedChip } from "#/routes/-components/themed-chip"
+import { ALL_COURSE_CATEGORIES, WEEKDAY_TRANSLATION_KEYS } from "#/routes/-constants"
+import { queryClient } from "#/routes/-lib/query"
 
-import { useGroupPage } from './-hooks/use-group-page'
+import { useGroupPage } from "./-hooks/use-group-page"
 
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const GroupPage = () => {
   const { state, functions } = useGroupPage()
@@ -24,7 +24,7 @@ const GroupPage = () => {
     <Page.Root>
       <Page.Header>
         <Page.Heading>
-          <Page.Title>{t('group.select.title')}</Page.Title>
+          <Page.Title>{t("group.select.title")}</Page.Title>
         </Page.Heading>
       </Page.Header>
 
@@ -34,7 +34,7 @@ const GroupPage = () => {
           selected={state.selectedTheme === ALL_COURSE_CATEGORIES}
           onClick={() => functions.handleThemeSelect(ALL_COURSE_CATEGORIES)}
         >
-          {t('group.filter.all', { count: state.allGroupsCount })}
+          {t("group.filter.all", { count: state.allGroupsCount })}
         </ChipGroup.Item>
         {state.categories.map((category) => (
           <ThemedChip
@@ -44,15 +44,15 @@ const GroupPage = () => {
             selected={state.selectedTheme === category}
             onClick={() => functions.handleThemeSelect(category)}
           >
-            {t('course.category', { category })}
+            {t("course.category", { category })}
           </ThemedChip>
         ))}
       </ChipGroup.Root>
 
-      {state.isPending && <Loader grow label={t('status.loading')} />}
+      {state.isPending && <Loader grow label={t("status.loading")} />}
       {state.isError && (
         <InlineError onRetry={functions.handleRetry} isRetrying={state.isRetrying}>
-          {t('group.error')}
+          {t("group.error")}
         </InlineError>
       )}
       {!state.isPending && !state.isError && (
@@ -66,8 +66,8 @@ const GroupPage = () => {
               >
                 {group.isActive && i === 0 && (
                   <p className={styles.currentCaption}>
-                    {!state.hasMultipleActiveGroups && t('group.current')}
-                    {state.hasMultipleActiveGroups && t('group.current.multiple')}
+                    {!state.hasMultipleActiveGroups && t("group.current")}
+                    {state.hasMultipleActiveGroups && t("group.current.multiple")}
                   </p>
                 )}
                 <LearningCard.Root>
@@ -85,7 +85,7 @@ const GroupPage = () => {
                       </LearningCard.Description>
                     </LearningCard.Content>
                     <LearningCard.Meta>
-                      <span>{t('group.students-count', { count: group.students_count })}</span>
+                      <span>{t("group.students-count", { count: group.students_count })}</span>
                       <LearningCard.Indicator kind="navigate" />
                     </LearningCard.Meta>
                   </LearningCard.Row>
@@ -99,7 +99,7 @@ const GroupPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_teacher/_navigation/group/')({
+export const Route = createFileRoute("/_authorized/_teacher/_navigation/group/")({
   loader: async () => {
     await Promise.allSettled([
       queryClient.query(getCoursesCourseGetQueryOptions()),

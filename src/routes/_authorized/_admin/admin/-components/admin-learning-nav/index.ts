@@ -1,1 +1,1 @@
-export * from './admin-learning-nav'
+export * from "./admin-learning-nav"

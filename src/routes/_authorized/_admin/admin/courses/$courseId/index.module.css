@@ -61,12 +61,12 @@
   border-radius: var(--rounded-sm);
 }
 
-.actionIcon[data-icon='category'] {
+.actionIcon[data-icon="category"] {
   color: var(--category-embedded);
   background: color-mix(in srgb, var(--category-embedded) 12%, transparent);
 }
 
-.action[data-tone='error'] .actionIcon {
+.action[data-tone="error"] .actionIcon {
   color: var(--error-text);
   background: color-mix(in srgb, var(--error) 12%, transparent);
 }

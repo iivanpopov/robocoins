@@ -1,10 +1,10 @@
-import StarFourBoldIcon from '~icons/ph/star-four-bold'
+import StarFourBoldIcon from "~icons/ph/star-four-bold"
 
-import type { RewardResponse } from '#/api/types/RewardResponse'
+import type { RewardResponse } from "#/api/types/RewardResponse"
 
-import { RewardSymbol } from '../reward-symbol'
+import { RewardSymbol } from "../reward-symbol"
 
-import styles from './reward-artwork.module.css'
+import styles from "./reward-artwork.module.css"
 
 interface RewardArtworkProps {
   reward: RewardResponse

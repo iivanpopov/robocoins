@@ -1,9 +1,9 @@
-import EyeBoldIcon from '~icons/ph/eye-bold'
-import EyeSlashBoldIcon from '~icons/ph/eye-slash-bold'
-import LockSimpleBoldIcon from '~icons/ph/lock-simple-bold'
+import EyeBoldIcon from "~icons/ph/eye-bold"
+import EyeSlashBoldIcon from "~icons/ph/eye-slash-bold"
+import LockSimpleBoldIcon from "~icons/ph/lock-simple-bold"
 
-import { Field, InputGroup } from '#/components/ui'
-import { useDisclosure } from '#/hooks/use-disclosure'
+import { Field, InputGroup } from "#/components/ui"
+import { useDisclosure } from "#/hooks/use-disclosure"
 
 interface MaskedReadOnlyFieldControlProps {
   id: string
@@ -17,7 +17,7 @@ const Control = (props: MaskedReadOnlyFieldControlProps) => {
   const visibility = useDisclosure()
 
   const VisibilityIcon = visibility.isOpen ? EyeSlashBoldIcon : EyeBoldIcon
-  const inputType = visibility.isOpen ? 'text' : 'password'
+  const inputType = visibility.isOpen ? "text" : "password"
   const toggleLabel = visibility.isOpen && props.hideLabel ? props.hideLabel : props.showLabel
 
   const handleToggle = () => {

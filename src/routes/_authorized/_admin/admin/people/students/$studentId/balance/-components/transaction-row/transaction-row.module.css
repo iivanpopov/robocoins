@@ -23,11 +23,11 @@
   font-weight: 800;
   line-height: 1.2;
 
-  &[data-operation='deposit'] {
+  &[data-operation="deposit"] {
     color: var(--success-text);
   }
 
-  &[data-operation='deduct'] {
+  &[data-operation="deduct"] {
     color: var(--error-text);
   }
 }

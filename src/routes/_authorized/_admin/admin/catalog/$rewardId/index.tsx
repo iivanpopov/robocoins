@@ -1,21 +1,20 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, notFound } from '@tanstack/react-router'
-import * as v from 'valibot'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, notFound } from "@tanstack/react-router"
+import * as v from "valibot"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
-import CoinBoldIcon from '~icons/ph/coin-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import CoinBoldIcon from "~icons/ph/coin-bold"
 
-import { IconButton, Loader } from '#/components/ui'
-import { Page } from '#/routes/-components/page'
-import { RequestError } from '#/routes/-components/request-error'
+import { IconButton, Loader } from "#/components/ui"
+import { Page } from "#/routes/-components/page"
+import { RequestError } from "#/routes/-components/request-error"
 
-import { RewardCategoryName } from '../-components/reward-category-name'
-import { getRewardError } from '../-lib/get-reward-request-error'
-import { RewardParamsSchema } from '../-schemas'
+import { RewardCategoryName } from "../-components/reward-category-name"
+import { getRewardError } from "../-lib/get-reward-request-error"
+import { RewardParamsSchema } from "../-schemas"
+import { useRewardDetailPage } from "./-hooks/use-reward-detail-page"
 
-import { useRewardDetailPage } from './-hooks/use-reward-detail-page'
-
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const RewardDetailPage = () => {
   const params = Route.useParams()
@@ -23,7 +22,7 @@ const RewardDetailPage = () => {
   return <RewardDetailContent key={params.rewardId} />
 }
 
-export const Route = createFileRoute('/_authorized/_admin/admin/catalog/$rewardId/')({
+export const Route = createFileRoute("/_authorized/_admin/admin/catalog/$rewardId/")({
   params: {
     parse: (params) => {
       const result = v.safeParse(RewardParamsSchema, params)
@@ -47,14 +46,14 @@ const RewardDetailContent = () => {
       <Page.Header align="end">
         <IconButton
           onClick={functions.handleBack}
-          title={t('navigation.catalog')}
-          aria-label={t('navigation.catalog')}
+          title={t("navigation.catalog")}
+          aria-label={t("navigation.catalog")}
         >
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
           <Page.Title className={styles.title}>
-            {state.reward?.name ?? t('admin.catalog.details.title')}
+            {state.reward?.name ?? t("admin.catalog.details.title")}
           </Page.Title>
           {!!state.reward && (
             <p className={styles.meta}>
@@ -64,7 +63,7 @@ const RewardDetailContent = () => {
           )}
           {!!state.reward && (
             <p className={styles.price}>
-              {t('coins.amount', { count: state.reward.price })}
+              {t("coins.amount", { count: state.reward.price })}
               <CoinBoldIcon />
             </p>
           )}
@@ -76,7 +75,7 @@ const RewardDetailContent = () => {
       {state.isError && (
         <RequestError
           error={queries.reward.error}
-          fallback={t('admin.catalog.error.load')}
+          fallback={t("admin.catalog.error.load")}
           message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
@@ -87,7 +86,7 @@ const RewardDetailContent = () => {
         <>
           {!!state.reward.description?.trim() && (
             <section className={styles.section}>
-              <h2 className={styles.sectionTitle}>{t('field.description.label')}</h2>
+              <h2 className={styles.sectionTitle}>{t("field.description.label")}</h2>
               <p className={styles.description}>{state.reward.description}</p>
             </section>
           )}

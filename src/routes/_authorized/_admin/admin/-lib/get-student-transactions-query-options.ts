@@ -1,7 +1,7 @@
-import { infiniteQueryOptions } from '@tanstack/react-query'
+import { infiniteQueryOptions } from "@tanstack/react-query"
 
-import { getStudentTransactionHistoryStudentStudentIdTransactionsGet } from '#/api/clients/getStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
+import { getStudentTransactionHistoryStudentStudentIdTransactionsGet } from "#/api/clients/getStudentTransactionHistoryStudentStudentIdTransactionsGet"
+import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from "#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet"
 
 const TRANSACTIONS_PAGE_SIZE = 20
 
@@ -11,7 +11,7 @@ export const getStudentTransactionsQueryOptions = (studentId: number) => {
       ...getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
         path: { student_id: studentId },
       }),
-      'infinite',
+      "infinite",
       { pageSize: TRANSACTIONS_PAGE_SIZE },
     ],
     initialPageParam: 0,

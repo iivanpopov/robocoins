@@ -1,42 +1,41 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute } from "@tanstack/react-router"
 
-import type { StudentProfileResponse } from '#/api/types'
+import type { StudentProfileResponse } from "#/api/types"
+import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
+import { getDailyTaskDailyStudentIdDailyTaskGetQueryOptions } from "#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet"
+import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions } from "#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet"
+import { getStudentByIdStudentStudentIdGetQueryOptions } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from "#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet"
+import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from "#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet"
+import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions } from "#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet"
+import { Loader } from "#/components/ui"
+import { writeExpiringStorage } from "#/lib/local-storage"
+import { InlineError } from "#/routes/-components/inline-error"
+import { Page } from "#/routes/-components/page"
+import { LAST_LOG_ON_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from "#/routes/-constants"
+import { queryClient } from "#/routes/-lib/query"
+import { AchievementsPreview } from "#/routes/_authorized/-components/achievements-preview"
 
-import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { getDailyTaskDailyStudentIdDailyTaskGetQueryOptions } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
-import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
-import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
-import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
-import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import { Loader } from '#/components/ui'
-import { writeExpiringStorage } from '#/lib/local-storage'
-import { InlineError } from '#/routes/-components/inline-error'
-import { Page } from '#/routes/-components/page'
-import { LAST_LOG_ON_STORAGE_KEY, STORAGE_YEAR_TTL_IN_MS } from '#/routes/-constants'
-import { queryClient } from '#/routes/-lib/query'
-import { AchievementsPreview } from '#/routes/_authorized/-components/achievements-preview'
-
-import { DailyMission } from './-components/daily-mission'
-import { EarnWays } from './-components/earn-ways'
-import { GoalCard } from './-components/goal-card'
-import { HistoryPreview } from './-components/history-preview'
+import { DailyMission } from "./-components/daily-mission"
+import { EarnWays } from "./-components/earn-ways"
+import { GoalCard } from "./-components/goal-card"
+import { HistoryPreview } from "./-components/history-preview"
 import {
   getWeeklyLeaderboardQueryOptions,
   getWeeklyLeaderboardRankQueryOptions,
   LeaderboardPreview,
-} from './-components/leaderboard'
-import { Snowfall } from './-components/snowfall'
-import { StudentHeader } from './-components/student-header'
-import { WinterScene } from './-components/winter-scene'
-import { HISTORY_TRANSACTION_FETCH_LIMIT, STUDENT_WINTER } from './-constants'
-import { useStudentPage } from './-hooks/use-student-page'
-import { getSavedLastLogOn } from './-lib/get-saved-last-log-on'
-import { getSavedGoalProgressSnapshot } from './-lib/goal-progress'
-import { getStudentRewardCategoriesQueryOptions } from './-lib/reward-eligibility'
+} from "./-components/leaderboard"
+import { Snowfall } from "./-components/snowfall"
+import { StudentHeader } from "./-components/student-header"
+import { WinterScene } from "./-components/winter-scene"
+import { HISTORY_TRANSACTION_FETCH_LIMIT, STUDENT_WINTER } from "./-constants"
+import { useStudentPage } from "./-hooks/use-student-page"
+import { getSavedLastLogOn } from "./-lib/get-saved-last-log-on"
+import { getSavedGoalProgressSnapshot } from "./-lib/goal-progress"
+import { getStudentRewardCategoriesQueryOptions } from "./-lib/reward-eligibility"
 
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const StudentPage = () => {
   const { state, queries, functions } = useStudentPage()
@@ -53,10 +52,10 @@ const StudentPage = () => {
         captionVariant={state.captionVariant}
         onOpenProfile={functions.handleOpenProfile}
       />
-      {state.isGoalPending && <Loader grow role="status" aria-label={t('profile.goal.loading')} />}
+      {state.isGoalPending && <Loader grow role="status" aria-label={t("profile.goal.loading")} />}
       {state.isGoalError && (
         <InlineError onRetry={functions.handleRetryGoal} isRetrying={state.isGoalFetching}>
-          {t('group.error')}
+          {t("group.error")}
         </InlineError>
       )}
       {!state.isGoalPending && !state.isGoalError && (
@@ -75,7 +74,7 @@ const StudentPage = () => {
       <DailyMission studentId={state.profile.id} />
       <AchievementsPreview.Root>
         <AchievementsPreview.Header>
-          <AchievementsPreview.Title>{t('achievements.preview.title')}</AchievementsPreview.Title>
+          <AchievementsPreview.Title>{t("achievements.preview.title")}</AchievementsPreview.Title>
           <AchievementsPreview.AllLink />
         </AchievementsPreview.Header>
         <AchievementsPreview.Preview studentId={state.profile.id} limit={3} />
@@ -96,7 +95,7 @@ const StudentPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_student/')({
+export const Route = createFileRoute("/_authorized/_student/")({
   beforeLoad: () => {
     const lastLogOn = getSavedLastLogOn() ?? Date.now()
     const goalProgressSnapshot = getSavedGoalProgressSnapshot()

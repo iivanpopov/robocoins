@@ -26,11 +26,11 @@
     outline-offset: var(--focus-offset);
   }
 
-  &[data-ui-size='sm'] {
+  &[data-ui-size="sm"] {
     --control-size: var(--control-sm);
   }
 
-  &[data-ui-size='lg'] {
+  &[data-ui-size="lg"] {
     --control-size: var(--control-lg);
 
     font-size: 1.25rem;

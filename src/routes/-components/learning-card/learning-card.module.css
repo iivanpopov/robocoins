@@ -7,20 +7,20 @@
   border: var(--border);
   border-radius: var(--control-radius);
 
-  &[data-category='web'] {
+  &[data-category="web"] {
     background: var(--category-web);
   }
 
-  &[data-category='game dev'] {
+  &[data-category="game dev"] {
     background: color-mix(in srgb, var(--category-game-dev) 65%, var(--background));
   }
 
-  &[data-category='embedded'] {
+  &[data-category="embedded"] {
     background: color-mix(in srgb, var(--category-embedded) 65%, var(--background));
   }
 }
 
-[data-size='lg'] .icon {
+[data-size="lg"] .icon {
   width: 3rem;
   height: 3rem;
   font-size: 1.75rem;

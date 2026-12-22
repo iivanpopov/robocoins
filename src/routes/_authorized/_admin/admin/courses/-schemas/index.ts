@@ -1,8 +1,8 @@
-import * as v from 'valibot'
+import * as v from "valibot"
 
-import { CourseCategory } from '#/api/types'
+import { CourseCategory } from "#/api/types"
 
-import { CATEGORY_NAME_MAX_LENGTH, COURSE_NAME_MAX_LENGTH } from '../-constants'
+import { CATEGORY_NAME_MAX_LENGTH, COURSE_NAME_MAX_LENGTH } from "../-constants"
 
 export const CourseIdParamsSchema = v.object({
   courseId: v.pipe(

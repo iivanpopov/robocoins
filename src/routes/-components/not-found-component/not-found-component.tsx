@@ -1,8 +1,8 @@
-import { Link } from '@tanstack/react-router'
+import { Link } from "@tanstack/react-router"
 
-import { Button } from '#/components/ui/button'
+import { Button } from "#/components/ui/button"
 
-import { ErrorPage } from '../error-page'
+import { ErrorPage } from "../error-page"
 
 export const NotFoundComponent = () => (
   <ErrorPage.Root>

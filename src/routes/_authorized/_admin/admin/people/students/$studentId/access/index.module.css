@@ -88,7 +88,7 @@
   font-weight: 600;
   color: var(--success-text);
 
-  &[data-tone='error'] {
+  &[data-tone="error"] {
     color: var(--error-text);
   }
 }

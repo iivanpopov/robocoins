@@ -1,13 +1,13 @@
-import type * as v from 'valibot'
+import type * as v from "valibot"
 
-import { CreateCourseStateSchema } from '../../-schemas'
+import { CreateCourseStateSchema } from "../../-schemas"
 
 export type CreateCourseFormValues = v.InferInput<typeof CreateCourseStateSchema>
 
 export const createCourseFormOptions = {
   initialValues: {
-    name: '',
-    category: 'embedded',
+    name: "",
+    category: "embedded",
   } satisfies CreateCourseFormValues,
   schema: CreateCourseStateSchema,
   shouldValidateOnChange: true,

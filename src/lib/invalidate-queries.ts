@@ -1,4 +1,4 @@
-import type { InvalidateOptions, QueryClient, QueryKey } from '@tanstack/react-query'
+import type { InvalidateOptions, QueryClient, QueryKey } from "@tanstack/react-query"
 
 export type MaybeQueryKey = QueryKey | false | null | undefined
 

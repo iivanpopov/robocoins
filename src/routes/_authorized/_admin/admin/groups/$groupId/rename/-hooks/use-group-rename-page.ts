@@ -1,15 +1,15 @@
-import { useParams } from '@tanstack/react-router'
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useParams } from "@tanstack/react-router"
+import { useEffect, useEffectEvent, useRef, useState } from "react"
 
-import { useForm } from '#/hooks/use-form'
-import { isNotFoundError } from '#/routes/-lib/request-error'
+import { useForm } from "#/hooks/use-form"
+import { isNotFoundError } from "#/routes/-lib/request-error"
 
-import { useGroupRecord } from '../../-hooks/use-group-record'
-import { RenameGroupStateSchema } from '../../../-schemas'
+import { useGroupRecord } from "../../-hooks/use-group-record"
+import { RenameGroupStateSchema } from "../../../-schemas"
 
 export const useGroupRenamePage = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/groups/$groupId/rename/',
+    from: "/_authorized/_admin/admin/groups/$groupId/rename/",
   })
 
   const groupId = params.groupId
@@ -20,13 +20,13 @@ export const useGroupRenamePage = () => {
   const groupData = useGroupRecord(groupId)
 
   const form = useForm({
-    initialValues: { name: groupData.group?.name ?? '' },
+    initialValues: { name: groupData.group?.name ?? "" },
     schema: RenameGroupStateSchema,
     shouldValidateOnChange: true,
   })
 
   const handleSyncName = useEffectEvent((name: string) => {
-    form.handleChange('name', name)
+    form.handleChange("name", name)
   })
 
   useEffect(() => {

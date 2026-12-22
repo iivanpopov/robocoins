@@ -1,19 +1,19 @@
-import { useNavigate } from '@tanstack/react-router'
+import { useNavigate } from "@tanstack/react-router"
 
-import { useForm } from '#/hooks/use-form'
+import { useForm } from "#/hooks/use-form"
 
-import { RegisterStep } from '../../../../-constants'
-import { RegisterNameSchema } from '../../../../-schemas'
-import { useRegisterDraft } from '../../../register-provider'
-import { BlockedReason } from '../lib/profanity-filter'
-import { resolveNameReason } from '../lib/resolve-name-reason'
+import { RegisterStep } from "../../../../-constants"
+import { RegisterNameSchema } from "../../../../-schemas"
+import { useRegisterDraft } from "../../../register-provider"
+import { BlockedReason } from "../lib/profanity-filter"
+import { resolveNameReason } from "../lib/resolve-name-reason"
 
 export const useStepName = () => {
-  const navigate = useNavigate({ from: '/register' })
+  const navigate = useNavigate({ from: "/register" })
 
   const register = useRegisterDraft()
   const form = useForm({
-    initialValues: register.state.name ?? { first: '', last: '' },
+    initialValues: register.state.name ?? { first: "", last: "" },
     schema: RegisterNameSchema,
   })
 
@@ -25,13 +25,13 @@ export const useStepName = () => {
     if (blocked) {
       register.setState({
         name: {
-          first: blocked.isFirstBlocked || blocked.isPairBlocked ? '' : first,
-          last: blocked.isLastBlocked || blocked.isPairBlocked ? '' : last,
+          first: blocked.isFirstBlocked || blocked.isPairBlocked ? "" : first,
+          last: blocked.isLastBlocked || blocked.isPairBlocked ? "" : last,
         },
       })
       await navigate({
-        to: blocked.reason === BlockedReason.Profanity ? '/report' : '/real-name',
-        viewTransition: { types: ['slide-forward'] },
+        to: blocked.reason === BlockedReason.Profanity ? "/report" : "/real-name",
+        viewTransition: { types: ["slide-forward"] },
       })
       return
     }
@@ -41,7 +41,7 @@ export const useStepName = () => {
     })
     await navigate({
       search: { step: RegisterStep.Category },
-      viewTransition: { types: ['slide-forward'] },
+      viewTransition: { types: ["slide-forward"] },
     })
   })
 

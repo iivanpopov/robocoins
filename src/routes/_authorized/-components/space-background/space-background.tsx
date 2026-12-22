@@ -1,4 +1,4 @@
-import { memo, type Ref, useId } from 'react'
+import { memo, type Ref, useId } from "react"
 
 const STRIPS = [
   { x: 0, width: 50, top: 36, bottom: 944 },
@@ -25,16 +25,16 @@ const STARS = Array.from({ length: 150 }, (_, i) => ({
 }))
 
 const SHOP_ORBITS = [
-  { cx: 300, cy: 500, r: 220, stroke: '#e5edff', opacity: 0.16, dash: '6 10' },
-  { cx: 300, cy: 500, r: 410, stroke: '#f5d81a', opacity: 0.2, dash: '8 12' },
-  { cx: 300, cy: 500, r: 640, stroke: '#e5edff', opacity: 0.14, dash: '4 10' },
-  { cx: 300, cy: 500, r: 900, stroke: '#f5d81a', opacity: 0.14, dash: '10 14' },
+  { cx: 300, cy: 500, r: 220, stroke: "#e5edff", opacity: 0.16, dash: "6 10" },
+  { cx: 300, cy: 500, r: 410, stroke: "#f5d81a", opacity: 0.2, dash: "8 12" },
+  { cx: 300, cy: 500, r: 640, stroke: "#e5edff", opacity: 0.14, dash: "4 10" },
+  { cx: 300, cy: 500, r: 900, stroke: "#f5d81a", opacity: 0.14, dash: "10 14" },
 ]
 
 const PROFILE_ORBITS = [
-  { cx: 300, cy: 360, r: 170, stroke: '#010101', opacity: 0.07, dash: '6 10' },
-  { cx: 300, cy: 360, r: 300, stroke: '#e0be00', opacity: 0.28, dash: '8 12' },
-  { cx: 300, cy: 360, r: 450, stroke: '#010101', opacity: 0.06, dash: '4 10' },
+  { cx: 300, cy: 360, r: 170, stroke: "#010101", opacity: 0.07, dash: "6 10" },
+  { cx: 300, cy: 360, r: 300, stroke: "#e0be00", opacity: 0.28, dash: "8 12" },
+  { cx: 300, cy: 360, r: 450, stroke: "#010101", opacity: 0.06, dash: "4 10" },
 ]
 
 const NEBULAE = {
@@ -59,25 +59,25 @@ const NEBULAE = {
 
 interface SpaceBackgroundProps {
   className?: string
-  variant?: 'mission' | 'home' | 'shop' | 'profile'
+  variant?: "mission" | "home" | "shop" | "profile"
   ref?: Ref<SVGSVGElement>
 }
 
 export const SpaceBackground = memo(
-  ({ className, variant = 'mission', ref }: SpaceBackgroundProps) => {
+  ({ className, variant = "mission", ref }: SpaceBackgroundProps) => {
     const id = useId()
 
-    const seamless = variant !== 'mission'
-    const isGraphicSky = variant === 'shop' || variant === 'profile'
-    const isLight = variant === 'profile'
+    const seamless = variant !== "mission"
+    const isGraphicSky = variant === "shop" || variant === "profile"
+    const isLight = variant === "profile"
     const strips = STRIPS
-    const viewBox = variant === 'shop' ? '-600 -1000 1800 3000' : '0 0 600 1000'
-    const preserveAspectRatio = isLight ? 'xMidYMid slice' : 'none'
+    const viewBox = variant === "shop" ? "-600 -1000 1800 3000" : "0 0 600 1000"
+    const preserveAspectRatio = isLight ? "xMidYMid slice" : "none"
     const clipPath = seamless ? undefined : `url(#${id})`
-    const nebulaStartColor = isLight ? '#f5d81a' : '#27354c'
-    const nebulaStartOpacity = isLight ? '0.09' : '0.55'
-    const nebulaEndColor = isLight ? '#ffffff' : '#050608'
-    const backgroundFill = isLight ? '#ffffff' : variant === 'shop' ? '#12151e' : '#050608'
+    const nebulaStartColor = isLight ? "#f5d81a" : "#27354c"
+    const nebulaStartOpacity = isLight ? "0.09" : "0.55"
+    const nebulaEndColor = isLight ? "#ffffff" : "#050608"
+    const backgroundFill = isLight ? "#ffffff" : variant === "shop" ? "#12151e" : "#050608"
 
     return (
       <svg
@@ -113,8 +113,8 @@ export const SpaceBackground = memo(
           </linearGradient>
           <pattern id={`${id}-stars`} width="600" height="1000" patternUnits="userSpaceOnUse">
             {STARS.map((star, i) => {
-              const neutralColor = isLight ? '#010101' : '#e5edff'
-              const accentColor = isLight ? '#e0be00' : '#f5d81a'
+              const neutralColor = isLight ? "#010101" : "#e5edff"
+              const accentColor = isLight ? "#e0be00" : "#f5d81a"
               const dotOpacity = isLight ? star.opacity * 0.24 : star.opacity
               const shapeOpacity = isLight
                 ? Math.min(0.45, star.opacity * 0.55)
@@ -208,7 +208,7 @@ export const SpaceBackground = memo(
                 fill={`url(#${id}-nebula)`}
               />
             ))}
-          {(variant === 'shop' ? SHOP_ORBITS : variant === 'profile' ? PROFILE_ORBITS : []).map(
+          {(variant === "shop" ? SHOP_ORBITS : variant === "profile" ? PROFILE_ORBITS : []).map(
             (orbit) => (
               <circle
                 key={orbit.r}

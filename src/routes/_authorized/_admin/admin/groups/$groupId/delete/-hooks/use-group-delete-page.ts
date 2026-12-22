@@ -1,18 +1,17 @@
-import type { ChangeEvent } from 'react'
+import type { ChangeEvent } from "react"
+import { useParams } from "@tanstack/react-router"
+import { useState } from "react"
 
-import { useParams } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { useForm } from "#/hooks/use-form"
+import { isNotFoundError } from "#/routes/-lib/request-error"
 
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { useForm } from '#/hooks/use-form'
-import { isNotFoundError } from '#/routes/-lib/request-error'
-
-import { DeleteGroupConfirmationSchema } from '../-schemas'
-import { useGroupRecord } from '../../-hooks/use-group-record'
+import { DeleteGroupConfirmationSchema } from "../-schemas"
+import { useGroupRecord } from "../../-hooks/use-group-record"
 
 export const useGroupDeletePage = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/groups/$groupId/delete/',
+    from: "/_authorized/_admin/admin/groups/$groupId/delete/",
   })
 
   const groupId = params.groupId
@@ -23,7 +22,7 @@ export const useGroupDeletePage = () => {
   const groupData = useGroupRecord(groupId)
 
   const form = useForm({
-    initialValues: { confirmation: '' },
+    initialValues: { confirmation: "" },
     schema: DeleteGroupConfirmationSchema,
     shouldValidateOnChange: true,
   })
@@ -33,13 +32,13 @@ export const useGroupDeletePage = () => {
   const error = !isNotFound && groupData.groupQuery.isError ? groupData.groupQuery.error : null
 
   const handleConfirmationChange = (event: ChangeEvent<HTMLInputElement>) => {
-    form.handleChange('confirmation', event.target.value)
+    form.handleChange("confirmation", event.target.value)
   }
 
   const handleSubmit = form.handleSubmit((values) => {
     if (!groupData.group || isDeletedLocally) return
     if (values.confirmation !== groupData.group.name) {
-      form.setError('confirmation', 'mismatch')
+      form.setError("confirmation", "mismatch")
       return
     }
     dialog.open()

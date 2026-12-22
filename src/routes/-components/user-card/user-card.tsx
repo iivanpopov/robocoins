@@ -1,15 +1,14 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react"
+import { useTranslate } from "@kanjou/react"
 
-import { useTranslate } from '@kanjou/react'
+import CoinBoldIcon from "~icons/ph/coin-bold"
 
-import CoinBoldIcon from '~icons/ph/coin-bold'
+import { Card, type CardContentProps, type CardRowProps } from "#/components/ui"
+import { cn } from "#/lib/cn"
 
-import { Card, type CardContentProps, type CardRowProps } from '#/components/ui'
-import { cn } from '#/lib/cn'
+import { UserAvatar, type UserAvatarProps } from "../user-avatar"
 
-import { UserAvatar, type UserAvatarProps } from '../user-avatar'
-
-import styles from './user-card.module.css'
+import styles from "./user-card.module.css"
 
 export interface UserCardRootProps extends CardRowProps {
   isSelected?: boolean
@@ -23,7 +22,7 @@ const Root = ({ isSelected, className, render, ...props }: UserCardRootProps) =>
   )
 }
 
-const Avatar = ({ size = 'lg', ...props }: UserAvatarProps) => {
+const Avatar = ({ size = "lg", ...props }: UserAvatarProps) => {
   return (
     <Card.Media>
       <UserAvatar {...props} size={size} />
@@ -33,7 +32,7 @@ const Avatar = ({ size = 'lg', ...props }: UserAvatarProps) => {
 
 export interface UserCardContentProps extends CardContentProps {}
 
-export interface UserCardBalanceProps extends ComponentProps<'span'> {
+export interface UserCardBalanceProps extends ComponentProps<"span"> {
   value: number
 }
 
@@ -44,10 +43,10 @@ const Balance = ({ value, className, ...props }: UserCardBalanceProps) => {
     <span
       {...props}
       className={cn(styles.balance, className)}
-      aria-label={`${t('coins.amount', { count: value })} ${t('coins.unit', { count: value })}`}
+      aria-label={`${t("coins.amount", { count: value })} ${t("coins.unit", { count: value })}`}
     >
       <CoinBoldIcon className={styles.balanceIcon} />
-      <span aria-hidden="true">{t('coins.amount', { count: value })}</span>
+      <span aria-hidden="true">{t("coins.amount", { count: value })}</span>
     </span>
   )
 }

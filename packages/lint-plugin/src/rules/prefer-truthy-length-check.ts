@@ -1,20 +1,20 @@
-import { defineRule, type ESTree } from '@oxlint/plugins'
+import { defineRule, type ESTree } from "@oxlint/plugins"
 
 const isLengthMember = (node: ESTree.Expression): boolean => {
-  const target = node.type === 'ChainExpression' ? node.expression : node
-  if (target.type !== 'MemberExpression') return false
+  const target = node.type === "ChainExpression" ? node.expression : node
+  if (target.type !== "MemberExpression") return false
   return target.computed
-    ? target.property.type === 'Literal' && target.property.value === 'length'
-    : target.property.type === 'Identifier' && target.property.name === 'length'
+    ? target.property.type === "Literal" && target.property.value === "length"
+    : target.property.type === "Identifier" && target.property.name === "length"
 }
 
 const unwrapLength = (node: ESTree.Expression): ESTree.Expression | null => {
   if (isLengthMember(node)) return node
   if (
-    node.type === 'LogicalExpression' &&
-    node.operator === '??' &&
+    node.type === "LogicalExpression" &&
+    node.operator === "??" &&
     isLengthMember(node.left) &&
-    node.right.type === 'Literal' &&
+    node.right.type === "Literal" &&
     node.right.value === 0
   ) {
     return node.left
@@ -27,16 +27,16 @@ const isPlainCondition = (node: ESTree.Node): boolean => {
   while (current.parent) {
     const parent = current.parent
     if (
-      (parent.type === 'IfStatement' ||
-        parent.type === 'WhileStatement' ||
-        parent.type === 'DoWhileStatement' ||
-        parent.type === 'ForStatement' ||
-        parent.type === 'ConditionalExpression') &&
+      (parent.type === "IfStatement" ||
+        parent.type === "WhileStatement" ||
+        parent.type === "DoWhileStatement" ||
+        parent.type === "ForStatement" ||
+        parent.type === "ConditionalExpression") &&
       parent.test === current
     ) {
       return true
     }
-    if (parent.type === 'LogicalExpression' && parent.operator !== '??') {
+    if (parent.type === "LogicalExpression" && parent.operator !== "??") {
       current = parent
       continue
     }
@@ -51,37 +51,37 @@ const classifyLengthComparison = (
   const leftLength = unwrapLength(node.left)
   const rightLength = unwrapLength(node.right)
 
-  if (leftLength && node.right.type === 'Literal' && typeof node.right.value === 'number') {
+  if (leftLength && node.right.type === "Literal" && typeof node.right.value === "number") {
     const value = node.right.value
     if (
       (value === 0 &&
-        (node.operator === '===' || node.operator === '==' || node.operator === '<=')) ||
-      (value === 1 && node.operator === '<')
+        (node.operator === "===" || node.operator === "==" || node.operator === "<=")) ||
+      (value === 1 && node.operator === "<")
     ) {
       return { lengthNode: leftLength, isEmptyCheck: true }
     }
     if (
       (value === 0 &&
-        (node.operator === '!==' || node.operator === '!=' || node.operator === '>')) ||
-      (value === 1 && node.operator === '>=')
+        (node.operator === "!==" || node.operator === "!=" || node.operator === ">")) ||
+      (value === 1 && node.operator === ">=")
     ) {
       return { lengthNode: leftLength, isEmptyCheck: false }
     }
   }
 
-  if (rightLength && node.left.type === 'Literal' && typeof node.left.value === 'number') {
+  if (rightLength && node.left.type === "Literal" && typeof node.left.value === "number") {
     const value = node.left.value
     if (
       (value === 0 &&
-        (node.operator === '===' || node.operator === '==' || node.operator === '>=')) ||
-      (value === 1 && node.operator === '>')
+        (node.operator === "===" || node.operator === "==" || node.operator === ">=")) ||
+      (value === 1 && node.operator === ">")
     ) {
       return { lengthNode: rightLength, isEmptyCheck: true }
     }
     if (
       (value === 0 &&
-        (node.operator === '!==' || node.operator === '!=' || node.operator === '<')) ||
-      (value === 1 && node.operator === '<=')
+        (node.operator === "!==" || node.operator === "!=" || node.operator === "<")) ||
+      (value === 1 && node.operator === "<=")
     ) {
       return { lengthNode: rightLength, isEmptyCheck: false }
     }
@@ -92,11 +92,11 @@ const classifyLengthComparison = (
 
 export const preferTruthyLengthCheckRule = defineRule({
   meta: {
-    type: 'suggestion',
+    type: "suggestion",
     docs: {
-      description: 'Use truthy/falsy length checks (!items.length / items.length / !!items.length)',
+      description: "Use truthy/falsy length checks (!items.length / items.length / !!items.length)",
     },
-    fixable: 'code',
+    fixable: "code",
     schema: [],
   },
   createOnce: (context) => ({
@@ -114,7 +114,7 @@ export const preferTruthyLengthCheckRule = defineRule({
       context.report({
         node,
         message:
-          'Use `!items.length` or `items.length` (`!!items.length` in JSX/booleans) instead of explicit length comparison.',
+          "Use `!items.length` or `items.length` (`!!items.length` in JSX/booleans) instead of explicit length comparison.",
         fix: (fixer) => fixer.replaceText(node, replacement),
       })
     },

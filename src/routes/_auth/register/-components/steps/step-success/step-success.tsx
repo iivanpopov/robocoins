@@ -1,27 +1,26 @@
-import { useTranslate } from '@kanjou/react'
-import { Navigate } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { Navigate } from "@tanstack/react-router"
 
-import EyeBoldIcon from '~icons/ph/eye-bold'
-import EyeSlashBoldIcon from '~icons/ph/eye-slash-bold'
-import LockSimpleBoldIcon from '~icons/ph/lock-simple-bold'
+import EyeBoldIcon from "~icons/ph/eye-bold"
+import EyeSlashBoldIcon from "~icons/ph/eye-slash-bold"
+import LockSimpleBoldIcon from "~icons/ph/lock-simple-bold"
 
-import { Button, Field, InputGroup, Loader, Typography } from '#/components/ui'
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
+import { Button, Field, InputGroup, Loader, Typography } from "#/components/ui"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { AuthLayout } from "#/routes/_auth/-components/auth-layout"
 
-import { RegisterStep } from '../../../-constants'
+import { RegisterStep } from "../../../-constants"
+import { useStepSuccess } from "./hooks/use-step-success"
 
-import { useStepSuccess } from './hooks/use-step-success'
-
-import styles from './step-success.module.css'
+import styles from "./step-success.module.css"
 
 export const StepSuccess = () => {
   const { state, mutations, functions } = useStepSuccess()
   const revealed = useDisclosure()
   const t = useTranslate()
 
-  const passwordLabel = (revealed.isOpen && t('field.password.hide')) || t('field.password.show')
-  const passwordType = (revealed.isOpen && 'text') || 'password'
+  const passwordLabel = (revealed.isOpen && t("field.password.hide")) || t("field.password.show")
+  const passwordType = (revealed.isOpen && "text") || "password"
 
   if (!state.accessCode) {
     return <Navigate to="/register" search={{ step: RegisterStep.Name }} replace />
@@ -31,11 +30,11 @@ export const StepSuccess = () => {
     <AuthLayout.Root className={styles.root}>
       <AuthLayout.Top>
         <header className={styles.header}>
-          <AuthLayout.Title className={styles.title}>{t('step.success.title')}</AuthLayout.Title>
-          <Typography variant="caption">{t('step.success.description')}</Typography>
+          <AuthLayout.Title className={styles.title}>{t("step.success.title")}</AuthLayout.Title>
+          <Typography variant="caption">{t("step.success.description")}</Typography>
         </header>
         <Field.Root>
-          <Field.Label htmlFor="access-code">{t('field.password.caption')}</Field.Label>
+          <Field.Label htmlFor="access-code">{t("field.password.caption")}</Field.Label>
           <InputGroup.Root size="lg">
             <InputGroup.Addon aria-hidden="true">
               <LockSimpleBoldIcon />
@@ -61,7 +60,7 @@ export const StepSuccess = () => {
             </InputGroup.Addon>
           </InputGroup.Root>
           <Field.Description id="access-code-hint">
-            {t('step.success.password-hint')}
+            {t("step.success.password-hint")}
           </Field.Description>
         </Field.Root>
       </AuthLayout.Top>
@@ -71,11 +70,11 @@ export const StepSuccess = () => {
           type="button"
           disabled={mutations.login.isPending}
           aria-busy={mutations.login.isPending}
-          aria-label={t('step.success.profile')}
+          aria-label={t("step.success.profile")}
           onClick={functions.handleProfile}
         >
           {mutations.login.isPending && <Loader />}
-          {!mutations.login.isPending && t('step.success.profile')}
+          {!mutations.login.isPending && t("step.success.profile")}
         </Button>
       </AuthLayout.Bottom>
     </AuthLayout.Root>

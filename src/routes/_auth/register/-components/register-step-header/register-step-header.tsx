@@ -1,29 +1,27 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react"
+import { useTranslate } from "@kanjou/react"
+import { Link } from "@tanstack/react-router"
 
-import { useTranslate } from '@kanjou/react'
-import { Link } from '@tanstack/react-router'
+import CaretLeftBoldIcon from "~icons/ph/caret-left-bold"
+import CoinBoldIcon from "~icons/ph/coin-bold"
 
-import CaretLeftBoldIcon from '~icons/ph/caret-left-bold'
-import CoinBoldIcon from '~icons/ph/coin-bold'
+import { Typography } from "#/components/ui/typography"
 
-import { Typography } from '#/components/ui/typography'
+import type { RegisterStepSearch } from "../../-hooks/use-register-category-step"
+import { TOTAL_REGISTER_STEPS } from "../../-constants"
 
-import type { RegisterStepSearch } from '../../-hooks/use-register-category-step'
-
-import { TOTAL_REGISTER_STEPS } from '../../-constants'
-
-import styles from './register-step-header.module.css'
+import styles from "./register-step-header.module.css"
 
 interface RegisterStepHeaderProps {
   title: string
   description?: string
   step?: number
   backSearch?: RegisterStepSearch
-  viewTransition?: ComponentProps<typeof Link>['viewTransition']
+  viewTransition?: ComponentProps<typeof Link>["viewTransition"]
 }
 
 export const RegisterStepHeader = ({
-  viewTransition = { types: ['slide-backward'] },
+  viewTransition = { types: ["slide-backward"] },
   step,
   backSearch,
   title,
@@ -40,7 +38,7 @@ export const RegisterStepHeader = ({
             to="/register"
             search={backSearch}
             className={styles.back}
-            aria-label={t('history.back')}
+            aria-label={t("history.back")}
             viewTransition={viewTransition}
           >
             <CaretLeftBoldIcon />
@@ -50,7 +48,7 @@ export const RegisterStepHeader = ({
           <Link
             to="/login"
             className={styles.back}
-            aria-label={t('history.back')}
+            aria-label={t("history.back")}
             viewTransition={false}
           >
             <CaretLeftBoldIcon />
@@ -59,7 +57,7 @@ export const RegisterStepHeader = ({
         <div className={styles.heading}>
           {!!step && (
             <p className={styles.step}>
-              {t('step.progress', { current: step, total: TOTAL_REGISTER_STEPS })}
+              {t("step.progress", { current: step, total: TOTAL_REGISTER_STEPS })}
             </p>
           )}
           <h1 className={styles.title}>{title}</h1>

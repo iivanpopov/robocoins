@@ -1,26 +1,26 @@
-import { useTranslate } from '@kanjou/react'
-import { useQueryClient } from '@tanstack/react-query'
-import { useParams } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useQueryClient } from "@tanstack/react-query"
+import { useParams } from "@tanstack/react-router"
+import { useState } from "react"
 
-import { useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost } from '#/api/hooks/useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost'
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
+import { useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost } from "#/api/hooks/useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost"
+import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
 import {
   getGroupByIdGroupIdGroupIdGetQueryKey,
   useGetGroupByIdGroupIdGroupIdGet,
-} from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
-import { toast } from '#/components/ui'
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { AVATARS } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
-import { invalidateStudentBalanceQueries } from '#/routes/_authorized/-lib/invalidate-student-balance-queries'
+} from "#/api/hooks/useGetGroupByIdGroupIdGroupIdGet"
+import { toast } from "#/components/ui"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { AVATARS } from "#/routes/-constants"
+import { parseGroupSchedule } from "#/routes/-lib/parse-group-schedule"
+import { invalidateStudentBalanceQueries } from "#/routes/_authorized/-lib/invalidate-student-balance-queries"
 
-import { StudentSortOrder } from '../-constants'
+import { StudentSortOrder } from "../-constants"
 
 export const useGroupStudentsPage = () => {
-  const params = useParams({ from: '/_authorized/_teacher/group/$groupId/' })
+  const params = useParams({ from: "/_authorized/_teacher/group/$groupId/" })
 
-  const [searchQuery, setSearchQuery] = useState('')
+  const [searchQuery, setSearchQuery] = useState("")
   const [sortOrder, setSortOrder] = useState<StudentSortOrder>(StudentSortOrder.NameAsc)
   const practiceDialog = useDisclosure()
   const awardDrawer = useDisclosure()
@@ -60,8 +60,8 @@ export const useGroupStudentsPage = () => {
       const data = await awardPracticeMutation.mutateAsync({ path: groupPath })
       practiceDialog.close()
       toast.add({
-        title: t('group.practice.success', { count: data.affected_students }),
-        type: 'success',
+        title: t("group.practice.success", { count: data.affected_students }),
+        type: "success",
       })
       await invalidateStudentBalanceQueries(
         queryClient,
@@ -110,12 +110,12 @@ export const useGroupStudentsPage = () => {
     if (sortOrder === StudentSortOrder.BalanceAsc) return first.balance - second.balance
     return 0
   })
-  const schedule = parseGroupSchedule(groupQuery.data?.name ?? '')
+  const schedule = parseGroupSchedule(groupQuery.data?.name ?? "")
 
   return {
     state: {
       courseName:
-        coursesQuery.data?.find((course) => course.id === groupQuery.data?.course_id)?.name ?? '',
+        coursesQuery.data?.find((course) => course.id === groupQuery.data?.course_id)?.name ?? "",
       schedule,
       now,
       groupId: Number(params.groupId),

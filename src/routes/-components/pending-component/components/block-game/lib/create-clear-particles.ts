@@ -1,6 +1,5 @@
-import { BOARD_SIZE } from '../constants'
-
-import type { getCompletedLines } from './board'
+import type { getCompletedLines } from "./board"
+import { BOARD_SIZE } from "../constants"
 
 export const createClearParticles = (lines: ReturnType<typeof getCompletedLines>) => {
   const rowCells = new Set<number>()

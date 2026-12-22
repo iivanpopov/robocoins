@@ -1,16 +1,15 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import CoinBoldIcon from '~icons/ph/coin-bold'
+import CoinBoldIcon from "~icons/ph/coin-bold"
 
-import type { Avatar } from '#/routes/-constants'
+import type { Avatar } from "#/routes/-constants"
+import { Typography } from "#/components/ui"
+import { cn } from "#/lib/cn"
+import { Page, type PageRootProps } from "#/routes/-components/page"
+import { UserAvatar } from "#/routes/-components/user-avatar"
+import { SpaceBackground } from "#/routes/_authorized/-components/space-background"
 
-import { Typography } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { Page, type PageRootProps } from '#/routes/-components/page'
-import { UserAvatar } from '#/routes/-components/user-avatar'
-import { SpaceBackground } from '#/routes/_authorized/-components/space-background'
-
-import styles from './student-profile.module.css'
+import styles from "./student-profile.module.css"
 
 export type StudentProfileRootProps = PageRootProps
 
@@ -59,9 +58,9 @@ const Balance = ({ balance }: StudentProfileBalanceProps) => {
       <CoinBoldIcon className={styles.balanceIcon} />
       <p
         className={styles.balanceAmount}
-        aria-label={`${t('coins.amount', { count: balance })} ${t('coins.unit', { count: balance })}`}
+        aria-label={`${t("coins.amount", { count: balance })} ${t("coins.unit", { count: balance })}`}
       >
-        <span aria-hidden="true">{t('coins.amount', { count: balance })}</span>
+        <span aria-hidden="true">{t("coins.amount", { count: balance })}</span>
       </p>
     </div>
   )

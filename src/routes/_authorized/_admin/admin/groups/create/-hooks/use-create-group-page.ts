@@ -1,15 +1,14 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useQueryClient } from "@tanstack/react-query"
+import { useState } from "react"
 
-import type { GroupCreateRequest, GroupResponse } from '#/api/types'
+import type { GroupCreateRequest, GroupResponse } from "#/api/types"
+import { useCreateGroupGroupCreatePost } from "#/api/hooks/useCreateGroupGroupCreatePost"
+import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
+import { useForm } from "#/hooks/use-form"
 
-import { useCreateGroupGroupCreatePost } from '#/api/hooks/useCreateGroupGroupCreatePost'
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
-import { useForm } from '#/hooks/use-form'
-
-import { useTeacherOptions } from '../../-hooks/use-teacher-options'
-import { invalidateGroupCaches } from '../../-lib/invalidate-group-caches'
-import { CreateGroupStateSchema } from '../../-schemas'
+import { useTeacherOptions } from "../../-hooks/use-teacher-options"
+import { invalidateGroupCaches } from "../../-lib/invalidate-group-caches"
+import { CreateGroupStateSchema } from "../../-schemas"
 
 export const useCreateGroupPage = () => {
   const [createdGroup, setCreatedGroup] = useState<GroupResponse | null>(null)
@@ -21,8 +20,8 @@ export const useCreateGroupPage = () => {
   const createGroupMutation = useCreateGroupGroupCreatePost()
 
   const initialValues: { name: string; courseId: string; teacherIds: number[] } = {
-    name: '',
-    courseId: '',
+    name: "",
+    courseId: "",
     teacherIds: [],
   }
   const form = useForm({

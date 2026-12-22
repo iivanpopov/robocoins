@@ -1,16 +1,14 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react"
+import { useTranslate } from "@kanjou/react"
 
-import { useTranslate } from '@kanjou/react'
+import ArrowRightBoldIcon from "~icons/ph/arrow-right-bold"
+import CaretRightBoldIcon from "~icons/ph/caret-right-bold"
+import CoinBoldIcon from "~icons/ph/coin-bold"
 
-import ArrowRightBoldIcon from '~icons/ph/arrow-right-bold'
-import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
-import CoinBoldIcon from '~icons/ph/coin-bold'
+import type { RewardResponse } from "#/api/types"
+import { Button, Progress } from "#/components/ui"
 
-import type { RewardResponse } from '#/api/types'
-
-import { Button, Progress } from '#/components/ui'
-
-import styles from './goal-card.module.css'
+import styles from "./goal-card.module.css"
 
 export interface GoalCardProps {
   goal: RewardResponse | null
@@ -35,10 +33,10 @@ const Content = (props: GoalCardProps) => {
   if (!props.goal) {
     return (
       <div className={styles.content}>
-        <h2 className={styles.title}>{t('profile.goal.none')}</h2>
-        <p className={styles.remaining}>{t('profile.goal.shop')}</p>
+        <h2 className={styles.title}>{t("profile.goal.none")}</h2>
+        <p className={styles.remaining}>{t("profile.goal.shop")}</p>
         <Button className={styles.action} data-variant="info" onClick={props.onOpenShop}>
-          {t('profile.goal.choose')}
+          {t("profile.goal.choose")}
           <ArrowRightBoldIcon />
         </Button>
       </div>
@@ -46,20 +44,20 @@ const Content = (props: GoalCardProps) => {
   }
 
   const progress = Math.min(100, Math.max(0, props.progressPercent))
-  const progressTone = props.isCompleted ? 'success' : 'brand'
+  const progressTone = props.isCompleted ? "success" : "brand"
 
   return (
     <div className={styles.content}>
       <div className={styles.heading}>
         <h2 className={styles.title}>{props.goal.name}</h2>
         <Button className={styles.change} variant="link" onClick={props.onOpenShop}>
-          {t('profile.goal.change')}
+          {t("profile.goal.change")}
           <CaretRightBoldIcon />
         </Button>
       </div>
       <p className={styles.saved}>
         <strong>
-          {t('profile.goal.progress', { saved: props.balance, price: props.goal.price })}
+          {t("profile.goal.progress", { saved: props.balance, price: props.goal.price })}
         </strong>
         <CoinBoldIcon className={styles.coin} />
       </p>
@@ -72,10 +70,10 @@ const Content = (props: GoalCardProps) => {
       />
       {!props.isCompleted && (
         <p className={styles.remaining}>
-          {t('profile.goal.remaining', { count: props.remainingBalance })}
+          {t("profile.goal.remaining", { count: props.remainingBalance })}
         </p>
       )}
-      {props.isCompleted && <p className={styles.remaining}>{t('profile.goal.completed')}</p>}
+      {props.isCompleted && <p className={styles.remaining}>{t("profile.goal.completed")}</p>}
     </div>
   )
 }

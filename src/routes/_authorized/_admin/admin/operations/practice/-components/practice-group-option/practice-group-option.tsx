@@ -1,7 +1,7 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import { LearningCard } from '#/routes/-components/learning-card'
-import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { LearningCard } from "#/routes/-components/learning-card"
+import { formatGroupSchedule } from "#/routes/-lib/parse-group-schedule"
 
 export interface PracticeGroupOptionData {
   id: number
@@ -42,7 +42,7 @@ export const PracticeGroupOption = ({
           <LearningCard.Description>{formatGroupSchedule(group.name, t)}</LearningCard.Description>
         </LearningCard.Content>
         <LearningCard.Meta>
-          <span>{t('group.students-count', { count: group.studentsCount })}</span>
+          <span>{t("group.students-count", { count: group.studentsCount })}</span>
           <LearningCard.Indicator kind="select" />
         </LearningCard.Meta>
       </LearningCard.Row>

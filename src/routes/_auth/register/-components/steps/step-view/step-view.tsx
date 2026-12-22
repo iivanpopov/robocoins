@@ -1,20 +1,19 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
 
-import { Avatar, Button, Loader } from '#/components/ui'
-import { LearningCard } from '#/routes/-components/learning-card'
-import { getAvatarUrl } from '#/routes/-lib/get-image-url'
-import { getInitial } from '#/routes/-lib/get-initial'
-import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
-import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
+import { Avatar, Button, Loader } from "#/components/ui"
+import { LearningCard } from "#/routes/-components/learning-card"
+import { getAvatarUrl } from "#/routes/-lib/get-image-url"
+import { getInitial } from "#/routes/-lib/get-initial"
+import { formatGroupSchedule } from "#/routes/-lib/parse-group-schedule"
+import { AuthLayout } from "#/routes/_auth/-components/auth-layout"
 
-import { RegisterStep } from '../../../-constants'
-import { RegisterStepHeader } from '../../register-step-header'
+import { RegisterStep } from "../../../-constants"
+import { RegisterStepHeader } from "../../register-step-header"
+import { useStepView } from "./hooks/use-step-view"
 
-import { useStepView } from './hooks/use-step-view'
-
-import styles from './step-view.module.css'
+import styles from "./step-view.module.css"
 
 export const StepView = () => {
   const { state, queries, functions } = useStepView()
@@ -26,10 +25,10 @@ export const StepView = () => {
       <AuthLayout.Top>
         <RegisterStepHeader
           step={5}
-          title={t('step.view.title')}
-          description={t('step.view.description')}
+          title={t("step.view.title")}
+          description={t("step.view.description")}
           backSearch={{ step: RegisterStep.Avatar }}
-          viewTransition={{ types: ['slide-backward', 'register-avatar'] }}
+          viewTransition={{ types: ["slide-backward", "register-avatar"] }}
         />
         {!!(state.name || state.avatar || !!state.groups.length) && (
           <div className={styles.card}>
@@ -77,13 +76,13 @@ export const StepView = () => {
             onRetry={functions.handleRetryCourses}
             isRetrying={queries.courses.isFetching}
           >
-            {t('error.description')}
+            {t("error.description")}
           </AuthLayout.Error>
         )}
         {queries.courses.isSuccess && state.hasIncompleteDraftError && (
           <AuthLayout.Error className={styles.status}>
             <WarningCircleBoldIcon />
-            {t('error.registration-incomplete')}
+            {t("error.registration-incomplete")}
           </AuthLayout.Error>
         )}
       </AuthLayout.Top>
@@ -94,10 +93,10 @@ export const StepView = () => {
           onClick={functions.handleFinish}
           disabled={!queries.courses.isSuccess || state.isFinishing}
           aria-busy={state.isFinishing}
-          aria-label={t('action.finish.title')}
+          aria-label={t("action.finish.title")}
         >
           {state.isFinishing && <Loader />}
-          {!state.isFinishing && t('action.finish.title')}
+          {!state.isFinishing && t("action.finish.title")}
         </Button>
       </AuthLayout.Bottom>
     </AuthLayout.Root>

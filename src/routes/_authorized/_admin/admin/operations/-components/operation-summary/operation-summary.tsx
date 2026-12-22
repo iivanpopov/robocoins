@@ -1,8 +1,8 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import { Button, Loader } from '#/components/ui'
+import { Button, Loader } from "#/components/ui"
 
-import styles from './operation-summary.module.css'
+import styles from "./operation-summary.module.css"
 
 export interface OperationSummaryProps {
   successCount: number
@@ -27,40 +27,40 @@ export const OperationSummary = (props: OperationSummaryProps) => {
     <div className={styles.summary}>
       <div className={styles.counts}>
         <span className={styles.count}>
-          {t('admin.operations.result.success-count', { count: props.successCount })}
+          {t("admin.operations.result.success-count", { count: props.successCount })}
         </span>
         <span className={styles.count}>
-          {t('admin.operations.result.failure-count', { count: props.failureCount })}
+          {t("admin.operations.result.failure-count", { count: props.failureCount })}
         </span>
         <span className={styles.count}>
-          {t('admin.operations.result.unknown-count', { count: props.unknownCount })}
+          {t("admin.operations.result.unknown-count", { count: props.unknownCount })}
         </span>
       </div>
 
       {props.isRunning && (
         <div className={styles.notice} role="status">
           <Loader />
-          <span>{t('admin.operations.result.running', { pending: props.pendingCount })}</span>
+          <span>{t("admin.operations.result.running", { pending: props.pendingCount })}</span>
         </div>
       )}
 
       {props.hasUnresolvedUnknown && (
-        <p className={styles.warning}>{t('admin.operations.result.unknown-blocked')}</p>
+        <p className={styles.warning}>{t("admin.operations.result.unknown-blocked")}</p>
       )}
 
       {props.canAcknowledgeUnknown && (
         <Button variant="ghost" onClick={props.onAcknowledgeUnknown} disabled={props.isRunning}>
-          {t('balance.acknowledge')}
+          {t("balance.acknowledge")}
         </Button>
       )}
 
       {!props.hasUnresolvedUnknown && !!props.unknownCount && (
-        <p className={styles.note}>{t('admin.operations.result.unknown-note')}</p>
+        <p className={styles.note}>{t("admin.operations.result.unknown-note")}</p>
       )}
 
       {props.hasRefreshError && (
         <div className={styles.refresh} role="alert">
-          <p>{t('admin.operations.result.refresh-error')}</p>
+          <p>{t("admin.operations.result.refresh-error")}</p>
           <Button
             variant="ghost"
             onClick={props.onRefreshData}
@@ -68,7 +68,7 @@ export const OperationSummary = (props: OperationSummaryProps) => {
             aria-busy={props.isRefreshing}
           >
             {props.isRefreshing && <Loader />}
-            {t('admin.balance.refresh.action')}
+            {t("admin.balance.refresh.action")}
           </Button>
         </div>
       )}
@@ -80,12 +80,12 @@ export const OperationSummary = (props: OperationSummaryProps) => {
           disabled={props.isRunning}
           aria-busy={props.isRunning}
         >
-          {t('admin.operations.result.retry', { count: props.retryableCount })}
+          {t("admin.operations.result.retry", { count: props.retryableCount })}
         </Button>
       )}
 
       {!!props.failureCount && !props.retryableCount && (
-        <p className={styles.note}>{t('admin.operations.result.no-retry')}</p>
+        <p className={styles.note}>{t("admin.operations.result.no-retry")}</p>
       )}
     </div>
   )

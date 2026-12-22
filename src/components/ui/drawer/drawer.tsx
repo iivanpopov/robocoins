@@ -1,12 +1,12 @@
-import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer'
-import { type ComponentProps, createContext, use, useMemo } from 'react'
+import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
+import { type ComponentProps, createContext, use, useMemo } from "react"
 
-import { cn } from '#/lib/cn'
+import { cn } from "#/lib/cn"
 
-import styles from './drawer.module.css'
+import styles from "./drawer.module.css"
 
 interface DrawerContextValue {
-  modal: DrawerPrimitive.Root.Props['modal']
+  modal: DrawerPrimitive.Root.Props["modal"]
   showSwipeHandle: boolean
 }
 
@@ -23,7 +23,7 @@ export interface DrawerProps extends DrawerPrimitive.Root.Props {
 const Root = ({
   modal = true,
   showSwipeHandle = false,
-  swipeDirection = 'down',
+  swipeDirection = "down",
   ...props
 }: DrawerProps) => {
   const contextValue = useMemo(() => ({ modal, showSwipeHandle }), [modal, showSwipeHandle])
@@ -59,7 +59,7 @@ const Overlay = ({ className, ...props }: DrawerOverlayProps) => {
   return <DrawerPrimitive.Backdrop {...props} className={cn(styles.overlay, className)} />
 }
 
-export interface DrawerSwipeHandleProps extends ComponentProps<'div'> {}
+export interface DrawerSwipeHandleProps extends ComponentProps<"div"> {}
 
 const SwipeHandle = ({ className, ...props }: DrawerSwipeHandleProps) => {
   return <div aria-hidden="true" {...props} className={cn(styles.swipeHandle, className)} />
@@ -84,19 +84,19 @@ const Content = ({ className, children, ...props }: DrawerContentProps) => {
   )
 }
 
-export interface DrawerHeaderProps extends ComponentProps<'div'> {}
+export interface DrawerHeaderProps extends ComponentProps<"div"> {}
 
 const Header = ({ className, ...props }: DrawerHeaderProps) => {
   return <div {...props} className={cn(styles.header, className)} />
 }
 
-export interface DrawerBodyProps extends ComponentProps<'div'> {}
+export interface DrawerBodyProps extends ComponentProps<"div"> {}
 
 const Body = ({ className, ...props }: DrawerBodyProps) => {
   return <div {...props} className={cn(styles.body, className)} />
 }
 
-export interface DrawerFooterProps extends ComponentProps<'div'> {}
+export interface DrawerFooterProps extends ComponentProps<"div"> {}
 
 const Footer = ({ className, ...props }: DrawerFooterProps) => {
   return <div {...props} className={cn(styles.footer, className)} />

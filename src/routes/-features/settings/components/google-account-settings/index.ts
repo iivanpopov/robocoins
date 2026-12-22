@@ -1,1 +1,1 @@
-export { GoogleAccountSettings, type GoogleAccountSettingsProps } from './google-account-settings'
+export { GoogleAccountSettings, type GoogleAccountSettingsProps } from "./google-account-settings"

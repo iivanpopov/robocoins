@@ -1,12 +1,12 @@
-import { useTranslate } from '@kanjou/react'
-import { Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { Link } from "@tanstack/react-router"
 
-import UserMinusBoldIcon from '~icons/ph/user-minus-bold'
+import UserMinusBoldIcon from "~icons/ph/user-minus-bold"
 
-import { Button } from '#/components/ui'
-import { InlineError } from '#/routes/-components/inline-error'
+import { Button } from "#/components/ui"
+import { InlineError } from "#/routes/-components/inline-error"
 
-import styles from './teacher-unavailable.module.css'
+import styles from "./teacher-unavailable.module.css"
 
 export interface TeacherUnavailableProps {
   isNotFound: boolean
@@ -26,14 +26,14 @@ export const TeacherUnavailable = ({
       {isNotFound && (
         <div className={styles.empty}>
           <UserMinusBoldIcon />
-          <h2 className={styles.title}>{t('admin.teachers.profile.not-found')}</h2>
+          <h2 className={styles.title}>{t("admin.teachers.profile.not-found")}</h2>
           <Button nativeButton={false} render={<Link to="/admin/people/teachers" />}>
-            {t('admin.teachers.profile.back')}
+            {t("admin.teachers.profile.back")}
           </Button>
         </div>
       )}
-      {isNotTeacher && <InlineError>{t('admin.teachers.profile.not-teacher')}</InlineError>}
-      {isMismatch && <InlineError>{t('admin.teachers.profile.mismatch')}</InlineError>}
+      {isNotTeacher && <InlineError>{t("admin.teachers.profile.not-teacher")}</InlineError>}
+      {isMismatch && <InlineError>{t("admin.teachers.profile.mismatch")}</InlineError>}
     </>
   )
 }

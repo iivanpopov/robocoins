@@ -1,14 +1,14 @@
-import { useState } from 'react'
+import { useState } from "react"
 
-import { useForm } from '#/hooks/use-form'
+import { useForm } from "#/hooks/use-form"
 
-import { CreateCategoryStateSchema } from '../../../-schemas'
+import { CreateCategoryStateSchema } from "../../../-schemas"
 
 export const useCategoryCreatePage = () => {
   const [createdName, setCreatedName] = useState<string | null>(null)
 
   const form = useForm({
-    initialValues: { name: '' },
+    initialValues: { name: "" },
     schema: CreateCategoryStateSchema,
     shouldValidateOnChange: true,
   })

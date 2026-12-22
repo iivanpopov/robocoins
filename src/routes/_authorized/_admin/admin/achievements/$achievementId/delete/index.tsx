@@ -1,20 +1,20 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link, useParams } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link, useParams } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
-import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'
-import TrashBoldIcon from '~icons/ph/trash-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import CheckCircleBoldIcon from "~icons/ph/check-circle-bold"
+import TrashBoldIcon from "~icons/ph/trash-bold"
 
-import { AlertDialog, Button, IconButton, Loader } from '#/components/ui'
-import { Page } from '#/routes/-components/page'
-import { RequestError } from '#/routes/-components/request-error'
-import { AchievementArtwork } from '#/routes/_authorized/-components/achievements'
+import { AlertDialog, Button, IconButton, Loader } from "#/components/ui"
+import { Page } from "#/routes/-components/page"
+import { RequestError } from "#/routes/-components/request-error"
+import { AchievementArtwork } from "#/routes/_authorized/-components/achievements"
 
-import { useDeleteAchievementPage } from '../../-hooks/use-delete-achievement-page'
-import { getAchievementError } from '../../-lib/get-achievement-request-error'
-import { parseAchievementIdParams } from '../../-lib/parse-achievement-id-params'
+import { useDeleteAchievementPage } from "../../-hooks/use-delete-achievement-page"
+import { getAchievementError } from "../../-lib/get-achievement-request-error"
+import { parseAchievementIdParams } from "../../-lib/parse-achievement-id-params"
 
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const DeleteAchievementPage = () => {
   const { state, queries, mutations, functions } = useDeleteAchievementPage()
@@ -32,12 +32,12 @@ const DeleteAchievementPage = () => {
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/achievements" />}
-          title={t('admin.achievements.title')}
+          title={t("admin.achievements.title")}
         >
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
-          <Page.Title>{t('admin.achievements.delete.title')}</Page.Title>
+          <Page.Title>{t("admin.achievements.delete.title")}</Page.Title>
         </Page.Heading>
       </Page.Header>
 
@@ -46,7 +46,7 @@ const DeleteAchievementPage = () => {
       {state.isError && (
         <RequestError
           error={queries.achievements.error}
-          fallback={t('admin.achievements.error.load')}
+          fallback={t("admin.achievements.error.load")}
           message={loadErrorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
@@ -54,7 +54,7 @@ const DeleteAchievementPage = () => {
       )}
 
       {state.isNotFound && (
-        <p className={styles.notice}>{t('admin.achievements.error.not-found')}</p>
+        <p className={styles.notice}>{t("admin.achievements.error.not-found")}</p>
       )}
 
       {!!state.achievement && !mutations.delete.isSuccess && (
@@ -66,7 +66,7 @@ const DeleteAchievementPage = () => {
               <p className={styles.description}>{state.achievement.description}</p>
               {state.achievement.required_coins !== null && (
                 <p className={styles.threshold}>
-                  {t('achievements.required', { count: state.achievement.required_coins })}
+                  {t("achievements.required", { count: state.achievement.required_coins })}
                 </p>
               )}
             </div>
@@ -75,7 +75,7 @@ const DeleteAchievementPage = () => {
           {mutations.delete.isError && (
             <RequestError
               error={mutations.delete.error}
-              fallback={t('admin.achievements.delete.error')}
+              fallback={t("admin.achievements.delete.error")}
               message={deleteErrorMessage}
               onRetry={functions.handleConfirmDelete}
               isRetrying={mutations.delete.isPending}
@@ -89,7 +89,7 @@ const DeleteAchievementPage = () => {
           >
             {mutations.delete.isPending && <Loader />}
             {!mutations.delete.isPending && <TrashBoldIcon />}
-            {!mutations.delete.isPending && t('admin.achievements.delete.action')}
+            {!mutations.delete.isPending && t("admin.achievements.delete.action")}
           </Button>
         </section>
       )}
@@ -100,13 +100,13 @@ const DeleteAchievementPage = () => {
             <CheckCircleBoldIcon />
           </span>
           <Page.Heading>
-            <Page.Title>{t('admin.achievements.delete.result.title')}</Page.Title>
-            <Page.Description>{t('admin.achievements.delete.result.description')}</Page.Description>
+            <Page.Title>{t("admin.achievements.delete.result.title")}</Page.Title>
+            <Page.Description>{t("admin.achievements.delete.result.description")}</Page.Description>
           </Page.Heading>
           <p className={styles.deletedName}>{state.deletedAchievement.name}</p>
           <div className={styles.actions}>
             <Button nativeButton={false} render={<Link to="/admin/achievements" />}>
-              {t('admin.achievements.create.success.open')}
+              {t("admin.achievements.create.success.open")}
             </Button>
           </div>
         </section>
@@ -116,21 +116,21 @@ const DeleteAchievementPage = () => {
         <AlertDialog.Root open={state.isDialogOpen} onOpenChange={functions.handleDialogOpenChange}>
           <AlertDialog.Content>
             <AlertDialog.Header>
-              <AlertDialog.Title>{t('admin.achievements.delete.confirm.title')}</AlertDialog.Title>
+              <AlertDialog.Title>{t("admin.achievements.delete.confirm.title")}</AlertDialog.Title>
               <AlertDialog.Description>
-                {t('admin.achievements.delete.confirm.description', {
+                {t("admin.achievements.delete.confirm.description", {
                   name: state.achievement.name,
                 })}
               </AlertDialog.Description>
             </AlertDialog.Header>
             <AlertDialog.Footer>
-              <AlertDialog.Cancel>{t('action.cancel')}</AlertDialog.Cancel>
+              <AlertDialog.Cancel>{t("action.cancel")}</AlertDialog.Cancel>
               <AlertDialog.Action
                 data-variant="danger"
                 disabled={mutations.delete.isPending}
                 onClick={functions.handleConfirmDelete}
               >
-                {t('action.confirm')}
+                {t("action.confirm")}
               </AlertDialog.Action>
             </AlertDialog.Footer>
           </AlertDialog.Content>
@@ -142,14 +142,14 @@ const DeleteAchievementPage = () => {
 
 const DeleteAchievementRoute = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/achievements/$achievementId/delete/',
+    from: "/_authorized/_admin/admin/achievements/$achievementId/delete/",
   })
 
   return <DeleteAchievementPage key={params.achievementId} />
 }
 
 export const Route = createFileRoute(
-  '/_authorized/_admin/admin/achievements/$achievementId/delete/',
+  "/_authorized/_admin/admin/achievements/$achievementId/delete/",
 )({
   params: { parse: parseAchievementIdParams },
   component: DeleteAchievementRoute,

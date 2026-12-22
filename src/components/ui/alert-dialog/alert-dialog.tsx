@@ -1,12 +1,11 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react"
+import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
 
-import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog'
+import { cn } from "#/lib/cn"
 
-import { cn } from '#/lib/cn'
+import { Button } from "../button"
 
-import { Button } from '../button'
-
-import styles from './alert-dialog.module.css'
+import styles from "./alert-dialog.module.css"
 
 const Root = (props: AlertDialogPrimitive.Root.Props) => {
   return <AlertDialogPrimitive.Root {...props} />
@@ -35,15 +34,15 @@ const Content = ({ className, ...popupProps }: AlertDialogPrimitive.Popup.Props)
   )
 }
 
-const Header = (props: ComponentProps<'div'>) => {
+const Header = (props: ComponentProps<"div">) => {
   return <div {...props} className={cn(styles.header, props.className)} />
 }
 
-const Footer = (props: ComponentProps<'div'>) => {
+const Footer = (props: ComponentProps<"div">) => {
   return <div {...props} className={cn(styles.footer, props.className)} />
 }
 
-const Media = (props: ComponentProps<'div'>) => {
+const Media = (props: ComponentProps<"div">) => {
   return <div {...props} className={cn(styles.media, props.className)} />
 }
 
@@ -65,10 +64,10 @@ const Action = (props: ComponentProps<typeof Button>) => {
 }
 
 const Cancel = ({
-  variant = 'ghost',
-  size = 'md',
+  variant = "ghost",
+  size = "md",
   ...closeProps
-}: AlertDialogPrimitive.Close.Props & Pick<ComponentProps<typeof Button>, 'variant' | 'size'>) => {
+}: AlertDialogPrimitive.Close.Props & Pick<ComponentProps<typeof Button>, "variant" | "size">) => {
   return (
     <AlertDialogPrimitive.Close {...closeProps} render={<Button variant={variant} size={size} />} />
   )

@@ -1,4 +1,4 @@
-import { useGetGroupByIdGroupIdGroupIdGet } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
+import { useGetGroupByIdGroupIdGroupIdGet } from "#/api/hooks/useGetGroupByIdGroupIdGroupIdGet"
 
 export const useGroupRecord = (groupId: number) => {
   const groupQuery = useGetGroupByIdGroupIdGroupIdGet(

@@ -1,11 +1,10 @@
-import type { ErrorComponentProps } from '@tanstack/react-router'
+import type { ErrorComponentProps } from "@tanstack/react-router"
 
-import { Button } from '#/components/ui/button'
-import { getRequestId } from '#/routes/-lib/api'
-import { getHttpStatus, isConnectionError, isTimeoutError } from '#/routes/-lib/request-error'
+import { Button } from "#/components/ui/button"
+import { getRequestId } from "#/routes/-lib/api"
+import { getHttpStatus, isConnectionError, isTimeoutError } from "#/routes/-lib/request-error"
 
-import { ErrorPage } from '../error-page'
-
+import { ErrorPage } from "../error-page"
 import {
   CLIENT_ERROR_CONTENT,
   CONNECTION_ERROR_CONTENT,
@@ -14,7 +13,7 @@ import {
   SERVER_ERROR_CONTENT,
   STATUS_ERROR_CONTENT,
   TIMEOUT_ERROR_CONTENT,
-} from './constants'
+} from "./constants"
 
 const getErrorContent = (error: unknown): ErrorContent => {
   if (isConnectionError(error)) return CONNECTION_ERROR_CONTENT
@@ -41,17 +40,17 @@ export const ErrorComponent = ({ error }: ErrorComponentProps) => {
     <ErrorPage.Root>
       <ErrorPage.Title>{content.title}</ErrorPage.Title>
       <ErrorPage.Description>{content.description}</ErrorPage.Description>
-      {content.action === 'login' && (
+      {content.action === "login" && (
         <Button nativeButton={false} render={<a href="/login" />}>
           Увійти
         </Button>
       )}
-      {content.action === 'home' && (
+      {content.action === "home" && (
         <Button nativeButton={false} render={<a href="/" />}>
           На головну
         </Button>
       )}
-      {content.action === 'retry' && (
+      {content.action === "retry" && (
         <Button type="button" onClick={handleRetry}>
           Спробувати ще раз
         </Button>

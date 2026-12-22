@@ -1,25 +1,25 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { useDisclosure } from '#/hooks/use-disclosure'
+import { useDisclosure } from "#/hooks/use-disclosure"
 import {
   getGoogleLink,
   startGoogleOAuth,
   unlinkGoogleAccount,
-} from '#/routes/-features/google-oauth'
+} from "#/routes/-features/google-oauth"
 
 export const useGoogleAccountSettings = (userId: number) => {
   const unlinkDialog = useDisclosure()
   const notice = useDisclosure(true)
 
   const queryClient = useQueryClient()
-  const queryKey = ['google-account-link', userId] as const
+  const queryKey = ["google-account-link", userId] as const
   const googleLink = useQuery({
     queryKey,
     queryFn: (context) => getGoogleLink(context.signal),
-    refetchOnMount: 'always',
+    refetchOnMount: "always",
     retry: false,
   })
-  const startLinkMutation = useMutation({ mutationFn: () => startGoogleOAuth('link') })
+  const startLinkMutation = useMutation({ mutationFn: () => startGoogleOAuth("link") })
   const unlink = useMutation({
     mutationFn: unlinkGoogleAccount,
   })

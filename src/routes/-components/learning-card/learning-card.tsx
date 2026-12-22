@@ -1,24 +1,23 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react"
 
-import type { CourseCategoryKey } from '#/api/types'
-
+import type { CourseCategoryKey } from "#/api/types"
 import {
   Card,
   type CardIndicatorProps,
   type CardRootProps,
   type CardRowProps,
-} from '#/components/ui'
-import { cn } from '#/lib/cn'
+} from "#/components/ui"
+import { cn } from "#/lib/cn"
 
-import { CategoryIcon } from '../category-icon'
+import { CategoryIcon } from "../category-icon"
 
-import styles from './learning-card.module.css'
+import styles from "./learning-card.module.css"
 
 export interface LearningCardRootProps extends CardRootProps {}
 
 export interface LearningCardRowProps extends CardRowProps {}
 
-export interface LearningCardIconProps extends ComponentProps<'span'> {
+export interface LearningCardIconProps extends ComponentProps<"span"> {
   category?: CourseCategoryKey
 }
 

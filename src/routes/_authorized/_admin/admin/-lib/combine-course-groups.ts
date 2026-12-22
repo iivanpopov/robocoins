@@ -1,4 +1,4 @@
-import type { CourseCategoryKey, CourseResponse } from '#/api/types'
+import type { CourseCategoryKey, CourseResponse } from "#/api/types"
 
 export interface StudentGroup {
   id: number

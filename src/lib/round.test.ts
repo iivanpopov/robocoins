@@ -1,8 +1,8 @@
-import { expect, it } from 'bun:test'
+import { expect, it } from "vite-plus/test"
 
-import { round } from './round'
+import { round } from "./round"
 
-it('Should round numbers to nearest integer by default', () => {
+it("Should round numbers to nearest integer by default", () => {
   const cases = [
     { value: 1.4, expected: 1 },
     { value: 1.5, expected: 2 },
@@ -14,7 +14,7 @@ it('Should round numbers to nearest integer by default', () => {
   })
 })
 
-it('Should round numbers to specified decimal places', () => {
+it("Should round numbers to specified decimal places", () => {
   const cases = [
     { value: 0.1 + 0.2, decimals: 1, expected: 0.3 },
     { value: 1.25, decimals: 1, expected: 1.3 },

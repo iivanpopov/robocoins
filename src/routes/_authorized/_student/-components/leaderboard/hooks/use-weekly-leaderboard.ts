@@ -1,17 +1,17 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import { useRouteContext } from '@tanstack/react-router'
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
+import { useRouteContext } from "@tanstack/react-router"
 
-import type { StudentProfileResponse } from '#/api/types'
+import type { StudentProfileResponse } from "#/api/types"
 
-import { findNeighborAbove } from '../lib/find-neighbor-above'
+import { findNeighborAbove } from "../lib/find-neighbor-above"
 import {
   getWeeklyLeaderboardNeighborQueryOptions,
   getWeeklyLeaderboardQueryOptions,
   getWeeklyLeaderboardRankQueryOptions,
-} from '../lib/query-options'
+} from "../lib/query-options"
 
 export const useWeeklyLeaderboard = (pageSize: number) => {
-  const context = useRouteContext({ from: '/_authorized' })
+  const context = useRouteContext({ from: "/_authorized" })
 
   const leaderboardQuery = useInfiniteQuery(getWeeklyLeaderboardQueryOptions(pageSize))
   const rankQuery = useQuery(getWeeklyLeaderboardRankQueryOptions(context.user.id))

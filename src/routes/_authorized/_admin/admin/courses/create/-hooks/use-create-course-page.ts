@@ -1,14 +1,13 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useQueryClient } from "@tanstack/react-query"
+import { useState } from "react"
 
-import type { CourseResponse } from '#/api/types'
+import type { CourseResponse } from "#/api/types"
+import { useCreateCourseCoursePost } from "#/api/hooks/useCreateCourseCoursePost"
+import { getCoursesCourseGetQueryKey } from "#/api/hooks/useGetCoursesCourseGet"
+import { useForm } from "#/hooks/use-form"
+import { isValidationError } from "#/routes/-lib/request-error"
 
-import { useCreateCourseCoursePost } from '#/api/hooks/useCreateCourseCoursePost'
-import { getCoursesCourseGetQueryKey } from '#/api/hooks/useGetCoursesCourseGet'
-import { useForm } from '#/hooks/use-form'
-import { isValidationError } from '#/routes/-lib/request-error'
-
-import { createCourseFormOptions } from '../-lib/create-course-form-options'
+import { createCourseFormOptions } from "../-lib/create-course-form-options"
 
 export const useCreateCoursePage = () => {
   const queryClient = useQueryClient()

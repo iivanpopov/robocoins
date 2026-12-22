@@ -1,18 +1,17 @@
-import { useNavigate } from '@tanstack/react-router'
-import { type SyntheticEvent, useState } from 'react'
-import * as v from 'valibot'
+import { useNavigate } from "@tanstack/react-router"
+import { type SyntheticEvent, useState } from "react"
+import * as v from "valibot"
 
-import type { CourseCategoryKey } from '#/api/types'
+import type { CourseCategoryKey } from "#/api/types"
+import { useGetCoursesCourseGet } from "#/api/hooks"
 
-import { useGetCoursesCourseGet } from '#/api/hooks'
-
-import { RegisterStep } from '../../../../-constants'
-import { filterGroupIdsByCourses } from '../../../../-lib/filter-group-ids'
-import { useRegisterDraft } from '../../../register-provider'
-import { StepCategorySchema } from '../schemas'
+import { RegisterStep } from "../../../../-constants"
+import { filterGroupIdsByCourses } from "../../../../-lib/filter-group-ids"
+import { useRegisterDraft } from "../../../register-provider"
+import { StepCategorySchema } from "../schemas"
 
 export const useStepCategory = () => {
-  const navigate = useNavigate({ from: '/register' })
+  const navigate = useNavigate({ from: "/register" })
 
   const register = useRegisterDraft()
   const [hasSelectionError, setHasSelectionError] = useState(false)
@@ -27,7 +26,7 @@ export const useStepCategory = () => {
         .filter((course) => course.category === category)
         .slice(0, 5)
         .map((course) => course.name)
-        .join(', '),
+        .join(", "),
     }),
   )
   const savedCategories = register.state.categories ?? []
@@ -80,7 +79,7 @@ export const useStepCategory = () => {
     }
     await navigate({
       search: { step: RegisterStep.Course, category: selectedCategories[0] },
-      viewTransition: { types: ['slide-forward'] },
+      viewTransition: { types: ["slide-forward"] },
     })
   }
 

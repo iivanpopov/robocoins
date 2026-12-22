@@ -1,14 +1,14 @@
-import { useNavigate } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useNavigate } from "@tanstack/react-router"
+import { useState } from "react"
 
-import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
+import { useGetUsersUsersGet } from "#/api/hooks/useGetUsersUsersGet"
 
-import type { TeacherRowData } from '../-components/teacher-row'
+import type { TeacherRowData } from "../-components/teacher-row"
 
 export const useTeachersPage = () => {
   const navigate = useNavigate()
 
-  const [searchQuery, setSearchQuery] = useState('')
+  const [searchQuery, setSearchQuery] = useState("")
 
   const usersQuery = useGetUsersUsersGet({
     query: { throwOnError: true },
@@ -19,24 +19,24 @@ export const useTeachersPage = () => {
   }
 
   const handleRegister = () => {
-    void navigate({ to: '/admin/people/teachers/register' })
+    void navigate({ to: "/admin/people/teachers/register" })
   }
 
   const handleRetry = () => {
     if (usersQuery.isError && !usersQuery.isFetching) void usersQuery.refetch()
   }
 
-  const normalizedQuery = searchQuery.trim().toLocaleLowerCase('uk')
+  const normalizedQuery = searchQuery.trim().toLocaleLowerCase("uk")
   const teachers = (usersQuery.data ?? []).flatMap((user) => {
-    if (user.role !== 'teacher') return []
+    if (user.role !== "teacher") return []
     return [{ userId: user.id, name: user.name } satisfies TeacherRowData]
   })
   const filteredTeachers = teachers
     .filter((teacher) => {
       if (!normalizedQuery) return true
-      return teacher.name.toLocaleLowerCase('uk').includes(normalizedQuery)
+      return teacher.name.toLocaleLowerCase("uk").includes(normalizedQuery)
     })
-    .toSorted((first, second) => first.name.localeCompare(second.name, 'uk'))
+    .toSorted((first, second) => first.name.localeCompare(second.name, "uk"))
   const isPending = usersQuery.isPending
   const isError = usersQuery.isError
 

@@ -1,32 +1,31 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link, useParams } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link, useParams } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
 
-import { AlertDialog, Button, IconButton, Loader, SectionHeader, Select } from '#/components/ui'
-import { LearningCard } from '#/routes/-components/learning-card'
-import { Page } from '#/routes/-components/page'
-import { RequestError } from '#/routes/-components/request-error'
-import { UserAvatar } from '#/routes/-components/user-avatar'
-import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import { AlertDialog, Button, IconButton, Loader, SectionHeader, Select } from "#/components/ui"
+import { LearningCard } from "#/routes/-components/learning-card"
+import { Page } from "#/routes/-components/page"
+import { RequestError } from "#/routes/-components/request-error"
+import { UserAvatar } from "#/routes/-components/user-avatar"
+import { formatGroupSchedule } from "#/routes/-lib/parse-group-schedule"
 
-import { parseStudentIdParams } from '../-lib/parse-student-id-params'
-import { MembershipResultPanel } from '../../../../-components/membership-result-panel'
+import { parseStudentIdParams } from "../-lib/parse-student-id-params"
+import { MembershipResultPanel } from "../../../../-components/membership-result-panel"
+import { useStudentGroupsPage } from "./-hooks/use-student-groups-page"
 
-import { useStudentGroupsPage } from './-hooks/use-student-groups-page'
-
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const StudentGroupsRoute = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/people/students/$studentId/groups/',
+    from: "/_authorized/_admin/admin/people/students/$studentId/groups/",
   })
 
   return <StudentGroupsPage key={params.studentId} />
 }
 
 export const Route = createFileRoute(
-  '/_authorized/_admin/admin/people/students/$studentId/groups/',
+  "/_authorized/_admin/admin/people/students/$studentId/groups/",
 )({
   params: { parse: (params) => parseStudentIdParams(params) },
   component: StudentGroupsRoute,
@@ -39,21 +38,21 @@ const StudentGroupsPage = () => {
 
   const addGroupItems = state.targetGroups.map((group) => ({
     value: String(group.id),
-    label: t('admin.membership.group-option', {
+    label: t("admin.membership.group-option", {
       course: group.courseName,
       group: formatGroupSchedule(group.name, t),
     }),
   }))
   const transferSourceItems = state.memberships.map((group) => ({
     value: String(group.id),
-    label: t('admin.membership.group-option', {
+    label: t("admin.membership.group-option", {
       course: group.courseName,
       group: formatGroupSchedule(group.name, t),
     }),
   }))
   const transferTargetItems = state.targetGroups.map((group) => ({
     value: String(group.id),
-    label: t('admin.membership.group-option', {
+    label: t("admin.membership.group-option", {
       course: group.courseName,
       group: formatGroupSchedule(group.name, t),
     }),
@@ -67,16 +66,16 @@ const StudentGroupsPage = () => {
           render={
             <Link to="/admin/people/students/$studentId" params={{ studentId: state.studentId }} />
           }
-          title={t('navigation.profile')}
+          title={t("navigation.profile")}
         >
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
-          <Page.Title>{t('admin.students.groups.title')}</Page.Title>
+          <Page.Title>{t("admin.students.groups.title")}</Page.Title>
           <Page.Description>
-            {!state.student && t('admin.students.groups.description-empty')}
+            {!state.student && t("admin.students.groups.description-empty")}
             {!!state.student &&
-              t('admin.students.groups.description', { name: state.student.name })}
+              t("admin.students.groups.description", { name: state.student.name })}
           </Page.Description>
         </Page.Heading>
       </Page.Header>
@@ -84,7 +83,7 @@ const StudentGroupsPage = () => {
       {state.isError && (
         <RequestError
           error={state.error}
-          fallback={t('admin.students.groups.error')}
+          fallback={t("admin.students.groups.error")}
           onRetry={functions.handleRetry}
           isRetrying={state.isRetrying}
         />
@@ -103,7 +102,7 @@ const StudentGroupsPage = () => {
             <div className={styles.identityCopy}>
               <span className={styles.name}>{state.student.name}</span>
               <span className={styles.hint}>
-                {t('groups.count', { count: state.memberships.length })}
+                {t("groups.count", { count: state.memberships.length })}
               </span>
             </div>
           </article>
@@ -124,9 +123,9 @@ const StudentGroupsPage = () => {
           <section className={styles.section}>
             <SectionHeader.Root>
               <SectionHeader.Heading>
-                <SectionHeader.Title>{t('groups.add.action')}</SectionHeader.Title>
+                <SectionHeader.Title>{t("groups.add.action")}</SectionHeader.Title>
                 <SectionHeader.Description>
-                  {t('admin.students.groups.add.description')}
+                  {t("admin.students.groups.add.description")}
                 </SectionHeader.Description>
               </SectionHeader.Heading>
             </SectionHeader.Root>
@@ -135,12 +134,12 @@ const StudentGroupsPage = () => {
               <div className={styles.controls}>
                 <Select.Root
                   value={state.addTargetValue || null}
-                  onValueChange={(value) => functions.handleAddTargetChange(value ?? '')}
+                  onValueChange={(value) => functions.handleAddTargetChange(value ?? "")}
                   items={addGroupItems}
                   disabled={state.membership.isOperating}
                 >
-                  <Select.Trigger aria-label={t('groups.label')}>
-                    <Select.Value placeholder={t('groups.select.placeholder')} />
+                  <Select.Trigger aria-label={t("groups.label")}>
+                    <Select.Value placeholder={t("groups.select.placeholder")} />
                   </Select.Trigger>
                   <Select.Content>
                     {addGroupItems.map((item) => (
@@ -155,13 +154,13 @@ const StudentGroupsPage = () => {
                   disabled={!state.canAdd}
                   aria-busy={state.membership.isOperating}
                 >
-                  {state.membership.isOperating && state.membership.mode === 'add' && <Loader />}
-                  {t('groups.add.action')}
+                  {state.membership.isOperating && state.membership.mode === "add" && <Loader />}
+                  {t("groups.add.action")}
                 </Button>
               </div>
             )}
             {!state.targetGroups.length && (
-              <p className={styles.empty}>{t('admin.students.groups.add.empty')}</p>
+              <p className={styles.empty}>{t("admin.students.groups.add.empty")}</p>
             )}
           </section>
 
@@ -169,30 +168,30 @@ const StudentGroupsPage = () => {
             <SectionHeader.Root>
               <SectionHeader.Heading>
                 <SectionHeader.Title>
-                  {t('admin.students.groups.transfer.title')}
+                  {t("admin.students.groups.transfer.title")}
                 </SectionHeader.Title>
                 <SectionHeader.Description>
-                  {t('admin.students.groups.transfer.description')}
+                  {t("admin.students.groups.transfer.description")}
                 </SectionHeader.Description>
               </SectionHeader.Heading>
             </SectionHeader.Root>
 
             {!state.memberships.length && (
-              <p className={styles.empty}>{t('students.groups.empty')}</p>
+              <p className={styles.empty}>{t("students.groups.empty")}</p>
             )}
             {!!state.memberships.length && !state.targetGroups.length && (
-              <p className={styles.empty}>{t('groups.transfer.empty')}</p>
+              <p className={styles.empty}>{t("groups.transfer.empty")}</p>
             )}
             {!!state.memberships.length && !!state.targetGroups.length && (
               <div className={styles.transferControls}>
                 <Select.Root
                   value={state.transferSourceValue || null}
-                  onValueChange={(value) => functions.handleTransferSourceChange(value ?? '')}
+                  onValueChange={(value) => functions.handleTransferSourceChange(value ?? "")}
                   items={transferSourceItems}
                   disabled={state.membership.isOperating}
                 >
-                  <Select.Trigger aria-label={t('admin.students.groups.transfer.source-label')}>
-                    <Select.Value placeholder={t('groups.select.placeholder')} />
+                  <Select.Trigger aria-label={t("admin.students.groups.transfer.source-label")}>
+                    <Select.Value placeholder={t("groups.select.placeholder")} />
                   </Select.Trigger>
                   <Select.Content>
                     {transferSourceItems.map((item) => (
@@ -204,12 +203,12 @@ const StudentGroupsPage = () => {
                 </Select.Root>
                 <Select.Root
                   value={state.transferTargetValue || null}
-                  onValueChange={(value) => functions.handleTransferTargetChange(value ?? '')}
+                  onValueChange={(value) => functions.handleTransferTargetChange(value ?? "")}
                   items={transferTargetItems}
                   disabled={state.membership.isOperating}
                 >
-                  <Select.Trigger aria-label={t('admin.students.groups.transfer.target-label')}>
-                    <Select.Value placeholder={t('groups.select.placeholder')} />
+                  <Select.Trigger aria-label={t("admin.students.groups.transfer.target-label")}>
+                    <Select.Value placeholder={t("groups.select.placeholder")} />
                   </Select.Trigger>
                   <Select.Content>
                     {transferTargetItems.map((item) => (
@@ -224,10 +223,10 @@ const StudentGroupsPage = () => {
                   disabled={!state.canTransfer}
                   aria-busy={state.membership.isOperating}
                 >
-                  {state.membership.isOperating && state.membership.mode === 'transfer' && (
+                  {state.membership.isOperating && state.membership.mode === "transfer" && (
                     <Loader />
                   )}
-                  {t('groups.transfer.action')}
+                  {t("groups.transfer.action")}
                 </Button>
               </div>
             )}
@@ -237,16 +236,16 @@ const StudentGroupsPage = () => {
             <SectionHeader.Root>
               <SectionHeader.Heading>
                 <SectionHeader.Title>
-                  {t('admin.students.groups.memberships.title')}
+                  {t("admin.students.groups.memberships.title")}
                 </SectionHeader.Title>
                 <SectionHeader.Description>
-                  {t('admin.students.groups.memberships.description')}
+                  {t("admin.students.groups.memberships.description")}
                 </SectionHeader.Description>
               </SectionHeader.Heading>
             </SectionHeader.Root>
 
             {!state.memberships.length && (
-              <p className={styles.empty}>{t('students.groups.empty')}</p>
+              <p className={styles.empty}>{t("students.groups.empty")}</p>
             )}
             {!!state.memberships.length && (
               <div className={styles.memberships}>
@@ -265,11 +264,11 @@ const StudentGroupsPage = () => {
                         variant="ghost"
                         onClick={() => functions.handleOpenRemoveDialog(group.id)}
                         disabled={state.membership.isOperating}
-                        aria-label={t('admin.students.groups.memberships.remove-label', {
+                        aria-label={t("admin.students.groups.memberships.remove-label", {
                           group: formatGroupSchedule(group.name, t),
                         })}
                       >
-                        {t('admin.students.groups.memberships.remove')}
+                        {t("admin.students.groups.memberships.remove")}
                       </Button>
                     </LearningCard.Actions>
                   </LearningCard.Root>
@@ -285,25 +284,25 @@ const StudentGroupsPage = () => {
             <AlertDialog.Content>
               <AlertDialog.Header>
                 <AlertDialog.Title>
-                  {t('admin.students.groups.remove.dialog-title')}
+                  {t("admin.students.groups.remove.dialog-title")}
                 </AlertDialog.Title>
                 <AlertDialog.Description>
-                  {t('admin.students.groups.remove.dialog-description', {
+                  {t("admin.students.groups.remove.dialog-description", {
                     student: state.student.name,
-                    group: state.removalGroupName ?? '',
+                    group: state.removalGroupName ?? "",
                   })}
                 </AlertDialog.Description>
               </AlertDialog.Header>
               <AlertDialog.Footer>
                 <AlertDialog.Cancel disabled={state.membership.isOperating}>
-                  {t('action.cancel')}
+                  {t("action.cancel")}
                 </AlertDialog.Cancel>
                 <AlertDialog.Action
                   data-variant="danger"
                   onClick={functions.handleConfirmRemove}
                   disabled={state.membership.isOperating}
                 >
-                  {t('groups.remove.action')}
+                  {t("groups.remove.action")}
                 </AlertDialog.Action>
               </AlertDialog.Footer>
             </AlertDialog.Content>
@@ -316,26 +315,26 @@ const StudentGroupsPage = () => {
             <AlertDialog.Content>
               <AlertDialog.Header>
                 <AlertDialog.Title>
-                  {t('admin.students.groups.transfer.dialog-title')}
+                  {t("admin.students.groups.transfer.dialog-title")}
                 </AlertDialog.Title>
                 <AlertDialog.Description>
-                  {t('admin.students.groups.transfer.dialog-description', {
+                  {t("admin.students.groups.transfer.dialog-description", {
                     student: state.student.name,
-                    source: state.sourceGroupName ?? '',
-                    target: state.transferTargetGroupName ?? '',
+                    source: state.sourceGroupName ?? "",
+                    target: state.transferTargetGroupName ?? "",
                   })}
                 </AlertDialog.Description>
               </AlertDialog.Header>
-              <p className={styles.dialogNote}>{t('admin.students.groups.transfer.dialog-note')}</p>
+              <p className={styles.dialogNote}>{t("admin.students.groups.transfer.dialog-note")}</p>
               <AlertDialog.Footer>
                 <AlertDialog.Cancel disabled={state.membership.isOperating}>
-                  {t('action.cancel')}
+                  {t("action.cancel")}
                 </AlertDialog.Cancel>
                 <AlertDialog.Action
                   onClick={functions.handleConfirmTransfer}
                   disabled={state.membership.isOperating}
                 >
-                  {t('groups.transfer.action')}
+                  {t("groups.transfer.action")}
                 </AlertDialog.Action>
               </AlertDialog.Footer>
             </AlertDialog.Content>

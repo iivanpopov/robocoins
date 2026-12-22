@@ -1,1 +1,1 @@
-export * from './themed-chip'
+export * from "./themed-chip"

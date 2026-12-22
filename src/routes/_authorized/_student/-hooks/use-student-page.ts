@@ -1,33 +1,31 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useNavigate, useRouteContext } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useNavigate, useRouteContext } from "@tanstack/react-router"
+import { useState } from "react"
 
-import type { StudentProfileResponse } from '#/api/types'
-import type { Avatar as AvatarName } from '#/routes/-constants'
-
-import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { useGetStudentRewardProgressStudentStudentIdRewardProgressGet } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
-import { useGetStudentTransactionHistoryStudentStudentIdTransactionsGet } from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import { getKyivDate } from '#/lib/date'
-import { compareTransactionsByNewest } from '#/routes/-features/transactions'
+import type { StudentProfileResponse } from "#/api/types"
+import type { Avatar as AvatarName } from "#/routes/-constants"
+import { useGetStudentByIdStudentStudentIdGet } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { useGetStudentRewardProgressStudentStudentIdRewardProgressGet } from "#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet"
+import { useGetStudentTransactionHistoryStudentStudentIdTransactionsGet } from "#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet"
+import { getKyivDate } from "#/lib/date"
+import { compareTransactionsByNewest } from "#/routes/-features/transactions"
 
 import {
   DAY_DURATION_IN_MS,
   GREETING_PAIRS,
   HISTORY_MINIMUM_TRANSACTIONS,
   HISTORY_TRANSACTION_FETCH_LIMIT,
-} from '../-constants'
-import { getSignedAmount } from '../-lib/get-signed-amount'
+} from "../-constants"
+import { getSignedAmount } from "../-lib/get-signed-amount"
 import {
   getStudentRewardCategoriesQueryOptions,
   isRewardEligible,
-} from '../-lib/reward-eligibility'
-
-import { useGoalProgress } from './use-goal-progress'
+} from "../-lib/reward-eligibility"
+import { useGoalProgress } from "./use-goal-progress"
 
 export const useStudentPage = () => {
   const navigate = useNavigate()
-  const context = useRouteContext({ from: '/_authorized/_student/' })
+  const context = useRouteContext({ from: "/_authorized/_student/" })
 
   const [now] = useState(Date.now)
 
@@ -66,9 +64,9 @@ export const useStudentPage = () => {
 
   const handleChangeGoal = () => {
     void navigate({
-      to: '/shop',
-      search: { from: 'goal' },
-      viewTransition: { types: ['slide-forward'] },
+      to: "/shop",
+      search: { from: "goal" },
+      viewTransition: { types: ["slide-forward"] },
     })
   }
 
@@ -77,11 +75,11 @@ export const useStudentPage = () => {
   }
 
   const handleViewHistory = () => {
-    void navigate({ to: '/history' })
+    void navigate({ to: "/history" })
   }
 
   const handleOpenProfile = () => {
-    void navigate({ to: '/profile' })
+    void navigate({ to: "/profile" })
   }
 
   const today = Date.parse(getKyivDate(now))
@@ -91,7 +89,7 @@ export const useStudentPage = () => {
       id: transaction.id,
       createdAt: transaction.created_at,
       date: getKyivDate(transaction.created_at),
-      isDeposit: transaction.operation === 'deposit',
+      isDeposit: transaction.operation === "deposit",
       isNew: Date.parse(transaction.created_at) > context.lastLogOn - 5 * 60 * 1000,
       signedAmount: getSignedAmount(transaction),
       reason: transaction.reason,

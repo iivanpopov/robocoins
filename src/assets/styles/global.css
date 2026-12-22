@@ -1,7 +1,7 @@
-@import './normalize.css';
-@import './transitions.css';
-@import './motion.css';
-@import './fonts.css';
+@import "./normalize.css";
+@import "./transitions.css";
+@import "./motion.css";
+@import "./fonts.css";
 
 * {
   box-sizing: border-box;
@@ -73,7 +73,7 @@
 
 body {
   overscroll-behavior-y: none;
-  font-family: 'Onest Variable', sans-serif;
+  font-family: "Onest Variable", sans-serif;
   color: var(--foreground);
   background: var(--background);
 }

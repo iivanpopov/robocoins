@@ -1,18 +1,18 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute } from "@tanstack/react-router"
 
-import CoinBoldIcon from '~icons/ph/coin-bold'
-import PencilSimpleBoldIcon from '~icons/ph/pencil-simple-bold'
-import PlusBoldIcon from '~icons/ph/plus-bold'
-import TrashBoldIcon from '~icons/ph/trash-bold'
+import CoinBoldIcon from "~icons/ph/coin-bold"
+import PencilSimpleBoldIcon from "~icons/ph/pencil-simple-bold"
+import PlusBoldIcon from "~icons/ph/plus-bold"
+import TrashBoldIcon from "~icons/ph/trash-bold"
 
-import { AlertDialog, Card, IconButton } from '#/components/ui'
-import { Page } from '#/routes/-components/page'
-import { ReasonFormDrawer } from '#/routes/_authorized/_teacher/-components/reason-form-drawer'
+import { AlertDialog, Card, IconButton } from "#/components/ui"
+import { Page } from "#/routes/-components/page"
+import { ReasonFormDrawer } from "#/routes/_authorized/_teacher/-components/reason-form-drawer"
 
-import { useReasonsPage } from './-hooks/use-reasons-page'
+import { useReasonsPage } from "./-hooks/use-reasons-page"
 
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const TeacherReasonsPage = () => {
   const { state, functions } = useReasonsPage()
@@ -23,13 +23,13 @@ const TeacherReasonsPage = () => {
     <Page.Root className={styles.root}>
       <Page.Header position="center">
         <Page.Heading>
-          <Page.Title>{t('reasons.global.title')}</Page.Title>
+          <Page.Title>{t("reasons.global.title")}</Page.Title>
         </Page.Heading>
         <Page.Actions>
           <IconButton
             type="button"
-            title={t('reasons.create.action')}
-            aria-label={t('reasons.create.action')}
+            title={t("reasons.create.action")}
+            aria-label={t("reasons.create.action")}
             onClick={functions.handleOpenCreate}
           >
             <PlusBoldIcon />
@@ -37,7 +37,7 @@ const TeacherReasonsPage = () => {
         </Page.Actions>
       </Page.Header>
 
-      {!state.reasons.length && <p className={styles.empty}>{t('reasons.global.empty')}</p>}
+      {!state.reasons.length && <p className={styles.empty}>{t("reasons.global.empty")}</p>}
 
       {!!state.reasons.length && (
         <div className={styles.list}>
@@ -47,7 +47,7 @@ const TeacherReasonsPage = () => {
                 <Card.Content>
                   <Card.Title>{reason.title}</Card.Title>
                   <Card.Description className={styles.amount}>
-                    +{t('coins.amount', { count: reason.amount })}
+                    +{t("coins.amount", { count: reason.amount })}
                     <CoinBoldIcon className={styles.icon} />
                   </Card.Description>
                 </Card.Content>
@@ -55,8 +55,8 @@ const TeacherReasonsPage = () => {
                   <IconButton
                     type="button"
                     variant="ghost"
-                    title={t('action.edit')}
-                    aria-label={t('action.edit')}
+                    title={t("action.edit")}
+                    aria-label={t("action.edit")}
                     onClick={() => functions.handleOpenEdit(reason)}
                   >
                     <PencilSimpleBoldIcon />
@@ -64,8 +64,8 @@ const TeacherReasonsPage = () => {
                   <IconButton
                     type="button"
                     variant="ghost"
-                    title={t('action.delete')}
-                    aria-label={t('action.delete')}
+                    title={t("action.delete")}
+                    aria-label={t("action.delete")}
                     onClick={() => functions.handleOpenDelete(reason)}
                   >
                     <TrashBoldIcon />
@@ -90,19 +90,19 @@ const TeacherReasonsPage = () => {
       <AlertDialog.Root open={state.isDeleteOpen} onOpenChange={functions.handleDeleteOpenChange}>
         <AlertDialog.Content>
           <AlertDialog.Header>
-            <AlertDialog.Title>{t('reasons.delete.confirm.title')}</AlertDialog.Title>
+            <AlertDialog.Title>{t("reasons.delete.confirm.title")}</AlertDialog.Title>
             {!!state.deleteTarget && (
               <AlertDialog.Description>
-                {t('reasons.delete.confirm.global-description', {
+                {t("reasons.delete.confirm.global-description", {
                   title: state.deleteTarget.title,
                 })}
               </AlertDialog.Description>
             )}
           </AlertDialog.Header>
           <AlertDialog.Footer>
-            <AlertDialog.Cancel>{t('action.cancel')}</AlertDialog.Cancel>
+            <AlertDialog.Cancel>{t("action.cancel")}</AlertDialog.Cancel>
             <AlertDialog.Action data-variant="danger" onClick={functions.handleConfirmDelete}>
-              {t('action.delete')}
+              {t("action.delete")}
             </AlertDialog.Action>
           </AlertDialog.Footer>
         </AlertDialog.Content>
@@ -111,6 +111,6 @@ const TeacherReasonsPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_teacher/_navigation/reasons/')({
+export const Route = createFileRoute("/_authorized/_teacher/_navigation/reasons/")({
   component: TeacherReasonsPage,
 })

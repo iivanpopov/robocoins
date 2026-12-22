@@ -1,30 +1,29 @@
-import { useNavigate, useParams } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useNavigate, useParams } from "@tanstack/react-router"
+import { useState } from "react"
 
-import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStudentGet'
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { isNotFoundError } from '#/routes/-lib/request-error'
+import { useGetAllStudentsStudentGet } from "#/api/hooks/useGetAllStudentsStudentGet"
+import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { UKRAINIAN_LOCALE } from "#/routes/-constants"
+import { isNotFoundError } from "#/routes/-lib/request-error"
 
-import type { MembershipStudentCandidate } from '../../../../-lib/membership'
-
-import { useGroupRecord } from '../../-hooks/use-group-record'
-import { useMembershipOperations } from '../../../../-hooks/use-membership-operations'
-import { combineCourseGroups } from '../../../../-lib/combine-course-groups'
+import type { MembershipStudentCandidate } from "../../../../-lib/membership"
+import { useGroupRecord } from "../../-hooks/use-group-record"
+import { useMembershipOperations } from "../../../../-hooks/use-membership-operations"
+import { combineCourseGroups } from "../../../../-lib/combine-course-groups"
 
 export const useGroupStudentsPage = () => {
   const navigate = useNavigate()
   const params = useParams({
-    from: '/_authorized/_admin/admin/groups/$groupId/students/',
+    from: "/_authorized/_admin/admin/groups/$groupId/students/",
   })
 
   const groupId = params.groupId
 
-  const [search, setSearch] = useState('')
+  const [search, setSearch] = useState("")
   const [selectedCandidateIds, setSelectedCandidateIds] = useState<number[]>([])
   const [selectedMemberIds, setSelectedMemberIds] = useState<number[]>([])
-  const [targetGroupValue, setTargetGroupValue] = useState('')
+  const [targetGroupValue, setTargetGroupValue] = useState("")
   const removeDialog = useDisclosure()
   const transferDialog = useDisclosure()
 
@@ -54,7 +53,7 @@ export const useGroupStudentsPage = () => {
   }
 
   const handleClearSearch = () => {
-    setSearch('')
+    setSearch("")
   }
 
   const handleCandidateToggle = (studentId: number, isChecked: boolean) => {
@@ -118,7 +117,7 @@ export const useGroupStudentsPage = () => {
 
     setSelectedCandidateIds([])
     void membership.functions.handleRun({
-      mode: 'add',
+      mode: "add",
       sourceGroupId: null,
       targetGroupId: group.id,
       students,
@@ -132,7 +131,7 @@ export const useGroupStudentsPage = () => {
     removeDialog.close()
     setSelectedMemberIds([])
     void membership.functions.handleRun({
-      mode: 'remove',
+      mode: "remove",
       sourceGroupId: group.id,
       targetGroupId: null,
       students,
@@ -145,9 +144,9 @@ export const useGroupStudentsPage = () => {
     const students = selectedMembers
     transferDialog.close()
     setSelectedMemberIds([])
-    setTargetGroupValue('')
+    setTargetGroupValue("")
     void membership.functions.handleRun({
-      mode: 'transfer',
+      mode: "transfer",
       sourceGroupId: group.id,
       targetGroupId: targetGroup.id,
       students,
@@ -179,13 +178,13 @@ export const useGroupStudentsPage = () => {
 
   const handleBack = () => {
     void navigate({
-      to: '/admin/groups/$groupId',
+      to: "/admin/groups/$groupId",
       params: { groupId },
     })
   }
 
   const handleLogin = () => {
-    window.location.assign('/login')
+    window.location.assign("/login")
   }
 
   const getGroupName = (id: number | null) => {

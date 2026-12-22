@@ -1,11 +1,11 @@
-import { defineRule, type ESTree } from '@oxlint/plugins'
+import { defineRule, type ESTree } from "@oxlint/plugins"
 
-const VALIBOT_INFER_TYPES = new Set(['InferOutput', 'InferInput'])
+const VALIBOT_INFER_TYPES = new Set(["InferOutput", "InferInput"])
 
-type ProgramStatement = ESTree.Program['body'][number]
+type ProgramStatement = ESTree.Program["body"][number]
 
 const unwrapExport = (stmt: ProgramStatement): ESTree.Node => {
-  if (stmt.type === 'ExportNamedDeclaration' && stmt.declaration) {
+  if (stmt.type === "ExportNamedDeclaration" && stmt.declaration) {
     return stmt.declaration
   }
   return stmt
@@ -17,25 +17,25 @@ const getDerivedSchemaTarget = (
   valibotInferTypeNames: ReadonlySet<string>,
 ): { node: ESTree.TSTypeAliasDeclaration; typeName: string; schemaName: string } | null => {
   const declaration = unwrapExport(stmt)
-  if (declaration.type !== 'TSTypeAliasDeclaration') {
+  if (declaration.type !== "TSTypeAliasDeclaration") {
     return null
   }
 
   const annotation = declaration.typeAnnotation
-  if (annotation.type !== 'TSTypeReference') {
+  if (annotation.type !== "TSTypeReference") {
     return null
   }
 
   let isValibotInfer = false
   if (
-    annotation.typeName.type === 'TSQualifiedName' &&
-    annotation.typeName.left.type === 'Identifier' &&
+    annotation.typeName.type === "TSQualifiedName" &&
+    annotation.typeName.left.type === "Identifier" &&
     valibotNamespaces.has(annotation.typeName.left.name) &&
     VALIBOT_INFER_TYPES.has(annotation.typeName.right.name)
   ) {
     isValibotInfer = true
   } else if (
-    annotation.typeName.type === 'Identifier' &&
+    annotation.typeName.type === "Identifier" &&
     valibotInferTypeNames.has(annotation.typeName.name)
   ) {
     isValibotInfer = true
@@ -46,7 +46,7 @@ const getDerivedSchemaTarget = (
   }
 
   const firstTypeArg = annotation.typeArguments?.params[0]
-  if (firstTypeArg?.type !== 'TSTypeQuery' || firstTypeArg.exprName.type !== 'Identifier') {
+  if (firstTypeArg?.type !== "TSTypeQuery" || firstTypeArg.exprName.type !== "Identifier") {
     return null
   }
 
@@ -59,10 +59,10 @@ const getDerivedSchemaTarget = (
 
 export const schemaTypePlacementRule = defineRule({
   meta: {
-    type: 'suggestion',
+    type: "suggestion",
     docs: {
       description:
-        'Require Valibot derived types (InferOutput/InferInput) to be declared immediately after their schema',
+        "Require Valibot derived types (InferOutput/InferInput) to be declared immediately after their schema",
     },
     schema: [],
   },
@@ -73,15 +73,15 @@ export const schemaTypePlacementRule = defineRule({
         const valibotInferTypeNames = new Set<string>()
 
         for (const stmt of program.body) {
-          if (stmt.type !== 'ImportDeclaration' || stmt.source.value !== 'valibot') {
+          if (stmt.type !== "ImportDeclaration" || stmt.source.value !== "valibot") {
             continue
           }
           for (const spec of stmt.specifiers) {
-            if (spec.type === 'ImportNamespaceSpecifier') {
+            if (spec.type === "ImportNamespaceSpecifier") {
               valibotNamespaces.add(spec.local.name)
-            } else if (spec.type === 'ImportSpecifier') {
+            } else if (spec.type === "ImportSpecifier") {
               const importedName =
-                spec.imported.type === 'Identifier' ? spec.imported.name : spec.imported.value
+                spec.imported.type === "Identifier" ? spec.imported.name : spec.imported.value
               if (VALIBOT_INFER_TYPES.has(importedName)) {
                 valibotInferTypeNames.add(spec.local.name)
               }
@@ -101,9 +101,9 @@ export const schemaTypePlacementRule = defineRule({
 
         program.body.forEach((stmt, index) => {
           const declaration = unwrapExport(stmt)
-          if (declaration.type === 'VariableDeclaration') {
+          if (declaration.type === "VariableDeclaration") {
             for (const declarator of declaration.declarations) {
-              if (declarator.id.type === 'Identifier') {
+              if (declarator.id.type === "Identifier") {
                 declarationIndexByName.set(declarator.id.name, index)
               }
             }

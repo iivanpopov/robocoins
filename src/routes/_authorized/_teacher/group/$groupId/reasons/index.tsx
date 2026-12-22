@@ -1,23 +1,23 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link } from "@tanstack/react-router"
 
-import ArrowCounterClockwiseBoldIcon from '~icons/ph/arrow-counter-clockwise-bold'
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
-import CoinBoldIcon from '~icons/ph/coin-bold'
-import EyeBoldIcon from '~icons/ph/eye-bold'
-import EyeSlashBoldIcon from '~icons/ph/eye-slash-bold'
-import PencilSimpleBoldIcon from '~icons/ph/pencil-simple-bold'
-import PlusBoldIcon from '~icons/ph/plus-bold'
-import TrashBoldIcon from '~icons/ph/trash-bold'
+import ArrowCounterClockwiseBoldIcon from "~icons/ph/arrow-counter-clockwise-bold"
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import CoinBoldIcon from "~icons/ph/coin-bold"
+import EyeBoldIcon from "~icons/ph/eye-bold"
+import EyeSlashBoldIcon from "~icons/ph/eye-slash-bold"
+import PencilSimpleBoldIcon from "~icons/ph/pencil-simple-bold"
+import PlusBoldIcon from "~icons/ph/plus-bold"
+import TrashBoldIcon from "~icons/ph/trash-bold"
 
-import { AlertDialog, Card, IconButton, SectionHeader } from '#/components/ui'
-import { Page } from '#/routes/-components/page'
-import { ReasonFormDrawer } from '#/routes/_authorized/_teacher/-components/reason-form-drawer'
+import { AlertDialog, Card, IconButton, SectionHeader } from "#/components/ui"
+import { Page } from "#/routes/-components/page"
+import { ReasonFormDrawer } from "#/routes/_authorized/_teacher/-components/reason-form-drawer"
 
-import { OverrideAmountDrawer } from './-components/override-amount-drawer'
-import { useGroupReasonsPage } from './-hooks/use-group-reasons-page'
+import { OverrideAmountDrawer } from "./-components/override-amount-drawer"
+import { useGroupReasonsPage } from "./-hooks/use-group-reasons-page"
 
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const GroupReasonsPage = () => {
   const { state, functions } = useGroupReasonsPage()
@@ -30,16 +30,16 @@ const GroupReasonsPage = () => {
         <IconButton
           nativeButton={false}
           render={<Link to="/group/$groupId" params={{ groupId: state.groupId }} />}
-          title={t('action.back')}
-          aria-label={t('action.back')}
+          title={t("action.back")}
+          aria-label={t("action.back")}
         >
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Actions>
           <IconButton
             type="button"
-            title={t('reasons.create.action')}
-            aria-label={t('reasons.create.action')}
+            title={t("reasons.create.action")}
+            aria-label={t("reasons.create.action")}
             onClick={functions.handleOpenCreate}
           >
             <PlusBoldIcon />
@@ -49,9 +49,9 @@ const GroupReasonsPage = () => {
 
       <section className={styles.section}>
         <SectionHeader.Root>
-          <SectionHeader.Title>{t('reasons.group.local-section')}</SectionHeader.Title>
+          <SectionHeader.Title>{t("reasons.group.local-section")}</SectionHeader.Title>
         </SectionHeader.Root>
-        {!state.groupReasons.length && <p className={styles.empty}>{t('reasons.group.empty')}</p>}
+        {!state.groupReasons.length && <p className={styles.empty}>{t("reasons.group.empty")}</p>}
         {!!state.groupReasons.length && (
           <div className={styles.list}>
             {state.groupReasons.map((reason) => (
@@ -61,24 +61,24 @@ const GroupReasonsPage = () => {
                     <Card.Title>{reason.title}</Card.Title>
                     <Card.Description className={styles.meta}>
                       <span className={styles.amount}>
-                        +{t('coins.amount', { count: reason.amount })}
+                        +{t("coins.amount", { count: reason.amount })}
                         <CoinBoldIcon className={styles.icon} />
                       </span>
-                      {reason.source === 'override' && reason.baseAmount !== undefined && (
+                      {reason.source === "override" && reason.baseAmount !== undefined && (
                         <span>
-                          {t('reasons.group.override-badge', { amount: reason.baseAmount })}
+                          {t("reasons.group.override-badge", { amount: reason.baseAmount })}
                         </span>
                       )}
                     </Card.Description>
                   </Card.Content>
                   <Card.Meta>
-                    {reason.source === 'local' && (
+                    {reason.source === "local" && (
                       <>
                         <IconButton
                           type="button"
                           variant="ghost"
-                          title={t('action.edit')}
-                          aria-label={t('action.edit')}
+                          title={t("action.edit")}
+                          aria-label={t("action.edit")}
                           onClick={() => functions.handleOpenEditLocal(reason)}
                         >
                           <PencilSimpleBoldIcon />
@@ -86,21 +86,21 @@ const GroupReasonsPage = () => {
                         <IconButton
                           type="button"
                           variant="ghost"
-                          title={t('action.delete')}
-                          aria-label={t('action.delete')}
+                          title={t("action.delete")}
+                          aria-label={t("action.delete")}
                           onClick={() => functions.handleOpenDelete(reason)}
                         >
                           <TrashBoldIcon />
                         </IconButton>
                       </>
                     )}
-                    {reason.source === 'override' && (
+                    {reason.source === "override" && (
                       <>
                         <IconButton
                           type="button"
                           variant="ghost"
-                          title={t('reasons.group.override.action')}
-                          aria-label={t('reasons.group.override.action')}
+                          title={t("reasons.group.override.action")}
+                          aria-label={t("reasons.group.override.action")}
                           onClick={() => functions.handleOpenOverride(reason)}
                         >
                           <PencilSimpleBoldIcon />
@@ -108,8 +108,8 @@ const GroupReasonsPage = () => {
                         <IconButton
                           type="button"
                           variant="ghost"
-                          title={t('reasons.group.override.reset')}
-                          aria-label={t('reasons.group.override.reset')}
+                          title={t("reasons.group.override.reset")}
+                          aria-label={t("reasons.group.override.reset")}
                           onClick={() => functions.handleResetOverride(reason.id)}
                         >
                           <ArrowCounterClockwiseBoldIcon />
@@ -126,10 +126,10 @@ const GroupReasonsPage = () => {
 
       <section className={styles.section}>
         <SectionHeader.Root>
-          <SectionHeader.Title>{t('reasons.group.global-section')}</SectionHeader.Title>
+          <SectionHeader.Title>{t("reasons.group.global-section")}</SectionHeader.Title>
         </SectionHeader.Root>
         {!state.globalReasons.length && (
-          <p className={styles.empty}>{t('reasons.group.global-empty')}</p>
+          <p className={styles.empty}>{t("reasons.group.global-empty")}</p>
         )}
         {!!state.globalReasons.length && (
           <div className={styles.list}>
@@ -140,7 +140,7 @@ const GroupReasonsPage = () => {
                     <Card.Title>{reason.title}</Card.Title>
                     <Card.Description className={styles.meta}>
                       <span className={styles.amount}>
-                        +{t('coins.amount', { count: reason.amount })}
+                        +{t("coins.amount", { count: reason.amount })}
                         <CoinBoldIcon className={styles.icon} />
                       </span>
                     </Card.Description>
@@ -149,8 +149,8 @@ const GroupReasonsPage = () => {
                     <IconButton
                       type="button"
                       variant="ghost"
-                      title={t('reasons.group.override.action')}
-                      aria-label={t('reasons.group.override.action')}
+                      title={t("reasons.group.override.action")}
+                      aria-label={t("reasons.group.override.action")}
                       onClick={() => functions.handleOpenOverride(reason)}
                     >
                       <PencilSimpleBoldIcon />
@@ -158,8 +158,8 @@ const GroupReasonsPage = () => {
                     <IconButton
                       type="button"
                       variant="ghost"
-                      title={t('action.hide')}
-                      aria-label={t('action.hide')}
+                      title={t("action.hide")}
+                      aria-label={t("action.hide")}
                       onClick={() => functions.handleHideGlobal(reason.id)}
                     >
                       <EyeSlashBoldIcon />
@@ -175,7 +175,7 @@ const GroupReasonsPage = () => {
       {!!state.hiddenGlobalReasons.length && (
         <section className={styles.section}>
           <SectionHeader.Root>
-            <SectionHeader.Title>{t('reasons.group.hidden-section')}</SectionHeader.Title>
+            <SectionHeader.Title>{t("reasons.group.hidden-section")}</SectionHeader.Title>
           </SectionHeader.Root>
           <div className={styles.list}>
             {state.hiddenGlobalReasons.map((reason) => (
@@ -185,7 +185,7 @@ const GroupReasonsPage = () => {
                     <Card.Title>{reason.title}</Card.Title>
                     <Card.Description className={styles.meta}>
                       <span className={styles.amount}>
-                        +{t('coins.amount', { count: reason.amount })}
+                        +{t("coins.amount", { count: reason.amount })}
                         <CoinBoldIcon className={styles.icon} />
                       </span>
                     </Card.Description>
@@ -194,8 +194,8 @@ const GroupReasonsPage = () => {
                     <IconButton
                       type="button"
                       variant="ghost"
-                      title={t('action.restore')}
-                      aria-label={t('action.restore')}
+                      title={t("action.restore")}
+                      aria-label={t("action.restore")}
                       onClick={() => functions.handleUnhideGlobal(reason)}
                     >
                       <EyeBoldIcon />
@@ -220,7 +220,7 @@ const GroupReasonsPage = () => {
 
       <OverrideAmountDrawer
         isOpen={state.isOverrideDrawerOpen}
-        reasonTitle={state.overrideTarget?.title ?? ''}
+        reasonTitle={state.overrideTarget?.title ?? ""}
         baseAmount={state.overrideTarget?.baseAmount ?? 0}
         initialAmount={state.overrideTarget?.initialAmount ?? 0}
         onSubmit={functions.handleOverrideSubmit}
@@ -230,17 +230,17 @@ const GroupReasonsPage = () => {
       <AlertDialog.Root open={state.isDeleteOpen} onOpenChange={functions.handleDeleteOpenChange}>
         <AlertDialog.Content>
           <AlertDialog.Header>
-            <AlertDialog.Title>{t('reasons.delete.confirm.title')}</AlertDialog.Title>
+            <AlertDialog.Title>{t("reasons.delete.confirm.title")}</AlertDialog.Title>
             {!!state.deleteTarget && (
               <AlertDialog.Description>
-                {t('reasons.delete.confirm.description', { title: state.deleteTarget.title })}
+                {t("reasons.delete.confirm.description", { title: state.deleteTarget.title })}
               </AlertDialog.Description>
             )}
           </AlertDialog.Header>
           <AlertDialog.Footer>
-            <AlertDialog.Cancel>{t('action.cancel')}</AlertDialog.Cancel>
+            <AlertDialog.Cancel>{t("action.cancel")}</AlertDialog.Cancel>
             <AlertDialog.Action data-variant="danger" onClick={functions.handleConfirmDelete}>
-              {t('action.delete')}
+              {t("action.delete")}
             </AlertDialog.Action>
           </AlertDialog.Footer>
         </AlertDialog.Content>
@@ -249,6 +249,6 @@ const GroupReasonsPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_teacher/group/$groupId/reasons/')({
+export const Route = createFileRoute("/_authorized/_teacher/group/$groupId/reasons/")({
   component: GroupReasonsPage,
 })

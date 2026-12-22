@@ -1,16 +1,16 @@
-import { useNavigate, useParams } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useNavigate, useParams } from "@tanstack/react-router"
+import { useState } from "react"
 
-import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { useForm } from '#/hooks/use-form'
+import { useGetStudentByIdStudentStudentIdGet } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { useForm } from "#/hooks/use-form"
 
-import { DeleteStudentStateSchema } from '../../-schemas'
+import { DeleteStudentStateSchema } from "../../-schemas"
 
 export const useStudentDeletePage = () => {
   const navigate = useNavigate()
   const params = useParams({
-    from: '/_authorized/_admin/admin/people/students/$studentId/delete/',
+    from: "/_authorized/_admin/admin/people/students/$studentId/delete/",
   })
 
   const studentId = params.studentId
@@ -26,7 +26,7 @@ export const useStudentDeletePage = () => {
   )
 
   const form = useForm({
-    initialValues: { confirmation: '' },
+    initialValues: { confirmation: "" },
     schema: DeleteStudentStateSchema,
     shouldValidateOnChange: true,
   })
@@ -34,7 +34,7 @@ export const useStudentDeletePage = () => {
   const handleSubmit = form.handleSubmit((values) => {
     if (!studentQuery.data || isDeletedLocally) return
     if (values.confirmation !== studentQuery.data.name) {
-      form.setError('confirmation', 'mismatch')
+      form.setError("confirmation", "mismatch")
       return
     }
     dialog.open()
@@ -63,7 +63,7 @@ export const useStudentDeletePage = () => {
 
   const handleBack = () => {
     void navigate({
-      to: '/admin/people/students/$studentId',
+      to: "/admin/people/students/$studentId",
       params: { studentId },
     })
   }

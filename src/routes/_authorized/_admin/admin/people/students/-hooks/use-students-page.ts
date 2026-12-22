@@ -1,21 +1,20 @@
-import { useState } from 'react'
+import { useState } from "react"
 
-import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStudentGet'
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
-import { type CourseCategoryKey } from '#/api/types'
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
+import { useGetAllStudentsStudentGet } from "#/api/hooks/useGetAllStudentsStudentGet"
+import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
+import { type CourseCategoryKey } from "#/api/types"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { UKRAINIAN_LOCALE } from "#/routes/-constants"
 
-import type { StudentRowData } from '../-components/student-row'
-
-import { combineCourseGroups } from '../-lib/combine-course-groups'
-import { getStudentCourseNames } from '../-lib/get-student-course-names'
-import { GROUP_FILTER_ALL } from '../../../-constants'
+import type { StudentRowData } from "../-components/student-row"
+import { combineCourseGroups } from "../-lib/combine-course-groups"
+import { getStudentCourseNames } from "../-lib/get-student-course-names"
+import { GROUP_FILTER_ALL } from "../../../-constants"
 
 export const useStudentsPage = () => {
-  const [search, setSearch] = useState('')
+  const [search, setSearch] = useState("")
   const filters = useDisclosure()
-  const [selectedCategory, setSelectedCategory] = useState<CourseCategoryKey | 'all'>('all')
+  const [selectedCategory, setSelectedCategory] = useState<CourseCategoryKey | "all">("all")
   const [selectedCourseId, setSelectedCourseId] = useState<number | null>(null)
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null)
 
@@ -29,7 +28,7 @@ export const useStudentsPage = () => {
   }
 
   const handleClearSearch = () => {
-    setSearch('')
+    setSearch("")
   }
 
   const handleFiltersToggle = () => {
@@ -37,7 +36,7 @@ export const useStudentsPage = () => {
   }
 
   const handleCategorySelect = (value: string) => {
-    const category = value === GROUP_FILTER_ALL ? 'all' : (value as CourseCategoryKey)
+    const category = value === GROUP_FILTER_ALL ? "all" : (value as CourseCategoryKey)
     setSelectedCategory(category)
     setSelectedCourseId(null)
     setSelectedGroupId(null)
@@ -70,7 +69,7 @@ export const useStudentsPage = () => {
   const groups = combineCourseGroups(coursesQuery.data)
   const allCourses = coursesQuery.data ?? []
   const courses =
-    selectedCategory === 'all'
+    selectedCategory === "all"
       ? allCourses
       : allCourses.filter((course) => course.category === selectedCategory)
   const selectedCourse = courses.find((course) => course.id === selectedCourseId) ?? null
@@ -104,7 +103,7 @@ export const useStudentsPage = () => {
           : false
         return hasCourseGroup || hasCourseName
       }
-      if (selectedCategory === 'all') return true
+      if (selectedCategory === "all") return true
 
       const hasCategoryGroup = student.group_ids.some((groupId) =>
         categoryGroupIds.includes(groupId),

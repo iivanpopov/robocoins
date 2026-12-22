@@ -1,8 +1,7 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import type { StudentProfileResponse } from '#/api/types'
-
-import { UserCard } from '#/routes/-components/user-card'
+import type { StudentProfileResponse } from "#/api/types"
+import { UserCard } from "#/routes/-components/user-card"
 
 export interface GroupStudentRowProps {
   student: StudentProfileResponse
@@ -22,7 +21,7 @@ export const GroupStudentRow = ({ className, student }: GroupStudentRowProps) =>
       <UserCard.Content>
         <UserCard.Name>{student.name}</UserCard.Name>
         <UserCard.Description>
-          {t('groups.count', { count: student.group_ids.length })}
+          {t("groups.count", { count: student.group_ids.length })}
         </UserCard.Description>
       </UserCard.Content>
     </UserCard.Root>

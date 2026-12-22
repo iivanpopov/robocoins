@@ -1,9 +1,9 @@
 const PERSONAL_RANKS = [
-  { min: 0, key: 'leaderboard.own.rank.novice' },
-  { min: 5, key: 'leaderboard.own.rank.explorer' },
-  { min: 15, key: 'leaderboard.own.rank.inventor' },
-  { min: 35, key: 'leaderboard.own.rank.engineer' },
-  { min: 75, key: 'leaderboard.own.rank.legend' },
+  { min: 0, key: "leaderboard.own.rank.novice" },
+  { min: 5, key: "leaderboard.own.rank.explorer" },
+  { min: 15, key: "leaderboard.own.rank.inventor" },
+  { min: 35, key: "leaderboard.own.rank.engineer" },
+  { min: 75, key: "leaderboard.own.rank.legend" },
 ] as const
 
 export const getPersonalRank = (balance: number) => {

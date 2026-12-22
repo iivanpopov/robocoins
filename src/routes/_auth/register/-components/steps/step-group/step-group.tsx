@@ -1,16 +1,16 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
 
-import { Button, Drawer, Loader, Typography } from '#/components/ui'
-import { LearningCard } from '#/routes/-components/learning-card'
-import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
-import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
+import { Button, Drawer, Loader, Typography } from "#/components/ui"
+import { LearningCard } from "#/routes/-components/learning-card"
+import { WEEKDAY_TRANSLATION_KEYS } from "#/routes/-constants"
+import { parseGroupSchedule } from "#/routes/-lib/parse-group-schedule"
+import { AuthLayout } from "#/routes/_auth/-components/auth-layout"
 
-import { useStepGroup } from './hooks/use-step-group'
+import { useStepGroup } from "./hooks/use-step-group"
 
-import styles from './step-group.module.css'
+import styles from "./step-group.module.css"
 
 export const StepGroup = () => {
   const { state, queries, functions } = useStepGroup()
@@ -20,10 +20,10 @@ export const StepGroup = () => {
   return (
     <AuthLayout.Form className={styles.form} onSubmit={functions.handleSubmit}>
       <Drawer.Header className={styles.header}>
-        <Drawer.Title className={styles.title}>{t('step.group.title')}</Drawer.Title>
+        <Drawer.Title className={styles.title}>{t("step.group.title")}</Drawer.Title>
         {!!state.course && (
           <Drawer.Description className={styles.description}>
-            {t('step.group.description', { course: state.course.name })}
+            {t("step.group.description", { course: state.course.name })}
           </Drawer.Description>
         )}
       </Drawer.Header>
@@ -34,11 +34,11 @@ export const StepGroup = () => {
             onRetry={functions.handleRetryCourses}
             isRetrying={queries.courses.isFetching}
           >
-            {t('error.description')}
+            {t("error.description")}
           </AuthLayout.Error>
         )}
         {queries.courses.isSuccess && !state.course?.groups?.length && (
-          <Typography variant="caption">{t('step.selection.empty')}</Typography>
+          <Typography variant="caption">{t("step.selection.empty")}</Typography>
         )}
         {state.course?.groups?.map((group) => {
           const schedule = parseGroupSchedule(group.name)
@@ -69,14 +69,14 @@ export const StepGroup = () => {
         {queries.courses.isSuccess && state.hasSelectionError && (
           <AuthLayout.Error>
             <WarningCircleBoldIcon />
-            {t('error.group-required')}
+            {t("error.group-required")}
           </AuthLayout.Error>
         )}
       </div>
       {!!state.course?.groups?.length && (
         <Drawer.Footer className={styles.footer}>
           <Button size="lg" type="submit" disabled={!queries.courses.isSuccess}>
-            {t('action.next.title')}
+            {t("action.next.title")}
           </Button>
         </Drawer.Footer>
       )}

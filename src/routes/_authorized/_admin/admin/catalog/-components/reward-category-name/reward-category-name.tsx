@@ -1,6 +1,6 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import type { CourseCategoryKey } from '#/api/types'
+import type { CourseCategoryKey } from "#/api/types"
 
 export interface RewardCategoryNameProps {
   category: CourseCategoryKey | null
@@ -12,9 +12,9 @@ export const RewardCategoryName = ({ className, category }: RewardCategoryNamePr
 
   return (
     <span className={className}>
-      {!category && t('admin.catalog.category.none')}
-      {!!category && category === 'no category' && t('admin.catalog.category.none')}
-      {!!category && category !== 'no category' && t('course.category', { category: category })}
+      {!category && t("admin.catalog.category.none")}
+      {!!category && category === "no category" && t("admin.catalog.category.none")}
+      {!!category && category !== "no category" && t("course.category", { category: category })}
     </span>
   )
 }

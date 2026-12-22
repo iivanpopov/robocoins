@@ -1,8 +1,8 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import { Drawer } from '#/components/ui'
+import { Drawer } from "#/components/ui"
 
-import { ReasonFormBody } from './components/reason-form-body'
+import { ReasonFormBody } from "./components/reason-form-body"
 
 export interface ReasonFormDrawerProps {
   isOpen: boolean
@@ -34,8 +34,8 @@ export const ReasonFormDrawer = ({
       <Drawer.Content>
         <Drawer.Header>
           <Drawer.Title>
-            {isEdit && t('reasons.form.edit.title')}
-            {!isEdit && t('reasons.form.create.title')}
+            {isEdit && t("reasons.form.edit.title")}
+            {!isEdit && t("reasons.form.create.title")}
           </Drawer.Title>
         </Drawer.Header>
         <ReasonFormBody

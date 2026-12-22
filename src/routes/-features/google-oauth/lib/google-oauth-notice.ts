@@ -1,11 +1,11 @@
-import * as v from 'valibot'
+import * as v from "valibot"
 
 import {
   type GoogleLoginNotice,
   GoogleLoginNoticeSchema,
   type GoogleSettingsNotice,
   GoogleSettingsNoticeSchema,
-} from '../schemas'
+} from "../schemas"
 
 export const validateGoogleLoginSearch = (
   search: Record<string, unknown>,

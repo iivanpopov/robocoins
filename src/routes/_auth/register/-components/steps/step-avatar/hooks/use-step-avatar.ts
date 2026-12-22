@@ -1,19 +1,17 @@
-import type { SyntheticEvent } from 'react'
+import type { SyntheticEvent } from "react"
+import { useNavigate } from "@tanstack/react-router"
+import { useEffect, useEffectEvent, useState } from "react"
 
-import { useNavigate } from '@tanstack/react-router'
-import { useEffect, useEffectEvent, useState } from 'react'
+import type { CarouselApi } from "#/components/ui"
+import { AVATARS } from "#/routes/-constants"
+import { RegisterStep } from "#/routes/_auth/register/-constants"
 
-import type { CarouselApi } from '#/components/ui'
-
-import { AVATARS } from '#/routes/-constants'
-import { RegisterStep } from '#/routes/_auth/register/-constants'
-
-import { useRegisterDraft } from '../../../register-provider'
+import { useRegisterDraft } from "../../../register-provider"
 
 export const useStepAvatar = () => {
   const register = useRegisterDraft()
 
-  const navigate = useNavigate({ from: '/register' })
+  const navigate = useNavigate({ from: "/register" })
 
   const [initialIndex] = useState(() => {
     const savedIndex = AVATARS.findIndex((key) => key === register.state.avatar)
@@ -36,10 +34,10 @@ export const useStepAvatar = () => {
     const handleSelect = () => handleSelectionChange()
 
     handleSelect()
-    api.on('select', handleSelect)
+    api.on("select", handleSelect)
 
     return () => {
-      api.off('select', handleSelect)
+      api.off("select", handleSelect)
     }
   }, [api])
 
@@ -49,7 +47,7 @@ export const useStepAvatar = () => {
     if (avatar !== register.state.avatar) register.setState({ avatar })
     await navigate({
       search: { step: RegisterStep.View },
-      viewTransition: { types: ['slide-forward', 'register-avatar'] },
+      viewTransition: { types: ["slide-forward", "register-avatar"] },
     })
   }
 

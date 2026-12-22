@@ -1,4 +1,4 @@
-import { CourseCategory } from '#/api/types'
+import { CourseCategory } from "#/api/types"
 
 export const COURSE_CATEGORIES = Object.values(CourseCategory)
 

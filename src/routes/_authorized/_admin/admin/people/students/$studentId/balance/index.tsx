@@ -1,29 +1,29 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, notFound, useParams } from '@tanstack/react-router'
-import * as v from 'valibot'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, notFound, useParams } from "@tanstack/react-router"
+import * as v from "valibot"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
-import ArrowsClockwiseBoldIcon from '~icons/ph/arrows-clockwise-bold'
-import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import ArrowsClockwiseBoldIcon from "~icons/ph/arrows-clockwise-bold"
+import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
 
-import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions } from '#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet'
-import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
-import { getStudentByIdStudentStudentIdGetQueryOptions } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
-import { BalanceChangeType } from '#/api/types'
-import { AlertDialog, Button, ChipGroup, IconButton, Loader, Progress } from '#/components/ui'
-import { Page } from '#/routes/-components/page'
-import { RequestError } from '#/routes/-components/request-error'
-import { queryClient } from '#/routes/-lib/query'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_admin/admin/-lib/get-student-transactions-query-options'
+import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
+import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions } from "#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet"
+import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from "#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet"
+import { getStudentByIdStudentStudentIdGetQueryOptions } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions } from "#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet"
+import { BalanceChangeType } from "#/api/types"
+import { AlertDialog, Button, ChipGroup, IconButton, Loader, Progress } from "#/components/ui"
+import { Page } from "#/routes/-components/page"
+import { RequestError } from "#/routes/-components/request-error"
+import { queryClient } from "#/routes/-lib/query"
+import { getStudentTransactionsQueryOptions } from "#/routes/_authorized/_admin/admin/-lib/get-student-transactions-query-options"
 
-import { CancelTransactionDialog } from './-components/cancel-transaction-dialog'
-import { TransactionRow } from './-components/transaction-row'
-import { BalanceMutationKind } from './-constants'
-import { useStudentBalancePage } from './-hooks/use-student-balance-page'
+import { CancelTransactionDialog } from "./-components/cancel-transaction-dialog"
+import { TransactionRow } from "./-components/transaction-row"
+import { BalanceMutationKind } from "./-constants"
+import { useStudentBalancePage } from "./-hooks/use-student-balance-page"
 
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const BalanceStudentParamsSchema = v.object({
   studentId: v.pipe(
@@ -37,14 +37,14 @@ const BalanceStudentParamsSchema = v.object({
 
 const StudentBalancePage = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/people/students/$studentId/balance/',
+    from: "/_authorized/_admin/admin/people/students/$studentId/balance/",
   })
 
   return <StudentBalanceContent key={params.studentId} studentId={params.studentId} />
 }
 
 export const Route = createFileRoute(
-  '/_authorized/_admin/admin/people/students/$studentId/balance/',
+  "/_authorized/_admin/admin/people/students/$studentId/balance/",
 )({
   params: {
     parse: (params) => {
@@ -92,11 +92,11 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
   return (
     <Page.Root>
       <Page.Header position="center">
-        <IconButton onClick={functions.handleBack} title={t('admin.balance.back')}>
+        <IconButton onClick={functions.handleBack} title={t("admin.balance.back")}>
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading className={styles.heading}>
-          <Page.Title>{t('admin.balance.title')}</Page.Title>
+          <Page.Title>{t("admin.balance.title")}</Page.Title>
           {!!state.studentName && (
             <Page.Description className={styles.student}>{state.studentName}</Page.Description>
           )}
@@ -109,19 +109,19 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
             <WarningCircleBoldIcon />
           </span>
           <div className={styles.unknownDetails}>
-            <h2 className={styles.unknownTitle}>{t('admin.balance.unknown.title')}</h2>
+            <h2 className={styles.unknownTitle}>{t("admin.balance.unknown.title")}</h2>
             {state.unknownResult === BalanceMutationKind.Change && (
-              <p className={styles.unknownDescription}>{t('admin.balance.unknown.change')}</p>
+              <p className={styles.unknownDescription}>{t("admin.balance.unknown.change")}</p>
             )}
             {state.unknownResult === BalanceMutationKind.Cancel && (
-              <p className={styles.unknownDescription}>{t('admin.balance.unknown.cancel')}</p>
+              <p className={styles.unknownDescription}>{t("admin.balance.unknown.cancel")}</p>
             )}
             {state.isUnknownHistoryChecked && (
-              <p className={styles.unknownSuccess}>{t('admin.balance.unknown.checked')}</p>
+              <p className={styles.unknownSuccess}>{t("admin.balance.unknown.checked")}</p>
             )}
             {state.unknownReadError && (
               <p className={styles.unknownError} role="status">
-                {t('admin.balance.unknown.verify-error')}
+                {t("admin.balance.unknown.verify-error")}
               </p>
             )}
           </div>
@@ -133,12 +133,12 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
               aria-busy={state.isVerifyingUnknown}
             >
               {state.isVerifyingUnknown && <Loader />}
-              {t('admin.balance.unknown.verify')}
+              {t("admin.balance.unknown.verify")}
             </Button>
           )}
           {state.isUnknownHistoryChecked && (
             <Button variant="ghost" onClick={functions.handleAcknowledgeUnknownResult}>
-              {t('balance.acknowledge')}
+              {t("balance.acknowledge")}
             </Button>
           )}
         </section>
@@ -150,8 +150,8 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
             <ArrowsClockwiseBoldIcon />
           </span>
           <div className={styles.unknownDetails}>
-            <h2 className={styles.unknownTitle}>{t('admin.balance.refresh.title')}</h2>
-            <p className={styles.unknownDescription}>{t('admin.balance.refresh.error')}</p>
+            <h2 className={styles.unknownTitle}>{t("admin.balance.refresh.title")}</h2>
+            <p className={styles.unknownDescription}>{t("admin.balance.refresh.error")}</p>
           </div>
           <Button
             variant="ghost"
@@ -160,22 +160,22 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
             aria-busy={state.isRefreshingRead}
           >
             {state.isRefreshingRead && <Loader />}
-            {t('admin.balance.refresh.action')}
+            {t("admin.balance.refresh.action")}
           </Button>
         </section>
       )}
 
       <article className={styles.card}>
         <header className={styles.cardHeader}>
-          <h2 className={styles.cardTitle}>{t('admin.balance.summary.title')}</h2>
-          <p className={styles.cardDescription}>{t('admin.balance.summary.description')}</p>
+          <h2 className={styles.cardTitle}>{t("admin.balance.summary.title")}</h2>
+          <p className={styles.cardDescription}>{t("admin.balance.summary.description")}</p>
         </header>
 
         {state.summaryIsPending && !state.summaryIsError && <Loader grow />}
         {state.summaryIsError && (
           <RequestError
             error={state.summaryError}
-            fallback={t('admin.balance.summary.error')}
+            fallback={t("admin.balance.summary.error")}
             onRetry={functions.handleRetrySummary}
             isRetrying={state.summaryIsRetrying}
           />
@@ -184,17 +184,17 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
         {!state.summaryIsPending && !state.summaryIsError && (
           <div className={styles.summary}>
             <div className={styles.metric}>
-              <span className={styles.label}>{t('admin.balance.summary.balance')}</span>
+              <span className={styles.label}>{t("admin.balance.summary.balance")}</span>
               <span className={styles.balanceValue}>
-                {t('coins.amount', { count: state.balance })}
+                {t("coins.amount", { count: state.balance })}
               </span>
               <span className={styles.balanceUnit}>
-                {t('coins.unit', { count: state.balance })}
+                {t("coins.unit", { count: state.balance })}
               </span>
             </div>
 
             <div className={styles.metric}>
-              <span className={styles.label}>{t('admin.balance.summary.reward')}</span>
+              <span className={styles.label}>{t("admin.balance.summary.reward")}</span>
               {!!state.rewardProgress?.current_goal && (
                 <>
                   <span className={styles.rewardName}>
@@ -204,11 +204,11 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
                     <Progress
                       max={100}
                       value={state.rewardProgressPercent}
-                      aria-label={t('admin.balance.summary.reward')}
+                      aria-label={t("admin.balance.summary.reward")}
                     />
                   )}
                   <span className={styles.caption}>
-                    {t('admin.balance.summary.reward-progress', {
+                    {t("admin.balance.summary.reward-progress", {
                       saved: state.rewardProgress.balance,
                       price: state.rewardProgress.current_goal.price,
                     })}
@@ -216,32 +216,32 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
                   {state.rewardProgress.coins_remaining !== null &&
                     state.rewardProgress.coins_remaining > 0 && (
                       <span className={styles.caption}>
-                        {t('admin.balance.summary.reward-remaining', {
+                        {t("admin.balance.summary.reward-remaining", {
                           count: state.rewardProgress.coins_remaining,
                         })}
                       </span>
                     )}
                   {state.rewardProgress.coins_remaining === 0 && (
                     <span className={styles.rewardReady}>
-                      {t('admin.balance.summary.reward-ready')}
+                      {t("admin.balance.summary.reward-ready")}
                     </span>
                   )}
                 </>
               )}
               {!state.rewardProgress?.current_goal && (
-                <span className={styles.caption}>{t('admin.balance.summary.reward-none')}</span>
+                <span className={styles.caption}>{t("admin.balance.summary.reward-none")}</span>
               )}
             </div>
 
             <div className={styles.metric}>
-              <span className={styles.label}>{t('admin.balance.summary.rank')}</span>
+              <span className={styles.label}>{t("admin.balance.summary.rank")}</span>
               {!!state.rank && state.rank.rank > 0 && (
                 <span className={styles.rankValue}>
-                  {t('ranking.place', { rank: state.rank.rank })}
+                  {t("ranking.place", { rank: state.rank.rank })}
                 </span>
               )}
               {(!state.rank || state.rank.rank <= 0) && (
-                <span className={styles.caption}>{t('admin.balance.summary.rank-none')}</span>
+                <span className={styles.caption}>{t("admin.balance.summary.rank-none")}</span>
               )}
             </div>
           </div>
@@ -250,24 +250,24 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
 
       <article className={styles.card}>
         <header className={styles.cardHeader}>
-          <h2 className={styles.cardTitle}>{t('balance.change')}</h2>
-          <p className={styles.cardDescription}>{t('admin.balance.operation.description')}</p>
+          <h2 className={styles.cardTitle}>{t("balance.change")}</h2>
+          <p className={styles.cardDescription}>{t("admin.balance.operation.description")}</p>
         </header>
 
-        <ChipGroup.Root className={styles.directions} aria-label={t('balance.direction')}>
+        <ChipGroup.Root className={styles.directions} aria-label={t("balance.direction")}>
           <ChipGroup.Item
             selected={state.direction === BalanceChangeType.Reward}
             disabled={mutations.changeBalance.isPending || !!state.unknownResult}
             onClick={() => functions.handleDirectionChange(BalanceChangeType.Reward)}
           >
-            {t('action.award')}
+            {t("action.award")}
           </ChipGroup.Item>
           <ChipGroup.Item
             selected={state.direction === BalanceChangeType.Punish}
             disabled={mutations.changeBalance.isPending || !!state.unknownResult}
             onClick={() => functions.handleDirectionChange(BalanceChangeType.Punish)}
           >
-            {t('action.deduct')}
+            {t("action.deduct")}
           </ChipGroup.Item>
         </ChipGroup.Root>
 
@@ -275,7 +275,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
         {queries.reasons.isError && (
           <RequestError
             error={queries.reasons.error}
-            fallback={t('reasons.error.load')}
+            fallback={t("reasons.error.load")}
             onRetry={functions.handleRetryReasons}
             isRetrying={queries.reasons.isFetching}
           />
@@ -284,7 +284,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
         {!queries.reasons.isPending && !queries.reasons.isError && (
           <>
             {!!state.reasons.length && (
-              <ChipGroup.Root wrap aria-label={t('admin.balance.operation.reasons')}>
+              <ChipGroup.Root wrap aria-label={t("admin.balance.operation.reasons")}>
                 {state.reasons.map((reason) => (
                   <ChipGroup.Item
                     key={reason}
@@ -302,7 +302,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
               </ChipGroup.Root>
             )}
             {!state.reasons.length && (
-              <p className={styles.empty}>{t('admin.balance.operation.reasons-empty')}</p>
+              <p className={styles.empty}>{t("admin.balance.operation.reasons-empty")}</p>
             )}
             <Button
               className={styles.submit}
@@ -315,7 +315,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
               onClick={functions.handleChangeSubmit}
             >
               {mutations.changeBalance.isPending && <Loader />}
-              {t('balance.change')}
+              {t("balance.change")}
             </Button>
           </>
         )}
@@ -323,33 +323,33 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
         {mutations.changeBalance.isError && !state.unknownResult && (
           <RequestError
             error={mutations.changeBalance.error}
-            fallback={t('admin.balance.operation.error')}
+            fallback={t("admin.balance.operation.error")}
           />
         )}
       </article>
 
       <article className={styles.card}>
         <header className={styles.cardHeader}>
-          <h2 className={styles.cardTitle}>{t('admin.balance.history.title')}</h2>
-          <p className={styles.cardDescription}>{t('admin.balance.history.description')}</p>
+          <h2 className={styles.cardTitle}>{t("admin.balance.history.title")}</h2>
+          <p className={styles.cardDescription}>{t("admin.balance.history.description")}</p>
         </header>
 
         {queries.history.isPending && (
-          <div role="status" aria-label={t('history.loading')}>
+          <div role="status" aria-label={t("history.loading")}>
             <Loader grow />
           </div>
         )}
         {queries.history.isError && (
           <RequestError
             error={queries.history.error}
-            fallback={t('admin.balance.history.error')}
+            fallback={t("admin.balance.history.error")}
             onRetry={functions.handleRetryHistory}
             isRetrying={queries.history.isFetching}
           />
         )}
         {queries.history.isSuccess && !state.transactions.length && (
           <p className={styles.empty} role="status">
-            {t('admin.balance.history.empty')}
+            {t("admin.balance.history.empty")}
           </p>
         )}
         {!!state.transactions.length && (
@@ -365,7 +365,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
           </ol>
         )}
         {queries.history.isFetchingNextPage && (
-          <div role="status" aria-label={t('history.loading')}>
+          <div role="status" aria-label={t("history.loading")}>
             <Loader grow />
           </div>
         )}
@@ -376,14 +376,14 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
             disabled={queries.history.isFetching}
             aria-busy={queries.history.isFetchingNextPage}
           >
-            {t('admin.balance.history.load-more')}
+            {t("admin.balance.history.load-more")}
           </Button>
         )}
         {queries.history.isSuccess &&
           !queries.history.hasNextPage &&
           !!state.transactions.length && (
             <p className={styles.status} role="status">
-              {t('admin.balance.history.end')}
+              {t("admin.balance.history.end")}
             </p>
           )}
       </article>
@@ -403,20 +403,20 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
       >
         <AlertDialog.Content>
           <AlertDialog.Header>
-            <AlertDialog.Title>{t('balance.deduct.confirm-title')}</AlertDialog.Title>
+            <AlertDialog.Title>{t("balance.deduct.confirm-title")}</AlertDialog.Title>
             {!!state.pendingDeductionReasons && (
               <AlertDialog.Description>
-                {t('admin.balance.operation.confirm.description', {
+                {t("admin.balance.operation.confirm.description", {
                   reasons: state.pendingDeductionReasons
                     .map((reason) => t.unsafe(`reason.${reason}`))
-                    .join(', '),
+                    .join(", "),
                 })}
               </AlertDialog.Description>
             )}
           </AlertDialog.Header>
           <AlertDialog.Footer>
             <AlertDialog.Cancel disabled={mutations.changeBalance.isPending}>
-              {t('action.cancel')}
+              {t("action.cancel")}
             </AlertDialog.Cancel>
             <AlertDialog.Action
               data-variant="danger"
@@ -425,7 +425,7 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
               aria-busy={mutations.changeBalance.isPending}
             >
               {mutations.changeBalance.isPending && <Loader />}
-              {t('action.deduct')}
+              {t("action.deduct")}
             </AlertDialog.Action>
           </AlertDialog.Footer>
         </AlertDialog.Content>

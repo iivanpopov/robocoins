@@ -1,15 +1,14 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import { Button, Carousel, useCarousel } from '#/components/ui'
-import { AVATARS } from '#/routes/-constants'
-import { getAvatarUrl } from '#/routes/-lib/get-image-url'
-import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
+import { Button, Carousel, useCarousel } from "#/components/ui"
+import { AVATARS } from "#/routes/-constants"
+import { getAvatarUrl } from "#/routes/-lib/get-image-url"
+import { AuthLayout } from "#/routes/_auth/-components/auth-layout"
 
-import { RegisterStepHeader } from '../../register-step-header'
+import { RegisterStepHeader } from "../../register-step-header"
+import { useStepAvatar } from "./hooks/use-step-avatar"
 
-import { useStepAvatar } from './hooks/use-step-avatar'
-
-import styles from './step-avatar.module.css'
+import styles from "./step-avatar.module.css"
 
 interface AvatarOptionsProps {
   label: string
@@ -54,27 +53,27 @@ export const StepAvatar = () => {
         <AuthLayout.Top>
           <RegisterStepHeader
             step={4}
-            title={t('step.avatar.title')}
-            description={t('step.avatar.description')}
+            title={t("step.avatar.title")}
+            description={t("step.avatar.description")}
             backSearch={stepAvatar.state.previousSearch}
           />
           <Carousel.Root
             className={styles.carousel}
-            aria-label={t('step.avatar.title')}
+            aria-label={t("step.avatar.title")}
             opts={{
-              align: 'center',
+              align: "center",
               containScroll: false,
               startIndex: stepAvatar.state.initialIndex,
             }}
             onApiChange={stepAvatar.functions.setApi}
           >
-            <AvatarOptions label={t('step.avatar.title')} />
+            <AvatarOptions label={t("step.avatar.title")} />
           </Carousel.Root>
         </AuthLayout.Top>
 
         <AuthLayout.Bottom>
           <Button size="lg" type="submit">
-            {t('action.next.title')}
+            {t("action.next.title")}
           </Button>
         </AuthLayout.Bottom>
       </AuthLayout.Root>

@@ -1,14 +1,14 @@
-import { useParams } from '@tanstack/react-router'
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useParams } from "@tanstack/react-router"
+import { useEffect, useEffectEvent, useRef, useState } from "react"
 
-import { useForm } from '#/hooks/use-form'
+import { useForm } from "#/hooks/use-form"
 
-import { useCourseRecord } from '../../-hooks/use-course-record'
-import { RenameCourseStateSchema } from '../../../-schemas'
+import { useCourseRecord } from "../../-hooks/use-course-record"
+import { RenameCourseStateSchema } from "../../../-schemas"
 
 export const useCourseRenamePage = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/courses/$courseId/rename/',
+    from: "/_authorized/_admin/admin/courses/$courseId/rename/",
   })
 
   const courseId = params.courseId
@@ -19,13 +19,13 @@ export const useCourseRenamePage = () => {
   const courseData = useCourseRecord(courseId)
 
   const form = useForm({
-    initialValues: { name: courseData.course?.name ?? '' },
+    initialValues: { name: courseData.course?.name ?? "" },
     schema: RenameCourseStateSchema,
     shouldValidateOnChange: true,
   })
 
   const handleSyncName = useEffectEvent((name: string) => {
-    form.handleChange('name', name)
+    form.handleChange("name", name)
   })
 
   useEffect(() => {

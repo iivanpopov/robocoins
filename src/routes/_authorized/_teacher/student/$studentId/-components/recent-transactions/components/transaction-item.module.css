@@ -44,7 +44,7 @@
     opacity: 0.6;
   }
 
-  &[data-variant='dismiss'] {
+  &[data-variant="dismiss"] {
     color: var(--foreground);
     background: var(--background);
 
@@ -53,7 +53,7 @@
     }
   }
 
-  &[data-variant='confirm'] {
+  &[data-variant="confirm"] {
     color: var(--background);
     background: var(--error);
 
@@ -140,11 +140,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-.amount[data-tone='positive'] {
+.amount[data-tone="positive"] {
   color: var(--foreground);
 }
 
-.amount[data-tone='negative'] {
+.amount[data-tone="negative"] {
   color: var(--error-text);
 }
 

@@ -1,20 +1,20 @@
-import { useNavigate, useSearch } from '@tanstack/react-router'
-import { useEffect } from 'react'
+import { useNavigate, useSearch } from "@tanstack/react-router"
+import { useEffect } from "react"
 
-import type { CourseCategoryKey } from '#/api/types'
+import type { CourseCategoryKey } from "#/api/types"
 
-import { useRegisterDraft } from '../-components/register-provider'
-import { RegisterStep } from '../-constants'
+import { useRegisterDraft } from "../-components/register-provider"
+import { RegisterStep } from "../-constants"
 
 export interface RegisterStepSearch {
   step: RegisterStep
   category?: CourseCategoryKey
-  drawer?: 'group'
+  drawer?: "group"
 }
 
 export const useRegisterCategoryStep = () => {
-  const search = useSearch({ from: '/_auth/register' })
-  const navigate = useNavigate({ from: '/register' })
+  const search = useSearch({ from: "/_auth/register" })
+  const navigate = useNavigate({ from: "/register" })
 
   const register = useRegisterDraft()
 
@@ -34,14 +34,14 @@ export const useRegisterCategoryStep = () => {
     if (nextCategory) {
       void navigate({
         search: { step: RegisterStep.Course, category: nextCategory },
-        viewTransition: { types: ['slide-forward'] },
+        viewTransition: { types: ["slide-forward"] },
       })
       return
     }
 
     void navigate({
       search: { step: RegisterStep.Avatar },
-      viewTransition: { types: ['slide-forward'] },
+      viewTransition: { types: ["slide-forward"] },
     })
   }
 

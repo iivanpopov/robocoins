@@ -1,7 +1,7 @@
-import { useTranslate } from '@kanjou/react'
-import { Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { Link } from "@tanstack/react-router"
 
-import { UserCard } from '#/routes/-components/user-card'
+import { UserCard } from "#/routes/-components/user-card"
 
 export interface StudentRowData {
   id: number
@@ -30,10 +30,10 @@ export const StudentRow = ({ student }: StudentRowProps) => {
       <UserCard.Content>
         <UserCard.Name>{student.name}</UserCard.Name>
         {!!student.courseNames.length && (
-          <UserCard.Description>{student.courseNames.join(', ')}</UserCard.Description>
+          <UserCard.Description>{student.courseNames.join(", ")}</UserCard.Description>
         )}
         {!student.courseNames.length && (
-          <UserCard.Description>{t('students.no-groups')}</UserCard.Description>
+          <UserCard.Description>{t("students.no-groups")}</UserCard.Description>
         )}
       </UserCard.Content>
       <UserCard.Indicator />

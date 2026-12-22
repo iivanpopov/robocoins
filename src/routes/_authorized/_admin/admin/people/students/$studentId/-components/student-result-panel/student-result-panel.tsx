@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react"
 
-import InfoBoldIcon from '~icons/ph/info-bold'
+import InfoBoldIcon from "~icons/ph/info-bold"
 
-import { cn } from '#/lib/cn'
+import { cn } from "#/lib/cn"
 
-import styles from './student-result-panel.module.css'
+import styles from "./student-result-panel.module.css"
 
 export interface StudentResultDetail {
   label: string

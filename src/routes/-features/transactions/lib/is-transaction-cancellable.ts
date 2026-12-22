@@ -1,6 +1,6 @@
-import type { BalanceTransactionResponse } from '#/api/types'
+import type { BalanceTransactionResponse } from "#/api/types"
 
-import { CANCEL_WINDOW_IN_MS } from '../constants'
+import { CANCEL_WINDOW_IN_MS } from "../constants"
 
 export const isTransactionCancellable = (
   transaction: BalanceTransactionResponse,

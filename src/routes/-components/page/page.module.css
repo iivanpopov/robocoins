@@ -21,7 +21,7 @@
   flex-shrink: 0;
 }
 
-.header[data-position='center'] {
+.header[data-position="center"] {
   align-items: center;
 }
 
@@ -37,7 +37,7 @@
   min-width: 0;
 }
 
-.header[data-align='end'] .heading {
+.header[data-align="end"] .heading {
   align-items: flex-end;
   text-align: right;
 }
@@ -58,15 +58,15 @@
   overflow-wrap: anywhere;
 }
 
-.header[data-size='compact'] .heading {
+.header[data-size="compact"] .heading {
   gap: 0;
 }
 
-.header[data-size='compact'] .title {
+.header[data-size="compact"] .title {
   font-size: 1.125rem;
 }
 
-.header[data-size='compact'] .description {
+.header[data-size="compact"] .description {
   font-size: 0.75rem;
   font-weight: 600;
 }

@@ -1,13 +1,13 @@
-import * as v from 'valibot'
+import * as v from "valibot"
 
-import { type AchievementCreateRequest, AchievementType } from '#/api/types'
-import { getAchievementArtworkIcon } from '#/routes/_authorized/-components/achievements'
+import { type AchievementCreateRequest, AchievementType } from "#/api/types"
+import { getAchievementArtworkIcon } from "#/routes/_authorized/-components/achievements"
 
 import {
   AchievementDescriptionSchema,
   AchievementNameSchema,
   AchievementRequiredCoinsSchema,
-} from '../-schemas'
+} from "../-schemas"
 
 export interface AchievementDraft {
   name: string
@@ -15,30 +15,30 @@ export interface AchievementDraft {
   requiredCoins: string
 }
 
-export type AchievementDraftField = 'name' | 'description' | 'requiredCoins'
+export type AchievementDraftField = "name" | "description" | "requiredCoins"
 
 export type AchievementDraftError =
-  | 'admin.achievements.validation.name'
-  | 'admin.achievements.validation.description'
-  | 'admin.achievements.validation.required'
+  | "admin.achievements.validation.name"
+  | "admin.achievements.validation.description"
+  | "admin.achievements.validation.required"
 
 export type AchievementDraftErrors = Partial<Record<AchievementDraftField, AchievementDraftError>>
 
 export const createEmptyAchievementDraft = (): AchievementDraft => {
-  return { name: '', description: '', requiredCoins: '' }
+  return { name: "", description: "", requiredCoins: "" }
 }
 
 export const getAchievementDraftErrors = (draft: AchievementDraft): AchievementDraftErrors => {
   const errors: AchievementDraftErrors = {}
 
   const nameResult = v.safeParse(AchievementNameSchema, draft.name)
-  if (!nameResult.success) errors.name = 'admin.achievements.validation.name'
+  if (!nameResult.success) errors.name = "admin.achievements.validation.name"
 
   const descriptionResult = v.safeParse(AchievementDescriptionSchema, draft.description)
-  if (!descriptionResult.success) errors.description = 'admin.achievements.validation.description'
+  if (!descriptionResult.success) errors.description = "admin.achievements.validation.description"
 
   const requiredCoinsResult = v.safeParse(AchievementRequiredCoinsSchema, draft.requiredCoins)
-  if (!requiredCoinsResult.success) errors.requiredCoins = 'admin.achievements.validation.required'
+  if (!requiredCoinsResult.success) errors.requiredCoins = "admin.achievements.validation.required"
 
   return errors
 }

@@ -1,18 +1,17 @@
-import type { ComponentProps, MouseEvent } from 'react'
+import type { ComponentProps, MouseEvent } from "react"
+import { Input as InputPrimitive } from "@base-ui/react"
 
-import { Input as InputPrimitive } from '@base-ui/react'
+import { cn } from "#/lib/cn"
 
-import { cn } from '#/lib/cn'
+import { focusInputGroup } from "../lib/focus-input-group"
 
-import { focusInputGroup } from '../lib/focus-input-group'
+import styles from "./input-group.module.css"
 
-import styles from './input-group.module.css'
-
-export interface InputGroupProps extends ComponentProps<'div'> {
-  size?: 'sm' | 'md' | 'lg'
+export interface InputGroupProps extends ComponentProps<"div"> {
+  size?: "sm" | "md" | "lg"
 }
 
-const InputGroupRoot = ({ size = 'md', className, onClick, ...props }: InputGroupProps) => {
+const InputGroupRoot = ({ size = "md", className, onClick, ...props }: InputGroupProps) => {
   const handleClick = (event: MouseEvent<HTMLDivElement>) => {
     onClick?.(event)
     if (event.defaultPrevented) return
@@ -31,18 +30,18 @@ const InputGroupRoot = ({ size = 'md', className, onClick, ...props }: InputGrou
   )
 }
 
-export interface InputGroupAddonProps extends ComponentProps<'div'> {
-  align?: 'inline-start' | 'inline-end' | 'block-start' | 'block-end'
+export interface InputGroupAddonProps extends ComponentProps<"div"> {
+  align?: "inline-start" | "inline-end" | "block-start" | "block-end"
 }
 
 const ALIGN_CLASSES = {
-  'inline-start': styles.inlineStart,
-  'inline-end': styles.inlineEnd,
-  'block-start': styles.blockStart,
-  'block-end': styles.blockEnd,
+  "inline-start": styles.inlineStart,
+  "inline-end": styles.inlineEnd,
+  "block-start": styles.blockStart,
+  "block-end": styles.blockEnd,
 } as const
 
-const InputGroupAddon = ({ align = 'inline-start', className, ...props }: InputGroupAddonProps) => {
+const InputGroupAddon = ({ align = "inline-start", className, ...props }: InputGroupAddonProps) => {
   return (
     <div
       {...props}
@@ -54,13 +53,13 @@ const InputGroupAddon = ({ align = 'inline-start', className, ...props }: InputG
   )
 }
 
-export interface InputGroupButtonProps extends ComponentProps<'button'> {
-  size?: 'xs' | 'sm' | 'md' | 'lg'
+export interface InputGroupButtonProps extends ComponentProps<"button"> {
+  size?: "xs" | "sm" | "md" | "lg"
 }
 
 const InputGroupButton = ({
-  size = 'md',
-  type = 'button',
+  size = "md",
+  type = "button",
   className,
   ...props
 }: InputGroupButtonProps) => {
@@ -75,7 +74,7 @@ const InputGroupButton = ({
   )
 }
 
-export interface InputGroupTextProps extends ComponentProps<'span'> {}
+export interface InputGroupTextProps extends ComponentProps<"span"> {}
 
 const InputGroupText = (props: InputGroupTextProps) => {
   return (
@@ -95,7 +94,7 @@ const InputGroupInput = (props: InputGroupInputProps) => {
   )
 }
 
-export interface InputGroupTextareaProps extends ComponentProps<'textarea'> {}
+export interface InputGroupTextareaProps extends ComponentProps<"textarea"> {}
 
 const InputGroupTextarea = (props: InputGroupTextareaProps) => {
   return (

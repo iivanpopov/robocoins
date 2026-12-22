@@ -1,13 +1,13 @@
-import { useTranslate } from '@kanjou/react'
-import { useEffect, useEffectEvent } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useEffect, useEffectEvent } from "react"
 
-import { Loader } from '#/components/ui/loader'
-import { useDisclosure } from '#/hooks/use-disclosure'
+import { Loader } from "#/components/ui/loader"
+import { useDisclosure } from "#/hooks/use-disclosure"
 
-import { BlockGame } from './components/block-game'
-import { PENDING_GAME_DELAY_MS } from './constants'
+import { BlockGame } from "./components/block-game"
+import { PENDING_GAME_DELAY_MS } from "./constants"
 
-import styles from './pending-component.module.css'
+import styles from "./pending-component.module.css"
 
 export const PendingComponent = () => {
   const t = useTranslate()
@@ -28,7 +28,7 @@ export const PendingComponent = () => {
         <div className={styles.content}>
           <div className={styles.body}>
             <p className={styles.title} role="status">
-              {t('status.loading-app')}
+              {t("status.loading-app")}
             </p>
             <BlockGame />
           </div>
@@ -39,7 +39,7 @@ export const PendingComponent = () => {
 
   return (
     <div className={styles.pending}>
-      <Loader label={t('status.loading')} />
+      <Loader label={t("status.loading")} />
     </div>
   )
 }

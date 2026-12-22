@@ -1,15 +1,14 @@
-import { useTranslate } from '@kanjou/react'
-import { Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { Link } from "@tanstack/react-router"
 
-import CrownBoldIcon from '~icons/ph/crown-bold'
+import CrownBoldIcon from "~icons/ph/crown-bold"
 
-import type { BalanceLeaderboardEntry } from '#/api/types'
+import type { BalanceLeaderboardEntry } from "#/api/types"
+import { UserAvatar } from "#/routes/-components/user-avatar"
 
-import { UserAvatar } from '#/routes/-components/user-avatar'
+import { PodiumPoints } from "./components/podium-points"
 
-import { PodiumPoints } from './components/podium-points'
-
-import styles from './podium.module.css'
+import styles from "./podium.module.css"
 
 export interface PodiumProps {
   entries: BalanceLeaderboardEntry[]
@@ -24,7 +23,7 @@ export const Podium = ({ entries, studentId }: PodiumProps) => {
     .toSorted((entry, otherEntry) => entry.rank - otherEntry.rank)
 
   return (
-    <ol className={styles.podium} aria-label={t('leaderboard.podium')}>
+    <ol className={styles.podium} aria-label={t("leaderboard.podium")}>
       {podiumEntries.map((entry) => (
         <li
           key={entry.student_id}
@@ -32,13 +31,13 @@ export const Podium = ({ entries, studentId }: PodiumProps) => {
           data-current={entry.student_id === studentId || undefined}
           data-place={entry.rank}
         >
-          <span className={styles.srOnly}>{t('ranking.place', { rank: entry.rank })}</span>
+          <span className={styles.srOnly}>{t("ranking.place", { rank: entry.rank })}</span>
           <span className={styles.figure}>
             <Link
               className={styles.avatarLink}
               to="/profile/$studentId"
               params={{ studentId: entry.student_id }}
-              aria-label={t('profile.open-label', { name: entry.name })}
+              aria-label={t("profile.open-label", { name: entry.name })}
             >
               <UserAvatar
                 name={entry.name}

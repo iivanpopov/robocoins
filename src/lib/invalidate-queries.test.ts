@@ -1,33 +1,32 @@
-import { expect, it, spyOn } from 'bun:test'
+import { QueryClient } from "@tanstack/react-query"
+import { expect, it, vi } from "vite-plus/test"
 
-import { QueryClient } from '@tanstack/react-query'
+import { invalidateQueries } from "./invalidate-queries"
 
-import { invalidateQueries } from './invalidate-queries'
-
-it('Should invalidate each valid query key and skip falsy entries', async () => {
+it("Should invalidate each valid query key and skip falsy entries", async () => {
   const queryClient = new QueryClient()
-  const invalidateSpy = spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
+  const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries").mockResolvedValue()
 
   await invalidateQueries(queryClient, [
-    ['first'],
+    ["first"],
     false,
     null,
     undefined,
-    [{ url: '/student/:student_id', params: { student_id: 1 } }],
+    [{ url: "/student/:student_id", params: { student_id: 1 } }],
   ])
 
   expect(invalidateSpy).toHaveBeenCalledTimes(2)
-  expect(invalidateSpy).toHaveBeenNthCalledWith(1, { queryKey: ['first'] }, undefined)
+  expect(invalidateSpy).toHaveBeenNthCalledWith(1, { queryKey: ["first"] }, undefined)
   expect(invalidateSpy).toHaveBeenNthCalledWith(
     2,
-    { queryKey: [{ url: '/student/:student_id', params: { student_id: 1 } }] },
+    { queryKey: [{ url: "/student/:student_id", params: { student_id: 1 } }] },
     undefined,
   )
 })
 
-it('Should not call invalidateQueries when all query keys are falsy or list is empty', async () => {
+it("Should not call invalidateQueries when all query keys are falsy or list is empty", async () => {
   const queryClient = new QueryClient()
-  const invalidateSpy = spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
+  const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries").mockResolvedValue()
 
   await invalidateQueries(queryClient, [])
   await invalidateQueries(queryClient, [false, null, undefined])
@@ -35,22 +34,22 @@ it('Should not call invalidateQueries when all query keys are falsy or list is e
   expect(invalidateSpy).not.toHaveBeenCalled()
 })
 
-it('Should forward invalidate options to every queryClient.invalidateQueries call', async () => {
+it("Should forward invalidate options to every queryClient.invalidateQueries call", async () => {
   const queryClient = new QueryClient()
-  const invalidateSpy = spyOn(queryClient, 'invalidateQueries').mockResolvedValue()
+  const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries").mockResolvedValue()
   const options = { throwOnError: true, cancelRefetch: false }
 
-  await invalidateQueries(queryClient, [['first'], ['second']], options)
+  await invalidateQueries(queryClient, [["first"], ["second"]], options)
 
   expect(invalidateSpy).toHaveBeenCalledTimes(2)
-  expect(invalidateSpy).toHaveBeenNthCalledWith(1, { queryKey: ['first'] }, options)
-  expect(invalidateSpy).toHaveBeenNthCalledWith(2, { queryKey: ['second'] }, options)
+  expect(invalidateSpy).toHaveBeenNthCalledWith(1, { queryKey: ["first"] }, options)
+  expect(invalidateSpy).toHaveBeenNthCalledWith(2, { queryKey: ["second"] }, options)
 })
 
-it('Should reject when queryClient.invalidateQueries rejects', async () => {
+it("Should reject when queryClient.invalidateQueries rejects", async () => {
   const queryClient = new QueryClient()
-  const error = new Error('refresh failed')
-  spyOn(queryClient, 'invalidateQueries').mockRejectedValue(error)
+  const error = new Error("refresh failed")
+  vi.spyOn(queryClient, "invalidateQueries").mockRejectedValue(error)
 
-  await expect(invalidateQueries(queryClient, [['first']])).rejects.toThrow(error)
+  await expect(invalidateQueries(queryClient, [["first"]])).rejects.toThrow(error)
 })

@@ -1,24 +1,23 @@
-import { useTranslate } from '@kanjou/react'
-import { useQueryClient } from '@tanstack/react-query'
-import { useLoaderData, useParams } from '@tanstack/react-router'
-import { useRef, useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useQueryClient } from "@tanstack/react-query"
+import { useLoaderData, useParams } from "@tanstack/react-router"
+import { useRef, useState } from "react"
 
-import type { BalanceTransactionResponse } from '#/api/types'
-
-import { useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost } from '#/api/hooks/useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost'
-import { toast } from '#/components/ui'
+import type { BalanceTransactionResponse } from "#/api/types"
+import { useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost } from "#/api/hooks/useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost"
+import { toast } from "#/components/ui"
 import {
   getRewardHistoryQueryOptions,
   isTransactionCancellable,
-} from '#/routes/-features/transactions'
-import { invalidateStudentBalanceQueries } from '#/routes/_authorized/-lib/invalidate-student-balance-queries'
+} from "#/routes/-features/transactions"
+import { invalidateStudentBalanceQueries } from "#/routes/_authorized/-lib/invalidate-student-balance-queries"
 
 export const useStudentHistoryPage = () => {
   const params = useParams({
-    from: '/_authorized/_teacher/group/$groupId/student/$studentId/history/',
+    from: "/_authorized/_teacher/group/$groupId/student/$studentId/history/",
   })
   const student = useLoaderData({
-    from: '/_authorized/_teacher/group/$groupId/student/$studentId/history/',
+    from: "/_authorized/_teacher/group/$groupId/student/$studentId/history/",
   })
   const t = useTranslate()
   const queryClient = useQueryClient()
@@ -51,7 +50,7 @@ export const useStudentHistoryPage = () => {
     if (cancellingRef.current || cancelTransactionMutation.isPending || !transaction) return
     if (!isTransactionCancellable(transaction, true)) {
       setTransaction(null)
-      toast.add({ title: t('award.cancel.locked'), type: 'error' })
+      toast.add({ title: t("award.cancel.locked"), type: "error" })
       return
     }
 
@@ -61,7 +60,7 @@ export const useStudentHistoryPage = () => {
       setTransaction(null)
       await invalidateStudentBalanceQueries(queryClient, student.id)
     } catch {
-      toast.add({ title: t('award.cancel.error'), type: 'error' })
+      toast.add({ title: t("award.cancel.error"), type: "error" })
     } finally {
       cancellingRef.current = false
     }

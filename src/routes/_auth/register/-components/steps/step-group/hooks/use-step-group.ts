@@ -1,11 +1,11 @@
-import { type SyntheticEvent, useState } from 'react'
+import { type SyntheticEvent, useState } from "react"
 
-import { useGetCoursesCourseGet } from '#/api/hooks'
+import { useGetCoursesCourseGet } from "#/api/hooks"
 
-import { useRegisterCategoryStep } from '../../../../-hooks/use-register-category-step'
-import { filterGroupIdsByCourses } from '../../../../-lib/filter-group-ids'
-import { getSelectedCoursesOutsideCategory } from '../../../../-lib/get-selected-courses-outside-category'
-import { useRegisterDraft } from '../../../register-provider'
+import { useRegisterCategoryStep } from "../../../../-hooks/use-register-category-step"
+import { filterGroupIdsByCourses } from "../../../../-lib/filter-group-ids"
+import { getSelectedCoursesOutsideCategory } from "../../../../-lib/get-selected-courses-outside-category"
+import { useRegisterDraft } from "../../../register-provider"
 
 export const useStepGroup = () => {
   const register = useRegisterDraft()

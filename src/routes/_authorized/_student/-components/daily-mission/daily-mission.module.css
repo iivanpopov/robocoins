@@ -54,7 +54,7 @@
   color: var(--brand);
 }
 
-.streak[data-inactive='true'] > [aria-hidden] {
+.streak[data-inactive="true"] > [aria-hidden] {
   color: color-mix(in srgb, var(--background), var(--foreground) 35%);
 }
 
@@ -167,31 +167,31 @@
   pointer-events: none;
   transform: translate(-50%, 0);
 
-  &[data-placement='top'] {
+  &[data-placement="top"] {
     transform: translate(-50%, -100%);
   }
 
-  &[data-placement='right'] {
+  &[data-placement="right"] {
     transform: translate(0, -50%);
   }
 
-  &[data-placement='left'] {
+  &[data-placement="left"] {
     transform: translate(-100%, -50%);
   }
 
-  &[data-placement='bottom-right'] {
+  &[data-placement="bottom-right"] {
     transform: translate(0, 0);
   }
 
-  &[data-placement='bottom-left'] {
+  &[data-placement="bottom-left"] {
     transform: translate(-100%, 0);
   }
 
-  &[data-placement='top-right'] {
+  &[data-placement="top-right"] {
     transform: translate(0, -100%);
   }
 
-  &[data-placement='top-left'] {
+  &[data-placement="top-left"] {
     transform: translate(-100%, -100%);
   }
 }

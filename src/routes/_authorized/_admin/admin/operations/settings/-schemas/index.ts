@@ -1,12 +1,12 @@
-import * as v from 'valibot'
+import * as v from "valibot"
 
-import { isValidTariffValue } from '../-lib/tariff'
+import { isValidTariffValue } from "../-lib/tariff"
 import {
   AMOUNT_INPUT_MAX_LENGTH,
   EXPLANATION_MAX_LENGTH,
   EXPLANATION_MIN_LENGTH,
   TARIFF_INPUT_MAX_LENGTH,
-} from '../../-constants'
+} from "../../-constants"
 
 const AmountPattern = /^\d+([.,]\d{1,2})?$/
 
@@ -17,7 +17,7 @@ export const CorrectionStateSchema = v.object({
     v.trim(),
     v.maxLength(AMOUNT_INPUT_MAX_LENGTH),
     v.regex(AmountPattern),
-    v.check((value) => Number(value.replace(',', '.')) > 0),
+    v.check((value) => Number(value.replace(",", ".")) > 0),
   ),
   explanation: v.pipe(
     v.string(),

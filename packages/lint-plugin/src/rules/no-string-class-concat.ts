@@ -1,36 +1,36 @@
-import { defineRule } from '@oxlint/plugins'
+import { defineRule } from "@oxlint/plugins"
 
 export const noStringClassConcatRule = defineRule({
   meta: {
-    type: 'suggestion',
+    type: "suggestion",
     docs: {
-      description: 'Disallow template literals with expressions or + concatenation in className',
+      description: "Disallow template literals with expressions or + concatenation in className",
     },
     schema: [],
   },
   createOnce: (context) => ({
     JSXAttribute: (node) => {
-      if (node.name.type !== 'JSXIdentifier' || node.name.name !== 'className') {
+      if (node.name.type !== "JSXIdentifier" || node.name.name !== "className") {
         return
       }
-      if (!node.value || node.value.type !== 'JSXExpressionContainer') {
+      if (!node.value || node.value.type !== "JSXExpressionContainer") {
         return
       }
 
       const expression = node.value.expression
 
-      if (expression.type === 'TemplateLiteral' && expression.expressions.length) {
+      if (expression.type === "TemplateLiteral" && expression.expressions.length) {
         context.report({
           node: expression,
-          message: 'Use `cn(...)` instead of template literal interpolation in `className`.',
+          message: "Use `cn(...)` instead of template literal interpolation in `className`.",
         })
         return
       }
 
-      if (expression.type === 'BinaryExpression' && expression.operator === '+') {
+      if (expression.type === "BinaryExpression" && expression.operator === "+") {
         context.report({
           node: expression,
-          message: 'Use `cn(...)` instead of string concatenation in `className`.',
+          message: "Use `cn(...)` instead of string concatenation in `className`.",
         })
       }
     },

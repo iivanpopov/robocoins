@@ -1,6 +1,6 @@
-import * as v from 'valibot'
+import * as v from "valibot"
 
-import { AVATARS } from '#/routes/-constants'
+import { AVATARS } from "#/routes/-constants"
 
 export const RegisterStudentFormSchema = v.object({
   name: v.pipe(v.string(), v.trim(), v.minLength(1)),

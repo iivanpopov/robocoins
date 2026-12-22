@@ -1,22 +1,21 @@
-import { useNavigate, useParams } from '@tanstack/react-router'
-import { type SyntheticEvent, useState } from 'react'
+import { useNavigate, useParams } from "@tanstack/react-router"
+import { type SyntheticEvent, useState } from "react"
 
-import { useGetShopRewardShopRewardIdGet } from '#/api/hooks/useGetShopRewardShopRewardIdGet'
+import { useGetShopRewardShopRewardIdGet } from "#/api/hooks/useGetShopRewardShopRewardIdGet"
 
-import type { RewardDraft } from '../../../-lib/reward-draft'
-
-import { useRewardImagePicker } from '../../../-hooks/use-reward-image-picker'
+import type { RewardDraft } from "../../../-lib/reward-draft"
+import { useRewardImagePicker } from "../../../-hooks/use-reward-image-picker"
 import {
   createEmptyRewardDraft,
   getRewardDraftErrors,
   getRewardDraftFromReward,
   haveRewardDraftsChanged,
-} from '../../../-lib/reward-draft'
+} from "../../../-lib/reward-draft"
 
 export const useRewardEditPage = () => {
   const navigate = useNavigate()
   const params = useParams({
-    from: '/_authorized/_admin/admin/catalog/$rewardId/edit/',
+    from: "/_authorized/_admin/admin/catalog/$rewardId/edit/",
   })
 
   const [draftState, setDraftState] = useState<RewardDraft | null>(null)
@@ -58,11 +57,11 @@ export const useRewardEditPage = () => {
 
   const handleBack = () => {
     if (!rewardQuery.data) {
-      void navigate({ to: '/admin/catalog' })
+      void navigate({ to: "/admin/catalog" })
       return
     }
     void navigate({
-      to: '/admin/catalog/$rewardId',
+      to: "/admin/catalog/$rewardId",
       params: { rewardId: params.rewardId },
     })
   }

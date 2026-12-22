@@ -1,21 +1,20 @@
-import { useTranslate } from '@kanjou/react'
-import { useQueryClient } from '@tanstack/react-query'
-import { useRef, useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useQueryClient } from "@tanstack/react-query"
+import { useRef, useState } from "react"
 
-import type { BalanceHistoryResponse, GroupResponse } from '#/api/types'
-
-import { useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost } from '#/api/hooks/useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost'
-import { getGroupByIdGroupIdGroupIdGetQueryKey } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
+import type { BalanceHistoryResponse, GroupResponse } from "#/api/types"
+import { useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost } from "#/api/hooks/useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost"
+import { getGroupByIdGroupIdGroupIdGetQueryKey } from "#/api/hooks/useGetGroupByIdGroupIdGroupIdGet"
 import {
   getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey,
   useGetStudentTransactionHistoryStudentStudentIdTransactionsGet,
-} from '#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet'
-import { toast } from '#/components/ui'
+} from "#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet"
+import { toast } from "#/components/ui"
 import {
   compareTransactionsByNewest,
   isTransactionCancellable,
-} from '#/routes/-features/transactions'
-import { invalidateStudentBalanceQueries } from '#/routes/_authorized/-lib/invalidate-student-balance-queries'
+} from "#/routes/-features/transactions"
+import { invalidateStudentBalanceQueries } from "#/routes/_authorized/-lib/invalidate-student-balance-queries"
 
 interface UseRecentTransactionsProps {
   studentId: number
@@ -80,7 +79,7 @@ export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
 
             if (group && groupQueryKey) {
               let balanceChange = cancelledTransaction.amount
-              if (cancelledTransaction.operation === 'deposit') balanceChange = -balanceChange
+              if (cancelledTransaction.operation === "deposit") balanceChange = -balanceChange
 
               queryClient.setQueryData(groupQueryKey, {
                 ...group,
@@ -97,7 +96,7 @@ export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
           return { history, group }
         },
         onError: (_error, _variables, context) => {
-          toast.add({ title: t('award.cancel.error'), type: 'error' })
+          toast.add({ title: t("award.cancel.error"), type: "error" })
           setExitingTransactionId(null)
 
           if (context?.history) {

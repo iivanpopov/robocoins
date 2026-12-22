@@ -1,12 +1,11 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react"
+import { createLink } from "@tanstack/react-router"
 
-import { createLink } from '@tanstack/react-router'
+import { cn } from "#/lib/cn"
 
-import { cn } from '#/lib/cn'
+import styles from "./app-link.module.css"
 
-import styles from './app-link.module.css'
-
-type _LinkProps = ComponentProps<'a'>
+type _LinkProps = ComponentProps<"a">
 
 const _Link = ({ className, ...props }: _LinkProps) => {
   return <a {...props} className={cn(styles.link, className)} />

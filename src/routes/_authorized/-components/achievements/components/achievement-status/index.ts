@@ -1,2 +1,2 @@
-export { AchievementStatus } from './achievement-status'
-export type { AchievementStatusProps } from './achievement-status'
+export { AchievementStatus } from "./achievement-status"
+export type { AchievementStatusProps } from "./achievement-status"

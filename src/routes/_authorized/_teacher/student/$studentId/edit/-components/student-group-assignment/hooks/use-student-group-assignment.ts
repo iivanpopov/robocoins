@@ -1,36 +1,35 @@
-import { useTranslate } from '@kanjou/react'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useState } from "react"
 
-import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
-
-import { useAssignGroupStudentGroupIdGroupIdStudentPut } from '#/api/hooks/useAssignGroupStudentGroupIdGroupIdStudentPut'
-import { getAllStudentsStudentGetQueryKey } from '#/api/hooks/useGetAllStudentsStudentGet'
-import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
+import type { GroupCardData } from "#/routes/_authorized/-components/group-card"
+import { useAssignGroupStudentGroupIdGroupIdStudentPut } from "#/api/hooks/useAssignGroupStudentGroupIdGroupIdStudentPut"
+import { getAllStudentsStudentGetQueryKey } from "#/api/hooks/useGetAllStudentsStudentGet"
+import { getCoursesCourseGetQueryOptions } from "#/api/hooks/useGetCoursesCourseGet"
 import {
   getStudentByIdStudentStudentIdGetQueryKey,
   getStudentByIdStudentStudentIdGetQueryOptions,
-} from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
+} from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
 import {
   getTeacherGroupsTeacherGroupsGetQueryKey,
   getTeacherGroupsTeacherGroupsGetQueryOptions,
-} from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
-import { useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete } from '#/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete'
-import { toast } from '#/components/ui'
-import { invalidateQueries } from '#/lib/invalidate-queries'
-import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+} from "#/api/hooks/useGetTeacherGroupsTeacherGroupsGet"
+import { useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete } from "#/api/hooks/useRemoveGroupStudentGroupIdGroupIdStudentStudentIdDelete"
+import { toast } from "#/components/ui"
+import { invalidateQueries } from "#/lib/invalidate-queries"
+import { parseGroupSchedule } from "#/routes/-lib/parse-group-schedule"
 
-import type { GroupOptions, GroupSelection } from '../lib/group-assignment'
-import type { StudentGroupAssignmentProps } from '../student-group-assignment'
+import type { GroupOptions, GroupSelection } from "../lib/group-assignment"
+import type { StudentGroupAssignmentProps } from "../student-group-assignment"
 
 type GroupAction =
-  | { kind: 'add'; target: GroupCardData }
-  | { kind: 'transfer'; source: GroupCardData; target: GroupCardData }
-  | { kind: 'remove'; source: GroupCardData }
+  | { kind: "add"; target: GroupCardData }
+  | { kind: "transfer"; source: GroupCardData; target: GroupCardData }
+  | { kind: "remove"; source: GroupCardData }
 
 type AssignmentDialog =
-  | { step: 'pick'; selection: GroupSelection }
-  | { step: 'confirm'; action: GroupAction; failure: 'error' | 'partial' | null }
+  | { step: "pick"; selection: GroupSelection }
+  | { step: "confirm"; action: GroupAction; failure: "error" | "partial" | null }
 
 export const useStudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
   const [dialog, setDialog] = useState<AssignmentDialog | null>(null)
@@ -68,8 +67,8 @@ export const useStudentGroupAssignment = (props: StudentGroupAssignmentProps) =>
     isError: coursesQuery.isError || teacherGroupsQuery.isError,
     isRetrying: coursesQuery.isFetching || teacherGroupsQuery.isFetching,
   }
-  const selection = dialog?.step === 'pick' ? dialog.selection : null
-  const confirmation = dialog?.step === 'confirm' ? dialog : null
+  const selection = dialog?.step === "pick" ? dialog.selection : null
+  const confirmation = dialog?.step === "confirm" ? dialog : null
 
   const refetchStudent = () => {
     return queryClient
@@ -82,7 +81,7 @@ export const useStudentGroupAssignment = (props: StudentGroupAssignmentProps) =>
 
   const invalidateAfterAssignment = async () => {
     await invalidateQueries(queryClient, [
-      [{ url: '/group/id/:group_id' }],
+      [{ url: "/group/id/:group_id" }],
       getStudentByIdStudentStudentIdGetQueryKey({ path: { student_id: props.studentId } }),
       getTeacherGroupsTeacherGroupsGetQueryKey(),
       getAllStudentsStudentGetQueryKey(),
@@ -116,21 +115,21 @@ export const useStudentGroupAssignment = (props: StudentGroupAssignmentProps) =>
   }
 
   const handleOpenAdd = () => {
-    if (!isOperating) setDialog({ step: 'pick', selection: { kind: 'add' } })
+    if (!isOperating) setDialog({ step: "pick", selection: { kind: "add" } })
   }
 
   const handleOpenTransfer = (source: GroupCardData) => {
-    if (!isOperating) setDialog({ step: 'pick', selection: { kind: 'transfer', source } })
+    if (!isOperating) setDialog({ step: "pick", selection: { kind: "transfer", source } })
   }
 
   const handleOpenRemove = (source: GroupCardData) => {
     if (!isOperating)
-      setDialog({ step: 'confirm', action: { kind: 'remove', source }, failure: null })
+      setDialog({ step: "confirm", action: { kind: "remove", source }, failure: null })
   }
 
   const handleSelectTarget = (target: GroupCardData) => {
     if (!selection || isOperating) return
-    setDialog({ step: 'confirm', action: { ...selection, target }, failure: null })
+    setDialog({ step: "confirm", action: { ...selection, target }, failure: null })
   }
 
   const handleCloseDialog = () => {
@@ -142,25 +141,25 @@ export const useStudentGroupAssignment = (props: StudentGroupAssignmentProps) =>
     const action = confirmation.action
     setIsOperating(true)
     try {
-      if (action.kind !== 'remove' && confirmation.failure !== 'partial') {
+      if (action.kind !== "remove" && confirmation.failure !== "partial") {
         if (!(await assignStudent(action.target.id))) {
-          setDialog({ ...confirmation, failure: 'error' })
+          setDialog({ ...confirmation, failure: "error" })
           return
         }
       }
-      if (action.kind !== 'add' && !(await unassignStudent(action.source.id))) {
-        if (action.kind === 'transfer') {
-          setDialog({ ...confirmation, failure: 'partial' })
+      if (action.kind !== "add" && !(await unassignStudent(action.source.id))) {
+        if (action.kind === "transfer") {
+          setDialog({ ...confirmation, failure: "partial" })
           await invalidateAfterAssignment()
         } else {
-          setDialog({ ...confirmation, failure: 'error' })
+          setDialog({ ...confirmation, failure: "error" })
         }
         return
       }
       await invalidateAfterAssignment()
       setDialog(null)
       props.onSuccess()
-      toast.add({ title: t('student.edit.groups.success'), type: 'success' })
+      toast.add({ title: t("student.edit.groups.success"), type: "success" })
     } finally {
       setIsOperating(false)
     }

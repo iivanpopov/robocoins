@@ -1,20 +1,20 @@
-import type { ESTree } from '@oxlint/plugins'
+import type { ESTree } from "@oxlint/plugins"
 
-import { getSrcRelativePath } from './path'
+import { getSrcRelativePath } from "./path"
 
 export const isRouteIndexFile = (filename: string, cwd?: string): boolean => {
   const rel = getSrcRelativePath(filename, cwd)
   if (!rel) {
     return false
   }
-  return rel.startsWith('routes/') && rel.endsWith('/index.tsx')
+  return rel.startsWith("routes/") && rel.endsWith("/index.tsx")
 }
 
 export const getHookCallName = (expr: ESTree.Expression | null | undefined): string | null => {
-  if (!expr || expr.type !== 'CallExpression') {
+  if (!expr || expr.type !== "CallExpression") {
     return null
   }
-  if (expr.callee.type === 'Identifier' && /^use[A-Z]/.test(expr.callee.name)) {
+  if (expr.callee.type === "Identifier" && /^use[A-Z]/.test(expr.callee.name)) {
     return expr.callee.name
   }
   return null
@@ -23,21 +23,21 @@ export const getHookCallName = (expr: ESTree.Expression | null | undefined): str
 export const isPageModelHookName = (name: string): boolean => /^use[A-Z].*Page$/.test(name)
 
 export const getPageComponentBody = (node: ESTree.Node): ESTree.BlockStatement | undefined => {
-  if (node.type === 'FunctionDeclaration') {
+  if (node.type === "FunctionDeclaration") {
     if (node.id && /^[A-Z]/.test(node.id.name)) return node.body ?? undefined
     return
   }
   if (
-    node.type !== 'VariableDeclarator' ||
-    node.id.type !== 'Identifier' ||
+    node.type !== "VariableDeclarator" ||
+    node.id.type !== "Identifier" ||
     !/^[A-Z]/.test(node.id.name)
   )
     return
 
   const component = node.init
   if (
-    (component?.type === 'ArrowFunctionExpression' || component?.type === 'FunctionExpression') &&
-    component.body?.type === 'BlockStatement'
+    (component?.type === "ArrowFunctionExpression" || component?.type === "FunctionExpression") &&
+    component.body?.type === "BlockStatement"
   ) {
     return component.body
   }

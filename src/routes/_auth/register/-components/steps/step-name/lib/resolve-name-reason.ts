@@ -1,4 +1,4 @@
-import { BlockedReason, getBlockedReason } from './profanity-filter'
+import { BlockedReason, getBlockedReason } from "./profanity-filter"
 
 export const resolveNameReason = (first: string, last: string) => {
   const firstReason = getBlockedReason(first)

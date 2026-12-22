@@ -1,13 +1,12 @@
-import { useParams } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useParams } from "@tanstack/react-router"
+import { useState } from "react"
 
-import type { TeacherAccessAction } from '../-constants'
-
-import { useTeacherRecord } from './use-teacher-record'
+import type { TeacherAccessAction } from "../-constants"
+import { useTeacherRecord } from "./use-teacher-record"
 
 export const useTeacherAccessPage = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/people/teachers/$userId/access/',
+    from: "/_authorized/_admin/admin/people/teachers/$userId/access/",
   })
 
   const teacherId = params.userId

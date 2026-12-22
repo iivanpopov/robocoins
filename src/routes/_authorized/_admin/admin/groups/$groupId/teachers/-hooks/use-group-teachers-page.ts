@@ -1,21 +1,20 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { useParams } from '@tanstack/react-router'
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useQueryClient } from "@tanstack/react-query"
+import { useParams } from "@tanstack/react-router"
+import { useEffect, useEffectEvent, useRef, useState } from "react"
 
-import { useAssignGroupTeachersGroupIdGroupIdTeachersPut } from '#/api/hooks/useAssignGroupTeachersGroupIdGroupIdTeachersPut'
-import { useForm } from '#/hooks/use-form'
-import { isNotFoundError } from '#/routes/-lib/request-error'
+import { useAssignGroupTeachersGroupIdGroupIdTeachersPut } from "#/api/hooks/useAssignGroupTeachersGroupIdGroupIdTeachersPut"
+import { useForm } from "#/hooks/use-form"
+import { isNotFoundError } from "#/routes/-lib/request-error"
 
-import type { TeacherOption } from '../../../-lib/teacher-option'
-
-import { useGroupRecord } from '../../-hooks/use-group-record'
-import { useTeacherOptions } from '../../../-hooks/use-teacher-options'
-import { invalidateGroupCaches } from '../../../-lib/invalidate-group-caches'
-import { GroupTeacherAssignmentStateSchema } from '../../../-schemas'
+import type { TeacherOption } from "../../../-lib/teacher-option"
+import { useGroupRecord } from "../../-hooks/use-group-record"
+import { useTeacherOptions } from "../../../-hooks/use-teacher-options"
+import { invalidateGroupCaches } from "../../../-lib/invalidate-group-caches"
+import { GroupTeacherAssignmentStateSchema } from "../../../-schemas"
 
 export const useGroupTeachersPage = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/groups/$groupId/teachers/',
+    from: "/_authorized/_admin/admin/groups/$groupId/teachers/",
   })
 
   const groupId = params.groupId
@@ -41,7 +40,7 @@ export const useGroupTeachersPage = () => {
   })
 
   const handleSyncTeachers = useEffectEvent((teacherIds: number[]) => {
-    form.handleChange('teacherIds', teacherIds)
+    form.handleChange("teacherIds", teacherIds)
   })
 
   useEffect(() => {
@@ -102,8 +101,8 @@ export const useGroupTeachersPage = () => {
       ? groupData.groupQuery.error
       : null
   const readErrorFallback = teacherOptions.isError
-    ? ('admin.groups.teachers.read' as const)
-    : ('admin.groups.detail.error' as const)
+    ? ("admin.groups.teachers.read" as const)
+    : ("admin.groups.detail.error" as const)
 
   return {
     state: {

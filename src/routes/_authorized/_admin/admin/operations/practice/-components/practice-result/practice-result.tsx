@@ -1,18 +1,17 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'
+import CheckCircleBoldIcon from "~icons/ph/check-circle-bold"
 
-import type { GroupPracticeAwardResponse } from '#/api/types'
+import type { GroupPracticeAwardResponse } from "#/api/types"
+import { Button, Loader } from "#/components/ui"
+import { formatSignedAmount } from "#/routes/-lib/format-signed-amount"
 
-import { Button, Loader } from '#/components/ui'
-import { formatSignedAmount } from '#/routes/-lib/format-signed-amount'
-
-import styles from './practice-result.module.css'
+import styles from "./practice-result.module.css"
 
 const getSignedAmount = (
-  transaction: GroupPracticeAwardResponse['students'][number]['transaction'],
+  transaction: GroupPracticeAwardResponse["students"][number]["transaction"],
 ) => {
-  if (transaction.operation === 'deposit') return transaction.amount
+  if (transaction.operation === "deposit") return transaction.amount
   return -transaction.amount
 }
 
@@ -36,9 +35,9 @@ export const PracticeResult = (props: PracticeResultProps) => {
           <CheckCircleBoldIcon />
         </span>
         <div className={styles.heading}>
-          <h2 className={styles.title}>{t('admin.operations.practice.result.title')}</h2>
+          <h2 className={styles.title}>{t("admin.operations.practice.result.title")}</h2>
           <p className={styles.description}>
-            {t('admin.operations.practice.result.affected', {
+            {t("admin.operations.practice.result.affected", {
               count: props.result.affected_students,
             })}
           </p>
@@ -47,13 +46,13 @@ export const PracticeResult = (props: PracticeResultProps) => {
 
       {props.result.affected_students !== props.result.students.length && (
         <p className={styles.note}>
-          {t('admin.operations.practice.result.returned', { count: props.result.students.length })}
+          {t("admin.operations.practice.result.returned", { count: props.result.students.length })}
         </p>
       )}
 
       {props.groupStudentsCount > props.result.affected_students && (
         <p className={styles.note}>
-          {t('admin.operations.practice.result.partial', {
+          {t("admin.operations.practice.result.partial", {
             affected: props.result.affected_students,
             total: props.groupStudentsCount,
           })}
@@ -61,7 +60,7 @@ export const PracticeResult = (props: PracticeResultProps) => {
       )}
 
       {!props.result.students.length && (
-        <p className={styles.empty}>{t('admin.operations.practice.result.empty')}</p>
+        <p className={styles.empty}>{t("admin.operations.practice.result.empty")}</p>
       )}
 
       {!!props.result.students.length && (
@@ -70,13 +69,13 @@ export const PracticeResult = (props: PracticeResultProps) => {
             <li key={student.student_id} className={styles.item}>
               <span className={styles.name}>
                 {props.studentNames.get(student.student_id) ??
-                  t('admin.operations.student-fallback', { id: student.student_id })}
+                  t("admin.operations.student-fallback", { id: student.student_id })}
               </span>
               <span className={styles.amount}>
                 {formatSignedAmount(getSignedAmount(student.transaction))}
               </span>
               <span className={styles.balance}>
-                {t('admin.operations.result.new-balance', { count: student.balance })}
+                {t("admin.operations.result.new-balance", { count: student.balance })}
               </span>
             </li>
           ))}
@@ -85,7 +84,7 @@ export const PracticeResult = (props: PracticeResultProps) => {
 
       {props.hasRefreshError && (
         <div className={styles.refresh} role="alert">
-          <p>{t('admin.operations.result.refresh-error')}</p>
+          <p>{t("admin.operations.result.refresh-error")}</p>
           <Button
             variant="ghost"
             onClick={props.onRefreshData}
@@ -93,13 +92,13 @@ export const PracticeResult = (props: PracticeResultProps) => {
             aria-busy={props.isRefreshing}
           >
             {props.isRefreshing && <Loader />}
-            {t('admin.balance.refresh.action')}
+            {t("admin.balance.refresh.action")}
           </Button>
         </div>
       )}
 
       <Button variant="ghost" onClick={props.onReset}>
-        {t('admin.operations.practice.result.new')}
+        {t("admin.operations.practice.result.new")}
       </Button>
     </div>
   )

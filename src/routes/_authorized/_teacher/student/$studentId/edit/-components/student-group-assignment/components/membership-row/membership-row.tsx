@@ -1,12 +1,12 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import ArrowsLeftRightBoldIcon from '~icons/ph/arrows-left-right-bold'
-import SignOutBoldIcon from '~icons/ph/sign-out-bold'
+import ArrowsLeftRightBoldIcon from "~icons/ph/arrows-left-right-bold"
+import SignOutBoldIcon from "~icons/ph/sign-out-bold"
 
-import { Button } from '#/components/ui'
-import { GroupCard, type GroupCardData } from '#/routes/_authorized/-components/group-card'
+import { Button } from "#/components/ui"
+import { GroupCard, type GroupCardData } from "#/routes/_authorized/-components/group-card"
 
-import styles from './membership-row.module.css'
+import styles from "./membership-row.module.css"
 
 interface MembershipRowProps {
   group: GroupCardData
@@ -25,7 +25,7 @@ export const MembershipRow = ({ group, onTransfer, isDisabled, onRemove }: Membe
         <>
           <Button variant="ghost" onClick={() => onTransfer(group)} disabled={isDisabled}>
             <ArrowsLeftRightBoldIcon />
-            {t('student.edit.groups.transfer-action')}
+            {t("student.edit.groups.transfer-action")}
           </Button>
           <Button
             variant="ghost"
@@ -34,7 +34,7 @@ export const MembershipRow = ({ group, onTransfer, isDisabled, onRemove }: Membe
             disabled={isDisabled}
           >
             <SignOutBoldIcon />
-            {t('student.edit.groups.remove-action')}
+            {t("student.edit.groups.remove-action")}
           </Button>
         </>
       }

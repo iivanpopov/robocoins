@@ -1,8 +1,8 @@
-import { type PointerEvent, type RefObject, useEffect, useRef, type WheelEvent } from 'react'
+import { type PointerEvent, type RefObject, useEffect, useRef, type WheelEvent } from "react"
 
-import { prefersReducedMotion } from '#/lib/motion'
+import { prefersReducedMotion } from "#/lib/motion"
 
-import { advanceMapInertia, clampMapOffset, getMapBounds } from '../-lib/map-motion'
+import { advanceMapInertia, clampMapOffset, getMapBounds } from "../-lib/map-motion"
 
 export const useDraggableMap = (
   offsetRef: RefObject<{ x: number; y: number }>,

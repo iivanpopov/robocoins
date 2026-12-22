@@ -1,9 +1,8 @@
-import { type QueryClient, queryOptions } from '@tanstack/react-query'
+import { type QueryClient, queryOptions } from "@tanstack/react-query"
 
-import type { CourseCategoryKey, RewardResponse, StudentProfileResponse } from '#/api/types'
-
-import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
-import { getGroupByIdGroupIdGroupIdGetQueryOptions } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
+import type { CourseCategoryKey, RewardResponse, StudentProfileResponse } from "#/api/types"
+import { getCoursesCourseGetQueryOptions } from "#/api/hooks/useGetCoursesCourseGet"
+import { getGroupByIdGroupIdGroupIdGetQueryOptions } from "#/api/hooks/useGetGroupByIdGroupIdGroupIdGet"
 
 export const isRewardEligible = (
   reward: RewardResponse,
@@ -11,7 +10,7 @@ export const isRewardEligible = (
 ) => {
   return (
     reward.course_category === null ||
-    reward.course_category === 'no category' ||
+    reward.course_category === "no category" ||
     !!categories?.includes(reward.course_category)
   )
 }
@@ -23,7 +22,7 @@ export const getStudentRewardCategoriesQueryOptions = (
   const groupIds = [...new Set(profile.group_ids)].toSorted((first, second) => first - second)
 
   return queryOptions({
-    queryKey: ['student-reward-categories', profile.id, groupIds],
+    queryKey: ["student-reward-categories", profile.id, groupIds],
     queryFn: async () => {
       if (!groupIds.length) return []
 
@@ -40,7 +39,7 @@ export const getStudentRewardCategoriesQueryOptions = (
       const categories = enrollment[1].map((group) => {
         const course = enrollment[0].find((course) => course.id === group.course_id)
 
-        if (!course) throw new Error('Enrolled course is missing from the course catalog')
+        if (!course) throw new Error("Enrolled course is missing from the course catalog")
 
         return course.category
       })

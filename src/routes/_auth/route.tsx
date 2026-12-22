@@ -1,13 +1,13 @@
-import { TranslateProvider } from '@kanjou/react'
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
-import messages from 'virtual:kanjou/uk/auth'
+import { TranslateProvider } from "@kanjou/react"
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router"
+import messages from "virtual:kanjou/uk/auth"
 
-import { validateGoogleLoginSearch } from '#/routes/-features/google-oauth'
-import { getHomePathByRole } from '#/routes/-lib/get-home-path'
-import { querySession } from '#/routes/-lib/get-session'
-import { queryClient } from '#/routes/-lib/query'
+import { validateGoogleLoginSearch } from "#/routes/-features/google-oauth"
+import { getHomePathByRole } from "#/routes/-lib/get-home-path"
+import { querySession } from "#/routes/-lib/get-session"
+import { queryClient } from "#/routes/-lib/query"
 
-import styles from './route.module.css'
+import styles from "./route.module.css"
 
 const RouteComponent = () => {
   return (
@@ -19,10 +19,10 @@ const RouteComponent = () => {
   )
 }
 
-export const Route = createFileRoute('/_auth')({
+export const Route = createFileRoute("/_auth")({
   beforeLoad: async (match) => {
-    const pathname = match.location.pathname.replace(/\/+$/, '')
-    if (pathname === '/login' && validateGoogleLoginSearch(match.location.search).google) return
+    const pathname = match.location.pathname.replace(/\/+$/, "")
+    if (pathname === "/login" && validateGoogleLoginSearch(match.location.search).google) return
 
     const user = await querySession(queryClient)
     if (!user?.role) return

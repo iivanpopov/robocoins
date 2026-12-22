@@ -21,7 +21,7 @@
     &::after {
       position: absolute;
       inset: 0;
-      content: '';
+      content: "";
       background: var(--brand);
 
       @media (prefers-reduced-motion: no-preference) {

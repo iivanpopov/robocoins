@@ -1,8 +1,8 @@
-import { useInfiniteQuery } from '@tanstack/react-query'
-import { useEffect, useEffectEvent } from 'react'
+import { useInfiniteQuery } from "@tanstack/react-query"
+import { useEffect, useEffectEvent } from "react"
 
-import { compareTransactionsByNewest } from '../lib/compare-transactions'
-import { getRewardHistoryQueryOptions } from '../lib/get-reward-history-query-options'
+import { compareTransactionsByNewest } from "../lib/compare-transactions"
+import { getRewardHistoryQueryOptions } from "../lib/get-reward-history-query-options"
 
 export const useRewardHistory = (studentId: number, sentinel: HTMLDivElement | null) => {
   const historyQuery = useInfiniteQuery({
@@ -17,7 +17,7 @@ export const useRewardHistory = (studentId: number, sentinel: HTMLDivElement | n
   useEffect(() => {
     if (
       !sentinel ||
-      typeof IntersectionObserver === 'undefined' ||
+      typeof IntersectionObserver === "undefined" ||
       !historyQuery.hasNextPage ||
       historyQuery.isFetching ||
       historyQuery.isError
@@ -30,7 +30,7 @@ export const useRewardHistory = (studentId: number, sentinel: HTMLDivElement | n
           handleFetchNextPage()
         }
       },
-      { rootMargin: '200px' },
+      { rootMargin: "200px" },
     )
     observer.observe(sentinel)
     return () => observer.disconnect()

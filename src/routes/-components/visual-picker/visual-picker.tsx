@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react"
 
-import { cn } from '#/lib/cn'
+import { cn } from "#/lib/cn"
 
-import styles from './visual-picker.module.css'
+import styles from "./visual-picker.module.css"
 
-export type VisualPickerLayout = 'avatar' | 'effect'
+export type VisualPickerLayout = "avatar" | "effect"
 
 export interface VisualPickerGridProps {
   label: string
@@ -14,7 +14,7 @@ export interface VisualPickerGridProps {
 }
 
 const VisualPickerGrid = ({
-  layout = 'effect',
+  layout = "effect",
   label,
   className,
   children,
@@ -43,12 +43,12 @@ export interface VisualPickerTileProps {
 }
 
 const VisualPickerTile = (props: VisualPickerTileProps) => {
-  const layout = props.layout ?? 'effect'
+  const layout = props.layout ?? "effect"
 
   const content = (
     <>
       <span className={styles.media}>{props.children}</span>
-      {layout !== 'avatar' && <span className={styles.label}>{props.label}</span>}
+      {layout !== "avatar" && <span className={styles.label}>{props.label}</span>}
       {!!props.status && <span className={styles.status}>{props.status}</span>}
     </>
   )

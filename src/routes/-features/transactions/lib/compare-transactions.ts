@@ -1,4 +1,4 @@
-import type { BalanceTransactionResponse } from '#/api/types'
+import type { BalanceTransactionResponse } from "#/api/types"
 
 export const compareTransactionsByNewest = (
   first: BalanceTransactionResponse,

@@ -27,13 +27,13 @@
     background: var(--brand);
   }
 
-  &[data-variant='error'] {
+  &[data-variant="error"] {
     color: var(--error-foreground);
     background: color-mix(in srgb, var(--error) 12%, var(--muted));
   }
 
-  &[data-variant='error'][data-checked],
-  &[data-variant='error'][data-indeterminate] {
+  &[data-variant="error"][data-checked],
+  &[data-variant="error"][data-indeterminate] {
     color: var(--error-foreground);
     background: var(--error);
   }
@@ -43,12 +43,12 @@
     opacity: 0.5;
   }
 
-  &[data-size='md'] {
+  &[data-size="md"] {
     width: 1.5rem;
     height: 1.5rem;
   }
 
-  &[data-size='lg'] {
+  &[data-size="lg"] {
     --checkbox-indicator-size: 1.25rem;
 
     width: 1.75rem;

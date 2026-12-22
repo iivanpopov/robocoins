@@ -15,7 +15,7 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
     "allowImportingTsExtensions": true,
-    "types": ["bun", "node"]
+    "types": ["node"]
   },
   "include": ["./*.config.*", "./scripts"]
 }

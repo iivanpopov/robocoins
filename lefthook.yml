@@ -1,31 +1,9 @@
+extends:
+  - node_modules/@iivanpopov/lefthook/lefthook.yml
+  - node_modules/@iivanpopov/lefthook/stylelint.yml
+
 pre-commit:
-  piped: true
   jobs:
-    - name: fmt
-      glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,md,mdx,css,yaml,yml,html}'
-      run: bun fmt --no-script --staged
-      stage_fixed: true
-
-    - name: lint
-      glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-      run: bun lint --no-script --staged --fix
-      stage_fixed: true
-
-    - name: stylelint
-      glob: 'src/**/*.css'
-      run: bun --bun stylelint --fix --allow-empty-input {staged_files}
-      stage_fixed: true
-
     - name: unit-test
-      glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-      run: bun run test:unit
-
-prepare-commit-msg:
-  commands:
-    prepare:
-      run: bun ./scripts/prepare-commit-msg.ts {1}
-
-commit-msg:
-  commands:
-    lint:
-      run: bun ./scripts/lint-commit-msg.ts {1}
+      glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
+      run: pnpm test:unit

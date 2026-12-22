@@ -1,4 +1,4 @@
-import { BOARD_INDICES, BOARD_SIZE } from '../constants'
+import { BOARD_INDICES, BOARD_SIZE } from "../constants"
 
 export const getBoardOutline = (board: ReadonlySet<number>) => {
   const segments = []
@@ -14,23 +14,23 @@ export const getBoardOutline = (board: ReadonlySet<number>) => {
       segments.push(`M ${column} ${row + 1} h 1`)
     }
   }
-  return segments.join(' ')
+  return segments.join(" ")
 }
 
 type Cell = readonly [column: number, row: number]
 export type Piece = readonly Cell[]
 
 const CORNER_OUTLINES = [
-  '1,0 2,0 2,2 0,2 0,1 1,1',
-  '0,0 1,0 1,1 2,1 2,2 0,2',
-  '0,0 2,0 2,2 1,2 1,1 0,1',
-  '0,0 2,0 2,1 1,1 1,2 0,2',
+  "1,0 2,0 2,2 0,2 0,1 1,1",
+  "0,0 1,0 1,1 2,1 2,2 0,2",
+  "0,0 2,0 2,2 1,2 1,1 0,1",
+  "0,0 2,0 2,1 1,1 1,2 0,2",
 ]
 
 export const getPieceSilhouette = (piece: Piece) => {
   const columns = Math.max(...piece.map(([column]) => column)) + 1
   const rows = Math.max(...piece.map(([, row]) => row)) + 1
-  let points = '0,0 2,0 2,2 0,2'
+  let points = "0,0 2,0 2,2 0,2"
   if (columns === 2 && rows === 2 && piece.length === 3) {
     const missingCorner = CORNER_OUTLINES.findIndex(
       (_, index) => !piece.some(([column, row]) => row * 2 + column === index),

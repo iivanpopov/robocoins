@@ -1,15 +1,15 @@
-import { defineRule } from '@oxlint/plugins'
+import { defineRule } from "@oxlint/plugins"
 
-import { normalizePath } from '../lib/path'
+import { normalizePath } from "../lib/path"
 
 const TEST_FILE_RE = /\.(?:test|browser)\.[jt]sx?$/
 const UNIT_TEST_RE = /\.test\.[jt]sx?$/
 
 export const noTestAntiPatternsRule = defineRule({
   meta: {
-    type: 'problem',
+    type: "problem",
     docs: {
-      description: 'Disallow waitForTimeout in tests and test.each/it.each in unit tests',
+      description: "Disallow waitForTimeout in tests and test.each/it.each in unit tests",
     },
     schema: [],
   },
@@ -21,33 +21,33 @@ export const noTestAntiPatternsRule = defineRule({
       }
 
       if (
-        node.callee.type !== 'MemberExpression' ||
+        node.callee.type !== "MemberExpression" ||
         node.callee.computed ||
-        node.callee.property.type !== 'Identifier'
+        node.callee.property.type !== "Identifier"
       ) {
         return
       }
 
       const methodName = node.callee.property.name
 
-      if (methodName === 'waitForTimeout') {
+      if (methodName === "waitForTimeout") {
         context.report({
           node,
           message:
-            'Avoid `waitForTimeout()`; synchronize with `Promise.all` and web-first assertions instead.',
+            "Avoid `waitForTimeout()`; synchronize with `Promise.all` and web-first assertions instead.",
         })
         return
       }
 
       if (
         UNIT_TEST_RE.test(filename) &&
-        methodName === 'each' &&
-        node.callee.object.type === 'Identifier' &&
-        (node.callee.object.name === 'test' || node.callee.object.name === 'it')
+        methodName === "each" &&
+        node.callee.object.type === "Identifier" &&
+        (node.callee.object.name === "test" || node.callee.object.name === "it")
       ) {
         context.report({
           node,
-          message: 'Use `forEach` over an array of cases instead of `test.each` / `it.each`.',
+          message: "Use `forEach` over an array of cases instead of `test.each` / `it.each`.",
         })
       }
     },

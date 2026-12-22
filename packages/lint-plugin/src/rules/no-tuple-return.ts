@@ -1,48 +1,48 @@
-import { defineRule, type ESTree } from '@oxlint/plugins'
+import { defineRule, type ESTree } from "@oxlint/plugins"
 
-const TUPLE_WRAPPER_TYPES = new Set(['Promise', 'Readonly'])
+const TUPLE_WRAPPER_TYPES = new Set(["Promise", "Readonly"])
 
 const isConstArrayAssertion = (node: ESTree.Node | null | undefined): boolean => {
-  if (!node || node.type !== 'TSAsExpression') {
+  if (!node || node.type !== "TSAsExpression") {
     return false
   }
-  if (node.expression.type !== 'ArrayExpression') {
+  if (node.expression.type !== "ArrayExpression") {
     return false
   }
   return (
-    node.typeAnnotation.type === 'TSTypeReference' &&
-    node.typeAnnotation.typeName.type === 'Identifier' &&
-    node.typeAnnotation.typeName.name === 'const'
+    node.typeAnnotation.type === "TSTypeReference" &&
+    node.typeAnnotation.typeName.type === "Identifier" &&
+    node.typeAnnotation.typeName.name === "const"
   )
 }
 
 const isTupleReturnType = (
-  typeNode: ESTree.TSTypeAnnotation['typeAnnotation'] | undefined,
+  typeNode: ESTree.TSTypeAnnotation["typeAnnotation"] | undefined,
 ): boolean => {
   if (!typeNode) {
     return false
   }
-  if (typeNode.type === 'TSTupleType') {
+  if (typeNode.type === "TSTupleType") {
     return true
   }
   if (
-    typeNode.type === 'TSTypeReference' &&
-    typeNode.typeName.type === 'Identifier' &&
+    typeNode.type === "TSTypeReference" &&
+    typeNode.typeName.type === "Identifier" &&
     TUPLE_WRAPPER_TYPES.has(typeNode.typeName.name)
   ) {
     const firstArg = typeNode.typeArguments?.params[0]
-    return firstArg?.type === 'TSTupleType'
+    return firstArg?.type === "TSTupleType"
   }
   return false
 }
 
-const REPORT_MESSAGE = 'Return an object instead of a tuple from functions and hooks.'
+const REPORT_MESSAGE = "Return an object instead of a tuple from functions and hooks."
 
 export const noTupleReturnRule = defineRule({
   meta: {
-    type: 'suggestion',
+    type: "suggestion",
     docs: {
-      description: 'Disallow returning tuples from functions and hooks',
+      description: "Disallow returning tuples from functions and hooks",
     },
     schema: [],
   },
@@ -55,8 +55,8 @@ export const noTupleReturnRule = defineRule({
         })
       }
       if (
-        node.type === 'ArrowFunctionExpression' &&
-        node.parent?.type === 'VariableDeclarator' &&
+        node.type === "ArrowFunctionExpression" &&
+        node.parent?.type === "VariableDeclarator" &&
         isConstArrayAssertion(node.body)
       ) {
         context.report({

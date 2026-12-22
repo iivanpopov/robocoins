@@ -23,33 +23,33 @@
     opacity: 0.5;
   }
 
-  &[data-ui-size='sm'] {
+  &[data-ui-size="sm"] {
     --control-size: var(--control-sm);
   }
 
-  &[data-ui-size='lg'] {
+  &[data-ui-size="lg"] {
     --control-size: var(--control-lg);
 
     font-size: 1.25rem;
   }
 
-  &[data-variant='contain'] {
+  &[data-variant="contain"] {
     background: var(--background);
     border: var(--border);
     border-radius: var(--control-radius);
     box-shadow: var(--control-shadow);
   }
 
-  &[data-variant='ghost'] {
+  &[data-variant="ghost"] {
     background: transparent;
     border: none;
     border-radius: var(--control-radius);
   }
 
-  &[data-variant='contain'],
-  &[data-variant='ghost'] {
+  &[data-variant="contain"],
+  &[data-variant="ghost"] {
     &:hover:not(:disabled, [data-disabled]),
-    &[aria-pressed='true'],
+    &[aria-pressed="true"],
     &[data-popup-open] {
       background: var(--brand);
     }

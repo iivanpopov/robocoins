@@ -1,18 +1,17 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { type SyntheticEvent, useRef, useState } from 'react'
+import { useQueryClient } from "@tanstack/react-query"
+import { type SyntheticEvent, useRef, useState } from "react"
 
-import { useCreateRewardRewardsPost } from '#/api/hooks/useCreateRewardRewardsPost'
-import { getAllRewardsRewardsGetQueryKey } from '#/api/hooks/useGetAllRewardsRewardsGet'
-import { invalidateQueries } from '#/lib/invalidate-queries'
+import { useCreateRewardRewardsPost } from "#/api/hooks/useCreateRewardRewardsPost"
+import { getAllRewardsRewardsGetQueryKey } from "#/api/hooks/useGetAllRewardsRewardsGet"
+import { invalidateQueries } from "#/lib/invalidate-queries"
 
-import type { RewardDraft } from '../../-lib/reward-draft'
-
-import { useRewardImagePicker } from '../../-hooks/use-reward-image-picker'
+import type { RewardDraft } from "../../-lib/reward-draft"
+import { useRewardImagePicker } from "../../-hooks/use-reward-image-picker"
 import {
   createEmptyRewardDraft,
   getRewardDraftErrors,
   toCreateRewardRequest,
-} from '../../-lib/reward-draft'
+} from "../../-lib/reward-draft"
 
 export const useCreateRewardPage = () => {
   const queryClient = useQueryClient()
@@ -43,7 +42,7 @@ export const useCreateRewardPage = () => {
     submissionLockRef.current = true
     try {
       await createMutation.mutateAsync({ body: toCreateRewardRequest(draft) })
-      await invalidateQueries(queryClient, [getAllRewardsRewardsGetQueryKey(), [{ url: '/shop' }]])
+      await invalidateQueries(queryClient, [getAllRewardsRewardsGetQueryKey(), [{ url: "/shop" }]])
     } catch {
       return
     } finally {

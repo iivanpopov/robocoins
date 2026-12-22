@@ -1,4 +1,4 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
 export interface TeacherCompositionLabelProps {
   teacherIds: number[]
@@ -11,11 +11,11 @@ export const TeacherCompositionLabel = ({
 }: TeacherCompositionLabelProps) => {
   const t = useTranslate()
 
-  if (!teacherIds.length) return <>{t('admin.groups.teachers.no-teachers')}</>
+  if (!teacherIds.length) return <>{t("admin.groups.teachers.no-teachers")}</>
 
   const labels = teacherIds.map(
-    (userId, index) => teacherNames[index] ?? t('admin.groups.teacher-unknown', { id: userId }),
+    (userId, index) => teacherNames[index] ?? t("admin.groups.teacher-unknown", { id: userId }),
   )
 
-  return <>{labels.join(', ')}</>
+  return <>{labels.join(", ")}</>
 }

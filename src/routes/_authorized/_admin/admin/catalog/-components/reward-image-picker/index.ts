@@ -1,1 +1,1 @@
-export * from './reward-image-picker'
+export * from "./reward-image-picker"

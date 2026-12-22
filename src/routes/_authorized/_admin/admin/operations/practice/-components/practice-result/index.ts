@@ -1,1 +1,1 @@
-export * from './practice-result'
+export * from "./practice-result"

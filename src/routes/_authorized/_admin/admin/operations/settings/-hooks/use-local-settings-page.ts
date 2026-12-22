@@ -1,15 +1,14 @@
-import { useTranslate } from '@kanjou/react'
-import { useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useState } from "react"
 
-import { useGetAllStudentsStudentGet } from '#/api/hooks/useGetAllStudentsStudentGet'
-import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { useForm } from '#/hooks/use-form'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
+import { useGetAllStudentsStudentGet } from "#/api/hooks/useGetAllStudentsStudentGet"
+import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
+import { useForm } from "#/hooks/use-form"
+import { UKRAINIAN_LOCALE } from "#/routes/-constants"
 
-import type { LocalCorrectionDraft, LocalTariffDraft } from '../../-lib/operations'
-
-import { getInvalidTariffReasonKeys } from '../-lib/tariff'
-import { CorrectionStateSchema, TariffStateSchema } from '../-schemas'
+import type { LocalCorrectionDraft, LocalTariffDraft } from "../../-lib/operations"
+import { getInvalidTariffReasonKeys } from "../-lib/tariff"
+import { CorrectionStateSchema, TariffStateSchema } from "../-schemas"
 
 interface CorrectionValues {
   studentId: string
@@ -30,7 +29,7 @@ export const useLocalSettingsPage = () => {
   const studentsQuery = useGetAllStudentsStudentGet()
   const reasonsQuery = useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet()
 
-  const correctionDefaults: CorrectionValues = { studentId: '', amount: '', explanation: '' }
+  const correctionDefaults: CorrectionValues = { studentId: "", amount: "", explanation: "" }
   const tariffDefaults: TariffValues = { tariffs: {} }
   const correctionForm = useForm({
     initialValues: correctionDefaults,
@@ -55,7 +54,7 @@ export const useLocalSettingsPage = () => {
 
     setCorrectionDraft({
       studentName: student.name,
-      amount: Number(value.amount.replace(',', '.')),
+      amount: Number(value.amount.replace(",", ".")),
       explanation: value.explanation.trim(),
     })
   })
@@ -91,7 +90,7 @@ export const useLocalSettingsPage = () => {
   )
   const studentItems = students.map((student) => ({
     value: String(student.id),
-    label: `${student.name} · ${t('coins.amount', { count: student.balance })} ${t('coins.unit', { count: student.balance })}`,
+    label: `${student.name} · ${t("coins.amount", { count: student.balance })} ${t("coins.unit", { count: student.balance })}`,
   }))
   const selectedStudent = students.find((student) => String(student.id) === studentId) ?? null
   const reasons = reasonsQuery.data?.reasons ?? []

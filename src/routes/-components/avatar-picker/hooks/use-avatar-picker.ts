@@ -1,6 +1,6 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import { type Avatar, AVATARS } from '#/routes/-constants'
+import { type Avatar, AVATARS } from "#/routes/-constants"
 
 export interface UseAvatarPickerOptions {
   value: Avatar
@@ -14,7 +14,7 @@ export const useAvatarPicker = (options: UseAvatarPickerOptions) => {
   const items = AVATARS.map((avatar, index) => ({
     avatar,
     isSelected: avatar === options.value,
-    label: t('avatar-picker.option', { number: index + 1 }),
+    label: t("avatar-picker.option", { number: index + 1 }),
   }))
 
   const handleSelect = (avatar: Avatar) => {
@@ -24,7 +24,7 @@ export const useAvatarPicker = (options: UseAvatarPickerOptions) => {
 
   return {
     state: {
-      label: t('field.avatar.label'),
+      label: t("field.avatar.label"),
       items,
     },
     functions: {

@@ -1,4 +1,4 @@
-export const REASONS_STORAGE_KEY = 'custom-reward-reasons'
+export const REASONS_STORAGE_KEY = "custom-reward-reasons"
 export const REASONS_STORAGE_VERSION = 1
 
 export const REASON_MIN_AMOUNT = 0.1
@@ -7,8 +7,8 @@ export const BALANCE_CHANGE_MAX_REWARD_TOTAL = 3
 export const REASON_TITLE_MAX_LENGTH = 200
 
 export const AwardDirection = {
-  Reward: 'Reward',
-  Punish: 'Punish',
+  Reward: "Reward",
+  Punish: "Punish",
 } as const
 
 export type AwardDirection = (typeof AwardDirection)[keyof typeof AwardDirection]

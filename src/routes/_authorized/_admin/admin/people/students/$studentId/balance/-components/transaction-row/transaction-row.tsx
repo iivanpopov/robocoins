@@ -1,13 +1,12 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import ArrowCounterClockwiseBoldIcon from '~icons/ph/arrow-counter-clockwise-bold'
+import ArrowCounterClockwiseBoldIcon from "~icons/ph/arrow-counter-clockwise-bold"
 
-import type { BalanceTransactionResponse } from '#/api/types'
+import type { BalanceTransactionResponse } from "#/api/types"
+import { Button } from "#/components/ui"
+import { formatSignedAmount } from "#/routes/-lib/format-signed-amount"
 
-import { Button } from '#/components/ui'
-import { formatSignedAmount } from '#/routes/-lib/format-signed-amount'
-
-import styles from './transaction-row.module.css'
+import styles from "./transaction-row.module.css"
 
 export interface TransactionRowProps {
   transaction: BalanceTransactionResponse
@@ -22,8 +21,8 @@ export const TransactionRow = ({
 }: TransactionRowProps) => {
   const t = useTranslate()
 
-  const isDeposit = transaction.operation === 'deposit'
-  const operation = isDeposit ? 'deposit' : 'deduct'
+  const isDeposit = transaction.operation === "deposit"
+  const operation = isDeposit ? "deposit" : "deduct"
   const isCancelled = !!transaction.cancelled_at
   const reasons = transaction.reason ?? []
 
@@ -35,29 +34,29 @@ export const TransactionRow = ({
           {!isDeposit && formatSignedAmount(-transaction.amount)}
         </span>
         <time dateTime={transaction.created_at} className={styles.date}>
-          {t('history.date', { date: new Date(transaction.created_at) })}
+          {t("history.date", { date: new Date(transaction.created_at) })}
         </time>
       </div>
 
       <p className={styles.reasons}>
         {!!reasons.length &&
-          reasons.map((reason) => t.unsafe(`reason.${reason}`, { fallback: reason })).join(', ')}
-        {!reasons.length && t('history.no-reason')}
+          reasons.map((reason) => t.unsafe(`reason.${reason}`, { fallback: reason })).join(", ")}
+        {!reasons.length && t("history.no-reason")}
       </p>
 
       <div className={styles.footer}>
-        {isCancelled && <span className={styles.badge}>{t('history.cancelled')}</span>}
+        {isCancelled && <span className={styles.badge}>{t("history.cancelled")}</span>}
         {!isCancelled && (
           <Button
             variant="ghost"
             disabled={isCancelDisabled}
-            aria-label={t('admin.balance.cancel.trigger', {
+            aria-label={t("admin.balance.cancel.trigger", {
               amount: transaction.amount,
             })}
             onClick={() => onCancel(transaction)}
           >
             <ArrowCounterClockwiseBoldIcon />
-            {t('action.cancel')}
+            {t("action.cancel")}
           </Button>
         )}
       </div>

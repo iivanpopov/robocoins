@@ -1,15 +1,14 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute } from "@tanstack/react-router"
 
-import CheckBoldIcon from '~icons/ph/check-bold'
+import CheckBoldIcon from "~icons/ph/check-bold"
 
-import { Button, Loader, Typography } from '#/components/ui'
+import { Button, Loader, Typography } from "#/components/ui"
 
-import { AuthLayout } from '../-components/auth-layout'
+import { AuthLayout } from "../-components/auth-layout"
+import { useReportPage } from "./-hooks/use-report-page"
 
-import { useReportPage } from './-hooks/use-report-page'
-
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const RouteComponent = () => {
   const { state, functions } = useReportPage()
@@ -22,9 +21,9 @@ const RouteComponent = () => {
         <div className={styles.content}>
           {state.isSending && (
             <>
-              <Loader label={t('step.name.report.sending')} className={styles.loader} />
+              <Loader label={t("step.name.report.sending")} className={styles.loader} />
               <Typography variant="caption" className={styles.caption}>
-                {t('step.name.report.sending')}
+                {t("step.name.report.sending")}
               </Typography>
             </>
           )}
@@ -33,7 +32,7 @@ const RouteComponent = () => {
             <>
               <CheckBoldIcon className={styles.icon} />
               <AuthLayout.Title className={styles.title}>
-                {t('step.name.report.title')}
+                {t("step.name.report.title")}
               </AuthLayout.Title>
             </>
           )}
@@ -49,8 +48,8 @@ const RouteComponent = () => {
             onClick={functions.handleReturn}
           >
             {state.isCoolingDown &&
-              t('step.name.report.cooldown', { seconds: state.cooldownSeconds })}
-            {!state.isCoolingDown && t('step.name.report.action')}
+              t("step.name.report.cooldown", { seconds: state.cooldownSeconds })}
+            {!state.isCoolingDown && t("step.name.report.action")}
           </Button>
         </AuthLayout.Bottom>
       )}
@@ -58,6 +57,6 @@ const RouteComponent = () => {
   )
 }
 
-export const Route = createFileRoute('/_auth/report/')({
+export const Route = createFileRoute("/_auth/report/")({
   component: RouteComponent,
 })

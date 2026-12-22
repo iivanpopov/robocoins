@@ -1,6 +1,6 @@
-import * as v from 'valibot'
+import * as v from "valibot"
 
-import { TeacherNameSchema } from './teacher-name'
+import { TeacherNameSchema } from "./teacher-name"
 
 export const TeacherIdParamsSchema = v.object({
   userId: v.pipe(v.string(), v.regex(/^\d+$/), v.transform(Number), v.safeInteger(), v.minValue(1)),

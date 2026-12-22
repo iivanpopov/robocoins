@@ -1,21 +1,21 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { useNavigate, useParams } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useQueryClient } from "@tanstack/react-query"
+import { useNavigate, useParams } from "@tanstack/react-router"
+import { useState } from "react"
 
-import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { useRegenarateStudentAccessCodeStudentStudentIdAccessCodePatch } from '#/api/hooks/useRegenarateStudentAccessCodeStudentStudentIdAccessCodePatch'
+import { useGetStudentByIdStudentStudentIdGet } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { useRegenarateStudentAccessCodeStudentStudentIdAccessCodePatch } from "#/api/hooks/useRegenarateStudentAccessCodeStudentStudentIdAccessCodePatch"
 import {
   showStudentCredentialsStudentStudentIdCredentialsGetQueryKey,
   useShowStudentCredentialsStudentStudentIdCredentialsGet,
-} from '#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet'
-import { useDisclosure } from '#/hooks/use-disclosure'
+} from "#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet"
+import { useDisclosure } from "#/hooks/use-disclosure"
 
-import { useCopyAccessCode } from '../../../-hooks/use-copy-access-code'
+import { useCopyAccessCode } from "../../../-hooks/use-copy-access-code"
 
 export const useStudentAccessPage = () => {
   const navigate = useNavigate()
   const params = useParams({
-    from: '/_authorized/_admin/admin/people/students/$studentId/access/',
+    from: "/_authorized/_admin/admin/people/students/$studentId/access/",
   })
 
   const studentId = params.studentId
@@ -51,12 +51,12 @@ export const useStudentAccessPage = () => {
     },
   })
 
-  const code = resetMutation.data?.access_code ?? credentialsQuery.data?.access_code ?? ''
+  const code = resetMutation.data?.access_code ?? credentialsQuery.data?.access_code ?? ""
   const clipboard = useCopyAccessCode(code)
 
   const handleBack = () => {
     void navigate({
-      to: '/admin/people/students/$studentId',
+      to: "/admin/people/students/$studentId",
       params: { studentId },
     })
   }
@@ -128,7 +128,7 @@ export const useStudentAccessPage = () => {
     state: {
       studentId,
       student,
-      name: student?.name ?? credentials?.name ?? '',
+      name: student?.name ?? credentials?.name ?? "",
       code,
       isResetDialogOpen: resetDialog.isOpen,
       isRevokeDialogOpen: revokeDialog.isOpen,

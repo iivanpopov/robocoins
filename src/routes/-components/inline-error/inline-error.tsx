@@ -1,13 +1,12 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react"
+import { useTranslate } from "@kanjou/react"
 
-import { useTranslate } from '@kanjou/react'
+import { Button } from "#/components/ui"
+import { cn } from "#/lib/cn"
 
-import { Button } from '#/components/ui'
-import { cn } from '#/lib/cn'
+import styles from "./inline-error.module.css"
 
-import styles from './inline-error.module.css'
-
-export interface InlineErrorProps extends ComponentProps<'div'> {
+export interface InlineErrorProps extends ComponentProps<"div"> {
   onRetry?: () => void
   isRetrying?: boolean
 }
@@ -33,7 +32,7 @@ export const InlineError = ({
           disabled={isRetrying}
           aria-busy={isRetrying}
         >
-          {t('error.retry')}
+          {t("error.retry")}
         </Button>
       )}
     </div>

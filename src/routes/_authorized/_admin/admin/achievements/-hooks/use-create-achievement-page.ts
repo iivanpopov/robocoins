@@ -1,18 +1,17 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { type SyntheticEvent, useRef, useState } from 'react'
+import { useQueryClient } from "@tanstack/react-query"
+import { type SyntheticEvent, useRef, useState } from "react"
 
-import { useCreateCoinEarningAchievementAchievementsPost } from '#/api/hooks/useCreateCoinEarningAchievementAchievementsPost'
-import { getAchievementsAchievementsGetQueryKey } from '#/api/hooks/useGetAchievementsAchievementsGet'
-import { invalidateQueries } from '#/lib/invalidate-queries'
+import { useCreateCoinEarningAchievementAchievementsPost } from "#/api/hooks/useCreateCoinEarningAchievementAchievementsPost"
+import { getAchievementsAchievementsGetQueryKey } from "#/api/hooks/useGetAchievementsAchievementsGet"
+import { invalidateQueries } from "#/lib/invalidate-queries"
 
-import type { AchievementDraft } from '../-lib/achievement-draft'
-
+import type { AchievementDraft } from "../-lib/achievement-draft"
 import {
   createEmptyAchievementDraft,
   getAchievementDraftCoins,
   getAchievementDraftErrors,
   toCreateAchievementRequest,
-} from '../-lib/achievement-draft'
+} from "../-lib/achievement-draft"
 
 export const useCreateAchievementPage = () => {
   const [draft, setDraft] = useState(createEmptyAchievementDraft)
@@ -43,7 +42,7 @@ export const useCreateAchievementPage = () => {
       await createMutation.mutateAsync({ body: toCreateAchievementRequest(draft) })
       await invalidateQueries(queryClient, [
         getAchievementsAchievementsGetQueryKey(),
-        [{ url: '/student/:student_id/achievements' }],
+        [{ url: "/student/:student_id/achievements" }],
       ])
     } catch {
       return

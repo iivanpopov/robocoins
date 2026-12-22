@@ -1,26 +1,26 @@
-import { defineRule, type ESTree } from '@oxlint/plugins'
+import { defineRule, type ESTree } from "@oxlint/plugins"
 
-import { getCalleeName } from '../lib/naming'
+import { getCalleeName } from "../lib/naming"
 
 const HOOK_NAME_RE = /^use[A-Z]/
-const MUTATION_CALLBACKS = new Set(['onSuccess', 'onError', 'onSettled'])
+const MUTATION_CALLBACKS = new Set(["onSuccess", "onError", "onSettled"])
 
 const getPropertyName = (prop: ESTree.ObjectPropertyKind): string | null => {
-  if (prop.type !== 'Property' || prop.computed || prop.key.type !== 'Identifier') {
+  if (prop.type !== "Property" || prop.computed || prop.key.type !== "Identifier") {
     return null
   }
   return prop.key.name
 }
 
 const hasOnMutateProperty = (obj: ESTree.ObjectExpression): boolean =>
-  obj.properties.some((prop) => getPropertyName(prop) === 'onMutate')
+  obj.properties.some((prop) => getPropertyName(prop) === "onMutate")
 
 const findProperty = (
   obj: ESTree.ObjectExpression,
   name: string,
 ): ESTree.ObjectProperty | ESTree.ObjectMethodProperty | null => {
   for (const prop of obj.properties) {
-    if (prop.type === 'Property' && !prop.computed && prop.key.type === 'Identifier') {
+    if (prop.type === "Property" && !prop.computed && prop.key.type === "Identifier") {
       if (prop.key.name === name) {
         return prop
       }
@@ -47,32 +47,32 @@ const reportForbiddenCallbacks = (
 
 export const preferMutateAsyncRule = defineRule({
   meta: {
-    type: 'suggestion',
+    type: "suggestion",
     docs: {
       description:
-        'Enforce mutateAsync with try/catch instead of mutate() and mutation lifecycle callbacks',
+        "Enforce mutateAsync with try/catch instead of mutate() and mutation lifecycle callbacks",
     },
     schema: [],
   },
   createOnce: (context) => ({
     CallExpression: (node) => {
       if (
-        node.callee.type === 'MemberExpression' &&
+        node.callee.type === "MemberExpression" &&
         !node.callee.computed &&
-        node.callee.property.type === 'Identifier'
+        node.callee.property.type === "Identifier"
       ) {
-        if (node.callee.property.name === 'mutate') {
+        if (node.callee.property.name === "mutate") {
           context.report({
             node,
             message:
-              'Use `mutateAsync(...)` inside an async handler with `try/catch` instead of `mutate(...)`.',
+              "Use `mutateAsync(...)` inside an async handler with `try/catch` instead of `mutate(...)`.",
           })
           return
         }
 
-        if (node.callee.property.name === 'mutateAsync') {
+        if (node.callee.property.name === "mutateAsync") {
           const optionsArg = node.arguments[1]
-          if (optionsArg && optionsArg.type === 'ObjectExpression') {
+          if (optionsArg && optionsArg.type === "ObjectExpression") {
             reportForbiddenCallbacks(optionsArg, (propNode, name) => {
               context.report({
                 node: propNode,
@@ -90,16 +90,16 @@ export const preferMutateAsyncRule = defineRule({
       }
 
       const firstArg = node.arguments[0]
-      if (!firstArg || firstArg.type !== 'ObjectExpression') {
+      if (!firstArg || firstArg.type !== "ObjectExpression") {
         return
       }
 
       const mutationOptions =
-        calleeName === 'useMutation'
+        calleeName === "useMutation"
           ? firstArg
           : (() => {
-              const mutationProp = findProperty(firstArg, 'mutation')
-              if (mutationProp && mutationProp.value.type === 'ObjectExpression') {
+              const mutationProp = findProperty(firstArg, "mutation")
+              if (mutationProp && mutationProp.value.type === "ObjectExpression") {
                 return mutationProp.value
               }
               return null

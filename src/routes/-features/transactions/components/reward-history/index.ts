@@ -1,1 +1,1 @@
-export { RewardHistory } from './reward-history'
+export { RewardHistory } from "./reward-history"

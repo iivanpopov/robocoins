@@ -1,11 +1,11 @@
-import { ResponseError } from '#/api/.kubb/client'
-import { ValidationError } from '#/api/.kubb/standardSchema'
+import { ResponseError } from "#/api/.kubb/client"
+import { ValidationError } from "#/api/.kubb/standardSchema"
 
-import { ConnectionError } from './api'
+import { ConnectionError } from "./api"
 
 const getErrorName = (error: unknown): string | null => {
   if (error instanceof Error) return error.name
-  if (typeof DOMException !== 'undefined' && error instanceof DOMException) return error.name
+  if (typeof DOMException !== "undefined" && error instanceof DOMException) return error.name
   return null
 }
 
@@ -13,7 +13,7 @@ export const getHttpStatus = (error: unknown): number | null => {
   if (ResponseError.is(error)) return error.status
   if (
     error instanceof ValidationError &&
-    error.direction === 'error' &&
+    error.direction === "error" &&
     error.status !== undefined
   ) {
     return error.status
@@ -26,11 +26,11 @@ export const isConnectionError = (error: unknown): error is ConnectionError => {
 }
 
 export const isAbortError = (error: unknown): boolean => {
-  return getErrorName(error) === 'AbortError'
+  return getErrorName(error) === "AbortError"
 }
 
 export const isTimeoutError = (error: unknown): boolean => {
-  return getErrorName(error) === 'TimeoutError'
+  return getErrorName(error) === "TimeoutError"
 }
 
 export const isSessionError = (error: unknown): boolean => {

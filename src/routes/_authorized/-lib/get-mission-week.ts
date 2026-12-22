@@ -1,8 +1,7 @@
-import type { DailyTaskResponse, StreakResponse } from '#/api/types'
+import type { DailyTaskResponse, StreakResponse } from "#/api/types"
+import { getKyivDate } from "#/lib/date"
 
-import { getKyivDate } from '#/lib/date'
-
-import { getStreakDays } from './get-streak-days'
+import { getStreakDays } from "./get-streak-days"
 
 const DAY_DURATION = 86_400_000
 

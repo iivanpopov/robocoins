@@ -1,4 +1,4 @@
-import { TARIFF_INPUT_MAX_LENGTH } from '../../-constants'
+import { TARIFF_INPUT_MAX_LENGTH } from "../../-constants"
 
 const TARIFF_VALUE_PATTERN = /^\d+([.,]\d{1,2})?$/
 

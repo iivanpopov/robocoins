@@ -1,19 +1,18 @@
-import { useTranslate } from '@kanjou/react'
-import { useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useState } from "react"
 
-import PlusBoldIcon from '~icons/ph/plus-bold'
+import PlusBoldIcon from "~icons/ph/plus-bold"
 
-import type { Avatar as AvatarName } from '#/routes/-constants'
+import type { Avatar as AvatarName } from "#/routes/-constants"
+import { AlertDialog, Button, Loader, SectionHeader } from "#/components/ui"
+import { InlineError } from "#/routes/-components/inline-error"
 
-import { AlertDialog, Button, Loader, SectionHeader } from '#/components/ui'
-import { InlineError } from '#/routes/-components/inline-error'
+import { GroupPicker } from "./components/group-picker"
+import { MembershipRow } from "./components/membership-row"
+import { CONFIRM_LABELS } from "./constants"
+import { useStudentGroupAssignment } from "./hooks/use-student-group-assignment"
 
-import { GroupPicker } from './components/group-picker'
-import { MembershipRow } from './components/membership-row'
-import { CONFIRM_LABELS } from './constants'
-import { useStudentGroupAssignment } from './hooks/use-student-group-assignment'
-
-import styles from './student-group-assignment.module.css'
+import styles from "./student-group-assignment.module.css"
 
 export interface StudentGroupAssignmentProps {
   studentId: number
@@ -44,7 +43,7 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
     <div className={styles.layout}>
       <SectionHeader.Root render={<div />}>
         <SectionHeader.Title render={<span />} size="sm" className={styles.hint}>
-          {t('groups.count', { count: assignment.state.memberships.length })}
+          {t("groups.count", { count: assignment.state.memberships.length })}
         </SectionHeader.Title>
         <SectionHeader.Action>
           <Button
@@ -53,7 +52,7 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
             disabled={!options.groups.length || isBusy}
           >
             <PlusBoldIcon />
-            {t('student.edit.groups.add-action')}
+            {t("student.edit.groups.add-action")}
           </Button>
         </SectionHeader.Action>
       </SectionHeader.Root>
@@ -64,11 +63,11 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
           onRetry={assignment.functions.handleRetryOptions}
           isRetrying={options.isRetrying}
         >
-          {t('group.error')}
+          {t("group.error")}
         </InlineError>
       )}
       {hasOptions && !assignment.state.memberships.length && (
-        <p className={styles.empty}>{t('student.edit.groups.source-empty')}</p>
+        <p className={styles.empty}>{t("student.edit.groups.source-empty")}</p>
       )}
       {hasOptions && !!assignment.state.memberships.length && (
         <div className={styles.memberships}>
@@ -86,7 +85,7 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
 
       <GroupPicker
         isOpen={!!assignment.state.selection}
-        mode={assignment.state.selection?.kind ?? 'add'}
+        mode={assignment.state.selection?.kind ?? "add"}
         options={options}
         onClose={assignment.functions.handleCloseDialog}
         onRetry={assignment.functions.handleRetryOptions}
@@ -107,19 +106,19 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
                   {t(`student.edit.groups.${displayedConfirmation.action.kind}-confirm-title`)}
                 </AlertDialog.Title>
                 <AlertDialog.Description>
-                  {displayedConfirmation.action.kind === 'add' &&
-                    t('student.edit.groups.confirm.add-description', {
+                  {displayedConfirmation.action.kind === "add" &&
+                    t("student.edit.groups.confirm.add-description", {
                       student: props.studentName,
                       group: displayedConfirmation.action.target.name,
                     })}
-                  {displayedConfirmation.action.kind === 'transfer' &&
-                    t('student.edit.groups.confirm.transfer-description', {
+                  {displayedConfirmation.action.kind === "transfer" &&
+                    t("student.edit.groups.confirm.transfer-description", {
                       student: props.studentName,
                       source: displayedConfirmation.action.source.name,
                       target: displayedConfirmation.action.target.name,
                     })}
-                  {displayedConfirmation.action.kind === 'remove' &&
-                    t('student.edit.groups.remove-confirm-description', {
+                  {displayedConfirmation.action.kind === "remove" &&
+                    t("student.edit.groups.remove-confirm-description", {
                       student: props.studentName,
                       group: displayedConfirmation.action.source.name,
                     })}
@@ -127,13 +126,13 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
               </AlertDialog.Header>
               {!!displayedConfirmation.failure && (
                 <InlineError onRetry={assignment.functions.handleConfirm} isRetrying={isBusy}>
-                  {displayedConfirmation.failure === 'partial' &&
-                    t('student.edit.groups.partial-error')}
-                  {displayedConfirmation.failure === 'error' && t('student.edit.groups.error')}
+                  {displayedConfirmation.failure === "partial" &&
+                    t("student.edit.groups.partial-error")}
+                  {displayedConfirmation.failure === "error" && t("student.edit.groups.error")}
                 </InlineError>
               )}
               <AlertDialog.Footer>
-                <AlertDialog.Cancel disabled={isBusy}>{t('action.cancel')}</AlertDialog.Cancel>
+                <AlertDialog.Cancel disabled={isBusy}>{t("action.cancel")}</AlertDialog.Cancel>
                 <AlertDialog.Action
                   className={styles.action}
                   data-kind={displayedConfirmation.action.kind}

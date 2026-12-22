@@ -1,17 +1,16 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
 
-import { Button, Loader, Typography } from '#/components/ui'
-import { LearningCard } from '#/routes/-components/learning-card'
-import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
+import { Button, Loader, Typography } from "#/components/ui"
+import { LearningCard } from "#/routes/-components/learning-card"
+import { AuthLayout } from "#/routes/_auth/-components/auth-layout"
 
-import { RegisterStep } from '../../../-constants'
-import { RegisterStepHeader } from '../../register-step-header'
+import { RegisterStep } from "../../../-constants"
+import { RegisterStepHeader } from "../../register-step-header"
+import { useStepCategory } from "./hooks/use-step-category"
 
-import { useStepCategory } from './hooks/use-step-category'
-
-import styles from './step-category.module.css'
+import styles from "./step-category.module.css"
 
 export const StepCategory = () => {
   const { state, queries, functions } = useStepCategory()
@@ -24,8 +23,8 @@ export const StepCategory = () => {
         <AuthLayout.Top>
           <RegisterStepHeader
             step={2}
-            title={t('step.category.title')}
-            description={t('step.category.description')}
+            title={t("step.category.title")}
+            description={t("step.category.description")}
             backSearch={{ step: RegisterStep.Name }}
           />
           <div className={styles.categories}>
@@ -35,11 +34,11 @@ export const StepCategory = () => {
                 onRetry={functions.handleRetryCourses}
                 isRetrying={queries.courses.isFetching}
               >
-                {t('error.description')}
+                {t("error.description")}
               </AuthLayout.Error>
             )}
             {queries.courses.isSuccess && !state.categories.length && (
-              <Typography variant="caption">{t('step.selection.empty')}</Typography>
+              <Typography variant="caption">{t("step.selection.empty")}</Typography>
             )}
             {state.categories.map((item) => (
               <LearningCard.Root key={item.category} size="lg">
@@ -55,7 +54,7 @@ export const StepCategory = () => {
                   <LearningCard.Icon category={item.category} />
                   <LearningCard.Content>
                     <LearningCard.Title>
-                      {t('course.category', { category: item.category })}
+                      {t("course.category", { category: item.category })}
                     </LearningCard.Title>
                     <LearningCard.Description>{item.courses}</LearningCard.Description>
                   </LearningCard.Content>
@@ -66,7 +65,7 @@ export const StepCategory = () => {
             {queries.courses.isSuccess && state.hasSelectionError && (
               <AuthLayout.Error className={styles.error}>
                 <WarningCircleBoldIcon />
-                {t('error.category-required')}
+                {t("error.category-required")}
               </AuthLayout.Error>
             )}
           </div>
@@ -74,7 +73,7 @@ export const StepCategory = () => {
 
         <AuthLayout.Bottom>
           <Button size="lg" type="submit" disabled={!queries.courses.isSuccess}>
-            {t('action.next.title')}
+            {t("action.next.title")}
           </Button>
         </AuthLayout.Bottom>
       </AuthLayout.Root>

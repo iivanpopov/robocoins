@@ -1,25 +1,25 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import * as v from 'valibot'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link, notFound } from "@tanstack/react-router"
+import * as v from "valibot"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
-import FlameBoldIcon from '~icons/ph/flame-bold'
-import PlayBoldIcon from '~icons/ph/play-bold'
-import StopBoldIcon from '~icons/ph/stop-bold'
-import TrophyBoldIcon from '~icons/ph/trophy-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import FlameBoldIcon from "~icons/ph/flame-bold"
+import PlayBoldIcon from "~icons/ph/play-bold"
+import StopBoldIcon from "~icons/ph/stop-bold"
+import TrophyBoldIcon from "~icons/ph/trophy-bold"
 
-import { getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions } from '#/api/hooks/useGetStudentLongestStreakStudentStudentIdLongestStreakGet'
-import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
-import { AlertDialog, Button, Field, IconButton, Input, Loader } from '#/components/ui'
-import { Page } from '#/routes/-components/page'
-import { RequestError } from '#/routes/-components/request-error'
-import { queryClient } from '#/routes/-lib/query'
-import { getHttpStatus, isNotFoundError } from '#/routes/-lib/request-error'
+import { getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions } from "#/api/hooks/useGetStudentLongestStreakStudentStudentIdLongestStreakGet"
+import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from "#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet"
+import { AlertDialog, Button, Field, IconButton, Input, Loader } from "#/components/ui"
+import { Page } from "#/routes/-components/page"
+import { RequestError } from "#/routes/-components/request-error"
+import { queryClient } from "#/routes/-lib/query"
+import { getHttpStatus, isNotFoundError } from "#/routes/-lib/request-error"
 
-import { useStudentStreakPage } from './-hooks/use-student-streak-page'
-import { StudentIdParamsSchema } from './-schemas'
+import { useStudentStreakPage } from "./-hooks/use-student-streak-page"
+import { StudentIdParamsSchema } from "./-schemas"
 
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const StudentStreakRoute = () => {
   const params = Route.useParams()
@@ -28,7 +28,7 @@ const StudentStreakRoute = () => {
 }
 
 export const Route = createFileRoute(
-  '/_authorized/_admin/admin/people/students/$studentId/streak/',
+  "/_authorized/_admin/admin/people/students/$studentId/streak/",
 )({
   params: {
     parse: (params) => {
@@ -67,9 +67,9 @@ const StudentStreakPage = () => {
 
   const actionErrorStatus = getHttpStatus(state.actionError)
   let actionErrorMessage: string | undefined
-  if (actionErrorStatus === 403) actionErrorMessage = t('admin.streak.error.forbidden')
-  if (actionErrorStatus === 404) actionErrorMessage = t('admin.streak.error.not-found')
-  if (actionErrorStatus === 422) actionErrorMessage = t('admin.streak.error.validation')
+  if (actionErrorStatus === 403) actionErrorMessage = t("admin.streak.error.forbidden")
+  if (actionErrorStatus === 404) actionErrorMessage = t("admin.streak.error.not-found")
+  if (actionErrorStatus === 422) actionErrorMessage = t("admin.streak.error.validation")
 
   return (
     <Page.Root>
@@ -79,14 +79,14 @@ const StudentStreakPage = () => {
           render={
             <Link to="/admin/people/students/$studentId" params={{ studentId: state.studentId }} />
           }
-          title={t('admin.streak.back')}
+          title={t("admin.streak.back")}
         >
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
-          <Page.Title>{t('admin.streak.title')}</Page.Title>
+          <Page.Title>{t("admin.streak.title")}</Page.Title>
           <Page.Description className={styles.description}>
-            {t('admin.streak.description')}
+            {t("admin.streak.description")}
           </Page.Description>
         </Page.Heading>
       </Page.Header>
@@ -100,30 +100,30 @@ const StudentStreakPage = () => {
               <div className={styles.metric}>
                 <span className={styles.metricHeading}>
                   <FlameBoldIcon className={styles.metricIcon} />
-                  <span className={styles.metricLabel}>{t('admin.streak.current.title')}</span>
+                  <span className={styles.metricLabel}>{t("admin.streak.current.title")}</span>
                 </span>
                 <span className={styles.metricValue}>
-                  {state.isCurrentMissing && t('admin.streak.current.none-value')}
+                  {state.isCurrentMissing && t("admin.streak.current.none-value")}
                   {!state.isCurrentMissing &&
                     !!state.currentStreak &&
-                    t('admin.streak.days', { count: state.currentStreak.days })}
+                    t("admin.streak.days", { count: state.currentStreak.days })}
                 </span>
                 <span className={styles.metricMeta}>
-                  {state.isActive && t('admin.streak.current.active')}
-                  {!!state.currentStreak && !state.isActive && t('admin.streak.current.ended')}
-                  {state.isCurrentMissing && t('admin.streak.current.none')}
+                  {state.isActive && t("admin.streak.current.active")}
+                  {!!state.currentStreak && !state.isActive && t("admin.streak.current.ended")}
+                  {state.isCurrentMissing && t("admin.streak.current.none")}
                 </span>
               </div>
 
               <div className={styles.metric}>
                 <span className={styles.metricHeading}>
                   <TrophyBoldIcon className={styles.metricIcon} />
-                  <span className={styles.metricLabel}>{t('admin.streak.longest.title')}</span>
+                  <span className={styles.metricLabel}>{t("admin.streak.longest.title")}</span>
                 </span>
                 <span className={styles.metricValue}>
-                  {t('admin.streak.days', { count: state.longestDays })}
+                  {t("admin.streak.days", { count: state.longestDays })}
                 </span>
-                <span className={styles.metricMeta}>{t('admin.streak.longest.hint')}</span>
+                <span className={styles.metricMeta}>{t("admin.streak.longest.hint")}</span>
               </div>
             </div>
 
@@ -131,9 +131,9 @@ const StudentStreakPage = () => {
               <dl className={styles.dates}>
                 {!!state.currentStreak.start_date && (
                   <div className={styles.date}>
-                    <dt>{t('admin.streak.started-label')}</dt>
+                    <dt>{t("admin.streak.started-label")}</dt>
                     <dd>
-                      {t('admin.streak.date', {
+                      {t("admin.streak.date", {
                         date: new Date(state.currentStreak.start_date),
                       })}
                     </dd>
@@ -141,9 +141,9 @@ const StudentStreakPage = () => {
                 )}
                 {!!state.currentStreak.end_date && (
                   <div className={styles.date}>
-                    <dt>{t('admin.streak.finished-label')}</dt>
+                    <dt>{t("admin.streak.finished-label")}</dt>
                     <dd>
-                      {t('admin.streak.date', {
+                      {t("admin.streak.date", {
                         date: new Date(state.currentStreak.end_date),
                       })}
                     </dd>
@@ -155,8 +155,8 @@ const StudentStreakPage = () => {
 
           <section className={styles.manage}>
             <div className={styles.manageHeading}>
-              <h2 className={styles.manageTitle}>{t('admin.streak.actions.title')}</h2>
-              <p className={styles.manageDescription}>{t('admin.streak.actions.description')}</p>
+              <h2 className={styles.manageTitle}>{t("admin.streak.actions.title")}</h2>
+              <p className={styles.manageDescription}>{t("admin.streak.actions.description")}</p>
             </div>
 
             <div className={styles.actions}>
@@ -168,7 +168,7 @@ const StudentStreakPage = () => {
               >
                 {mutations.start.isPending && <Loader />}
                 {!mutations.start.isPending && <PlayBoldIcon />}
-                {t('admin.streak.actions.start')}
+                {t("admin.streak.actions.start")}
               </Button>
 
               <Button
@@ -180,44 +180,44 @@ const StudentStreakPage = () => {
               >
                 {mutations.end.isPending && <Loader />}
                 {!mutations.end.isPending && <StopBoldIcon />}
-                {t('admin.streak.actions.end')}
+                {t("admin.streak.actions.end")}
               </Button>
             </div>
 
             {state.isActive && (
-              <p className={styles.note}>{t('admin.streak.actions.active-note')}</p>
+              <p className={styles.note}>{t("admin.streak.actions.active-note")}</p>
             )}
             {!state.isActive && (
-              <p className={styles.note}>{t('admin.streak.actions.inactive-note')}</p>
+              <p className={styles.note}>{t("admin.streak.actions.inactive-note")}</p>
             )}
 
-            {state.result === 'started' && (
+            {state.result === "started" && (
               <p className={styles.result} role="status" aria-live="polite">
-                {t('admin.streak.result.started')}
+                {t("admin.streak.result.started")}
               </p>
             )}
-            {state.result === 'ended' && (
+            {state.result === "ended" && (
               <p className={styles.result} role="status" aria-live="polite">
-                {t('admin.streak.result.ended')}
+                {t("admin.streak.result.ended")}
               </p>
             )}
-            {state.result === 'updated' && (
+            {state.result === "updated" && (
               <p className={styles.result} role="status" aria-live="polite">
-                {t('admin.streak.result.updated')}
+                {t("admin.streak.result.updated")}
               </p>
             )}
 
             {!!state.actionError && (
               <RequestError
                 error={state.actionError}
-                fallback={t('admin.streak.error.action')}
+                fallback={t("admin.streak.error.action")}
                 message={actionErrorMessage}
               />
             )}
 
             <form className={styles.form} noValidate onSubmit={functions.handleUpdateSubmit}>
               <Field>
-                <Field.Label htmlFor="streak-days">{t('admin.streak.update.label')}</Field.Label>
+                <Field.Label htmlFor="streak-days">{t("admin.streak.update.label")}</Field.Label>
                 <Input
                   id="streak-days"
                   name="days"
@@ -227,16 +227,16 @@ const StudentStreakPage = () => {
                   disabled={!state.isActive || state.isBusy}
                   aria-invalid={!!features.form.errors.days}
                   aria-describedby="streak-days-description streak-days-error"
-                  onChange={(event) => features.form.handleChange('days', event.target.value)}
-                  onBlur={() => features.form.handleBlur('days')}
+                  onChange={(event) => features.form.handleChange("days", event.target.value)}
+                  onBlur={() => features.form.handleBlur("days")}
                 />
                 <Field.Description id="streak-days-description">
-                  {state.isActive && t('admin.streak.validation.days')}
-                  {!state.isActive && t('admin.streak.update.unavailable')}
+                  {state.isActive && t("admin.streak.validation.days")}
+                  {!state.isActive && t("admin.streak.update.unavailable")}
                 </Field.Description>
                 {!!features.form.errors.days && (
                   <Field.Error id="streak-days-error">
-                    {t('admin.streak.validation.days')}
+                    {t("admin.streak.validation.days")}
                   </Field.Error>
                 )}
               </Field>
@@ -247,7 +247,7 @@ const StudentStreakPage = () => {
                 aria-busy={mutations.update.isPending}
               >
                 {mutations.update.isPending && <Loader />}
-                {t('admin.streak.update.submit')}
+                {t("admin.streak.update.submit")}
               </Button>
             </form>
           </section>
@@ -257,19 +257,19 @@ const StudentStreakPage = () => {
       <AlertDialog.Root open={state.isEndOpen} onOpenChange={functions.handleEndOpenChange}>
         <AlertDialog.Content>
           <AlertDialog.Header>
-            <AlertDialog.Title>{t('admin.streak.end.confirm.title')}</AlertDialog.Title>
+            <AlertDialog.Title>{t("admin.streak.end.confirm.title")}</AlertDialog.Title>
             <AlertDialog.Description>
-              {t('admin.streak.end.confirm.description')}
+              {t("admin.streak.end.confirm.description")}
             </AlertDialog.Description>
           </AlertDialog.Header>
           <AlertDialog.Footer>
-            <AlertDialog.Cancel>{t('action.cancel')}</AlertDialog.Cancel>
+            <AlertDialog.Cancel>{t("action.cancel")}</AlertDialog.Cancel>
             <AlertDialog.Action
               data-variant="danger"
               onClick={functions.handleConfirmEnd}
               disabled={!state.isActive || state.isBusy}
             >
-              {t('action.finish.title')}
+              {t("action.finish.title")}
             </AlertDialog.Action>
           </AlertDialog.Footer>
         </AlertDialog.Content>

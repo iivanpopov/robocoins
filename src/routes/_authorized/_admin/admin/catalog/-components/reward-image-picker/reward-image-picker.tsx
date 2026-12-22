@@ -1,15 +1,15 @@
-import { useTranslate } from '@kanjou/react'
-import { useId } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useId } from "react"
 
-import ImageBrokenBoldIcon from '~icons/ph/image-broken-bold'
-import LinkBoldIcon from '~icons/ph/link-bold'
-import UploadSimpleBoldIcon from '~icons/ph/upload-simple-bold'
+import ImageBrokenBoldIcon from "~icons/ph/image-broken-bold"
+import LinkBoldIcon from "~icons/ph/link-bold"
+import UploadSimpleBoldIcon from "~icons/ph/upload-simple-bold"
 
-import { Button, Field, Input } from '#/components/ui'
+import { Button, Field, Input } from "#/components/ui"
 
-import type { RewardImagePickerModel } from '../../-hooks/use-reward-image-picker'
+import type { RewardImagePickerModel } from "../../-hooks/use-reward-image-picker"
 
-import styles from './reward-image-picker.module.css'
+import styles from "./reward-image-picker.module.css"
 
 export interface RewardImagePickerProps {
   picker: RewardImagePickerModel
@@ -22,50 +22,50 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
 
   const disabled = isDisabled
   const fileActionLabel =
-    picker.state.selection?.kind === 'file'
-      ? t('admin.catalog.image.file.replace')
-      : t('admin.catalog.image.file.choose')
+    picker.state.selection?.kind === "file"
+      ? t("admin.catalog.image.file.replace")
+      : t("admin.catalog.image.file.choose")
   const linkErrorId = picker.state.linkError ? `${id}-error` : undefined
 
-  const handleLinkMode = () => picker.functions.handleModeChange('link')
-  const handleFileMode = () => picker.functions.handleModeChange('file')
+  const handleLinkMode = () => picker.functions.handleModeChange("link")
+  const handleFileMode = () => picker.functions.handleModeChange("file")
 
   return (
     <section className={styles.root}>
       <div className={styles.header}>
         <h2 id={`${id}-title`} className={styles.title}>
-          {t('admin.catalog.image.title')}
+          {t("admin.catalog.image.title")}
         </h2>
         {!!picker.state.selection && (
-          <span className={styles.badge}>{t('admin.catalog.image.unsaved')}</span>
+          <span className={styles.badge}>{t("admin.catalog.image.unsaved")}</span>
         )}
       </div>
       <div className={styles.modes} role="group" aria-labelledby={`${id}-title`}>
         <Button
           type="button"
-          aria-pressed={picker.state.mode === 'link'}
+          aria-pressed={picker.state.mode === "link"}
           className={styles.mode}
           disabled={disabled}
           onClick={handleLinkMode}
         >
           <LinkBoldIcon />
-          {t('admin.catalog.image.mode.link')}
+          {t("admin.catalog.image.mode.link")}
         </Button>
         <Button
           type="button"
-          aria-pressed={picker.state.mode === 'file'}
+          aria-pressed={picker.state.mode === "file"}
           className={styles.mode}
           disabled={disabled}
           onClick={handleFileMode}
         >
           <UploadSimpleBoldIcon />
-          {t('admin.catalog.image.mode.file')}
+          {t("admin.catalog.image.mode.file")}
         </Button>
       </div>
 
-      {picker.state.mode === 'link' && (
+      {picker.state.mode === "link" && (
         <div className={styles.panel}>
-          <Field.Label htmlFor={`${id}-url`}>{t('admin.catalog.image.link.label')}</Field.Label>
+          <Field.Label htmlFor={`${id}-url`}>{t("admin.catalog.image.link.label")}</Field.Label>
           <div className={styles.linkRow}>
             <Input
               id={`${id}-url`}
@@ -77,7 +77,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
               disabled={disabled}
               inputMode="url"
               autoComplete="off"
-              placeholder={t('admin.catalog.image.link.placeholder')}
+              placeholder={t("admin.catalog.image.link.placeholder")}
               aria-invalid={!!picker.state.linkError}
               aria-describedby={linkErrorId}
               onKeyDown={picker.functions.handleLinkKeyDown}
@@ -88,7 +88,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
               disabled={disabled || !picker.state.canApplyLink}
               onClick={picker.functions.handleApplyLink}
             >
-              {t('action.show')}
+              {t("action.show")}
             </Button>
           </div>
           <div role="alert" className={styles.notice}>
@@ -112,7 +112,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
         onChange={picker.functions.handleFileChange}
       />
 
-      {picker.state.mode === 'file' && (
+      {picker.state.mode === "file" && (
         <div className={styles.panel}>
           <Button
             type="button"
@@ -123,7 +123,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
             {fileActionLabel}
           </Button>
           <p id={`${id}-file-hint`} className={styles.hint}>
-            {t('admin.catalog.image.file.hint')}
+            {t("admin.catalog.image.file.hint")}
           </p>
           <div role="alert" className={styles.notice}>
             {!!picker.state.fileError && (
@@ -146,7 +146,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
             {picker.state.isPreviewBroken && <ImageBrokenBoldIcon />}
           </div>
           <div className={styles.previewDetails}>
-            <span className={styles.previewLabel}>{t('admin.catalog.image.selected')}</span>
+            <span className={styles.previewLabel}>{t("admin.catalog.image.selected")}</span>
             {!!picker.state.selection.fileName && (
               <span className={styles.fileName}>{picker.state.selection.fileName}</span>
             )}
@@ -154,14 +154,14 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
               <span className={styles.fileName}>{picker.state.selection.url}</span>
             )}
             <div className={styles.actions}>
-              {picker.state.selection.kind === 'link' && (
+              {picker.state.selection.kind === "link" && (
                 <Button
                   type="button"
                   variant="link"
                   disabled={disabled}
                   onClick={picker.functions.handleReplaceLink}
                 >
-                  {t('admin.catalog.image.link.replace')}
+                  {t("admin.catalog.image.link.replace")}
                 </Button>
               )}
               <Button
@@ -170,7 +170,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
                 disabled={disabled}
                 onClick={picker.functions.handleRemove}
               >
-                {t('action.delete')}
+                {t("action.delete")}
               </Button>
             </div>
           </div>
@@ -179,7 +179,7 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
 
       {picker.state.isPreviewBroken && (
         <p className={styles.error} role="alert">
-          {t('admin.catalog.image.error.preview')}
+          {t("admin.catalog.image.error.preview")}
         </p>
       )}
     </section>

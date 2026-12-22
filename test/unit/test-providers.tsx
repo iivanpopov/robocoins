@@ -1,10 +1,10 @@
-import { TranslateProvider } from '@kanjou/react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { DraftFunctions } from 'messageformat/functions'
-import { type ComponentProps, type ReactNode, useState } from 'react'
-import messages from 'virtual:kanjou/uk/common'
+import { TranslateProvider } from "@kanjou/react"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { DraftFunctions } from "messageformat/functions"
+import { type ComponentProps, type ReactNode, useState } from "react"
+import messages from "virtual:kanjou/uk/common"
 
-import { Toaster } from '#/components/ui/toast'
+import { Toaster } from "#/components/ui/toast"
 
 const TRANSLATION_FUNCTIONS = { ...DraftFunctions }
 const TRANSLATION_COMPONENTS = { br: () => <br /> }
@@ -25,7 +25,7 @@ export const createTestQueryClient = () => {
 export interface TestProvidersProps {
   children: ReactNode
   queryClient?: QueryClient
-  messages?: ComponentProps<typeof TranslateProvider>['messages']
+  messages?: ComponentProps<typeof TranslateProvider>["messages"]
 }
 
 export const TestProviders = ({

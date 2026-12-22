@@ -1,17 +1,17 @@
-import { useNavigate, useParams } from '@tanstack/react-router'
+import { useNavigate, useParams } from "@tanstack/react-router"
 
-import { useTeacherRecord } from './use-teacher-record'
+import { useTeacherRecord } from "./use-teacher-record"
 
 export const useTeacherProfilePage = () => {
   const navigate = useNavigate()
   const params = useParams({
-    from: '/_authorized/_admin/admin/people/teachers/$userId/',
+    from: "/_authorized/_admin/admin/people/teachers/$userId/",
   })
 
   const teacherData = useTeacherRecord(params.userId)
 
   const handleBack = () => {
-    void navigate({ to: '/admin/people/teachers' })
+    void navigate({ to: "/admin/people/teachers" })
   }
 
   return {

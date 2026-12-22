@@ -1,19 +1,18 @@
-import { useTranslate } from '@kanjou/react'
-import { useId, useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useId, useState } from "react"
 
-import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
+import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
 
-import { Checkbox, Field, InputGroup, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { InlineError } from '#/routes/-components/inline-error'
-import { UserCard } from '#/routes/-components/user-card'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
+import { Checkbox, Field, InputGroup, Loader } from "#/components/ui"
+import { cn } from "#/lib/cn"
+import { InlineError } from "#/routes/-components/inline-error"
+import { UserCard } from "#/routes/-components/user-card"
+import { UKRAINIAN_LOCALE } from "#/routes/-constants"
 
-import type { TeacherOption } from '../../-lib/teacher-option'
+import type { TeacherOption } from "../../-lib/teacher-option"
+import { TEACHER_ASSIGNMENT_MAX } from "../../../-constants"
 
-import { TEACHER_ASSIGNMENT_MAX } from '../../../-constants'
-
-import styles from './teacher-picker.module.css'
+import styles from "./teacher-picker.module.css"
 
 export interface TeacherPickerProps {
   options: TeacherOption[]
@@ -32,12 +31,12 @@ export interface TeacherPickerProps {
 export const TeacherPicker = (props: TeacherPickerProps) => {
   const t = useTranslate()
 
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState("")
 
   const labelId = useId()
   const searchId = useId()
 
-  const handleToggle = (userId: number, checked: boolean | 'indeterminate') => {
+  const handleToggle = (userId: number, checked: boolean | "indeterminate") => {
     if (props.isDisabled) return
     if (checked === true) {
       if (props.selectedIds.includes(userId) || props.selectedIds.length >= TEACHER_ASSIGNMENT_MAX)
@@ -62,12 +61,12 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
           {props.label}
         </span>
         <span className={styles.count}>
-          {t('admin.groups.teachers.picker.selected', { count: props.selectedIds.length })}
+          {t("admin.groups.teachers.picker.selected", { count: props.selectedIds.length })}
         </span>
       </div>
 
       <label className={styles.searchLabel} htmlFor={searchId}>
-        {t('admin.groups.teachers.picker.search-label')}
+        {t("admin.groups.teachers.picker.search-label")}
       </label>
       <InputGroup.Root>
         <InputGroup.Addon align="inline-start">
@@ -78,7 +77,7 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder={t('teachers.name')}
+          placeholder={t("teachers.name")}
           autoComplete="off"
           disabled={props.isDisabled}
         />
@@ -87,14 +86,14 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
       {!!props.isPending && <Loader />}
       {!!props.isError && (
         <InlineError onRetry={props.onRetry} isRetrying={props.isRetrying}>
-          {t('admin.groups.teachers.picker.error')}
+          {t("admin.groups.teachers.picker.error")}
         </InlineError>
       )}
       {!props.isPending && !props.isError && !props.options.length && (
-        <p className={styles.empty}>{t('teachers.empty')}</p>
+        <p className={styles.empty}>{t("teachers.empty")}</p>
       )}
       {!props.isPending && !props.isError && !!props.options.length && !filteredOptions.length && (
-        <p className={styles.empty}>{t('admin.groups.teachers.picker.search-empty')}</p>
+        <p className={styles.empty}>{t("admin.groups.teachers.picker.search-empty")}</p>
       )}
       {!props.isPending && !props.isError && !!filteredOptions.length && (
         <div className={styles.options}>
@@ -103,7 +102,7 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
             const isLimited = !isSelected && props.selectedIds.length >= TEACHER_ASSIGNMENT_MAX
             const optionId = `${searchId}-teacher-${option.userId}`
             const optionName =
-              option.name ?? t('admin.groups.teacher-unknown', { id: option.userId })
+              option.name ?? t("admin.groups.teacher-unknown", { id: option.userId })
             return (
               <UserCard.Root
                 key={option.userId}
@@ -113,7 +112,7 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
                 <UserCard.Avatar name={optionName} />
                 <UserCard.Content render={<Field.Label htmlFor={optionId} />}>
                   <UserCard.Name>{optionName}</UserCard.Name>
-                  <UserCard.Description>{t('role.teacher')}</UserCard.Description>
+                  <UserCard.Description>{t("role.teacher")}</UserCard.Description>
                 </UserCard.Content>
                 <Checkbox
                   id={optionId}
@@ -127,9 +126,9 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
         </div>
       )}
 
-      <Field.Description>{t('admin.groups.teachers.picker.limit')}</Field.Description>
+      <Field.Description>{t("admin.groups.teachers.picker.limit")}</Field.Description>
       {!!props.isInvalid && (
-        <Field.Error>{t('admin.groups.teachers.picker.validation')}</Field.Error>
+        <Field.Error>{t("admin.groups.teachers.picker.validation")}</Field.Error>
       )}
     </Field>
   )

@@ -1,17 +1,16 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
 
-import { IconButton, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components/inline-error'
-import { Page } from '#/routes/-components/page'
+import { IconButton, Loader } from "#/components/ui"
+import { InlineError } from "#/routes/-components/inline-error"
+import { Page } from "#/routes/-components/page"
 
-import { LeaderboardRow, OwnPlace, Podium } from '../-components/leaderboard'
+import { LeaderboardRow, OwnPlace, Podium } from "../-components/leaderboard"
+import { useLeaderboardPage } from "./-hooks/use-leaderboard-page"
 
-import { useLeaderboardPage } from './-hooks/use-leaderboard-page'
-
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const LEADERBOARD_MAX_RANK = 15
 
@@ -27,27 +26,27 @@ const LeaderboardPage = () => {
   return (
     <Page.Root render={<main />} className={styles.page}>
       <Page.Header align="end" position="center">
-        <IconButton nativeButton={false} render={<Link to="/" />} title={t('navigation.home')}>
+        <IconButton nativeButton={false} render={<Link to="/" />} title={t("navigation.home")}>
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
-          <Page.Title>{t('leaderboard.title')}</Page.Title>
-          <Page.Description>{t('leaderboard.description')}</Page.Description>
+          <Page.Title>{t("leaderboard.title")}</Page.Title>
+          <Page.Description>{t("leaderboard.description")}</Page.Description>
         </Page.Heading>
       </Page.Header>
       {queries.rank.isPending && (
-        <Loader grow role="status" aria-label={t('leaderboard.loading')} />
+        <Loader grow role="status" aria-label={t("leaderboard.loading")} />
       )}
       {queries.rank.isError && (
         <InlineError onRetry={functions.handleRetryRank} isRetrying={queries.rank.isFetching}>
-          {t('leaderboard.rank.error')}
+          {t("leaderboard.rank.error")}
         </InlineError>
       )}
       {queries.leaderboard.isPending && (
-        <Loader grow role="status" aria-label={t('leaderboard.loading')} />
+        <Loader grow role="status" aria-label={t("leaderboard.loading")} />
       )}
       {queries.leaderboard.isSuccess && !state.entries.length && (
-        <p className={styles.description}>{t('leaderboard.empty')}</p>
+        <p className={styles.description}>{t("leaderboard.empty")}</p>
       )}
       {!!state.entries.length && <Podium entries={state.entries} studentId={state.studentId} />}
       {!!state.ownEntry && state.ownEntry.rank > 3 && (
@@ -60,10 +59,10 @@ const LeaderboardPage = () => {
         </div>
       )}
       {queries.rank.isSuccess && !state.ownEntry && (
-        <p className={styles.description}>{t('leaderboard.unranked')}</p>
+        <p className={styles.description}>{t("leaderboard.unranked")}</p>
       )}
       {!!entries.length && (
-        <ol className={styles.list} aria-label={t('leaderboard.title')}>
+        <ol className={styles.list} aria-label={t("leaderboard.title")}>
           {entries.map((entry) => (
             <li
               key={entry.student_id}
@@ -76,13 +75,13 @@ const LeaderboardPage = () => {
       )}
       {queries.leaderboard.isError && (
         <InlineError onRetry={functions.handleRetry} isRetrying={queries.leaderboard.isFetching}>
-          {t('leaderboard.error')}
+          {t("leaderboard.error")}
         </InlineError>
       )}
     </Page.Root>
   )
 }
 
-export const Route = createFileRoute('/_authorized/_student/leaderboard/')({
+export const Route = createFileRoute("/_authorized/_student/leaderboard/")({
   component: LeaderboardPage,
 })

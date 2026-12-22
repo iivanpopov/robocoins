@@ -5,23 +5,22 @@ import {
   useEffect,
   useRef,
   useState,
-} from 'react'
-import * as v from 'valibot'
+} from "react"
+import * as v from "valibot"
 
-import type { RewardImageError, RewardImageMode, RewardImageSelection } from '../-lib/reward-draft'
-
-import { RewardImageLinkSchema } from '../-schemas'
+import type { RewardImageError, RewardImageMode, RewardImageSelection } from "../-lib/reward-draft"
+import { RewardImageLinkSchema } from "../-schemas"
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024
-const IMAGE_TYPE_PREFIX = 'image/'
+const IMAGE_TYPE_PREFIX = "image/"
 
 export const useRewardImagePicker = () => {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const linkInputRef = useRef<HTMLInputElement>(null)
   const objectUrlRef = useRef<string | null>(null)
 
-  const [mode, setMode] = useState<RewardImageMode>('link')
-  const [linkValue, setLinkValue] = useState('')
+  const [mode, setMode] = useState<RewardImageMode>("link")
+  const [linkValue, setLinkValue] = useState("")
   const [selection, setSelection] = useState<RewardImageSelection | null>(null)
   const [linkError, setLinkError] = useState<RewardImageError | null>(null)
   const [fileError, setFileError] = useState<RewardImageError | null>(null)
@@ -56,7 +55,7 @@ export const useRewardImagePicker = () => {
   const handleLinkValueChange = (value: string) => {
     setLinkValue(value)
     setLinkError(null)
-    if (selection?.kind !== 'link') return
+    if (selection?.kind !== "link") return
 
     setSelection(null)
     setIsPreviewBroken(false)
@@ -65,18 +64,18 @@ export const useRewardImagePicker = () => {
   const handleApplyLink = () => {
     const result = v.safeParse(RewardImageLinkSchema, linkValue)
     if (!result.success) {
-      setLinkError('admin.catalog.image.error.link')
+      setLinkError("admin.catalog.image.error.link")
       return
     }
 
     revokeObjectUrl()
-    setSelection({ kind: 'link', url: result.output })
+    setSelection({ kind: "link", url: result.output })
     setLinkError(null)
     setIsPreviewBroken(false)
   }
 
   const handleLinkKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key !== 'Enter' || event.nativeEvent.isComposing || event.keyCode === 229) return
+    if (event.key !== "Enter" || event.nativeEvent.isComposing || event.keyCode === 229) return
 
     event.preventDefault()
     if (linkValue.trim()) handleApplyLink()
@@ -88,22 +87,22 @@ export const useRewardImagePicker = () => {
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
-    event.target.value = ''
+    event.target.value = ""
     if (!file) return
 
     if (!file.type.startsWith(IMAGE_TYPE_PREFIX)) {
-      setFileError('admin.catalog.image.error.file-type')
+      setFileError("admin.catalog.image.error.file-type")
       return
     }
     if (file.size > MAX_IMAGE_SIZE) {
-      setFileError('admin.catalog.image.error.file-size')
+      setFileError("admin.catalog.image.error.file-size")
       return
     }
 
     revokeObjectUrl()
     const url = URL.createObjectURL(file)
     objectUrlRef.current = url
-    setSelection({ kind: 'file', url, fileName: file.name })
+    setSelection({ kind: "file", url, fileName: file.name })
     setFileError(null)
     setIsPreviewBroken(false)
   }
@@ -116,7 +115,7 @@ export const useRewardImagePicker = () => {
 
   const handleRemove = () => {
     clearSelection()
-    setLinkValue('')
+    setLinkValue("")
     setLinkError(null)
     setFileError(null)
   }

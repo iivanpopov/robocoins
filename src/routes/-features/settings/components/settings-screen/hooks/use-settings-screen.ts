@@ -1,12 +1,12 @@
-import { setUser } from '@sentry/react'
-import { useQueryClient } from '@tanstack/react-query'
+import { setUser } from "@sentry/react"
+import { useQueryClient } from "@tanstack/react-query"
 
-import { useLogoutAuthLogoutPost } from '#/api/hooks/useLogoutAuthLogoutPost'
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { usePrefersReducedMotion } from '#/hooks/use-reduced-motion'
-import { setReducedMotion } from '#/lib/motion'
-import { clearStudentStorage } from '#/routes/-lib/auth-storage'
-import { isSessionError } from '#/routes/-lib/request-error'
+import { useLogoutAuthLogoutPost } from "#/api/hooks/useLogoutAuthLogoutPost"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { usePrefersReducedMotion } from "#/hooks/use-reduced-motion"
+import { setReducedMotion } from "#/lib/motion"
+import { clearStudentStorage } from "#/routes/-lib/auth-storage"
+import { isSessionError } from "#/routes/-lib/request-error"
 
 export const useSettingsScreen = () => {
   const logoutDialog = useDisclosure()
@@ -29,7 +29,7 @@ export const useSettingsScreen = () => {
     queryClient.clear()
     setUser(null)
     clearStudentStorage()
-    window.location.replace('/login')
+    window.location.replace("/login")
   }
 
   const handleLogoutDialogOpenChange = (isOpen: boolean) => {

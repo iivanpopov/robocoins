@@ -1,4 +1,4 @@
-import * as v from 'valibot'
+import * as v from "valibot"
 
 export interface StorageStoreOptions<Value> {
   key: string
@@ -23,7 +23,7 @@ export const createStorageStore = <Value>(
   let isStorageListenerAttached = false
 
   const readRaw = (): string | null => {
-    if (typeof window === 'undefined') return null
+    if (typeof window === "undefined") return null
     try {
       return window.localStorage.getItem(options.key)
     } catch {
@@ -61,12 +61,12 @@ export const createStorageStore = <Value>(
   }
 
   const set = (next: Value | ((prev: Value) => Value)): boolean => {
-    const candidate = typeof next === 'function' ? (next as (prev: Value) => Value)(get()) : next
+    const candidate = typeof next === "function" ? (next as (prev: Value) => Value)(get()) : next
     const result = v.safeParse(options.schema, candidate)
     if (!result.success) return false
 
     const serialized = JSON.stringify(result.output)
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       try {
         window.localStorage.setItem(options.key, serialized)
       } catch {
@@ -81,8 +81,8 @@ export const createStorageStore = <Value>(
   }
 
   const subscribe = (listener: () => void) => {
-    if (typeof window !== 'undefined' && !isStorageListenerAttached) {
-      window.addEventListener('storage', handleWindowStorage)
+    if (typeof window !== "undefined" && !isStorageListenerAttached) {
+      window.addEventListener("storage", handleWindowStorage)
       isStorageListenerAttached = true
     }
 
@@ -90,8 +90,8 @@ export const createStorageStore = <Value>(
 
     return () => {
       listeners.delete(listener)
-      if (!listeners.size && typeof window !== 'undefined' && isStorageListenerAttached) {
-        window.removeEventListener('storage', handleWindowStorage)
+      if (!listeners.size && typeof window !== "undefined" && isStorageListenerAttached) {
+        window.removeEventListener("storage", handleWindowStorage)
         isStorageListenerAttached = false
       }
     }

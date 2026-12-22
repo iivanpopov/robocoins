@@ -1,14 +1,14 @@
-import { useNavigate, useParams } from '@tanstack/react-router'
+import { useNavigate, useParams } from "@tanstack/react-router"
 
-import { useGetUsersUsersGet } from '#/api/hooks/useGetUsersUsersGet'
-import { isNotFoundError } from '#/routes/-lib/request-error'
+import { useGetUsersUsersGet } from "#/api/hooks/useGetUsersUsersGet"
+import { isNotFoundError } from "#/routes/-lib/request-error"
 
-import { useGroupWithCourse } from './use-group-with-course'
+import { useGroupWithCourse } from "./use-group-with-course"
 
 export const useGroupDetailsPage = () => {
   const navigate = useNavigate()
   const params = useParams({
-    from: '/_authorized/_admin/admin/groups/$groupId/',
+    from: "/_authorized/_admin/admin/groups/$groupId/",
   })
 
   const groupId = params.groupId
@@ -17,7 +17,7 @@ export const useGroupDetailsPage = () => {
   const usersQuery = useGetUsersUsersGet()
 
   const handleBack = () => {
-    void navigate({ to: '/admin' })
+    void navigate({ to: "/admin" })
   }
 
   const handleRetry = () => {

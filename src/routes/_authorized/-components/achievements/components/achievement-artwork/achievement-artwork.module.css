@@ -10,22 +10,22 @@
     object-fit: contain;
   }
 
-  &[data-earned='false'] img {
+  &[data-earned="false"] img {
     opacity: 0.45;
     filter: grayscale(0.9);
   }
 
-  &[data-size='sm'] {
+  &[data-size="sm"] {
     width: 2.5rem;
     height: 2.5rem;
   }
 
-  &[data-size='md'] {
+  &[data-size="md"] {
     width: 4rem;
     height: 4rem;
   }
 
-  &[data-size='lg'] {
+  &[data-size="lg"] {
     width: 6rem;
     height: 6rem;
   }

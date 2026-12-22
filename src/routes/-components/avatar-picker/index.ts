@@ -1,2 +1,2 @@
-export { AvatarPicker } from './avatar-picker'
-export type { AvatarPickerProps } from './avatar-picker'
+export { AvatarPicker } from "./avatar-picker"
+export type { AvatarPickerProps } from "./avatar-picker"

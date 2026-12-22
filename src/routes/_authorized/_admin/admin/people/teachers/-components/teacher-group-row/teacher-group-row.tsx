@@ -1,11 +1,10 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+import UsersThreeBoldIcon from "~icons/ph/users-three-bold"
 
-import type { TeacherGroupProfile } from '#/api/types'
-
-import { LearningCard } from '#/routes/-components/learning-card'
-import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import type { TeacherGroupProfile } from "#/api/types"
+import { LearningCard } from "#/routes/-components/learning-card"
+import { formatGroupSchedule } from "#/routes/-lib/parse-group-schedule"
 
 export interface TeacherGroupRowProps {
   group: TeacherGroupProfile

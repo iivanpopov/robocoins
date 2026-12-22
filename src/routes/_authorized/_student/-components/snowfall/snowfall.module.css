@@ -19,19 +19,19 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-reduced-motion='true']) .action.action {
+  html:not([data-reduced-motion="true"]) .action.action {
     display: inline-flex;
     align-self: flex-end;
     margin-block-start: calc(-1 * var(--spacing-xl));
     font-size: 0.75rem;
   }
 
-  html:not([data-reduced-motion='true']) .flake {
+  html:not([data-reduced-motion="true"]) .flake {
     inset-block-start: 0;
     animation: fall var(--flake-duration) linear var(--flake-delay) infinite;
   }
 
-  html:not([data-reduced-motion='true']) .root[data-paused] .flake {
+  html:not([data-reduced-motion="true"]) .root[data-paused] .flake {
     animation-play-state: paused;
   }
 }

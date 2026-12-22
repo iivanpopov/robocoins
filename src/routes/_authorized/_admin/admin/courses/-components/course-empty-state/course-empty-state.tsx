@@ -1,10 +1,9 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react"
 
-import type { IconComponent } from '#/types/icon-component'
+import type { IconComponent } from "#/types/icon-component"
+import { cn } from "#/lib/cn"
 
-import { cn } from '#/lib/cn'
-
-import styles from './course-empty-state.module.css'
+import styles from "./course-empty-state.module.css"
 
 export interface CourseEmptyStateProps {
   icon: IconComponent

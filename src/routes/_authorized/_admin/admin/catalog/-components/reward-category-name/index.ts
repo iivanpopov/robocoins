@@ -1,1 +1,1 @@
-export * from './reward-category-name'
+export * from "./reward-category-name"

@@ -1,16 +1,15 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'
+import CheckCircleBoldIcon from "~icons/ph/check-circle-bold"
 
-import type { CoinAchievementProgressItem } from '#/api/types'
+import type { CoinAchievementProgressItem } from "#/api/types"
+import { cn } from "#/lib/cn"
+import { clampAchievementProgress } from "#/routes/_authorized/-lib/clamp-achievement-progress"
 
-import { cn } from '#/lib/cn'
-import { clampAchievementProgress } from '#/routes/_authorized/-lib/clamp-achievement-progress'
+import { AchievementArtwork } from "../achievement-artwork"
+import { AchievementStatus } from "../achievement-status"
 
-import { AchievementArtwork } from '../achievement-artwork'
-import { AchievementStatus } from '../achievement-status'
-
-import styles from './achievement-showcase-item.module.css'
+import styles from "./achievement-showcase-item.module.css"
 
 export interface AchievementShowcaseItemProps {
   achievement: CoinAchievementProgressItem
@@ -46,7 +45,7 @@ export const AchievementShowcaseItem = ({
           {achievement.earned && (
             <span className={styles.earned}>
               <CheckCircleBoldIcon />
-              {t('achievements.earned')}
+              {t("achievements.earned")}
             </span>
           )}
         </div>

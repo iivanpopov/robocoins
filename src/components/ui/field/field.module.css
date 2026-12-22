@@ -4,7 +4,7 @@
   gap: var(--spacing-sm);
   width: 100%;
 
-  &[data-orientation='horizontal'] {
+  &[data-orientation="horizontal"] {
     flex-direction: row;
     gap: var(--spacing-md);
     align-items: center;
@@ -30,11 +30,11 @@
   margin-bottom: var(--spacing-xs);
   font-weight: 600;
 
-  &[data-variant='legend'] {
+  &[data-variant="legend"] {
     font-size: 1rem;
   }
 
-  &[data-variant='label'] {
+  &[data-variant="label"] {
     font-size: 0.875rem;
   }
 }
@@ -64,14 +64,14 @@
   font-weight: 400;
   color: var(--error-text);
 
-  &:has(> [aria-hidden='true']) {
+  &:has(> [aria-hidden="true"]) {
     display: flex;
     gap: var(--spacing-xs);
     align-items: flex-start;
     line-height: 1.25rem;
   }
 
-  & > [aria-hidden='true'] {
+  & > [aria-hidden="true"] {
     flex-shrink: 0;
     margin-block-start: calc((1lh - 1em) / 2);
     font-size: 1rem;

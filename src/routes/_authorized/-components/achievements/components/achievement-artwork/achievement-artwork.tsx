@@ -1,18 +1,18 @@
-import { cn } from '#/lib/cn'
+import { cn } from "#/lib/cn"
 
-import { getAchievementArtworkUrl } from '../../lib/get-achievement-artwork'
+import { getAchievementArtworkUrl } from "../../lib/get-achievement-artwork"
 
-import styles from './achievement-artwork.module.css'
+import styles from "./achievement-artwork.module.css"
 
 export interface AchievementArtworkProps {
   requiredCoins: number | null
-  size?: 'sm' | 'md' | 'lg'
+  size?: "sm" | "md" | "lg"
   isEarned?: boolean
   className?: string
 }
 
 export const AchievementArtwork = ({
-  size = 'md',
+  size = "md",
   isEarned,
   className,
   requiredCoins,

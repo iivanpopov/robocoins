@@ -24,11 +24,11 @@
   color: var(--muted-foreground);
 }
 
-.categoryAction[data-tone='error'] {
+.categoryAction[data-tone="error"] {
   color: var(--error-text);
 }
 
-.categoryAction > [aria-hidden='true'] {
+.categoryAction > [aria-hidden="true"] {
   font-size: 1rem;
 }
 

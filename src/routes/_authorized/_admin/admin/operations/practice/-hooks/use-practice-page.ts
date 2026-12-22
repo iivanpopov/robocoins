@@ -1,31 +1,30 @@
-import { useQueries, useQueryClient } from '@tanstack/react-query'
-import { useNavigate, useSearch } from '@tanstack/react-router'
-import { useRef, useState } from 'react'
+import { useQueries, useQueryClient } from "@tanstack/react-query"
+import { useNavigate, useSearch } from "@tanstack/react-router"
+import { useRef, useState } from "react"
 
-import type { GroupPracticeAwardResponse } from '#/api/types'
+import type { GroupPracticeAwardResponse } from "#/api/types"
+import { awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost } from "#/api/clients/awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost"
+import { useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost } from "#/api/hooks/useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost"
+import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
+import { useGetGroupByIdGroupIdGroupIdGet } from "#/api/hooks/useGetGroupByIdGroupIdGroupIdGet"
+import { getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions } from "#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet"
+import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from "#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { UKRAINIAN_LOCALE } from "#/routes/-constants"
+import { invalidateStudentBalanceQueries } from "#/routes/_authorized/-lib/invalidate-student-balance-queries"
+import { getStudentTransactionsQueryOptions } from "#/routes/_authorized/_admin/admin/-lib/get-student-transactions-query-options"
+import { isUnknownResultError } from "#/routes/_authorized/_admin/admin/-lib/is-unknown-result-error"
+import { runWithTimeout } from "#/routes/_authorized/_admin/admin/-lib/run-with-timeout"
 
-import { awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost } from '#/api/clients/awardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost'
-import { useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost } from '#/api/hooks/useAwardGroupPracticeCompletedGroupIdGroupIdPracticeCompletedPost'
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
-import { useGetGroupByIdGroupIdGroupIdGet } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
-import { getGroupsByCourseIdGroupCourseCourseIdGetQueryOptions } from '#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet'
-import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
-import { invalidateStudentBalanceQueries } from '#/routes/_authorized/-lib/invalidate-student-balance-queries'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_admin/admin/-lib/get-student-transactions-query-options'
-import { isUnknownResultError } from '#/routes/_authorized/_admin/admin/-lib/is-unknown-result-error'
-import { runWithTimeout } from '#/routes/_authorized/_admin/admin/-lib/run-with-timeout'
-
-import { GROUP_FILTER_ALL } from '../../../-constants'
+import { GROUP_FILTER_ALL } from "../../../-constants"
 
 export const usePracticePage = () => {
   const search = useSearch({
-    from: '/_authorized/_admin/admin/operations/practice/',
+    from: "/_authorized/_admin/admin/operations/practice/",
   })
   const navigate = useNavigate()
 
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState("")
   const [courseFilter, setCourseFilter] = useState(GROUP_FILTER_ALL)
   const confirmDialog = useDisclosure()
   const [awardResult, setAwardResult] = useState<GroupPracticeAwardResponse | null>(null)
@@ -90,7 +89,7 @@ export const usePracticePage = () => {
 
     resetSelectionState()
     void navigate({
-      to: '/admin/operations/practice',
+      to: "/admin/operations/practice",
       search: { groupId },
       replace: true,
     })
@@ -100,7 +99,7 @@ export const usePracticePage = () => {
     if (isAwardingRef.current || isAwarding || unknownResult) return
 
     resetSelectionState()
-    void navigate({ to: '/admin/operations/practice', search: {}, replace: true })
+    void navigate({ to: "/admin/operations/practice", search: {}, replace: true })
   }
 
   const handleRetryCourses = () => {

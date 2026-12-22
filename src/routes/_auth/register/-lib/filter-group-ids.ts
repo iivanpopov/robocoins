@@ -1,4 +1,4 @@
-import type { CourseResponse } from '#/api/types'
+import type { CourseResponse } from "#/api/types"
 
 export const filterGroupIdsByCourses = (
   courses: CourseResponse[],

@@ -1,7 +1,6 @@
-import type { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
-
-import { getKyivDate, getKyivWeekday, kyivWallClockToEpoch } from '#/lib/date'
-import { Weekday } from '#/routes/-constants'
+import type { parseGroupSchedule } from "#/routes/-lib/parse-group-schedule"
+import { getKyivDate, getKyivWeekday, kyivWallClockToEpoch } from "#/lib/date"
+import { Weekday } from "#/routes/-constants"
 
 const WEEKDAYS = [
   Weekday.Sunday,

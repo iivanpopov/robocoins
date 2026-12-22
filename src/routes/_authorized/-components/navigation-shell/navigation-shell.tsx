@@ -1,14 +1,12 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react"
+import { useTranslate } from "@kanjou/react"
 
-import { useTranslate } from '@kanjou/react'
+import { Navbar } from "#/components/ui"
 
-import { Navbar } from '#/components/ui'
+import type { NavigationItem } from "./lib/get-active-path"
+import { useNavigationShell } from "./hooks/use-navigation-shell"
 
-import type { NavigationItem } from './lib/get-active-path'
-
-import { useNavigationShell } from './hooks/use-navigation-shell'
-
-import styles from './navigation-shell.module.css'
+import styles from "./navigation-shell.module.css"
 
 export interface NavigationShellProps {
   items: readonly NavigationItem[]
@@ -25,7 +23,7 @@ export const NavigationShell = ({ items, children }: NavigationShellProps) => {
       <main className={styles.content} data-navigation-scroll>
         {children}
       </main>
-      <Navbar.Root aria-label={t('navbar.label')} className={styles.navbar}>
+      <Navbar.Root aria-label={t("navbar.label")} className={styles.navbar}>
         {items.map((item) => (
           <Navbar.Item
             key={item.to}

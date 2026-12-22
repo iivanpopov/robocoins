@@ -1,8 +1,8 @@
-import * as v from 'valibot'
+import * as v from "valibot"
 
-import { GROUP_NAME_PATTERN } from '#/routes/-lib/parse-group-schedule'
+import { GROUP_NAME_PATTERN } from "#/routes/-lib/parse-group-schedule"
 
-import { TEACHER_ASSIGNMENT_MAX } from '../../-constants'
+import { TEACHER_ASSIGNMENT_MAX } from "../../-constants"
 
 export const GroupIdParamsSchema = v.object({
   groupId: v.pipe(

@@ -1,10 +1,9 @@
-import { useTranslate } from '@kanjou/react'
-import { Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { Link } from "@tanstack/react-router"
 
-import type { CourseCategoryKey, CourseGroupResponse } from '#/api/types'
-
-import { LearningCard } from '#/routes/-components/learning-card'
-import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import type { CourseCategoryKey, CourseGroupResponse } from "#/api/types"
+import { LearningCard } from "#/routes/-components/learning-card"
+import { formatGroupSchedule } from "#/routes/-lib/parse-group-schedule"
 
 export interface CourseGroupRowProps {
   group: CourseGroupResponse
@@ -23,7 +22,7 @@ export const CourseGroupRow = ({ className, group, category }: CourseGroupRowPro
           <Link
             to="/admin/groups/$groupId"
             params={{ groupId: group.id }}
-            aria-label={t('admin.groups.open', { name: groupLabel })}
+            aria-label={t("admin.groups.open", { name: groupLabel })}
           />
         }
       >

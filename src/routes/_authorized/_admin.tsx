@@ -1,31 +1,31 @@
-import { TranslateProvider } from '@kanjou/react'
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
-import messages from 'virtual:kanjou/uk/admin'
+import { TranslateProvider } from "@kanjou/react"
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router"
+import messages from "virtual:kanjou/uk/admin"
 
-import GearBoldIcon from '~icons/ph/gear-bold'
-import GraduationCapBoldIcon from '~icons/ph/graduation-cap-bold'
-import MedalBoldIcon from '~icons/ph/medal-bold'
-import StorefrontBoldIcon from '~icons/ph/storefront-bold'
-import UsersThreeBoldIcon from '~icons/ph/users-three-bold'
+import GearBoldIcon from "~icons/ph/gear-bold"
+import GraduationCapBoldIcon from "~icons/ph/graduation-cap-bold"
+import MedalBoldIcon from "~icons/ph/medal-bold"
+import StorefrontBoldIcon from "~icons/ph/storefront-bold"
+import UsersThreeBoldIcon from "~icons/ph/users-three-bold"
 
-import { getHomePathByRole } from '#/routes/-lib/get-home-path'
+import { getHomePathByRole } from "#/routes/-lib/get-home-path"
 
-import { type NavigationItem, NavigationShell } from './-components/navigation-shell'
+import { type NavigationItem, NavigationShell } from "./-components/navigation-shell"
 
 const ADMIN_NAVIGATION_ITEMS = [
-  { to: '/admin/settings', Icon: GearBoldIcon, label: 'navbar.settings' },
-  { to: '/admin', Icon: GraduationCapBoldIcon, label: 'navbar.learning' },
+  { to: "/admin/settings", Icon: GearBoldIcon, label: "navbar.settings" },
+  { to: "/admin", Icon: GraduationCapBoldIcon, label: "navbar.learning" },
   {
-    to: '/admin/people',
-    path: '/admin/people/students',
+    to: "/admin/people",
+    path: "/admin/people/students",
     Icon: UsersThreeBoldIcon,
-    label: 'people.title',
+    label: "people.title",
   },
-  { to: '/admin/catalog', Icon: StorefrontBoldIcon, label: 'navbar.catalog' },
+  { to: "/admin/catalog", Icon: StorefrontBoldIcon, label: "navbar.catalog" },
   {
-    to: '/admin/achievements',
+    to: "/admin/achievements",
     Icon: MedalBoldIcon,
-    label: 'navbar.achievements',
+    label: "navbar.achievements",
   },
 ] as const satisfies readonly NavigationItem[]
 
@@ -39,11 +39,11 @@ const AdminLayout = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_admin')({
+export const Route = createFileRoute("/_authorized/_admin")({
   component: AdminLayout,
   beforeLoad: (props) => {
     if (!props.context.user?.role) return
-    if (props.context.user.role === 'admin') return
+    if (props.context.user.role === "admin") return
 
     throw redirect({ to: getHomePathByRole(props.context.user.role) })
   },

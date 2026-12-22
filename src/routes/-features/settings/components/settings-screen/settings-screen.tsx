@@ -1,20 +1,17 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react"
+import { useTranslate } from "@kanjou/react"
 
-import { useTranslate } from '@kanjou/react'
+import SignOutBoldIcon from "~icons/ph/sign-out-bold"
 
-import SignOutBoldIcon from '~icons/ph/sign-out-bold'
+import type { GoogleSettingsNotice } from "#/routes/-features/google-oauth"
+import { AlertDialog, Button, Checkbox, Field, Loader } from "#/components/ui"
+import { InlineError } from "#/routes/-components/inline-error"
+import { Page } from "#/routes/-components/page"
 
-import type { GoogleSettingsNotice } from '#/routes/-features/google-oauth'
+import { GoogleAccountSettings } from "../google-account-settings"
+import { useSettingsScreen } from "./hooks/use-settings-screen"
 
-import { AlertDialog, Button, Checkbox, Field, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components/inline-error'
-import { Page } from '#/routes/-components/page'
-
-import { GoogleAccountSettings } from '../google-account-settings'
-
-import { useSettingsScreen } from './hooks/use-settings-screen'
-
-import styles from './settings-screen.module.css'
+import styles from "./settings-screen.module.css"
 
 export interface SettingsScreenProps {
   userId: number | null
@@ -31,20 +28,20 @@ export const SettingsScreen = ({ userId, googleNotice, signInPrefix }: SettingsS
     <Page.Root className={styles.root}>
       <Page.Header>
         <Page.Heading>
-          <Page.Title>{t('navbar.settings')}</Page.Title>
+          <Page.Title>{t("navbar.settings")}</Page.Title>
         </Page.Heading>
       </Page.Header>
 
       {userId !== null && (
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>{t('settings.section.sign-in')}</h2>
+          <h2 className={styles.sectionTitle}>{t("settings.section.sign-in")}</h2>
           {signInPrefix}
           <GoogleAccountSettings key={userId} userId={userId} googleNotice={googleNotice} />
         </section>
       )}
 
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>{t('settings.section.appearance')}</h2>
+        <h2 className={styles.sectionTitle}>{t("settings.section.appearance")}</h2>
         <Field orientation="horizontal">
           <Checkbox
             id="settings-animations"
@@ -55,18 +52,18 @@ export const SettingsScreen = ({ userId, googleNotice, signInPrefix }: SettingsS
             aria-describedby="settings-animations-description"
           />
           <Field.Label htmlFor="settings-animations" className={styles.checkboxLabel}>
-            {t('settings.animations.disable')}
+            {t("settings.animations.disable")}
           </Field.Label>
         </Field>
         {state.isSystemReducedMotion && (
           <Field.Description id="settings-animations-description">
-            {t('settings.animations.system')}
+            {t("settings.animations.system")}
           </Field.Description>
         )}
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>{t('settings.section.session')}</h2>
+        <h2 className={styles.sectionTitle}>{t("settings.section.session")}</h2>
         <AlertDialog.Root
           open={state.isLogoutDialogOpen}
           onOpenChange={functions.handleLogoutDialogOpenChange}
@@ -76,19 +73,19 @@ export const SettingsScreen = ({ userId, googleNotice, signInPrefix }: SettingsS
             disabled={mutations.logout.isPending}
           >
             <SignOutBoldIcon />
-            {t('settings.logout')}
+            {t("settings.logout")}
           </AlertDialog.Trigger>
           <AlertDialog.Content>
             <AlertDialog.Header>
-              <AlertDialog.Title>{t('settings.logout.confirm.title')}</AlertDialog.Title>
+              <AlertDialog.Title>{t("settings.logout.confirm.title")}</AlertDialog.Title>
               <AlertDialog.Description>
-                {t('settings.logout.confirm.description')}
+                {t("settings.logout.confirm.description")}
               </AlertDialog.Description>
             </AlertDialog.Header>
-            {mutations.logout.isError && <InlineError>{t('settings.logout.error')}</InlineError>}
+            {mutations.logout.isError && <InlineError>{t("settings.logout.error")}</InlineError>}
             <AlertDialog.Footer>
               <AlertDialog.Cancel disabled={mutations.logout.isPending}>
-                {t('action.cancel')}
+                {t("action.cancel")}
               </AlertDialog.Cancel>
               <AlertDialog.Action
                 data-variant="danger"
@@ -97,7 +94,7 @@ export const SettingsScreen = ({ userId, googleNotice, signInPrefix }: SettingsS
                 aria-busy={mutations.logout.isPending}
               >
                 {mutations.logout.isPending && <Loader />}
-                {t('settings.logout')}
+                {t("settings.logout")}
               </AlertDialog.Action>
             </AlertDialog.Footer>
           </AlertDialog.Content>

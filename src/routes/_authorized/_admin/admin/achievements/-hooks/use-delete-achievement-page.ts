@@ -1,20 +1,19 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { useParams } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useQueryClient } from "@tanstack/react-query"
+import { useParams } from "@tanstack/react-router"
+import { useState } from "react"
 
-import type { AchievementResponse } from '#/api/types'
-
-import { useDeleteCoinEarningAchievementAchievementsAchievementIdDelete } from '#/api/hooks/useDeleteCoinEarningAchievementAchievementsAchievementIdDelete'
+import type { AchievementResponse } from "#/api/types"
+import { useDeleteCoinEarningAchievementAchievementsAchievementIdDelete } from "#/api/hooks/useDeleteCoinEarningAchievementAchievementsAchievementIdDelete"
 import {
   getAchievementsAchievementsGetQueryKey,
   useGetAchievementsAchievementsGet,
-} from '#/api/hooks/useGetAchievementsAchievementsGet'
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { invalidateQueries } from '#/lib/invalidate-queries'
+} from "#/api/hooks/useGetAchievementsAchievementsGet"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { invalidateQueries } from "#/lib/invalidate-queries"
 
 export const useDeleteAchievementPage = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/achievements/$achievementId/delete/',
+    from: "/_authorized/_admin/admin/achievements/$achievementId/delete/",
   })
 
   const dialog = useDisclosure()
@@ -45,7 +44,7 @@ export const useDeleteAchievementPage = () => {
       await deleteMutation.mutateAsync({ path: { achievement_id: achievement.id } })
       await invalidateQueries(queryClient, [
         getAchievementsAchievementsGetQueryKey(),
-        [{ url: '/student/:student_id/achievements' }],
+        [{ url: "/student/:student_id/achievements" }],
       ])
     } catch {
       setDeletedAchievement(null)

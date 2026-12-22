@@ -1,12 +1,12 @@
-import { useParams } from '@tanstack/react-router'
+import { useParams } from "@tanstack/react-router"
 
-import { useGetGroupsByCourseIdGroupCourseCourseIdGet } from '#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet'
+import { useGetGroupsByCourseIdGroupCourseCourseIdGet } from "#/api/hooks/useGetGroupsByCourseIdGroupCourseCourseIdGet"
 
-import { useCourseRecord } from './use-course-record'
+import { useCourseRecord } from "./use-course-record"
 
 export const useCourseDetailsPage = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/courses/$courseId/',
+    from: "/_authorized/_admin/admin/courses/$courseId/",
   })
 
   const courseId = params.courseId

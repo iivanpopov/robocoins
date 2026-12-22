@@ -1,1 +1,1 @@
-export * from './teacher-registration-result'
+export * from "./teacher-registration-result"

@@ -1,6 +1,6 @@
-import { UKRAINIAN_LOCALE } from '#/routes/-constants'
+import { UKRAINIAN_LOCALE } from "#/routes/-constants"
 
-import type { StudentGroup } from './combine-course-groups'
+import type { StudentGroup } from "./combine-course-groups"
 
 export const getStudentCourseNames = (
   courseNames: string[],

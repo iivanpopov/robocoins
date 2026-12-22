@@ -1,1 +1,1 @@
-export * from './membership-result-panel'
+export * from "./membership-result-panel"

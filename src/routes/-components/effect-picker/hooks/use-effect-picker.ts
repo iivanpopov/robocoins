@@ -1,18 +1,18 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
 import {
   type AvailableAvatarRing,
   AVATAR_RING_CATALOGUE,
   type AvatarRing,
-} from '#/routes/-constants'
-import { isAvatarRingAvailable } from '#/routes/-lib/avatar-ring'
+} from "#/routes/-constants"
+import { isAvatarRingAvailable } from "#/routes/-lib/avatar-ring"
 
 const RING_LABEL_KEYS = {
-  none: 'profile.edit.ring.none',
-  outline: 'profile.edit.ring.outline',
-  double: 'profile.edit.ring.double',
-  orbital: 'profile.edit.ring.orbital',
-  star: 'profile.edit.ring.star',
+  none: "profile.edit.ring.none",
+  outline: "profile.edit.ring.outline",
+  double: "profile.edit.ring.double",
+  orbital: "profile.edit.ring.orbital",
+  star: "profile.edit.ring.star",
 } as const
 
 export interface UseEffectPickerOptions {
@@ -26,10 +26,10 @@ export const useEffectPicker = (options: UseEffectPickerOptions) => {
   const t = useTranslate()
 
   const getStatusLabel = (isLocked: boolean) => {
-    if (isLocked) return t('profile.edit.ring.soon')
+    if (isLocked) return t("profile.edit.ring.soon")
   }
 
-  const items = AVATAR_RING_CATALOGUE.filter((option) => option.id !== 'none').map((option) => ({
+  const items = AVATAR_RING_CATALOGUE.filter((option) => option.id !== "none").map((option) => ({
     id: option.id,
     label: t(RING_LABEL_KEYS[option.id]),
     isSelected: option.id === options.value,
@@ -40,7 +40,7 @@ export const useEffectPicker = (options: UseEffectPickerOptions) => {
   const handleSelect = (ring: AvatarRing) => {
     if (options.isDisabled || !isAvatarRingAvailable(ring)) return
     if (ring === options.value) {
-      options.onChange('none')
+      options.onChange("none")
       return
     }
     options.onChange(ring)
@@ -48,7 +48,7 @@ export const useEffectPicker = (options: UseEffectPickerOptions) => {
 
   return {
     state: {
-      label: t('profile.edit.tab.ring'),
+      label: t("profile.edit.tab.ring"),
       items,
     },
     functions: {

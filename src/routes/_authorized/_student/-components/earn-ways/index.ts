@@ -1,1 +1,1 @@
-export { EarnWays } from './earn-ways'
+export { EarnWays } from "./earn-ways"

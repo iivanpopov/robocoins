@@ -1,8 +1,8 @@
-import type { QueryClient } from '@tanstack/react-query'
+import type { QueryClient } from "@tanstack/react-query"
 
-import { getStudentByIdStudentStudentIdGetQueryKey } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
+import { getStudentByIdStudentStudentIdGetQueryKey } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
 
-import { invalidateStudentCaches } from '../../-lib/invalidate-student-caches'
+import { invalidateStudentCaches } from "../../-lib/invalidate-student-caches"
 
 export const invalidateStudentProfileCaches = (queryClient: QueryClient, studentId: number) => {
   return Promise.all([

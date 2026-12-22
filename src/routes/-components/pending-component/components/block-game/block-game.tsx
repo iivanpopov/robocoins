@@ -1,10 +1,10 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties } from "react"
 
-import { BoardCell } from './components/board-cell'
-import { BOARD_INDICES, BOARD_SIZE } from './constants'
-import { useBlockGame } from './hooks/use-block-game'
+import { BoardCell } from "./components/board-cell"
+import { BOARD_INDICES, BOARD_SIZE } from "./constants"
+import { useBlockGame } from "./hooks/use-block-game"
 
-import styles from './block-game.module.css'
+import styles from "./block-game.module.css"
 
 export const BlockGame = () => {
   const { refs, state, functions } = useBlockGame()
@@ -63,12 +63,12 @@ export const BlockGame = () => {
                   data-spark={particle.isSpark || undefined}
                   style={
                     {
-                      '--particle-x': particle.x,
-                      '--particle-y': particle.y,
-                      '--particle-dx': particle.dx,
-                      '--particle-dy': particle.dy,
-                      '--particle-size': particle.size,
-                      '--particle-spin': `${particle.spin}deg`,
+                      "--particle-x": particle.x,
+                      "--particle-y": particle.y,
+                      "--particle-dx": particle.dx,
+                      "--particle-dy": particle.dy,
+                      "--particle-size": particle.size,
+                      "--particle-spin": `${particle.spin}deg`,
                     } as CSSProperties
                   }
                 />

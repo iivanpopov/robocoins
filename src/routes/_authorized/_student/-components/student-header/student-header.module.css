@@ -49,7 +49,7 @@
   outline-offset: var(--focus-offset);
 }
 
-.profile .avatar[data-slot='avatar'] {
+.profile .avatar[data-slot="avatar"] {
   --avatar-size: 3.5rem;
 }
 

@@ -1,26 +1,25 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
-import CheckBoldIcon from '~icons/ph/check-bold'
-import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'
-import CopyBoldIcon from '~icons/ph/copy-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import CheckBoldIcon from "~icons/ph/check-bold"
+import CheckCircleBoldIcon from "~icons/ph/check-circle-bold"
+import CopyBoldIcon from "~icons/ph/copy-bold"
 
-import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
-import { Button, ChipGroup, Field, IconButton, Input, Loader } from '#/components/ui'
-import { AvatarPicker } from '#/routes/-components/avatar-picker'
-import { LearningCard } from '#/routes/-components/learning-card'
-import { Page } from '#/routes/-components/page'
-import { RequestError } from '#/routes/-components/request-error'
-import { ThemedChip } from '#/routes/-components/themed-chip'
-import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
-import { queryClient } from '#/routes/-lib/query'
+import { getCoursesCourseGetQueryOptions } from "#/api/hooks/useGetCoursesCourseGet"
+import { Button, ChipGroup, Field, IconButton, Input, Loader } from "#/components/ui"
+import { AvatarPicker } from "#/routes/-components/avatar-picker"
+import { LearningCard } from "#/routes/-components/learning-card"
+import { Page } from "#/routes/-components/page"
+import { RequestError } from "#/routes/-components/request-error"
+import { ThemedChip } from "#/routes/-components/themed-chip"
+import { formatGroupSchedule } from "#/routes/-lib/parse-group-schedule"
+import { queryClient } from "#/routes/-lib/query"
 
-import { focusResultHeading } from '../../../-lib/focus-result-heading'
+import { focusResultHeading } from "../../../-lib/focus-result-heading"
+import { useRegisterStudentPage } from "./-hooks/use-register-student-page"
 
-import { useRegisterStudentPage } from './-hooks/use-register-student-page'
-
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const RegisterStudentPage = () => {
   const { state, queries, mutations, functions, features } = useRegisterStudentPage()
@@ -30,11 +29,11 @@ const RegisterStudentPage = () => {
   return (
     <Page.Root>
       <Page.Header align="end" position="center">
-        <IconButton onClick={functions.handleBack} title={t('students.profile.back')}>
+        <IconButton onClick={functions.handleBack} title={t("students.profile.back")}>
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
-          <Page.Title>{t('students.register.title')}</Page.Title>
+          <Page.Title>{t("students.register.title")}</Page.Title>
         </Page.Heading>
       </Page.Header>
 
@@ -42,13 +41,13 @@ const RegisterStudentPage = () => {
         <article className={styles.success}>
           <CheckCircleBoldIcon className={styles.successIcon} />
           <h2 ref={focusResultHeading} tabIndex={-1} className={styles.successTitle}>
-            {t('students.register.success.title')}
+            {t("students.register.success.title")}
           </h2>
           <p className={styles.successDescription}>
-            {t('students.register.success.description', { name: state.created.name })}
+            {t("students.register.success.description", { name: state.created.name })}
           </p>
           <div className={styles.codeBlock}>
-            <span className={styles.codeLabel}>{t('access.code.label')}</span>
+            <span className={styles.codeLabel}>{t("access.code.label")}</span>
             <span className={styles.code}>{state.created.accessCode}</span>
           </div>
           <Button
@@ -58,16 +57,16 @@ const RegisterStudentPage = () => {
           >
             {features.clipboard.state.isCopied && <CheckBoldIcon />}
             {!features.clipboard.state.isCopied && <CopyBoldIcon />}
-            {t('students.register.success.copy')}
+            {t("students.register.success.copy")}
           </Button>
           <p
             role="status"
             aria-live="polite"
             className={styles.copyStatus}
-            data-tone={(features.clipboard.state.isCopyError && 'error') || undefined}
+            data-tone={(features.clipboard.state.isCopyError && "error") || undefined}
           >
-            {features.clipboard.state.isCopied && t('access.code.copied')}
-            {features.clipboard.state.isCopyError && t('students.register.success.copy-error')}
+            {features.clipboard.state.isCopied && t("access.code.copied")}
+            {features.clipboard.state.isCopyError && t("students.register.success.copy-error")}
           </p>
           <div className={styles.successActions}>
             <Link
@@ -75,10 +74,10 @@ const RegisterStudentPage = () => {
               params={{ studentId: state.created.id }}
               className={styles.primaryLink}
             >
-              {t('profile.open')}
+              {t("profile.open")}
             </Link>
             <Link to="/admin/people/students" className={styles.secondaryLink}>
-              {t('students.register.success.list')}
+              {t("students.register.success.list")}
             </Link>
           </div>
         </article>
@@ -89,60 +88,60 @@ const RegisterStudentPage = () => {
           <section className={styles.section}>
             <Field.Root data-invalid={!!features.form.errors.name || undefined}>
               <Field.Label htmlFor="student-register-name">
-                {t('students.register.name.label')}
+                {t("students.register.name.label")}
               </Field.Label>
               <Input
                 id="student-register-name"
-                placeholder={t('students.register.name.placeholder')}
+                placeholder={t("students.register.name.placeholder")}
                 autoComplete="name"
                 maxLength={200}
                 value={features.form.values.name}
-                onChange={(event) => features.form.handleChange('name', event.currentTarget.value)}
+                onChange={(event) => features.form.handleChange("name", event.currentTarget.value)}
                 aria-invalid={!!features.form.errors.name}
               />
               {!!features.form.errors.name && (
-                <Field.Error>{t('students.register.name.error')}</Field.Error>
+                <Field.Error>{t("students.register.name.error")}</Field.Error>
               )}
             </Field.Root>
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>{t('field.avatar.label')}</h2>
+            <h2 className={styles.sectionTitle}>{t("field.avatar.label")}</h2>
             <AvatarPicker
               value={features.form.values.avatar}
-              onChange={(avatar) => features.form.handleChange('avatar', avatar)}
+              onChange={(avatar) => features.form.handleChange("avatar", avatar)}
               name={state.studentName}
               isDisabled={mutations.create.isPending}
             />
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>{t('groups.title')}</h2>
-            <p className={styles.sectionDescription}>{t('students.register.groups.description')}</p>
+            <h2 className={styles.sectionTitle}>{t("groups.title")}</h2>
+            <p className={styles.sectionDescription}>{t("students.register.groups.description")}</p>
             {state.isGroupsPending && <Loader grow />}
             {state.isGroupsError && (
               <RequestError
                 error={queries.courses.error}
-                fallback={t('groups.error.load')}
+                fallback={t("groups.error.load")}
                 onRetry={functions.handleRetryGroups}
                 isRetrying={state.isGroupsRetrying}
               />
             )}
             {state.isGroupsEmpty && (
-              <p className={styles.empty}>{t('students.register.groups.empty')}</p>
+              <p className={styles.empty}>{t("students.register.groups.empty")}</p>
             )}
             {!state.isGroupsPending && !state.isGroupsError && !!state.groups.length && (
               <>
                 <div className={styles.filters}>
                   <div className={styles.filterGroup}>
-                    <span className={styles.filterLabel}>{t('categories.label')}</span>
-                    <ChipGroup.Root aria-label={t('categories.label')}>
+                    <span className={styles.filterLabel}>{t("categories.label")}</span>
+                    <ChipGroup.Root aria-label={t("categories.label")}>
                       <ChipGroup.Item
                         type="button"
-                        selected={state.categoryFilter === 'all'}
-                        onClick={() => functions.handleCategoryChange('all')}
+                        selected={state.categoryFilter === "all"}
+                        onClick={() => functions.handleCategoryChange("all")}
                       >
-                        {t('filters.all-catalog-categories')}
+                        {t("filters.all-catalog-categories")}
                       </ChipGroup.Item>
                       {state.categories.map((category) => (
                         <ThemedChip
@@ -152,14 +151,14 @@ const RegisterStudentPage = () => {
                           selected={state.categoryFilter === category}
                           onClick={() => functions.handleCategoryChange(category)}
                         >
-                          {t('course.category', { category })}
+                          {t("course.category", { category })}
                         </ThemedChip>
                       ))}
                     </ChipGroup.Root>
                   </div>
                   <div className={styles.filterGroup}>
-                    <span className={styles.filterLabel}>{t('courses.title')}</span>
-                    <ChipGroup.Root aria-label={t('courses.title')}>
+                    <span className={styles.filterLabel}>{t("courses.title")}</span>
+                    <ChipGroup.Root aria-label={t("courses.title")}>
                       {state.courses.map((course) => (
                         <ThemedChip
                           key={course.id}
@@ -174,7 +173,7 @@ const RegisterStudentPage = () => {
                     </ChipGroup.Root>
                   </div>
                 </div>
-                <div className={styles.groups} role="group" aria-label={t('groups.title')}>
+                <div className={styles.groups} role="group" aria-label={t("groups.title")}>
                   {state.filteredGroups.map((group) => {
                     const isSelected = features.form.values.groupIds.includes(group.id)
 
@@ -203,7 +202,7 @@ const RegisterStudentPage = () => {
                   })}
                 </div>
                 {!!features.form.errors.groupIds && (
-                  <p className={styles.validation}>{t('students.register.groups.validation')}</p>
+                  <p className={styles.validation}>{t("students.register.groups.validation")}</p>
                 )}
               </>
             )}
@@ -212,7 +211,7 @@ const RegisterStudentPage = () => {
           {mutations.create.isError && (
             <RequestError
               error={mutations.create.error}
-              fallback={t('students.register.error')}
+              fallback={t("students.register.error")}
               onRetry={functions.handleRetrySubmit}
               isRetrying={mutations.create.isPending}
             />
@@ -231,7 +230,7 @@ const RegisterStudentPage = () => {
             aria-busy={mutations.create.isPending}
           >
             {mutations.create.isPending && <Loader />}
-            {t('action.register')}
+            {t("action.register")}
           </Button>
         </form>
       )}
@@ -239,7 +238,7 @@ const RegisterStudentPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_admin/admin/people/students/register/')({
+export const Route = createFileRoute("/_authorized/_admin/admin/people/students/register/")({
   loader: async () => {
     await queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
   },

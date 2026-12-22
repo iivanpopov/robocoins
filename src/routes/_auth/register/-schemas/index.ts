@@ -1,7 +1,7 @@
-import * as v from 'valibot'
+import * as v from "valibot"
 
-import { CourseCategory } from '#/api/types'
-import { AVATARS } from '#/routes/-constants'
+import { CourseCategory } from "#/api/types"
+import { AVATARS } from "#/routes/-constants"
 
 export const RegisterNameSchema = v.object({
   first: v.pipe(v.string(), v.trim(), v.minLength(1)),

@@ -1,17 +1,16 @@
-import { useNavigate, useParams, useSearch } from '@tanstack/react-router'
+import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
 
-import type { GroupCardData } from '#/routes/_authorized/-components/group-card'
-
-import { useGetCoursesCourseGet } from '#/api/hooks/useGetCoursesCourseGet'
-import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { useGetTeacherGroupsTeacherGroupsGet } from '#/api/hooks/useGetTeacherGroupsTeacherGroupsGet'
-import { AVATARS } from '#/routes/-constants'
-import { parseGroupSchedule } from '#/routes/-lib/parse-group-schedule'
+import type { GroupCardData } from "#/routes/_authorized/-components/group-card"
+import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
+import { useGetStudentByIdStudentStudentIdGet } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { useGetTeacherGroupsTeacherGroupsGet } from "#/api/hooks/useGetTeacherGroupsTeacherGroupsGet"
+import { AVATARS } from "#/routes/-constants"
+import { parseGroupSchedule } from "#/routes/-lib/parse-group-schedule"
 
 export const useStudentProfilePage = () => {
   const navigate = useNavigate()
-  const params = useParams({ from: '/_authorized/_teacher/student/$studentId/' })
-  const search = useSearch({ from: '/_authorized/_teacher/student/$studentId/' })
+  const params = useParams({ from: "/_authorized/_teacher/student/$studentId/" })
+  const search = useSearch({ from: "/_authorized/_teacher/student/$studentId/" })
 
   const studentId = params.studentId
   const fromGroupId = search.fromGroupId ?? null
@@ -27,15 +26,15 @@ export const useStudentProfilePage = () => {
 
   const handleBack = () => {
     if (fromGroupId) {
-      void navigate({ to: '/group/$groupId', params: { groupId: String(fromGroupId) } })
+      void navigate({ to: "/group/$groupId", params: { groupId: String(fromGroupId) } })
       return
     }
-    void navigate({ to: '/group' })
+    void navigate({ to: "/group" })
   }
 
   const handleEdit = () => {
     void navigate({
-      to: '/student/$studentId/edit',
+      to: "/student/$studentId/edit",
       params: { studentId },
       search: { fromGroupId: fromGroupId ?? undefined },
     })
@@ -52,7 +51,7 @@ export const useStudentProfilePage = () => {
     const targetGroupId = fromGroupId ?? studentQuery.data?.group_ids[0]
     if (!targetGroupId) return
     void navigate({
-      to: '/group/$groupId/student/$studentId/history',
+      to: "/group/$groupId/student/$studentId/history",
       params: { groupId: targetGroupId, studentId },
     })
   }

@@ -1,1 +1,1 @@
-export * from './course-empty-state'
+export * from "./course-empty-state"

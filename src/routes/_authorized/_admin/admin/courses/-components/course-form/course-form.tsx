@@ -1,9 +1,9 @@
-import type { FormEvent, ReactNode } from 'react'
+import type { FormEvent, ReactNode } from "react"
 
-import { Button, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
+import { Button, Loader } from "#/components/ui"
+import { cn } from "#/lib/cn"
 
-import styles from './course-form.module.css'
+import styles from "./course-form.module.css"
 
 export interface CourseFormProps {
   onSubmit: (event: FormEvent<HTMLFormElement>) => void

@@ -1,1 +1,1 @@
-export { BlockGame } from './block-game'
+export { BlockGame } from "./block-game"

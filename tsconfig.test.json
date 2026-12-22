@@ -14,7 +14,7 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
-    "types": ["vite/client", "bun", "node", "unplugin-icons/types/react"],
+    "types": ["vite-plus/client", "node", "unplugin-icons/types/react"],
     "paths": {
       "#/*": ["./src/*"],
       "#/api/*": ["./generated/api/*"],

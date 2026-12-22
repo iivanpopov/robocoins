@@ -1,1 +1,1 @@
-export * from './teacher-form'
+export * from "./teacher-form"

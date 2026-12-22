@@ -1,31 +1,31 @@
-import { defineRule, type ESTree } from '@oxlint/plugins'
+import { defineRule, type ESTree } from "@oxlint/plugins"
 
-import { getCalleeName, isScreamingSnakeCase } from '../lib/naming'
-import { isUiPrimitiveFile } from '../lib/path'
+import { getCalleeName, isScreamingSnakeCase } from "../lib/naming"
+import { isUiPrimitiveFile } from "../lib/path"
 
 const BOOLEAN_PREFIX_RE = /^(is|has|can|should)[A-Z]/
 const CALLBACK_PROP_RE = /^on[A-Z]/
 const HANDLER_NAME_RE = /^handle[A-Z]/
 
 const isBooleanTypedNode = (typeAnnotation: ESTree.TSTypeAnnotation | null | undefined): boolean =>
-  typeAnnotation?.typeAnnotation.type === 'TSBooleanKeyword'
+  typeAnnotation?.typeAnnotation.type === "TSBooleanKeyword"
 
 const isBooleanInit = (init: ESTree.Expression | null | undefined): boolean => {
   if (!init) {
     return false
   }
-  if (init.type === 'Literal' && typeof init.value === 'boolean') {
+  if (init.type === "Literal" && typeof init.value === "boolean") {
     return true
   }
   if (
-    init.type === 'CallExpression' &&
-    init.callee.type === 'Identifier' &&
-    init.callee.name === 'useState' &&
+    init.type === "CallExpression" &&
+    init.callee.type === "Identifier" &&
+    init.callee.name === "useState" &&
     init.arguments.length
   ) {
     const firstArg = init.arguments[0]
     return (
-      firstArg !== undefined && firstArg.type === 'Literal' && typeof firstArg.value === 'boolean'
+      firstArg !== undefined && firstArg.type === "Literal" && typeof firstArg.value === "boolean"
     )
   }
   return false
@@ -35,8 +35,8 @@ const isPropsOrOptionsType = (node: ESTree.Node): boolean => {
   let current: ESTree.Node | null = node.parent
   while (current) {
     if (
-      (current.type === 'TSInterfaceDeclaration' || current.type === 'TSTypeAliasDeclaration') &&
-      current.id.type === 'Identifier'
+      (current.type === "TSInterfaceDeclaration" || current.type === "TSTypeAliasDeclaration") &&
+      current.id.type === "Identifier"
     ) {
       return /(?:Props|Options)$/.test(current.id.name)
     }
@@ -54,7 +54,7 @@ const checkFunctionParams = (
     return
   }
   for (const param of params) {
-    if (param.type === 'Identifier' && isBooleanTypedNode(param.typeAnnotation)) {
+    if (param.type === "Identifier" && isBooleanTypedNode(param.typeAnnotation)) {
       if (!BOOLEAN_PREFIX_RE.test(param.name)) {
         report(param, `Boolean parameter "${param.name}" should use an is/has/can/should prefix.`)
       }
@@ -64,22 +64,22 @@ const checkFunctionParams = (
 
 export const namingConventionsRule = defineRule({
   meta: {
-    type: 'suggestion',
+    type: "suggestion",
     docs: {
       description:
-        'Enforce on* callbacks, handle* JSX handlers, *Ref variables for useRef, and is/has/can/should boolean names',
+        "Enforce on* callbacks, handle* JSX handlers, *Ref variables for useRef, and is/has/can/should boolean names",
     },
     schema: [],
   },
   createOnce: (context) => ({
     TSPropertySignature: (node) => {
-      if (node.key.type !== 'Identifier') {
+      if (node.key.type !== "Identifier") {
         return
       }
       const propName = node.key.name
       const typeNode = node.typeAnnotation?.typeAnnotation
 
-      if (typeNode?.type === 'TSFunctionType' && isPropsOrOptionsType(node)) {
+      if (typeNode?.type === "TSFunctionType" && isPropsOrOptionsType(node)) {
         if (!CALLBACK_PROP_RE.test(propName)) {
           context.report({
             node: node.key,
@@ -102,14 +102,14 @@ export const namingConventionsRule = defineRule({
     },
 
     JSXAttribute: (node) => {
-      if (node.name.type !== 'JSXIdentifier' || !CALLBACK_PROP_RE.test(node.name.name)) {
+      if (node.name.type !== "JSXIdentifier" || !CALLBACK_PROP_RE.test(node.name.name)) {
         return
       }
-      if (!node.value || node.value.type !== 'JSXExpressionContainer') {
+      if (!node.value || node.value.type !== "JSXExpressionContainer") {
         return
       }
       const expr = node.value.expression
-      if (expr.type !== 'Identifier') {
+      if (expr.type !== "Identifier") {
         return
       }
       if (!HANDLER_NAME_RE.test(expr.name) && !CALLBACK_PROP_RE.test(expr.name)) {
@@ -121,13 +121,13 @@ export const namingConventionsRule = defineRule({
     },
 
     VariableDeclarator: (node) => {
-      if (node.id.type !== 'Identifier') {
+      if (node.id.type !== "Identifier") {
         return
       }
       if (
-        node.init?.type === 'CallExpression' &&
-        getCalleeName(node.init.callee) === 'useRef' &&
-        !node.id.name.endsWith('Ref')
+        node.init?.type === "CallExpression" &&
+        getCalleeName(node.init.callee) === "useRef" &&
+        !node.id.name.endsWith("Ref")
       ) {
         context.report({
           node: node.id,
@@ -137,10 +137,10 @@ export const namingConventionsRule = defineRule({
       const declaration = node.parent
       const statement = declaration?.parent
       if (
-        declaration?.type === 'VariableDeclaration' &&
-        declaration.kind === 'const' &&
-        (statement?.type === 'Program' ||
-          (statement?.type === 'ExportNamedDeclaration' && statement.parent?.type === 'Program')) &&
+        declaration?.type === "VariableDeclaration" &&
+        declaration.kind === "const" &&
+        (statement?.type === "Program" ||
+          (statement?.type === "ExportNamedDeclaration" && statement.parent?.type === "Program")) &&
         isScreamingSnakeCase(node.id.name)
       ) {
         return

@@ -1,1 +1,1 @@
-export { MembershipRow } from './membership-row'
+export { MembershipRow } from "./membership-row"

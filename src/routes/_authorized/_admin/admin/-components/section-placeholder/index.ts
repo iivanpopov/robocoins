@@ -1,1 +1,1 @@
-export * from './section-placeholder'
+export * from "./section-placeholder"

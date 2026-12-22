@@ -1,1 +1,1 @@
-export { PendingComponent } from './pending-component'
+export { PendingComponent } from "./pending-component"

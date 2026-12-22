@@ -13,7 +13,7 @@
   color: var(--foreground);
 }
 
-.panel[data-tone='local'] .icon {
+.panel[data-tone="local"] .icon {
   color: var(--muted-foreground);
 }
 

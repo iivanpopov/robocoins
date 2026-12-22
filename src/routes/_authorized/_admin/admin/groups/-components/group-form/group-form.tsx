@@ -1,11 +1,11 @@
-import type { FormEvent, ReactNode } from 'react'
+import type { FormEvent, ReactNode } from "react"
 
-import InfoBoldIcon from '~icons/ph/info-bold'
+import InfoBoldIcon from "~icons/ph/info-bold"
 
-import { Button, Loader } from '#/components/ui'
-import { cn } from '#/lib/cn'
+import { Button, Loader } from "#/components/ui"
+import { cn } from "#/lib/cn"
 
-import styles from './group-form.module.css'
+import styles from "./group-form.module.css"
 
 export interface GroupFormProps {
   onSubmit: (event: FormEvent<HTMLFormElement>) => void

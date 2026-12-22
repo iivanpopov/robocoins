@@ -1,13 +1,13 @@
-import { useParams } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useParams } from "@tanstack/react-router"
+import { useState } from "react"
 
-import { useForm } from '#/hooks/use-form'
+import { useForm } from "#/hooks/use-form"
 
-import { RenameCategoryStateSchema } from '../../../../-schemas'
+import { RenameCategoryStateSchema } from "../../../../-schemas"
 
 export const useCategoryRenamePage = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/courses/categories/$category/rename/',
+    from: "/_authorized/_admin/admin/courses/categories/$category/rename/",
   })
 
   const category = params.category
@@ -15,7 +15,7 @@ export const useCategoryRenamePage = () => {
   const [renamedName, setRenamedName] = useState<string | null>(null)
 
   const form = useForm({
-    initialValues: { name: '' },
+    initialValues: { name: "" },
     schema: RenameCategoryStateSchema,
     shouldValidateOnChange: true,
   })

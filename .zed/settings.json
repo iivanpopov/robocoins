@@ -1,17 +1,38 @@
 {
   "format_on_save": "on",
   "prettier": { "allowed": false },
-  "formatter": [
-    {
-      "external": {
-        "command": "bun",
-        "arguments": ["fmt", "--no-script", "--stdin-filepath", "{buffer_path}"]
+  "lsp": {
+    "oxlint": {
+      "initialization_options": {
+        "settings": {
+          "run": "onType",
+          "fixKind": "safe_fix"
+        }
       }
     },
-    { "code_action": "source.fixAll.stylelint" }
-  ],
+    "oxfmt": {
+      "initialization_options": {
+        "settings": {
+          "fmt.disableNestedConfig": true,
+          "run": "onSave"
+        }
+      }
+    }
+  },
+  "formatter": [{ "language_server": { "name": "oxfmt" } }],
   "languages": {
     "JavaScript": {
+      "code_actions_on_format": { "source.fixAll.oxc": true },
+      "language_servers": [
+        "...",
+        "!vtsls",
+        "!typescript-language-server",
+        "!eslint",
+        "!tailwindcss-language-server"
+      ]
+    },
+    "JSX": {
+      "code_actions_on_format": { "source.fixAll.oxc": true },
       "language_servers": [
         "...",
         "!vtsls",
@@ -21,6 +42,7 @@
       ]
     },
     "TypeScript": {
+      "code_actions_on_format": { "source.fixAll.oxc": true },
       "language_servers": [
         "...",
         "!vtsls",
@@ -30,6 +52,7 @@
       ]
     },
     "TSX": {
+      "code_actions_on_format": { "source.fixAll.oxc": true },
       "language_servers": [
         "...",
         "!vtsls",

@@ -1,1 +1,1 @@
-export * from '../../../-lib/combine-course-groups'
+export * from "../../../-lib/combine-course-groups"

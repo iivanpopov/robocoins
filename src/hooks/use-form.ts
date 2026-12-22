@@ -5,8 +5,8 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-} from 'react'
-import { type GenericSchema, safeParse } from 'valibot'
+} from "react"
+import { type GenericSchema, safeParse } from "valibot"
 
 export type UseFormErrors<Values> = Partial<Record<keyof Values, string>>
 
@@ -49,7 +49,7 @@ const isPlainObject = (value: object) => {
 
 const isEqual = (left: unknown, right: unknown): boolean => {
   if (Object.is(left, right)) return true
-  if (typeof left !== 'object' || typeof right !== 'object' || !left || !right) return false
+  if (typeof left !== "object" || typeof right !== "object" || !left || !right) return false
   if (left instanceof Date && right instanceof Date)
     return Object.is(left.getTime(), right.getTime())
   if (Array.isArray(left) && Array.isArray(right))
@@ -93,7 +93,7 @@ const parseFormValues = <Values extends object, Output>(
   const errors: UseFormErrors<Values> = {}
   for (const issue of result.issues) {
     const key = issue.path?.[0]?.key
-    if (typeof key === 'string' && !Object.hasOwn(errors, key)) {
+    if (typeof key === "string" && !Object.hasOwn(errors, key)) {
       errors[key as keyof Values] = issue.message
     }
   }

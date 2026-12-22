@@ -1,7 +1,7 @@
-import { defineRule, type ESTree } from '@oxlint/plugins'
+import { defineRule, type ESTree } from "@oxlint/plugins"
 
-import { isScreamingSnakeCase } from '../lib/naming'
-import { getSrcRelativePath } from '../lib/path'
+import { isScreamingSnakeCase } from "../lib/naming"
+import { getSrcRelativePath } from "../lib/path"
 
 const PASCAL_CASE_RE = /^[A-Z][A-Za-z0-9]*$/
 const HOOK_FILE_RE = /^use-[a-z0-9-]+\.tsx?$/
@@ -15,13 +15,13 @@ const getSliceContext = (
   if (!rel) {
     return null
   }
-  const parts = rel.split('/')
+  const parts = rel.split("/")
   if (parts.length < 2) {
     return null
   }
-  const fileName = parts.at(-1) ?? ''
-  const parentDir = parts.at(-2) ?? ''
-  const normalizedSlice = parentDir.startsWith('-') ? parentDir.slice(1) : parentDir
+  const fileName = parts.at(-1) ?? ""
+  const parentDir = parts.at(-2) ?? ""
+  const normalizedSlice = parentDir.startsWith("-") ? parentDir.slice(1) : parentDir
   return { slice: normalizedSlice, fileName }
 }
 
@@ -31,28 +31,28 @@ const getUnwrappedObjectExpression = (
   if (!init) {
     return null
   }
-  if (init.type === 'TSAsExpression' && init.expression.type === 'ObjectExpression') {
+  if (init.type === "TSAsExpression" && init.expression.type === "ObjectExpression") {
     return init.expression
   }
   return null
 }
 
 const isValibotCall = (init: ESTree.Expression | null): boolean => {
-  if (!init || init.type !== 'CallExpression') {
+  if (!init || init.type !== "CallExpression") {
     return false
   }
-  if (init.callee.type === 'MemberExpression' && init.callee.object.type === 'Identifier') {
-    return init.callee.object.name === 'v'
+  if (init.callee.type === "MemberExpression" && init.callee.object.type === "Identifier") {
+    return init.callee.object.name === "v"
   }
   return false
 }
 
 export const sliceExportsRule = defineRule({
   meta: {
-    type: 'suggestion',
+    type: "suggestion",
     docs: {
       description:
-        'Enforce export and naming contracts for hooks, constants, enums, and schemas slices',
+        "Enforce export and naming contracts for hooks, constants, enums, and schemas slices",
     },
     schema: [],
   },
@@ -63,13 +63,13 @@ export const sliceExportsRule = defineRule({
         return
       }
       if (
-        (sliceCtx.slice === 'hooks' && /^index\.tsx?$/.test(sliceCtx.fileName)) ||
+        (sliceCtx.slice === "hooks" && /^index\.tsx?$/.test(sliceCtx.fileName)) ||
         /\.(?:test|browser)\.tsx?$/.test(sliceCtx.fileName)
       ) {
         return
       }
 
-      if (sliceCtx.slice === 'hooks') {
+      if (sliceCtx.slice === "hooks") {
         if (!HOOK_FILE_RE.test(sliceCtx.fileName)) {
           context.report({
             node: program,
@@ -78,22 +78,22 @@ export const sliceExportsRule = defineRule({
         }
 
         for (const stmt of program.body) {
-          if (stmt.type !== 'ExportNamedDeclaration' || stmt.exportKind === 'type') {
+          if (stmt.type !== "ExportNamedDeclaration" || stmt.exportKind === "type") {
             continue
           }
-          if (stmt.declaration?.type === 'FunctionDeclaration' && stmt.declaration.id) {
+          if (stmt.declaration?.type === "FunctionDeclaration" && stmt.declaration.id) {
             if (!HOOK_EXPORT_RE.test(stmt.declaration.id.name)) {
               context.report({
                 node: stmt.declaration.id,
-                message: 'Files in hooks/ may only export use* hook functions.',
+                message: "Files in hooks/ may only export use* hook functions.",
               })
             }
-          } else if (stmt.declaration?.type === 'VariableDeclaration') {
+          } else if (stmt.declaration?.type === "VariableDeclaration") {
             for (const decl of stmt.declaration.declarations) {
-              if (decl.id.type !== 'Identifier' || !HOOK_EXPORT_RE.test(decl.id.name)) {
+              if (decl.id.type !== "Identifier" || !HOOK_EXPORT_RE.test(decl.id.name)) {
                 context.report({
                   node: decl,
-                  message: 'Files in hooks/ may only export use* hook functions.',
+                  message: "Files in hooks/ may only export use* hook functions.",
                 })
               }
             }
@@ -102,15 +102,15 @@ export const sliceExportsRule = defineRule({
         return
       }
 
-      if (sliceCtx.slice === 'constants') {
+      if (sliceCtx.slice === "constants") {
         for (const stmt of program.body) {
           if (
-            stmt.type === 'ExportNamedDeclaration' &&
-            stmt.exportKind !== 'type' &&
-            stmt.declaration?.type === 'VariableDeclaration'
+            stmt.type === "ExportNamedDeclaration" &&
+            stmt.exportKind !== "type" &&
+            stmt.declaration?.type === "VariableDeclaration"
           ) {
             for (const decl of stmt.declaration.declarations) {
-              if (decl.id.type !== 'Identifier' || isScreamingSnakeCase(decl.id.name)) {
+              if (decl.id.type !== "Identifier" || isScreamingSnakeCase(decl.id.name)) {
                 continue
               }
               const obj = getUnwrappedObjectExpression(decl.init)
@@ -122,7 +122,7 @@ export const sliceExportsRule = defineRule({
                 continue
               }
               for (const prop of obj.properties) {
-                if (prop.type !== 'Property' || prop.key.type !== 'Identifier') {
+                if (prop.type !== "Property" || prop.key.type !== "Identifier") {
                   continue
                 }
                 if (!PASCAL_CASE_RE.test(prop.key.name)) {
@@ -132,8 +132,8 @@ export const sliceExportsRule = defineRule({
                   })
                 }
                 if (
-                  prop.value.type === 'Literal' &&
-                  typeof prop.value.value === 'string' &&
+                  prop.value.type === "Literal" &&
+                  typeof prop.value.value === "string" &&
                   !PASCAL_CASE_RE.test(prop.value.value)
                 ) {
                   context.report({
@@ -148,39 +148,39 @@ export const sliceExportsRule = defineRule({
         return
       }
 
-      if (sliceCtx.slice === 'schemas') {
+      if (sliceCtx.slice === "schemas") {
         for (const stmt of program.body) {
-          if (stmt.type !== 'ExportNamedDeclaration' || !stmt.declaration) {
+          if (stmt.type !== "ExportNamedDeclaration" || !stmt.declaration) {
             continue
           }
-          if (stmt.declaration.type === 'FunctionDeclaration') {
+          if (stmt.declaration.type === "FunctionDeclaration") {
             context.report({
               node: stmt.declaration.id ?? stmt.declaration,
               message:
-                'Files in schemas/ must export static Valibot schemas and derived types, never schema factory functions.',
+                "Files in schemas/ must export static Valibot schemas and derived types, never schema factory functions.",
             })
             continue
           }
-          if (stmt.declaration.type === 'VariableDeclaration') {
+          if (stmt.declaration.type === "VariableDeclaration") {
             for (const decl of stmt.declaration.declarations) {
-              if (decl.id.type !== 'Identifier') {
+              if (decl.id.type !== "Identifier") {
                 continue
               }
               if (
                 decl.init &&
-                (decl.init.type === 'ArrowFunctionExpression' ||
-                  decl.init.type === 'FunctionExpression')
+                (decl.init.type === "ArrowFunctionExpression" ||
+                  decl.init.type === "FunctionExpression")
               ) {
                 context.report({
                   node: decl.id,
                   message:
-                    'Files in schemas/ must export static Valibot schemas and derived types, never schema factory functions.',
+                    "Files in schemas/ must export static Valibot schemas and derived types, never schema factory functions.",
                 })
                 continue
               }
               if (
                 isValibotCall(decl.init) &&
-                (!PASCAL_CASE_RE.test(decl.id.name) || !decl.id.name.endsWith('Schema'))
+                (!PASCAL_CASE_RE.test(decl.id.name) || !decl.id.name.endsWith("Schema"))
               ) {
                 context.report({
                   node: decl.id,
@@ -190,28 +190,28 @@ export const sliceExportsRule = defineRule({
             }
             continue
           }
-          if (stmt.declaration.type === 'TSTypeAliasDeclaration') {
+          if (stmt.declaration.type === "TSTypeAliasDeclaration") {
             const typeExpr = stmt.declaration.typeAnnotation
             if (
-              typeExpr.type === 'TSTypeReference' &&
-              typeExpr.typeName.type === 'TSQualifiedName' &&
-              typeExpr.typeName.left.type === 'Identifier' &&
-              typeExpr.typeName.left.name === 'v' &&
-              typeExpr.typeArguments?.params[0]?.type === 'TSTypeQuery' &&
-              typeExpr.typeArguments.params[0].exprName.type === 'Identifier'
+              typeExpr.type === "TSTypeReference" &&
+              typeExpr.typeName.type === "TSQualifiedName" &&
+              typeExpr.typeName.left.type === "Identifier" &&
+              typeExpr.typeName.left.name === "v" &&
+              typeExpr.typeArguments?.params[0]?.type === "TSTypeQuery" &&
+              typeExpr.typeArguments.params[0].exprName.type === "Identifier"
             ) {
               const helperName = typeExpr.typeName.right.name
               const schemaName = typeExpr.typeArguments.params[0].exprName.name
-              if (schemaName.endsWith('Schema')) {
+              if (schemaName.endsWith("Schema")) {
                 const baseName = schemaName.slice(0, -6)
                 const typeName = stmt.declaration.id.name
-                if (helperName === 'InferOutput' && typeName !== baseName) {
+                if (helperName === "InferOutput" && typeName !== baseName) {
                   context.report({
                     node: stmt.declaration.id,
                     message: `Output type for "${schemaName}" must be named "${baseName}".`,
                   })
                 }
-                if (helperName === 'InferInput' && typeName !== `${baseName}Input`) {
+                if (helperName === "InferInput" && typeName !== `${baseName}Input`) {
                   context.report({
                     node: stmt.declaration.id,
                     message: `Input type for "${schemaName}" must be named "${baseName}Input".`,

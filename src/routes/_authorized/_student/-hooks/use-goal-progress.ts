@@ -1,15 +1,14 @@
-import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
+import { useEffectEvent, useLayoutEffect, useRef, useState } from "react"
 
-import type { RewardProgressResponse } from '#/api/types'
-
-import { prefersReducedMotion } from '#/lib/motion'
+import type { RewardProgressResponse } from "#/api/types"
+import { prefersReducedMotion } from "#/lib/motion"
 
 import {
   getGoalProgressOrigin,
   getGoalProgressSnapshot,
   type GoalProgressSnapshot,
   saveGoalProgressSnapshot,
-} from '../-lib/goal-progress'
+} from "../-lib/goal-progress"
 
 const ANIMATION_DURATION_IN_MS = 3000
 

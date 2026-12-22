@@ -1,15 +1,15 @@
-import { useParams } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useParams } from "@tanstack/react-router"
+import { useState } from "react"
 
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { useForm } from '#/hooks/use-form'
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { useForm } from "#/hooks/use-form"
 
-import { useCourseRecord } from '../../-hooks/use-course-record'
-import { DeleteCourseStateSchema } from '../../../-schemas'
+import { useCourseRecord } from "../../-hooks/use-course-record"
+import { DeleteCourseStateSchema } from "../../../-schemas"
 
 export const useCourseDeletePage = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/courses/$courseId/delete/',
+    from: "/_authorized/_admin/admin/courses/$courseId/delete/",
   })
 
   const courseId = params.courseId
@@ -20,7 +20,7 @@ export const useCourseDeletePage = () => {
   const courseData = useCourseRecord(courseId)
 
   const form = useForm({
-    initialValues: { confirmation: '' },
+    initialValues: { confirmation: "" },
     schema: DeleteCourseStateSchema,
     shouldValidateOnChange: true,
   })
@@ -28,7 +28,7 @@ export const useCourseDeletePage = () => {
   const handleSubmit = form.handleSubmit((values) => {
     if (!courseData.course || isDeletedLocally) return
     if (values.confirmation !== courseData.course.name) {
-      form.setError('confirmation', 'mismatch')
+      form.setError("confirmation", "mismatch")
       return
     }
     dialog.open()

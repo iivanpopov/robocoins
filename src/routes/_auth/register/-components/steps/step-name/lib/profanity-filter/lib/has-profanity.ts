@@ -5,13 +5,12 @@ import {
   BlockedReason,
   CYRILLIC_HOMOGLYPH_MAP,
   LATIN_HOMOGLYPH_MAP,
-} from '../constants'
-
-import { hashWord } from './hash-word'
+} from "../constants"
+import { hashWord } from "./hash-word"
 
 const MAX_PHRASE_WINDOW = 4
 
-const collapseRepeats = (value: string) => value.replace(/(.)\1+/gu, '$1')
+const collapseRepeats = (value: string) => value.replace(/(.)\1+/gu, "$1")
 
 const mapCharacters = (value: string, map: Record<string, string>) =>
   value.replace(/./gu, (char) => map[char] ?? char)
@@ -28,8 +27,8 @@ const matchTokenInSet = (token: string, hashSet: Set<string>) => {
   }
 
   if (
-    baseToken.includes('ё') &&
-    hashSet.has(hashWord(collapseRepeats(baseToken.replaceAll('ё', 'е'))))
+    baseToken.includes("ё") &&
+    hashSet.has(hashWord(collapseRepeats(baseToken.replaceAll("ё", "е"))))
   ) {
     return true
   }
@@ -40,7 +39,7 @@ const matchTokenInSet = (token: string, hashSet: Set<string>) => {
 
   if (hasCyrillic || hasDigitOrSymbol) {
     const cyrillicToken = collapseRepeats(
-      mapCharacters(token, CYRILLIC_HOMOGLYPH_MAP).replaceAll('ё', 'е'),
+      mapCharacters(token, CYRILLIC_HOMOGLYPH_MAP).replaceAll("ё", "е"),
     )
 
     if (hashSet.has(hashWord(cyrillicToken))) {
@@ -50,7 +49,7 @@ const matchTokenInSet = (token: string, hashSet: Set<string>) => {
 
   if (hasLatin || hasDigitOrSymbol) {
     const latinToken = collapseRepeats(
-      mapCharacters(token, LATIN_HOMOGLYPH_MAP).replaceAll('ё', 'e'),
+      mapCharacters(token, LATIN_HOMOGLYPH_MAP).replaceAll("ё", "e"),
     )
 
     if (hashSet.has(hashWord(latinToken))) {
@@ -67,12 +66,12 @@ const collectPhraseCandidates = (tokens: string[]) => {
 
   for (let windowSize = 2; windowSize <= maxWindow; windowSize += 1) {
     for (let index = 0; index <= tokens.length - windowSize; index += 1) {
-      candidates.push(tokens.slice(index, index + windowSize).join(''))
+      candidates.push(tokens.slice(index, index + windowSize).join(""))
     }
   }
 
   if (tokens.length > MAX_PHRASE_WINDOW) {
-    candidates.push(tokens.join(''))
+    candidates.push(tokens.join(""))
   }
 
   return candidates

@@ -1,16 +1,15 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react"
+import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 
-import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar'
+import { cn } from "#/lib/cn"
 
-import { cn } from '#/lib/cn'
-
-import styles from './avatar.module.css'
+import styles from "./avatar.module.css"
 
 export interface AvatarProps extends AvatarPrimitive.Root.Props {
-  size?: 'sm' | 'md' | 'lg'
+  size?: "sm" | "md" | "lg"
 }
 
-const Root = ({ className, size = 'md', ...props }: AvatarProps) => {
+const Root = ({ className, size = "md", ...props }: AvatarProps) => {
   return (
     <AvatarPrimitive.Root
       {...props}
@@ -42,15 +41,15 @@ const Fallback = ({ className, ...props }: AvatarPrimitive.Fallback.Props) => {
   )
 }
 
-const Badge = ({ className, ...props }: ComponentProps<'span'>) => {
+const Badge = ({ className, ...props }: ComponentProps<"span">) => {
   return <span {...props} data-slot="avatar-badge" className={cn(styles.badge, className)} />
 }
 
-const Group = ({ className, ...props }: ComponentProps<'div'>) => {
+const Group = ({ className, ...props }: ComponentProps<"div">) => {
   return <div {...props} data-slot="avatar-group" className={cn(styles.group, className)} />
 }
 
-const GroupCount = ({ className, ...props }: ComponentProps<'div'>) => {
+const GroupCount = ({ className, ...props }: ComponentProps<"div">) => {
   return <div {...props} data-slot="avatar-group-count" className={cn(styles.count, className)} />
 }
 

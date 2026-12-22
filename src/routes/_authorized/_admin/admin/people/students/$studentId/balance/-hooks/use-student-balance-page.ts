@@ -1,31 +1,31 @@
-import { useTranslate } from '@kanjou/react'
-import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query'
-import { useNavigate } from '@tanstack/react-router'
-import { useRef, useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query"
+import { useNavigate } from "@tanstack/react-router"
+import { useRef, useState } from "react"
 
-import { cancelStudentTransactionStudentTransactionsTransactionIdCancelPost } from '#/api/clients/cancelStudentTransactionStudentTransactionsTransactionIdCancelPost'
-import { changeStudentBalanceStudentStudentIdBalanceTransactionsPost } from '#/api/clients/changeStudentBalanceStudentStudentIdBalanceTransactionsPost'
-import { useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost } from '#/api/hooks/useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost'
-import { useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost } from '#/api/hooks/useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost'
-import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet } from '#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet'
-import { useGetStudentBalanceByIdStudentStudentIdBalanceGet } from '#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet'
-import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { useGetStudentRewardProgressStudentStudentIdRewardProgressGet } from '#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet'
+import { cancelStudentTransactionStudentTransactionsTransactionIdCancelPost } from "#/api/clients/cancelStudentTransactionStudentTransactionsTransactionIdCancelPost"
+import { changeStudentBalanceStudentStudentIdBalanceTransactionsPost } from "#/api/clients/changeStudentBalanceStudentStudentIdBalanceTransactionsPost"
+import { useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost } from "#/api/hooks/useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost"
+import { useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost } from "#/api/hooks/useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost"
+import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
+import { useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet } from "#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet"
+import { useGetStudentBalanceByIdStudentStudentIdBalanceGet } from "#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet"
+import { useGetStudentByIdStudentStudentIdGet } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { useGetStudentRewardProgressStudentStudentIdRewardProgressGet } from "#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet"
 import {
   type BalanceChangeReasonsKey,
   BalanceChangeType,
   type BalanceChangeTypeKey,
   type BalanceTransactionResponse,
-} from '#/api/types'
-import { toast } from '#/components/ui'
-import { compareTransactionsByNewest } from '#/routes/-features/transactions'
-import { invalidateStudentBalanceQueries } from '#/routes/_authorized/-lib/invalidate-student-balance-queries'
-import { getStudentTransactionsQueryOptions } from '#/routes/_authorized/_admin/admin/-lib/get-student-transactions-query-options'
-import { isUnknownResultError } from '#/routes/_authorized/_admin/admin/-lib/is-unknown-result-error'
-import { runWithTimeout } from '#/routes/_authorized/_admin/admin/-lib/run-with-timeout'
+} from "#/api/types"
+import { toast } from "#/components/ui"
+import { compareTransactionsByNewest } from "#/routes/-features/transactions"
+import { invalidateStudentBalanceQueries } from "#/routes/_authorized/-lib/invalidate-student-balance-queries"
+import { getStudentTransactionsQueryOptions } from "#/routes/_authorized/_admin/admin/-lib/get-student-transactions-query-options"
+import { isUnknownResultError } from "#/routes/_authorized/_admin/admin/-lib/is-unknown-result-error"
+import { runWithTimeout } from "#/routes/_authorized/_admin/admin/-lib/run-with-timeout"
 
-import { BalanceMutationKind } from '../-constants'
+import { BalanceMutationKind } from "../-constants"
 
 export const useStudentBalancePage = (studentId: number) => {
   const navigate = useNavigate()
@@ -121,7 +121,7 @@ export const useStudentBalancePage = (studentId: number) => {
 
   const handleBack = () => {
     void navigate({
-      to: '/admin/people/students/$studentId',
+      to: "/admin/people/students/$studentId",
       params: { studentId },
     })
   }
@@ -202,7 +202,7 @@ export const useStudentBalancePage = (studentId: number) => {
       setSelectedReasons([])
       setPendingDeductionReasons(null)
       setReadRefreshError(false)
-      toast.add({ title: t('admin.balance.operation.success'), type: 'success' })
+      toast.add({ title: t("admin.balance.operation.success"), type: "success" })
       void refreshBalanceAfterConfirmedResult()
     } catch (error) {
       if (isUnknownResultError(error)) markUnknownResult(BalanceMutationKind.Change)
@@ -276,7 +276,7 @@ export const useStudentBalancePage = (studentId: number) => {
     if (currentTransaction?.cancelled_at) {
       setPendingCancelTransaction(null)
       void refreshBalanceAfterConfirmedResult()
-      toast.add({ title: t('admin.balance.cancel.already') })
+      toast.add({ title: t("admin.balance.cancel.already") })
       return
     }
 
@@ -287,7 +287,7 @@ export const useStudentBalancePage = (studentId: number) => {
       })
       setPendingCancelTransaction(null)
       setReadRefreshError(false)
-      toast.add({ title: t('admin.balance.cancel.success'), type: 'success' })
+      toast.add({ title: t("admin.balance.cancel.success"), type: "success" })
       void refreshBalanceAfterConfirmedResult()
     } catch (error) {
       if (isUnknownResultError(error)) markUnknownResult(BalanceMutationKind.Cancel)

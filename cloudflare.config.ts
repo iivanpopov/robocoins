@@ -1,18 +1,18 @@
-import { defineConfig } from 'cf/config'
+import { defineConfig } from "cf/config"
 
 export default defineConfig(({ mode }) => {
-  const isDev = mode === 'dev'
+  const isDev = mode === "dev"
 
   return {
     worker: {
-      name: isDev ? 'robocoins-dev' : 'robocoins',
-      compatibilityDate: '2026-10-06',
+      name: isDev ? "robocoins-dev" : "robocoins",
+      compatibilityDate: "2026-10-06",
       previewUrls: !isDev,
       workersDev: !isDev,
       assets: {
-        notFoundHandling: 'single-page-application',
+        notFoundHandling: "single-page-application",
       },
-      ...(isDev ? { domains: ['dev.robocoins.tech'] } : {}),
+      ...(isDev ? { domains: ["dev.robocoins.tech"] } : {}),
     },
   }
 })

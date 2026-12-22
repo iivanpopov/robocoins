@@ -1,12 +1,12 @@
-import { useTranslate } from '@kanjou/react'
-import { type ChangeEvent } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { type ChangeEvent } from "react"
 
-import MagnifyingGlassBoldIcon from '~icons/ph/magnifying-glass-bold'
-import XBoldIcon from '~icons/ph/x-bold'
+import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
+import XBoldIcon from "~icons/ph/x-bold"
 
-import { InputGroup } from '#/components/ui'
+import { InputGroup } from "#/components/ui"
 
-import styles from './teacher-search.module.css'
+import styles from "./teacher-search.module.css"
 
 export interface TeacherSearchProps {
   searchQuery: string
@@ -21,7 +21,7 @@ export const TeacherSearch = ({ onSearchChange, searchQuery }: TeacherSearchProp
   }
 
   const handleClearSearch = () => {
-    onSearchChange('')
+    onSearchChange("")
   }
 
   return (
@@ -31,14 +31,14 @@ export const TeacherSearch = ({ onSearchChange, searchQuery }: TeacherSearchProp
       </InputGroup.Addon>
       <InputGroup.Input
         type="search"
-        aria-label={t('admin.teachers.search.label')}
-        placeholder={t('admin.teachers.search.placeholder')}
+        aria-label={t("admin.teachers.search.label")}
+        placeholder={t("admin.teachers.search.placeholder")}
         value={searchQuery}
         onChange={handleInputChange}
       />
       {!!searchQuery && (
         <InputGroup.Addon align="inline-end">
-          <InputGroup.Button onClick={handleClearSearch} title={t('action.clear-search.title')}>
+          <InputGroup.Button onClick={handleClearSearch} title={t("action.clear-search.title")}>
             <XBoldIcon />
           </InputGroup.Button>
         </InputGroup.Addon>

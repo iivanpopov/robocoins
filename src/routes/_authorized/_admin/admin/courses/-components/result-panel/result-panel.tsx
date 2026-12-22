@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react"
 
-import CheckCircleBoldIcon from '~icons/ph/check-circle-bold'
-import InfoBoldIcon from '~icons/ph/info-bold'
+import CheckCircleBoldIcon from "~icons/ph/check-circle-bold"
+import InfoBoldIcon from "~icons/ph/info-bold"
 
-import { cn } from '#/lib/cn'
+import { cn } from "#/lib/cn"
 
-import styles from './result-panel.module.css'
+import styles from "./result-panel.module.css"
 
 export interface ResultPanelDetail {
   label: string
@@ -13,7 +13,7 @@ export interface ResultPanelDetail {
 }
 
 export interface ResultPanelProps {
-  tone: 'success' | 'local'
+  tone: "success" | "local"
   title: string
   description: string
   details?: ResultPanelDetail[]
@@ -22,7 +22,7 @@ export interface ResultPanelProps {
 }
 
 export const ResultPanel = (props: ResultPanelProps) => {
-  const Icon = props.tone === 'success' ? CheckCircleBoldIcon : InfoBoldIcon
+  const Icon = props.tone === "success" ? CheckCircleBoldIcon : InfoBoldIcon
 
   return (
     <section className={cn(styles.panel, props.className)} data-tone={props.tone}>

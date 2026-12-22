@@ -1,15 +1,15 @@
-import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox'
+import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 
-import CaretDownBoldIcon from '~icons/ph/caret-down-bold'
-import CheckBoldIcon from '~icons/ph/check-bold'
-import XBoldIcon from '~icons/ph/x-bold'
+import CaretDownBoldIcon from "~icons/ph/caret-down-bold"
+import CheckBoldIcon from "~icons/ph/check-bold"
+import XBoldIcon from "~icons/ph/x-bold"
 
-import { cn } from '#/lib/cn'
+import { cn } from "#/lib/cn"
 
-import { Button } from '../button'
-import { InputGroup } from '../input-group'
+import { Button } from "../button"
+import { InputGroup } from "../input-group"
 
-import styles from './combobox.module.css'
+import styles from "./combobox.module.css"
 
 const ComboboxValue = (props: ComboboxPrimitive.Value.Props) => {
   return <ComboboxPrimitive.Value {...props} />
@@ -38,7 +38,7 @@ const ComboboxClear = ({ className, ...props }: ComboboxPrimitive.Clear.Props) =
   )
 }
 
-interface ComboboxInputProps extends Omit<ComboboxPrimitive.Input.Props, 'className'> {
+interface ComboboxInputProps extends Omit<ComboboxPrimitive.Input.Props, "className"> {
   className?: string
   showTrigger?: boolean
   showClear?: boolean
@@ -71,13 +71,13 @@ interface ComboboxContentProps
     ComboboxPrimitive.Popup.Props,
     Pick<
       ComboboxPrimitive.Positioner.Props,
-      'side' | 'align' | 'sideOffset' | 'alignOffset' | 'anchor'
+      "side" | "align" | "sideOffset" | "alignOffset" | "anchor"
     > {}
 
 const ComboboxContent = ({
-  side = 'bottom',
+  side = "bottom",
   sideOffset = 6,
-  align = 'start',
+  align = "start",
   alignOffset = 0,
   anchor,
   ...props

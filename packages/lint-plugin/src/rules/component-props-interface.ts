@@ -1,12 +1,12 @@
-import { defineRule, type ESTree } from '@oxlint/plugins'
+import { defineRule, type ESTree } from "@oxlint/plugins"
 
-import { isComponentFunction } from '../lib/component'
+import { isComponentFunction } from "../lib/component"
 
 export const componentPropsInterfaceRule = defineRule({
   meta: {
-    type: 'suggestion',
+    type: "suggestion",
     docs: {
-      description: 'Declare custom component props in a separate interface',
+      description: "Declare custom component props in a separate interface",
     },
     schema: [],
   },
@@ -20,32 +20,32 @@ export const componentPropsInterfaceRule = defineRule({
         return
 
       const firstParam = node.params[0]
-      const parameter = firstParam?.type === 'AssignmentPattern' ? firstParam.left : firstParam
-      if (!parameter || !('typeAnnotation' in parameter)) return
+      const parameter = firstParam?.type === "AssignmentPattern" ? firstParam.left : firstParam
+      if (!parameter || !("typeAnnotation" in parameter)) return
 
       const propsType = parameter.typeAnnotation?.typeAnnotation
       if (!propsType) return
 
       const aliasName =
-        propsType.type === 'TSTypeReference' && propsType.typeName.type === 'Identifier'
+        propsType.type === "TSTypeReference" && propsType.typeName.type === "Identifier"
           ? propsType.typeName.name
           : undefined
       const isObjectAlias =
         aliasName &&
         context.sourceCode.ast.body.some((statement) => {
           const declaration =
-            statement.type === 'ExportNamedDeclaration' ? statement.declaration : statement
+            statement.type === "ExportNamedDeclaration" ? statement.declaration : statement
           return (
-            declaration?.type === 'TSTypeAliasDeclaration' &&
+            declaration?.type === "TSTypeAliasDeclaration" &&
             declaration.id.name === aliasName &&
-            declaration.typeAnnotation.type === 'TSTypeLiteral'
+            declaration.typeAnnotation.type === "TSTypeLiteral"
           )
         })
-      if (propsType.type !== 'TSTypeLiteral' && !isObjectAlias) return
+      if (propsType.type !== "TSTypeLiteral" && !isObjectAlias) return
 
       context.report({
         node: propsType,
-        message: 'Declare component props in a separate interface.',
+        message: "Declare component props in a separate interface.",
       })
     }
 

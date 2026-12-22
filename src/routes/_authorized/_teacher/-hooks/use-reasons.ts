@@ -1,6 +1,6 @@
-import { useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from "react"
 
-import { getReasonsSnapshot, subscribeReasons } from '../-lib/reasons-store'
+import { getReasonsSnapshot, subscribeReasons } from "../-lib/reasons-store"
 
 export const useReasons = () => {
   return useSyncExternalStore(subscribeReasons, getReasonsSnapshot, getReasonsSnapshot)

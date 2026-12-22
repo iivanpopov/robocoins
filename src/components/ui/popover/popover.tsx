@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react"
+import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
-import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
+import { cn } from "#/lib/cn"
 
-import { cn } from '#/lib/cn'
-
-import styles from './popover.module.css'
+import styles from "./popover.module.css"
 
 export interface PopoverProps extends PopoverPrimitive.Root.Props {}
 
@@ -27,13 +26,13 @@ const Close = (props: PopoverCloseProps) => {
 export interface PopoverContentProps
   extends
     PopoverPrimitive.Popup.Props,
-    Pick<PopoverPrimitive.Positioner.Props, 'side' | 'sideOffset' | 'align' | 'alignOffset'> {}
+    Pick<PopoverPrimitive.Positioner.Props, "side" | "sideOffset" | "align" | "alignOffset"> {}
 
 const Content = ({
   className,
-  side = 'bottom',
+  side = "bottom",
   sideOffset = 6,
-  align = 'center',
+  align = "center",
   alignOffset = 0,
   ...props
 }: PopoverContentProps) => {
@@ -52,7 +51,7 @@ const Content = ({
   )
 }
 
-export interface PopoverHeaderProps extends ComponentProps<'div'> {}
+export interface PopoverHeaderProps extends ComponentProps<"div"> {}
 
 const Header = ({ className, ...props }: PopoverHeaderProps) => {
   return <div {...props} className={cn(styles.header, className)} />

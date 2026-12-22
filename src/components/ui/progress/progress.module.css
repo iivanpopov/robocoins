@@ -10,7 +10,7 @@
   border: 0 solid;
   border-radius: var(--rounded-sm);
 
-  &[data-tone='success'] {
+  &[data-tone="success"] {
     --progress-fill: var(--success);
   }
 }

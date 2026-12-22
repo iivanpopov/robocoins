@@ -1,18 +1,17 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import WarningCircleBoldIcon from '~icons/ph/warning-circle-bold'
+import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
 
-import { Button, Drawer, Loader, Typography } from '#/components/ui'
-import { LearningCard } from '#/routes/-components/learning-card'
-import { formatGroupSchedule } from '#/routes/-lib/parse-group-schedule'
-import { AuthLayout } from '#/routes/_auth/-components/auth-layout'
+import { Button, Drawer, Loader, Typography } from "#/components/ui"
+import { LearningCard } from "#/routes/-components/learning-card"
+import { formatGroupSchedule } from "#/routes/-lib/parse-group-schedule"
+import { AuthLayout } from "#/routes/_auth/-components/auth-layout"
 
-import { RegisterStepHeader } from '../../register-step-header'
-import { StepGroup } from '../step-group'
+import { RegisterStepHeader } from "../../register-step-header"
+import { StepGroup } from "../step-group"
+import { useStepCourse } from "./hooks/use-step-course"
 
-import { useStepCourse } from './hooks/use-step-course'
-
-import styles from './step-course.module.css'
+import styles from "./step-course.module.css"
 
 export const StepCourse = () => {
   const { state, queries, functions } = useStepCourse()
@@ -24,17 +23,17 @@ export const StepCourse = () => {
       <AuthLayout.Top>
         <RegisterStepHeader
           step={3}
-          title={t('step.course.title')}
-          description={t('step.course.description')}
+          title={t("step.course.title")}
+          description={t("step.course.description")}
           backSearch={state.previousSearch}
         />
         {state.total > 1 && (
           <div className={styles.progress}>
             <Typography variant="subtitle">
-              {t('course.category', { category: state.category ?? '' })}
+              {t("course.category", { category: state.category ?? "" })}
             </Typography>
             <Typography variant="caption">
-              {t('step.direction.progress', { current: state.index + 1, total: state.total })}
+              {t("step.direction.progress", { current: state.index + 1, total: state.total })}
             </Typography>
           </div>
         )}
@@ -45,11 +44,11 @@ export const StepCourse = () => {
               onRetry={functions.handleRetryCourses}
               isRetrying={queries.courses.isFetching}
             >
-              {t('error.description')}
+              {t("error.description")}
             </AuthLayout.Error>
           )}
           {queries.courses.isSuccess && !state.courses.length && (
-            <Typography variant="caption">{t('step.selection.empty')}</Typography>
+            <Typography variant="caption">{t("step.selection.empty")}</Typography>
           )}
           {state.courses.map((course) => (
             <LearningCard.Root key={course.id} size="lg">
@@ -78,8 +77,8 @@ export const StepCourse = () => {
           {queries.courses.isSuccess && state.hasSelectionError && (
             <AuthLayout.Error>
               <WarningCircleBoldIcon />
-              {!!state.courses.length && t('error.course-required')}
-              {!state.courses.length && t('error.course-unavailable')}
+              {!!state.courses.length && t("error.course-required")}
+              {!state.courses.length && t("error.course-unavailable")}
             </AuthLayout.Error>
           )}
         </div>
@@ -92,7 +91,7 @@ export const StepCourse = () => {
           disabled={!queries.courses.isSuccess}
           onClick={functions.handleNext}
         >
-          {t('action.next.title')}
+          {t("action.next.title")}
         </Button>
       </AuthLayout.Bottom>
       <Drawer.Root

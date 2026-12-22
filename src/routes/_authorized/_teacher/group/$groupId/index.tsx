@@ -1,27 +1,27 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
-import CoinBoldIcon from '~icons/ph/coin-bold'
-import SlidersHorizontalBoldIcon from '~icons/ph/sliders-horizontal-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import CoinBoldIcon from "~icons/ph/coin-bold"
+import SlidersHorizontalBoldIcon from "~icons/ph/sliders-horizontal-bold"
 
-import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { getCoursesCourseGetQueryOptions } from '#/api/hooks/useGetCoursesCourseGet'
-import { getGroupByIdGroupIdGroupIdGetQueryOptions } from '#/api/hooks/useGetGroupByIdGroupIdGroupIdGet'
-import { AlertDialog, Button, Card, IconButton, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components/inline-error'
-import { Page } from '#/routes/-components/page'
-import { UserCard } from '#/routes/-components/user-card'
-import { WEEKDAY_TRANSLATION_KEYS } from '#/routes/-constants'
-import { queryClient } from '#/routes/-lib/query'
+import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
+import { getCoursesCourseGetQueryOptions } from "#/api/hooks/useGetCoursesCourseGet"
+import { getGroupByIdGroupIdGroupIdGetQueryOptions } from "#/api/hooks/useGetGroupByIdGroupIdGroupIdGet"
+import { AlertDialog, Button, Card, IconButton, Loader } from "#/components/ui"
+import { InlineError } from "#/routes/-components/inline-error"
+import { Page } from "#/routes/-components/page"
+import { UserCard } from "#/routes/-components/user-card"
+import { WEEKDAY_TRANSLATION_KEYS } from "#/routes/-constants"
+import { queryClient } from "#/routes/-lib/query"
 
-import { BalanceChangeDrawer } from '../-components/balance-change-drawer'
-import { LessonRewards } from '../-components/lesson-rewards'
-import { RewardsGuide } from '../-components/rewards-guide'
-import { StudentSearchBar } from '../-components/student-search-bar'
-import { useGroupStudentsPage } from '../-hooks/use-group-students-page'
+import { BalanceChangeDrawer } from "../-components/balance-change-drawer"
+import { LessonRewards } from "../-components/lesson-rewards"
+import { RewardsGuide } from "../-components/rewards-guide"
+import { StudentSearchBar } from "../-components/student-search-bar"
+import { useGroupStudentsPage } from "../-hooks/use-group-students-page"
 
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const GroupStudentsPage = () => {
   const { state, mutations, functions } = useGroupStudentsPage()
@@ -32,7 +32,7 @@ const GroupStudentsPage = () => {
     <Page.Root className={styles.page}>
       <Page.Header align="end" position="center" size="compact">
         <Page.Actions>
-          <IconButton nativeButton={false} render={<Link to="/group" />} title={t('group.back')}>
+          <IconButton nativeButton={false} render={<Link to="/group" />} title={t("group.back")}>
             <ArrowLeftBoldIcon />
           </IconButton>
           <RewardsGuide />
@@ -41,8 +41,8 @@ const GroupStudentsPage = () => {
             render={
               <Link to="/group/$groupId/reasons" params={{ groupId: String(state.groupId) }} />
             }
-            title={t('group.reasons.manage')}
-            aria-label={t('group.reasons.manage')}
+            title={t("group.reasons.manage")}
+            aria-label={t("group.reasons.manage")}
           >
             <SlidersHorizontalBoldIcon />
           </IconButton>
@@ -51,7 +51,7 @@ const GroupStudentsPage = () => {
           <Page.Title title={state.courseName}>{state.courseName}</Page.Title>
           <Page.Description>
             {!!state.schedule.weekday && t(WEEKDAY_TRANSLATION_KEYS[state.schedule.weekday])}
-            {!!state.schedule.weekday && !!state.schedule.time && ', '}
+            {!!state.schedule.weekday && !!state.schedule.time && ", "}
             {state.schedule.time}
           </Page.Description>
         </Page.Heading>
@@ -67,13 +67,13 @@ const GroupStudentsPage = () => {
       {state.isPending && <Loader grow className={styles.loader} />}
       {state.isError && (
         <InlineError onRetry={functions.handleRetry} isRetrying={state.isRetrying}>
-          {t('group.error')}
+          {t("group.error")}
         </InlineError>
       )}
       {!state.isPending && !state.isError && !state.hasStudents && (
         <div className={styles.empty}>
-          {!state.searchQuery && t('student.group-empty')}
-          {!!state.searchQuery && t('student.empty')}
+          {!state.searchQuery && t("student.group-empty")}
+          {!!state.searchQuery && t("student.empty")}
         </div>
       )}
 
@@ -100,8 +100,8 @@ const GroupStudentsPage = () => {
               <button
                 type="button"
                 className={styles.studentBalance}
-                title={t('award.balance.change')}
-                aria-label={t('award.balance.change')}
+                title={t("award.balance.change")}
+                aria-label={t("award.balance.change")}
                 onClick={() => functions.handleOpenAwardDrawer(student)}
               >
                 <UserCard.Balance value={student.balance} />
@@ -115,7 +115,7 @@ const GroupStudentsPage = () => {
       <BalanceChangeDrawer
         isOpen={state.isAwardDrawerOpen}
         studentId={state.awardTarget?.id ?? null}
-        studentName={state.awardTarget?.name ?? ''}
+        studentName={state.awardTarget?.name ?? ""}
         groupId={state.groupId}
         onOpenChange={functions.handleAwardDrawerOpenChange}
       />
@@ -130,21 +130,21 @@ const GroupStudentsPage = () => {
             disabled={!state.canAwardPractice || mutations.awardPractice.isPending}
           >
             <CoinBoldIcon />
-            {t('group.practice.award')}
+            {t("group.practice.award")}
           </AlertDialog.Trigger>
           <AlertDialog.Content>
             <AlertDialog.Header>
-              <AlertDialog.Title>{t('group.practice.confirm.title')}</AlertDialog.Title>
+              <AlertDialog.Title>{t("group.practice.confirm.title")}</AlertDialog.Title>
               <AlertDialog.Description>
-                {t('group.practice.confirm.description', { count: state.studentsCount })}
+                {t("group.practice.confirm.description", { count: state.studentsCount })}
               </AlertDialog.Description>
             </AlertDialog.Header>
             {mutations.awardPractice.isError && (
-              <InlineError>{t('group.practice.error')}</InlineError>
+              <InlineError>{t("group.practice.error")}</InlineError>
             )}
             <AlertDialog.Footer>
               <AlertDialog.Cancel disabled={mutations.awardPractice.isPending}>
-                {t('action.cancel')}
+                {t("action.cancel")}
               </AlertDialog.Cancel>
               <AlertDialog.Action
                 onClick={functions.handleAwardPractice}
@@ -152,7 +152,7 @@ const GroupStudentsPage = () => {
                 aria-busy={mutations.awardPractice.isPending}
               >
                 {mutations.awardPractice.isPending && <Loader />}
-                {t('action.award')}
+                {t("action.award")}
               </AlertDialog.Action>
             </AlertDialog.Footer>
           </AlertDialog.Content>
@@ -162,7 +162,7 @@ const GroupStudentsPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_teacher/group/$groupId/')({
+export const Route = createFileRoute("/_authorized/_teacher/group/$groupId/")({
   loader: async (props) => {
     await Promise.allSettled([
       queryClient.query(

@@ -1,38 +1,38 @@
-import * as v from 'valibot'
+import * as v from "valibot"
 
 import {
   REASON_MAX_AMOUNT,
   REASON_MIN_AMOUNT,
   REASON_TITLE_MAX_LENGTH,
   REASONS_STORAGE_VERSION,
-} from '../-constants'
+} from "../-constants"
 
 export const ReasonTitleSchema = v.pipe(
   v.string(),
   v.trim(),
-  v.minLength(1, 'reasons.form.title.required'),
-  v.maxLength(REASON_TITLE_MAX_LENGTH, 'reasons.form.title.max-length'),
+  v.minLength(1, "reasons.form.title.required"),
+  v.maxLength(REASON_TITLE_MAX_LENGTH, "reasons.form.title.max-length"),
 )
 
 export const ReasonAmountSchema = v.pipe(
   v.number(),
-  v.minValue(REASON_MIN_AMOUNT, 'reasons.form.amount.range'),
-  v.maxValue(REASON_MAX_AMOUNT, 'reasons.form.amount.range'),
+  v.minValue(REASON_MIN_AMOUNT, "reasons.form.amount.range"),
+  v.maxValue(REASON_MAX_AMOUNT, "reasons.form.amount.range"),
   v.check(
     (value) => Math.abs(value * 10 - Math.round(value * 10)) < 1e-9,
-    'reasons.form.amount.format',
+    "reasons.form.amount.format",
   ),
 )
 
 export const ReasonAmountFieldSchema = v.pipe(
   v.string(),
   v.trim(),
-  v.minLength(1, 'reasons.form.amount.required'),
-  v.transform((value) => value.replace(',', '.')),
-  v.regex(/^\d+(?:\.\d)?$/, 'reasons.form.amount.format'),
+  v.minLength(1, "reasons.form.amount.required"),
+  v.transform((value) => value.replace(",", ".")),
+  v.regex(/^\d+(?:\.\d)?$/, "reasons.form.amount.format"),
   v.transform(Number),
-  v.minValue(REASON_MIN_AMOUNT, 'reasons.form.amount.range'),
-  v.maxValue(REASON_MAX_AMOUNT, 'reasons.form.amount.range'),
+  v.minValue(REASON_MIN_AMOUNT, "reasons.form.amount.range"),
+  v.maxValue(REASON_MAX_AMOUNT, "reasons.form.amount.range"),
 )
 
 export const ReasonFormSchema = v.object({

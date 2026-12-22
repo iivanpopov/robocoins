@@ -1,19 +1,19 @@
-import { createStorageStore } from '#/lib/create-storage-store'
-import { generateId } from '#/lib/generate-id'
+import { createStorageStore } from "#/lib/create-storage-store"
+import { generateId } from "#/lib/generate-id"
 
-import { REASONS_STORAGE_KEY, REASONS_STORAGE_VERSION } from '../-constants'
+import { REASONS_STORAGE_KEY, REASONS_STORAGE_VERSION } from "../-constants"
 import {
   type GroupReasons,
   type ReasonItem,
   type ReasonsStore,
   ReasonsStoreSchema,
-} from '../-schemas'
+} from "../-schemas"
 
 export interface GroupReasonViewItem {
   id: string
   title: string
   amount: number
-  source: 'local' | 'override'
+  source: "local" | "override"
   baseAmount?: number
 }
 
@@ -232,7 +232,7 @@ export const getGroupReasonsView = (
         id: globalReason.id,
         title: globalReason.title,
         amount: overrideAmount,
-        source: 'override',
+        source: "override",
         baseAmount: globalReason.amount,
       })
       continue
@@ -245,7 +245,7 @@ export const getGroupReasonsView = (
     id: reason.id,
     title: reason.title,
     amount: reason.amount,
-    source: 'local',
+    source: "local",
   }))
 
   const groupReasons = [...localReasons, ...overriddenGlobalReasons]
@@ -260,7 +260,7 @@ export const getGroupReasonsView = (
         id: reason.id,
         title: reason.title,
         amount: reason.amount,
-        source: 'local' as const,
+        source: "local" as const,
       })),
     ],
   }

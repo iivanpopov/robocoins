@@ -1,10 +1,10 @@
-import { useRouteContext } from '@tanstack/react-router'
+import { useRouteContext } from "@tanstack/react-router"
 
-import { useGetStudentAchievementProgressStudentStudentIdAchievementsGet } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
-import { sortAchievementsByThreshold } from '#/routes/_authorized/-lib/sort-achievements-by-threshold'
+import { useGetStudentAchievementProgressStudentStudentIdAchievementsGet } from "#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet"
+import { sortAchievementsByThreshold } from "#/routes/_authorized/-lib/sort-achievements-by-threshold"
 
 export const useAchievementsPage = () => {
-  const context = useRouteContext({ from: '/_authorized/_student/achievements/' })
+  const context = useRouteContext({ from: "/_authorized/_student/achievements/" })
 
   const achievementsQuery = useGetStudentAchievementProgressStudentStudentIdAchievementsGet(
     { path: { student_id: context.user.id } },

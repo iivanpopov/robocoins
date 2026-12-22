@@ -1,4 +1,4 @@
-const PRELOAD_RELOAD_STORAGE_KEY = 'vite-preload-reload'
+const PRELOAD_RELOAD_STORAGE_KEY = "vite-preload-reload"
 const PRELOAD_RELOAD_TTL_MS = 30_000
 
 const readRecentReloads = (storage: Storage, now: number): Record<string, number> => {
@@ -6,11 +6,11 @@ const readRecentReloads = (storage: Storage, now: number): Record<string, number
     const raw = storage.getItem(PRELOAD_RELOAD_STORAGE_KEY)
     if (!raw) return {}
     const parsed: unknown = JSON.parse(raw)
-    if (typeof parsed !== 'object' || !parsed) return {}
+    if (typeof parsed !== "object" || !parsed) return {}
     return Object.fromEntries(
       Object.entries(parsed).filter(
         ([, timestamp]) =>
-          typeof timestamp === 'number' &&
+          typeof timestamp === "number" &&
           timestamp <= now &&
           now - timestamp < PRELOAD_RELOAD_TTL_MS,
       ),
@@ -42,6 +42,6 @@ export const initPreloadRecovery = (
     onReload()
   }
 
-  window.addEventListener('vite:preloadError', handlePreloadError)
-  return () => window.removeEventListener('vite:preloadError', handlePreloadError)
+  window.addEventListener("vite:preloadError", handlePreloadError)
+  return () => window.removeEventListener("vite:preloadError", handlePreloadError)
 }

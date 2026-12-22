@@ -1,10 +1,9 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import type { Avatar as AvatarName } from '#/routes/-constants'
+import type { Avatar as AvatarName } from "#/routes/-constants"
+import { UserAvatar } from "#/routes/-components/user-avatar"
 
-import { UserAvatar } from '#/routes/-components/user-avatar'
-
-import styles from './student-header.module.css'
+import styles from "./student-header.module.css"
 
 export interface StudentHeaderProps {
   name: string
@@ -28,8 +27,8 @@ export const StudentHeader = (props: StudentHeaderProps) => {
         type="button"
         className={styles.profile}
         onClick={props.onOpenProfile}
-        title={t('student.profile.title')}
-        aria-label={t('student.profile.title')}
+        title={t("student.profile.title")}
+        aria-label={t("student.profile.title")}
       >
         <UserAvatar
           name={props.name}

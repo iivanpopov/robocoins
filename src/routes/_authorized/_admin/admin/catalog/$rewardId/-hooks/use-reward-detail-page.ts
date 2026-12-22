@@ -1,15 +1,15 @@
-import { useNavigate, useParams } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useNavigate, useParams } from "@tanstack/react-router"
+import { useState } from "react"
 
-import { useGetShopRewardShopRewardIdGet } from '#/api/hooks/useGetShopRewardShopRewardIdGet'
-import { useDisclosure } from '#/hooks/use-disclosure'
+import { useGetShopRewardShopRewardIdGet } from "#/api/hooks/useGetShopRewardShopRewardIdGet"
+import { useDisclosure } from "#/hooks/use-disclosure"
 
-import type { RewardActionNotice } from '../../-lib/reward-draft'
+import type { RewardActionNotice } from "../../-lib/reward-draft"
 
 export const useRewardDetailPage = () => {
   const navigate = useNavigate()
   const params = useParams({
-    from: '/_authorized/_admin/admin/catalog/$rewardId/',
+    from: "/_authorized/_admin/admin/catalog/$rewardId/",
   })
 
   const hideDialog = useDisclosure()
@@ -51,17 +51,17 @@ export const useRewardDetailPage = () => {
 
   const handleConfirmHide = () => {
     hideDialog.close()
-    setNotice('hide')
+    setNotice("hide")
   }
 
   const handleConfirmShow = () => {
     showDialog.close()
-    setNotice('show')
+    setNotice("show")
   }
 
   const handleConfirmDelete = () => {
     deleteDialog.close()
-    setNotice('delete')
+    setNotice("delete")
   }
 
   const handleDismissNotice = () => {
@@ -73,12 +73,12 @@ export const useRewardDetailPage = () => {
   }
 
   const handleBack = () => {
-    void navigate({ to: '/admin/catalog' })
+    void navigate({ to: "/admin/catalog" })
   }
 
   const handleEdit = () => {
     void navigate({
-      to: '/admin/catalog/$rewardId/edit',
+      to: "/admin/catalog/$rewardId/edit",
       params: { rewardId: params.rewardId },
     })
   }

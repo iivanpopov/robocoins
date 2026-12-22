@@ -1,17 +1,16 @@
-import { useTranslate } from '@kanjou/react'
-import { Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { Link } from "@tanstack/react-router"
 
-import CoinBoldIcon from '~icons/ph/coin-bold'
-import CubeBoldIcon from '~icons/ph/cube-bold'
-import StarFourBoldIcon from '~icons/ph/star-four-bold'
+import CoinBoldIcon from "~icons/ph/coin-bold"
+import CubeBoldIcon from "~icons/ph/cube-bold"
+import StarFourBoldIcon from "~icons/ph/star-four-bold"
 
-import type { RewardResponse } from '#/api/types'
+import type { RewardResponse } from "#/api/types"
+import { Card } from "#/components/ui"
 
-import { Card } from '#/components/ui'
+import { RewardCategoryName } from "../reward-category-name"
 
-import { RewardCategoryName } from '../reward-category-name'
-
-import styles from './reward-row.module.css'
+import styles from "./reward-row.module.css"
 
 export interface RewardRowProps {
   reward: RewardResponse
@@ -20,7 +19,7 @@ export interface RewardRowProps {
 export const RewardRow = ({ reward }: RewardRowProps) => {
   const t = useTranslate()
 
-  const Icon = reward.type === 'privilege' ? StarFourBoldIcon : CubeBoldIcon
+  const Icon = reward.type === "privilege" ? StarFourBoldIcon : CubeBoldIcon
 
   return (
     <Card.Root>
@@ -37,7 +36,7 @@ export const RewardRow = ({ reward }: RewardRowProps) => {
         </Card.Content>
         <Card.Meta>
           <span className={styles.price}>
-            {t('coins.amount', { count: reward.price })}
+            {t("coins.amount", { count: reward.price })}
             <CoinBoldIcon />
           </span>
           <Card.Indicator kind="navigate" />

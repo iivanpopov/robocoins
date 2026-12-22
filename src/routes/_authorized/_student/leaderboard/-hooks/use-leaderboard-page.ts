@@ -1,4 +1,4 @@
-import { useWeeklyLeaderboard } from '../../-components/leaderboard'
+import { useWeeklyLeaderboard } from "../../-components/leaderboard"
 
 const LEADERBOARD_MAX_ENTRIES = 15
 

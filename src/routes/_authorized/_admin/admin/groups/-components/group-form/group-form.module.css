@@ -14,7 +14,7 @@
   color: var(--muted-foreground);
 }
 
-.note > [aria-hidden='true'] {
+.note > [aria-hidden="true"] {
   flex-shrink: 0;
   margin-top: 0.0625rem;
   font-size: 1rem;

@@ -1,1 +1,1 @@
-export * from './admin-people-nav'
+export * from "./admin-people-nav"

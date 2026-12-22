@@ -1,13 +1,13 @@
-import { TranslateProvider } from '@kanjou/react'
-import { createFileRoute, useRouteContext, useSearch } from '@tanstack/react-router'
-import messages from 'virtual:kanjou/uk/settings'
+import { TranslateProvider } from "@kanjou/react"
+import { createFileRoute, useRouteContext, useSearch } from "@tanstack/react-router"
+import messages from "virtual:kanjou/uk/settings"
 
-import { validateGoogleSettingsSearch } from '#/routes/-features/google-oauth'
-import { SettingsScreen } from '#/routes/-features/settings'
+import { validateGoogleSettingsSearch } from "#/routes/-features/google-oauth"
+import { SettingsScreen } from "#/routes/-features/settings"
 
 const AdminSettingsPage = () => {
-  const context = useRouteContext({ from: '/_authorized' })
-  const search = useSearch({ from: '/_authorized/_admin/admin/settings/' })
+  const context = useRouteContext({ from: "/_authorized" })
+  const search = useSearch({ from: "/_authorized/_admin/admin/settings/" })
 
   return (
     <TranslateProvider messages={messages}>
@@ -16,7 +16,7 @@ const AdminSettingsPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_admin/admin/settings/')({
+export const Route = createFileRoute("/_authorized/_admin/admin/settings/")({
   validateSearch: validateGoogleSettingsSearch,
   component: AdminSettingsPage,
 })

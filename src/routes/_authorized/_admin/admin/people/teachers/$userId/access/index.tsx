@@ -1,87 +1,87 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link, useParams } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link, useParams } from "@tanstack/react-router"
+import { useState } from "react"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
-import CaretRightBoldIcon from '~icons/ph/caret-right-bold'
-import KeyBoldIcon from '~icons/ph/key-bold'
-import LockSimpleBoldIcon from '~icons/ph/lock-simple-bold'
-import LockSimpleOpenBoldIcon from '~icons/ph/lock-simple-open-bold'
-import SignOutBoldIcon from '~icons/ph/sign-out-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import CaretRightBoldIcon from "~icons/ph/caret-right-bold"
+import KeyBoldIcon from "~icons/ph/key-bold"
+import LockSimpleBoldIcon from "~icons/ph/lock-simple-bold"
+import LockSimpleOpenBoldIcon from "~icons/ph/lock-simple-open-bold"
+import SignOutBoldIcon from "~icons/ph/sign-out-bold"
 
-import { Button, Drawer, IconButton, Loader } from '#/components/ui'
-import { Page } from '#/routes/-components/page'
-import { RequestError } from '#/routes/-components/request-error'
-import { isForbiddenError } from '#/routes/-lib/request-error'
+import { Button, Drawer, IconButton, Loader } from "#/components/ui"
+import { Page } from "#/routes/-components/page"
+import { RequestError } from "#/routes/-components/request-error"
+import { isForbiddenError } from "#/routes/-lib/request-error"
 
-import { TeacherResultPanel } from '../../-components/teacher-result-panel'
-import { TeacherUnavailable } from '../../-components/teacher-unavailable'
-import { TeacherAccessAction } from '../../-constants'
-import { useTeacherAccessPage } from '../../-hooks/use-teacher-access-page'
-import { parseTeacherIdParams } from '../../-lib/parse-teacher-params'
+import { TeacherResultPanel } from "../../-components/teacher-result-panel"
+import { TeacherUnavailable } from "../../-components/teacher-unavailable"
+import { TeacherAccessAction } from "../../-constants"
+import { useTeacherAccessPage } from "../../-hooks/use-teacher-access-page"
+import { parseTeacherIdParams } from "../../-lib/parse-teacher-params"
 
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const ACCESS_ACTIONS = [
   {
     value: TeacherAccessAction.Block,
     Icon: LockSimpleBoldIcon,
-    title: 'admin.teachers.access.block',
-    description: 'admin.teachers.access.block-description',
-    confirmTitle: 'admin.teachers.access.block-confirm-title',
-    confirmDescription: 'admin.teachers.access.block-confirm-description',
-    confirmLabel: 'admin.teachers.access.block-confirm-action',
-    resultTitle: 'admin.teachers.access.block-result-title',
-    resultDescription: 'admin.teachers.access.block-result-description',
-    resultAction: 'admin.teachers.access.block-result-action',
+    title: "admin.teachers.access.block",
+    description: "admin.teachers.access.block-description",
+    confirmTitle: "admin.teachers.access.block-confirm-title",
+    confirmDescription: "admin.teachers.access.block-confirm-description",
+    confirmLabel: "admin.teachers.access.block-confirm-action",
+    resultTitle: "admin.teachers.access.block-result-title",
+    resultDescription: "admin.teachers.access.block-result-description",
+    resultAction: "admin.teachers.access.block-result-action",
   },
   {
     value: TeacherAccessAction.Unblock,
     Icon: LockSimpleOpenBoldIcon,
-    title: 'admin.teachers.access.unblock',
-    description: 'admin.teachers.access.unblock-description',
-    confirmTitle: 'admin.teachers.access.unblock-confirm-title',
-    confirmDescription: 'admin.teachers.access.unblock-confirm-description',
-    confirmLabel: 'admin.teachers.access.unblock-confirm-action',
-    resultTitle: 'admin.teachers.access.unblock-result-title',
-    resultDescription: 'admin.teachers.access.unblock-result-description',
-    resultAction: 'admin.teachers.access.unblock-result-action',
+    title: "admin.teachers.access.unblock",
+    description: "admin.teachers.access.unblock-description",
+    confirmTitle: "admin.teachers.access.unblock-confirm-title",
+    confirmDescription: "admin.teachers.access.unblock-confirm-description",
+    confirmLabel: "admin.teachers.access.unblock-confirm-action",
+    resultTitle: "admin.teachers.access.unblock-result-title",
+    resultDescription: "admin.teachers.access.unblock-result-description",
+    resultAction: "admin.teachers.access.unblock-result-action",
   },
   {
     value: TeacherAccessAction.ResetCode,
     Icon: KeyBoldIcon,
-    title: 'admin.teachers.access.reset-code',
-    description: 'admin.teachers.access.reset-code-description',
-    confirmTitle: 'access.code.reset-confirm-title',
-    confirmDescription: 'admin.teachers.access.reset-code-confirm-description',
-    confirmLabel: 'admin.teachers.access.reset-code-confirm-action',
-    resultTitle: 'admin.teachers.access.reset-code-result-title',
-    resultDescription: 'admin.teachers.access.reset-code-result-description',
-    resultAction: 'admin.teachers.access.reset-code-result-action',
+    title: "admin.teachers.access.reset-code",
+    description: "admin.teachers.access.reset-code-description",
+    confirmTitle: "access.code.reset-confirm-title",
+    confirmDescription: "admin.teachers.access.reset-code-confirm-description",
+    confirmLabel: "admin.teachers.access.reset-code-confirm-action",
+    resultTitle: "admin.teachers.access.reset-code-result-title",
+    resultDescription: "admin.teachers.access.reset-code-result-description",
+    resultAction: "admin.teachers.access.reset-code-result-action",
   },
   {
     value: TeacherAccessAction.RevokeSessions,
     Icon: SignOutBoldIcon,
-    title: 'access.sessions.end',
-    description: 'admin.teachers.access.revoke-sessions-description',
-    confirmTitle: 'access.sessions.confirm-title',
-    confirmDescription: 'admin.teachers.access.revoke-sessions-confirm-description',
-    confirmLabel: 'admin.teachers.access.revoke-sessions-confirm-action',
-    resultTitle: 'access.sessions.result-title',
-    resultDescription: 'admin.teachers.access.revoke-sessions-result-description',
-    resultAction: 'admin.teachers.access.revoke-sessions-result-action',
+    title: "access.sessions.end",
+    description: "admin.teachers.access.revoke-sessions-description",
+    confirmTitle: "access.sessions.confirm-title",
+    confirmDescription: "admin.teachers.access.revoke-sessions-confirm-description",
+    confirmLabel: "admin.teachers.access.revoke-sessions-confirm-action",
+    resultTitle: "access.sessions.result-title",
+    resultDescription: "admin.teachers.access.revoke-sessions-result-description",
+    resultAction: "admin.teachers.access.revoke-sessions-result-action",
   },
 ] as const
 
 const TeacherAccessRoute = () => {
   const params = useParams({
-    from: '/_authorized/_admin/admin/people/teachers/$userId/access/',
+    from: "/_authorized/_admin/admin/people/teachers/$userId/access/",
   })
 
   return <TeacherAccessPage key={params.userId} />
 }
 
-export const Route = createFileRoute('/_authorized/_admin/admin/people/teachers/$userId/access/')({
+export const Route = createFileRoute("/_authorized/_admin/admin/people/teachers/$userId/access/")({
   params: { parse: (params) => parseTeacherIdParams(params) },
   component: TeacherAccessRoute,
 })
@@ -105,7 +105,7 @@ const TeacherAccessPage = () => {
     (actionItem) => actionItem.value === state.completedAction,
   )
   const errorMessage = isForbiddenError(state.error)
-    ? t('admin.teachers.error.forbidden')
+    ? t("admin.teachers.error.forbidden")
     : undefined
 
   return (
@@ -114,15 +114,15 @@ const TeacherAccessPage = () => {
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/people/teachers/$userId" params={{ userId: state.teacherId }} />}
-          title={t('navigation.profile')}
+          title={t("navigation.profile")}
         >
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
-          <Page.Title>{t('admin.teachers.access.title')}</Page.Title>
+          <Page.Title>{t("admin.teachers.access.title")}</Page.Title>
           <Page.Description>
-            {!state.isAvailable && t('admin.teachers.access.description-empty')}
-            {state.isAvailable && t('admin.teachers.access.description', { name: state.name })}
+            {!state.isAvailable && t("admin.teachers.access.description-empty")}
+            {state.isAvailable && t("admin.teachers.access.description", { name: state.name })}
           </Page.Description>
         </Page.Heading>
       </Page.Header>
@@ -130,7 +130,7 @@ const TeacherAccessPage = () => {
       {!state.isPending && state.isError && !state.notFound && (
         <RequestError
           error={state.error}
-          fallback={t('admin.teachers.profile.error')}
+          fallback={t("admin.teachers.profile.error")}
           message={errorMessage}
           onRetry={functions.handleRetry}
           isRetrying={state.isFetching}
@@ -144,8 +144,8 @@ const TeacherAccessPage = () => {
 
       {state.isAvailable && !state.completedAction && (
         <section className={styles.section}>
-          <p className={styles.note}>{t('admin.teachers.access.note')}</p>
-          <h2 className={styles.sectionTitle}>{t('admin.teachers.access.actions')}</h2>
+          <p className={styles.note}>{t("admin.teachers.access.note")}</p>
+          <h2 className={styles.sectionTitle}>{t("admin.teachers.access.actions")}</h2>
           <div className={styles.actions}>
             {ACCESS_ACTIONS.map((actionItem) => (
               <button
@@ -174,11 +174,11 @@ const TeacherAccessPage = () => {
           description={t(completedActionItem.resultDescription)}
           details={[
             {
-              label: t('role.teacher'),
+              label: t("role.teacher"),
               value: state.name,
             },
             {
-              label: t('field.action.label'),
+              label: t("field.action.label"),
               value: t(completedActionItem.resultAction),
             },
           ]}
@@ -190,10 +190,10 @@ const TeacherAccessPage = () => {
                 <Link to="/admin/people/teachers/$userId" params={{ userId: state.teacherId }} />
               }
             >
-              {t('navigation.profile')}
+              {t("navigation.profile")}
             </Button>
             <Button type="button" variant="ghost" onClick={functions.handleResetResult}>
-              {t('admin.teachers.access.again')}
+              {t("admin.teachers.access.again")}
             </Button>
           </div>
         </TeacherResultPanel>
@@ -218,7 +218,7 @@ const TeacherAccessPage = () => {
                   {t(displayedPendingActionItem.confirmLabel)}
                 </Button>
                 <Button type="button" variant="ghost" onClick={functions.handleCancel}>
-                  {t('action.cancel')}
+                  {t("action.cancel")}
                 </Button>
               </Drawer.Footer>
             </>

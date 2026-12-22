@@ -1,17 +1,17 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Outlet } from "@tanstack/react-router"
 
-import { useResolvedPathname } from '#/routes/-hooks/use-resolved-pathname'
+import { useResolvedPathname } from "#/routes/-hooks/use-resolved-pathname"
 
-import { AdminLearningNav } from './-components/admin-learning-nav'
-import { AdminPeopleNav } from './-components/admin-people-nav'
+import { AdminLearningNav } from "./-components/admin-learning-nav"
+import { AdminPeopleNav } from "./-components/admin-people-nav"
 
 const AdminLayout = () => {
   const pathname = useResolvedPathname()
   const isLearningSection =
-    pathname === '/admin' ||
-    pathname.startsWith('/admin/groups') ||
-    pathname.startsWith('/admin/courses')
-  const isPeopleSection = pathname.startsWith('/admin/people')
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/groups") ||
+    pathname.startsWith("/admin/courses")
+  const isPeopleSection = pathname.startsWith("/admin/people")
 
   return (
     <>
@@ -22,6 +22,6 @@ const AdminLayout = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_admin/admin')({
+export const Route = createFileRoute("/_authorized/_admin/admin")({
   component: AdminLayout,
 })

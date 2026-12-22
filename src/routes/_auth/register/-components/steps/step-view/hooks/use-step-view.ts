@@ -1,13 +1,13 @@
-import { useTranslate } from '@kanjou/react'
-import { useNavigate } from '@tanstack/react-router'
-import { useRef, useState } from 'react'
+import { useTranslate } from "@kanjou/react"
+import { useNavigate } from "@tanstack/react-router"
+import { useRef, useState } from "react"
 
-import { useCreateStudentStudentRegisterPost, useGetCoursesCourseGet } from '#/api/hooks'
-import { toast } from '#/components/ui/toast'
-import { rememberLogin } from '#/routes/-lib/auth-storage'
+import { useCreateStudentStudentRegisterPost, useGetCoursesCourseGet } from "#/api/hooks"
+import { toast } from "#/components/ui/toast"
+import { rememberLogin } from "#/routes/-lib/auth-storage"
 
-import { RegisterStep } from '../../../../-constants'
-import { useRegisterDraft } from '../../../register-provider'
+import { RegisterStep } from "../../../../-constants"
+import { useRegisterDraft } from "../../../register-provider"
 
 export const useStepView = () => {
   const navigate = useNavigate()
@@ -22,7 +22,7 @@ export const useStepView = () => {
   const coursesQuery = useGetCoursesCourseGet()
 
   const draft = register.state
-  const name = draft.name?.first && draft.name?.last ? `${draft.name.first} ${draft.name.last}` : ''
+  const name = draft.name?.first && draft.name?.last ? `${draft.name.first} ${draft.name.last}` : ""
   const groups = (coursesQuery.data ?? []).flatMap((course) => {
     if (!draft.courseIds?.includes(course.id)) return []
     const group = course.groups?.find((item) => draft.groupIds?.includes(item.id))
@@ -64,13 +64,13 @@ export const useStepView = () => {
       register.clearState()
       rememberLogin()
       await navigate({
-        to: '/register',
+        to: "/register",
         search: { step: RegisterStep.Success },
         replace: true,
-        viewTransition: { types: ['slide-forward'] },
+        viewTransition: { types: ["slide-forward"] },
       })
     } catch {
-      toast.add({ title: t('error.registration-failed'), type: 'error', timeout: 0 })
+      toast.add({ title: t("error.registration-failed"), type: "error", timeout: 0 })
     } finally {
       isFinishingRef.current = false
       setIsFinishing(false)

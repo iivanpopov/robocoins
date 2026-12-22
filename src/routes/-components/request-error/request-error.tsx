@@ -1,12 +1,12 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import { Button } from '#/components/ui'
-import { cn } from '#/lib/cn'
-import { getHttpStatus, isConnectionError, isTimeoutError } from '#/routes/-lib/request-error'
+import { Button } from "#/components/ui"
+import { cn } from "#/lib/cn"
+import { getHttpStatus, isConnectionError, isTimeoutError } from "#/routes/-lib/request-error"
 
-import { InlineError } from '../inline-error'
+import { InlineError } from "../inline-error"
 
-import styles from './request-error.module.css'
+import styles from "./request-error.module.css"
 
 export interface RequestErrorProps {
   error: unknown
@@ -30,15 +30,15 @@ export const RequestError = (props: RequestErrorProps) => {
 
   let message = props.fallback
   if (isSessionError) {
-    message = t('error.session')
+    message = t("error.session")
   } else if (props.message) {
     message = props.message
   } else if (isForbiddenError) {
-    message = t('error.forbidden')
+    message = t("error.forbidden")
   } else if (isConnectionError(props.error)) {
-    message = t('error.connection')
+    message = t("error.connection")
   } else if (isTimeoutError(props.error)) {
-    message = t('error.timeout')
+    message = t("error.timeout")
   }
 
   return (
@@ -53,7 +53,7 @@ export const RequestError = (props: RequestErrorProps) => {
           render={<a href="/login" />}
           className={styles.action}
         >
-          {t('navigation.login')}
+          {t("navigation.login")}
         </Button>
       )}
     </div>

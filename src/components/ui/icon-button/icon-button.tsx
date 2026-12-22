@@ -1,17 +1,17 @@
-import { Button as ButtonPrimitive } from '@base-ui/react'
+import { Button as ButtonPrimitive } from "@base-ui/react"
 
-import { cn } from '#/lib/cn'
+import { cn } from "#/lib/cn"
 
-import styles from './icon-button.module.css'
+import styles from "./icon-button.module.css"
 
 export interface IconButtonProps extends ButtonPrimitive.Props {
-  variant?: 'contain' | 'ghost'
-  size?: 'sm' | 'md' | 'lg'
+  variant?: "contain" | "ghost"
+  size?: "sm" | "md" | "lg"
 }
 
 export const IconButton = ({
-  variant = 'contain',
-  size = 'md',
+  variant = "contain",
+  size = "md",
   className,
   ...props
 }: IconButtonProps) => {

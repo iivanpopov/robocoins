@@ -1,11 +1,11 @@
-import { useNavigate, useParams } from '@tanstack/react-router'
+import { useNavigate, useParams } from "@tanstack/react-router"
 
-import { useGetStudentByIdStudentStudentIdGet } from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { AVATARS } from '#/routes/-constants'
+import { useGetStudentByIdStudentStudentIdGet } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { AVATARS } from "#/routes/-constants"
 
 export const usePublicProfilePage = () => {
   const navigate = useNavigate()
-  const params = useParams({ from: '/_authorized/profile/$studentId/' })
+  const params = useParams({ from: "/_authorized/profile/$studentId/" })
 
   const studentQuery = useGetStudentByIdStudentStudentIdGet(
     {
@@ -15,7 +15,7 @@ export const usePublicProfilePage = () => {
   )
 
   const handleBack = () => {
-    void navigate({ to: '/' })
+    void navigate({ to: "/" })
   }
 
   const handleRetry = () => {

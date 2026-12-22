@@ -1,14 +1,14 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import { Button, Drawer, Field, Input } from '#/components/ui'
-import { useForm } from '#/hooks/use-form'
+import { Button, Drawer, Field, Input } from "#/components/ui"
+import { useForm } from "#/hooks/use-form"
 import {
   type OverrideAmountForm,
   type OverrideAmountFormInput,
   OverrideAmountFormSchema,
-} from '#/routes/_authorized/_teacher/-schemas'
+} from "#/routes/_authorized/_teacher/-schemas"
 
-import styles from '../../override-amount-drawer.module.css'
+import styles from "../../override-amount-drawer.module.css"
 
 export interface OverrideAmountFormBodyProps {
   initialAmount: number
@@ -39,18 +39,18 @@ export const OverrideAmountFormBody = ({
       <Drawer.Body className={styles.form}>
         <Field.Root data-invalid={!!form.errors.amount || undefined}>
           <Field.Label htmlFor="override-reason-amount">
-            {t('reasons.form.amount.label')}
+            {t("reasons.form.amount.label")}
           </Field.Label>
           <Input
             id="override-reason-amount"
             type="text"
             inputMode="decimal"
             value={form.values.amount}
-            placeholder={t('reasons.form.amount.placeholder')}
+            placeholder={t("reasons.form.amount.placeholder")}
             autoComplete="off"
             aria-invalid={!!form.errors.amount || undefined}
-            onChange={(event) => form.handleChange('amount', event.target.value)}
-            onBlur={() => form.handleBlur('amount')}
+            onChange={(event) => form.handleChange("amount", event.target.value)}
+            onBlur={() => form.handleBlur("amount")}
           />
           {!!form.errors.amount && <Field.Error>{t.unsafe(form.errors.amount)}</Field.Error>}
         </Field.Root>
@@ -58,10 +58,10 @@ export const OverrideAmountFormBody = ({
 
       <Drawer.Footer className={styles.actions}>
         <Button type="button" variant="ghost" onClick={onCancel}>
-          {t('action.cancel')}
+          {t("action.cancel")}
         </Button>
         <Button type="submit" disabled={form.isSubmitting}>
-          {t('action.save')}
+          {t("action.save")}
         </Button>
       </Drawer.Footer>
     </form>

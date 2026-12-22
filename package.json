@@ -3,31 +3,24 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "workspaces": [
-    "packages/*"
-  ],
-  "trustedDependencies": [
-    "lefthook",
-    "workerd"
-  ],
   "scripts": {
-    "gen:api": "bun --bun kubb generate",
-    "gen:api:dev": "bun --env-file=.env.development --bun kubb generate",
-    "dev": "bun --bun vite",
-    "build": "bun --bun vite build",
-    "build:dev": "bun --bun vite build --mode dev",
-    "deploy:dev": "bun run build:dev && cf deploy ./dist --mode dev",
-    "deploy:prod": "bun run build && cf deploy ./dist",
-    "analyze": "bun --bun vite build --mode analyze",
-    "fmt": "bun fmt --no-script",
-    "lint": "bun lint --no-script",
-    "lint:css": "bun --bun stylelint --allow-empty-input 'src/**/*.css'",
-    "check": "bun fmt --no-script --check && bun lint --no-script && bun check --no-script && bun check --no-script -p packages/lint-plugin/tsconfig.json",
-    "test:unit": "bun test",
-    "test:unit:watch": "bun test --watch",
-    "test:browser": "VITE_API_URL=/api VITE_SENTRY_DSN= SENTRY_AUTH_TOKEN= bun run build && bun --bun playwright test",
-    "test:browser:preview": "bun --bun playwright test",
-    "prepare": "bun --bun lefthook install --reset-hooks-path"
+    "gen:api": "kubb generate",
+    "gen:api:dev": "node --env-file=.env.development ./node_modules/.bin/kubb generate",
+    "dev": "vp dev",
+    "build": "vp build",
+    "build:dev": "vp build --mode dev",
+    "deploy:dev": "pnpm build:dev && cf deploy ./dist --mode dev",
+    "deploy:prod": "pnpm build && cf deploy ./dist",
+    "analyze": "vp build --mode analyze",
+    "fmt": "vp fmt",
+    "lint": "vp lint",
+    "lint:css": "stylelint --allow-empty-input 'src/**/*.css'",
+    "check": "vp check && tsc --noEmit -p packages/lint-plugin/tsconfig.json",
+    "test:unit": "vp test run",
+    "test:unit:watch": "vp test watch",
+    "test:browser": "VITE_API_URL=/api VITE_SENTRY_DSN= SENTRY_AUTH_TOKEN= pnpm build && playwright test",
+    "test:browser:preview": "playwright test",
+    "prepare": "pnpm --filter @robocoins/lint-plugin build && lefthook install --reset-hooks-path"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -44,9 +37,10 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@happy-dom/global-registrator": "^21.0.4",
     "@iconify-json/logos": "^1.2.21",
     "@iconify-json/ph": "^1.2.2",
+    "@iivanpopov/lefthook": "^0.1.0",
+    "@iivanpopov/oxfmt": "^0.1.0",
     "@iivanpopov/stylelint": "^0.0.1",
     "@kanjou/cli": "^0.6.1",
     "@kanjou/generator": "^0.6.1",
@@ -66,8 +60,7 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
-    "@types/bun": "^1.5.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
@@ -75,18 +68,19 @@
     "es-toolkit": "^1.53.2",
     "happy-dom": "^21.0.4",
     "kubb": "^5.41.6",
-    "lefthook": "^2.2.4",
+    "lefthook": "^2.3.3",
     "rollup-plugin-visualizer": "^7.1.3",
     "stylelint": "^18.1.0",
     "stylelint-config-recess-order": "^7.10.1",
     "stylelint-config-recommended": "^19.1.0",
     "stylelint-config-standard": "^41.1.0",
     "stylelint-order": "^8.1.3",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "unplugin-icons": "^24.0.1",
-    "vite": "^8.4.4"
+    "vite-plus": "^1.11.1"
   },
   "browserslist": [
     "baseline widely available"
-  ]
+  ],
+  "packageManager": "pnpm@11.20.0"
 }

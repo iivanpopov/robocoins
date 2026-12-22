@@ -1,10 +1,10 @@
-import { useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from "react"
 
 import {
   getStoredReducedMotion,
   getSystemReducedMotion,
   subscribeReducedMotion,
-} from '#/lib/motion'
+} from "#/lib/motion"
 
 export const usePrefersReducedMotion = () => {
   const isReducedByUser = useSyncExternalStore(

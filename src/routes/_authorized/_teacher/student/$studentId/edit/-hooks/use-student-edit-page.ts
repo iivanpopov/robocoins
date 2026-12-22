@@ -1,43 +1,42 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { useNavigate, useParams, useSearch } from '@tanstack/react-router'
-import { useEffect, useRef, useState } from 'react'
-import * as v from 'valibot'
+import { useQueryClient } from "@tanstack/react-query"
+import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
+import { useEffect, useRef, useState } from "react"
+import * as v from "valibot"
 
-import type { StudentNicknameEditRequest } from '#/api/types'
-
-import { useEditStudentAvatarRingStudentStudentIdAvatarRingPatch } from '#/api/hooks/useEditStudentAvatarRingStudentStudentIdAvatarRingPatch'
-import { useEditStudentAvatarStudentStudentIdAvatarPatch } from '#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch'
-import { useEditStudentNicknameStudentStudentIdNicknamePatch } from '#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch'
-import { getAllStudentsStudentGetQueryKey } from '#/api/hooks/useGetAllStudentsStudentGet'
+import type { StudentNicknameEditRequest } from "#/api/types"
+import { useEditStudentAvatarRingStudentStudentIdAvatarRingPatch } from "#/api/hooks/useEditStudentAvatarRingStudentStudentIdAvatarRingPatch"
+import { useEditStudentAvatarStudentStudentIdAvatarPatch } from "#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch"
+import { useEditStudentNicknameStudentStudentIdNicknamePatch } from "#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch"
+import { getAllStudentsStudentGetQueryKey } from "#/api/hooks/useGetAllStudentsStudentGet"
 import {
   getStudentByIdStudentStudentIdGetQueryKey,
   useGetStudentByIdStudentStudentIdGet,
-} from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
+} from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
 import {
   regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationKey,
   useRegenarateStudentAccessCodeStudentStudentIdAccessCodePatch,
-} from '#/api/hooks/useRegenarateStudentAccessCodeStudentStudentIdAccessCodePatch'
+} from "#/api/hooks/useRegenarateStudentAccessCodeStudentStudentIdAccessCodePatch"
 import {
   showStudentCredentialsStudentStudentIdCredentialsGetQueryKey,
   useShowStudentCredentialsStudentStudentIdCredentialsGet,
-} from '#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet'
-import { useDisclosure } from '#/hooks/use-disclosure'
-import { invalidateQueries } from '#/lib/invalidate-queries'
+} from "#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet"
+import { useDisclosure } from "#/hooks/use-disclosure"
+import { invalidateQueries } from "#/lib/invalidate-queries"
 import {
   type AvailableAvatarRing,
   type Avatar,
   type AvatarRing,
   AVATARS,
-} from '#/routes/-constants'
-import { isAvatarRing } from '#/routes/-lib/avatar-ring'
-import { StudentNicknameSchema } from '#/routes/-schemas'
+} from "#/routes/-constants"
+import { isAvatarRing } from "#/routes/-lib/avatar-ring"
+import { StudentNicknameSchema } from "#/routes/-schemas"
 
 const AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS = 400
 
 export const useStudentEditPage = () => {
   const navigate = useNavigate()
-  const params = useParams({ from: '/_authorized/_teacher/student/$studentId/edit/' })
-  const search = useSearch({ from: '/_authorized/_teacher/student/$studentId/edit/' })
+  const params = useParams({ from: "/_authorized/_teacher/student/$studentId/edit/" })
+  const search = useSearch({ from: "/_authorized/_teacher/student/$studentId/edit/" })
 
   const studentId = params.studentId
   const fromGroupId = search.fromGroupId ?? null
@@ -45,7 +44,7 @@ export const useStudentEditPage = () => {
   const [nicknameDraft, setNicknameDraft] = useState<string | null>(null)
   const [avatarDraft, setAvatarDraft] = useState<Avatar | null>(null)
   const [avatarRingDraft, setAvatarRingDraft] = useState<AvatarRing | null>(null)
-  const [avatarTab, setAvatarTab] = useState<'avatar' | 'ring'>('avatar')
+  const [avatarTab, setAvatarTab] = useState<"avatar" | "ring">("avatar")
   const passwordDialog = useDisclosure()
   const passwordVisibility = useDisclosure()
   const avatarTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -103,7 +102,7 @@ export const useStudentEditPage = () => {
     return invalidateQueries(queryClient, [
       getStudentByIdStudentStudentIdGetQueryKey({ path }),
       getAllStudentsStudentGetQueryKey(),
-      [{ url: '/group/id/:group_id' }],
+      [{ url: "/group/id/:group_id" }],
     ])
   }
 
@@ -164,7 +163,7 @@ export const useStudentEditPage = () => {
     }
   }
 
-  const handleAvatarTabChange = (tab: 'avatar' | 'ring') => {
+  const handleAvatarTabChange = (tab: "avatar" | "ring") => {
     setAvatarTab(tab)
   }
 
@@ -260,7 +259,7 @@ export const useStudentEditPage = () => {
 
   const handleBack = () => {
     void navigate({
-      to: '/student/$studentId',
+      to: "/student/$studentId",
       params: { studentId },
       search: { fromGroupId: fromGroupId ?? undefined },
     })
@@ -274,26 +273,26 @@ export const useStudentEditPage = () => {
   const persistedAvatar = AVATARS.find((candidate) => candidate === profile?.avatar) ?? AVATARS[0]
   const persistedAvatarRing: AvatarRing = isAvatarRing(profile?.avatar_ring)
     ? profile.avatar_ring
-    : 'none'
+    : "none"
   const avatar = avatarDraft ?? persistedAvatar
   const avatarRing = avatarRingDraft ?? persistedAvatarRing
-  const nickname = nicknameDraft ?? profile?.name ?? ''
-  const password = credentialsQuery.data?.access_code ?? ''
-  const passwordInputType = passwordVisibility.isOpen ? 'text' : 'password'
+  const nickname = nicknameDraft ?? profile?.name ?? ""
+  const password = credentialsQuery.data?.access_code ?? ""
+  const passwordInputType = passwordVisibility.isOpen ? "text" : "password"
 
   return {
     state: {
       studentId,
       fromGroupId,
       isAvailable: !!profile,
-      name: profile?.name ?? '',
+      name: profile?.name ?? "",
       avatar,
       avatarRing,
       persistedAvatarRing,
       avatarTab,
       groupIds: profile?.group_ids ?? [],
       nickname,
-      canSaveNickname: !!(nickname.trim() && nickname.trim() !== (profile?.name ?? '')),
+      canSaveNickname: !!(nickname.trim() && nickname.trim() !== (profile?.name ?? "")),
       isPasswordDialogOpen: passwordDialog.isOpen,
       isPasswordVisible: passwordVisibility.isOpen,
       password,

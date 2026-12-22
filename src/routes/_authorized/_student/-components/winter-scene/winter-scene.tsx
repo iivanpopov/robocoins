@@ -1,4 +1,4 @@
-import styles from './winter-scene.module.css'
+import styles from "./winter-scene.module.css"
 
 export const WinterScene = () => (
   <svg

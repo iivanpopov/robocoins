@@ -1,7 +1,7 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react"
 
-import styles from './visually-hidden.module.css'
+import styles from "./visually-hidden.module.css"
 
-export const VisuallyHidden = (props: Omit<ComponentProps<'span'>, 'className'>) => {
+export const VisuallyHidden = (props: Omit<ComponentProps<"span">, "className">) => {
   return <span {...props} className={styles.root} />
 }

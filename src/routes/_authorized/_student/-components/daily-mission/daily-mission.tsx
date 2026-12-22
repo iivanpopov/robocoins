@@ -1,14 +1,14 @@
-import { useTranslate } from '@kanjou/react'
+import { useTranslate } from "@kanjou/react"
 
-import FlameFillIcon from '~icons/ph/flame-fill'
+import FlameFillIcon from "~icons/ph/flame-fill"
 
-import { useGetDailyTaskDailyStudentIdDailyTaskGet } from '#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet'
-import { useGetStudentStreakStudentStudentIdStreakGet } from '#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet'
-import { getStreakDays } from '#/routes/_authorized/-lib/get-streak-days'
+import { useGetDailyTaskDailyStudentIdDailyTaskGet } from "#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet"
+import { useGetStudentStreakStudentStudentIdStreakGet } from "#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet"
+import { getStreakDays } from "#/routes/_authorized/-lib/get-streak-days"
 
-import { MissionWeek } from './components/mission-week'
+import { MissionWeek } from "./components/mission-week"
 
-import styles from './daily-mission.module.css'
+import styles from "./daily-mission.module.css"
 
 interface DailyMissionProps {
   studentId: number
@@ -37,28 +37,28 @@ export const DailyMission = ({ studentId }: DailyMissionProps) => {
       <div className={styles.content}>
         <div className={styles.heading}>
           <h2 id="daily-mission-title" className={styles.title}>
-            {t('daily-mission.title')}
+            {t("daily-mission.title")}
           </h2>
           {!!(streak || isCompleted) && (
             <p className={styles.streak} data-inactive={isStreakInactive}>
               <FlameFillIcon />
-              <strong>{t('daily-mission.streak', { count: streakDays })}</strong>
+              <strong>{t("daily-mission.streak", { count: streakDays })}</strong>
             </p>
           )}
         </div>
         {reward !== undefined && (
           <p className={styles.reward} data-inactive={!isCompleted}>
             <strong className={styles.rewardAmount}>
-              {t('daily-mission.reward.amount', { count: reward })}
+              {t("daily-mission.reward.amount", { count: reward })}
             </strong>
-            <span className={styles.rewardUnit}>{t('coins.unit', { count: reward })}</span>
+            <span className={styles.rewardUnit}>{t("coins.unit", { count: reward })}</span>
           </p>
         )}
         {!isCompleted && taskQuery.isPending && (
-          <span className={styles.details}>{t('daily-mission.loading')}</span>
+          <span className={styles.details}>{t("daily-mission.loading")}</span>
         )}
         {!isCompleted && taskQuery.isError && (
-          <span className={styles.details}>{t('daily-mission.error')}</span>
+          <span className={styles.details}>{t("daily-mission.error")}</span>
         )}
       </div>
       <MissionWeek task={task} streak={streak} />

@@ -1,5 +1,5 @@
 const DAY_DURATION = 86_400_000
-const KYIV_TIME_ZONE = 'Europe/Kyiv'
+const KYIV_TIME_ZONE = "Europe/Kyiv"
 
 type ZonedParts = {
   year: string
@@ -16,15 +16,15 @@ const getPartsFormatter = (timeZone: string) => {
   const existing = partsFormatters.get(timeZone)
   if (existing) return existing
 
-  const formatter = new Intl.DateTimeFormat('en-US', {
+  const formatter = new Intl.DateTimeFormat("en-US", {
     timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hourCycle: 'h23',
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
   })
   partsFormatters.set(timeZone, formatter)
 
@@ -34,20 +34,20 @@ const getPartsFormatter = (timeZone: string) => {
 const formatZonedParts = (epoch: number, timeZone: string): ZonedParts => {
   const parts = getPartsFormatter(timeZone).formatToParts(new Date(epoch))
   const get = (type: Intl.DateTimeFormatPartTypes) =>
-    parts.find((part) => part.type === type)?.value ?? ''
+    parts.find((part) => part.type === type)?.value ?? ""
 
   return {
-    year: get('year'),
-    month: get('month'),
-    day: get('day'),
-    hour: get('hour'),
-    minute: get('minute'),
-    second: get('second'),
+    year: get("year"),
+    month: get("month"),
+    day: get("day"),
+    hour: get("hour"),
+    minute: get("minute"),
+    second: get("second"),
   }
 }
 
 const toEpoch = (value: string | number) => {
-  return typeof value === 'number' ? value : Date.parse(value)
+  return typeof value === "number" ? value : Date.parse(value)
 }
 
 export const getKyivDate = (value: string | number) => {
@@ -61,7 +61,7 @@ export const getKyivWeekday = (value: string | number) => {
 }
 
 export const kyivWallClockToEpoch = (date: string, hour: number, minute: number) => {
-  const [year = 0, month = 1, day = 1] = date.split('-').map(Number)
+  const [year = 0, month = 1, day = 1] = date.split("-").map(Number)
   const wallClock = Date.UTC(year, month - 1, day, hour, minute)
 
   const offsetAt = (epoch: number) => {

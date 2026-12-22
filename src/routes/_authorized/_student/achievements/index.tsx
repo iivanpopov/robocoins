@@ -1,20 +1,19 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
 
-import type { StudentProfileResponse } from '#/api/types'
+import type { StudentProfileResponse } from "#/api/types"
+import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions } from "#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet"
+import { IconButton, Loader } from "#/components/ui"
+import { InlineError } from "#/routes/-components/inline-error"
+import { Page } from "#/routes/-components/page"
+import { queryClient } from "#/routes/-lib/query"
+import { AchievementShowcaseItem } from "#/routes/_authorized/-components/achievements"
 
-import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions } from '#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet'
-import { IconButton, Loader } from '#/components/ui'
-import { InlineError } from '#/routes/-components/inline-error'
-import { Page } from '#/routes/-components/page'
-import { queryClient } from '#/routes/-lib/query'
-import { AchievementShowcaseItem } from '#/routes/_authorized/-components/achievements'
+import { useAchievementsPage } from "./-hooks/use-achievements-page"
 
-import { useAchievementsPage } from './-hooks/use-achievements-page'
-
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const AchievementsPage = () => {
   const { state, functions } = useAchievementsPage()
@@ -24,38 +23,38 @@ const AchievementsPage = () => {
   return (
     <Page.Root render={<main />}>
       <Page.Header align="end" position="center">
-        <IconButton nativeButton={false} render={<Link to="/" />} title={t('achievements.back')}>
+        <IconButton nativeButton={false} render={<Link to="/" />} title={t("achievements.back")}>
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading>
-          <Page.Title>{t('achievements.title')}</Page.Title>
-          <Page.Description>{t('achievements.description')}</Page.Description>
+          <Page.Title>{t("achievements.title")}</Page.Title>
+          <Page.Description>{t("achievements.description")}</Page.Description>
         </Page.Heading>
       </Page.Header>
 
-      {state.isPending && <Loader grow role="status" aria-label={t('achievements.loading')} />}
+      {state.isPending && <Loader grow role="status" aria-label={t("achievements.loading")} />}
 
       {state.isError && (
         <InlineError onRetry={functions.handleRetry} isRetrying={state.isFetching}>
-          {t('achievements.error')}
+          {t("achievements.error")}
         </InlineError>
       )}
 
       {!state.isPending && !state.isError && !state.totalCount && (
-        <p className={styles.notice}>{t('achievements.empty')}</p>
+        <p className={styles.notice}>{t("achievements.empty")}</p>
       )}
 
       {!state.isPending && !state.isError && !!state.totalCount && (
         <>
           <p className={styles.summary}>
-            {t('achievements.earned-count', {
+            {t("achievements.earned-count", {
               earned: state.earnedCount,
               total: state.totalCount,
             })}
           </p>
           {state.earnedCount === state.totalCount && (
             <p className={styles.notice} role="status">
-              {t('achievements.all-earned')}
+              {t("achievements.all-earned")}
             </p>
           )}
           <ul className={styles.grid}>
@@ -74,7 +73,7 @@ const AchievementsPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_student/achievements/')({
+export const Route = createFileRoute("/_authorized/_student/achievements/")({
   loader: async (props) => {
     const profile = props.context.user as StudentProfileResponse
     await queryClient

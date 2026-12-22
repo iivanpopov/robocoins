@@ -1,1 +1,1 @@
-export * from './admin-group-row'
+export * from "./admin-group-row"

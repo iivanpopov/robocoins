@@ -1,23 +1,23 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { useNavigate, useParams } from '@tanstack/react-router'
-import { useEffect, useEffectEvent, useRef } from 'react'
+import { useQueryClient } from "@tanstack/react-query"
+import { useNavigate, useParams } from "@tanstack/react-router"
+import { useEffect, useEffectEvent, useRef } from "react"
 
-import { useEditStudentAvatarStudentStudentIdAvatarPatch } from '#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch'
-import { useEditStudentNicknameStudentStudentIdNicknamePatch } from '#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch'
+import { useEditStudentAvatarStudentStudentIdAvatarPatch } from "#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch"
+import { useEditStudentNicknameStudentStudentIdNicknamePatch } from "#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch"
 import {
   getStudentByIdStudentStudentIdGetQueryKey,
   useGetStudentByIdStudentStudentIdGet,
-} from '#/api/hooks/useGetStudentByIdStudentStudentIdGet'
-import { useForm } from '#/hooks/use-form'
-import { type Avatar, AVATARS } from '#/routes/-constants'
+} from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
+import { useForm } from "#/hooks/use-form"
+import { type Avatar, AVATARS } from "#/routes/-constants"
 
-import { invalidateStudentProfileCaches } from '../../-lib/invalidate-student-profile-caches'
-import { EditStudentAvatarStateSchema, EditStudentNicknameStateSchema } from '../../-schemas'
+import { invalidateStudentProfileCaches } from "../../-lib/invalidate-student-profile-caches"
+import { EditStudentAvatarStateSchema, EditStudentNicknameStateSchema } from "../../-schemas"
 
 export const useStudentEditPage = () => {
   const navigate = useNavigate()
   const params = useParams({
-    from: '/_authorized/_admin/admin/people/students/$studentId/edit/',
+    from: "/_authorized/_admin/admin/people/students/$studentId/edit/",
   })
 
   const studentId = params.studentId
@@ -47,7 +47,7 @@ export const useStudentEditPage = () => {
   })
 
   const nicknameForm = useForm({
-    initialValues: { nickname: '' },
+    initialValues: { nickname: "" },
     schema: EditStudentNicknameStateSchema,
     shouldValidateOnChange: true,
     onChange: () => {
@@ -65,8 +65,8 @@ export const useStudentEditPage = () => {
   })
 
   const handleSyncStudent = useEffectEvent((nickname: string, avatar: Avatar) => {
-    nicknameForm.handleChange('nickname', nickname)
-    avatarForm.handleChange('avatar', avatar)
+    nicknameForm.handleChange("nickname", nickname)
+    avatarForm.handleChange("avatar", avatar)
   })
 
   useEffect(() => {
@@ -142,7 +142,7 @@ export const useStudentEditPage = () => {
 
   const handleBack = () => {
     void navigate({
-      to: '/admin/people/students/$studentId',
+      to: "/admin/people/students/$studentId",
       params: { studentId },
     })
   }

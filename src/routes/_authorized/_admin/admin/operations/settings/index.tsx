@@ -1,25 +1,24 @@
-import { useTranslate } from '@kanjou/react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { useTranslate } from "@kanjou/react"
+import { createFileRoute, Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from '~icons/ph/arrow-left-bold'
+import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
 
-import { getAllStudentsStudentGetQueryOptions } from '#/api/hooks/useGetAllStudentsStudentGet'
-import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from '#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet'
-import { Button, Field, IconButton, Input, Loader, Select } from '#/components/ui'
-import { Page } from '#/routes/-components/page'
-import { RequestError } from '#/routes/-components/request-error'
-import { queryClient } from '#/routes/-lib/query'
+import { getAllStudentsStudentGetQueryOptions } from "#/api/hooks/useGetAllStudentsStudentGet"
+import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
+import { Button, Field, IconButton, Input, Loader, Select } from "#/components/ui"
+import { Page } from "#/routes/-components/page"
+import { RequestError } from "#/routes/-components/request-error"
+import { queryClient } from "#/routes/-lib/query"
 
 import {
   AMOUNT_INPUT_MAX_LENGTH,
   EXPLANATION_MAX_LENGTH,
   TARIFF_INPUT_MAX_LENGTH,
-} from '../-constants'
+} from "../-constants"
+import { LocalDraftNotice } from "./-components/local-draft-notice"
+import { useLocalSettingsPage } from "./-hooks/use-local-settings-page"
 
-import { LocalDraftNotice } from './-components/local-draft-notice'
-import { useLocalSettingsPage } from './-hooks/use-local-settings-page'
-
-import styles from './index.module.css'
+import styles from "./index.module.css"
 
 const LocalSettingsPage = () => {
   const { state, queries, functions, features } = useLocalSettingsPage()
@@ -32,21 +31,21 @@ const LocalSettingsPage = () => {
         <IconButton
           nativeButton={false}
           render={<Link to="/admin/operations" />}
-          title={t('admin.operations.back-to-list')}
+          title={t("admin.operations.back-to-list")}
         >
           <ArrowLeftBoldIcon />
         </IconButton>
         <Page.Heading className={styles.heading}>
-          <Page.Title>{t('admin.operations.settings.title')}</Page.Title>
-          <Page.Description>{t('admin.operations.settings.description')}</Page.Description>
+          <Page.Title>{t("admin.operations.settings.title")}</Page.Title>
+          <Page.Description>{t("admin.operations.settings.description")}</Page.Description>
         </Page.Heading>
       </Page.Header>
 
       <article className={styles.card}>
         <header className={styles.cardHeader}>
-          <h2 className={styles.cardTitle}>{t('admin.operations.settings.correction.title')}</h2>
+          <h2 className={styles.cardTitle}>{t("admin.operations.settings.correction.title")}</h2>
           <p className={styles.cardDescription}>
-            {t('admin.operations.settings.correction.description')}
+            {t("admin.operations.settings.correction.description")}
           </p>
         </header>
 
@@ -54,7 +53,7 @@ const LocalSettingsPage = () => {
         {state.studentsIsError && (
           <RequestError
             error={queries.students.error}
-            fallback={t('students.error.load')}
+            fallback={t("students.error.load")}
             onRetry={functions.handleRetryStudents}
             isRetrying={state.studentsIsFetching}
           />
@@ -63,23 +62,23 @@ const LocalSettingsPage = () => {
         {!state.studentsIsPending && !state.studentsIsError && (
           <form className={styles.form} onSubmit={functions.handleCorrectionSubmit} noValidate>
             {!state.students.length && (
-              <p className={styles.empty}>{t('admin.operations.settings.correction.empty')}</p>
+              <p className={styles.empty}>{t("admin.operations.settings.correction.empty")}</p>
             )}
 
             <Field.Root data-invalid={!!features.correctionForm.errors.studentId || undefined}>
-              <Field.Label htmlFor="operations-correction-student">{t('role.student')}</Field.Label>
+              <Field.Label htmlFor="operations-correction-student">{t("role.student")}</Field.Label>
               <Select.Root
                 id="operations-correction-student"
                 value={features.correctionForm.values.studentId}
                 onValueChange={(value) =>
-                  features.correctionForm.handleChange('studentId', value ?? '')
+                  features.correctionForm.handleChange("studentId", value ?? "")
                 }
                 disabled={!state.students.length}
                 items={state.studentItems}
               >
                 <Select.Trigger>
                   <Select.Value
-                    placeholder={t('admin.operations.settings.correction.student-placeholder')}
+                    placeholder={t("admin.operations.settings.correction.student-placeholder")}
                   />
                 </Select.Trigger>
                 <Select.Content>
@@ -92,69 +91,69 @@ const LocalSettingsPage = () => {
               </Select.Root>
               {!!state.selectedStudent && (
                 <Field.Description>
-                  {t('admin.operations.settings.correction.current-balance', {
+                  {t("admin.operations.settings.correction.current-balance", {
                     count: state.selectedStudent.balance,
                   })}
                 </Field.Description>
               )}
               {!!features.correctionForm.errors.studentId && (
-                <Field.Error>{t('admin.operations.settings.correction.student-error')}</Field.Error>
+                <Field.Error>{t("admin.operations.settings.correction.student-error")}</Field.Error>
               )}
             </Field.Root>
 
             <Field.Root data-invalid={!!features.correctionForm.errors.amount || undefined}>
               <Field.Label htmlFor="operations-correction-amount">
-                {t('admin.operations.settings.correction.amount')}
+                {t("admin.operations.settings.correction.amount")}
               </Field.Label>
               <Input
                 id="operations-correction-amount"
                 inputMode="decimal"
                 maxLength={AMOUNT_INPUT_MAX_LENGTH}
-                placeholder={t('admin.operations.settings.correction.amount-placeholder')}
+                placeholder={t("admin.operations.settings.correction.amount-placeholder")}
                 value={features.correctionForm.values.amount}
                 onChange={(event) =>
-                  features.correctionForm.handleChange('amount', event.currentTarget.value)
+                  features.correctionForm.handleChange("amount", event.currentTarget.value)
                 }
                 aria-invalid={!!features.correctionForm.errors.amount}
               />
               {!!features.correctionForm.errors.amount && (
-                <Field.Error>{t('admin.operations.settings.correction.amount-error')}</Field.Error>
+                <Field.Error>{t("admin.operations.settings.correction.amount-error")}</Field.Error>
               )}
             </Field.Root>
 
             <Field.Root data-invalid={!!features.correctionForm.errors.explanation || undefined}>
               <Field.Label htmlFor="operations-correction-explanation">
-                {t('admin.operations.settings.correction.explanation')}
+                {t("admin.operations.settings.correction.explanation")}
               </Field.Label>
               <textarea
                 id="operations-correction-explanation"
                 className={styles.textarea}
                 maxLength={EXPLANATION_MAX_LENGTH}
                 rows={4}
-                placeholder={t('admin.operations.settings.correction.explanation-placeholder')}
+                placeholder={t("admin.operations.settings.correction.explanation-placeholder")}
                 value={features.correctionForm.values.explanation}
                 onChange={(event) =>
-                  features.correctionForm.handleChange('explanation', event.currentTarget.value)
+                  features.correctionForm.handleChange("explanation", event.currentTarget.value)
                 }
                 aria-invalid={!!features.correctionForm.errors.explanation}
               />
               <Field.Description>
-                {t('admin.operations.settings.correction.explanation-hint', {
+                {t("admin.operations.settings.correction.explanation-hint", {
                   count: EXPLANATION_MAX_LENGTH,
                 })}
               </Field.Description>
               {!!features.correctionForm.errors.explanation && (
                 <Field.Error>
-                  {t('admin.operations.settings.correction.explanation-error')}
+                  {t("admin.operations.settings.correction.explanation-error")}
                 </Field.Error>
               )}
             </Field.Root>
             <div className={styles.actions}>
               <Button type="submit" disabled={!state.students.length}>
-                {t('admin.operations.settings.correction.submit')}
+                {t("admin.operations.settings.correction.submit")}
               </Button>
               <Button type="button" variant="ghost" onClick={functions.handleCorrectionReset}>
-                {t('admin.operations.settings.reset')}
+                {t("admin.operations.settings.reset")}
               </Button>
             </div>
           </form>
@@ -162,22 +161,22 @@ const LocalSettingsPage = () => {
 
         {!!state.correctionDraft && (
           <LocalDraftNotice
-            title={t('admin.operations.settings.correction.result.title')}
-            description={t('admin.operations.settings.correction.result.description')}
+            title={t("admin.operations.settings.correction.result.title")}
+            description={t("admin.operations.settings.correction.result.description")}
           >
             <dl className={styles.draft}>
               <div className={styles.draftRow}>
-                <dt>{t('role.student')}</dt>
+                <dt>{t("role.student")}</dt>
                 <dd>{state.correctionDraft.studentName}</dd>
               </div>
               <div className={styles.draftRow}>
-                <dt>{t('admin.operations.settings.correction.amount')}</dt>
+                <dt>{t("admin.operations.settings.correction.amount")}</dt>
                 <dd>
-                  {`${t('coins.amount', { count: state.correctionDraft.amount })} ${t('coins.unit', { count: state.correctionDraft.amount })}`}
+                  {`${t("coins.amount", { count: state.correctionDraft.amount })} ${t("coins.unit", { count: state.correctionDraft.amount })}`}
                 </dd>
               </div>
               <div className={styles.draftRow}>
-                <dt>{t('admin.operations.settings.correction.explanation')}</dt>
+                <dt>{t("admin.operations.settings.correction.explanation")}</dt>
                 <dd>{state.correctionDraft.explanation}</dd>
               </div>
             </dl>
@@ -187,9 +186,9 @@ const LocalSettingsPage = () => {
 
       <article className={styles.card}>
         <header className={styles.cardHeader}>
-          <h2 className={styles.cardTitle}>{t('admin.operations.settings.tariffs.title')}</h2>
+          <h2 className={styles.cardTitle}>{t("admin.operations.settings.tariffs.title")}</h2>
           <p className={styles.cardDescription}>
-            {t('admin.operations.settings.tariffs.description')}
+            {t("admin.operations.settings.tariffs.description")}
           </p>
         </header>
 
@@ -197,7 +196,7 @@ const LocalSettingsPage = () => {
         {state.reasonsIsError && (
           <RequestError
             error={queries.reasons.error}
-            fallback={t('reasons.error.load')}
+            fallback={t("reasons.error.load")}
             onRetry={functions.handleRetryReasons}
             isRetrying={state.reasonsIsFetching}
           />
@@ -206,7 +205,7 @@ const LocalSettingsPage = () => {
         {!state.reasonsIsPending && !state.reasonsIsError && (
           <>
             {!state.reasons.length && (
-              <p className={styles.empty}>{t('admin.operations.settings.tariffs.empty')}</p>
+              <p className={styles.empty}>{t("admin.operations.settings.tariffs.empty")}</p>
             )}
             {!!state.reasons.length && (
               <form className={styles.form} onSubmit={functions.handleTariffSubmit} noValidate>
@@ -227,17 +226,17 @@ const LocalSettingsPage = () => {
                         </div>
                         <div className={styles.reasonField}>
                           <Input
-                            value={features.tariffForm.values.tariffs[reason.reason] ?? ''}
+                            value={features.tariffForm.values.tariffs[reason.reason] ?? ""}
                             inputMode="decimal"
                             maxLength={TARIFF_INPUT_MAX_LENGTH}
-                            placeholder={t('admin.operations.settings.tariffs.placeholder')}
-                            aria-label={t('admin.operations.settings.tariffs.input-label', {
+                            placeholder={t("admin.operations.settings.tariffs.placeholder")}
+                            aria-label={t("admin.operations.settings.tariffs.input-label", {
                               reason: t.unsafe(`reason.${reason.reason}`),
                             })}
                             aria-invalid={isInvalidTariff}
                             aria-describedby={(isInvalidTariff && errorId) || undefined}
                             onChange={(event) =>
-                              features.tariffForm.handleChange('tariffs', {
+                              features.tariffForm.handleChange("tariffs", {
                                 ...features.tariffForm.values.tariffs,
                                 [reason.reason]: event.target.value,
                               })
@@ -245,7 +244,7 @@ const LocalSettingsPage = () => {
                           />
                           {isInvalidTariff && (
                             <p id={errorId} className={styles.validation}>
-                              {t('admin.operations.settings.tariffs.validation')}
+                              {t("admin.operations.settings.tariffs.validation")}
                             </p>
                           )}
                         </div>
@@ -256,7 +255,7 @@ const LocalSettingsPage = () => {
 
                 {!!state.configuredTariffCount && (
                   <p className={styles.note}>
-                    {t('admin.operations.settings.tariffs.configured', {
+                    {t("admin.operations.settings.tariffs.configured", {
                       count: state.configuredTariffCount,
                     })}
                   </p>
@@ -264,22 +263,22 @@ const LocalSettingsPage = () => {
 
                 <div className={styles.actions}>
                   <Button type="submit" disabled={!state.configuredTariffCount}>
-                    {t('admin.operations.settings.tariffs.submit')}
+                    {t("admin.operations.settings.tariffs.submit")}
                   </Button>
                   <Button type="button" variant="ghost" onClick={functions.handleTariffReset}>
-                    {t('admin.operations.settings.reset')}
+                    {t("admin.operations.settings.reset")}
                   </Button>
                 </div>
               </form>
             )}
-            <p className={styles.note}>{t('admin.operations.settings.tariffs.note')}</p>
+            <p className={styles.note}>{t("admin.operations.settings.tariffs.note")}</p>
           </>
         )}
 
         {!!state.tariffDraft && (
           <LocalDraftNotice
-            title={t('admin.operations.settings.tariffs.result.title')}
-            description={t('admin.operations.settings.tariffs.result.description', {
+            title={t("admin.operations.settings.tariffs.result.title")}
+            description={t("admin.operations.settings.tariffs.result.description", {
               count: state.tariffDraft.reasonCount,
             })}
           />
@@ -289,7 +288,7 @@ const LocalSettingsPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authorized/_admin/admin/operations/settings/')({
+export const Route = createFileRoute("/_authorized/_admin/admin/operations/settings/")({
   loader: async () => {
     await Promise.all([
       queryClient.query(getAllStudentsStudentGetQueryOptions()).catch(() => undefined),
