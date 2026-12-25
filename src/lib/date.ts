@@ -1,7 +1,7 @@
 const DAY_DURATION = 86_400_000
 const KYIV_TIME_ZONE = "Europe/Kyiv"
 
-type ZonedParts = {
+interface ZonedParts {
   year: string
   month: string
   day: string
@@ -46,9 +46,7 @@ const formatZonedParts = (epoch: number, timeZone: string): ZonedParts => {
   }
 }
 
-const toEpoch = (value: string | number) => {
-  return typeof value === "number" ? value : Date.parse(value)
-}
+const toEpoch = (value: string | number) => (typeof value === "number" ? value : Date.parse(value))
 
 export const getKyivDate = (value: string | number) => {
   const parts = formatZonedParts(toEpoch(value), KYIV_TIME_ZONE)
@@ -56,9 +54,8 @@ export const getKyivDate = (value: string | number) => {
   return `${parts.year}-${parts.month}-${parts.day}`
 }
 
-export const getKyivWeekday = (value: string | number) => {
-  return new Date(Date.parse(getKyivDate(value))).getUTCDay()
-}
+export const getKyivWeekday = (value: string | number) =>
+  new Date(Date.parse(getKyivDate(value))).getUTCDay()
 
 export const kyivWallClockToEpoch = (date: string, hour: number, minute: number) => {
   const [year = 0, month = 1, day = 1] = date.split("-").map(Number)

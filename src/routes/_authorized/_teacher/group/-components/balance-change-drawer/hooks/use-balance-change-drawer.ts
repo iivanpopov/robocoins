@@ -53,14 +53,14 @@ export const useBalanceChangeDrawer = ({
   }
 
   const customReasons =
-    groupId !== null
-      ? getGroupReasonsView(store, groupId).effectiveReasons
-      : store.global.map((reason) => ({
+    groupId === null
+      ? store.global.map((reason) => ({
           id: reason.id,
           title: reason.title,
           amount: reason.amount,
           source: "local" as const,
         }))
+      : getGroupReasonsView(store, groupId).effectiveReasons
 
   const isPlus = direction === AwardDirection.Reward
   const isMinus = direction === AwardDirection.Punish

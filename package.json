@@ -41,6 +41,7 @@
     "@iconify-json/ph": "^1.2.2",
     "@iivanpopov/lefthook": "^0.1.0",
     "@iivanpopov/oxfmt": "^0.1.0",
+    "@iivanpopov/oxlint": "^0.1.2",
     "@iivanpopov/stylelint": "^0.0.1",
     "@kanjou/cli": "^0.6.1",
     "@kanjou/generator": "^0.6.1",

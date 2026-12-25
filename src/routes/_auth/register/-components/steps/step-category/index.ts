@@ -1,1 +1,1 @@
-export { StepCategory as default } from "./step-category"
+export { StepCategory } from "./step-category"

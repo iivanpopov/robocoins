@@ -1,7 +1,5 @@
 type ClassArray = ClassValue[]
-interface ClassDictionary {
-  [id: string]: any
-}
+type ClassDictionary = Record<string, any>
 type ClassValue =
   | ClassArray
   | ClassDictionary
@@ -27,6 +25,4 @@ const resolve = (value: ClassValue): string => {
   return ""
 }
 
-export const cn = (...inputs: ClassValue[]) => {
-  return inputs.map(resolve).filter(Boolean).join(" ")
-}
+export const cn = (...inputs: ClassValue[]) => inputs.map(resolve).filter(Boolean).join(" ")

@@ -43,15 +43,11 @@ export const readExpiringStorage = <Schema extends v.GenericSchema | undefined =
 export const writeExpiringStorage = (key: string, value: unknown, ttlInMs: number) => {
   try {
     localStorage.setItem(key, JSON.stringify({ value, expiresAt: Date.now() + ttlInMs }))
-  } catch {
-    return
-  }
+  } catch {}
 }
 
 export const removeStorageItem = (key: string) => {
   try {
     localStorage.removeItem(key)
-  } catch {
-    return
-  }
+  } catch {}
 }

@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test"
+import type { Page } from "@playwright/test"
+import { expect, test } from "@playwright/test"
 
 import { mockResponse, waitRequest, waitResponse } from "../playwright/utils"
 
@@ -100,21 +101,19 @@ const createStudentSessionProfile = () => ({
   group_ids: [101],
 })
 
-const mockUnauthenticatedSession = (page: Page) => {
-  return mockResponse(page, {
+const mockUnauthenticatedSession = (page: Page) =>
+  mockResponse(page, {
     path: "/api/auth/me",
     status: 401,
     body: { detail: "Unauthorized" },
   })
-}
 
-const mockCourses = (page: Page) => {
-  return mockResponse(page, {
+const mockCourses = (page: Page) =>
+  mockResponse(page, {
     path: "/api/course",
     status: 200,
     body: COURSES_FIXTURE,
   })
-}
 
 const submitNameStep = async (page: Page, firstName: string, lastName: string) => {
   await page.getByLabel(FIRST_NAME_LABEL).fill(firstName)

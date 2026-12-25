@@ -1,8 +1,9 @@
 import { useState } from "react"
 
+import type { CourseCategoryFilter } from "#/routes/-constants"
 import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
 import { useGetTeacherGroupsTeacherGroupsGet } from "#/api/hooks/useGetTeacherGroupsTeacherGroupsGet"
-import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from "#/routes/-constants"
+import { ALL_COURSE_CATEGORIES } from "#/routes/-constants"
 import { parseGroupSchedule } from "#/routes/-lib/parse-group-schedule"
 
 import { isGroupScheduleActive } from "../-lib/is-group-schedule-active"
@@ -10,6 +11,7 @@ import { isGroupScheduleActive } from "../-lib/is-group-schedule-active"
 export const useGroupPage = () => {
   const [selectedTheme, setSelectedTheme] = useState<CourseCategoryFilter>(ALL_COURSE_CATEGORIES)
 
+  // oxlint-disable-next-line react/hook-use-state
   const [now] = useState(() => new Date())
 
   const coursesQuery = useGetCoursesCourseGet({
@@ -25,12 +27,13 @@ export const useGroupPage = () => {
 
   const handleRetry = () => {
     if (coursesQuery.isError && !coursesQuery.isFetching) void coursesQuery.refetch()
-    if (teacherGroupsQuery.isError && !teacherGroupsQuery.isFetching)
+    if (teacherGroupsQuery.isError && !teacherGroupsQuery.isFetching) {
       void teacherGroupsQuery.refetch()
+    }
   }
 
   const groups = (teacherGroupsQuery.data ?? []).flatMap((group) => {
-    const course = coursesQuery.data?.find((course) => course.id === group.course_id)
+    const course = coursesQuery.data?.find((item) => item.id === group.course_id)
     if (!course) return []
     const schedule = parseGroupSchedule(group.name)
 

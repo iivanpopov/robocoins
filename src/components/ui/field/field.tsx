@@ -1,4 +1,5 @@
-import { type ComponentProps, useMemo } from "react"
+import type { ComponentProps } from "react"
+import { useMemo } from "react"
 
 import { cn } from "#/lib/cn"
 
@@ -8,54 +9,48 @@ export interface FieldProps extends ComponentProps<"div"> {
   orientation?: "vertical" | "horizontal"
 }
 
-const FieldRoot = ({ orientation = "vertical", className, ...props }: FieldProps) => {
-  return (
-    <div
-      {...props}
-      role="group"
-      data-slot="field"
-      data-orientation={orientation}
-      className={cn(styles.root, className)}
-    />
-  )
-}
+const FieldRoot = ({ orientation = "vertical", className, ...props }: FieldProps) => (
+  <div
+    {...props}
+    role="group"
+    data-slot="field"
+    data-orientation={orientation}
+    className={cn(styles.root, className)}
+  />
+)
 
-const FieldGroup = ({ className, ...props }: ComponentProps<"div">) => {
-  return <div {...props} data-slot="field-group" className={cn(styles.group, className)} />
-}
+const FieldGroup = ({ className, ...props }: ComponentProps<"div">) => (
+  <div {...props} data-slot="field-group" className={cn(styles.group, className)} />
+)
 
-const FieldSet = ({ className, ...props }: ComponentProps<"fieldset">) => {
-  return <fieldset {...props} data-slot="field-set" className={cn(styles.set, className)} />
-}
+const FieldSet = ({ className, ...props }: ComponentProps<"fieldset">) => (
+  <fieldset {...props} data-slot="field-set" className={cn(styles.set, className)} />
+)
 
 export interface FieldLegendProps extends ComponentProps<"legend"> {
   variant?: "legend" | "label"
 }
 
-const FieldLegend = ({ variant = "legend", className, ...props }: FieldLegendProps) => {
-  return (
-    <legend
-      {...props}
-      data-slot="field-legend"
-      data-variant={variant}
-      className={cn(styles.legend, className)}
-    />
-  )
-}
+const FieldLegend = ({ variant = "legend", className, ...props }: FieldLegendProps) => (
+  <legend
+    {...props}
+    data-slot="field-legend"
+    data-variant={variant}
+    className={cn(styles.legend, className)}
+  />
+)
 
-const FieldLabel = ({ className, ...props }: ComponentProps<"label">) => {
-  return <label {...props} data-slot="field-label" className={cn(styles.label, className)} />
-}
+const FieldLabel = ({ className, ...props }: ComponentProps<"label">) => (
+  <label {...props} data-slot="field-label" className={cn(styles.label, className)} />
+)
 
-const FieldTitle = ({ className, ...props }: ComponentProps<"div">) => {
-  return <div {...props} data-slot="field-title" className={cn(styles.title, className)} />
-}
+const FieldTitle = ({ className, ...props }: ComponentProps<"div">) => (
+  <div {...props} data-slot="field-title" className={cn(styles.title, className)} />
+)
 
-const FieldDescription = ({ className, ...props }: ComponentProps<"p">) => {
-  return (
-    <p {...props} data-slot="field-description" className={cn(styles.description, className)} />
-  )
-}
+const FieldDescription = ({ className, ...props }: ComponentProps<"p">) => (
+  <p {...props} data-slot="field-description" className={cn(styles.description, className)} />
+)
 
 export interface FieldErrorProps extends ComponentProps<"div"> {
   errors?: Array<{ message?: string } | undefined>
@@ -64,7 +59,7 @@ export interface FieldErrorProps extends ComponentProps<"div"> {
 const FieldError = ({ className, children, errors, ...props }: FieldErrorProps) => {
   const content = useMemo(() => {
     if (children) return children
-    if (!errors || !errors.length) return null
+    if (!errors?.length) return null
 
     const uniqueMessages = [
       ...new Set(
@@ -93,7 +88,7 @@ const FieldError = ({ className, children, errors, ...props }: FieldErrorProps) 
   )
 }
 
-export const Field = Object.assign(FieldRoot, {
+export const Field = {
   Root: FieldRoot,
   Group: FieldGroup,
   Set: FieldSet,
@@ -102,4 +97,4 @@ export const Field = Object.assign(FieldRoot, {
   Title: FieldTitle,
   Description: FieldDescription,
   Error: FieldError,
-})
+}

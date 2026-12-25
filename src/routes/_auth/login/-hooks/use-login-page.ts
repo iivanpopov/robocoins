@@ -30,7 +30,7 @@ export const useLoginPage = () => {
   })
 
   const isSignInDisabled = loginMutation.isPending || googleMutation.isPending
-  const hasPasswordError = !!(form.errors.password || loginMutation.isError)
+  const hasPasswordError = !!form.errors.password || loginMutation.isError
   const isIncorrectPassword = loginMutation.isError && isSessionError(loginMutation.error)
   const passwordType = passwordVisibility.isOpen ? "text" : "password"
 
@@ -40,9 +40,7 @@ export const useLoginPage = () => {
       const response = await loginMutation.mutateAsync({ body: { code: values.password } })
       rememberLogin()
       window.location.assign(getHomePathByRole(response.user.role))
-    } catch {
-      return
-    }
+    } catch {}
   })
 
   const handleGoogleLogin = async () => {
@@ -50,9 +48,7 @@ export const useLoginPage = () => {
     googleNotice.close()
     try {
       await googleMutation.mutateAsync()
-    } catch {
-      return
-    }
+    } catch {}
   }
 
   const handleTogglePassword = () => {

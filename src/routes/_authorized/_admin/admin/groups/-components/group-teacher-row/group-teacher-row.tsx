@@ -39,8 +39,8 @@ export const GroupTeacherRow = ({ name, userId, className }: GroupTeacherRowProp
       render={
         <Link
           to="/admin/people/teachers/$userId"
-          params={{ userId: userId }}
-          aria-label={t("profile.open-label", { name: name })}
+          params={{ userId }}
+          aria-label={t("profile.open-label", { name })}
         />
       }
     >

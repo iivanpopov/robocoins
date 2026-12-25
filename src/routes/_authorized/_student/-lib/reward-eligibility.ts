@@ -1,4 +1,5 @@
-import { type QueryClient, queryOptions } from "@tanstack/react-query"
+import type { QueryClient } from "@tanstack/react-query"
+import { queryOptions } from "@tanstack/react-query"
 
 import type { CourseCategoryKey, RewardResponse, StudentProfileResponse } from "#/api/types"
 import { getCoursesCourseGetQueryOptions } from "#/api/hooks/useGetCoursesCourseGet"
@@ -7,13 +8,10 @@ import { getGroupByIdGroupIdGroupIdGetQueryOptions } from "#/api/hooks/useGetGro
 export const isRewardEligible = (
   reward: RewardResponse,
   categories: CourseCategoryKey[] | undefined,
-) => {
-  return (
-    reward.course_category === null ||
-    reward.course_category === "no category" ||
-    !!categories?.includes(reward.course_category)
-  )
-}
+) =>
+  reward.course_category === null ||
+  reward.course_category === "no category" ||
+  !!categories?.includes(reward.course_category)
 
 export const getStudentRewardCategoriesQueryOptions = (
   queryClient: QueryClient,
@@ -37,7 +35,7 @@ export const getStudentRewardCategoriesQueryOptions = (
         ),
       ])
       const categories = enrollment[1].map((group) => {
-        const course = enrollment[0].find((course) => course.id === group.course_id)
+        const course = enrollment[0].find((item) => item.id === group.course_id)
 
         if (!course) throw new Error("Enrolled course is missing from the course catalog")
 

@@ -63,7 +63,7 @@ export const useStepCourse = () => {
     const selectedCourses = [...otherCourses, course]
 
     register.setState({
-      courseIds: selectedCourses.map((course) => course.id),
+      courseIds: selectedCourses.map((item) => item.id),
       groupIds: filterGroupIdsByCourses(selectedCourses, register.state.groupIds),
     })
     await navigate({

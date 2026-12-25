@@ -1,7 +1,8 @@
-import { type RefObject, useCallback, useLayoutEffect, useRef } from "react"
+import type { RefObject } from "react"
+import { useCallback, useLayoutEffect, useRef } from "react"
 
+import type { getStarPositions } from "../-lib/star-positions"
 import { clampMapOffset, getMapBounds, getMapPosition } from "../-lib/map-motion"
-import { getStarPositions } from "../-lib/star-positions"
 
 type Star = ReturnType<typeof getStarPositions>[number] & { glow: number }
 
@@ -49,14 +50,14 @@ export const useMapAnimation = (starsRef: RefObject<Star[]>) => {
       }
     }
     const labelElements: HTMLElement[] = []
-    const visuals: {
+    const visuals: Array<{
       element: HTMLButtonElement
       left: number
       right: number
       top: number
       bottom: number
-    }[] = []
-    const labels: {
+    }> = []
+    const labels: Array<{
       element: HTMLElement
       owner: HTMLButtonElement
       distance: number
@@ -69,7 +70,7 @@ export const useMapAnimation = (starsRef: RefObject<Star[]>) => {
       opacity: number
       x: number
       y: number
-    }[] = []
+    }> = []
 
     for (const star of starsRef.current) {
       const element = starElementsRef.current.get(star.reward.id)
@@ -124,15 +125,14 @@ export const useMapAnimation = (starsRef: RefObject<Star[]>) => {
       }
     }
 
-    const getObstructions = (label: (typeof labels)[number]) => {
-      return visuals.filter(
+    const getObstructions = (label: (typeof labels)[number]) =>
+      visuals.filter(
         (visual) =>
           label.left < visual.right + 8 &&
           label.right + 8 > visual.left &&
           label.top < visual.bottom + 8 &&
           label.bottom + 8 > visual.top,
       )
-    }
 
     const candidates = labels
       .filter(
@@ -142,10 +142,12 @@ export const useMapAnimation = (starsRef: RefObject<Star[]>) => {
           label.top >= -size.height / 2 + 80 &&
           label.bottom <= size.height / 2 - 130,
       )
-      .sort((first, second) => first.distance - second.distance)
+      .toSorted((first, second) => first.distance - second.distance)
     const priority = candidates
       .filter((label) => label.element === candidates[0]?.element)
-      .sort((first, second) => getObstructions(first).length - getObstructions(second).length)[0]
+      .toSorted(
+        (first, second) => getObstructions(first).length - getObstructions(second).length,
+      )[0]
     const obscuredVisuals = new Set<HTMLButtonElement>()
     const visibleLabels: typeof labels = []
 
@@ -167,8 +169,9 @@ export const useMapAnimation = (starsRef: RefObject<Star[]>) => {
             label.top < visible.bottom + 12 &&
             label.bottom + 12 > visible.top,
         )
-      )
+      ) {
         continue
+      }
       visibleLabels.push(label)
     }
 
@@ -182,8 +185,9 @@ export const useMapAnimation = (starsRef: RefObject<Star[]>) => {
 
     for (const element of labelElements) {
       const hidden = String(!visibleLabels.some((label) => label.element === element))
-      if (element.getAttribute("aria-hidden") !== hidden)
+      if (element.getAttribute("aria-hidden") !== hidden) {
         element.setAttribute("aria-hidden", hidden)
+      }
     }
 
     for (const label of visibleLabels) {
@@ -199,7 +203,7 @@ export const useMapAnimation = (starsRef: RefObject<Star[]>) => {
   }, [starsRef])
 
   const handleInvalidate = useCallback(() => {
-    if (frameRef.current === null) frameRef.current = requestAnimationFrame(handleRender)
+    frameRef.current ??= requestAnimationFrame(handleRender)
   }, [handleRender])
 
   useLayoutEffect(() => {
@@ -251,9 +255,7 @@ export const useMapAnimation = (starsRef: RefObject<Star[]>) => {
     handleInvalidate()
   }
 
-  const handleGetPosition = (star: Star) => {
-    return getMapPosition(star, offsetRef.current, sizeRef.current)
-  }
+  const handleGetPosition = (star: Star) => getMapPosition(star, offsetRef.current, sizeRef.current)
 
   const setMap = useCallback((node: HTMLElement | null) => {
     mapRef.current = node

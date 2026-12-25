@@ -7,21 +7,15 @@ import styles from "./popover.module.css"
 
 export interface PopoverProps extends PopoverPrimitive.Root.Props {}
 
-const Root = (props: PopoverProps) => {
-  return <PopoverPrimitive.Root {...props} />
-}
+const Root = (props: PopoverProps) => <PopoverPrimitive.Root {...props} />
 
 export interface PopoverTriggerProps extends PopoverPrimitive.Trigger.Props {}
 
-const Trigger = (props: PopoverTriggerProps) => {
-  return <PopoverPrimitive.Trigger {...props} />
-}
+const Trigger = (props: PopoverTriggerProps) => <PopoverPrimitive.Trigger {...props} />
 
 export interface PopoverCloseProps extends PopoverPrimitive.Close.Props {}
 
-const Close = (props: PopoverCloseProps) => {
-  return <PopoverPrimitive.Close {...props} />
-}
+const Close = (props: PopoverCloseProps) => <PopoverPrimitive.Close {...props} />
 
 export interface PopoverContentProps
   extends
@@ -35,39 +29,37 @@ const Content = ({
   align = "center",
   alignOffset = 0,
   ...props
-}: PopoverContentProps) => {
-  return (
-    <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Positioner
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        className={styles.positioner}
-      >
-        <PopoverPrimitive.Popup {...props} className={cn(styles.content, className)} />
-      </PopoverPrimitive.Positioner>
-    </PopoverPrimitive.Portal>
-  )
-}
+}: PopoverContentProps) => (
+  <PopoverPrimitive.Portal>
+    <PopoverPrimitive.Positioner
+      side={side}
+      sideOffset={sideOffset}
+      align={align}
+      alignOffset={alignOffset}
+      className={styles.positioner}
+    >
+      <PopoverPrimitive.Popup {...props} className={cn(styles.content, className)} />
+    </PopoverPrimitive.Positioner>
+  </PopoverPrimitive.Portal>
+)
 
 export interface PopoverHeaderProps extends ComponentProps<"div"> {}
 
-const Header = ({ className, ...props }: PopoverHeaderProps) => {
-  return <div {...props} className={cn(styles.header, className)} />
-}
+const Header = ({ className, ...props }: PopoverHeaderProps) => (
+  <div {...props} className={cn(styles.header, className)} />
+)
 
 export interface PopoverTitleProps extends PopoverPrimitive.Title.Props {}
 
-const Title = ({ className, ...props }: PopoverTitleProps) => {
-  return <PopoverPrimitive.Title {...props} className={cn(styles.title, className)} />
-}
+const Title = ({ className, ...props }: PopoverTitleProps) => (
+  <PopoverPrimitive.Title {...props} className={cn(styles.title, className)} />
+)
 
 export interface PopoverDescriptionProps extends PopoverPrimitive.Description.Props {}
 
-const Description = ({ className, ...props }: PopoverDescriptionProps) => {
-  return <PopoverPrimitive.Description {...props} className={cn(styles.description, className)} />
-}
+const Description = ({ className, ...props }: PopoverDescriptionProps) => (
+  <PopoverPrimitive.Description {...props} className={cn(styles.description, className)} />
+)
 
 export const Popover = {
   Root,

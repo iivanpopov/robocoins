@@ -3,6 +3,11 @@ import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
 import { useRef, useState } from "react"
 
+import type {
+  BalanceChangeReasonsKey,
+  BalanceChangeTypeKey,
+  BalanceTransactionResponse,
+} from "#/api/types"
 import { cancelStudentTransactionStudentTransactionsTransactionIdCancelPost } from "#/api/clients/cancelStudentTransactionStudentTransactionsTransactionIdCancelPost"
 import { changeStudentBalanceStudentStudentIdBalanceTransactionsPost } from "#/api/clients/changeStudentBalanceStudentStudentIdBalanceTransactionsPost"
 import { useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost } from "#/api/hooks/useCancelStudentTransactionStudentTransactionsTransactionIdCancelPost"
@@ -12,12 +17,7 @@ import { useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet } fro
 import { useGetStudentBalanceByIdStudentStudentIdBalanceGet } from "#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet"
 import { useGetStudentByIdStudentStudentIdGet } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
 import { useGetStudentRewardProgressStudentStudentIdRewardProgressGet } from "#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet"
-import {
-  type BalanceChangeReasonsKey,
-  BalanceChangeType,
-  type BalanceChangeTypeKey,
-  type BalanceTransactionResponse,
-} from "#/api/types"
+import { BalanceChangeType } from "#/api/types"
 import { toast } from "#/components/ui"
 import { compareTransactionsByNewest } from "#/routes/-features/transactions"
 import { invalidateStudentBalanceQueries } from "#/routes/_authorized/-lib/invalidate-student-balance-queries"
@@ -129,8 +129,9 @@ export const useStudentBalancePage = (studentId: number) => {
   const handleRetrySummary = () => {
     if (studentQuery.isError && !studentQuery.isFetching) void studentQuery.refetch()
     if (balanceQuery.isError && !balanceQuery.isFetching) void balanceQuery.refetch()
-    if (rewardProgressQuery.isError && !rewardProgressQuery.isFetching)
+    if (rewardProgressQuery.isError && !rewardProgressQuery.isFetching) {
       void rewardProgressQuery.refetch()
+    }
     if (rankQuery.isError && !rankQuery.isFetching) void rankQuery.refetch()
   }
 
@@ -158,8 +159,9 @@ export const useStudentBalancePage = (studentId: number) => {
       submittingRef.current ||
       pendingDeductionReasons ||
       unknownResult
-    )
+    ) {
       return
+    }
 
     changeBalanceMutation.reset()
     setDirection(nextDirection)
@@ -172,8 +174,9 @@ export const useStudentBalancePage = (studentId: number) => {
       submittingRef.current ||
       pendingDeductionReasons ||
       unknownResult
-    )
+    ) {
       return
+    }
 
     changeBalanceMutation.reset()
     setSelectedReasons((currentReasons) => {
@@ -190,8 +193,9 @@ export const useStudentBalancePage = (studentId: number) => {
       submittingRef.current ||
       changeBalanceMutation.isPending ||
       unknownResult
-    )
+    ) {
       return
+    }
 
     submittingRef.current = true
     try {
@@ -219,8 +223,9 @@ export const useStudentBalancePage = (studentId: number) => {
       submittingRef.current ||
       pendingDeductionReasons ||
       unknownResult
-    )
+    ) {
       return
+    }
 
     if (direction === BalanceChangeType.Punish) {
       setPendingDeductionReasons([...selectedReasons])
@@ -246,8 +251,9 @@ export const useStudentBalancePage = (studentId: number) => {
       cancelTransactionMutation.isPending ||
       cancellingRef.current ||
       unknownResult
-    )
+    ) {
       return
+    }
 
     cancelTransactionMutation.reset()
     setPendingCancelTransaction(transaction)
@@ -266,8 +272,9 @@ export const useStudentBalancePage = (studentId: number) => {
       cancellingRef.current ||
       cancelTransactionMutation.isPending ||
       unknownResult
-    )
+    ) {
       return
+    }
 
     const currentTransaction = (historyQuery.data?.pages ?? [])
       .flatMap((page) => page.transactions)
@@ -336,13 +343,13 @@ export const useStudentBalancePage = (studentId: number) => {
   }
 
   const balance = balanceQuery.data?.balance ?? 0
-  const transactions = Array.from(
-    new Map(
+  const transactions = [
+    ...new Map(
       (historyQuery.data?.pages ?? [])
         .flatMap((page) => page.transactions)
         .map((transaction) => [transaction.id, transaction]),
     ).values(),
-  ).toSorted(compareTransactionsByNewest)
+  ].toSorted(compareTransactionsByNewest)
   const reasons = (reasonsQuery.data?.reasons ?? [])
     .filter((reason) => reason.type === direction)
     .map((reason) => reason.reason)

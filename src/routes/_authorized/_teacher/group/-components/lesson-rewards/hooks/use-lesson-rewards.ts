@@ -33,6 +33,7 @@ export const useLessonRewards = (props: UseLessonRewardsProps) => {
       let offset = 0
 
       while (true) {
+        // oxlint-disable-next-line no-await-in-loop
         const history = await getStudentTransactionHistoryStudentStudentIdTransactionsGet({
           path: { student_id: props.studentId },
           query: { limit: PAGE_SIZE, offset },
@@ -66,7 +67,12 @@ export const useLessonRewards = (props: UseLessonRewardsProps) => {
     else if (elapsed < WARM_REWARD_IN_MILLISECONDS) recency = "warm"
     else if (elapsed < EARLIER_REWARD_IN_MILLISECONDS) recency = "earlier"
 
-    return { ...reward, recency }
+    return {
+      reason: reward.reason,
+      count: reward.count,
+      latest: reward.latest,
+      recency,
+    }
   })
 
   return { rewards, isError: transactionsQuery.isError || reasonsQuery.isError }

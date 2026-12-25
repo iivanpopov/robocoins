@@ -1,12 +1,7 @@
-import {
-  type BaseSyntheticEvent,
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react"
-import { type GenericSchema, safeParse } from "valibot"
+import type { BaseSyntheticEvent } from "react"
+import type { GenericSchema } from "valibot"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { safeParse } from "valibot"
 
 export type UseFormErrors<Values> = Partial<Record<keyof Values, string>>
 
@@ -50,10 +45,12 @@ const isPlainObject = (value: object) => {
 const isEqual = (left: unknown, right: unknown): boolean => {
   if (Object.is(left, right)) return true
   if (typeof left !== "object" || typeof right !== "object" || !left || !right) return false
-  if (left instanceof Date && right instanceof Date)
+  if (left instanceof Date && right instanceof Date) {
     return Object.is(left.getTime(), right.getTime())
-  if (Array.isArray(left) && Array.isArray(right))
+  }
+  if (Array.isArray(left) && Array.isArray(right)) {
     return left.length === right.length && left.every((item, i) => isEqual(item, right[i]))
+  }
   if (!isPlainObject(left) || !isPlainObject(right)) return false
 
   const leftEntries = Object.entries(left)
@@ -69,14 +66,14 @@ const isEqual = (left: unknown, right: unknown): boolean => {
 const updateFieldError = <Values extends object>(
   prev: UseFormErrors<Values>,
   name: keyof Values,
-  error: string | undefined,
+  error?: string,
 ): UseFormErrors<Values> => {
   const current = Object.hasOwn(prev, name) ? prev[name] : undefined
   if (current === error) return prev
   if (error === undefined) {
-    const next = { ...prev }
-    delete next[name]
-    return next
+    return Object.fromEntries(
+      Object.entries(prev).filter(([key]) => key !== name),
+    ) as UseFormErrors<Values>
   }
   return { ...prev, [name]: error }
 }
@@ -114,9 +111,10 @@ export const useForm = <Values extends object, Output = Values>(
   const optionsRef = useRef(options)
   const isSubmittingRef = useRef(false)
 
-  const validateValues = useCallback((nextValues: Values) => {
-    return parseFormValues(optionsRef.current.schema, nextValues)
-  }, [])
+  const validateValues = useCallback(
+    (nextValues: Values) => parseFormValues(optionsRef.current.schema, nextValues),
+    [],
+  )
 
   const handleChange = useCallback(
     <Name extends keyof Values>(name: Name, value: Values[Name]) => {
@@ -154,7 +152,7 @@ export const useForm = <Values extends object, Output = Values>(
 
   const clearErrors = useCallback((name?: keyof Values) => {
     if (name !== undefined) {
-      setErrors((prev) => updateFieldError(prev, name, undefined))
+      setErrors((prev) => updateFieldError(prev, name))
       return
     }
     setErrors((prev) => (Object.keys(prev).length ? {} : prev))
@@ -169,9 +167,10 @@ export const useForm = <Values extends object, Output = Values>(
     setTouched({})
   }, [])
 
-  const getValue = useCallback(<Name extends keyof Values>(name: Name) => {
-    return valuesRef.current[name]
-  }, [])
+  const getValue = useCallback(
+    <Name extends keyof Values>(name: Name) => valuesRef.current[name],
+    [],
+  )
 
   const getValues = useCallback(() => valuesRef.current, [])
 
@@ -179,8 +178,8 @@ export const useForm = <Values extends object, Output = Values>(
     (
       onValid: (submittedValues: Output, event?: BaseSyntheticEvent) => unknown,
       onInvalid?: (formErrors: UseFormErrors<Values>, event?: BaseSyntheticEvent) => unknown,
-    ) => {
-      return async (event?: BaseSyntheticEvent) => {
+    ) =>
+      async (event?: BaseSyntheticEvent) => {
         event?.preventDefault()
         if (isSubmittingRef.current) return
         isSubmittingRef.current = true
@@ -197,8 +196,7 @@ export const useForm = <Values extends object, Output = Values>(
           isSubmittingRef.current = false
           setIsSubmitting(false)
         }
-      }
-    },
+      },
     [validateValues],
   )
 

@@ -240,7 +240,7 @@ const RegisterStudentPage = () => {
 
 export const Route = createFileRoute("/_authorized/_admin/admin/people/students/register/")({
   loader: async () => {
-    await queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
+    await queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => {})
   },
   component: RegisterStudentPage,
 })

@@ -19,13 +19,11 @@ export const CourseEmptyState = ({
   title,
   description,
   children,
-}: CourseEmptyStateProps) => {
-  return (
-    <div className={cn(styles.empty, className)}>
-      <Icon className={styles.icon} />
-      <h2 className={styles.title}>{title}</h2>
-      {!!description && <p className={styles.description}>{description}</p>}
-      {!!children && <div className={styles.actions}>{children}</div>}
-    </div>
-  )
-}
+}: CourseEmptyStateProps) => (
+  <div className={cn(styles.empty, className)}>
+    <Icon className={styles.icon} />
+    <h2 className={styles.title}>{title}</h2>
+    {!!description && <p className={styles.description}>{description}</p>}
+    {!!children && <div className={styles.actions}>{children}</div>}
+  </div>
+)

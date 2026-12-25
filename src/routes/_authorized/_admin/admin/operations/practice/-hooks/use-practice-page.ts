@@ -119,8 +119,9 @@ export const usePracticePage = () => {
   }
 
   const handleRequestAward = () => {
-    if (!selectedGroup || isAwardingRef.current || isAwarding || awardResult || unknownResult)
+    if (!selectedGroup || isAwardingRef.current || isAwarding || awardResult || unknownResult) {
       return
+    }
     confirmDialog.open()
   }
 

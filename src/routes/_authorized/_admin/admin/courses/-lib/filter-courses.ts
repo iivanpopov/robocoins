@@ -1,5 +1,6 @@
 import type { CourseResponse } from "#/api/types"
-import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from "#/routes/-constants"
+import type { CourseCategoryFilter } from "#/routes/-constants"
+import { ALL_COURSE_CATEGORIES } from "#/routes/-constants"
 
 export interface CourseFilter {
   query: string
@@ -23,5 +24,5 @@ export const filterCourses = (courses: CourseResponse[], filter: CourseFilter) =
         group.name.toLocaleLowerCase("uk").includes(query),
       )
     })
-    .sort((first, second) => first.name.localeCompare(second.name, "uk"))
+    .toSorted((first, second) => first.name.localeCompare(second.name, "uk"))
 }

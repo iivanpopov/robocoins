@@ -1,4 +1,5 @@
-import { defineRule, type ESTree } from "@oxlint/plugins"
+import type { ESTree } from "@oxlint/plugins"
+import { defineRule } from "@oxlint/plugins"
 
 const isStylesMember = (node: ESTree.Expression | ESTree.SpreadElement): boolean => {
   if (node.type !== "MemberExpression") return false

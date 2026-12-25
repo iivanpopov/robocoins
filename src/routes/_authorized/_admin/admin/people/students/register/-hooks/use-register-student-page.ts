@@ -9,7 +9,8 @@ import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
 import { useForm } from "#/hooks/use-form"
 import { AVATARS, UKRAINIAN_LOCALE } from "#/routes/-constants"
 
-import { type RegisterStudentForm, RegisterStudentFormSchema } from "../-schemas"
+import type { RegisterStudentForm } from "../-schemas"
+import { RegisterStudentFormSchema } from "../-schemas"
 import { useCopyAccessCode } from "../../-hooks/use-copy-access-code"
 import { combineCourseGroups } from "../../-lib/combine-course-groups"
 import { invalidateStudentCaches } from "../../-lib/invalidate-student-caches"
@@ -72,9 +73,7 @@ export const useRegisterStudentPage = () => {
       )
       setCreated({ id: data.id, name: data.name, accessCode: data.access_code })
       void invalidateStudentCaches(queryClient)
-    } catch {
-      return
-    }
+    } catch {}
   })
 
   const handleRetrySubmit = () => {

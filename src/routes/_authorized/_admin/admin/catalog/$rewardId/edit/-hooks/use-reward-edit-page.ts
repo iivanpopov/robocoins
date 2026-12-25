@@ -1,5 +1,6 @@
+import type { SyntheticEvent } from "react"
 import { useNavigate, useParams } from "@tanstack/react-router"
-import { type SyntheticEvent, useState } from "react"
+import { useState } from "react"
 
 import { useGetShopRewardShopRewardIdGet } from "#/api/hooks/useGetShopRewardShopRewardIdGet"
 

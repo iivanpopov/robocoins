@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import * as v from "valibot"
 
 import type { StudentNicknameEditRequest } from "#/api/types"
+import type { AvailableAvatarRing, Avatar, AvatarRing } from "#/routes/-constants"
 import { useEditStudentAvatarRingStudentStudentIdAvatarRingPatch } from "#/api/hooks/useEditStudentAvatarRingStudentStudentIdAvatarRingPatch"
 import { useEditStudentAvatarStudentStudentIdAvatarPatch } from "#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch"
 import { useEditStudentNicknameStudentStudentIdNicknamePatch } from "#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch"
@@ -22,12 +23,7 @@ import {
 } from "#/api/hooks/useShowStudentCredentialsStudentStudentIdCredentialsGet"
 import { useDisclosure } from "#/hooks/use-disclosure"
 import { invalidateQueries } from "#/lib/invalidate-queries"
-import {
-  type AvailableAvatarRing,
-  type Avatar,
-  type AvatarRing,
-  AVATARS,
-} from "#/routes/-constants"
+import { AVATARS } from "#/routes/-constants"
 import { isAvatarRing } from "#/routes/-lib/avatar-ring"
 import { StudentNicknameSchema } from "#/routes/-schemas"
 
@@ -98,13 +94,12 @@ export const useStudentEditPage = () => {
     },
   })
 
-  const invalidateStudentProfile = (path: { student_id: number }) => {
-    return invalidateQueries(queryClient, [
+  const invalidateStudentProfile = (path: { student_id: number }) =>
+    invalidateQueries(queryClient, [
       getStudentByIdStudentStudentIdGetQueryKey({ path }),
       getAllStudentsStudentGetQueryKey(),
       [{ url: "/group/id/:group_id" }],
     ])
-  }
 
   const handleNicknameChange = (value: string) => {
     if (nicknameMutation.isPending) return
@@ -126,9 +121,7 @@ export const useStudentEditPage = () => {
       queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
       setNicknameDraft(null)
       await invalidateStudentProfile(path)
-    } catch {
-      return
-    }
+    } catch {}
   }
 
   const saveAvatar = async (nextAvatar: Avatar, version: number) => {
@@ -141,7 +134,6 @@ export const useStudentEditPage = () => {
       setAvatarDraft(null)
       await invalidateStudentProfile(path)
     } catch {
-      return
     } finally {
       inFlightRef.current.avatar -= 1
     }
@@ -157,7 +149,6 @@ export const useStudentEditPage = () => {
       setAvatarRingDraft(null)
       await invalidateStudentProfile(path)
     } catch {
-      return
     } finally {
       inFlightRef.current.ring -= 1
     }
@@ -209,12 +200,13 @@ export const useStudentEditPage = () => {
     void saveAvatarRing(nextRing, ++fieldVersionsRef.current.ring)
   }
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       clearTimeout(avatarTimeoutRef.current)
       clearTimeout(avatarRingTimeoutRef.current)
-    }
-  }, [])
+    },
+    [],
+  )
 
   const handlePasswordDialogOpenChange = (isOpen: boolean) => {
     passwordDialog.toggle(isOpen)
@@ -248,9 +240,7 @@ export const useStudentEditPage = () => {
         queryKey: regenarateStudentAccessCodeStudentStudentIdAccessCodePatchMutationKey(),
       })
       passwordVisibility.open()
-    } catch {
-      return
-    }
+    } catch {}
   }
 
   const handleRetryStudent = () => {

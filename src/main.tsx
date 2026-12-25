@@ -55,7 +55,10 @@ declare module "@tanstack/react-router" {
 const TRANSLATION_FUNCTIONS = { ...DraftFunctions }
 const TRANSLATION_COMPONENTS = { br: () => <br />, a: AppLink }
 
-createRoot(document.getElementById("root")!).render(
+const rootElement = document.querySelector("#root")
+if (!rootElement) throw new Error("Root element #root not found")
+
+createRoot(rootElement).render(
   <StrictMode>
     <SentryErrorBoundary
       fallback={({ error }) => (

@@ -1,11 +1,5 @@
-import {
-  type ChangeEvent,
-  type KeyboardEvent,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react"
+import type { ChangeEvent, KeyboardEvent } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import * as v from "valibot"
 
 import type { RewardImageError, RewardImageMode, RewardImageSelection } from "../-lib/reward-draft"
@@ -26,11 +20,12 @@ export const useRewardImagePicker = () => {
   const [fileError, setFileError] = useState<RewardImageError | null>(null)
   const [isPreviewBroken, setIsPreviewBroken] = useState(false)
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current)
-    }
-  }, [])
+    },
+    [],
+  )
 
   const revokeObjectUrl = () => {
     if (!objectUrlRef.current) return

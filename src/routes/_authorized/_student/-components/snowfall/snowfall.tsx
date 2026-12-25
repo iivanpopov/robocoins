@@ -1,5 +1,6 @@
+import type { CSSProperties } from "react"
 import { useTranslate } from "@kanjou/react"
-import { type CSSProperties, useState } from "react"
+import { useState } from "react"
 
 import SnowflakeBoldIcon from "~icons/ph/snowflake-bold"
 

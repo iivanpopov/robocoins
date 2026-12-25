@@ -1,8 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router"
 
-const GroupsIndexRedirect = () => {
-  return null
-}
+const GroupsIndexRedirect = () => null
 
 export const Route = createFileRoute("/_authorized/_admin/admin/groups/")({
   beforeLoad: () => {

@@ -30,7 +30,7 @@ export const Route = createFileRoute("/_auth/register")({
   validateSearch: RouteSearchSchema,
   gcTime: 0,
   loader: async () => {
-    await queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined)
+    await queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => {})
     return registerDraft.get()
   },
 })

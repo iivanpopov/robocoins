@@ -27,9 +27,8 @@ export const getGoalProgressSnapshot = (data: RewardProgressResponse | undefined
   return snapshot
 }
 
-export const getSavedGoalProgressSnapshot = () => {
-  return readExpiringStorage(GOAL_PROGRESS_STORAGE_KEY, GoalProgressSnapshotSchema)
-}
+export const getSavedGoalProgressSnapshot = () =>
+  readExpiringStorage(GOAL_PROGRESS_STORAGE_KEY, GoalProgressSnapshotSchema)
 
 export const getGoalProgressOrigin = (
   previous: GoalProgressSnapshot | null,

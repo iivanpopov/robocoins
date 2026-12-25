@@ -56,9 +56,9 @@ export const BlockGame = () => {
           </svg>
           {!!state.burst && (
             <div key={state.burst.id} className={styles.particles}>
-              {state.burst.particles.map((particle, index) => (
+              {state.burst.particles.map((particle) => (
                 <span
-                  key={index}
+                  key={`${particle.x}-${particle.y}-${particle.dx}-${particle.dy}-${particle.spin}`}
                   className={styles.particle}
                   data-spark={particle.isSpark || undefined}
                   style={

@@ -21,8 +21,9 @@ export const useRewardHistory = (studentId: number, sentinel: HTMLDivElement | n
       !historyQuery.hasNextPage ||
       historyQuery.isFetching ||
       historyQuery.isError
-    )
+    ) {
       return
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -49,13 +50,13 @@ export const useRewardHistory = (studentId: number, sentinel: HTMLDivElement | n
     void historyQuery.refetch()
   }
 
-  const transactions = Array.from(
-    new Map(
+  const transactions = [
+    ...new Map(
       (historyQuery.data?.pages ?? [])
         .flatMap((page) => page.transactions)
         .map((transaction) => [transaction.id, transaction]),
     ).values(),
-  ).toSorted(compareTransactionsByNewest)
+  ].toSorted(compareTransactionsByNewest)
 
   return { transactions, query: historyQuery, handleLoadMore, handleRetry }
 }

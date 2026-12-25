@@ -16,9 +16,7 @@ export interface OwnPlaceProps {
   neededCoins: number | null
 }
 
-const CoinIcon = () => {
-  return <CoinBoldIcon className={styles.coin} />
-}
+const CoinIcon = () => <CoinBoldIcon className={styles.coin} />
 
 export const OwnPlace = ({ rank, balance }: OwnPlaceProps) => {
   const t = useTranslate()

@@ -1,4 +1,5 @@
-import { type PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import type { PointerEvent } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { usePrefersReducedMotion } from "#/hooks/use-reduced-motion"
 
@@ -71,7 +72,7 @@ export const useBlockGame = () => {
     if (!isHoldingPiece && !grid?.contains(event.target)) return
 
     const gridRect = grid?.getBoundingClientRect()
-    if (!gridRect || !gridRect.width) return
+    if (!gridRect?.width) return
 
     const pieceRect = piece?.getBoundingClientRect()
     const cellSize = gridRect.width / BOARD_SIZE
@@ -90,7 +91,7 @@ export const useBlockGame = () => {
 
   const getDragPosition = (event: PointerEvent<HTMLDivElement>, pointer: ActivePointer) => {
     const gridRect = gridRef.current?.getBoundingClientRect()
-    if (!gridRect || !gridRect.width) return
+    if (!gridRect?.width) return
 
     const cellSize = gridRect.width / BOARD_SIZE
     const x = event.clientX - pointer.grabCellX * cellSize
@@ -198,12 +199,13 @@ export const useBlockGame = () => {
     return () => document.removeEventListener("visibilitychange", handleVisibilityChange)
   }, [])
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       window.clearTimeout(clearTimerRef.current)
       window.clearTimeout(particleTimerRef.current)
-    }
-  }, [])
+    },
+    [],
+  )
 
   const setOverlay = useCallback((node: HTMLDivElement | null) => {
     overlayRef.current = node

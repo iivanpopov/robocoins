@@ -37,13 +37,13 @@ export const useWeeklyLeaderboard = (pageSize: number) => {
   }
 
   const profile = context.user as StudentProfileResponse
-  const entries = Array.from(
-    new Map(
+  const entries = [
+    ...new Map(
       (leaderboardQuery.data?.pages ?? [])
         .flatMap((page) => page.entries)
         .map((entry) => [entry.student_id, entry]),
     ).values(),
-  )
+  ]
   const ownEntry = rankQuery.data &&
     rankQuery.data.rank > 0 && {
       student_id: profile.id,

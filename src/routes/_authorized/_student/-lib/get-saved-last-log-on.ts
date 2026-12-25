@@ -5,6 +5,5 @@ import { LAST_LOG_ON_STORAGE_KEY } from "#/routes/-constants"
 
 const LastLogOnSchema = v.pipe(v.number(), v.finite(), v.gtValue(0))
 
-export const getSavedLastLogOn = (): number | null => {
-  return readExpiringStorage(LAST_LOG_ON_STORAGE_KEY, LastLogOnSchema)
-}
+export const getSavedLastLogOn = (): number | null =>
+  readExpiringStorage(LAST_LOG_ON_STORAGE_KEY, LastLogOnSchema)

@@ -39,8 +39,12 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
   const handleToggle = (userId: number, checked: boolean | "indeterminate") => {
     if (props.isDisabled) return
     if (checked === true) {
-      if (props.selectedIds.includes(userId) || props.selectedIds.length >= TEACHER_ASSIGNMENT_MAX)
+      if (
+        props.selectedIds.includes(userId) ||
+        props.selectedIds.length >= TEACHER_ASSIGNMENT_MAX
+      ) {
         return
+      }
       props.onChange([...props.selectedIds, userId])
       return
     }
@@ -55,7 +59,7 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
   })
 
   return (
-    <Field className={cn(styles.picker, props.className)} aria-labelledby={labelId}>
+    <Field.Root className={cn(styles.picker, props.className)} aria-labelledby={labelId}>
       <div className={styles.header}>
         <span id={labelId} className={styles.title}>
           {props.label}
@@ -107,7 +111,7 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
               <UserCard.Root
                 key={option.userId}
                 isSelected={isSelected}
-                render={<Field orientation="horizontal" />}
+                render={<Field.Root orientation="horizontal" />}
               >
                 <UserCard.Avatar name={optionName} />
                 <UserCard.Content render={<Field.Label htmlFor={optionId} />}>
@@ -130,6 +134,6 @@ export const TeacherPicker = (props: TeacherPickerProps) => {
       {!!props.isInvalid && (
         <Field.Error>{t("admin.groups.teachers.picker.validation")}</Field.Error>
       )}
-    </Field>
+    </Field.Root>
   )
 }

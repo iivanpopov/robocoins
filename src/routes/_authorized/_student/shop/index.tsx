@@ -108,6 +108,7 @@ const ShopPage = () => {
       >
         {state.stars.map((star) => (
           <button
+            type="button"
             className={cn(styles.star)}
             key={star.reward.id}
             ref={(element) => {
@@ -262,7 +263,7 @@ export const Route = createFileRoute("/_authorized/_student/shop/")({
             path: { student_id: profile.id },
           }),
         )
-        .catch(() => undefined),
+        .catch(() => {}),
     ])
 
     return {

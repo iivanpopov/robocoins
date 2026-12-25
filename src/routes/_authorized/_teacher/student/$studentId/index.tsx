@@ -137,7 +137,7 @@ export const Route = createFileRoute("/_authorized/_teacher/student/$studentId/"
 
     const [groups] = await Promise.all([
       queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
-      queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+      queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => {}),
     ])
     const isStudentAccessible = student.group_ids.some((groupId) =>
       groups.some((group) => group.id === groupId),

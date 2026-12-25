@@ -1,4 +1,4 @@
-import { completeGoogleOAuth } from "#/routes/-features/google-oauth"
+import type { completeGoogleOAuth } from "#/routes/-features/google-oauth"
 import { rememberLogin } from "#/routes/-lib/auth-storage"
 import { getHomePathByRole } from "#/routes/-lib/get-home-path"
 import { getSession } from "#/routes/-lib/get-session"

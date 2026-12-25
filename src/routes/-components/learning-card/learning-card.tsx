@@ -1,12 +1,8 @@
 import type { ComponentProps } from "react"
 
 import type { CourseCategoryKey } from "#/api/types"
-import {
-  Card,
-  type CardIndicatorProps,
-  type CardRootProps,
-  type CardRowProps,
-} from "#/components/ui"
+import type { CardIndicatorProps, CardRootProps, CardRowProps } from "#/components/ui"
+import { Card } from "#/components/ui"
 import { cn } from "#/lib/cn"
 
 import { CategoryIcon } from "../category-icon"
@@ -21,19 +17,17 @@ export interface LearningCardIconProps extends ComponentProps<"span"> {
   category?: CourseCategoryKey
 }
 
-const Icon = ({ category, className, children, ...props }: LearningCardIconProps) => {
-  return (
-    <Card.Media
-      {...props}
-      aria-hidden="true"
-      data-category={category}
-      className={cn(styles.icon, className)}
-    >
-      {children}
-      {!children && !!category && <CategoryIcon category={category} />}
-    </Card.Media>
-  )
-}
+const Icon = ({ category, className, children, ...props }: LearningCardIconProps) => (
+  <Card.Media
+    {...props}
+    aria-hidden="true"
+    data-category={category}
+    className={cn(styles.icon, className)}
+  >
+    {children}
+    {!children && !!category && <CategoryIcon category={category} />}
+  </Card.Media>
+)
 
 export interface LearningCardIndicatorProps extends CardIndicatorProps {}
 

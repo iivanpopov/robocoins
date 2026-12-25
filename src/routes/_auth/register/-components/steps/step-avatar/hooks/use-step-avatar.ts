@@ -13,6 +13,7 @@ export const useStepAvatar = () => {
 
   const navigate = useNavigate({ from: "/register" })
 
+  // oxlint-disable-next-line react/hook-use-state
   const [initialIndex] = useState(() => {
     const savedIndex = AVATARS.findIndex((key) => key === register.state.avatar)
     if (savedIndex === -1) return Math.floor(AVATARS.length / 2)
@@ -62,7 +63,7 @@ export const useStepAvatar = () => {
       previousSearch,
     },
     functions: {
-      setApi,
+      handleApiChange: setApi,
       handleSubmit,
     },
   }

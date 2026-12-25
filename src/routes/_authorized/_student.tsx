@@ -8,7 +8,8 @@ import PlanetBoldIcon from "~icons/ph/planet-bold"
 
 import { getHomePathByRole } from "#/routes/-lib/get-home-path"
 
-import { type NavigationItem, NavigationShell } from "./-components/navigation-shell"
+import type { NavigationItem } from "./-components/navigation-shell"
+import { NavigationShell } from "./-components/navigation-shell"
 
 const STUDENT_NAVIGATION_ITEMS = [
   { to: "/settings", Icon: GearBoldIcon, label: "navbar.settings" },
@@ -16,15 +17,13 @@ const STUDENT_NAVIGATION_ITEMS = [
   { to: "/shop", Icon: PlanetBoldIcon, label: "navbar.shop" },
 ] as const satisfies readonly NavigationItem[]
 
-const StudentLayout = () => {
-  return (
-    <TranslateProvider messages={messages}>
-      <NavigationShell items={STUDENT_NAVIGATION_ITEMS}>
-        <Outlet />
-      </NavigationShell>
-    </TranslateProvider>
-  )
-}
+const StudentLayout = () => (
+  <TranslateProvider messages={messages}>
+    <NavigationShell items={STUDENT_NAVIGATION_ITEMS}>
+      <Outlet />
+    </NavigationShell>
+  </TranslateProvider>
+)
 
 export const Route = createFileRoute("/_authorized/_student")({
   component: StudentLayout,

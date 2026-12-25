@@ -3,8 +3,9 @@ import { useTranslate } from "@kanjou/react"
 import ArrowsLeftRightBoldIcon from "~icons/ph/arrows-left-right-bold"
 import SignOutBoldIcon from "~icons/ph/sign-out-bold"
 
+import type { GroupCardData } from "#/routes/_authorized/-components/group-card"
 import { Button } from "#/components/ui"
-import { GroupCard, type GroupCardData } from "#/routes/_authorized/-components/group-card"
+import { GroupCard } from "#/routes/_authorized/-components/group-card"
 
 import styles from "./membership-row.module.css"
 

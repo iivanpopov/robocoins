@@ -1,6 +1,7 @@
 import { useParams } from "@tanstack/react-router"
 import { useState } from "react"
 
+import type { GroupReasonViewItem } from "#/routes/_authorized/_teacher/-lib/reasons-store"
 import type { ReasonItem } from "#/routes/_authorized/_teacher/-schemas"
 import { useDisclosure } from "#/hooks/use-disclosure"
 import { useGroupReasons } from "#/routes/_authorized/_teacher/-hooks/use-group-reasons"
@@ -9,7 +10,6 @@ import { normalizeReasonTitle } from "#/routes/_authorized/_teacher/-lib/normali
 import {
   addGroupReason,
   deleteGroupReason,
-  type GroupReasonViewItem,
   hideGlobalReasonInGroup,
   resetGroupGlobalOverride,
   setGroupGlobalOverride,

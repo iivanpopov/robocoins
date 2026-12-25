@@ -1,9 +1,5 @@
-import {
-  ACHIEVEMENT_ARTWORK_TIERS,
-  ACHIEVEMENT_ARTWORK_URLS,
-  type AchievementArtworkId,
-  type AchievementArtworkTier,
-} from "../constants"
+import type { AchievementArtworkId, AchievementArtworkTier } from "../constants"
+import { ACHIEVEMENT_ARTWORK_TIERS, ACHIEVEMENT_ARTWORK_URLS } from "../constants"
 
 export const getAchievementArtworkTier = (requiredCoins: number | null): AchievementArtworkTier => {
   let tier: AchievementArtworkTier = ACHIEVEMENT_ARTWORK_TIERS[0]
@@ -18,10 +14,8 @@ export const getAchievementArtworkTier = (requiredCoins: number | null): Achieve
   return tier
 }
 
-export const getAchievementArtworkIcon = (requiredCoins: number | null): AchievementArtworkId => {
-  return getAchievementArtworkTier(requiredCoins).icon
-}
+export const getAchievementArtworkIcon = (requiredCoins: number | null): AchievementArtworkId =>
+  getAchievementArtworkTier(requiredCoins).icon
 
-export const getAchievementArtworkUrl = (requiredCoins: number | null) => {
-  return ACHIEVEMENT_ARTWORK_URLS[getAchievementArtworkIcon(requiredCoins)]
-}
+export const getAchievementArtworkUrl = (requiredCoins: number | null) =>
+  ACHIEVEMENT_ARTWORK_URLS[getAchievementArtworkIcon(requiredCoins)]

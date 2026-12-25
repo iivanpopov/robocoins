@@ -25,8 +25,9 @@ const LESSON_DURATION_IN_MINUTES = 110
 export const parseGroupSchedule = (value: string) => {
   const match = SCHEDULE_PATTERN.exec(value.trim())
   const [, rawWeekday, rawHours, rawMinutes] = match ?? []
-  if (!rawWeekday || !rawHours || !rawMinutes)
+  if (!rawWeekday || !rawHours || !rawMinutes) {
     return { weekday: undefined, time: value, startMinutes: undefined, durationMinutes: undefined }
+  }
   const weekday = WEEKDAYS_BY_LABEL[rawWeekday.toUpperCase() as keyof typeof WEEKDAYS_BY_LABEL]
   const hours = rawHours.padStart(2, "0")
   const startMinutes = Number(rawHours) * 60 + Number(rawMinutes)

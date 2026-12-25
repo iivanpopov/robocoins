@@ -11,19 +11,17 @@ interface RewardArtworkProps {
   isCompact?: boolean
 }
 
-export const RewardArtwork = ({ reward, isCompact }: RewardArtworkProps) => {
-  return (
-    <div
-      className={styles.artwork}
-      data-type={reward.type}
-      data-compact={isCompact || undefined}
-      aria-hidden="true"
-    >
-      <div className={styles.core}>
-        <RewardSymbol reward={reward} />
-      </div>
-      <StarFourBoldIcon className={styles.spark} />
-      <span className={styles.satellite} />
+export const RewardArtwork = ({ reward, isCompact }: RewardArtworkProps) => (
+  <div
+    className={styles.artwork}
+    data-type={reward.type}
+    data-compact={isCompact || undefined}
+    aria-hidden="true"
+  >
+    <div className={styles.core}>
+      <RewardSymbol reward={reward} />
     </div>
-  )
-}
+    <StarFourBoldIcon className={styles.spark} />
+    <span className={styles.satellite} />
+  </div>
+)

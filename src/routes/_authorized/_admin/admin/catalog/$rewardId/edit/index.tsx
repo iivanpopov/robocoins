@@ -71,37 +71,35 @@ const RewardEditContent = () => {
       )}
 
       {!!state.reward && (
-        <>
-          <form className={styles.form} noValidate onSubmit={functions.handleSubmit}>
-            <RewardFields
-              draft={state.draft}
-              errors={state.errors}
-              onChange={functions.handleDraftChange}
+        <form className={styles.form} noValidate onSubmit={functions.handleSubmit}>
+          <RewardFields
+            draft={state.draft}
+            errors={state.errors}
+            onChange={functions.handleDraftChange}
+          />
+          <RewardImagePicker picker={features.imagePicker} />
+
+          {state.isNoticeVisible && (
+            <RewardActionNotice
+              title={t("admin.catalog.edit.notice.title")}
+              description={t("admin.catalog.edit.notice.description")}
             />
-            <RewardImagePicker picker={features.imagePicker} />
+          )}
 
-            {state.isNoticeVisible && (
-              <RewardActionNotice
-                title={t("admin.catalog.edit.notice.title")}
-                description={t("admin.catalog.edit.notice.description")}
-              />
-            )}
-
-            <div className={styles.actions}>
-              <Button type="submit" disabled={!state.canSubmit}>
-                {t("admin.catalog.edit.submit")}
-              </Button>
-              <Button
-                type="button"
-                data-variant="light"
-                disabled={!state.canSubmit}
-                onClick={functions.handleReset}
-              >
-                {t("admin.catalog.edit.reset")}
-              </Button>
-            </div>
-          </form>
-        </>
+          <div className={styles.actions}>
+            <Button type="submit" disabled={!state.canSubmit}>
+              {t("admin.catalog.edit.submit")}
+            </Button>
+            <Button
+              type="button"
+              data-variant="light"
+              disabled={!state.canSubmit}
+              onClick={functions.handleReset}
+            >
+              {t("admin.catalog.edit.reset")}
+            </Button>
+          </div>
+        </form>
       )}
     </Page.Root>
   )

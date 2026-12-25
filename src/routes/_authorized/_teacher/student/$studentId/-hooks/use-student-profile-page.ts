@@ -43,8 +43,9 @@ export const useStudentProfilePage = () => {
   const handleRetry = () => {
     if (studentQuery.isError && !studentQuery.isFetching) void studentQuery.refetch()
     if (coursesQuery.isError && !coursesQuery.isFetching) void coursesQuery.refetch()
-    if (teacherGroupsQuery.isError && !teacherGroupsQuery.isFetching)
+    if (teacherGroupsQuery.isError && !teacherGroupsQuery.isFetching) {
       void teacherGroupsQuery.refetch()
+    }
   }
 
   const handleViewHistory = () => {

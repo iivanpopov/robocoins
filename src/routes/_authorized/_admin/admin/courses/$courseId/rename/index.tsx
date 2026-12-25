@@ -79,7 +79,7 @@ const CourseRenamePage = () => {
           submitLabel={t("action.rename")}
           isSubmitDisabled={state.isUnchanged}
         >
-          <Field>
+          <Field.Root>
             <Field.Label htmlFor="course-rename-name">{t("courses.name")}</Field.Label>
             <Input
               id="course-rename-name"
@@ -97,7 +97,7 @@ const CourseRenamePage = () => {
             {state.isUnchanged && (
               <Field.Description>{t("validation.name-unchanged")}</Field.Description>
             )}
-          </Field>
+          </Field.Root>
         </CourseForm>
       )}
 

@@ -3,9 +3,10 @@ import { useTranslate } from "@kanjou/react"
 import { Button, Drawer, Field, Input } from "#/components/ui"
 import { useForm } from "#/hooks/use-form"
 
+import type { ReasonForm, ReasonFormInput } from "../../../../-schemas"
 import { REASON_TITLE_MAX_LENGTH } from "../../../../-constants"
 import { normalizeReasonTitle } from "../../../../-lib/normalize-reason-title"
-import { type ReasonForm, type ReasonFormInput, ReasonFormSchema } from "../../../../-schemas"
+import { ReasonFormSchema } from "../../../../-schemas"
 
 import styles from "../../reason-form-drawer.module.css"
 
@@ -29,7 +30,7 @@ export const ReasonFormBody = ({
   const form = useForm<ReasonFormInput, ReasonForm>({
     initialValues: {
       title: initialTitle,
-      amount: initialAmount !== null ? String(initialAmount) : "",
+      amount: initialAmount === null ? "" : String(initialAmount),
     },
     schema: ReasonFormSchema,
   })

@@ -1,4 +1,5 @@
-import { type SyntheticEvent, useState } from "react"
+import type { SyntheticEvent } from "react"
+import { useState } from "react"
 
 import { useGetCoursesCourseGet } from "#/api/hooks"
 
@@ -27,7 +28,7 @@ export const useStepGroup = () => {
   }
 
   const handleSelectGroup = (id: number) => {
-    if (!coursesQuery.isSuccess || !course?.groups?.some((group) => group.id === id)) return
+    if (!coursesQuery.isSuccess || !course?.groups?.some((item) => item.id === id)) return
     setHasSelectionError(false)
     const otherCourses = getSelectedCoursesOutsideCategory(
       coursesQuery.data,

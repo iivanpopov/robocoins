@@ -4,11 +4,10 @@ import { getStudentByIdStudentStudentIdGetQueryKey } from "#/api/hooks/useGetStu
 
 import { invalidateStudentCaches } from "../../-lib/invalidate-student-caches"
 
-export const invalidateStudentProfileCaches = (queryClient: QueryClient, studentId: number) => {
-  return Promise.all([
+export const invalidateStudentProfileCaches = (queryClient: QueryClient, studentId: number) =>
+  Promise.all([
     queryClient.invalidateQueries({
       queryKey: getStudentByIdStudentStudentIdGetQueryKey({ path: { student_id: studentId } }),
     }),
     invalidateStudentCaches(queryClient),
   ])
-}

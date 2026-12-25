@@ -7,11 +7,12 @@ export const useCopyAccessCode = (code: string) => {
   const [copyErrorCode, setCopyErrorCode] = useState<string | null>(null)
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current)
-    }
-  }, [])
+    },
+    [],
+  )
 
   const handleCopy = async () => {
     if (!code) return

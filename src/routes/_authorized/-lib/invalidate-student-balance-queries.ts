@@ -1,5 +1,6 @@
 import type { InvalidateOptions, QueryClient } from "@tanstack/react-query"
 
+import type { MaybeQueryKey } from "#/lib/invalidate-queries"
 import { getAllStudentsStudentGetQueryKey } from "#/api/hooks/useGetAllStudentsStudentGet"
 import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryKey } from "#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet"
 import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from "#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet"
@@ -9,7 +10,7 @@ import { getStudentByIdStudentStudentIdGetQueryKey } from "#/api/hooks/useGetStu
 import { getStudentRewardProgressStudentStudentIdRewardProgressGetQueryKey } from "#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet"
 import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } from "#/api/hooks/useGetStudentTransactionHistoryStudentStudentIdTransactionsGet"
 import { getTeacherGroupsTeacherGroupsGetQueryKey } from "#/api/hooks/useGetTeacherGroupsTeacherGroupsGet"
-import { invalidateQueries, type MaybeQueryKey } from "#/lib/invalidate-queries"
+import { invalidateQueries } from "#/lib/invalidate-queries"
 
 export interface InvalidateStudentBalanceQueriesOptions {
   extraKeys?: readonly MaybeQueryKey[]
@@ -22,9 +23,7 @@ export const invalidateStudentBalanceQueries = (
   studentIds: number | readonly number[],
   options: InvalidateStudentBalanceQueriesOptions = {},
 ) => {
-  const uniqueStudentIds = Array.from(
-    new Set(typeof studentIds === "number" ? [studentIds] : studentIds),
-  )
+  const uniqueStudentIds = [...new Set(typeof studentIds === "number" ? [studentIds] : studentIds)]
 
   const invalidateOptions: InvalidateOptions | undefined =
     options.shouldThrowOnError !== undefined || options.shouldCancelRefetch !== undefined

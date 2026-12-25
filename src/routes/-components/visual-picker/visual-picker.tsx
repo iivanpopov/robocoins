@@ -18,18 +18,11 @@ const VisualPickerGrid = ({
   label,
   className,
   children,
-}: VisualPickerGridProps) => {
-  return (
-    <div
-      role="group"
-      aria-label={label}
-      data-layout={layout}
-      className={cn(styles.grid, className)}
-    >
-      {children}
-    </div>
-  )
-}
+}: VisualPickerGridProps) => (
+  <div role="group" aria-label={label} data-layout={layout} className={cn(styles.grid, className)}>
+    {children}
+  </div>
+)
 
 export interface VisualPickerTileProps {
   label: string

@@ -59,10 +59,8 @@ export const useGroupTeachersPage = () => {
         body: { teacher_ids: values.teacherIds },
       })
       setSavedTeacherIds(values.teacherIds)
-      await invalidateGroupCaches(queryClient).catch(() => undefined)
-    } catch {
-      return
-    }
+      await invalidateGroupCaches(queryClient).catch(() => {})
+    } catch {}
   })
 
   const handleRetry = () => {
@@ -95,11 +93,9 @@ export const useGroupTeachersPage = () => {
   const isNotFound = isNotFoundError(groupData.groupQuery.error)
   const hasGroupError = groupData.groupQuery.isError && !isNotFound
   const hasReadError = hasGroupError || teacherOptions.isError
-  const readError = teacherOptions.isError
-    ? teacherOptions.usersQuery.error
-    : hasGroupError
-      ? groupData.groupQuery.error
-      : null
+  let readError: unknown = null
+  if (teacherOptions.isError) readError = teacherOptions.usersQuery.error
+  else if (hasGroupError) readError = groupData.groupQuery.error
   const readErrorFallback = teacherOptions.isError
     ? ("admin.groups.teachers.read" as const)
     : ("admin.groups.detail.error" as const)

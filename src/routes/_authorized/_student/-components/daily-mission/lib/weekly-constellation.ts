@@ -2,14 +2,14 @@ import { getISOWeek } from "#/lib/date"
 
 type Satellite = readonly [number, number]
 
-type ConstellationStar = {
+interface ConstellationStar {
   x: number
   y: number
   scale: number
   satellites: readonly Satellite[]
 }
 
-type Constellation = {
+interface Constellation {
   name: "robot" | "gamepad" | "rocket" | "code" | "circuit" | "idea" | "orbit" | "plane"
   stars: readonly [
     ConstellationStar,
@@ -600,7 +600,7 @@ export type TodayLabelPlacement =
   | "top-right"
   | "top-left"
 
-type LabelBox = {
+interface LabelBox {
   x1: number
   y1: number
   x2: number
@@ -693,14 +693,11 @@ const getLabelBox = (
   }
 }
 
-const isBoxInBounds = (box: LabelBox) => {
-  return (
-    box.x1 >= LABEL_BOUNDS.minX &&
-    box.x2 <= LABEL_BOUNDS.maxX &&
-    box.y1 >= LABEL_BOUNDS.minY &&
-    box.y2 <= LABEL_BOUNDS.maxY
-  )
-}
+const isBoxInBounds = (box: LabelBox) =>
+  box.x1 >= LABEL_BOUNDS.minX &&
+  box.x2 <= LABEL_BOUNDS.maxX &&
+  box.y1 >= LABEL_BOUNDS.minY &&
+  box.y2 <= LABEL_BOUNDS.maxY
 
 const getBoxDistanceToPoint = (box: LabelBox, x: number, y: number, radius: number) => {
   const clampedX = Math.max(box.x1, Math.min(x, box.x2))
@@ -710,7 +707,7 @@ const getBoxDistanceToPoint = (box: LabelBox, x: number, y: number, radius: numb
 
 export const getTodayLabelPosition = (constellation: Constellation, weekday: number) => {
   const todayStar = constellation.stars[weekday]
-  if (!todayStar) return undefined
+  if (!todayStar) return
 
   const otherStars = constellation.stars.filter((_, i) => i !== weekday)
   const allSatellites = constellation.stars.flatMap((star) => star.satellites)
@@ -774,7 +771,7 @@ export const getTodayLabelPosition = (constellation: Constellation, weekday: num
   })
 
   const best = pool[0]
-  if (!best) return undefined
+  if (!best) return
 
   return {
     x: best.x,

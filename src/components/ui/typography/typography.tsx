@@ -8,8 +8,8 @@ export interface TypographyProps extends useRender.ComponentProps<"div"> {
   variant: "title" | "subtitle" | "accent" | "caption"
 }
 
-export const Typography = ({ variant, className, render, ...props }: TypographyProps) => {
-  return useRender({
+export const Typography = ({ variant, className, render, ...props }: TypographyProps) =>
+  useRender({
     defaultTagName: "div",
     render,
     props: {
@@ -18,4 +18,3 @@ export const Typography = ({ variant, className, render, ...props }: TypographyP
       className: cn(styles.root, className),
     },
   })
-}

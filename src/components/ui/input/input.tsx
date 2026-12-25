@@ -9,6 +9,6 @@ export interface InputProps extends Omit<InputPrimitive.Props, "size"> {
   size?: "sm" | "md" | "lg"
 }
 
-export const Input = ({ variant: _variant, size = "md", className, ...props }: InputProps) => {
-  return <InputPrimitive {...props} data-ui-size={size} className={cn(styles.input, className)} />
-}
+export const Input = ({ variant: _variant, size = "md", className, ...props }: InputProps) => (
+  <InputPrimitive {...props} data-ui-size={size} className={cn(styles.input, className)} />
+)

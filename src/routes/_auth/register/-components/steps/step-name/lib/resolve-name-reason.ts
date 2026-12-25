@@ -6,12 +6,10 @@ export const resolveNameReason = (first: string, last: string) => {
   const forwardReason = getBlockedReason(`${first} ${last}`)
   const reverseReason = getBlockedReason(`${last} ${first}`)
 
-  const reasons = [firstReason, lastReason, forwardReason, reverseReason]
-  const reason = reasons.includes(BlockedReason.Profanity)
-    ? BlockedReason.Profanity
-    : reasons.includes(BlockedReason.Meme)
-      ? BlockedReason.Meme
-      : null
+  const reasons = new Set([firstReason, lastReason, forwardReason, reverseReason])
+  let reason: BlockedReason | null = null
+  if (reasons.has(BlockedReason.Profanity)) reason = BlockedReason.Profanity
+  else if (reasons.has(BlockedReason.Meme)) reason = BlockedReason.Meme
 
   if (!reason) {
     return null

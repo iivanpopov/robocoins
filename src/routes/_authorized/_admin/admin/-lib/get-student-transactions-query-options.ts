@@ -5,8 +5,8 @@ import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } f
 
 const TRANSACTIONS_PAGE_SIZE = 20
 
-export const getStudentTransactionsQueryOptions = (studentId: number) => {
-  return infiniteQueryOptions({
+export const getStudentTransactionsQueryOptions = (studentId: number) =>
+  infiniteQueryOptions({
     queryKey: [
       ...getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
         path: { student_id: studentId },
@@ -23,8 +23,7 @@ export const getStudentTransactionsQueryOptions = (studentId: number) => {
         throwOnError: true,
       }).unwrap(),
     getNextPageParam: (lastPage, pages) => {
-      if (lastPage.transactions.length < TRANSACTIONS_PAGE_SIZE) return undefined
+      if (lastPage.transactions.length < TRANSACTIONS_PAGE_SIZE) return
       return pages.reduce((count, page) => count + page.transactions.length, 0)
     },
   })
-}

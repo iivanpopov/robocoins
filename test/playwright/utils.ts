@@ -1,14 +1,14 @@
-import {
-  type BrowserContext,
-  type Cookie,
-  expect,
-  type Locator,
-  type Page,
-  type PageAssertionsToHaveScreenshotOptions,
-  type Request,
-  type Response,
-  type Route,
+import type {
+  BrowserContext,
+  Cookie,
+  Locator,
+  Page,
+  PageAssertionsToHaveScreenshotOptions,
+  Request,
+  Response,
+  Route,
 } from "@playwright/test"
+import { expect } from "@playwright/test"
 import { isPlainObject } from "es-toolkit"
 import { isMatch } from "es-toolkit/compat"
 
@@ -26,21 +26,17 @@ const DEFAULT_VIEWPORT_WIDTH = 420
 
 const getRouteRegexp = (pattern: string, isExact = false): RegExp => {
   const source = pattern
-    .replace(ESCAPE_REGEXP, "\\$&")
-    .replace(/:[\w.-]+/g, "[^/?#]+")
-    .replace(/\\\*/g, ".*")
+    .replaceAll(ESCAPE_REGEXP, "\\$&")
+    .replaceAll(/:[\w.-]+/g, "[^/?#]+")
+    .replaceAll("\\*", ".*")
   return new RegExp(`${isExact ? "^" : ""}${source}$`)
 }
 
-const serializeStorageValue = (value: unknown): string => {
-  return typeof value === "string" ? value : JSON.stringify(value)
-}
+const serializeStorageValue = (value: unknown): string =>
+  typeof value === "string" ? value : JSON.stringify(value)
 
-const toLowerKeys = (headers: Record<string, string>): Record<string, string> => {
-  return Object.fromEntries(
-    Object.entries(headers).map(([key, value]) => [key.toLowerCase(), value]),
-  )
-}
+const toLowerKeys = (headers: Record<string, string>): Record<string, string> =>
+  Object.fromEntries(Object.entries(headers).map(([key, value]) => [key.toLowerCase(), value]))
 
 export const cookie = {
   getItem: async (page: Page, key: string): Promise<Cookie | undefined> => {
@@ -68,9 +64,8 @@ export const cookie = {
       },
     ])
   },
-  removeItem: (page: Page, key: string): Promise<void> => {
-    return page.context().clearCookies({ name: key })
-  },
+  removeItem: (page: Page, key: string): Promise<void> =>
+    page.context().clearCookies({ name: key }),
   clear: (page: Page): Promise<void> => page.context().clearCookies(),
 }
 
@@ -81,47 +76,41 @@ export interface ForceLoadLazyImagesOptions {
 export const forceLoadLazyImages = (
   page: Page,
   { shouldWait = true }: ForceLoadLazyImagesOptions = {},
-): Promise<void> => {
-  return page.evaluate(async (shouldDecode) => {
+): Promise<void> =>
+  page.evaluate(async (shouldDecode) => {
     const images = document.querySelectorAll('img[loading="lazy"]')
     images.forEach((image) => image.setAttribute("loading", "eager"))
     if (!shouldDecode) return
     await Promise.all(
-      Array.from(images, (image) => {
-        if (!(image instanceof HTMLImageElement) || image.complete) {
-          return Promise.resolve()
-        }
-        return image.decode().catch(() => undefined)
+      Array.from(images, async (image) => {
+        if (!(image instanceof HTMLImageElement) || image.complete) return
+        try {
+          await image.decode()
+        } catch {}
       }),
     )
   }, shouldWait)
-}
 
 export const localStorage = {
-  getItem: (page: Page, key: string): Promise<string | undefined> => {
-    return page.evaluate((storageKey) => window.localStorage.getItem(storageKey) ?? undefined, key)
-  },
-  getAll: (page: Page): Promise<Record<string, string>> => {
-    return page.evaluate(() => Object.fromEntries(Object.entries(window.localStorage)))
-  },
-  setItem: (page: Page, key: string, value: unknown): Promise<void> => {
-    return page.evaluate(
+  getItem: (page: Page, key: string): Promise<string | undefined> =>
+    page.evaluate((storageKey) => window.localStorage.getItem(storageKey) ?? undefined, key),
+  getAll: (page: Page): Promise<Record<string, string>> =>
+    page.evaluate(() => Object.fromEntries(Object.entries(window.localStorage))),
+  setItem: (page: Page, key: string, value: unknown): Promise<void> =>
+    page.evaluate(
       (entry) => {
         window.localStorage.setItem(entry.key, entry.value)
       },
       { key, value: serializeStorageValue(value) },
-    )
-  },
-  removeItem: (page: Page, key: string): Promise<void> => {
-    return page.evaluate((storageKey) => {
+    ),
+  removeItem: (page: Page, key: string): Promise<void> =>
+    page.evaluate((storageKey) => {
       window.localStorage.removeItem(storageKey)
-    }, key)
-  },
-  clear: (page: Page): Promise<void> => {
-    return page.evaluate(() => {
+    }, key),
+  clear: (page: Page): Promise<void> =>
+    page.evaluate(() => {
       window.localStorage.clear()
-    })
-  },
+    }),
   getOriginItem: async (
     context: BrowserContext,
     { origin, key }: { origin: string; key: string },
@@ -147,18 +136,20 @@ export const mockResponse = <Body = unknown>(
   options?: RouteOptions,
 ) => {
   const isJson = isPlainObject(body) || Array.isArray(body)
-  const resolvedBody = body === undefined ? undefined : isJson ? JSON.stringify(body) : String(body)
+  let resolvedBody: string | undefined
+  if (body !== undefined) {
+    resolvedBody = isJson ? JSON.stringify(body) : String(body)
+  }
 
   return page.route(
     typeof path === "string" ? getRouteRegexp(path) : path,
-    (route) => {
-      return route.fulfill({
+    (route) =>
+      route.fulfill({
         status: 200,
         ...fulfill,
-        ...(resolvedBody !== undefined ? { body: resolvedBody } : {}),
+        ...(resolvedBody === undefined ? {} : { body: resolvedBody }),
         contentType: contentType ?? (isJson ? "application/json" : undefined),
-      })
-    },
+      }),
     options,
   )
 }

@@ -216,7 +216,7 @@ const StudentStreakPage = () => {
             )}
 
             <form className={styles.form} noValidate onSubmit={functions.handleUpdateSubmit}>
-              <Field>
+              <Field.Root>
                 <Field.Label htmlFor="streak-days">{t("admin.streak.update.label")}</Field.Label>
                 <Input
                   id="streak-days"
@@ -239,7 +239,7 @@ const StudentStreakPage = () => {
                     {t("admin.streak.validation.days")}
                   </Field.Error>
                 )}
-              </Field>
+              </Field.Root>
 
               <Button
                 type="submit"

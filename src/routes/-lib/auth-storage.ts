@@ -12,9 +12,7 @@ export const rememberLogin = () => {
   writeExpiringStorage(DID_REGISTER_STORAGE_KEY, true, STORAGE_YEAR_TTL_IN_MS)
 }
 
-export const hasRememberedLogin = () => {
-  return readExpiringStorage(DID_REGISTER_STORAGE_KEY) === true
-}
+export const hasRememberedLogin = () => readExpiringStorage(DID_REGISTER_STORAGE_KEY) === true
 
 export const clearStudentStorage = () => {
   removeStorageItem(LAST_LOG_ON_STORAGE_KEY)
@@ -23,7 +21,5 @@ export const clearStudentStorage = () => {
     for (const key of Object.keys(localStorage)) {
       if (key.startsWith(`${GOAL_PROGRESS_STORAGE_KEY}-`)) removeStorageItem(key)
     }
-  } catch {
-    return
-  }
+  } catch {}
 }

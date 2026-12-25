@@ -2,10 +2,11 @@ import { useTranslate } from "@kanjou/react"
 
 import CoinBoldIcon from "~icons/ph/coin-bold"
 
+import type { PageRootProps } from "#/routes/-components/page"
 import type { Avatar } from "#/routes/-constants"
 import { Typography } from "#/components/ui"
 import { cn } from "#/lib/cn"
-import { Page, type PageRootProps } from "#/routes/-components/page"
+import { Page } from "#/routes/-components/page"
 import { UserAvatar } from "#/routes/-components/user-avatar"
 import { SpaceBackground } from "#/routes/_authorized/-components/space-background"
 
@@ -27,28 +28,24 @@ export interface StudentProfileCoursesProps {
   courseNames: string[]
 }
 
-const Root = ({ className, ...props }: StudentProfileRootProps) => {
-  return <Page.Root className={cn(styles.root, className)} {...props} />
-}
+const Root = ({ className, ...props }: StudentProfileRootProps) => (
+  <Page.Root className={cn(styles.root, className)} {...props} />
+)
 
-const Sky = () => {
-  return (
-    <div aria-hidden="true" className={styles.sky}>
-      <SpaceBackground className={styles.skyCanvas} variant="profile" />
-    </div>
-  )
-}
+const Sky = () => (
+  <div aria-hidden="true" className={styles.sky}>
+    <SpaceBackground className={styles.skyCanvas} variant="profile" />
+  </div>
+)
 
-const Identity = ({ name, avatar, avatarRing }: StudentProfileIdentityProps) => {
-  return (
-    <article className={styles.identity}>
-      <UserAvatar name={name} avatar={avatar} avatarRing={avatarRing} className={styles.avatar} />
-      <Typography className={styles.name} variant="subtitle">
-        {name}
-      </Typography>
-    </article>
-  )
-}
+const Identity = ({ name, avatar, avatarRing }: StudentProfileIdentityProps) => (
+  <article className={styles.identity}>
+    <UserAvatar name={name} avatar={avatar} avatarRing={avatarRing} className={styles.avatar} />
+    <Typography className={styles.name} variant="subtitle">
+      {name}
+    </Typography>
+  </article>
+)
 
 const Balance = ({ balance }: StudentProfileBalanceProps) => {
   const t = useTranslate()

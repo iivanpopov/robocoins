@@ -45,11 +45,11 @@ export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
               path: { student_id: props.studentId },
             })
           const groupQueryKey =
-            props.groupId !== null
-              ? getGroupByIdGroupIdGroupIdGetQueryKey({
+            props.groupId === null
+              ? null
+              : getGroupByIdGroupIdGroupIdGetQueryKey({
                   path: { group_id: props.groupId },
                 })
-              : null
 
           await Promise.all([
             queryClient.cancelQueries({ queryKey: historyQueryKey }),
@@ -147,25 +147,25 @@ export const useRecentTransactions = (props: UseRecentTransactionsProps) => {
       cancellingRef.current ||
       cancelTransactionMutation.isPending ||
       exitingTransactionId !== null
-    )
+    ) {
       return
+    }
 
     const transaction = transactionsQuery.data?.transactions.find(
-      (transaction) => transaction.id === transactionId && !transaction.cancelled_at,
+      (item) => item.id === transactionId && !item.cancelled_at,
     )
     if (
       !transaction ||
       transaction.student_id !== props.studentId ||
       !isTransactionCancellable(transaction, props.isEnabled)
-    )
+    ) {
       return
+    }
 
     cancellingRef.current = true
     try {
       await cancelTransactionMutation.mutateAsync({ path: { transaction_id: transactionId } })
-    } catch {
-      return
-    }
+    } catch {}
   }
 
   const handleExitComplete = (transactionId: number) => {

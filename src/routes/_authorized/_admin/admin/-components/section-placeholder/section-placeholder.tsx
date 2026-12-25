@@ -10,12 +10,10 @@ export interface SectionPlaceholderProps {
   className?: string
 }
 
-export const SectionPlaceholder = ({ className, title, description }: SectionPlaceholderProps) => {
-  return (
-    <section className={cn(styles.page, className)}>
-      <HammerBoldIcon />
-      <h1 className={styles.title}>{title}</h1>
-      <p className={styles.description}>{description}</p>
-    </section>
-  )
-}
+export const SectionPlaceholder = ({ className, title, description }: SectionPlaceholderProps) => (
+  <section className={cn(styles.page, className)}>
+    <HammerBoldIcon />
+    <h1 className={styles.title}>{title}</h1>
+    <p className={styles.description}>{description}</p>
+  </section>
+)

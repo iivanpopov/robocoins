@@ -1,3 +1,1 @@
-export const normalizeReasonTitle = (title: string) => {
-  return title.trim().toLocaleLowerCase()
-}
+export const normalizeReasonTitle = (title: string) => title.trim().toLocaleLowerCase()

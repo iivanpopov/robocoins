@@ -82,7 +82,7 @@ export const Route = createFileRoute("/_authorized/_student/achievements/")({
           path: { student_id: profile.id },
         }),
       )
-      .catch(() => undefined)
+      .catch(() => {})
   },
   component: AchievementsPage,
 })

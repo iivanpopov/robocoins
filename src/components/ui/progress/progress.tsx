@@ -8,6 +8,6 @@ export interface ProgressProps extends ComponentProps<"progress"> {
   tone?: "brand" | "success"
 }
 
-export const Progress = ({ tone = "brand", className, ...props }: ProgressProps) => {
-  return <progress {...props} data-tone={tone} className={cn(styles.root, className)} />
-}
+export const Progress = ({ tone = "brand", className, ...props }: ProgressProps) => (
+  <progress {...props} data-tone={tone} className={cn(styles.root, className)} />
+)

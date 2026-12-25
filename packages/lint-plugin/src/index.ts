@@ -1,24 +1,12 @@
 import { definePlugin } from "@oxlint/plugins"
 
-export type LintRuleSeverity = "off" | "warn" | "error" | [string, ...unknown[]]
-
-export interface LintOverride {
-  files: string[]
-  rules: Record<string, LintRuleSeverity>
-}
-
-export interface LintConfig {
-  jsPlugins?: string[]
-  rules?: Record<string, LintRuleSeverity>
-  overrides?: LintOverride[]
-}
-
 import { componentPropsInterfaceRule } from "./rules/component-props-interface"
 import { fractalStructureRule } from "./rules/fractal-structure"
 import { namingConventionsRule } from "./rules/naming-conventions"
 import { noClassModifiersRule } from "./rules/no-class-modifiers"
 import { noCommentsRule } from "./rules/no-comments"
 import { noDynamicValibotSchemaRule } from "./rules/no-dynamic-valibot-schema"
+import { noFileDisableRule } from "./rules/no-file-disable"
 import { noJsxTernaryRule } from "./rules/no-jsx-ternary"
 import { noObjectDestructuringRule } from "./rules/no-object-destructuring"
 import { noReactNamespaceRule } from "./rules/no-react-namespace"
@@ -36,6 +24,19 @@ import { preferTruthyLengthCheckRule } from "./rules/prefer-truthy-length-check"
 import { schemaTypePlacementRule } from "./rules/schema-type-placement"
 import { sliceExportsRule } from "./rules/slice-exports"
 
+export type LintRuleSeverity = "off" | "warn" | "error" | [string, ...unknown[]]
+
+export interface LintOverride {
+  files: string[]
+  rules: Record<string, LintRuleSeverity>
+}
+
+export interface LintConfig {
+  jsPlugins?: string[]
+  rules?: Record<string, LintRuleSeverity>
+  overrides?: LintOverride[]
+}
+
 const plugin = definePlugin({
   meta: {
     name: "robocoins",
@@ -47,6 +48,7 @@ const plugin = definePlugin({
     "no-class-modifiers": noClassModifiersRule,
     "no-comments": noCommentsRule,
     "no-dynamic-valibot-schema": noDynamicValibotSchemaRule,
+    "no-file-disable": noFileDisableRule,
     "no-jsx-ternary": noJsxTernaryRule,
     "no-object-destructuring": noObjectDestructuringRule,
     "no-react-namespace": noReactNamespaceRule,
@@ -84,6 +86,7 @@ const STYLE_RULES: Record<string, LintRuleSeverity> = {
   "robocoins/naming-conventions": "error",
   "robocoins/no-class-modifiers": "error",
   "robocoins/no-comments": "error",
+  "robocoins/no-file-disable": "error",
   "robocoins/no-jsx-ternary": "error",
   "robocoins/no-object-destructuring": "error",
   "robocoins/no-react-namespace": "error",

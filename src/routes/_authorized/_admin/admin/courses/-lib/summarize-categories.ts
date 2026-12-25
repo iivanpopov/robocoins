@@ -8,8 +8,8 @@ export interface CourseCategorySummary {
   groupsCount: number
 }
 
-export const summarizeCategories = (courses: CourseResponse[]) => {
-  return COURSE_CATEGORIES.map((category) => {
+export const summarizeCategories = (courses: CourseResponse[]) =>
+  COURSE_CATEGORIES.map((category) => {
     const categoryCourses = courses.filter((course) => course.category === category)
 
     return {
@@ -21,4 +21,3 @@ export const summarizeCategories = (courses: CourseResponse[]) => {
       ),
     } satisfies CourseCategorySummary
   })
-}

@@ -3,8 +3,9 @@ import * as v from "valibot"
 import { readExpiringStorage, removeStorageItem, writeExpiringStorage } from "#/lib/local-storage"
 import { REGISTER_DRAFT_STORAGE_KEY } from "#/routes/-constants"
 
+import type { RegisterDraft } from "../-schemas"
 import { REGISTER_DRAFT_TTL_IN_MS } from "../-constants"
-import { type RegisterDraft, RegisterDraftSchema } from "../-schemas"
+import { RegisterDraftSchema } from "../-schemas"
 
 export const registerDraft = {
   get: () =>

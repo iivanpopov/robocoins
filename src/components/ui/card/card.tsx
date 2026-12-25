@@ -13,8 +13,8 @@ export interface CardRootProps extends useRender.ComponentProps<"div"> {
   size?: "md" | "lg"
 }
 
-const Root = ({ size = "md", className, render, ...props }: CardRootProps) => {
-  return useRender({
+const Root = ({ size = "md", className, render, ...props }: CardRootProps) =>
+  useRender({
     defaultTagName: "div",
     render,
     props: {
@@ -23,14 +23,13 @@ const Root = ({ size = "md", className, render, ...props }: CardRootProps) => {
       className: cn(styles.root, className),
     },
   })
-}
 
 export interface CardRowProps extends useRender.ComponentProps<"div"> {
   align?: "center" | "start"
 }
 
-const Row = ({ align = "center", render, className, ...props }: CardRowProps) => {
-  return useRender({
+const Row = ({ align = "center", render, className, ...props }: CardRowProps) =>
+  useRender({
     defaultTagName: "div",
     render,
     props: {
@@ -39,49 +38,45 @@ const Row = ({ align = "center", render, className, ...props }: CardRowProps) =>
       className: cn(styles.row, className),
     },
   })
-}
 
 export interface CardMediaProps extends ComponentProps<"span"> {}
 
-const Media = ({ className, ...props }: CardMediaProps) => {
-  return <span {...props} className={cn(styles.media, className)} />
-}
+const Media = ({ className, ...props }: CardMediaProps) => (
+  <span {...props} className={cn(styles.media, className)} />
+)
 
 export interface CardContentProps extends useRender.ComponentProps<"span"> {}
 
-const Content = ({ className, render, ...props }: CardContentProps) => {
-  return useRender({
+const Content = ({ className, render, ...props }: CardContentProps) =>
+  useRender({
     defaultTagName: "span",
     render,
     props: { ...props, className: cn(styles.content, className) },
   })
-}
 
 export interface CardTitleProps extends useRender.ComponentProps<"span"> {}
 
-const Title = ({ className, render, ...props }: CardTitleProps) => {
-  return useRender({
+const Title = ({ className, render, ...props }: CardTitleProps) =>
+  useRender({
     defaultTagName: "span",
     render,
     props: { ...props, className: cn(styles.title, className) },
   })
-}
 
 export interface CardDescriptionProps extends useRender.ComponentProps<"span"> {}
 
-const Description = ({ className, render, ...props }: CardDescriptionProps) => {
-  return useRender({
+const Description = ({ className, render, ...props }: CardDescriptionProps) =>
+  useRender({
     defaultTagName: "span",
     render,
     props: { ...props, className: cn(styles.description, className) },
   })
-}
 
 export interface CardMetaProps extends ComponentProps<"span"> {}
 
-const Meta = ({ className, ...props }: CardMetaProps) => {
-  return <span {...props} className={cn(styles.meta, className)} />
-}
+const Meta = ({ className, ...props }: CardMetaProps) => (
+  <span {...props} className={cn(styles.meta, className)} />
+)
 
 const INDICATORS = {
   navigate: CaretRightBoldIcon,
@@ -101,15 +96,15 @@ const Indicator = ({ kind = "navigate", className, ...props }: CardIndicatorProp
 
 export interface CardBodyProps extends ComponentProps<"div"> {}
 
-const Body = ({ className, ...props }: CardBodyProps) => {
-  return <div {...props} className={cn(styles.body, className)} />
-}
+const Body = ({ className, ...props }: CardBodyProps) => (
+  <div {...props} className={cn(styles.body, className)} />
+)
 
 export interface CardActionsProps extends ComponentProps<"div"> {}
 
-const Actions = ({ className, ...props }: CardActionsProps) => {
-  return <div {...props} className={cn(styles.actions, className)} />
-}
+const Actions = ({ className, ...props }: CardActionsProps) => (
+  <div {...props} className={cn(styles.actions, className)} />
+)
 
 export const Card = {
   Root,

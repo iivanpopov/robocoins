@@ -13,7 +13,7 @@ export const noStringClassConcatRule = defineRule({
       if (node.name.type !== "JSXIdentifier" || node.name.name !== "className") {
         return
       }
-      if (!node.value || node.value.type !== "JSXExpressionContainer") {
+      if (node.value?.type !== "JSXExpressionContainer") {
         return
       }
 

@@ -32,20 +32,19 @@ export const useTeacherRegistrationPage = () => {
     onChange: () => registerMutation.reset(),
   })
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current)
-    }
-  }, [])
+    },
+    [],
+  )
 
   const handleSubmit = form.handleSubmit(async (values) => {
     if (registerMutation.isPending) return
     try {
       await registerMutation.mutateAsync({ body: { name: values.name.trim() } })
       await queryClient.invalidateQueries({ queryKey: getUsersUsersGetQueryKey() })
-    } catch {
-      return
-    }
+    } catch {}
   })
 
   const handleBack = () => {

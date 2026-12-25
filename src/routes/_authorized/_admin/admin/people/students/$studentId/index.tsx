@@ -182,14 +182,14 @@ export const Route = createFileRoute("/_authorized/_admin/admin/people/students/
   },
   loader: async (props) => {
     await Promise.all([
-      queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+      queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => {}),
       queryClient
         .query(
           getStudentByIdStudentStudentIdGetQueryOptions({
             path: { student_id: props.params.studentId },
           }),
         )
-        .catch(() => undefined),
+        .catch(() => {}),
     ])
   },
   component: StudentProfilePage,

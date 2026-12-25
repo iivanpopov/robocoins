@@ -82,15 +82,11 @@ const RewardDetailContent = () => {
         />
       )}
 
-      {!!state.reward && (
-        <>
-          {!!state.reward.description?.trim() && (
-            <section className={styles.section}>
-              <h2 className={styles.sectionTitle}>{t("field.description.label")}</h2>
-              <p className={styles.description}>{state.reward.description}</p>
-            </section>
-          )}
-        </>
+      {!!state.reward && !!state.reward.description?.trim() && (
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>{t("field.description.label")}</h2>
+          <p className={styles.description}>{state.reward.description}</p>
+        </section>
       )}
     </Page.Root>
   )

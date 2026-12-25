@@ -56,21 +56,19 @@ const TeacherProfilePage = () => {
       />
 
       {!!state.profile && (
-        <>
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>{t("groups.title")}</h2>
-            {!!state.groups.length && (
-              <div className={styles.groups}>
-                {state.groups.map((group) => (
-                  <TeacherGroupRow key={group.id} group={group} />
-                ))}
-              </div>
-            )}
-            {!state.groups.length && (
-              <p className={styles.groupsEmpty}>{t("admin.teachers.profile.groups.empty")}</p>
-            )}
-          </section>
-        </>
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>{t("groups.title")}</h2>
+          {!!state.groups.length && (
+            <div className={styles.groups}>
+              {state.groups.map((group) => (
+                <TeacherGroupRow key={group.id} group={group} />
+              ))}
+            </div>
+          )}
+          {!state.groups.length && (
+            <p className={styles.groupsEmpty}>{t("admin.teachers.profile.groups.empty")}</p>
+          )}
+        </section>
       )}
     </Page.Root>
   )

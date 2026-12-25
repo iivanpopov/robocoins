@@ -100,7 +100,7 @@ const StudentEditPage = () => {
           <section className={styles.card}>
             <h2 className={styles.sectionTitle}>{t("field.nickname.label")}</h2>
             <form className={styles.form} onSubmit={functions.handleSubmitNickname} noValidate>
-              <Field>
+              <Field.Root>
                 <Field.Label htmlFor="student-edit-nickname">
                   {t("field.student-nickname.placeholder")}
                 </Field.Label>
@@ -128,7 +128,7 @@ const StudentEditPage = () => {
                     {t("students.edit.nickname.same")}
                   </Field.Description>
                 )}
-              </Field>
+              </Field.Root>
 
               {mutations.nickname.isError && (
                 <RequestError

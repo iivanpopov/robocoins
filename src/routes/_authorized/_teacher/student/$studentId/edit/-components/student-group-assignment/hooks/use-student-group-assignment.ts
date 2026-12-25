@@ -70,13 +70,15 @@ export const useStudentGroupAssignment = (props: StudentGroupAssignmentProps) =>
   const selection = dialog?.step === "pick" ? dialog.selection : null
   const confirmation = dialog?.step === "confirm" ? dialog : null
 
-  const refetchStudent = () => {
-    return queryClient
-      .query({
+  const refetchStudent = async () => {
+    try {
+      return await queryClient.query({
         ...getStudentByIdStudentStudentIdGetQueryOptions({ path: { student_id: props.studentId } }),
         staleTime: 0,
       })
-      .catch(() => undefined)
+    } catch {
+      return null
+    }
   }
 
   const invalidateAfterAssignment = async () => {
@@ -123,8 +125,9 @@ export const useStudentGroupAssignment = (props: StudentGroupAssignmentProps) =>
   }
 
   const handleOpenRemove = (source: GroupCardData) => {
-    if (!isOperating)
+    if (!isOperating) {
       setDialog({ step: "confirm", action: { kind: "remove", source }, failure: null })
+    }
   }
 
   const handleSelectTarget = (target: GroupCardData) => {

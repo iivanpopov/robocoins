@@ -1,5 +1,6 @@
+import type { SyntheticEvent } from "react"
 import { useNavigate } from "@tanstack/react-router"
-import { type SyntheticEvent, useState } from "react"
+import { useState } from "react"
 import * as v from "valibot"
 
 import type { CourseCategoryKey } from "#/api/types"

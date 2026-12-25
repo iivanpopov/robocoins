@@ -1,5 +1,6 @@
+import type { SyntheticEvent } from "react"
 import { useQueryClient } from "@tanstack/react-query"
-import { type SyntheticEvent, useRef, useState } from "react"
+import { useRef, useState } from "react"
 
 import { useCreateRewardRewardsPost } from "#/api/hooks/useCreateRewardRewardsPost"
 import { getAllRewardsRewardsGetQueryKey } from "#/api/hooks/useGetAllRewardsRewardsGet"
@@ -44,7 +45,6 @@ export const useCreateRewardPage = () => {
       await createMutation.mutateAsync({ body: toCreateRewardRequest(draft) })
       await invalidateQueries(queryClient, [getAllRewardsRewardsGetQueryKey(), [{ url: "/shop" }]])
     } catch {
-      return
     } finally {
       submissionLockRef.current = false
     }

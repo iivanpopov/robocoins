@@ -1,4 +1,5 @@
-import { defineRule, type ESTree } from "@oxlint/plugins"
+import type { ESTree } from "@oxlint/plugins"
+import { defineRule } from "@oxlint/plugins"
 
 const VALIBOT_RUNTIME_HELPERS = new Set([
   "assert",
@@ -34,13 +35,10 @@ const VALIBOT_RUNTIME_HELPERS = new Set([
   "summarize",
 ])
 
-const isFunctionNode = (node: ESTree.Node): boolean => {
-  return (
-    node.type === "FunctionDeclaration" ||
-    node.type === "FunctionExpression" ||
-    node.type === "ArrowFunctionExpression"
-  )
-}
+const isFunctionNode = (node: ESTree.Node): boolean =>
+  node.type === "FunctionDeclaration" ||
+  node.type === "FunctionExpression" ||
+  node.type === "ArrowFunctionExpression"
 
 const isTranslateCall = (node: ESTree.CallExpression): boolean => {
   if (node.callee.type === "Identifier" && node.callee.name === "t") {
@@ -148,9 +146,9 @@ export const noDynamicValibotSchemaRule = defineRule({
       CallExpression: (node) => {
         if (node.callee.type === "Identifier" && node.callee.name === "useForm") {
           const firstArg = node.arguments[0]
-          if (firstArg && firstArg.type === "ObjectExpression") {
+          if (firstArg?.type === "ObjectExpression") {
             const schemaProp = findProperty(firstArg, "schema")
-            if (schemaProp && schemaProp.value.type === "CallExpression") {
+            if (schemaProp?.value.type === "CallExpression") {
               context.report({
                 node: schemaProp.value,
                 message:

@@ -76,10 +76,8 @@ const CourseCategoryPage = () => {
         <Page.Heading>
           <Page.Title>{t("admin.courses.category.title")}</Page.Title>
           <Page.Description>
-            <>
-              {!state.course && t("admin.courses.category.description-empty")}
-              {!!state.course && <>{state.course.name}</>}
-            </>
+            {!state.course && t("admin.courses.category.description-empty")}
+            {!!state.course && state.course.name}
           </Page.Description>
         </Page.Heading>
       </Page.Header>
@@ -110,7 +108,7 @@ const CourseCategoryPage = () => {
           submitLabel={t("admin.courses.category.action")}
           isSubmitDisabled={state.isUnchanged}
         >
-          <Field>
+          <Field.Root>
             <Field.Label>{t("categories.label")}</Field.Label>
             <CourseCategoryChips.Root
               value={features.form.values.category}
@@ -121,7 +119,7 @@ const CourseCategoryPage = () => {
             {state.isUnchanged && (
               <Field.Description>{t("admin.courses.category.same")}</Field.Description>
             )}
-          </Field>
+          </Field.Root>
         </CourseForm>
       )}
 

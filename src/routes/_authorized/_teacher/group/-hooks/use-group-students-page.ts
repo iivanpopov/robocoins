@@ -25,6 +25,7 @@ export const useGroupStudentsPage = () => {
   const practiceDialog = useDisclosure()
   const awardDrawer = useDisclosure()
   const [awardTarget, setAwardTarget] = useState<{ id: number; name: string } | null>(null)
+  // oxlint-disable-next-line react/hook-use-state
   const [now] = useState(Date.now)
 
   const t = useTranslate()
@@ -53,8 +54,9 @@ export const useGroupStudentsPage = () => {
       awardPracticeMutation.isPending ||
       !groupQuery.isSuccess ||
       !groupQuery.data.students?.length
-    )
+    ) {
       return
+    }
     const groupPath = { group_id: Number(params.groupId) }
     try {
       const data = await awardPracticeMutation.mutateAsync({ path: groupPath })
@@ -96,10 +98,14 @@ export const useGroupStudentsPage = () => {
     void coursesQuery.refetch()
   }
 
-  const students = (groupQuery.data?.students ?? []).map((student) => ({
-    ...student,
-    avatar: AVATARS.find((avatar) => avatar === student.avatar) ?? AVATARS[0],
-  }))
+  const rawStudents = groupQuery.data?.students ?? []
+  const students: Array<(typeof rawStudents)[number] & { avatar: (typeof AVATARS)[number] }> = []
+  for (const student of rawStudents) {
+    students.push({
+      ...student,
+      avatar: AVATARS.find((avatar) => avatar === student.avatar) ?? AVATARS[0],
+    })
+  }
   const filteredStudents = students.filter((student) =>
     student.name.toLowerCase().includes(searchQuery.toLowerCase()),
   )

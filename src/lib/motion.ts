@@ -2,17 +2,12 @@ const REDUCED_MOTION_STORAGE_KEY = "reduced-motion"
 const REDUCED_MOTION_EVENT = "reduced-motion-change"
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)"
 
-export const getStoredReducedMotion = () => {
-  return localStorage.getItem(REDUCED_MOTION_STORAGE_KEY) === "true"
-}
+export const getStoredReducedMotion = () =>
+  localStorage.getItem(REDUCED_MOTION_STORAGE_KEY) === "true"
 
-export const getSystemReducedMotion = () => {
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches
-}
+export const getSystemReducedMotion = () => window.matchMedia(REDUCED_MOTION_QUERY).matches
 
-export const prefersReducedMotion = () => {
-  return getStoredReducedMotion() || getSystemReducedMotion()
-}
+export const prefersReducedMotion = () => getStoredReducedMotion() || getSystemReducedMotion()
 
 export const setReducedMotion = (isReduced: boolean) => {
   localStorage.setItem(REDUCED_MOTION_STORAGE_KEY, String(isReduced))

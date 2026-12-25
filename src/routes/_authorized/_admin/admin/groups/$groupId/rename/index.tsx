@@ -82,7 +82,7 @@ const GroupRenamePage = () => {
           isSubmitDisabled={state.isUnchanged}
           note={t("admin.groups.rename.note")}
         >
-          <Field>
+          <Field.Root>
             <Field.Label htmlFor="group-rename-name">{t("groups.name")}</Field.Label>
             <Input
               id="group-rename-name"
@@ -100,7 +100,7 @@ const GroupRenamePage = () => {
             {state.isUnchanged && (
               <Field.Description>{t("validation.name-unchanged")}</Field.Description>
             )}
-          </Field>
+          </Field.Root>
         </GroupForm>
       )}
 

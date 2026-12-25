@@ -14,7 +14,7 @@ export const RewardCategoryName = ({ className, category }: RewardCategoryNamePr
     <span className={className}>
       {!category && t("admin.catalog.category.none")}
       {!!category && category === "no category" && t("admin.catalog.category.none")}
-      {!!category && category !== "no category" && t("course.category", { category: category })}
+      {!!category && category !== "no category" && t("course.category", { category })}
     </span>
   )
 }

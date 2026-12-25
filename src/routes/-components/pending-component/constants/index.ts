@@ -1,1 +1,1 @@
-export const PENDING_GAME_DELAY_MS = 3_000
+export const PENDING_GAME_DELAY_MS = 3000

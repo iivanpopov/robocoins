@@ -43,13 +43,7 @@ export const useStepView = () => {
 
   const handleFinish = async () => {
     if (!coursesQuery.isSuccess || isFinishingRef.current) return
-    if (
-      !name ||
-      !draft.avatar ||
-      !draft.groupIds ||
-      !draft.groupIds.length ||
-      !hasCompleteSchedule
-    ) {
+    if (!name || !draft.avatar || !draft.groupIds?.length || !hasCompleteSchedule) {
       setHasAttemptedFinish(true)
       return
     }

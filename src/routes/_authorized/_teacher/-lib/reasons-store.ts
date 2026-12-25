@@ -1,13 +1,9 @@
 import { createStorageStore } from "#/lib/create-storage-store"
 import { generateId } from "#/lib/generate-id"
 
+import type { GroupReasons, ReasonItem, ReasonsStore } from "../-schemas"
 import { REASONS_STORAGE_KEY, REASONS_STORAGE_VERSION } from "../-constants"
-import {
-  type GroupReasons,
-  type ReasonItem,
-  type ReasonsStore,
-  ReasonsStoreSchema,
-} from "../-schemas"
+import { ReasonsStoreSchema } from "../-schemas"
 
 export interface GroupReasonViewItem {
   id: string
@@ -42,9 +38,11 @@ const reasonsStore = createStorageStore({
   fallback: EMPTY_STORE,
 })
 
-const isGroupEmpty = (group: GroupReasons) => {
-  return !group.reasons.length && !group.hiddenIds.length && !Object.keys(group.overrides).length
-}
+const omitKey = <T>(record: Record<string, T>, key: string): Record<string, T> =>
+  Object.fromEntries(Object.entries(record).filter(([entryKey]) => entryKey !== key))
+
+const isGroupEmpty = (group: GroupReasons) =>
+  !group.reasons.length && !group.hiddenIds.length && !Object.keys(group.overrides).length
 
 const updateGroup = (
   groupId: number | string,
@@ -54,13 +52,9 @@ const updateGroup = (
   return reasonsStore.set((store) => {
     const currentGroup = store.groups[key] ?? EMPTY_GROUP
     const nextGroup = updater(currentGroup, store)
-    const nextGroups = { ...store.groups }
-
-    if (isGroupEmpty(nextGroup)) {
-      delete nextGroups[key]
-    } else {
-      nextGroups[key] = nextGroup
-    }
+    const nextGroups = isGroupEmpty(nextGroup)
+      ? omitKey(store.groups, key)
+      : { ...store.groups, [key]: nextGroup }
 
     return { ...store, groups: nextGroups }
   })
@@ -70,8 +64,8 @@ export const getReasonsSnapshot = reasonsStore.get
 export const subscribeReasons = reasonsStore.subscribe
 export const resetReasonsCache = reasonsStore.resetCache
 
-export const addGlobalReason = (input: { title: string; amount: number }) => {
-  return reasonsStore.set((store) => ({
+export const addGlobalReason = (input: { title: string; amount: number }) =>
+  reasonsStore.set((store) => ({
     ...store,
     global: [
       ...store.global,
@@ -82,24 +76,21 @@ export const addGlobalReason = (input: { title: string; amount: number }) => {
       },
     ],
   }))
-}
 
-export const updateGlobalReason = (id: string, input: { title: string; amount: number }) => {
-  return reasonsStore.set((store) => ({
+export const updateGlobalReason = (id: string, input: { title: string; amount: number }) =>
+  reasonsStore.set((store) => ({
     ...store,
     global: store.global.map((reason) =>
       reason.id === id ? { ...reason, title: input.title.trim(), amount: input.amount } : reason,
     ),
   }))
-}
 
-export const deleteGlobalReason = (id: string) => {
-  return reasonsStore.set((store) => {
+export const deleteGlobalReason = (id: string) =>
+  reasonsStore.set((store) => {
     const nextGroups: Record<string, GroupReasons> = {}
 
     for (const [groupKey, group] of Object.entries(store.groups)) {
-      const nextOverrides = { ...group.overrides }
-      delete nextOverrides[id]
+      const nextOverrides = omitKey(group.overrides, id)
       const nextGroup: GroupReasons = {
         overrides: nextOverrides,
         hiddenIds: group.hiddenIds.filter((hiddenId) => hiddenId !== id),
@@ -116,13 +107,12 @@ export const deleteGlobalReason = (id: string) => {
       groups: nextGroups,
     }
   })
-}
 
 export const addGroupReason = (
   groupId: number | string,
   input: { title: string; amount: number },
-) => {
-  return updateGroup(groupId, (group) => ({
+) =>
+  updateGroup(groupId, (group) => ({
     ...group,
     reasons: [
       ...group.reasons,
@@ -133,34 +123,31 @@ export const addGroupReason = (
       },
     ],
   }))
-}
 
 export const updateGroupReason = (
   groupId: number | string,
   id: string,
   input: { title: string; amount: number },
-) => {
-  return updateGroup(groupId, (group) => ({
+) =>
+  updateGroup(groupId, (group) => ({
     ...group,
     reasons: group.reasons.map((reason) =>
       reason.id === id ? { ...reason, title: input.title.trim(), amount: input.amount } : reason,
     ),
   }))
-}
 
-export const deleteGroupReason = (groupId: number | string, id: string) => {
-  return updateGroup(groupId, (group) => ({
+export const deleteGroupReason = (groupId: number | string, id: string) =>
+  updateGroup(groupId, (group) => ({
     ...group,
     reasons: group.reasons.filter((reason) => reason.id !== id),
   }))
-}
 
 export const setGroupGlobalOverride = (
   groupId: number | string,
   globalId: string,
   amount: number,
-) => {
-  return updateGroup(groupId, (group, store) => {
+) =>
+  updateGroup(groupId, (group, store) => {
     const exists = store.global.some((reason) => reason.id === globalId)
     if (!exists) return group
 
@@ -173,41 +160,30 @@ export const setGroupGlobalOverride = (
       },
     }
   })
-}
 
-export const resetGroupGlobalOverride = (groupId: number | string, globalId: string) => {
-  return updateGroup(groupId, (group) => {
-    const nextOverrides = { ...group.overrides }
-    delete nextOverrides[globalId]
-    return {
-      ...group,
-      overrides: nextOverrides,
-    }
-  })
-}
+export const resetGroupGlobalOverride = (groupId: number | string, globalId: string) =>
+  updateGroup(groupId, (group) => ({
+    ...group,
+    overrides: omitKey(group.overrides, globalId),
+  }))
 
-export const hideGlobalReasonInGroup = (groupId: number | string, globalId: string) => {
-  return updateGroup(groupId, (group, store) => {
+export const hideGlobalReasonInGroup = (groupId: number | string, globalId: string) =>
+  updateGroup(groupId, (group, store) => {
     const exists = store.global.some((reason) => reason.id === globalId)
     if (!exists || group.hiddenIds.includes(globalId)) return group
 
-    const nextOverrides = { ...group.overrides }
-    delete nextOverrides[globalId]
-
     return {
       ...group,
-      overrides: nextOverrides,
+      overrides: omitKey(group.overrides, globalId),
       hiddenIds: [...group.hiddenIds, globalId],
     }
   })
-}
 
-export const unhideGlobalReasonInGroup = (groupId: number | string, globalId: string) => {
-  return updateGroup(groupId, (group) => ({
+export const unhideGlobalReasonInGroup = (groupId: number | string, globalId: string) =>
+  updateGroup(groupId, (group) => ({
     ...group,
     hiddenIds: group.hiddenIds.filter((hiddenId) => hiddenId !== globalId),
   }))
-}
 
 export const getGroupReasonsView = (
   store: ReasonsStore,

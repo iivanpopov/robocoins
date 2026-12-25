@@ -4,12 +4,12 @@ import { Button } from "#/components/ui/button"
 import { getRequestId } from "#/routes/-lib/api"
 import { getHttpStatus, isConnectionError, isTimeoutError } from "#/routes/-lib/request-error"
 
+import type { ErrorContent } from "./constants"
 import { ErrorPage } from "../error-page"
 import {
   CLIENT_ERROR_CONTENT,
   CONNECTION_ERROR_CONTENT,
   DEFAULT_ERROR_CONTENT,
-  type ErrorContent,
   SERVER_ERROR_CONTENT,
   STATUS_ERROR_CONTENT,
   TIMEOUT_ERROR_CONTENT,

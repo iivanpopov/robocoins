@@ -1,4 +1,5 @@
-import { defineRule, type ESTree } from "@oxlint/plugins"
+import type { ESTree } from "@oxlint/plugins"
+import { defineRule } from "@oxlint/plugins"
 
 import {
   getHookCallName,
@@ -23,7 +24,7 @@ const collectTopLevelHookCalls = (
     if (stmt.type === "VariableDeclaration") {
       for (const decl of stmt.declarations) {
         const hookName = getHookCallName(decl.init)
-        if (hookName && decl.init && decl.init.type === "CallExpression") {
+        if (hookName && decl.init?.type === "CallExpression") {
           calls.push({ name: hookName, node: decl.init })
         }
       }
@@ -58,7 +59,7 @@ export const pageHookOrderRule = defineRule({
       }
 
       const translateIndex = hookCalls.findIndex((call) => call.name === "useTranslate")
-      const expectedTranslateIndex = pageHookIndex !== -1 ? 1 : 0
+      const expectedTranslateIndex = pageHookIndex === -1 ? 0 : 1
       const translateCall =
         translateIndex !== -1 && translateIndex !== expectedTranslateIndex
           ? hookCalls[translateIndex]
@@ -67,9 +68,9 @@ export const pageHookOrderRule = defineRule({
         context.report({
           node: translateCall.node,
           message:
-            pageHookIndex !== -1
-              ? "Call `useTranslate()` immediately after `use*Page()`."
-              : "Call `useTranslate()` as the first hook when no page model hook is used.",
+            pageHookIndex === -1
+              ? "Call `useTranslate()` as the first hook when no page model hook is used."
+              : "Call `useTranslate()` immediately after `use*Page()`.",
         })
       }
     }

@@ -79,11 +79,11 @@ export const useMembershipOperations = () => {
 
   const attemptAddition = async (
     student: MembershipStudentCandidate,
-    targetGroupId: number,
+    groupId: number,
     shouldReconcile: boolean,
   ) => {
     if (shouldReconcile) {
-      const membership = await readMembership(student.id, targetGroupId)
+      const membership = await readMembership(student.id, groupId)
       if (membership === "member") {
         return { addition: "skipped" as const, errorStatus: null }
       }
@@ -94,12 +94,12 @@ export const useMembershipOperations = () => {
 
     try {
       await assignStudentMutation.mutateAsync({
-        path: { group_id: targetGroupId },
+        path: { group_id: groupId },
         body: { student_id: student.id },
       })
       return { addition: "added" as const, errorStatus: null }
     } catch (error) {
-      const membership = await readMembership(student.id, targetGroupId)
+      const membership = await readMembership(student.id, groupId)
       if (membership === "member") return { addition: "added" as const, errorStatus: null }
       if (membership === "unknown") {
         return {
@@ -113,11 +113,11 @@ export const useMembershipOperations = () => {
 
   const attemptRemoval = async (
     student: MembershipStudentCandidate,
-    sourceGroupId: number,
+    groupId: number,
     shouldReconcile: boolean,
   ) => {
     if (shouldReconcile) {
-      const membership = await readMembership(student.id, sourceGroupId)
+      const membership = await readMembership(student.id, groupId)
       if (membership === "notMember") {
         return { removal: "removed" as const, errorStatus: null }
       }
@@ -128,11 +128,11 @@ export const useMembershipOperations = () => {
 
     try {
       await removeStudentMutation.mutateAsync({
-        path: { group_id: sourceGroupId, student_id: student.id },
+        path: { group_id: groupId, student_id: student.id },
       })
       return { removal: "removed" as const, errorStatus: null }
     } catch (error) {
-      const membership = await readMembership(student.id, sourceGroupId)
+      const membership = await readMembership(student.id, groupId)
       if (membership === "notMember") return { removal: "removed" as const, errorStatus: null }
       if (membership === "unknown") {
         return {
@@ -181,6 +181,7 @@ export const useMembershipOperations = () => {
             result = { ...result, addition: "failed", additionErrorStatus: null }
           } else {
             const shouldReconcile = isRetry || student.groupIds.includes(input.targetGroupId)
+            // oxlint-disable-next-line no-await-in-loop
             const outcome = await attemptAddition(student, input.targetGroupId, shouldReconcile)
             result = {
               ...result,
@@ -215,6 +216,7 @@ export const useMembershipOperations = () => {
           nextResults[index] = result
           setResults([...nextResults])
 
+          // oxlint-disable-next-line no-await-in-loop
           const outcome = await attemptRemoval(student, input.sourceGroupId, isRetry)
           result = {
             ...result,
@@ -227,7 +229,7 @@ export const useMembershipOperations = () => {
         }
       }
     } finally {
-      await invalidateMembershipCaches(queryClient).catch(() => undefined)
+      await invalidateMembershipCaches(queryClient).catch(() => {})
       isOperatingRef.current = false
       setIsOperating(false)
     }

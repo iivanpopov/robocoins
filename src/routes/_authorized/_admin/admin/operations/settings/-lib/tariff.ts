@@ -9,8 +9,7 @@ export const isValidTariffValue = (value: string) => {
   return TARIFF_VALUE_PATTERN.test(trimmed)
 }
 
-export const getInvalidTariffReasonKeys = (tariffs: Record<string, string>) => {
-  return Object.entries(tariffs)
+export const getInvalidTariffReasonKeys = (tariffs: Record<string, string>) =>
+  Object.entries(tariffs)
     .filter(([, value]) => !isValidTariffValue(value))
     .map(([reason]) => reason)
-}

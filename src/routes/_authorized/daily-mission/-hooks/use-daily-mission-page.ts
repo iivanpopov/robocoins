@@ -1,6 +1,7 @@
+import type { ChangeEvent, SyntheticEvent } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useRouteContext, useRouter } from "@tanstack/react-router"
-import { type ChangeEvent, type SyntheticEvent, useRef, useState } from "react"
+import { useRef, useState } from "react"
 
 import type { DailyTaskAnswer, DailyTaskResponse, StudentProfileResponse } from "#/api/types"
 import { useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost } from "#/api/hooks/useAnswerDailyTaskDailyStudentIdDailyTaskAnswerPost"
@@ -105,7 +106,7 @@ export const useDailyMissionPage = () => {
   const task = taskQuery.data
   const answer =
     selection?.taskId === task?.id && selection?.date === task?.date ? (selection?.value ?? "") : ""
-  const isCompleted = !!(task?.completed_at || answerMutation.data?.correct)
+  const isCompleted = !!task?.completed_at || !!answerMutation.data?.correct
   const options = task?.options ?? []
   const isSupported =
     task?.type === "text" ||

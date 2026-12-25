@@ -68,9 +68,9 @@ export const MissionWeek = ({ task, streak }: MissionWeekProps) => {
                 data-today={i === weekday || undefined}
                 data-completed={week.completedDays[i] || undefined}
               >
-                {star.satellites.map((satellite, j) => (
+                {star.satellites.map((satellite) => (
                   <StarFourBoldIcon
-                    key={j}
+                    key={`${satellite[0]}-${satellite[1]}`}
                     className={styles.subStar}
                     style={{
                       left: `${(satellite[0] / 600) * 100}%`,

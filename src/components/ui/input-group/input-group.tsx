@@ -1,5 +1,5 @@
 import type { ComponentProps, MouseEvent } from "react"
-import { Input as InputPrimitive } from "@base-ui/react"
+import { Button as ButtonPrimitive, Input as InputPrimitive } from "@base-ui/react"
 
 import { cn } from "#/lib/cn"
 
@@ -41,19 +41,17 @@ const ALIGN_CLASSES = {
   "block-end": styles.blockEnd,
 } as const
 
-const InputGroupAddon = ({ align = "inline-start", className, ...props }: InputGroupAddonProps) => {
-  return (
-    <div
-      {...props}
-      role="group"
-      data-slot="input-group-addon"
-      data-align={align}
-      className={cn(styles.addon, ALIGN_CLASSES[align], className)}
-    />
-  )
-}
+const InputGroupAddon = ({ align = "inline-start", className, ...props }: InputGroupAddonProps) => (
+  <div
+    {...props}
+    role="group"
+    data-slot="input-group-addon"
+    data-align={align}
+    className={cn(styles.addon, ALIGN_CLASSES[align], className)}
+  />
+)
 
-export interface InputGroupButtonProps extends ComponentProps<"button"> {
+export interface InputGroupButtonProps extends ButtonPrimitive.Props {
   size?: "xs" | "sm" | "md" | "lg"
 }
 
@@ -62,49 +60,41 @@ const InputGroupButton = ({
   type = "button",
   className,
   ...props
-}: InputGroupButtonProps) => {
-  return (
-    <button
-      {...props}
-      type={type}
-      data-slot="input-group-button"
-      data-size={size}
-      className={cn(styles.button, className)}
-    />
-  )
-}
+}: InputGroupButtonProps) => (
+  <ButtonPrimitive
+    {...props}
+    type={type}
+    data-slot="input-group-button"
+    data-size={size}
+    className={cn(styles.button, className)}
+  />
+)
 
 export interface InputGroupTextProps extends ComponentProps<"span"> {}
 
-const InputGroupText = (props: InputGroupTextProps) => {
-  return (
-    <span {...props} data-slot="input-group-text" className={cn(styles.text, props.className)} />
-  )
-}
+const InputGroupText = (props: InputGroupTextProps) => (
+  <span {...props} data-slot="input-group-text" className={cn(styles.text, props.className)} />
+)
 
 export interface InputGroupInputProps extends InputPrimitive.Props {}
 
-const InputGroupInput = (props: InputGroupInputProps) => {
-  return (
-    <InputPrimitive
-      {...props}
-      data-slot="input-group-control"
-      className={cn(styles.input, props.className)}
-    />
-  )
-}
+const InputGroupInput = (props: InputGroupInputProps) => (
+  <InputPrimitive
+    {...props}
+    data-slot="input-group-control"
+    className={cn(styles.input, props.className)}
+  />
+)
 
 export interface InputGroupTextareaProps extends ComponentProps<"textarea"> {}
 
-const InputGroupTextarea = (props: InputGroupTextareaProps) => {
-  return (
-    <textarea
-      {...props}
-      data-slot="input-group-control"
-      className={cn(styles.textarea, props.className)}
-    />
-  )
-}
+const InputGroupTextarea = (props: InputGroupTextareaProps) => (
+  <textarea
+    {...props}
+    data-slot="input-group-control"
+    className={cn(styles.textarea, props.className)}
+  />
+)
 
 export const InputGroup = {
   Root: InputGroupRoot,

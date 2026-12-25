@@ -16,12 +16,10 @@ it("Should invalidate each valid query key and skip falsy entries", async () => 
   ])
 
   expect(invalidateSpy).toHaveBeenCalledTimes(2)
-  expect(invalidateSpy).toHaveBeenNthCalledWith(1, { queryKey: ["first"] }, undefined)
-  expect(invalidateSpy).toHaveBeenNthCalledWith(
-    2,
-    { queryKey: [{ url: "/student/:student_id", params: { student_id: 1 } }] },
-    undefined,
-  )
+  expect(invalidateSpy.mock.calls).toStrictEqual([
+    [{ queryKey: ["first"] }, undefined],
+    [{ queryKey: [{ url: "/student/:student_id", params: { student_id: 1 } }] }, undefined],
+  ])
 })
 
 it("Should not call invalidateQueries when all query keys are falsy or list is empty", async () => {

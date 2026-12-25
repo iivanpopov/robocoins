@@ -50,7 +50,7 @@ const TeacherRegistrationPage = () => {
       </Page.Header>
 
       <form className={styles.form} onSubmit={functions.handleSubmit}>
-        <Field>
+        <Field.Root>
           <Field.Label htmlFor="teacher-registration-name">{t("teachers.name")}</Field.Label>
           <Input
             id="teacher-registration-name"
@@ -66,7 +66,7 @@ const TeacherRegistrationPage = () => {
           {!!features.form.errors.name && (
             <Field.Error>{t("admin.teachers.register.name.error")}</Field.Error>
           )}
-        </Field>
+        </Field.Root>
 
         {mutations.register.isError && (
           <RequestError

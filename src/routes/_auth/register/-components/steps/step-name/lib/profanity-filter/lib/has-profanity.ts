@@ -10,10 +10,10 @@ import { hashWord } from "./hash-word"
 
 const MAX_PHRASE_WINDOW = 4
 
-const collapseRepeats = (value: string) => value.replace(/(.)\1+/gu, "$1")
+const collapseRepeats = (value: string) => value.replaceAll(/(.)\1+/gu, "$1")
 
 const mapCharacters = (value: string, map: Record<string, string>) =>
-  value.replace(/./gu, (char) => map[char] ?? char)
+  value.replaceAll(/./gu, (char) => map[char] ?? char)
 
 const matchTokenInSet = (token: string, hashSet: Set<string>) => {
   if (!token) {

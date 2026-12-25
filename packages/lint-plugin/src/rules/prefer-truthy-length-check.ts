@@ -1,4 +1,5 @@
-import { defineRule, type ESTree } from "@oxlint/plugins"
+import type { ESTree } from "@oxlint/plugins"
+import { defineRule } from "@oxlint/plugins"
 
 const isLengthMember = (node: ESTree.Expression): boolean => {
   const target = node.type === "ChainExpression" ? node.expression : node
@@ -105,11 +106,14 @@ export const preferTruthyLengthCheckRule = defineRule({
       if (!match) return
 
       const lengthText = context.sourceCode.getText(match.lengthNode)
-      const replacement = match.isEmptyCheck
-        ? `!${lengthText}`
-        : isPlainCondition(node)
-          ? lengthText
-          : `!!${lengthText}`
+      let replacement: string
+      if (match.isEmptyCheck) {
+        replacement = `!${lengthText}`
+      } else if (isPlainCondition(node)) {
+        replacement = lengthText
+      } else {
+        replacement = `!!${lengthText}`
+      }
 
       context.report({
         node,

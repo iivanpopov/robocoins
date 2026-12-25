@@ -153,7 +153,7 @@ export const Route = createFileRoute("/_authorized/daily-mission/")({
         retry: false,
         staleTime: 0,
       })
-      .catch(() => undefined)
+      .catch(() => {})
   },
   component: DailyMissionPage,
 })

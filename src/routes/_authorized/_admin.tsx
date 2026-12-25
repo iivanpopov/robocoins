@@ -10,7 +10,8 @@ import UsersThreeBoldIcon from "~icons/ph/users-three-bold"
 
 import { getHomePathByRole } from "#/routes/-lib/get-home-path"
 
-import { type NavigationItem, NavigationShell } from "./-components/navigation-shell"
+import type { NavigationItem } from "./-components/navigation-shell"
+import { NavigationShell } from "./-components/navigation-shell"
 
 const ADMIN_NAVIGATION_ITEMS = [
   { to: "/admin/settings", Icon: GearBoldIcon, label: "navbar.settings" },
@@ -29,15 +30,13 @@ const ADMIN_NAVIGATION_ITEMS = [
   },
 ] as const satisfies readonly NavigationItem[]
 
-const AdminLayout = () => {
-  return (
-    <TranslateProvider messages={messages}>
-      <NavigationShell items={ADMIN_NAVIGATION_ITEMS}>
-        <Outlet />
-      </NavigationShell>
-    </TranslateProvider>
-  )
-}
+const AdminLayout = () => (
+  <TranslateProvider messages={messages}>
+    <NavigationShell items={ADMIN_NAVIGATION_ITEMS}>
+      <Outlet />
+    </NavigationShell>
+  </TranslateProvider>
+)
 
 export const Route = createFileRoute("/_authorized/_admin")({
   component: AdminLayout,

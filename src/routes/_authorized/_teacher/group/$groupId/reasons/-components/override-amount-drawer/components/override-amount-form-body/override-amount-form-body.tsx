@@ -1,12 +1,12 @@
 import { useTranslate } from "@kanjou/react"
 
+import type {
+  OverrideAmountForm,
+  OverrideAmountFormInput,
+} from "#/routes/_authorized/_teacher/-schemas"
 import { Button, Drawer, Field, Input } from "#/components/ui"
 import { useForm } from "#/hooks/use-form"
-import {
-  type OverrideAmountForm,
-  type OverrideAmountFormInput,
-  OverrideAmountFormSchema,
-} from "#/routes/_authorized/_teacher/-schemas"
+import { OverrideAmountFormSchema } from "#/routes/_authorized/_teacher/-schemas"
 
 import styles from "../../override-amount-drawer.module.css"
 

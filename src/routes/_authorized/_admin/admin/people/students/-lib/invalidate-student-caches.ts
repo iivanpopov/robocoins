@@ -5,8 +5,8 @@ import { getCoursesCourseGetQueryKey } from "#/api/hooks/useGetCoursesCourseGet"
 import { getTeacherGroupsTeacherGroupsGetQueryKey } from "#/api/hooks/useGetTeacherGroupsTeacherGroupsGet"
 import { invalidateQueries } from "#/lib/invalidate-queries"
 
-export const invalidateStudentCaches = (queryClient: QueryClient) => {
-  return invalidateQueries(queryClient, [
+export const invalidateStudentCaches = (queryClient: QueryClient) =>
+  invalidateQueries(queryClient, [
     getAllStudentsStudentGetQueryKey(),
     getCoursesCourseGetQueryKey(),
     getTeacherGroupsTeacherGroupsGetQueryKey(),
@@ -16,4 +16,3 @@ export const invalidateStudentCaches = (queryClient: QueryClient) => {
     [{ url: "/teacher/course/:course_id/groups" }],
     [{ url: "/course/category/:category" }],
   ])
-}

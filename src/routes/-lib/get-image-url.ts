@@ -5,14 +5,9 @@ const IMAGE_DIRECTORIES = {
   product: "products",
 } as const
 
-export const getAvatarUrl = (avatar: Avatar) => {
-  return getImageUrl("avatar", avatar)
-}
+export const getAvatarUrl = (avatar: Avatar) => getImageUrl("avatar", avatar)
 
-export const getProductUrl = (product: string) => {
-  return getImageUrl("product", product)
-}
+export const getProductUrl = (product: string) => getImageUrl("product", product)
 
-const getImageUrl = (directory: keyof typeof IMAGE_DIRECTORIES, name: string) => {
-  return `/images/${IMAGE_DIRECTORIES[directory]}/${name}.webp`
-}
+const getImageUrl = (directory: keyof typeof IMAGE_DIRECTORIES, name: string) =>
+  `/images/${IMAGE_DIRECTORIES[directory]}/${name}.webp`

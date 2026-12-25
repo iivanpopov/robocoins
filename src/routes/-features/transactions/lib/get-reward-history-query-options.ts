@@ -5,8 +5,8 @@ import { getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey } f
 
 import { PAGE_SIZE } from "../constants"
 
-export const getRewardHistoryQueryOptions = (studentId: number) => {
-  return infiniteQueryOptions({
+export const getRewardHistoryQueryOptions = (studentId: number) =>
+  infiniteQueryOptions({
     queryKey: [
       ...getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryKey({
         path: { student_id: studentId },
@@ -23,8 +23,7 @@ export const getRewardHistoryQueryOptions = (studentId: number) => {
         throwOnError: true,
       }).unwrap(),
     getNextPageParam: (lastPage, pages) => {
-      if (lastPage.transactions.length < PAGE_SIZE) return undefined
+      if (lastPage.transactions.length < PAGE_SIZE) return
       return pages.reduce((count, page) => count + page.transactions.length, 0)
     },
   })
-}

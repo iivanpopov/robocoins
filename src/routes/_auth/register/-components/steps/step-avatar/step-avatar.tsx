@@ -65,7 +65,7 @@ export const StepAvatar = () => {
               containScroll: false,
               startIndex: stepAvatar.state.initialIndex,
             }}
-            onApiChange={stepAvatar.functions.setApi}
+            onApiChange={stepAvatar.functions.handleApiChange}
           >
             <AvatarOptions label={t("step.avatar.title")} />
           </Carousel.Root>

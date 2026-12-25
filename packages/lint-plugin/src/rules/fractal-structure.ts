@@ -1,7 +1,8 @@
 import fs from "node:fs"
 import path from "node:path"
 
-import { defineRule, type ESTree } from "@oxlint/plugins"
+import type { ESTree } from "@oxlint/plugins"
+import { defineRule } from "@oxlint/plugins"
 
 import { isKebabCase } from "../lib/naming"
 import { getSrcRelativePath } from "../lib/path"
@@ -116,7 +117,7 @@ const MODULE_SOURCE_RE =
 
 const getModuleSources = (filePath: string) => {
   const source = fs.readFileSync(filePath, "utf8")
-  const stripped = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "")
+  const stripped = source.replaceAll(/\/\*[\s\S]*?\*\//g, "").replaceAll(/^\s*\/\/.*$/gm, "")
   const imports = new Set<string>()
   for (const match of stripped.matchAll(MODULE_SOURCE_RE)) {
     const specifier = match[1]
@@ -304,15 +305,15 @@ export const fractalStructureRule = defineRule({
       const currentFeature = getFeatureName(rel)
       const targetFeature = getFeatureName(targetPath)
       if (targetFeature && targetFeature !== currentFeature) {
-        const entry = `routes/-features/${targetFeature}`
+        const featureEntry = `routes/-features/${targetFeature}`
         if (
-          targetPath !== entry &&
-          targetPath !== `${entry}/index` &&
-          targetPath !== `${entry}/index.ts`
+          targetPath !== featureEntry &&
+          targetPath !== `${featureEntry}/index` &&
+          targetPath !== `${featureEntry}/index.ts`
         ) {
           context.report({
             node,
-            message: `Import feature "${targetFeature}" through its public entry point "#/${entry}".`,
+            message: `Import feature "${targetFeature}" through its public entry point "#/${featureEntry}".`,
           })
           return
         }

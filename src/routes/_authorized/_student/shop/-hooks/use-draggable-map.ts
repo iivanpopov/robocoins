@@ -1,8 +1,10 @@
-import { type PointerEvent, type RefObject, useEffect, useRef, type WheelEvent } from "react"
+import type { PointerEvent, RefObject, WheelEvent } from "react"
+import { useEffect, useRef } from "react"
 
 import { prefersReducedMotion } from "#/lib/motion"
 
-import { advanceMapInertia, clampMapOffset, getMapBounds } from "../-lib/map-motion"
+import type { getMapBounds } from "../-lib/map-motion"
+import { advanceMapInertia, clampMapOffset } from "../-lib/map-motion"
 
 export const useDraggableMap = (
   offsetRef: RefObject<{ x: number; y: number }>,
@@ -36,8 +38,9 @@ export const useDraggableMap = (
   }
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (isBlocked() || pointerRef.current.id !== null || !event.isPrimary || event.button !== 0)
+    if (isBlocked() || pointerRef.current.id !== null || !event.isPrimary || event.button !== 0) {
       return
+    }
     handleStop()
     pointerRef.current = {
       id: event.pointerId,
@@ -85,16 +88,18 @@ export const useDraggableMap = (
     pointerRef.current.id = null
     pointerRef.current.moved = true
     handleStop()
-    if (event.currentTarget.hasPointerCapture(event.pointerId))
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId)
+    }
   }
 
   const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
     const pointer = pointerRef.current
     if (pointer.id !== event.pointerId) return
     pointer.id = null
-    if (event.currentTarget.hasPointerCapture(event.pointerId))
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId)
+    }
     if (!pointer.moved || prefersReducedMotion()) {
       handleStop()
       return
@@ -117,8 +122,9 @@ export const useDraggableMap = (
       velocityRef.current = motion.velocity
       onChange()
       frameRef.current = null
-      if (Math.hypot(velocityRef.current.x, velocityRef.current.y) >= 0.009)
+      if (Math.hypot(velocityRef.current.x, velocityRef.current.y) >= 0.009) {
         frameRef.current = requestAnimationFrame(handleInertia)
+      }
     }
     frameRef.current = requestAnimationFrame(handleInertia)
   }
@@ -143,9 +149,7 @@ export const useDraggableMap = (
     onChange()
   }
 
-  const handleCanSelect = () => {
-    return pointerRef.current.id === null && !pointerRef.current.moved
-  }
+  const handleCanSelect = () => pointerRef.current.id === null && !pointerRef.current.moved
 
   return {
     handlePointerDown,

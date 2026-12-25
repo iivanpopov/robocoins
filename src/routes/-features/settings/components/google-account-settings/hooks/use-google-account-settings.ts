@@ -33,9 +33,7 @@ export const useGoogleAccountSettings = (userId: number) => {
     notice.close()
     try {
       await startLinkMutation.mutateAsync()
-    } catch {
-      return
-    }
+    } catch {}
   }
 
   const handleUnlinkOpenChange = (isOpen: boolean) => {
@@ -52,9 +50,7 @@ export const useGoogleAccountSettings = (userId: number) => {
       queryClient.setQueryData(queryKey, link)
       unlinkDialog.close()
       notice.close()
-    } catch {
-      return
-    }
+    } catch {}
   }
 
   return {

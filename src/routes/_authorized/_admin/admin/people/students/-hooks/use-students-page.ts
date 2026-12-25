@@ -1,8 +1,8 @@
 import { useState } from "react"
 
+import type { CourseCategoryKey } from "#/api/types"
 import { useGetAllStudentsStudentGet } from "#/api/hooks/useGetAllStudentsStudentGet"
 import { useGetCoursesCourseGet } from "#/api/hooks/useGetCoursesCourseGet"
-import { type CourseCategoryKey } from "#/api/types"
 import { useDisclosure } from "#/hooks/use-disclosure"
 import { UKRAINIAN_LOCALE } from "#/routes/-constants"
 
@@ -79,10 +79,12 @@ export const useStudentsPage = () => {
     selectedCourseId === null
       ? groups.filter((group) => courses.some((course) => course.id === group.courseId))
       : groupsForCourse
-  const categoryCourseNames = courses.map((course) => course.name)
-  const categoryGroupIds = groups
-    .filter((group) => courses.some((course) => course.id === group.courseId))
-    .map((group) => group.id)
+  const categoryCourseNames = new Set(courses.map((course) => course.name))
+  const categoryGroupIds = new Set(
+    groups
+      .filter((group) => courses.some((course) => course.id === group.courseId))
+      .map((group) => group.id),
+  )
 
   const normalizedSearch = search.trim().toLocaleLowerCase(UKRAINIAN_LOCALE)
   const allStudents = studentsQuery.data ?? []
@@ -96,8 +98,8 @@ export const useStudentsPage = () => {
       }
       if (selectedGroupId !== null) return student.group_ids.includes(selectedGroupId)
       if (selectedCourseId !== null) {
-        const courseGroupIds = groupsForCourse.map((group) => group.id)
-        const hasCourseGroup = student.group_ids.some((groupId) => courseGroupIds.includes(groupId))
+        const courseGroupIds = new Set(groupsForCourse.map((group) => group.id))
+        const hasCourseGroup = student.group_ids.some((groupId) => courseGroupIds.has(groupId))
         const hasCourseName = selectedCourse
           ? student.course_names.includes(selectedCourse.name)
           : false
@@ -105,12 +107,8 @@ export const useStudentsPage = () => {
       }
       if (selectedCategory === "all") return true
 
-      const hasCategoryGroup = student.group_ids.some((groupId) =>
-        categoryGroupIds.includes(groupId),
-      )
-      const hasCategoryName = student.course_names.some((name) =>
-        categoryCourseNames.includes(name),
-      )
+      const hasCategoryGroup = student.group_ids.some((groupId) => categoryGroupIds.has(groupId))
+      const hasCategoryName = student.course_names.some((name) => categoryCourseNames.has(name))
       return hasCategoryGroup || hasCategoryName
     })
     .toSorted((first, second) => first.name.localeCompare(second.name, UKRAINIAN_LOCALE))

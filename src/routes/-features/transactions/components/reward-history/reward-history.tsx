@@ -1,5 +1,6 @@
+import type { ReactNode } from "react"
 import { useTranslate } from "@kanjou/react"
-import { type ReactNode, useState } from "react"
+import { useState } from "react"
 
 import ArrowCounterClockwiseBoldIcon from "~icons/ph/arrow-counter-clockwise-bold"
 
@@ -63,9 +64,17 @@ export const RewardHistory = (props: RewardHistoryProps) => {
               {transaction.operation !== "deposit" && formatSignedAmount(-transaction.amount)}
             </strong>
             <ul className={styles.reasons}>
-              {(transaction.reason ?? []).map((reason, i) => (
-                <li key={`${reason}-${i}`}>{t.unsafe(`reason.${reason}`, { fallback: reason })}</li>
-              ))}
+              {(transaction.reason ?? []).map((reason, i, list) => {
+                let occurrence = 0
+                for (let j = 0; j < i; j += 1) {
+                  if (list[j] === reason) occurrence += 1
+                }
+                return (
+                  <li key={`${reason}-${occurrence}`}>
+                    {t.unsafe(`reason.${reason}`, { fallback: reason })}
+                  </li>
+                )
+              })}
               {!transaction.reason?.length && <li>{t("history.no-reason")}</li>}
             </ul>
             {!!transaction.cancelled_at && (

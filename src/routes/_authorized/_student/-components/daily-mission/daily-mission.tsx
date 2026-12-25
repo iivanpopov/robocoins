@@ -27,8 +27,8 @@ export const DailyMission = ({ studentId }: DailyMissionProps) => {
 
   const isCompleted = !!taskQuery.data?.completed_at
   const reward = taskQuery.data?.reward
-  const streak = !streakQuery.isError ? streakQuery.data : undefined
-  const task = !taskQuery.isError ? taskQuery.data : undefined
+  const streak = streakQuery.isError ? undefined : streakQuery.data
+  const task = taskQuery.isError ? undefined : taskQuery.data
   const streakDays = Math.max(getStreakDays(streak), isCompleted ? 1 : 0)
   const isStreakInactive = !!(task && !isCompleted)
 
@@ -39,7 +39,7 @@ export const DailyMission = ({ studentId }: DailyMissionProps) => {
           <h2 id="daily-mission-title" className={styles.title}>
             {t("daily-mission.title")}
           </h2>
-          {!!(streak || isCompleted) && (
+          {(!!streak || isCompleted) && (
             <p className={styles.streak} data-inactive={isStreakInactive}>
               <FlameFillIcon />
               <strong>{t("daily-mission.streak", { count: streakDays })}</strong>

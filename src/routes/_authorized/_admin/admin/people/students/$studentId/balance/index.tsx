@@ -57,24 +57,22 @@ export const Route = createFileRoute(
     const path = { student_id: props.params.studentId }
 
     await Promise.all([
-      queryClient
-        .query(getStudentByIdStudentStudentIdGetQueryOptions({ path }))
-        .catch(() => undefined),
+      queryClient.query(getStudentByIdStudentStudentIdGetQueryOptions({ path })).catch(() => {}),
       queryClient
         .query(getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions({ path }))
-        .catch(() => undefined),
+        .catch(() => {}),
       queryClient
         .query(getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({ path }))
-        .catch(() => undefined),
+        .catch(() => {}),
       queryClient
         .query(getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions({ path }))
-        .catch(() => undefined),
+        .catch(() => {}),
       queryClient
         .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
-        .catch(() => undefined),
+        .catch(() => {}),
       queryClient
         .infiniteQuery(getStudentTransactionsQueryOptions(props.params.studentId))
-        .catch(() => undefined),
+        .catch(() => {}),
     ])
   },
   component: StudentBalancePage,

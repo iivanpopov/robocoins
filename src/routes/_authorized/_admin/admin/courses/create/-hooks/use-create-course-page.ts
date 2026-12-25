@@ -29,10 +29,8 @@ export const useCreateCoursePage = () => {
       setCreatedCourse(course)
       await queryClient
         .invalidateQueries({ queryKey: getCoursesCourseGetQueryKey() })
-        .catch(() => undefined)
-    } catch {
-      return
-    }
+        .catch(() => {})
+    } catch {}
   })
 
   const handleCreateAnother = () => {

@@ -22,8 +22,9 @@ export const isGroupScheduleActive = (
     !schedule.weekday ||
     schedule.startMinutes === undefined ||
     schedule.durationMinutes === undefined
-  )
+  ) {
     return false
+  }
 
   const daysSinceStart =
     (getKyivWeekday(now.getTime()) - WEEKDAYS.indexOf(schedule.weekday) + 7) % 7

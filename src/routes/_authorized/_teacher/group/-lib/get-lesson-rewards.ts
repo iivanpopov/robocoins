@@ -16,10 +16,11 @@ export const getLessonRewards = (
       !Number.isFinite(createdAt) ||
       createdAt < windowStart ||
       createdAt > now
-    )
+    ) {
       continue
+    }
 
-    for (const reason of new Set(transaction.reason ?? [])) {
+    for (const reason of new Set(transaction.reason)) {
       if (!reasons.includes(reason)) continue
 
       const reward = rewards.get(reason) ?? { reason, count: 0, latest: createdAt }

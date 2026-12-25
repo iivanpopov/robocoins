@@ -30,7 +30,7 @@ export const StepView = () => {
           backSearch={{ step: RegisterStep.Avatar }}
           viewTransition={{ types: ["slide-backward", "register-avatar"] }}
         />
-        {!!(state.name || state.avatar || !!state.groups.length) && (
+        {(!!state.name || !!state.avatar || !!state.groups.length) && (
           <div className={styles.card}>
             {!!(state.name || state.avatar) && (
               <div className={styles.profile}>

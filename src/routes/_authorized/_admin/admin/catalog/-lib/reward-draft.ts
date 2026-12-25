@@ -47,25 +47,21 @@ export interface RewardImageSelection {
 
 export type RewardActionNotice = "hide" | "show" | "delete"
 
-export const createEmptyRewardDraft = (): RewardDraft => {
-  return {
-    name: "",
-    price: "",
-    description: "",
-    type: "reward",
-    courseCategory: null,
-  }
-}
+export const createEmptyRewardDraft = (): RewardDraft => ({
+  name: "",
+  price: "",
+  description: "",
+  type: "reward",
+  courseCategory: null,
+})
 
-export const getRewardDraftFromReward = (reward: RewardResponse): RewardDraft => {
-  return {
-    name: reward.name,
-    price: String(reward.price),
-    description: reward.description ?? "",
-    type: reward.type,
-    courseCategory: reward.course_category === "no category" ? null : reward.course_category,
-  }
-}
+export const getRewardDraftFromReward = (reward: RewardResponse): RewardDraft => ({
+  name: reward.name,
+  price: String(reward.price),
+  description: reward.description ?? "",
+  type: reward.type,
+  courseCategory: reward.course_category === "no category" ? null : reward.course_category,
+})
 
 export const getRewardDraftErrors = (draft: RewardDraft): RewardDraftErrors => {
   const errors: RewardDraftErrors = {}
@@ -85,15 +81,12 @@ export const getRewardDraftErrors = (draft: RewardDraft): RewardDraftErrors => {
   return errors
 }
 
-export const haveRewardDraftsChanged = (first: RewardDraft, second: RewardDraft) => {
-  return (
-    first.name.trim() !== second.name.trim() ||
-    first.price.trim() !== second.price.trim() ||
-    first.description.trim() !== second.description.trim() ||
-    first.type !== second.type ||
-    first.courseCategory !== second.courseCategory
-  )
-}
+export const haveRewardDraftsChanged = (first: RewardDraft, second: RewardDraft) =>
+  first.name.trim() !== second.name.trim() ||
+  first.price.trim() !== second.price.trim() ||
+  first.description.trim() !== second.description.trim() ||
+  first.type !== second.type ||
+  first.courseCategory !== second.courseCategory
 
 export const toCreateRewardRequest = (draft: RewardDraft): CreateRewardRequest => {
   const description = draft.description.trim()

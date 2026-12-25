@@ -40,8 +40,9 @@ export const useStudentHistoryPage = () => {
       !selectedTransaction ||
       selectedTransaction.student_id !== student.id ||
       !isTransactionCancellable(selectedTransaction, true)
-    )
+    ) {
       return
+    }
 
     setTransaction(selectedTransaction)
   }

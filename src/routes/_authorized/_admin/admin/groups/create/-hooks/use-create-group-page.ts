@@ -42,10 +42,8 @@ export const useCreateGroupPage = () => {
     try {
       const group = await createGroupMutation.mutateAsync({ body })
       setCreatedGroup(group)
-      await invalidateGroupCaches(queryClient).catch(() => undefined)
-    } catch {
-      return
-    }
+      await invalidateGroupCaches(queryClient).catch(() => {})
+    } catch {}
   })
 
   const handleCreateAnother = () => {

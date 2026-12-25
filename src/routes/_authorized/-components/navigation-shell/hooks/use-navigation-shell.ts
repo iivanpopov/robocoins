@@ -1,9 +1,11 @@
-import { type NavigateOptions, useNavigate } from "@tanstack/react-router"
+import type { NavigateOptions } from "@tanstack/react-router"
+import { useNavigate } from "@tanstack/react-router"
 
 import { useResolvedPathname } from "#/routes/-hooks/use-resolved-pathname"
 import { getTabViewTransition } from "#/routes/-lib/get-tab-view-transition"
 
-import { getActivePath, type NavigationItem } from "../lib/get-active-path"
+import type { NavigationItem } from "../lib/get-active-path"
+import { getActivePath } from "../lib/get-active-path"
 
 export const useNavigationShell = (items: readonly NavigationItem[]) => {
   const navigate = useNavigate()

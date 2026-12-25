@@ -1,5 +1,5 @@
+import type { ChangeEvent } from "react"
 import { useTranslate } from "@kanjou/react"
-import { type ChangeEvent } from "react"
 
 import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
 import XBoldIcon from "~icons/ph/x-bold"

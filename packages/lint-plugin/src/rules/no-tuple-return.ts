@@ -1,9 +1,10 @@
-import { defineRule, type ESTree } from "@oxlint/plugins"
+import type { ESTree } from "@oxlint/plugins"
+import { defineRule } from "@oxlint/plugins"
 
 const TUPLE_WRAPPER_TYPES = new Set(["Promise", "Readonly"])
 
 const isConstArrayAssertion = (node: ESTree.Node | null | undefined): boolean => {
-  if (!node || node.type !== "TSAsExpression") {
+  if (node?.type !== "TSAsExpression") {
     return false
   }
   if (node.expression.type !== "ArrayExpression") {
@@ -48,9 +49,9 @@ export const noTupleReturnRule = defineRule({
   },
   createOnce: (context) => {
     const checkFunction = (node: ESTree.ArrowFunctionExpression | ESTree.Function): void => {
-      if (isTupleReturnType(node.returnType?.typeAnnotation)) {
+      if (node.returnType && isTupleReturnType(node.returnType.typeAnnotation)) {
         context.report({
-          node: node.returnType!,
+          node: node.returnType,
           message: REPORT_MESSAGE,
         })
       }
@@ -71,9 +72,9 @@ export const noTupleReturnRule = defineRule({
       FunctionDeclaration: checkFunction,
       FunctionExpression: checkFunction,
       ReturnStatement: (node) => {
-        if (isConstArrayAssertion(node.argument)) {
+        if (node.argument && isConstArrayAssertion(node.argument)) {
           context.report({
-            node: node.argument!,
+            node: node.argument,
             message: REPORT_MESSAGE,
           })
         }

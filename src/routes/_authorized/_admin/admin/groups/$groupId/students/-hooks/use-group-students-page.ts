@@ -38,15 +38,13 @@ export const useGroupStudentsPage = () => {
     avatar?: string | null
     avatar_ring?: string | null
     group_ids: number[]
-  }): MembershipStudentCandidate => {
-    return {
-      id: student.id,
-      name: student.name,
-      avatar: student.avatar,
-      avatarRing: student.avatar_ring,
-      groupIds: student.group_ids,
-    }
-  }
+  }): MembershipStudentCandidate => ({
+    id: student.id,
+    name: student.name,
+    avatar: student.avatar,
+    avatarRing: student.avatar_ring,
+    groupIds: student.group_ids,
+  })
 
   const handleSearchChange = (value: string) => {
     setSearch(value)

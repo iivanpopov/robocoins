@@ -65,13 +65,13 @@ it("Should persist valid direct and functional updates and notify subscribers", 
     schema: CounterSchema,
     fallback: FALLBACK,
   })
-  const listener = vi.fn()
+  const listener = vi.fn<() => void>()
   const unsubscribe = store.subscribe(listener)
 
   expect(store.set({ count: 2 })).toBe(true)
   expect(store.get()).toStrictEqual({ count: 2 })
   expect(localStorage.getItem(STORAGE_KEY)).toBe(JSON.stringify({ count: 2 }))
-  expect(listener).toHaveBeenCalledTimes(1)
+  expect(listener).toHaveBeenCalledOnce()
 
   expect(store.set((prev) => ({ count: prev.count + 3 }))).toBe(true)
   expect(store.get()).toStrictEqual({ count: 5 })
@@ -89,7 +89,7 @@ it("Should reject invalid updates without mutating state or notifying subscriber
   })
   store.set({ count: 4 })
 
-  const listener = vi.fn()
+  const listener = vi.fn<() => void>()
   const unsubscribe = store.subscribe(listener)
 
   expect(store.set({ count: -5 })).toBe(false)
@@ -106,7 +106,7 @@ it("Should stop notifying subscriber after unsubscribe", () => {
     schema: CounterSchema,
     fallback: FALLBACK,
   })
-  const listener = vi.fn()
+  const listener = vi.fn<() => void>()
   const unsubscribe = store.subscribe(listener)
 
   unsubscribe()
@@ -120,7 +120,7 @@ it("Should sync snapshot and notify subscribers on matching or clear storage eve
     schema: CounterSchema,
     fallback: FALLBACK,
   })
-  const listener = vi.fn()
+  const listener = vi.fn<() => void>()
   const unsubscribe = store.subscribe(listener)
 
   window.dispatchEvent(new StorageEvent("storage", { key: "other-key" }))
@@ -128,7 +128,7 @@ it("Should sync snapshot and notify subscribers on matching or clear storage eve
 
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ count: 9 }))
   window.dispatchEvent(new StorageEvent("storage", { key: STORAGE_KEY }))
-  expect(listener).toHaveBeenCalledTimes(1)
+  expect(listener).toHaveBeenCalledOnce()
   expect(store.get()).toStrictEqual({ count: 9 })
 
   localStorage.clear()
@@ -147,7 +147,7 @@ it("Should handle storage read and write errors gracefully", () => {
     schema: CounterSchema,
     fallback: FALLBACK,
   })
-  const listener = vi.fn()
+  const listener = vi.fn<() => void>()
   const unsubscribe = store.subscribe(listener)
 
   const originalLocalStorage = Object.getOwnPropertyDescriptor(window, "localStorage")

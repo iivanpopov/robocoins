@@ -64,30 +64,28 @@ const CourseDetailsPage = () => {
       )}
 
       {!!state.course && (
-        <>
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>{t("groups.title")}</h2>
-            {state.isGroupsPending && <Loader />}
-            {state.isGroupsError && (
-              <RequestError
-                error={queries.groups.error}
-                fallback={t("admin.courses.error.groups")}
-                onRetry={functions.handleRetryGroups}
-                isRetrying={state.isGroupsFetching}
-              />
-            )}
-            {!state.isGroupsPending && !state.isGroupsError && !state.groups.length && (
-              <p className={styles.empty}>{t("admin.courses.detail.groups-empty")}</p>
-            )}
-            {!!state.groups.length && (
-              <div className={styles.groups}>
-                {state.groups.map((group) => (
-                  <CourseGroupRow key={group.id} group={group} category={state.course?.category} />
-                ))}
-              </div>
-            )}
-          </section>
-        </>
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>{t("groups.title")}</h2>
+          {state.isGroupsPending && <Loader />}
+          {state.isGroupsError && (
+            <RequestError
+              error={queries.groups.error}
+              fallback={t("admin.courses.error.groups")}
+              onRetry={functions.handleRetryGroups}
+              isRetrying={state.isGroupsFetching}
+            />
+          )}
+          {!state.isGroupsPending && !state.isGroupsError && !state.groups.length && (
+            <p className={styles.empty}>{t("admin.courses.detail.groups-empty")}</p>
+          )}
+          {!!state.groups.length && (
+            <div className={styles.groups}>
+              {state.groups.map((group) => (
+                <CourseGroupRow key={group.id} group={group} category={state.course?.category} />
+              ))}
+            </div>
+          )}
+        </section>
       )}
     </Page.Root>
   )

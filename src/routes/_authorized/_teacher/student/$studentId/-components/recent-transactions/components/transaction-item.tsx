@@ -1,5 +1,6 @@
+import type { AnimationEvent } from "react"
 import { useTranslate } from "@kanjou/react"
-import { type AnimationEvent, useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import ArrowCounterClockwiseBoldIcon from "~icons/ph/arrow-counter-clockwise-bold"
 import LockBoldIcon from "~icons/ph/lock-bold"

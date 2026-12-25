@@ -35,44 +35,42 @@ const CourseCategoriesPage = () => {
       )}
 
       {!state.isPending && !state.isError && (
-        <>
-          <div className={styles.categories}>
-            {state.summaries.map((summary) => (
-              <LearningCard.Root key={summary.category} render={<details />}>
-                <LearningCard.Row render={<summary />}>
-                  <LearningCard.Icon category={summary.category} />
-                  <LearningCard.Content>
-                    <LearningCard.Title>
-                      {t("course.category", { category: summary.category })}
-                    </LearningCard.Title>
-                  </LearningCard.Content>
-                  <LearningCard.Indicator kind="expand" />
-                </LearningCard.Row>
-                <div className={styles.body}>
-                  {!summary.courses.length && (
-                    <p className={styles.empty}>{t("admin.courses.categories.empty")}</p>
-                  )}
-                  {!!summary.courses.length && (
-                    <ul className={styles.courses}>
-                      {summary.courses.map((course) => (
-                        <li key={course.id} className={styles.course}>
-                          <Link
-                            to="/admin/courses/$courseId"
-                            params={{ courseId: course.id }}
-                            className={styles.courseLink}
-                          >
-                            <span className={styles.courseName}>{course.name}</span>
-                            <CaretRightBoldIcon className={styles.courseIndicator} />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </LearningCard.Root>
-            ))}
-          </div>
-        </>
+        <div className={styles.categories}>
+          {state.summaries.map((summary) => (
+            <LearningCard.Root key={summary.category} render={<details />}>
+              <LearningCard.Row render={<summary />}>
+                <LearningCard.Icon category={summary.category} />
+                <LearningCard.Content>
+                  <LearningCard.Title>
+                    {t("course.category", { category: summary.category })}
+                  </LearningCard.Title>
+                </LearningCard.Content>
+                <LearningCard.Indicator kind="expand" />
+              </LearningCard.Row>
+              <div className={styles.body}>
+                {!summary.courses.length && (
+                  <p className={styles.empty}>{t("admin.courses.categories.empty")}</p>
+                )}
+                {!!summary.courses.length && (
+                  <ul className={styles.courses}>
+                    {summary.courses.map((course) => (
+                      <li key={course.id} className={styles.course}>
+                        <Link
+                          to="/admin/courses/$courseId"
+                          params={{ courseId: course.id }}
+                          className={styles.courseLink}
+                        >
+                          <span className={styles.courseName}>{course.name}</span>
+                          <CaretRightBoldIcon className={styles.courseIndicator} />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </LearningCard.Root>
+          ))}
+        </div>
       )}
     </Page.Root>
   )

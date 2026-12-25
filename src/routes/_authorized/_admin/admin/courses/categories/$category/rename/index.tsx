@@ -54,7 +54,7 @@ const CategoryRenamePage = () => {
       </Page.Header>
       {!state.renamedName && (
         <CourseForm onSubmit={functions.handleSubmit} submitLabel={t("action.rename")}>
-          <Field>
+          <Field.Root>
             <Field.Label htmlFor="category-rename-name">
               {t("admin.courses.categories.name-label")}
             </Field.Label>
@@ -71,7 +71,7 @@ const CategoryRenamePage = () => {
             {!!features.form.errors.name && (
               <Field.Error>{t("admin.courses.categories.name-error")}</Field.Error>
             )}
-          </Field>
+          </Field.Root>
         </CourseForm>
       )}
 

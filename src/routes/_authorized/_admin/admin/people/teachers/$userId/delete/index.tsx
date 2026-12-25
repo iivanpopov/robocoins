@@ -96,7 +96,7 @@ const TeacherDeletePage = () => {
             submitClassName={styles.danger}
             note={t("admin.teachers.delete.note")}
           >
-            <Field>
+            <Field.Root>
               <Field.Label htmlFor="teacher-delete-confirmation">
                 {t("admin.teachers.delete.confirm-label")}
               </Field.Label>
@@ -119,7 +119,7 @@ const TeacherDeletePage = () => {
                   {t("admin.teachers.delete.confirm-error")}
                 </Field.Error>
               )}
-            </Field>
+            </Field.Root>
           </TeacherForm>
         </>
       )}

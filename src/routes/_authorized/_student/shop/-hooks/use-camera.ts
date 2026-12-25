@@ -1,10 +1,15 @@
-import { type RefObject, useEffect, useRef } from "react"
+import type { RefObject } from "react"
+import { useEffect, useRef } from "react"
 
 import { prefersReducedMotion } from "#/lib/motion"
 
 import { getCameraProgress } from "../-lib/map-motion"
 
-type Camera = { x: number; y: number; zoom: number }
+interface Camera {
+  x: number
+  y: number
+  zoom: number
+}
 
 export const useCamera = (cameraRef: RefObject<Camera>, onChange: () => void) => {
   const frameRef = useRef<number | null>(null)

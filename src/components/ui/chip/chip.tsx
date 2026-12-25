@@ -17,16 +17,14 @@ export const Chip = ({
   className,
   children,
   ...props
-}: ChipProps) => {
-  return (
-    <ButtonPrimitive
-      {...props}
-      aria-pressed={selected}
-      data-size={size}
-      data-tone={tone}
-      className={cn(styles.chip, className)}
-    >
-      {children}
-    </ButtonPrimitive>
-  )
-}
+}: ChipProps) => (
+  <ButtonPrimitive
+    {...props}
+    aria-pressed={selected}
+    data-size={size}
+    data-tone={tone}
+    className={cn(styles.chip, className)}
+  >
+    {children}
+  </ButtonPrimitive>
+)

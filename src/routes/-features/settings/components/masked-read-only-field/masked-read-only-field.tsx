@@ -51,4 +51,4 @@ const Control = (props: MaskedReadOnlyFieldControlProps) => {
   )
 }
 
-export const MaskedReadOnlyField = { Root: Field, Label: Field.Label, Control }
+export const MaskedReadOnlyField = { Root: Field.Root, Label: Field.Label, Control }

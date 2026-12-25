@@ -92,7 +92,7 @@ const StudentDeletePage = () => {
 
           <section className={styles.card}>
             <form className={styles.form} onSubmit={functions.handleSubmit} noValidate>
-              <Field>
+              <Field.Root>
                 <Field.Label htmlFor="student-delete-confirmation">
                   {t("students.delete.confirmation-label")}
                 </Field.Label>
@@ -117,7 +117,7 @@ const StudentDeletePage = () => {
                     {t("students.delete.confirmation-error")}
                   </Field.Error>
                 )}
-              </Field>
+              </Field.Root>
 
               <div className={styles.actions}>
                 <Button type="submit" disabled={!state.canConfirm}>

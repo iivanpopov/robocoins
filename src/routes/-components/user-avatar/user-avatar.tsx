@@ -1,6 +1,7 @@
 import StarFourBoldIcon from "~icons/ph/star-four-bold"
 
-import { Avatar, type AvatarProps } from "#/components/ui"
+import type { AvatarProps } from "#/components/ui"
+import { Avatar } from "#/components/ui"
 import { cn } from "#/lib/cn"
 import { AVATARS } from "#/routes/-constants"
 import { isAvatarRing } from "#/routes/-lib/avatar-ring"

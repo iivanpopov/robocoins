@@ -1,4 +1,5 @@
-import { defineRule, type ESTree } from "@oxlint/plugins"
+import type { ESTree } from "@oxlint/plugins"
+import { defineRule } from "@oxlint/plugins"
 
 import { getCalleeName, isScreamingSnakeCase } from "../lib/naming"
 import { isUiPrimitiveFile } from "../lib/path"
@@ -24,9 +25,7 @@ const isBooleanInit = (init: ESTree.Expression | null | undefined): boolean => {
     init.arguments.length
   ) {
     const firstArg = init.arguments[0]
-    return (
-      firstArg !== undefined && firstArg.type === "Literal" && typeof firstArg.value === "boolean"
-    )
+    return firstArg?.type === "Literal" && typeof firstArg.value === "boolean"
   }
   return false
 }
@@ -105,7 +104,7 @@ export const namingConventionsRule = defineRule({
       if (node.name.type !== "JSXIdentifier" || !CALLBACK_PROP_RE.test(node.name.name)) {
         return
       }
-      if (!node.value || node.value.type !== "JSXExpressionContainer") {
+      if (node.value?.type !== "JSXExpressionContainer") {
         return
       }
       const expr = node.value.expression

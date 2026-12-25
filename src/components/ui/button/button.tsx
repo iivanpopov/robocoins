@@ -9,13 +9,11 @@ export interface ButtonProps extends ButtonPrimitive.Props {
   size?: "sm" | "md" | "lg"
 }
 
-export const Button = ({ variant = "contain", size = "md", className, ...props }: ButtonProps) => {
-  return (
-    <ButtonPrimitive
-      data-ui-size={size}
-      data-variant={variant}
-      {...props}
-      className={cn(styles.button, className)}
-    />
-  )
-}
+export const Button = ({ variant = "contain", size = "md", className, ...props }: ButtonProps) => (
+  <ButtonPrimitive
+    data-ui-size={size}
+    data-variant={variant}
+    {...props}
+    className={cn(styles.button, className)}
+  />
+)

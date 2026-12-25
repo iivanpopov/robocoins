@@ -38,7 +38,7 @@ export const RewardFields = ({
 
   return (
     <Field.Group>
-      <Field>
+      <Field.Root>
         <Field.Label htmlFor="reward-name">
           {t("admin.catalog.form.name")} <span aria-hidden="true">*</span>
         </Field.Label>
@@ -55,9 +55,9 @@ export const RewardFields = ({
           onChange={handleNameChange}
         />
         {!!errors.name && <Field.Error id="reward-name-error">{t(errors.name)}</Field.Error>}
-      </Field>
+      </Field.Root>
 
-      <Field>
+      <Field.Root>
         <Field.Label htmlFor="reward-price">
           {t("admin.catalog.form.price")} <span aria-hidden="true">*</span>
         </Field.Label>
@@ -75,9 +75,9 @@ export const RewardFields = ({
           onChange={handlePriceChange}
         />
         {!!errors.price && <Field.Error id="reward-price-error">{t(errors.price)}</Field.Error>}
-      </Field>
+      </Field.Root>
 
-      <Field>
+      <Field.Root>
         <Field.Label htmlFor="reward-description">{t("field.description.label")}</Field.Label>
         <InputGroup.Textarea
           id="reward-description"
@@ -89,9 +89,9 @@ export const RewardFields = ({
           placeholder={t("admin.catalog.form.description.placeholder")}
           onChange={handleDescriptionChange}
         />
-      </Field>
+      </Field.Root>
 
-      <Field>
+      <Field.Root>
         <Field.Label>{t("admin.catalog.type.label")}</Field.Label>
         <ChipGroup.Root aria-label={t("admin.catalog.type.label")}>
           {REWARD_TYPE_OPTIONS.map((type) => (
@@ -107,9 +107,9 @@ export const RewardFields = ({
           ))}
         </ChipGroup.Root>
         {!!errors.type && <Field.Error>{t(errors.type)}</Field.Error>}
-      </Field>
+      </Field.Root>
 
-      <Field>
+      <Field.Root>
         <Field.Label>{t("categories.label")}</Field.Label>
         <ChipGroup.Root aria-label={t("categories.label")}>
           <ChipGroup.Item
@@ -134,7 +134,7 @@ export const RewardFields = ({
           ))}
         </ChipGroup.Root>
         {!!errors.courseCategory && <Field.Error>{t(errors.courseCategory)}</Field.Error>}
-      </Field>
+      </Field.Root>
     </Field.Group>
   )
 }

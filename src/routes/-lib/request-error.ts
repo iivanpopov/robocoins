@@ -21,30 +21,17 @@ export const getHttpStatus = (error: unknown): number | null => {
   return null
 }
 
-export const isConnectionError = (error: unknown): error is ConnectionError => {
-  return error instanceof ConnectionError
-}
+export const isConnectionError = (error: unknown): error is ConnectionError =>
+  error instanceof ConnectionError
 
-export const isAbortError = (error: unknown): boolean => {
-  return getErrorName(error) === "AbortError"
-}
+export const isAbortError = (error: unknown): boolean => getErrorName(error) === "AbortError"
 
-export const isTimeoutError = (error: unknown): boolean => {
-  return getErrorName(error) === "TimeoutError"
-}
+export const isTimeoutError = (error: unknown): boolean => getErrorName(error) === "TimeoutError"
 
-export const isSessionError = (error: unknown): boolean => {
-  return getHttpStatus(error) === 401
-}
+export const isSessionError = (error: unknown): boolean => getHttpStatus(error) === 401
 
-export const isForbiddenError = (error: unknown): boolean => {
-  return getHttpStatus(error) === 403
-}
+export const isForbiddenError = (error: unknown): boolean => getHttpStatus(error) === 403
 
-export const isNotFoundError = (error: unknown): boolean => {
-  return getHttpStatus(error) === 404
-}
+export const isNotFoundError = (error: unknown): boolean => getHttpStatus(error) === 404
 
-export const isValidationError = (error: unknown): boolean => {
-  return getHttpStatus(error) === 422
-}
+export const isValidationError = (error: unknown): boolean => getHttpStatus(error) === 422

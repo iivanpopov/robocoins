@@ -109,7 +109,7 @@ const GroupCoursePage = () => {
           isSubmitDisabled={state.isUnchanged}
           note={t("admin.groups.change-course.note")}
         >
-          <Field>
+          <Field.Root>
             <Field.Label htmlFor="group-change-course">{t("courses.label")}</Field.Label>
             <Select.Root
               name="courseId"
@@ -134,7 +134,7 @@ const GroupCoursePage = () => {
             {state.isUnchanged && (
               <Field.Description>{t("admin.groups.change-course.same")}</Field.Description>
             )}
-          </Field>
+          </Field.Root>
         </GroupForm>
       )}
 

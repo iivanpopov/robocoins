@@ -95,13 +95,13 @@ export const useAdminGroupsPage = () => {
     })
   })
 
-  const teacherOptions = Array.from(
-    new Map(
+  const teacherOptions = [
+    ...new Map(
       allGroups.flatMap((group) =>
         group.teachers.map((teacher) => [teacher.userId, teacher] as const),
       ),
     ).values(),
-  ).toSorted((first, second) => {
+  ].toSorted((first, second) => {
     if (first.name && second.name) {
       return first.name.localeCompare(second.name, UKRAINIAN_LOCALE)
     }
@@ -130,8 +130,9 @@ export const useAdminGroupsPage = () => {
       }
       if (!normalizedQuery) return true
       if (group.name.toLocaleLowerCase(UKRAINIAN_LOCALE).includes(normalizedQuery)) return true
-      if (group.courseName.toLocaleLowerCase(UKRAINIAN_LOCALE).includes(normalizedQuery))
+      if (group.courseName.toLocaleLowerCase(UKRAINIAN_LOCALE).includes(normalizedQuery)) {
         return true
+      }
       return group.teachers.some((teacher) => {
         if (!teacher.name) return false
         return teacher.name.toLocaleLowerCase(UKRAINIAN_LOCALE).includes(normalizedQuery)
@@ -163,8 +164,9 @@ export const useAdminGroupsPage = () => {
     (isCoursesError ? coursesQuery.error : null)
 
   const firstGroupsQuery = groupsQueries[0]
-  if (firstGroupsQuery && groupsQueries.every((query) => query.isLoadingError))
+  if (firstGroupsQuery && groupsQueries.every((groupsQuery) => groupsQuery.isLoadingError)) {
     throw firstGroupsQuery.error
+  }
 
   const courses = coursesQuery.data ?? []
   const selectedCourse = courses.find((course) => String(course.id) === courseFilter) ?? null

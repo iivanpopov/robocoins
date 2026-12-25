@@ -1,10 +1,11 @@
-import { defineRule, type ESTree } from "@oxlint/plugins"
+import type { ESTree } from "@oxlint/plugins"
+import { defineRule } from "@oxlint/plugins"
 
 const MODEL_GROUPS = new Set(["refs", "state", "queries", "mutations", "functions", "features"])
 const HOOK_NAME_RE = /^use[A-Z]/
 
 const isHookCall = (init: ESTree.Expression | null): boolean => {
-  if (!init || init.type !== "CallExpression") {
+  if (init?.type !== "CallExpression") {
     return false
   }
   if (init.callee.type === "Identifier") {
@@ -47,7 +48,7 @@ export const noObjectDestructuringRule = defineRule({
   createOnce: (context) => ({
     ObjectPattern: (node) => {
       const parent = node.parent
-      if (!parent || parent.type !== "VariableDeclarator" || parent.id !== node) {
+      if (parent?.type !== "VariableDeclarator" || parent.id !== node) {
         return
       }
       if (!isHookCall(parent.init)) {

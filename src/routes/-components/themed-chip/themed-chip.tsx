@@ -2,7 +2,8 @@ import CubeBoldIcon from "~icons/ph/cube-bold"
 import StarFourBoldIcon from "~icons/ph/star-four-bold"
 
 import type { CourseCategoryKey } from "#/api/types"
-import { Chip, type ChipProps } from "#/components/ui"
+import type { ChipProps } from "#/components/ui"
+import { Chip } from "#/components/ui"
 
 import { CategoryIcon } from "../category-icon"
 

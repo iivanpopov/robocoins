@@ -6,10 +6,9 @@ export const invalidateQueries = (
   queryClient: QueryClient,
   queryKeys: readonly MaybeQueryKey[],
   options?: InvalidateOptions,
-) => {
-  return Promise.all(
+) =>
+  Promise.all(
     queryKeys
       .filter((queryKey): queryKey is QueryKey => !!queryKey)
       .map((queryKey) => queryClient.invalidateQueries({ queryKey }, options)),
   )
-}

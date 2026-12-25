@@ -31,8 +31,12 @@ export const RulesDrawer = ({ className }: RulesDrawerProps) => {
     void reasonsQuery.refetch()
   }
 
+  const handleOpenChange = (isOpen: boolean) => {
+    drawer.toggle(isOpen)
+  }
+
   return (
-    <Drawer.Root open={drawer.isOpen} onOpenChange={drawer.toggle} showSwipeHandle>
+    <Drawer.Root open={drawer.isOpen} onOpenChange={handleOpenChange} showSwipeHandle>
       <Drawer.Trigger render={<Button className={className} variant="link" />}>
         {t("profile.rules")}
         <CaretRightBoldIcon />

@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test"
+import type { Page } from "@playwright/test"
+import { expect, test } from "@playwright/test"
 
 import { localStorage, mockResponse, trackRequests, waitResponse } from "../playwright/utils"
 
@@ -16,13 +17,12 @@ const ERROR_GOOGLE_SESSION_EXPIRED =
   "Термін дії сесії минув. Увійди за кодом і повтори підключення Google-акаунта в налаштуваннях."
 const ERROR_GOOGLE_GENERIC = "Не вдалося увійти через Google. Спробуй ще раз або увійди за кодом."
 
-const mockUnauthenticatedSession = (page: Page) => {
-  return mockResponse(page, {
+const mockUnauthenticatedSession = (page: Page) =>
+  mockResponse(page, {
     path: "/api/auth/me",
     status: 401,
     body: { detail: "Unauthorized" },
   })
-}
 
 const createSessionProfile = (role: "student" | "teacher" | "admin") => {
   if (role === "student") {

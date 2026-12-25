@@ -95,7 +95,7 @@ const PIECES = [
       [1, 1],
     ],
   ],
-] as const satisfies readonly (readonly Piece[])[]
+] as const satisfies ReadonlyArray<readonly Piece[]>
 
 const STARTING_BOARDS = [
   [6, 7, 8, 9, 14, 22, 23, 31],
@@ -128,8 +128,14 @@ export const getPlacement = (
   for (const [offsetColumn, offsetRow] of piece) {
     const targetColumn = column + offsetColumn
     const targetRow = row + offsetRow
-    if (targetColumn < 0 || targetColumn >= BOARD_SIZE || targetRow < 0 || targetRow >= BOARD_SIZE)
+    if (
+      targetColumn < 0 ||
+      targetColumn >= BOARD_SIZE ||
+      targetRow < 0 ||
+      targetRow >= BOARD_SIZE
+    ) {
       return
+    }
 
     const index = targetRow * BOARD_SIZE + targetColumn
     if (board.has(index)) return

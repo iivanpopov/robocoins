@@ -79,7 +79,7 @@ const TeacherRenamePage = () => {
           isSubmitDisabled={state.isUnchanged}
           note={t("admin.teachers.rename.note")}
         >
-          <Field>
+          <Field.Root>
             <Field.Label htmlFor="teacher-rename-name">{t("teachers.name")}</Field.Label>
             <Input
               id="teacher-rename-name"
@@ -98,7 +98,7 @@ const TeacherRenamePage = () => {
             {state.isUnchanged && (
               <Field.Description>{t("admin.teachers.rename.same")}</Field.Description>
             )}
-          </Field>
+          </Field.Root>
         </TeacherForm>
       )}
 

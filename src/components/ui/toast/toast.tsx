@@ -8,21 +8,21 @@ import { toast } from "./lib/toast-manager"
 
 import styles from "./toast.module.css"
 
-const Toast = ({ ...props }: ToastPrimitive.Root.Props) => {
-  return <ToastPrimitive.Root className={styles.toast} {...props} />
-}
+const Toast = ({ ...props }: ToastPrimitive.Root.Props) => (
+  <ToastPrimitive.Root className={styles.toast} {...props} />
+)
 
-const ToastContent = ({ ...props }: ToastPrimitive.Content.Props) => {
-  return <ToastPrimitive.Content className={styles.content} {...props} />
-}
+const ToastContent = ({ ...props }: ToastPrimitive.Content.Props) => (
+  <ToastPrimitive.Content className={styles.content} {...props} />
+)
 
-const ToastTitle = ({ ...props }: ToastPrimitive.Title.Props) => {
-  return <ToastPrimitive.Title className={styles.title} {...props} />
-}
+const ToastTitle = ({ ...props }: ToastPrimitive.Title.Props) => (
+  <ToastPrimitive.Title className={styles.title} {...props} />
+)
 
-const ToastDescription = ({ ...props }: ToastPrimitive.Description.Props) => {
-  return <ToastPrimitive.Description className={styles.description} {...props} />
-}
+const ToastDescription = ({ ...props }: ToastPrimitive.Description.Props) => (
+  <ToastPrimitive.Description className={styles.description} {...props} />
+)
 
 const ToastClose = ({ children, ...props }: ToastPrimitive.Close.Props) => {
   const t = useTranslate()
@@ -59,15 +59,13 @@ interface ToasterProps {
   children: ReactNode
 }
 
-export const Toaster = ({ children }: ToasterProps) => {
-  return (
-    <ToastPrimitive.Provider toastManager={toast}>
-      {children}
-      <ToastPrimitive.Portal>
-        <ToastPrimitive.Viewport className={styles.viewport}>
-          <ToastList />
-        </ToastPrimitive.Viewport>
-      </ToastPrimitive.Portal>
-    </ToastPrimitive.Provider>
-  )
-}
+export const Toaster = ({ children }: ToasterProps) => (
+  <ToastPrimitive.Provider toastManager={toast}>
+    {children}
+    <ToastPrimitive.Portal>
+      <ToastPrimitive.Viewport className={styles.viewport}>
+        <ToastList />
+      </ToastPrimitive.Viewport>
+    </ToastPrimitive.Portal>
+  </ToastPrimitive.Provider>
+)

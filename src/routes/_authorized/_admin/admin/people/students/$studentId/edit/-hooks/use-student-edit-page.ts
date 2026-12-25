@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useParams } from "@tanstack/react-router"
 import { useEffect, useEffectEvent, useRef } from "react"
 
+import type { Avatar } from "#/routes/-constants"
 import { useEditStudentAvatarStudentStudentIdAvatarPatch } from "#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch"
 import { useEditStudentNicknameStudentStudentIdNicknamePatch } from "#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch"
 import {
@@ -9,7 +10,7 @@ import {
   useGetStudentByIdStudentStudentIdGet,
 } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
 import { useForm } from "#/hooks/use-form"
-import { type Avatar, AVATARS } from "#/routes/-constants"
+import { AVATARS } from "#/routes/-constants"
 
 import { invalidateStudentProfileCaches } from "../../-lib/invalidate-student-profile-caches"
 import { EditStudentAvatarStateSchema, EditStudentNicknameStateSchema } from "../../-schemas"
@@ -96,9 +97,7 @@ export const useStudentEditPage = () => {
       })
       queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
       await invalidateStudentProfileCaches(queryClient, studentId)
-    } catch {
-      return
-    }
+    } catch {}
   })
 
   const submitAvatar = avatarForm.handleSubmit(async (values) => {
@@ -115,9 +114,7 @@ export const useStudentEditPage = () => {
       })
       queryClient.setQueryData(getStudentByIdStudentStudentIdGetQueryKey({ path }), data)
       await invalidateStudentProfileCaches(queryClient, studentId)
-    } catch {
-      return
-    }
+    } catch {}
   })
 
   const handleSubmitNickname = submitNickname

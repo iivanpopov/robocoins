@@ -63,7 +63,7 @@ const CategoryCreatePage = () => {
           onSubmit={functions.handleSubmit}
           submitLabel={t("admin.courses.categories.create.submit")}
         >
-          <Field>
+          <Field.Root>
             <Field.Label htmlFor="category-create-name">
               {t("admin.courses.categories.name-label")}
             </Field.Label>
@@ -86,7 +86,7 @@ const CategoryCreatePage = () => {
                 {t("admin.courses.categories.name-error")}
               </Field.Error>
             )}
-          </Field>
+          </Field.Root>
         </CourseForm>
       )}
     </Page.Root>

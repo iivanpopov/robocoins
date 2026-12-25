@@ -57,42 +57,40 @@ const GroupPage = () => {
       )}
       {!state.isPending && !state.isError && (
         <div className={styles.grid}>
-          {state.groups.map((group, i) => {
-            return (
-              <div
-                key={group.id}
-                className={styles.groupEntry}
-                data-current={group.isActive || undefined}
-              >
-                {group.isActive && i === 0 && (
-                  <p className={styles.currentCaption}>
-                    {!state.hasMultipleActiveGroups && t("group.current")}
-                    {state.hasMultipleActiveGroups && t("group.current.multiple")}
-                  </p>
-                )}
-                <LearningCard.Root>
-                  <LearningCard.Row
-                    render={<Link to="/group/$groupId" params={{ groupId: String(group.id) }} />}
-                  >
-                    <LearningCard.Icon category={group.category} />
-                    <LearningCard.Content>
-                      <LearningCard.Title>{group.course_name}</LearningCard.Title>
-                      <LearningCard.Description>
-                        {!!group.schedule.weekday && (
-                          <>{t(WEEKDAY_TRANSLATION_KEYS[group.schedule.weekday])}, </>
-                        )}
-                        {group.schedule.time}
-                      </LearningCard.Description>
-                    </LearningCard.Content>
-                    <LearningCard.Meta>
-                      <span>{t("group.students-count", { count: group.students_count })}</span>
-                      <LearningCard.Indicator kind="navigate" />
-                    </LearningCard.Meta>
-                  </LearningCard.Row>
-                </LearningCard.Root>
-              </div>
-            )
-          })}
+          {state.groups.map((group, i) => (
+            <div
+              key={group.id}
+              className={styles.groupEntry}
+              data-current={group.isActive || undefined}
+            >
+              {group.isActive && i === 0 && (
+                <p className={styles.currentCaption}>
+                  {!state.hasMultipleActiveGroups && t("group.current")}
+                  {state.hasMultipleActiveGroups && t("group.current.multiple")}
+                </p>
+              )}
+              <LearningCard.Root>
+                <LearningCard.Row
+                  render={<Link to="/group/$groupId" params={{ groupId: String(group.id) }} />}
+                >
+                  <LearningCard.Icon category={group.category} />
+                  <LearningCard.Content>
+                    <LearningCard.Title>{group.course_name}</LearningCard.Title>
+                    <LearningCard.Description>
+                      {!!group.schedule.weekday && (
+                        <>{t(WEEKDAY_TRANSLATION_KEYS[group.schedule.weekday])}, </>
+                      )}
+                      {group.schedule.time}
+                    </LearningCard.Description>
+                  </LearningCard.Content>
+                  <LearningCard.Meta>
+                    <span>{t("group.students-count", { count: group.students_count })}</span>
+                    <LearningCard.Indicator kind="navigate" />
+                  </LearningCard.Meta>
+                </LearningCard.Row>
+              </LearningCard.Root>
+            </div>
+          ))}
         </div>
       )}
     </Page.Root>

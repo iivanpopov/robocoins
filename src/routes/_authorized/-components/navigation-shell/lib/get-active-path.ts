@@ -18,7 +18,7 @@ export const getActivePath = (items: readonly NavigationItem[], currentPath: str
       if (to === "/") return false
       return currentPath.startsWith(`${to}/`)
     })
-    .sort((first, second) => second.length - first.length)
+    .toSorted((first, second) => second.length - first.length)
 
   return matches[0] ?? currentPath
 }

@@ -22,7 +22,7 @@ afterEach(() => {
 it("Should write and read validated value before TTL expires", () => {
   writeExpiringStorage("profile", { id: 1, name: "Robo" }, 10_000)
 
-  vi.advanceTimersByTime(9_999)
+  vi.advanceTimersByTime(9999)
 
   expect(readExpiringStorage("profile", EntrySchema)).toStrictEqual({ id: 1, name: "Robo" })
 })

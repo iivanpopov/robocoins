@@ -92,9 +92,7 @@ export const useStudentAccessPage = () => {
         showStudentCredentialsStudentStudentIdCredentialsGetQueryKey({ path }),
         data,
       )
-    } catch {
-      return
-    }
+    } catch {}
   }
 
   const handleRetryReset = () => {

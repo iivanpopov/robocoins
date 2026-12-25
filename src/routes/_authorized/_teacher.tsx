@@ -4,13 +4,11 @@ import messages from "virtual:kanjou/uk/teacher"
 
 import { getHomePathByRole } from "#/routes/-lib/get-home-path"
 
-const TeacherTranslationLayout = () => {
-  return (
-    <TranslateProvider messages={messages}>
-      <Outlet />
-    </TranslateProvider>
-  )
-}
+const TeacherTranslationLayout = () => (
+  <TranslateProvider messages={messages}>
+    <Outlet />
+  </TranslateProvider>
+)
 
 export const Route = createFileRoute("/_authorized/_teacher")({
   component: TeacherTranslationLayout,

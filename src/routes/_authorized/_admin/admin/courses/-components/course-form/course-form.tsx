@@ -15,21 +15,19 @@ export interface CourseFormProps {
   className?: string
 }
 
-export const CourseForm = (props: CourseFormProps) => {
-  return (
-    <form className={cn(styles.form, props.className)} onSubmit={props.onSubmit} noValidate>
-      <div className={styles.fields}>{props.children}</div>
-      <div className={styles.actions}>
-        <Button
-          type="submit"
-          className={props.submitClassName}
-          disabled={props.isSubmitting || props.isSubmitDisabled}
-          aria-busy={props.isSubmitting}
-        >
-          {!!props.isSubmitting && <Loader />}
-          {props.submitLabel}
-        </Button>
-      </div>
-    </form>
-  )
-}
+export const CourseForm = (props: CourseFormProps) => (
+  <form className={cn(styles.form, props.className)} onSubmit={props.onSubmit} noValidate>
+    <div className={styles.fields}>{props.children}</div>
+    <div className={styles.actions}>
+      <Button
+        type="submit"
+        className={props.submitClassName}
+        disabled={props.isSubmitting || props.isSubmitDisabled}
+        aria-busy={props.isSubmitting}
+      >
+        {!!props.isSubmitting && <Loader />}
+        {props.submitLabel}
+      </Button>
+    </div>
+  </form>
+)

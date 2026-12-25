@@ -94,8 +94,9 @@ export const Route = createFileRoute(
   },
   loader: async (props) => {
     const groups = await queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions())
-    if (!groups.some((group) => group.id === props.params.groupId))
+    if (!groups.some((group) => group.id === props.params.groupId)) {
       throw notFound({ routeId: "__root__" })
+    }
 
     const group = await queryClient.query(
       getGroupByIdGroupIdGroupIdGetQueryOptions({ path: { group_id: props.params.groupId } }),
@@ -103,7 +104,7 @@ export const Route = createFileRoute(
     const student = group.students?.find((value) => value.id === props.params.studentId)
     if (!student) throw notFound()
 
-    await queryClient.infiniteQuery(getRewardHistoryQueryOptions(student.id)).catch(() => undefined)
+    await queryClient.infiniteQuery(getRewardHistoryQueryOptions(student.id)).catch(() => {})
     return student
   },
   notFoundComponent: StudentNotFound,

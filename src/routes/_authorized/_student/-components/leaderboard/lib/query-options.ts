@@ -4,8 +4,8 @@ import { getBalanceLeaderboardStudentLeaderboardBalanceGet } from "#/api/clients
 import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions } from "#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet"
 import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from "#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet"
 
-export const getWeeklyLeaderboardQueryOptions = (pageSize: number) => {
-  return infiniteQueryOptions({
+export const getWeeklyLeaderboardQueryOptions = (pageSize: number) =>
+  infiniteQueryOptions({
     queryKey: [
       ...getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey(),
       "weekly",
@@ -22,26 +22,20 @@ export const getWeeklyLeaderboardQueryOptions = (pageSize: number) => {
       }).unwrap(),
     getNextPageParam: (lastPage) => {
       const nextOffset = lastPage.offset + lastPage.entries.length
-      if (!lastPage.entries.length || nextOffset >= lastPage.total) return undefined
+      if (!lastPage.entries.length || nextOffset >= lastPage.total) return
       return nextOffset
     },
   })
-}
 
-export const getWeeklyLeaderboardRankQueryOptions = (studentId: number) => {
-  return {
-    ...getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions({
-      path: { student_id: studentId },
-    }),
-    staleTime: 30_000,
-  }
-}
+export const getWeeklyLeaderboardRankQueryOptions = (studentId: number) => ({
+  ...getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions({
+    path: { student_id: studentId },
+  }),
+  staleTime: 30_000,
+})
 
-export const getWeeklyLeaderboardNeighborQueryOptions = (
-  studentId: number,
-  rank: number | null,
-) => {
-  return queryOptions({
+export const getWeeklyLeaderboardNeighborQueryOptions = (studentId: number, rank: number | null) =>
+  queryOptions({
     queryKey: [
       ...getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey(),
       "neighbor",
@@ -57,4 +51,3 @@ export const getWeeklyLeaderboardNeighborQueryOptions = (
         throwOnError: true,
       }).unwrap(),
   })
-}

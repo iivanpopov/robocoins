@@ -42,7 +42,7 @@ export const SettingsScreen = ({ userId, googleNotice, signInPrefix }: SettingsS
 
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>{t("settings.section.appearance")}</h2>
-        <Field orientation="horizontal">
+        <Field.Root orientation="horizontal">
           <Checkbox
             id="settings-animations"
             size="lg"
@@ -54,7 +54,7 @@ export const SettingsScreen = ({ userId, googleNotice, signInPrefix }: SettingsS
           <Field.Label htmlFor="settings-animations" className={styles.checkboxLabel}>
             {t("settings.animations.disable")}
           </Field.Label>
-        </Field>
+        </Field.Root>
         {state.isSystemReducedMotion && (
           <Field.Description id="settings-animations-description">
             {t("settings.animations.system")}

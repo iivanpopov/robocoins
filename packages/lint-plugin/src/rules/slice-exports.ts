@@ -1,4 +1,5 @@
-import { defineRule, type ESTree } from "@oxlint/plugins"
+import type { ESTree } from "@oxlint/plugins"
+import { defineRule } from "@oxlint/plugins"
 
 import { isScreamingSnakeCase } from "../lib/naming"
 import { getSrcRelativePath } from "../lib/path"
@@ -38,7 +39,7 @@ const getUnwrappedObjectExpression = (
 }
 
 const isValibotCall = (init: ESTree.Expression | null): boolean => {
-  if (!init || init.type !== "CallExpression") {
+  if (init?.type !== "CallExpression") {
     return false
   }
   if (init.callee.type === "MemberExpression" && init.callee.object.type === "Identifier") {

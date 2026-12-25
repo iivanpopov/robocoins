@@ -47,7 +47,7 @@ export const AchievementFields = ({
 
   return (
     <Field.Group>
-      <Field>
+      <Field.Root>
         <Field.Label htmlFor="achievement-name">
           {t("admin.achievements.form.name")} <span aria-hidden="true">*</span>
         </Field.Label>
@@ -65,9 +65,9 @@ export const AchievementFields = ({
           onChange={handleNameChange}
         />
         {!!errors.name && <Field.Error id="achievement-name-error">{t(errors.name)}</Field.Error>}
-      </Field>
+      </Field.Root>
 
-      <Field>
+      <Field.Root>
         <Field.Label htmlFor="achievement-description">
           {t("admin.achievements.form.description")} <span aria-hidden="true">*</span>
         </Field.Label>
@@ -88,9 +88,9 @@ export const AchievementFields = ({
         {!!errors.description && (
           <Field.Error id="achievement-description-error">{t(errors.description)}</Field.Error>
         )}
-      </Field>
+      </Field.Root>
 
-      <Field>
+      <Field.Root>
         <Field.Label htmlFor="achievement-required-coins">
           {t("admin.achievements.form.required")}
         </Field.Label>
@@ -109,9 +109,9 @@ export const AchievementFields = ({
         {!!errors.requiredCoins && (
           <Field.Error id="achievement-required-coins-error">{t(errors.requiredCoins)}</Field.Error>
         )}
-      </Field>
+      </Field.Root>
 
-      <Field>
+      <Field.Root>
         <Field.Label>{t("admin.achievements.form.preview")}</Field.Label>
         <div className={styles.preview}>
           <AchievementArtwork requiredCoins={previewCoins} size="lg" />
@@ -124,12 +124,12 @@ export const AchievementFields = ({
             <span className={styles.note}>{t("admin.achievements.form.preview.note")}</span>
           </div>
         </div>
-      </Field>
+      </Field.Root>
 
-      <Field>
+      <Field.Root>
         <Field.Label>{t("admin.achievements.form.type")}</Field.Label>
         <p className={styles.static}>{t("admin.achievements.form.type.badge")}</p>
-      </Field>
+      </Field.Root>
     </Field.Group>
   )
 }

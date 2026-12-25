@@ -104,31 +104,25 @@ export const Route = createFileRoute("/_authorized/_student/")({
   loader: async ({ context }) => {
     const profile = context.user as StudentProfileResponse
     return Promise.allSettled([
-      queryClient
-        .query(
-          getStudentByIdStudentStudentIdGetQueryOptions({
-            path: { student_id: profile.id },
-          }),
-        )
-        .catch(() => undefined),
-      queryClient
-        .query({
-          ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({
-            path: { student_id: profile.id },
-          }),
-          retry: false,
-          staleTime: 0,
-        })
-        .catch(() => undefined),
-      queryClient
-        .query({
-          ...getStudentStreakStudentStudentIdStreakGetQueryOptions({
-            path: { student_id: profile.id },
-          }),
-          retry: false,
-          staleTime: 0,
-        })
-        .catch(() => undefined),
+      queryClient.query(
+        getStudentByIdStudentStudentIdGetQueryOptions({
+          path: { student_id: profile.id },
+        }),
+      ),
+      queryClient.query({
+        ...getDailyTaskDailyStudentIdDailyTaskGetQueryOptions({
+          path: { student_id: profile.id },
+        }),
+        retry: false,
+        staleTime: 0,
+      }),
+      queryClient.query({
+        ...getStudentStreakStudentStudentIdStreakGetQueryOptions({
+          path: { student_id: profile.id },
+        }),
+        retry: false,
+        staleTime: 0,
+      }),
       queryClient.query(
         getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions({
           path: { student_id: profile.id },
@@ -141,18 +135,14 @@ export const Route = createFileRoute("/_authorized/_student/")({
           path: { student_id: profile.id },
         }),
       ),
-      queryClient
-        .query(
-          getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions({
-            path: { student_id: profile.id },
-          }),
-        )
-        .catch(() => undefined),
-      queryClient
-        .query(getStudentRewardCategoriesQueryOptions(queryClient, profile))
-        .catch(() => undefined),
-      queryClient.infiniteQuery(getWeeklyLeaderboardQueryOptions(3)).catch(() => undefined),
-      queryClient.query(getWeeklyLeaderboardRankQueryOptions(profile.id)).catch(() => undefined),
+      queryClient.query(
+        getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions({
+          path: { student_id: profile.id },
+        }),
+      ),
+      queryClient.query(getStudentRewardCategoriesQueryOptions(queryClient, profile)),
+      queryClient.infiniteQuery(getWeeklyLeaderboardQueryOptions(3)),
+      queryClient.query(getWeeklyLeaderboardRankQueryOptions(profile.id)),
     ])
   },
   onEnter: () => {

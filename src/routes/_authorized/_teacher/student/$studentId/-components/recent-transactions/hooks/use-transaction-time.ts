@@ -4,6 +4,7 @@ import { useState } from "react"
 import { getTransactionTime } from "../lib/get-transaction-time"
 
 export const useTransactionTime = (createdAt: string) => {
+  // oxlint-disable-next-line react/hook-use-state
   const [now] = useState(Date.now)
 
   const t = useTranslate()

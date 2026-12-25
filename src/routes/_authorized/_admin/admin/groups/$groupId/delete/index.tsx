@@ -74,7 +74,7 @@ const GroupDeletePage = () => {
           note={t("admin.groups.delete.note")}
         >
           <Field.Description>{t("admin.groups.delete.warning")}</Field.Description>
-          <Field>
+          <Field.Root>
             <Field.Label htmlFor="group-delete-confirmation">
               {t("admin.groups.delete.confirm-label")}
             </Field.Label>
@@ -94,7 +94,7 @@ const GroupDeletePage = () => {
                 {t("admin.groups.delete.confirm-error")}
               </Field.Error>
             )}
-          </Field>
+          </Field.Root>
         </GroupForm>
       )}
 

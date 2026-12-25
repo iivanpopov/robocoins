@@ -21,7 +21,7 @@ export const useSettingsScreen = () => {
   const handleLogout = async () => {
     if (logoutMutation.isPending) return
     try {
-      await logoutMutation.mutateAsync(undefined)
+      await logoutMutation.mutateAsync()
     } catch (error) {
       if (!isSessionError(error)) return
     }

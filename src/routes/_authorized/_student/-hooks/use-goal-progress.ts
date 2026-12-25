@@ -3,10 +3,10 @@ import { useEffectEvent, useLayoutEffect, useRef, useState } from "react"
 import type { RewardProgressResponse } from "#/api/types"
 import { prefersReducedMotion } from "#/lib/motion"
 
+import type { GoalProgressSnapshot } from "../-lib/goal-progress"
 import {
   getGoalProgressOrigin,
   getGoalProgressSnapshot,
-  type GoalProgressSnapshot,
   saveGoalProgressSnapshot,
 } from "../-lib/goal-progress"
 

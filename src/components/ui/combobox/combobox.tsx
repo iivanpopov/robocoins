@@ -11,32 +11,28 @@ import { InputGroup } from "../input-group"
 
 import styles from "./combobox.module.css"
 
-const ComboboxValue = (props: ComboboxPrimitive.Value.Props) => {
-  return <ComboboxPrimitive.Value {...props} />
-}
+const ComboboxValue = (props: ComboboxPrimitive.Value.Props) => (
+  <ComboboxPrimitive.Value {...props} />
+)
 
-const ComboboxTrigger = ({ className, children, ...props }: ComboboxPrimitive.Trigger.Props) => {
-  return (
-    <ComboboxPrimitive.Trigger {...props} className={cn(styles.trigger, className)}>
-      {children}
-      <CaretDownBoldIcon className={styles.icon} />
-    </ComboboxPrimitive.Trigger>
-  )
-}
+const ComboboxTrigger = ({ className, children, ...props }: ComboboxPrimitive.Trigger.Props) => (
+  <ComboboxPrimitive.Trigger {...props} className={cn(styles.trigger, className)}>
+    {children}
+    <CaretDownBoldIcon className={styles.icon} />
+  </ComboboxPrimitive.Trigger>
+)
 
-const ComboboxClear = ({ className, ...props }: ComboboxPrimitive.Clear.Props) => {
-  return (
-    <ComboboxPrimitive.Clear
-      {...props}
-      className={className}
-      render={
-        <InputGroup.Button size="xs">
-          <XBoldIcon />
-        </InputGroup.Button>
-      }
-    />
-  )
-}
+const ComboboxClear = ({ className, ...props }: ComboboxPrimitive.Clear.Props) => (
+  <ComboboxPrimitive.Clear
+    {...props}
+    className={className}
+    render={
+      <InputGroup.Button size="xs">
+        <XBoldIcon />
+      </InputGroup.Button>
+    }
+  />
+)
 
 interface ComboboxInputProps extends Omit<ComboboxPrimitive.Input.Props, "className"> {
   className?: string
@@ -51,20 +47,18 @@ const ComboboxInput = ({
   showTrigger = true,
   showClear = false,
   ...props
-}: ComboboxInputProps) => {
-  return (
-    <InputGroup.Root className={className}>
-      <ComboboxPrimitive.Input render={<InputGroup.Input />} disabled={disabled} {...props} />
-      <InputGroup.Addon align="inline-end">
-        {showTrigger && (
-          <ComboboxTrigger render={<InputGroup.Button size="xs" />} disabled={disabled} />
-        )}
-        {showClear && <ComboboxClear disabled={disabled} />}
-      </InputGroup.Addon>
-      {children}
-    </InputGroup.Root>
-  )
-}
+}: ComboboxInputProps) => (
+  <InputGroup.Root className={className}>
+    <ComboboxPrimitive.Input render={<InputGroup.Input />} disabled={disabled} {...props} />
+    <InputGroup.Addon align="inline-end">
+      {showTrigger && (
+        <ComboboxTrigger render={<InputGroup.Button size="xs" />} disabled={disabled} />
+      )}
+      {showClear && <ComboboxClear disabled={disabled} />}
+    </InputGroup.Addon>
+    {children}
+  </InputGroup.Root>
+)
 
 interface ComboboxContentProps
   extends
@@ -81,89 +75,83 @@ const ComboboxContent = ({
   alignOffset = 0,
   anchor,
   ...props
-}: ComboboxContentProps) => {
-  return (
-    <ComboboxPrimitive.Portal>
-      <ComboboxPrimitive.Positioner
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        anchor={anchor}
-        className={styles.positioner}
-      >
-        <ComboboxPrimitive.Popup
-          {...props}
-          data-chips={!!anchor}
-          className={cn(styles.content, props.className)}
-        />
-      </ComboboxPrimitive.Positioner>
-    </ComboboxPrimitive.Portal>
-  )
-}
+}: ComboboxContentProps) => (
+  <ComboboxPrimitive.Portal>
+    <ComboboxPrimitive.Positioner
+      side={side}
+      sideOffset={sideOffset}
+      align={align}
+      alignOffset={alignOffset}
+      anchor={anchor}
+      className={styles.positioner}
+    >
+      <ComboboxPrimitive.Popup
+        {...props}
+        data-chips={!!anchor}
+        className={cn(styles.content, props.className)}
+      />
+    </ComboboxPrimitive.Positioner>
+  </ComboboxPrimitive.Portal>
+)
 
-const ComboboxList = ({ className, ...props }: ComboboxPrimitive.List.Props) => {
-  return <ComboboxPrimitive.List {...props} className={cn(styles.list, className)} />
-}
+const ComboboxList = ({ className, ...props }: ComboboxPrimitive.List.Props) => (
+  <ComboboxPrimitive.List {...props} className={cn(styles.list, className)} />
+)
 
-const ComboboxItem = ({ className, children, ...props }: ComboboxPrimitive.Item.Props) => {
-  return (
-    <ComboboxPrimitive.Item {...props} className={cn(styles.item, className)}>
-      {children}
-      <ComboboxPrimitive.ItemIndicator className={styles.indicator} render={<CheckBoldIcon />} />
-    </ComboboxPrimitive.Item>
-  )
-}
+const ComboboxItem = ({ className, children, ...props }: ComboboxPrimitive.Item.Props) => (
+  <ComboboxPrimitive.Item {...props} className={cn(styles.item, className)}>
+    {children}
+    <ComboboxPrimitive.ItemIndicator className={styles.indicator} render={<CheckBoldIcon />} />
+  </ComboboxPrimitive.Item>
+)
 
-const ComboboxGroup = (props: ComboboxPrimitive.Group.Props) => {
-  return <ComboboxPrimitive.Group {...props} />
-}
+const ComboboxGroup = (props: ComboboxPrimitive.Group.Props) => (
+  <ComboboxPrimitive.Group {...props} />
+)
 
-const ComboboxLabel = ({ className, ...props }: ComboboxPrimitive.GroupLabel.Props) => {
-  return <ComboboxPrimitive.GroupLabel {...props} className={cn(styles.label, className)} />
-}
+const ComboboxLabel = ({ className, ...props }: ComboboxPrimitive.GroupLabel.Props) => (
+  <ComboboxPrimitive.GroupLabel {...props} className={cn(styles.label, className)} />
+)
 
-const ComboboxCollection = (props: ComboboxPrimitive.Collection.Props) => {
-  return <ComboboxPrimitive.Collection {...props} />
-}
+const ComboboxCollection = (props: ComboboxPrimitive.Collection.Props) => (
+  <ComboboxPrimitive.Collection {...props} />
+)
 
-const ComboboxEmpty = ({ className, ...props }: ComboboxPrimitive.Empty.Props) => {
-  return <ComboboxPrimitive.Empty {...props} className={cn(styles.empty, className)} />
-}
+const ComboboxEmpty = ({ className, ...props }: ComboboxPrimitive.Empty.Props) => (
+  <ComboboxPrimitive.Empty {...props} className={cn(styles.empty, className)} />
+)
 
-const ComboboxSeparator = ({ className, ...props }: ComboboxPrimitive.Separator.Props) => {
-  return <ComboboxPrimitive.Separator {...props} className={cn(styles.separator, className)} />
-}
+const ComboboxSeparator = ({ className, ...props }: ComboboxPrimitive.Separator.Props) => (
+  <ComboboxPrimitive.Separator {...props} className={cn(styles.separator, className)} />
+)
 
-const ComboboxChips = ({ className, ...props }: ComboboxPrimitive.Chips.Props) => {
-  return <ComboboxPrimitive.Chips {...props} className={cn(styles.chips, className)} />
-}
+const ComboboxChips = ({ className, ...props }: ComboboxPrimitive.Chips.Props) => (
+  <ComboboxPrimitive.Chips {...props} className={cn(styles.chips, className)} />
+)
 
 interface ComboboxChipProps extends ComboboxPrimitive.Chip.Props {
   showRemove?: boolean
 }
 
-const ComboboxChip = ({ className, children, showRemove = true, ...props }: ComboboxChipProps) => {
-  return (
-    <ComboboxPrimitive.Chip {...props} className={cn(styles.chip, className)}>
-      {children}
-      {showRemove && (
-        <ComboboxPrimitive.ChipRemove
-          className={styles.chipRemove}
-          render={
-            <Button variant="ghost" size="sm">
-              <XBoldIcon />
-            </Button>
-          }
-        />
-      )}
-    </ComboboxPrimitive.Chip>
-  )
-}
+const ComboboxChip = ({ className, children, showRemove = true, ...props }: ComboboxChipProps) => (
+  <ComboboxPrimitive.Chip {...props} className={cn(styles.chip, className)}>
+    {children}
+    {showRemove && (
+      <ComboboxPrimitive.ChipRemove
+        className={styles.chipRemove}
+        render={
+          <Button variant="ghost" size="sm">
+            <XBoldIcon />
+          </Button>
+        }
+      />
+    )}
+  </ComboboxPrimitive.Chip>
+)
 
-const ComboboxChipsInput = ({ className, ...props }: ComboboxPrimitive.Input.Props) => {
-  return <ComboboxPrimitive.Input {...props} className={cn(styles.chipsInput, className)} />
-}
+const ComboboxChipsInput = ({ className, ...props }: ComboboxPrimitive.Input.Props) => (
+  <ComboboxPrimitive.Input {...props} className={cn(styles.chipsInput, className)} />
+)
 
 export const Combobox = {
   Root: ComboboxPrimitive.Root,

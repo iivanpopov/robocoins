@@ -1,8 +1,10 @@
-import { type ReactNode, useCallback, useMemo, useState } from "react"
+import type { ReactNode } from "react"
+import { useCallback, useMemo, useState } from "react"
 import * as v from "valibot"
 
+import type { RegisterDraft } from "../../-schemas"
 import { registerDraft } from "../../-lib/register-draft"
-import { type RegisterDraft, RegisterDraftSchema } from "../../-schemas"
+import { RegisterDraftSchema } from "../../-schemas"
 import { RegisterContext } from "./lib/register-context"
 
 export interface RegisterProviderProps {

@@ -1,1 +1,1 @@
-export { StepView as default } from "./step-view"
+export { StepView } from "./step-view"

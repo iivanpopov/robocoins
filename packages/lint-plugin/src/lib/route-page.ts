@@ -11,7 +11,7 @@ export const isRouteIndexFile = (filename: string, cwd?: string): boolean => {
 }
 
 export const getHookCallName = (expr: ESTree.Expression | null | undefined): string | null => {
-  if (!expr || expr.type !== "CallExpression") {
+  if (expr?.type !== "CallExpression") {
     return null
   }
   if (expr.callee.type === "Identifier" && /^use[A-Z]/.test(expr.callee.name)) {
@@ -31,8 +31,9 @@ export const getPageComponentBody = (node: ESTree.Node): ESTree.BlockStatement |
     node.type !== "VariableDeclarator" ||
     node.id.type !== "Identifier" ||
     !/^[A-Z]/.test(node.id.name)
-  )
+  ) {
     return
+  }
 
   const component = node.init
   if (

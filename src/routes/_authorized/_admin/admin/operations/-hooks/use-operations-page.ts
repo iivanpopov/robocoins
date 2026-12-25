@@ -2,16 +2,13 @@ import { useTranslate } from "@kanjou/react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useRef, useState } from "react"
 
+import type { BalanceChangeReasonsKey, BalanceChangeTypeKey } from "#/api/types"
 import { changeStudentBalanceStudentStudentIdBalanceTransactionsPost } from "#/api/clients/changeStudentBalanceStudentStudentIdBalanceTransactionsPost"
 import { useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost } from "#/api/hooks/useChangeStudentBalanceStudentStudentIdBalanceTransactionsPost"
 import { useGetAllStudentsStudentGet } from "#/api/hooks/useGetAllStudentsStudentGet"
 import { useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
 import { getStudentBalanceByIdStudentStudentIdBalanceGetQueryOptions } from "#/api/hooks/useGetStudentBalanceByIdStudentStudentIdBalanceGet"
-import {
-  type BalanceChangeReasonsKey,
-  BalanceChangeType,
-  type BalanceChangeTypeKey,
-} from "#/api/types"
+import { BalanceChangeType } from "#/api/types"
 import { UKRAINIAN_LOCALE } from "#/routes/-constants"
 import { invalidateStudentBalanceQueries } from "#/routes/_authorized/-lib/invalidate-student-balance-queries"
 import { getStudentTransactionsQueryOptions } from "#/routes/_authorized/_admin/admin/-lib/get-student-transactions-query-options"
@@ -98,7 +95,7 @@ export const useOperationsPage = () => {
     setSelectedIds((currentIds) => {
       const nextIds = new Set(currentIds)
       filteredStudents.forEach((student) => nextIds.add(student.id))
-      return Array.from(nextIds)
+      return [...nextIds]
     })
   }
 
@@ -153,12 +150,7 @@ export const useOperationsPage = () => {
   }
 
   const handleConfirm = () => {
-    if (
-      !pendingOperation ||
-      !pendingOperation.studentIds.length ||
-      isRunningRef.current ||
-      isRunning
-    ) {
+    if (!pendingOperation?.studentIds.length || isRunningRef.current || isRunning) {
       return
     }
 
@@ -284,6 +276,7 @@ export const useOperationsPage = () => {
 
     for (const studentId of studentIds) {
       try {
+        // oxlint-disable-next-line no-await-in-loop
         const response = await changeBalanceMutation.mutateAsync({
           path: { student_id: studentId },
           body: { reason: reasons },
@@ -428,17 +421,15 @@ export const useOperationsPage = () => {
   }
 }
 
-const createPendingResult = (studentId: number, studentName: string): StudentOperationResult => {
-  return {
-    studentId,
-    studentName,
-    status: "pending",
-    balance: null,
-    transactionAmount: null,
-    isSessionError: false,
-    errorMessage: null,
-    isRetryable: false,
-    historyCheck: "idle",
-    isHistoryAcknowledged: false,
-  }
-}
+const createPendingResult = (studentId: number, studentName: string): StudentOperationResult => ({
+  studentId,
+  studentName,
+  status: "pending",
+  balance: null,
+  transactionAmount: null,
+  isSessionError: false,
+  errorMessage: null,
+  isRetryable: false,
+  historyCheck: "idle",
+  isHistoryAcknowledged: false,
+})

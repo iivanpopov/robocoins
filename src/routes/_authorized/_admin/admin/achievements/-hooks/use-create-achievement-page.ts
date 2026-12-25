@@ -1,5 +1,6 @@
+import type { SyntheticEvent } from "react"
 import { useQueryClient } from "@tanstack/react-query"
-import { type SyntheticEvent, useRef, useState } from "react"
+import { useRef, useState } from "react"
 
 import { useCreateCoinEarningAchievementAchievementsPost } from "#/api/hooks/useCreateCoinEarningAchievementAchievementsPost"
 import { getAchievementsAchievementsGetQueryKey } from "#/api/hooks/useGetAchievementsAchievementsGet"
@@ -45,7 +46,6 @@ export const useCreateAchievementPage = () => {
         [{ url: "/student/:student_id/achievements" }],
       ])
     } catch {
-      return
     } finally {
       submissionLockRef.current = false
     }

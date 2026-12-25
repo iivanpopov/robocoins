@@ -10,10 +10,10 @@ import { EffectPicker } from "#/routes/-components/effect-picker"
 import { InlineError } from "#/routes/-components/inline-error"
 import { UserAvatar } from "#/routes/-components/user-avatar"
 
-import {
-  type ProfileEditorTab,
-  type ProfileField,
-  type ProfileFieldSaveState,
+import type {
+  ProfileEditorTab,
+  ProfileField,
+  ProfileFieldSaveState,
 } from "../../-lib/profile-editor"
 
 import styles from "./profile-editor.module.css"
@@ -61,7 +61,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
             props.onSaveNickname()
           }}
         >
-          <Field>
+          <Field.Root>
             <Field.Label htmlFor="profile-nickname">{t("profile.edit.nickname.label")}</Field.Label>
             <div className={styles.nicknameRow}>
               <Input
@@ -115,7 +115,7 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
                 </Popover.Root>
               )}
             </div>
-          </Field>
+          </Field.Root>
           {props.fieldSaveStates.nickname === "error" && (
             <InlineError>
               {props.isNicknameEmpty && t("profile.edit.nickname.required")}

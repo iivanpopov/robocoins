@@ -43,7 +43,7 @@ export const useGroupDetailsPage = () => {
   const isNotFound = isNotFoundError(groupData.groupQuery.error)
   const rawError =
     groupData.groupQuery.error ?? groupData.coursesQuery.error ?? usersQuery.error ?? null
-  const error = !isNotFound ? rawError : null
+  const error = isNotFound ? null : rawError
   const isError = !!error
 
   return {

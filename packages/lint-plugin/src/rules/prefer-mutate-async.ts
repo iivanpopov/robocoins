@@ -1,4 +1,5 @@
-import { defineRule, type ESTree } from "@oxlint/plugins"
+import type { ESTree } from "@oxlint/plugins"
+import { defineRule } from "@oxlint/plugins"
 
 import { getCalleeName } from "../lib/naming"
 
@@ -72,7 +73,7 @@ export const preferMutateAsyncRule = defineRule({
 
         if (node.callee.property.name === "mutateAsync") {
           const optionsArg = node.arguments[1]
-          if (optionsArg && optionsArg.type === "ObjectExpression") {
+          if (optionsArg?.type === "ObjectExpression") {
             reportForbiddenCallbacks(optionsArg, (propNode, name) => {
               context.report({
                 node: propNode,
@@ -90,7 +91,7 @@ export const preferMutateAsyncRule = defineRule({
       }
 
       const firstArg = node.arguments[0]
-      if (!firstArg || firstArg.type !== "ObjectExpression") {
+      if (firstArg?.type !== "ObjectExpression") {
         return
       }
 
@@ -99,7 +100,7 @@ export const preferMutateAsyncRule = defineRule({
           ? firstArg
           : (() => {
               const mutationProp = findProperty(firstArg, "mutation")
-              if (mutationProp && mutationProp.value.type === "ObjectExpression") {
+              if (mutationProp?.value.type === "ObjectExpression") {
                 return mutationProp.value
               }
               return null

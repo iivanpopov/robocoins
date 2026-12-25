@@ -30,7 +30,7 @@ export const Route = createFileRoute("/_authorized/_student/history/")({
   loader: async (props) => {
     await queryClient
       .infiniteQuery(getRewardHistoryQueryOptions(props.context.user.id))
-      .catch(() => undefined)
+      .catch(() => {})
   },
   component: HistoryPage,
 })

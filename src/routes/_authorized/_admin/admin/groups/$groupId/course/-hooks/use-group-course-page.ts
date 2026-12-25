@@ -57,7 +57,7 @@ export const useGroupCoursePage = () => {
   const isUnchanged = !!groupData.group && courseId === String(groupData.group.course_id)
   const isNotFound = isNotFoundError(groupData.groupQuery.error)
   const rawError = groupData.groupQuery.error ?? groupData.coursesQuery.error ?? null
-  const error = !isNotFound ? rawError : null
+  const error = isNotFound ? null : rawError
 
   const selectedCourse =
     groupData.coursesQuery.data?.find((course) => course.id === selectedCourseId) ?? null

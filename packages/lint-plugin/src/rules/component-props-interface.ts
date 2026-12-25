@@ -1,4 +1,5 @@
-import { defineRule, type ESTree } from "@oxlint/plugins"
+import type { ESTree } from "@oxlint/plugins"
+import { defineRule } from "@oxlint/plugins"
 
 import { isComponentFunction } from "../lib/component"
 
@@ -16,8 +17,9 @@ export const componentPropsInterfaceRule = defineRule({
         !/\.[jt]sx$/.test(context.filename) ||
         /\.(?:test|browser)\.[jt]sx$/.test(context.filename) ||
         !isComponentFunction(node)
-      )
+      ) {
         return
+      }
 
       const firstParam = node.params[0]
       const parameter = firstParam?.type === "AssignmentPattern" ? firstParam.left : firstParam

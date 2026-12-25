@@ -1,4 +1,5 @@
-import { memo, type Ref, useId } from "react"
+import type { Ref } from "react"
+import { memo, useId } from "react"
 
 const STRIPS = [
   { x: 0, width: 50, top: 36, bottom: 944 },
@@ -18,6 +19,7 @@ const STRIPS = [
 ]
 
 const STARS = Array.from({ length: 150 }, (_, i) => ({
+  id: i,
   x: (i * 137.508) % 600,
   y: (i * 219.73) % 1000,
   radius: 0.45 + (i % 4) * 0.3,
@@ -77,7 +79,13 @@ export const SpaceBackground = memo(
     const nebulaStartColor = isLight ? "#f5d81a" : "#27354c"
     const nebulaStartOpacity = isLight ? "0.09" : "0.55"
     const nebulaEndColor = isLight ? "#ffffff" : "#050608"
-    const backgroundFill = isLight ? "#ffffff" : variant === "shop" ? "#12151e" : "#050608"
+    let backgroundFill = "#050608"
+    if (isLight) backgroundFill = "#ffffff"
+    else if (variant === "shop") backgroundFill = "#12151e"
+
+    let orbits: typeof SHOP_ORBITS = []
+    if (variant === "shop") orbits = SHOP_ORBITS
+    else if (variant === "profile") orbits = PROFILE_ORBITS
 
     return (
       <svg
@@ -112,7 +120,7 @@ export const SpaceBackground = memo(
             <stop offset="1" stopColor="#647287" stopOpacity="0" />
           </linearGradient>
           <pattern id={`${id}-stars`} width="600" height="1000" patternUnits="userSpaceOnUse">
-            {STARS.map((star, i) => {
+            {STARS.map((star) => {
               const neutralColor = isLight ? "#010101" : "#e5edff"
               const accentColor = isLight ? "#e0be00" : "#f5d81a"
               const dotOpacity = isLight ? star.opacity * 0.24 : star.opacity
@@ -120,26 +128,26 @@ export const SpaceBackground = memo(
                 ? Math.min(0.45, star.opacity * 0.55)
                 : Math.min(0.95, star.opacity + 0.3)
 
-              if (isGraphicSky && i % 15 === 0) {
-                const size = 4.5 + (i % 3) * 1.5
-                const fill = i % 30 === 0 ? accentColor : neutralColor
-                const opacity = i % 30 === 0 && isLight ? 0.65 : shapeOpacity
+              if (isGraphicSky && star.id % 15 === 0) {
+                const size = 4.5 + (star.id % 3) * 1.5
+                const fill = star.id % 30 === 0 ? accentColor : neutralColor
+                const opacity = star.id % 30 === 0 && isLight ? 0.65 : shapeOpacity
                 return (
                   <path
-                    key={i}
+                    key={star.id}
                     d={`M${star.x} ${star.y - size}L${star.x + size * 0.28} ${star.y - size * 0.28}L${star.x + size} ${star.y}L${star.x + size * 0.28} ${star.y + size * 0.28}L${star.x} ${star.y + size}L${star.x - size * 0.28} ${star.y + size * 0.28}L${star.x - size} ${star.y}L${star.x - size * 0.28} ${star.y - size * 0.28}Z`}
                     fill={fill}
                     opacity={opacity}
                   />
                 )
               }
-              if (isGraphicSky && i % 11 === 0) {
-                const size = 3 + (i % 2) * 1.5
-                const stroke = i % 22 === 0 ? accentColor : neutralColor
-                const opacity = i % 22 === 0 && isLight ? 0.55 : shapeOpacity
+              if (isGraphicSky && star.id % 11 === 0) {
+                const size = 3 + (star.id % 2) * 1.5
+                const stroke = star.id % 22 === 0 ? accentColor : neutralColor
+                const opacity = star.id % 22 === 0 && isLight ? 0.55 : shapeOpacity
                 return (
                   <path
-                    key={i}
+                    key={star.id}
                     d={`M${star.x - size} ${star.y}H${star.x + size}M${star.x} ${star.y - size}V${star.y + size}`}
                     stroke={stroke}
                     strokeWidth="1.4"
@@ -148,10 +156,10 @@ export const SpaceBackground = memo(
                   />
                 )
               }
-              const circleFill = isGraphicSky && i % 19 === 0 ? accentColor : neutralColor
+              const circleFill = isGraphicSky && star.id % 19 === 0 ? accentColor : neutralColor
               return (
                 <circle
-                  key={i}
+                  key={star.id}
                   cx={star.x}
                   cy={star.y}
                   r={star.radius}
@@ -197,9 +205,9 @@ export const SpaceBackground = memo(
         <g clipPath={clipPath}>
           <path fill={backgroundFill} d="M-600-1000h1800v3000H-600z" />
           {!isLight &&
-            NEBULAE[variant].map((nebula, i) => (
+            NEBULAE[variant].map((nebula) => (
               <ellipse
-                key={i}
+                key={`${nebula.x}-${nebula.y}`}
                 cx={nebula.x}
                 cy={nebula.y}
                 rx={nebula.radiusX}
@@ -208,21 +216,19 @@ export const SpaceBackground = memo(
                 fill={`url(#${id}-nebula)`}
               />
             ))}
-          {(variant === "shop" ? SHOP_ORBITS : variant === "profile" ? PROFILE_ORBITS : []).map(
-            (orbit) => (
-              <circle
-                key={orbit.r}
-                cx={orbit.cx}
-                cy={orbit.cy}
-                r={orbit.r}
-                fill="none"
-                stroke={orbit.stroke}
-                strokeWidth="1.5"
-                strokeDasharray={orbit.dash}
-                opacity={orbit.opacity}
-              />
-            ),
-          )}
+          {orbits.map((orbit) => (
+            <circle
+              key={orbit.r}
+              cx={orbit.cx}
+              cy={orbit.cy}
+              r={orbit.r}
+              fill="none"
+              stroke={orbit.stroke}
+              strokeWidth="1.5"
+              strokeDasharray={orbit.dash}
+              opacity={orbit.opacity}
+            />
+          ))}
           <path fill={`url(#${id}-stars)`} d="M-600-1000h1800v3000H-600z" />
         </g>
       </svg>

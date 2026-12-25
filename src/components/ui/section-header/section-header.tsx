@@ -9,8 +9,8 @@ export interface SectionHeaderRootProps extends useRender.ComponentProps<"header
   align?: "start" | "center"
 }
 
-const Root = ({ align = "center", className, render, ...props }: SectionHeaderRootProps) => {
-  return useRender({
+const Root = ({ align = "center", className, render, ...props }: SectionHeaderRootProps) =>
+  useRender({
     defaultTagName: "header",
     render,
     props: {
@@ -19,20 +19,19 @@ const Root = ({ align = "center", className, render, ...props }: SectionHeaderRo
       className: cn(styles.root, className),
     },
   })
-}
 
 export interface SectionHeaderHeadingProps extends ComponentProps<"div"> {}
 
-const Heading = ({ className, ...props }: SectionHeaderHeadingProps) => {
-  return <div {...props} className={cn(styles.heading, className)} />
-}
+const Heading = ({ className, ...props }: SectionHeaderHeadingProps) => (
+  <div {...props} className={cn(styles.heading, className)} />
+)
 
 export interface SectionHeaderTitleProps extends useRender.ComponentProps<"h2"> {
   size?: "sm" | "md"
 }
 
-const Title = ({ size = "md", className, render, ...props }: SectionHeaderTitleProps) => {
-  return useRender({
+const Title = ({ size = "md", className, render, ...props }: SectionHeaderTitleProps) =>
+  useRender({
     defaultTagName: "h2",
     render,
     props: {
@@ -41,18 +40,17 @@ const Title = ({ size = "md", className, render, ...props }: SectionHeaderTitleP
       className: cn(styles.title, className),
     },
   })
-}
 
 export interface SectionHeaderDescriptionProps extends ComponentProps<"p"> {}
 
-const Description = ({ className, ...props }: SectionHeaderDescriptionProps) => {
-  return <p {...props} className={cn(styles.description, className)} />
-}
+const Description = ({ className, ...props }: SectionHeaderDescriptionProps) => (
+  <p {...props} className={cn(styles.description, className)} />
+)
 
 export interface SectionHeaderActionProps extends useRender.ComponentProps<"div"> {}
 
-const Action = ({ className, render, ...props }: SectionHeaderActionProps) => {
-  return useRender({
+const Action = ({ className, render, ...props }: SectionHeaderActionProps) =>
+  useRender({
     defaultTagName: "div",
     render,
     props: {
@@ -60,7 +58,6 @@ const Action = ({ className, render, ...props }: SectionHeaderActionProps) => {
       className: cn(styles.action, className),
     },
   })
-}
 
 export const SectionHeader = {
   Root,

@@ -14,13 +14,11 @@ export const IconButton = ({
   size = "md",
   className,
   ...props
-}: IconButtonProps) => {
-  return (
-    <ButtonPrimitive
-      data-ui-size={size}
-      data-variant={variant}
-      {...props}
-      className={cn(styles.button, className)}
-    />
-  )
-}
+}: IconButtonProps) => (
+  <ButtonPrimitive
+    data-ui-size={size}
+    data-variant={variant}
+    {...props}
+    className={cn(styles.button, className)}
+  />
+)

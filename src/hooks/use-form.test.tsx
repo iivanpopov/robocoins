@@ -3,7 +3,8 @@ import { act, renderHook } from "@testing-library/react"
 import * as v from "valibot"
 import { expect, it, vi } from "vite-plus/test"
 
-import { useForm, type UseFormOptions } from "./use-form"
+import type { UseFormOptions } from "./use-form"
+import { useForm } from "./use-form"
 
 interface ProfileValues {
   first: string
@@ -21,13 +22,13 @@ const ProfileSchema = v.object({
 })
 
 const createDeferred = () => {
-  let resolve!: () => void
-  let reject!: (reason?: unknown) => void
-  const promise = new Promise<void>((res, rej) => {
-    resolve = res
-    reject = rej
+  let resolveDeferred!: () => void
+  let rejectDeferred!: (reason?: unknown) => void
+  const promise = new Promise<void>((resolve, reject) => {
+    resolveDeferred = resolve
+    rejectDeferred = reject
   })
-  return { promise, resolve, reject }
+  return { promise, resolve: resolveDeferred, reject: rejectDeferred }
 }
 
 it("Should initialize with initial values, empty metadata, and idle submit state", () => {
@@ -467,15 +468,15 @@ it("Should prevent default event on handleSubmit and work when called without an
     }),
   )
 
-  const preventDefault = vi.fn()
+  const preventDefault = vi.fn<() => void>()
   const syntheticEvent = { preventDefault } as unknown as BaseSyntheticEvent
-  const onValid = vi.fn()
+  const onValid = vi.fn<(values: ProfileValues, event?: BaseSyntheticEvent) => void>()
 
   await act(async () => {
     await result.current.handleSubmit(onValid)(syntheticEvent)
   })
 
-  expect(preventDefault).toHaveBeenCalledTimes(1)
+  expect(preventDefault).toHaveBeenCalledOnce()
   expect(onValid).toHaveBeenCalledWith({ first: "Ada", last: "Lovelace" }, syntheticEvent)
 
   await act(async () => {
@@ -483,7 +484,7 @@ it("Should prevent default event on handleSubmit and work when called without an
   })
 
   expect(onValid).toHaveBeenCalledTimes(2)
-  expect(onValid).toHaveBeenLastCalledWith({ first: "Ada", last: "Lovelace" }, undefined)
+  expect(onValid.mock.lastCall).toStrictEqual([{ first: "Ada", last: "Lovelace" }, undefined])
 })
 
 it("Should submit raw values to onValid when schema is omitted", async () => {
@@ -492,7 +493,7 @@ it("Should submit raw values to onValid when schema is omitted", async () => {
       initialValues: { first: "  Ada  ", last: "Lovelace" },
     }),
   )
-  const onValid = vi.fn()
+  const onValid = vi.fn<(values: ProfileValues, event?: BaseSyntheticEvent) => void>()
 
   await act(async () => {
     await result.current.handleSubmit(onValid)()
@@ -509,7 +510,7 @@ it("Should pass schema-transformed values to onValid and clear stale errors", as
       schema: ProfileSchema,
     }),
   )
-  const onValid = vi.fn()
+  const onValid = vi.fn<(values: ProfileValues, event?: BaseSyntheticEvent) => void>()
 
   act(() => {
     result.current.setError("first", "stale-error")
@@ -530,9 +531,12 @@ it("Should populate first issue per field, call onInvalid, and skip onValid when
       schema: ProfileSchema,
     }),
   )
-  const onValid = vi.fn()
-  const onInvalid = vi.fn()
-  const syntheticEvent = { preventDefault: vi.fn() } as unknown as BaseSyntheticEvent
+  const onValid = vi.fn<(values: ProfileValues, event?: BaseSyntheticEvent) => void>()
+  const onInvalid =
+    vi.fn<
+      (errors: Partial<Record<keyof ProfileValues, string>>, event?: BaseSyntheticEvent) => void
+    >()
+  const syntheticEvent = { preventDefault: vi.fn<() => void>() } as unknown as BaseSyntheticEvent
 
   await act(async () => {
     await result.current.handleSubmit(onValid, onInvalid)(syntheticEvent)
@@ -567,8 +571,11 @@ it("Should skip onValid and call onInvalid when schema fails with a root-level i
       schema: RootCheckSchema,
     }),
   )
-  const onValid = vi.fn()
-  const onInvalid = vi.fn()
+  const onValid = vi.fn<(values: ProfileValues, event?: BaseSyntheticEvent) => void>()
+  const onInvalid =
+    vi.fn<
+      (errors: Partial<Record<keyof ProfileValues, string>>, event?: BaseSyntheticEvent) => void
+    >()
 
   await act(async () => {
     await result.current.handleSubmit(onValid, onInvalid)()
@@ -585,7 +592,7 @@ it("Should submit the latest values updated synchronously before handleSubmit", 
       schema: ProfileSchema,
     }),
   )
-  const onValid = vi.fn()
+  const onValid = vi.fn<(values: ProfileValues, event?: BaseSyntheticEvent) => void>()
 
   await act(async () => {
     result.current.handleChange("first", "Ada")
@@ -624,11 +631,13 @@ it("Should toggle isSubmitting across async onValid and reset it on rejection", 
   let rejectedError: unknown
 
   act(() => {
-    submitPromise = result.current
-      .handleSubmit(() => failureDeferred.promise)()
-      .catch((error) => {
+    submitPromise = (async () => {
+      try {
+        await result.current.handleSubmit(() => failureDeferred.promise)()
+      } catch (error) {
         rejectedError = error
-      })
+      }
+    })()
   })
 
   expect(result.current.isSubmitting).toBe(true)
@@ -654,7 +663,10 @@ it("Should toggle isSubmitting across async onInvalid and reset it on rejection"
   let submitPromise: Promise<void> | undefined
 
   act(() => {
-    submitPromise = result.current.handleSubmit(vi.fn(), () => successDeferred.promise)()
+    submitPromise = result.current.handleSubmit(
+      vi.fn<() => void>(),
+      () => successDeferred.promise,
+    )()
   })
 
   expect(result.current.isSubmitting).toBe(true)
@@ -670,11 +682,13 @@ it("Should toggle isSubmitting across async onInvalid and reset it on rejection"
   let rejectedError: unknown
 
   act(() => {
-    submitPromise = result.current
-      .handleSubmit(vi.fn(), () => failureDeferred.promise)()
-      .catch((error) => {
+    submitPromise = (async () => {
+      try {
+        await result.current.handleSubmit(vi.fn<() => void>(), () => failureDeferred.promise)()
+      } catch (error) {
         rejectedError = error
-      })
+      }
+    })()
   })
 
   expect(result.current.isSubmitting).toBe(true)
@@ -704,7 +718,7 @@ it("Should map nested object and array schema issues to their top-level field ke
     }),
   )
 
-  const onValid = vi.fn()
+  const onValid = vi.fn<() => void>()
 
   await act(async () => {
     await result.current.handleSubmit(onValid)()
@@ -751,8 +765,8 @@ it("Should validate the latest value updated synchronously before handleBlur", (
 })
 
 it("Should invoke the latest onChange callback with next values on handleChange", () => {
-  const firstOnChange = vi.fn()
-  const secondOnChange = vi.fn()
+  const firstOnChange = vi.fn<(values: ProfileValues) => void>()
+  const secondOnChange = vi.fn<(values: ProfileValues) => void>()
 
   const { result, rerender } = renderHook(
     (props: UseFormOptions<ProfileValues>) => useForm(props),
@@ -779,7 +793,7 @@ it("Should invoke the latest onChange callback with next values on handleChange"
     result.current.handleChange("last", "Hopper")
   })
 
-  expect(firstOnChange).toHaveBeenCalledTimes(1)
+  expect(firstOnChange).toHaveBeenCalledOnce()
   expect(secondOnChange).toHaveBeenCalledWith({ first: "Grace", last: "Hopper" })
 })
 
@@ -811,7 +825,7 @@ it("Should use updated schema and shouldValidateOnChange after rerender", async 
 
   expect(result.current.errors).toStrictEqual({ first: "first-min-5" })
 
-  const onValid = vi.fn()
+  const onValid = vi.fn<() => void>()
   await act(async () => {
     await result.current.handleSubmit(onValid)()
   })
@@ -869,9 +883,9 @@ it("Should ignore concurrent handleSubmit calls while submission is in flight", 
   )
 
   const deferred = createDeferred()
-  const onValid = vi.fn(() => deferred.promise)
-  const firstPreventDefault = vi.fn()
-  const secondPreventDefault = vi.fn()
+  const onValid = vi.fn<() => Promise<void>>(() => deferred.promise)
+  const firstPreventDefault = vi.fn<() => void>()
+  const secondPreventDefault = vi.fn<() => void>()
   const firstEvent = { preventDefault: firstPreventDefault } as unknown as BaseSyntheticEvent
   const secondEvent = { preventDefault: secondPreventDefault } as unknown as BaseSyntheticEvent
 
@@ -888,9 +902,9 @@ it("Should ignore concurrent handleSubmit calls while submission is in flight", 
     await secondPromise
   })
 
-  expect(firstPreventDefault).toHaveBeenCalledTimes(1)
-  expect(secondPreventDefault).toHaveBeenCalledTimes(1)
-  expect(onValid).toHaveBeenCalledTimes(1)
+  expect(firstPreventDefault).toHaveBeenCalledOnce()
+  expect(secondPreventDefault).toHaveBeenCalledOnce()
+  expect(onValid).toHaveBeenCalledOnce()
   expect(result.current.isSubmitting).toBe(true)
 
   await act(async () => {

@@ -84,7 +84,7 @@ const StudentEditPage = () => {
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>{t("settings.section.account")}</h2>
             <Field.Group>
-              <Field>
+              <Field.Root>
                 <Field.Label htmlFor="student-edit-nickname">
                   {t("field.nickname.label")}
                 </Field.Label>
@@ -137,8 +137,8 @@ const StudentEditPage = () => {
                 {mutations.nickname.isError && (
                   <InlineError>{t("student.edit.nickname.error")}</InlineError>
                 )}
-              </Field>
-              <Field>
+              </Field.Root>
+              <Field.Root>
                 <Field.Label htmlFor="student-edit-password">{t("settings.password")}</Field.Label>
                 <div className={styles.passwordRow}>
                   <InputGroup.Root>
@@ -189,8 +189,8 @@ const StudentEditPage = () => {
                     {t("student.password.regenerate.error")}
                   </InlineError>
                 )}
-              </Field>
-              <Field>
+              </Field.Root>
+              <Field.Root>
                 <Field.Label>{t("profile.edit.personalization")}</Field.Label>
                 <div className={styles.personalization}>
                   <div
@@ -248,7 +248,7 @@ const StudentEditPage = () => {
                     </InlineError>
                   )}
                 </div>
-              </Field>
+              </Field.Root>
             </Field.Group>
             <AlertDialog.Root
               open={state.isPasswordDialogOpen}
@@ -320,7 +320,7 @@ export const Route = createFileRoute("/_authorized/_teacher/student/$studentId/e
 
     const [groups] = await Promise.all([
       queryClient.query(getTeacherGroupsTeacherGroupsGetQueryOptions()),
-      queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => undefined),
+      queryClient.query(getCoursesCourseGetQueryOptions()).catch(() => {}),
     ])
     const isStudentAccessible = student.group_ids.some((groupId) =>
       groups.some((group) => group.id === groupId),
@@ -333,7 +333,7 @@ export const Route = createFileRoute("/_authorized/_teacher/student/$studentId/e
           path: { student_id: props.params.studentId },
         }),
       )
-      .catch(() => undefined)
+      .catch(() => {})
   },
   notFoundComponent: StudentNotFound,
   component: StudentEditPage,

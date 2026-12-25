@@ -1,3 +1,1 @@
-export const formatSignedAmount = (amount: number) => {
-  return `${amount < 0 ? "−" : "+"}${Math.abs(amount)}`
-}
+export const formatSignedAmount = (amount: number) => `${amount < 0 ? "−" : "+"}${Math.abs(amount)}`

@@ -1,11 +1,13 @@
+import type { ReactNode } from "react"
 import { useTranslate } from "@kanjou/react"
-import { createContext, type ReactNode, use, useMemo } from "react"
+import { createContext, use, useMemo } from "react"
 
 import type { CourseCategoryKey } from "#/api/types"
+import type { CourseCategoryFilter } from "#/routes/-constants"
 import { ChipGroup } from "#/components/ui"
 import { cn } from "#/lib/cn"
 import { ThemedChip } from "#/routes/-components/themed-chip"
-import { ALL_COURSE_CATEGORIES, type CourseCategoryFilter } from "#/routes/-constants"
+import { ALL_COURSE_CATEGORIES } from "#/routes/-constants"
 
 import { COURSE_CATEGORIES } from "../../-constants"
 
@@ -16,10 +18,14 @@ interface CourseCategoryChipsContextValue {
   onSelect: (category: CourseCategoryFilter) => void
 }
 
-const CourseCategoryChipsContext = createContext<CourseCategoryChipsContextValue>(null!)
+const CourseCategoryChipsContext = createContext<CourseCategoryChipsContextValue | null>(null)
 
 const useCourseCategoryChipsContext = () => {
-  return use(CourseCategoryChipsContext)
+  const context = use(CourseCategoryChipsContext)
+  if (!context) {
+    throw new Error("CourseCategoryChips components must be used within CourseCategoryChips.Root")
+  }
+  return context
 }
 
 export interface CourseCategoryChipsRootProps<

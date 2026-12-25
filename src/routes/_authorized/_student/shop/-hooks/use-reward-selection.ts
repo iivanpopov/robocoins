@@ -1,4 +1,5 @@
-import { type AnimationEvent, useEffect, useRef, useState } from "react"
+import type { AnimationEvent } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import type { RewardResponse } from "#/api/types/RewardResponse"
 import { prefersReducedMotion } from "#/lib/motion"
@@ -85,9 +86,7 @@ export const useRewardSelection = (onAnimate: AnimateCamera) => {
     setSelection({ phase: "idle", reward: null })
   }
 
-  const handleIsBlocked = () => {
-    return phaseRef.current !== "idle"
-  }
+  const handleIsBlocked = () => phaseRef.current !== "idle"
 
   return {
     selection,

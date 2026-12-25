@@ -173,6 +173,24 @@ export const ClassModGood = () => {
 
   writeFixture("src/lib/legacy-directive.ts", `// @unocss-include\nexport const value = 1`)
   writeFixture(
+    "src/lib/file-disable-bad.ts",
+    `/* oxlint-disable no-console */
+// oxlint-disable no-alert
+// eslint-disable no-debugger
+/* oxlint-enable no-console */
+export const badDisable = 1 // oxlint-disable-line no-console
+export const badEslintLine = 2 // eslint-disable-line no-console
+`,
+  )
+  writeFixture(
+    "src/lib/file-disable-good.ts",
+    `// oxlint-disable-next-line no-console
+export const goodOxlint = 1
+// eslint-disable-next-line no-console
+export const goodEslint = 2
+`,
+  )
+  writeFixture(
     "src/lib/comments-valid.ts",
     `/** Public helper contract. */
 export const validCommented = () => {
@@ -545,7 +563,7 @@ afterAll(() => {
   }
 })
 
-it("exports architecture, style, and combined presets covering all 22 rules without overlap", () => {
+it("exports architecture, style, and combined presets covering all 23 rules without overlap", () => {
   const allPluginRules = Object.keys(plugin.rules).map((rule) => `robocoins/${rule}`)
   const archRules = Object.keys(robocoinsArchitectureConfig.rules ?? {}).filter((rule) =>
     rule.startsWith("robocoins/"),
@@ -557,7 +575,7 @@ it("exports architecture, style, and combined presets covering all 22 rules with
     rule.startsWith("robocoins/"),
   )
 
-  expect(allPluginRules).toHaveLength(22)
+  expect(allPluginRules).toHaveLength(23)
   expect(archRules.filter((rule) => styleRules.includes(rule))).toEqual([])
   expect([...archRules, ...styleRules].toSorted()).toEqual(allPluginRules.toSorted())
   expect(combinedRules.toSorted()).toEqual(allPluginRules.toSorted())
@@ -627,6 +645,12 @@ it("enforces no-comments while allowing WHY comments and JSDoc", () => {
   expect(getRuleCodes("src/lib/legacy-directive.ts")).toContain("robocoins(no-comments)")
   const badCodes = getRuleCodes("src/components/comments-invalid/comments-invalid.tsx")
   expect(badCodes.filter((code) => code === "robocoins(no-comments)")).toHaveLength(3)
+})
+
+it("enforces no-file-disable allowing only disable-next-line directives", () => {
+  const badCodes = getRuleCodes("src/lib/file-disable-bad.ts")
+  expect(badCodes.filter((code) => code === "robocoins(no-file-disable)")).toHaveLength(6)
+  expect(getRuleCodes("src/lib/file-disable-good.ts")).toEqual([])
 })
 
 it("enforces no-jsx-ternary in JSX children while allowing prop ternaries", () => {

@@ -1,6 +1,6 @@
 import type { FocusEvent, MouseEvent } from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { useNavigate, useRouter } from "@tanstack/react-router"
+import { getRouteApi, useNavigate, useRouter } from "@tanstack/react-router"
 import {
   useCallback,
   useEffect,
@@ -23,7 +23,6 @@ import {
 } from "#/api/hooks/useGetStudentRewardProgressStudentStudentIdRewardProgressGet"
 import { invalidateQueries } from "#/lib/invalidate-queries"
 
-import { Route } from ".."
 import { getStarPositions } from "../-lib/star-positions"
 import {
   getStudentRewardCategoriesQueryOptions,
@@ -34,15 +33,17 @@ import { useDraggableMap } from "./use-draggable-map"
 import { useMapAnimation } from "./use-map-animation"
 import { useRewardSelection } from "./use-reward-selection"
 
+const shopRoute = getRouteApi("/_authorized/_student/shop/")
+
 export const useShopPage = () => {
-  const galaxy = Route.useLoaderData()
-  const context = Route.useRouteContext()
-  const search = Route.useSearch()
+  const galaxy = shopRoute.useLoaderData()
+  const context = shopRoute.useRouteContext()
+  const search = shopRoute.useSearch()
   const navigate = useNavigate()
   const router = useRouter()
   const queryClient = useQueryClient()
 
-  const starsRef = useRef<(ReturnType<typeof getStarPositions>[number] & { glow: number })[]>([])
+  const starsRef = useRef<Array<ReturnType<typeof getStarPositions>[number] & { glow: number }>>([])
   const rewardBackRef = useRef<HTMLButtonElement>(null)
   const selectedStarRef = useRef<HTMLButtonElement | null>(null)
   const [view, setView] = useState<"galaxy" | "list">("galaxy")
@@ -86,7 +87,9 @@ export const useShopPage = () => {
   const starPositions = useMemo(() => {
     const maximumPrice = rewards.reduce((maximum, reward) => Math.max(maximum, reward.price), 1)
     return getStarPositions(rewards, galaxy.seed).map((star) => ({
-      ...star,
+      reward: star.reward,
+      x: star.x,
+      y: star.y,
       glow: Math.max(0, star.reward.price) / maximumPrice,
     }))
   }, [rewards, galaxy.seed])
@@ -101,8 +104,9 @@ export const useShopPage = () => {
   }, [starPositions])
 
   useEffect(() => {
-    if (rewardSelection.selection.phase === "open")
+    if (rewardSelection.selection.phase === "open") {
       rewardBackRef.current?.focus({ preventScroll: true })
+    }
     if (rewardSelection.selection.phase === "idle" && selectedStarRef.current) {
       selectedStarRef.current.focus({ preventScroll: true })
       selectedStarRef.current = null
@@ -159,8 +163,9 @@ export const useShopPage = () => {
       !goalQuery.isSuccess ||
       !categoriesQuery.isSuccess ||
       !rewardsQuery.isSuccess
-    )
+    ) {
       return
+    }
     if (reward.id === currentGoalId) {
       setConfirmedGoalId(reward.id)
       return
@@ -186,9 +191,7 @@ export const useShopPage = () => {
       if (search.from === "goal") {
         void navigate({ to: "/", viewTransition: { types: ["slide-backward"] } })
       }
-    } catch {
-      return
-    }
+    } catch {}
   }
 
   const handleRetryCatalog = () => {
@@ -206,20 +209,17 @@ export const useShopPage = () => {
 
   const selectedReward = rewardSelection.selection.reward
   const currentGoalId = goalQuery.data?.current_goal?.id ?? null
-  const isCurrentGoal = !!(selectedReward && selectedReward.id === currentGoalId)
+  const isCurrentGoal = selectedReward?.id === currentGoalId
   const isGoalBusy =
     goalMutation.isPending ||
     goalQuery.isFetching ||
     !goalQuery.isSuccess ||
     !categoriesQuery.isSuccess ||
     !rewardsQuery.isSuccess
-  const goalAction = goalQuery.isPending
-    ? "loading"
-    : goalMutation.isPending
-      ? "saving"
-      : isCurrentGoal
-        ? "current"
-        : "select"
+  let goalAction: "loading" | "saving" | "current" | "select" = "select"
+  if (goalQuery.isPending) goalAction = "loading"
+  else if (goalMutation.isPending) goalAction = "saving"
+  else if (isCurrentGoal) goalAction = "current"
 
   const setRewardBack = useCallback((node: HTMLButtonElement | null) => {
     rewardBackRef.current = node
@@ -252,8 +252,7 @@ export const useShopPage = () => {
       isGoalSaving: goalMutation.isPending,
       goalAction,
       isGoalError: goalMutation.isError || goalQuery.isError,
-      isGoalSuccess:
-        goalMutation.isSuccess || !!(selectedReward && confirmedGoalId === selectedReward.id),
+      isGoalSuccess: goalMutation.isSuccess || confirmedGoalId === selectedReward?.id,
     },
     functions: {
       handlePointerDown: draggableMap.handlePointerDown,

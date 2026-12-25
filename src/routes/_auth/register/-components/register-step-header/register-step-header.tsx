@@ -12,6 +12,10 @@ import { TOTAL_REGISTER_STEPS } from "../../-constants"
 
 import styles from "./register-step-header.module.css"
 
+const DEFAULT_VIEW_TRANSITION: ComponentProps<typeof Link>["viewTransition"] = {
+  types: ["slide-backward"],
+}
+
 interface RegisterStepHeaderProps {
   title: string
   description?: string
@@ -21,7 +25,7 @@ interface RegisterStepHeaderProps {
 }
 
 export const RegisterStepHeader = ({
-  viewTransition = { types: ["slide-backward"] },
+  viewTransition = DEFAULT_VIEW_TRANSITION,
   step,
   backSearch,
   title,

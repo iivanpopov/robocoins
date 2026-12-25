@@ -1,6 +1,7 @@
 import { useTranslate } from "@kanjou/react"
 
-import { type Avatar, AVATARS } from "#/routes/-constants"
+import type { Avatar } from "#/routes/-constants"
+import { AVATARS } from "#/routes/-constants"
 
 export interface UseAvatarPickerOptions {
   value: Avatar

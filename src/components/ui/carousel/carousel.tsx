@@ -1,16 +1,18 @@
+import type { ComponentProps, KeyboardEvent } from "react"
 import useEmblaCarousel from "embla-carousel-react"
-import { type ComponentProps, type KeyboardEvent, useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
 import { usePrefersReducedMotion } from "#/hooks/use-reduced-motion"
 import { cn } from "#/lib/cn"
 import { prefersReducedMotion } from "#/lib/motion"
 
+import type { CarouselApi } from "./lib/carousel-context"
 import { useCarousel } from "./hooks/use-carousel"
-import { type CarouselApi, CarouselContext } from "./lib/carousel-context"
+import { CarouselContext } from "./lib/carousel-context"
 
 import styles from "./carousel.module.css"
 
-export type { CarouselApi }
+export type { CarouselApi } from "./lib/carousel-context"
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
 export type CarouselOptions = UseCarouselParameters[0]
 export type CarouselPlugin = UseCarouselParameters[1]
@@ -55,9 +57,10 @@ const CarouselRoot = ({
   useEffect(() => {
     if (!api) return
 
-    const onSelect = (api: NonNullable<CarouselApi>) => setSelectedIndex(api.selectedScrollSnap())
-    const handlePointerUp = (api: NonNullable<CarouselApi>) => {
-      if (prefersReducedMotion()) api.scrollTo(api.selectedScrollSnap(), true)
+    const onSelect = (emblaApi: NonNullable<CarouselApi>) =>
+      setSelectedIndex(emblaApi.selectedScrollSnap())
+    const handlePointerUp = (emblaApi: NonNullable<CarouselApi>) => {
+      if (prefersReducedMotion()) emblaApi.scrollTo(emblaApi.selectedScrollSnap(), true)
     }
 
     onSelect(api)
@@ -125,16 +128,14 @@ const CarouselContent = ({ className, ...props }: CarouselContentProps) => {
 
 export interface CarouselItemProps extends ComponentProps<"div"> {}
 
-const CarouselItem = ({ className, ...props }: CarouselItemProps) => {
-  return (
-    <div
-      {...props}
-      role="group"
-      aria-roledescription="slide"
-      className={cn(styles.item, className)}
-    />
-  )
-}
+const CarouselItem = ({ className, ...props }: CarouselItemProps) => (
+  <div
+    {...props}
+    role="group"
+    aria-roledescription="slide"
+    className={cn(styles.item, className)}
+  />
+)
 
 export const Carousel = {
   Root: CarouselRoot,

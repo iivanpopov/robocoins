@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test"
+import type { Page } from "@playwright/test"
+import { expect, test } from "@playwright/test"
 
 import { mockResponse, waitRequest, waitResponse } from "../playwright/utils"
 
@@ -133,13 +134,13 @@ test("Should award a student using both a standard reason and a newly created gl
   let studentBalance = 1
 
   await mockTeacherSession(page)
-  await page.route(/\/api\/group\/id\/2$/, (route) => {
-    return route.fulfill({
+  await page.route(/\/api\/group\/id\/2$/, (route) =>
+    route.fulfill({
       status: 200,
       contentType: "application/json",
       body: JSON.stringify(createGroupResponse(studentBalance)),
-    })
-  })
+    }),
+  )
   await mockResponse(page, {
     path: /\/api\/student\/19\/transactions/,
     body: { transactions: [] },

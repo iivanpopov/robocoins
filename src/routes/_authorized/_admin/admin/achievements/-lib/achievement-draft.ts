@@ -1,6 +1,7 @@
 import * as v from "valibot"
 
-import { type AchievementCreateRequest, AchievementType } from "#/api/types"
+import type { AchievementCreateRequest } from "#/api/types"
+import { AchievementType } from "#/api/types"
 import { getAchievementArtworkIcon } from "#/routes/_authorized/-components/achievements"
 
 import {
@@ -24,9 +25,11 @@ export type AchievementDraftError =
 
 export type AchievementDraftErrors = Partial<Record<AchievementDraftField, AchievementDraftError>>
 
-export const createEmptyAchievementDraft = (): AchievementDraft => {
-  return { name: "", description: "", requiredCoins: "" }
-}
+export const createEmptyAchievementDraft = (): AchievementDraft => ({
+  name: "",
+  description: "",
+  requiredCoins: "",
+})
 
 export const getAchievementDraftErrors = (draft: AchievementDraft): AchievementDraftErrors => {
   const errors: AchievementDraftErrors = {}

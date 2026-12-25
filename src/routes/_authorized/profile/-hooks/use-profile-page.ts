@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import * as v from "valibot"
 
 import type { StudentProfileResponse } from "#/api/types"
+import type { AvailableAvatarRing, Avatar, AvatarRing } from "#/routes/-constants"
 import { useEditStudentAvatarRingStudentStudentIdAvatarRingPatch } from "#/api/hooks/useEditStudentAvatarRingStudentStudentIdAvatarRingPatch"
 import { useEditStudentAvatarStudentStudentIdAvatarPatch } from "#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch"
 import { useEditStudentNicknameStudentStudentIdNicknamePatch } from "#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch"
@@ -16,21 +17,12 @@ import {
 } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
 import { useDisclosure } from "#/hooks/use-disclosure"
 import { invalidateQueries } from "#/lib/invalidate-queries"
-import {
-  type AvailableAvatarRing,
-  type Avatar,
-  type AvatarRing,
-  AVATARS,
-} from "#/routes/-constants"
+import { AVATARS } from "#/routes/-constants"
 import { isAvatarRing, isAvatarRingAvailable } from "#/routes/-lib/avatar-ring"
 import { StudentNicknameSchema } from "#/routes/-schemas"
 
-import {
-  PROFILE_FIELDS,
-  type ProfileEditorTab,
-  type ProfileField,
-  type ProfileFieldSaveState,
-} from "../-lib/profile-editor"
+import type { ProfileEditorTab, ProfileField, ProfileFieldSaveState } from "../-lib/profile-editor"
+import { PROFILE_FIELDS } from "../-lib/profile-editor"
 
 const AVATAR_SAVE_DEBOUNCE_IN_MILLISECONDS = 400
 
@@ -40,9 +32,8 @@ const INITIAL_FIELD_SAVE_STATES: Record<ProfileField, ProfileFieldSaveState> = {
   ring: "idle",
 }
 
-const getPersistedAvatar = (profile: StudentProfileResponse | null): Avatar => {
-  return AVATARS.find((candidate) => candidate === profile?.avatar) ?? AVATARS[0]
-}
+const getPersistedAvatar = (profile: StudentProfileResponse | null): Avatar =>
+  AVATARS.find((candidate) => candidate === profile?.avatar) ?? AVATARS[0]
 
 const getPersistedRing = (profile: StudentProfileResponse | null): AvatarRing => {
   const ring = profile?.avatar_ring
@@ -55,14 +46,11 @@ const hasProfileChanges = (
   nicknameDraft: string,
   avatarDraft: Avatar,
   ringDraft: AvatarRing,
-) => {
-  return (
-    isEditing &&
-    (nicknameDraft.trim() !== (profile?.name ?? "") ||
-      avatarDraft !== getPersistedAvatar(profile) ||
-      ringDraft !== getPersistedRing(profile))
-  )
-}
+) =>
+  isEditing &&
+  (nicknameDraft.trim() !== (profile?.name ?? "") ||
+    avatarDraft !== getPersistedAvatar(profile) ||
+    ringDraft !== getPersistedRing(profile))
 
 export const useProfilePage = () => {
   const navigate = useNavigate()
@@ -120,12 +108,13 @@ export const useProfilePage = () => {
     )
   }, [editing.isOpen, nicknameDraft, avatarDraft, ringDraft, profile])
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       clearTimeout(avatarTimeoutRef.current)
       clearTimeout(ringTimeoutRef.current)
-    }
-  }, [])
+    },
+    [],
+  )
 
   const handleBack = () => {
     if (editing.isOpen) {
@@ -269,8 +258,8 @@ export const useProfilePage = () => {
       getAllStudentsStudentGetQueryKey(),
       [{ url: "/group/id/:group_id" }],
       getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey(),
-    ]).catch(() => undefined)
-    await router.invalidate().catch(() => undefined)
+    ]).catch(() => {})
+    await router.invalidate().catch(() => {})
   }
 
   const resetFieldSaveState = (field: ProfileField) => {

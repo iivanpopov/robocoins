@@ -79,7 +79,7 @@ const CourseDeletePage = () => {
           submitLabel={t("admin.courses.delete.action")}
           submitClassName={styles.danger}
         >
-          <Field>
+          <Field.Root>
             <Field.Label htmlFor="course-delete-confirmation">
               {t("admin.courses.delete.confirm-label")}
             </Field.Label>
@@ -101,7 +101,7 @@ const CourseDeletePage = () => {
                 {t("admin.courses.delete.confirm-error")}
               </Field.Error>
             )}
-          </Field>
+          </Field.Root>
         </CourseForm>
       )}
 

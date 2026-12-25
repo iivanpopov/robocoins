@@ -1,6 +1,7 @@
 import * as v from "valibot"
 
-import { client, type RequestConfig } from "#/api/.kubb/client"
+import type { RequestConfig } from "#/api/.kubb/client"
+import { client } from "#/api/.kubb/client"
 
 import { FLOW_STORAGE_KEY } from "../constants"
 import { GoogleLinkSchema, GoogleOAuthCallbackSchema, GoogleOAuthStartSchema } from "../schemas"
@@ -77,9 +78,8 @@ export const completeGoogleOAuth = async (parameters: URLSearchParams) => {
   }
 }
 
-export const getGoogleLink = async (signal: AbortSignal) => {
-  return v.parse(GoogleLinkSchema, await requestGoogleOAuth("status", { signal }))
-}
+export const getGoogleLink = async (signal: AbortSignal) =>
+  v.parse(GoogleLinkSchema, await requestGoogleOAuth("status", { signal }))
 
 export const unlinkGoogleAccount = async () => {
   const link = v.parse(GoogleLinkSchema, await requestGoogleOAuth("link", { method: "DELETE" }))

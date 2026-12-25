@@ -15,13 +15,13 @@ export const BoardCell = ({ index, isFilled, flashDelay, isReducedMotion }: Boar
   const column = index % BOARD_SIZE
   const hasRightDivider = column < BOARD_SIZE - 1 && !isFilled
   const hasBottomDivider = index + BOARD_SIZE < BOARD_INDICES.length && !isFilled
-  const flashStyle =
+  const flashStyle: (CSSProperties & Record<`--${string}`, string>) | undefined =
     flashDelay === undefined
       ? undefined
-      : ({
+      : {
           "--flash-delay": `${flashDelay}ms`,
           "--flash-duration": isReducedMotion ? "0ms" : "34ms",
-        } as CSSProperties)
+        }
 
   return (
     <div

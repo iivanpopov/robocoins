@@ -6,11 +6,10 @@ export const getSelectedCoursesOutsideCategory = (
   courses: CourseResponse[],
   draft: RegisterDraft,
   category: CourseCategoryKey | undefined,
-) => {
-  return courses.filter(
+) =>
+  courses.filter(
     (course) =>
       course.category !== category &&
       draft.categories?.includes(course.category) &&
       draft.courseIds?.includes(course.id),
   )
-}

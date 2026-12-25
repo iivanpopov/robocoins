@@ -28,6 +28,7 @@ export interface HistoryPreviewProps {
 }
 
 export const HistoryPreview = (props: HistoryPreviewProps) => {
+  // oxlint-disable-next-line react/hook-use-state
   const [today] = useState(() => Date.parse(getKyivDate(Date.now())))
 
   const t = useTranslate()

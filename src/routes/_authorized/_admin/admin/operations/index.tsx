@@ -312,10 +312,10 @@ const OperationsPage = () => {
 export const Route = createFileRoute("/_authorized/_admin/admin/operations/")({
   loader: async () => {
     await Promise.all([
-      queryClient.query(getAllStudentsStudentGetQueryOptions()).catch(() => undefined),
+      queryClient.query(getAllStudentsStudentGetQueryOptions()).catch(() => {}),
       queryClient
         .query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions())
-        .catch(() => undefined),
+        .catch(() => {}),
     ])
   },
   component: OperationsPage,

@@ -19,13 +19,11 @@ export const GroupEmptyState = ({
   title,
   description,
   children,
-}: GroupEmptyStateProps) => {
-  return (
-    <div className={cn(styles.empty, className)}>
-      <Icon className={styles.icon} />
-      <h2 className={styles.title}>{title}</h2>
-      {!!description && <p className={styles.description}>{description}</p>}
-      {!!children && <div className={styles.actions}>{children}</div>}
-    </div>
-  )
-}
+}: GroupEmptyStateProps) => (
+  <div className={cn(styles.empty, className)}>
+    <Icon className={styles.icon} />
+    <h2 className={styles.title}>{title}</h2>
+    {!!description && <p className={styles.description}>{description}</p>}
+    {!!children && <div className={styles.actions}>{children}</div>}
+  </div>
+)

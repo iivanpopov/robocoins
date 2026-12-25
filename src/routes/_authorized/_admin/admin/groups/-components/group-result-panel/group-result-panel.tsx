@@ -29,7 +29,7 @@ export const GroupResultPanel = (props: GroupResultPanelProps) => {
       <Icon className={styles.icon} />
       <h2 className={styles.title}>{props.title}</h2>
       <p className={styles.description}>{props.description}</p>
-      {props.details != null && !!props.details.length && (
+      {!!props.details?.length && (
         <dl className={styles.details}>
           {props.details.map((detail) => (
             <div key={detail.label} className={styles.detail}>

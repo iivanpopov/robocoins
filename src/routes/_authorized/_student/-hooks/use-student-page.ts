@@ -27,6 +27,7 @@ export const useStudentPage = () => {
   const navigate = useNavigate()
   const context = useRouteContext({ from: "/_authorized/_student/" })
 
+  // oxlint-disable-next-line react/hook-use-state
   const [now] = useState(Date.now)
 
   const queryClient = useQueryClient()
@@ -111,9 +112,9 @@ export const useStudentPage = () => {
 
   const groups = Object.entries(
     Object.groupBy(transactions, (transaction) => transaction.date),
-  ).map(([date, transactions]) => ({
+  ).map(([date, groupTransactions]) => ({
     date,
-    transactions: transactions ?? [],
+    transactions: groupTransactions ?? [],
   }))
 
   const goalCompleted = !!(goal && (goalQuery.data?.coins_remaining ?? 0) <= 0)

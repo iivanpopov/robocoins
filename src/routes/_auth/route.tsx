@@ -9,15 +9,13 @@ import { queryClient } from "#/routes/-lib/query"
 
 import styles from "./route.module.css"
 
-const RouteComponent = () => {
-  return (
-    <TranslateProvider messages={messages}>
-      <div className={styles.wrapper} data-auth-scroll>
-        <Outlet />
-      </div>
-    </TranslateProvider>
-  )
-}
+const RouteComponent = () => (
+  <TranslateProvider messages={messages}>
+    <div className={styles.wrapper} data-auth-scroll>
+      <Outlet />
+    </div>
+  </TranslateProvider>
+)
 
 export const Route = createFileRoute("/_auth")({
   beforeLoad: async (match) => {

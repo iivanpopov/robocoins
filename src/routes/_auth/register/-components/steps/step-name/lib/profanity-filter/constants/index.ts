@@ -1,10 +1,10 @@
 export * from "./blocked-hashes"
 
-export const FNV_OFFSET_BASIS = 0xcbf29ce484222325n
+export const FNV_OFFSET_BASIS = 0xcb_f2_9c_e4_84_22_23_25n
 
-export const FNV_PRIME = 0x100000001b3n
+export const FNV_PRIME = 0x1_00_00_00_01_b3n
 
-export const FNV_MASK_64 = 0xffffffffffffffffn
+export const FNV_MASK_64 = 0xff_ff_ff_ff_ff_ff_ff_ffn
 
 export const CYRILLIC_HOMOGLYPH_MAP: Record<string, string> = {
   a: "а",

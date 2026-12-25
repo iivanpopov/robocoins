@@ -29,8 +29,8 @@ export interface AchievementsPreviewContentProps {
   limit?: number
 }
 
-const Root = ({ variant, className, render, ...props }: AchievementsPreviewRootProps) => {
-  return useRender({
+const Root = ({ variant, className, render, ...props }: AchievementsPreviewRootProps) =>
+  useRender({
     defaultTagName: "section",
     render,
     props: {
@@ -39,21 +39,14 @@ const Root = ({ variant, className, render, ...props }: AchievementsPreviewRootP
       className: cn(styles.preview, className),
     },
   })
-}
 
-const Header = (props: ComponentProps<"div">) => {
-  return (
-    <SectionHeader.Root
-      render={<div />}
-      {...props}
-      className={cn(styles.heading, props.className)}
-    />
-  )
-}
+const Header = (props: ComponentProps<"div">) => (
+  <SectionHeader.Root render={<div />} {...props} className={cn(styles.heading, props.className)} />
+)
 
-const Title = (props: ComponentProps<"h2">) => {
-  return <SectionHeader.Title {...props} className={cn(styles.title, props.className)} />
-}
+const Title = (props: ComponentProps<"h2">) => (
+  <SectionHeader.Title {...props} className={cn(styles.title, props.className)} />
+)
 
 const AllLink = () => {
   const t = useTranslate()
@@ -173,13 +166,13 @@ const Content = ({
   )
 }
 
-const Preview = ({ studentId, limit }: AchievementsPreviewContentProps) => {
-  return <Content studentId={studentId} limit={limit} layout="preview" />
-}
+const Preview = ({ studentId, limit }: AchievementsPreviewContentProps) => (
+  <Content studentId={studentId} limit={limit} layout="preview" />
+)
 
-const Collection = ({ studentId }: Pick<AchievementsPreviewContentProps, "studentId">) => {
-  return <Content studentId={studentId} layout="collection" />
-}
+const Collection = ({ studentId }: Pick<AchievementsPreviewContentProps, "studentId">) => (
+  <Content studentId={studentId} layout="collection" />
+)
 
 const Earned = ({ studentId }: Pick<AchievementsPreviewContentProps, "studentId">) => {
   const t = useTranslate()
