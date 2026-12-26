@@ -6,6 +6,7 @@ import CaretLeftBoldIcon from "~icons/ph/caret-left-bold"
 import CoinBoldIcon from "~icons/ph/coin-bold"
 
 import { Typography } from "#/components/ui/typography"
+import { VisuallyHidden } from "#/components/ui/visually-hidden"
 
 import type { RegisterStepSearch } from "../../-hooks/use-register-category-step"
 import { TOTAL_REGISTER_STEPS } from "../../-constants"
@@ -64,7 +65,10 @@ export const RegisterStepHeader = ({
               {t("step.progress", { current: step, total: TOTAL_REGISTER_STEPS })}
             </p>
           )}
-          <h1 className={styles.title}>{title}</h1>
+          <h1 className={styles.title}>
+            {step === 1 && <VisuallyHidden>Robocoins — </VisuallyHidden>}
+            {title}
+          </h1>
         </div>
       </div>
       {!!description && (

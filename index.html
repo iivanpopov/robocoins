@@ -3,7 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Robocoins</title>
+    <title>Robocoins — платформа для учнів Roboocode</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://robocoins.tech/#website",
+            "url": "https://robocoins.tech/",
+            "name": "Robocoins",
+            "inLanguage": "uk",
+            "publisher": { "@id": "https://robocoins.tech/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://robocoins.tech/#organization",
+            "name": "Roboocode"
+          }
+        ]
+      }
+    </script>
     <meta
       name="description"
       content="Robocoins — платформа для учнів школи Roboocode. Заробляй робокоїни за навчання та обмінюй їх на призи."
@@ -28,14 +48,14 @@
   </head>
   <body>
     <div id="root">
-      <noscript>
+      <main style="max-width: 30rem; margin: auto; padding: 1.5rem">
         <h1>Robocoins</h1>
         <p>
           Robocoins — платформа для учнів школи Roboocode. Заробляй робокоїни за навчання та обмінюй
           їх на призи.
         </p>
-        <p>Щоб увійти або зареєструватися, увімкни JavaScript.</p>
-      </noscript>
+        <noscript>Щоб увійти або зареєструватися, увімкни JavaScript.</noscript>
+      </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
