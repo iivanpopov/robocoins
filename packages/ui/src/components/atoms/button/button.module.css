@@ -16,6 +16,11 @@
   cursor: pointer;
   transition: background-color 160ms ease;
 
+  &:where([data-variant="link"], [data-variant="ghost"]:is(a)) {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
   &:focus-visible {
     outline: var(--focus-outline);
     outline-offset: var(--focus-offset);
@@ -80,11 +85,5 @@
     padding-inline: 0;
     background: none;
     border: none;
-  }
-
-  &[data-variant="link"],
-  &[data-variant="ghost"]:is(a) {
-    text-decoration: underline;
-    text-underline-offset: 0.16em;
   }
 }
