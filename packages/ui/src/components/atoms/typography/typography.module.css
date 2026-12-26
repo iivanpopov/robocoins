@@ -1,0 +1,45 @@
+.root {
+  &[data-variant="title"],
+  &[data-variant="subtitle"],
+  &[data-variant="accent"] {
+    font-weight: var(--heading-weight);
+    line-height: var(--heading-line-height);
+    letter-spacing: var(--heading-letter-spacing);
+  }
+
+  &[data-variant="title"] {
+    font-size: 2.5rem;
+  }
+
+  &[data-variant="subtitle"] {
+    font-size: 1.5rem;
+  }
+
+  &[data-variant="accent"] {
+    font-size: 2.5rem;
+    color: var(--foreground);
+  }
+
+  &[data-variant="caption"] {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #404040;
+  }
+}
+
+.root[data-variant="display"] {
+  font-family: "Unbounded Variable", sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.root[data-pixelify] > span {
+  margin-inline: -0.016em;
+  -webkit-text-stroke: 0.014em;
+  font-family: "Pixelify Sans Variable", monospace;
+  font-size: 1.21em;
+  font-weight: 700;
+  line-height: 0;
+}

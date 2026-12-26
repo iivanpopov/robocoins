@@ -1,0 +1,136 @@
+import { useTranslate } from "@kanjou/react"
+import { Button, Loader } from "@robocoins/ui"
+import { Link } from "@tanstack/react-router"
+
+import { formatSignedAmount } from "#/routes/-lib/format-signed-amount"
+
+import type { StudentOperationResult } from "../../-lib/operations"
+
+import styles from "./student-operation-result-row.module.css"
+
+export interface StudentOperationResultRowProps {
+  result: StudentOperationResult
+  isRunning: boolean
+  onCheckHistory: (studentId: number) => void
+}
+
+export const StudentOperationResultRow = ({
+  result,
+  isRunning,
+  onCheckHistory,
+}: StudentOperationResultRowProps) => {
+  const t = useTranslate()
+
+  return (
+    <li className={styles.item}>
+      <div className={styles.top}>
+        <span className={styles.name}>{result.studentName}</span>
+        <span className={styles.badge} data-status={result.status}>
+          {result.status === "success" && t("admin.operations.result.success")}
+          {result.status === "failure" && t("admin.operations.result.failure")}
+          {result.status === "unknown" && t("admin.operations.result.unknown")}
+          {result.status === "pending" && t("admin.operations.result.pending")}
+        </span>
+      </div>
+
+      {result.status === "pending" && (
+        <div className={styles.progress} role="status">
+          <Loader />
+          <span>{t("admin.operations.result.processing")}</span>
+        </div>
+      )}
+
+      {result.status === "success" && (
+        <div className={styles.details}>
+          {result.balance !== null && (
+            <span className={styles.balance}>
+              {t("admin.operations.result.new-balance", { count: result.balance })}
+            </span>
+          )}
+          {result.transactionAmount !== null && (
+            <span className={styles.amount}>{formatSignedAmount(result.transactionAmount)}</span>
+          )}
+          <Link
+            to="/admin/people/students/$studentId/balance"
+            params={{ studentId: result.studentId }}
+            className={styles.link}
+          >
+            {t("admin.operations.result.open-history")}
+          </Link>
+        </div>
+      )}
+
+      {result.status === "failure" && (
+        <div className={styles.details}>
+          {!!result.errorMessage && (
+            <p className={styles.error} role="status">
+              {t.unsafe(result.errorMessage)}
+            </p>
+          )}
+          {result.isRetryable && (
+            <span className={styles.note}>{t("admin.operations.result.retryable")}</span>
+          )}
+          {result.isSessionError && (
+            <a href="/login" className={styles.link}>
+              {t("navigation.login")}
+            </a>
+          )}
+        </div>
+      )}
+
+      {result.status === "unknown" && (
+        <div className={styles.details}>
+          <p className={styles.error} role="status">
+            {t("admin.operations.result.unknown-description")}
+          </p>
+          {result.historyCheck === "idle" && (
+            <Button
+              variant="ghost"
+              disabled={isRunning}
+              onClick={() => onCheckHistory(result.studentId)}
+            >
+              {t("admin.balance.unknown.verify")}
+            </Button>
+          )}
+          {result.historyCheck === "checking" && (
+            <span className={styles.progress} role="status">
+              <Loader />
+              {t("admin.operations.result.checking")}
+            </span>
+          )}
+          {result.historyCheck === "error" && (
+            <>
+              <p className={styles.error}>{t("admin.balance.unknown.verify-error")}</p>
+              <Button
+                variant="ghost"
+                disabled={isRunning}
+                onClick={() => onCheckHistory(result.studentId)}
+              >
+                {t("admin.operations.result.check-again")}
+              </Button>
+            </>
+          )}
+          {result.historyCheck === "checked" && (
+            <>
+              {result.isHistoryAcknowledged && (
+                <p className={styles.successText}>
+                  {t("admin.operations.result.history-acknowledged")}
+                </p>
+              )}
+              {!result.isHistoryAcknowledged && (
+                <p className={styles.successText}>{t("admin.operations.result.history-checked")}</p>
+              )}
+              <Link
+                to="/admin/people/students/$studentId/balance"
+                params={{ studentId: result.studentId }}
+                className={styles.link}
+              >
+                {t("admin.operations.result.open-history")}
+              </Link>
+            </>
+          )}
+        </div>
+      )}
+    </li>
+  )
+}

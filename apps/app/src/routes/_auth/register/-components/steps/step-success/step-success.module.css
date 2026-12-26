@@ -1,0 +1,15 @@
+.root {
+  justify-content: safe center;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-block-end: var(--spacing-xl);
+  text-align: center;
+}
+
+.header .title {
+  text-wrap: balance;
+}

@@ -20,10 +20,7 @@ export const getSrcRelativePath = (filename: string, cwd?: string): string | nul
   return null
 }
 
-export const isUiPrimitiveFile = (filename: string, cwd?: string): boolean => {
-  const rel = getSrcRelativePath(filename, cwd)
-  if (!rel) {
-    return false
-  }
-  return rel.startsWith("components/ui/")
+export const isUiPrimitiveFile = (filename: string): boolean => {
+  const normalized = normalizePath(filename)
+  return /(?:^|\/)packages\/ui\/src\/components\//.test(normalized)
 }

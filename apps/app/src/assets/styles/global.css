@@ -1,0 +1,12 @@
+@import "@robocoins/ui/styles.css";
+@import "./transitions.css";
+
+body {
+  overscroll-behavior-y: none;
+}
+
+html:has([data-navigation-scroll]),
+html:has([data-navigation-scroll]) body {
+  height: 100%;
+  overflow: clip;
+}

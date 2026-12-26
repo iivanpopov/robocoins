@@ -90,7 +90,7 @@ export const namingConventionsRule = defineRule({
 
       if (
         isBooleanTypedNode(node.typeAnnotation) &&
-        !isUiPrimitiveFile(context.filename, context.cwd) &&
+        !isUiPrimitiveFile(context.filename) &&
         !BOOLEAN_PREFIX_RE.test(propName)
       ) {
         context.report({
@@ -155,23 +155,15 @@ export const namingConventionsRule = defineRule({
     },
 
     ArrowFunctionExpression: (node) => {
-      checkFunctionParams(
-        node.params,
-        isUiPrimitiveFile(context.filename, context.cwd),
-        (target, message) => {
-          context.report({ node: target, message })
-        },
-      )
+      checkFunctionParams(node.params, isUiPrimitiveFile(context.filename), (target, message) => {
+        context.report({ node: target, message })
+      })
     },
 
     FunctionDeclaration: (node) => {
-      checkFunctionParams(
-        node.params,
-        isUiPrimitiveFile(context.filename, context.cwd),
-        (target, message) => {
-          context.report({ node: target, message })
-        },
-      )
+      checkFunctionParams(node.params, isUiPrimitiveFile(context.filename), (target, message) => {
+        context.report({ node: target, message })
+      })
     },
   }),
 })

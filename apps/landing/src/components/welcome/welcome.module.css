@@ -1,0 +1,29 @@
+.root {
+  display: grid;
+  gap: 1.25rem;
+  place-content: center;
+  justify-items: center;
+  min-height: 100svh;
+  padding: var(--spacing-sm);
+  text-align: center;
+}
+
+.title {
+  font-size: min(13vw, 6.75rem);
+  line-height: 1;
+}
+
+.description {
+  max-width: 38ch;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+  justify-content: center;
+  margin-top: var(--spacing-md);
+}
