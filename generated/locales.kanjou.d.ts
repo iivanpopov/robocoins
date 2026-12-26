@@ -246,6 +246,7 @@ declare module '@kanjou/react' {
       }
       'step.group.description': { course: DefaultMessageValue }
       'step.group.title': {}
+      'step.name.about': {}
       'step.name.description': {}
       'step.name.meme.action': {}
       'step.name.meme.description': {}

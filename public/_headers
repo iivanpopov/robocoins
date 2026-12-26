@@ -1,8 +1,9 @@
 /*
   X-Robots-Tag: noindex
 
-/login
+https://robocoins.tech/
   ! X-Robots-Tag
+  Link: <https://robocoins.tech/>; rel="canonical"
 
 /auth/google/callback
   Referrer-Policy: no-referrer

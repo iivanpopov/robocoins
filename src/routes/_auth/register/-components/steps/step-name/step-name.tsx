@@ -17,7 +17,11 @@ export const StepName = () => {
     <AuthLayout.Form method="post" noValidate onSubmit={functions.handleSubmit}>
       <AuthLayout.Root>
         <AuthLayout.Top>
-          <RegisterStepHeader step={1} title={t("step.name.title")} />
+          <RegisterStepHeader
+            step={1}
+            title={t("step.name.title")}
+            description={t("step.name.about")}
+          />
           <Field.Root>
             <Field.Group>
               <Field.Root data-invalid={!!features.form.errors.first || undefined}>

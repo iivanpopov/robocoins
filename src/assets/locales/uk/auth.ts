@@ -30,6 +30,8 @@ export default {
   "step.direction.progress": "Напрямок {$current :number} із {$total :number}",
   "step.group.description": "Коли ти відвідуєш курс «{$course}»?",
   "step.group.title": "Обери день і час занять",
+  "step.name.about":
+    "Robocoins — платформа для учнів школи Roboocode. Заробляй робокоїни за навчання та обмінюй їх на призи.",
   "step.name.description": "Вкажи ім’я та прізвище, щоб викладач міг тебе впізнати.",
   "step.name.meme.action": "Ввести справжнє ім’я",
   "step.name.meme.description":
