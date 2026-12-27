@@ -253,7 +253,7 @@ test("Should apply per-group local reasons, overrides, and hidden global reasons
 
   const groupSection = page.locator("section", { hasText: "Причини групи" })
   await expect(groupSection.getByText("Акуратний код")).toBeVisible()
-  await expect(groupSection.getByText("З глобальних · було +0,5")).toBeVisible()
+  await expect(groupSection.getByText("З глобальних, було +0,5")).toBeVisible()
 
   await globalSection.getByRole("button", { name: "Приховати" }).click()
   const hiddenSection = page.locator("section", { hasText: "Приховані в групі" })
