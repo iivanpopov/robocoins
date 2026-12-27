@@ -23,6 +23,18 @@ export const AVATARS = [
 ] as const
 export type Avatar = (typeof AVATARS)[number]
 
+export const DEFAULT_AVATAR_EMOTIONS = {
+  skull: "neutral",
+  "alien-monster": "smile",
+  devil: "smirk",
+  robot: "grin",
+  cold: "shivering",
+  dreamy: "smile",
+  frog: "happy",
+  "star-struck": "excited",
+  cat: "smile",
+} as const satisfies Record<Avatar, string>
+
 export const AVATAR_RING_CATALOGUE = [
   { id: "none", isLocked: false },
   { id: "outline", isLocked: false },

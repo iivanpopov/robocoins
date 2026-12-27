@@ -6,7 +6,6 @@ import * as v from "valibot"
 import type { StudentProfileResponse } from "#/api/types"
 import type { AvailableAvatarRing, Avatar, AvatarRing } from "#/routes/-constants"
 import { useEditStudentAvatarRingStudentStudentIdAvatarRingPatch } from "#/api/hooks/useEditStudentAvatarRingStudentStudentIdAvatarRingPatch"
-import { useEditStudentAvatarStudentStudentIdAvatarPatch } from "#/api/hooks/useEditStudentAvatarStudentStudentIdAvatarPatch"
 import { useEditStudentNicknameStudentStudentIdNicknamePatch } from "#/api/hooks/useEditStudentNicknameStudentStudentIdNicknamePatch"
 import { getAllStudentsStudentGetQueryKey } from "#/api/hooks/useGetAllStudentsStudentGet"
 import { getBalanceLeaderboardStudentLeaderboardBalanceGetQueryKey } from "#/api/hooks/useGetBalanceLeaderboardStudentLeaderboardBalanceGet"
@@ -20,6 +19,7 @@ import { invalidateQueries } from "#/lib/invalidate-queries"
 import { AVATARS } from "#/routes/-constants"
 import { isAvatarRing, isAvatarRingAvailable } from "#/routes/-lib/avatar-ring"
 import { StudentNicknameSchema } from "#/routes/-schemas"
+import { useOwnAvatarMutation } from "#/routes/_authorized/-hooks/use-own-avatar-mutation"
 
 import type { ProfileEditorTab, ProfileField, ProfileFieldSaveState } from "../-lib/profile-editor"
 import { PROFILE_FIELDS } from "../-lib/profile-editor"
@@ -91,9 +91,7 @@ export const useProfilePage = () => {
   const nicknameMutation = useEditStudentNicknameStudentStudentIdNicknamePatch({
     mutation: { retry: false },
   })
-  const avatarMutation = useEditStudentAvatarStudentStudentIdAvatarPatch({
-    mutation: { retry: false },
-  })
+  const avatarMutation = useOwnAvatarMutation(studentId)
   const ringMutation = useEditStudentAvatarRingStudentStudentIdAvatarRingPatch({
     mutation: { retry: false },
   })
