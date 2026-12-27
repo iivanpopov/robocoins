@@ -1,11 +1,11 @@
 import type { ComponentProps } from "react"
 import { useRender } from "@base-ui/react/use-render"
 import { useTranslate } from "@kanjou/react"
-import { Button, Loader, Progress, SectionHeader } from "@robocoins/ui"
+import { Loader, Progress, SectionHeader } from "@robocoins/ui"
 import { cn } from "@robocoins/ui/cn"
 import { Link } from "@tanstack/react-router"
 
-import CaretRightBoldIcon from "~icons/ph/caret-right-bold"
+import AltArrowRightBoldIcon from "~icons/solar/alt-arrow-right-linear"
 
 import { useGetStudentAchievementProgressStudentStudentIdAchievementsGet } from "#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet"
 import { useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet } from "#/api/hooks/useGetStudentEarnedAchievementsStudentStudentIdEarnedAchievementsGet"
@@ -40,27 +40,18 @@ const Root = ({ variant, className, render, ...props }: AchievementsPreviewRootP
     },
   })
 
-const Header = (props: ComponentProps<"div">) => (
-  <SectionHeader.Root render={<div />} {...props} className={cn(styles.heading, props.className)} />
-)
+const Header = (props: ComponentProps<"div">) => <SectionHeader.Root render={<div />} {...props} />
 
-const Title = (props: ComponentProps<"h2">) => (
-  <SectionHeader.Title {...props} className={cn(styles.title, props.className)} />
-)
+const Title = (props: ComponentProps<"h2">) => <SectionHeader.Title {...props} pixelify />
 
 const AllLink = () => {
   const t = useTranslate()
 
   return (
-    <Button
-      variant="link"
-      className={styles.allButton}
-      nativeButton={false}
-      render={<Link to="/achievements" />}
-    >
+    <SectionHeader.Link render={<Link to="/achievements" />}>
       {t("achievements.preview.all")}
-      <CaretRightBoldIcon />
-    </Button>
+      <AltArrowRightBoldIcon />
+    </SectionHeader.Link>
   )
 }
 
@@ -115,7 +106,7 @@ const Content = ({
           </p>
 
           {!!visibleAchievements.length && (
-            <ul className={styles.earned}>
+            <ul className={styles.earned} data-layout={layout}>
               {visibleAchievements.map((achievement) => (
                 <li
                   key={achievement.id}
@@ -139,24 +130,26 @@ const Content = ({
           )}
 
           {!earnedAchievements.length && layout === "preview" && !!nextAchievement && (
-            <div className={styles.next}>
-              <AchievementArtwork
-                requiredCoins={nextAchievement.required_coins}
-                isEarned={false}
-                size="md"
-              />
-              <div className={styles.nextBody}>
-                <div className={styles.nextHeader}>
-                  <span className={styles.nextName}>{nextAchievement.name}</span>
-                  <span className={styles.nextPercent}>
-                    {t("achievements.progress", { percent: nextProgress })}
-                  </span>
-                </div>
-                <Progress
-                  max={100}
-                  value={nextProgress}
-                  aria-label={t("achievements.progress.label", { percent: nextProgress })}
+            <div className={styles.card}>
+              <div className={styles.next}>
+                <AchievementArtwork
+                  requiredCoins={nextAchievement.required_coins}
+                  isEarned={false}
+                  size="md"
                 />
+                <div className={styles.nextBody}>
+                  <div className={styles.nextHeader}>
+                    <span className={styles.nextName}>{nextAchievement.name}</span>
+                    <span className={styles.nextPercent}>
+                      {t("achievements.progress", { percent: nextProgress })}
+                    </span>
+                  </div>
+                  <Progress
+                    max={100}
+                    value={nextProgress}
+                    aria-label={t("achievements.progress.label", { percent: nextProgress })}
+                  />
+                </div>
               </div>
             </div>
           )}

@@ -17,6 +17,7 @@ export default {
   "achievements.loading": "Завантажуємо досягнення…",
   "achievements.preview.all": "Усі досягнення",
   "achievements.preview.earned": "Отримані значки",
+  "achievements.preview.heading": "Д{#span}о{/span}ся{#span}г{/span}н{#span}е{/span}ння",
   "achievements.preview.title": "Досягнення",
   "achievements.progress": "Прогрес: {$percent :number}%",
   "achievements.progress.label": "Прогрес досягнення: {$percent :number}%",

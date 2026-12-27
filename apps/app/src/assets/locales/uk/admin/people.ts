@@ -159,6 +159,7 @@ export default {
   "students.delete.submit": "Продовжити",
   "students.delete.title": "Видалення акаунта",
   "students.edit.avatar.description": "Оберіть один із доступних варіантів.",
+  "students.edit.avatar.same": "Оберіть інший аватар, щоб зберегти.",
   "students.edit.avatar.save-error": "Не вдалося зберегти аватар.",
   "students.edit.avatar.saved": "Аватар збережено.",
   "students.edit.description": "Нікнейм і аватар учня.",

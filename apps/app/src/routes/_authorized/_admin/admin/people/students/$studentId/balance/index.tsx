@@ -1,11 +1,19 @@
 import { useTranslate } from "@kanjou/react"
-import { AlertDialog, Button, ChipGroup, IconButton, Loader, Progress } from "@robocoins/ui"
+import {
+  AlertDialog,
+  Button,
+  ChipGroup,
+  IconButton,
+  Loader,
+  Popover,
+  Progress,
+} from "@robocoins/ui"
 import { createFileRoute, notFound, useParams } from "@tanstack/react-router"
 import * as v from "valibot"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import ArrowsClockwiseBoldIcon from "~icons/ph/arrows-clockwise-bold"
-import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import WarningCircleBoldIcon from "~icons/solar/danger-circle-bold"
+import ArrowsClockwiseBoldIcon from "~icons/solar/refresh-linear"
 
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
 import { getBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGetQueryOptions } from "#/api/hooks/useGetBalanceLeaderboardRankStudentLeaderboardBalanceStudentIdGet"
@@ -86,6 +94,13 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
   const { state, queries, mutations, functions } = useStudentBalancePage(studentId)
 
   const t = useTranslate()
+
+  let changeBalanceDisabledReason: string | undefined
+  if (!mutations.changeBalance.isPending && !!state.unknownResult) {
+    changeBalanceDisabledReason = t("admin.operations.result.unknown-blocked")
+  } else if (!mutations.changeBalance.isPending && !state.selectedReasons.length) {
+    changeBalanceDisabledReason = t("award.submit.empty")
+  }
 
   return (
     <Page.Root>
@@ -253,20 +268,72 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
         </header>
 
         <ChipGroup.Root className={styles.directions} aria-label={t("balance.direction")}>
-          <ChipGroup.Item
-            selected={state.direction === BalanceChangeType.Reward}
-            disabled={mutations.changeBalance.isPending || !!state.unknownResult}
-            onClick={() => functions.handleDirectionChange(BalanceChangeType.Reward)}
-          >
-            {t("action.award")}
-          </ChipGroup.Item>
-          <ChipGroup.Item
-            selected={state.direction === BalanceChangeType.Punish}
-            disabled={mutations.changeBalance.isPending || !!state.unknownResult}
-            onClick={() => functions.handleDirectionChange(BalanceChangeType.Punish)}
-          >
-            {t("action.deduct")}
-          </ChipGroup.Item>
+          {!mutations.changeBalance.isPending && !!state.unknownResult && (
+            <>
+              <Popover.Root>
+                <Popover.Trigger
+                  openOnHover
+                  delay={150}
+                  closeDelay={100}
+                  render={
+                    <ChipGroup.Item
+                      type="button"
+                      selected={state.direction === BalanceChangeType.Reward}
+                      data-disabled=""
+                      aria-disabled="true"
+                    />
+                  }
+                >
+                  {t("action.award")}
+                </Popover.Trigger>
+                <Popover.Content variant="hint" side="top">
+                  <Popover.Description>
+                    {t("admin.operations.result.unknown-blocked")}
+                  </Popover.Description>
+                </Popover.Content>
+              </Popover.Root>
+              <Popover.Root>
+                <Popover.Trigger
+                  openOnHover
+                  delay={150}
+                  closeDelay={100}
+                  render={
+                    <ChipGroup.Item
+                      type="button"
+                      selected={state.direction === BalanceChangeType.Punish}
+                      data-disabled=""
+                      aria-disabled="true"
+                    />
+                  }
+                >
+                  {t("action.deduct")}
+                </Popover.Trigger>
+                <Popover.Content variant="hint" side="top">
+                  <Popover.Description>
+                    {t("admin.operations.result.unknown-blocked")}
+                  </Popover.Description>
+                </Popover.Content>
+              </Popover.Root>
+            </>
+          )}
+          {(mutations.changeBalance.isPending || !state.unknownResult) && (
+            <>
+              <ChipGroup.Item
+                selected={state.direction === BalanceChangeType.Reward}
+                disabled={mutations.changeBalance.isPending}
+                onClick={() => functions.handleDirectionChange(BalanceChangeType.Reward)}
+              >
+                {t("action.award")}
+              </ChipGroup.Item>
+              <ChipGroup.Item
+                selected={state.direction === BalanceChangeType.Punish}
+                disabled={mutations.changeBalance.isPending}
+                onClick={() => functions.handleDirectionChange(BalanceChangeType.Punish)}
+              >
+                {t("action.deduct")}
+              </ChipGroup.Item>
+            </>
+          )}
         </ChipGroup.Root>
 
         {queries.reasons.isPending && <Loader grow />}
@@ -302,19 +369,39 @@ const StudentBalanceContent = ({ studentId }: StudentBalanceContentProps) => {
             {!state.reasons.length && (
               <p className={styles.empty}>{t("admin.balance.operation.reasons-empty")}</p>
             )}
-            <Button
-              className={styles.submit}
-              disabled={
-                !state.selectedReasons.length ||
-                mutations.changeBalance.isPending ||
-                !!state.unknownResult
-              }
-              aria-busy={mutations.changeBalance.isPending}
-              onClick={functions.handleChangeSubmit}
-            >
-              {mutations.changeBalance.isPending && <Loader />}
-              {t("balance.change")}
-            </Button>
+            {!!changeBalanceDisabledReason && (
+              <Popover.Root>
+                <Popover.Trigger
+                  openOnHover
+                  delay={150}
+                  closeDelay={100}
+                  render={
+                    <Button
+                      type="button"
+                      className={styles.submit}
+                      data-disabled=""
+                      aria-disabled="true"
+                    />
+                  }
+                >
+                  {t("balance.change")}
+                </Popover.Trigger>
+                <Popover.Content variant="hint" side="top">
+                  <Popover.Description>{changeBalanceDisabledReason}</Popover.Description>
+                </Popover.Content>
+              </Popover.Root>
+            )}
+            {!changeBalanceDisabledReason && (
+              <Button
+                className={styles.submit}
+                disabled={mutations.changeBalance.isPending}
+                aria-busy={mutations.changeBalance.isPending}
+                onClick={functions.handleChangeSubmit}
+              >
+                {mutations.changeBalance.isPending && <Loader />}
+                {t("balance.change")}
+              </Button>
+            )}
           </>
         )}
 

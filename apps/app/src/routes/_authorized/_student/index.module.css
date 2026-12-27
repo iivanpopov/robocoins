@@ -1,3 +1,4 @@
 .root {
+  gap: var(--spacing-2xl);
   overflow-x: clip;
 }

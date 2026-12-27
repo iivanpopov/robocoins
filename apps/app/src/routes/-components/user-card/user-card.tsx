@@ -4,7 +4,7 @@ import { useTranslate } from "@kanjou/react"
 import { Card } from "@robocoins/ui"
 import { cn } from "@robocoins/ui/cn"
 
-import CoinBoldIcon from "~icons/ph/coin-bold"
+import CoinBoldIcon from "~icons/solar/star-circle-bold"
 
 import type { UserAvatarProps } from "../user-avatar"
 import { UserAvatar } from "../user-avatar"

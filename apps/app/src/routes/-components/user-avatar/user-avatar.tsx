@@ -2,7 +2,7 @@ import type { AvatarProps } from "@robocoins/ui"
 import { Avatar } from "@robocoins/ui"
 import { cn } from "@robocoins/ui/cn"
 
-import StarFourBoldIcon from "~icons/ph/star-four-bold"
+import StarFourBoldIcon from "~icons/solar/stars-bold"
 
 import { AVATARS } from "#/routes/-constants"
 import { isAvatarRing } from "#/routes/-lib/avatar-ring"
@@ -22,7 +22,7 @@ export interface UserAvatarProps {
 }
 
 export const UserAvatar = ({ avatar, avatarRing, size, className, name }: UserAvatarProps) => {
-  const knownAvatar = AVATARS.find((candidate) => candidate === avatar)
+  const knownAvatar = AVATARS.find((candidate) => candidate === avatar) ?? AVATARS[0]
   const ring = isAvatarRing(avatarRing) ? avatarRing : "none"
 
   return (

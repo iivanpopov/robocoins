@@ -3,9 +3,10 @@
   flex-direction: column;
   gap: var(--spacing-sm);
   padding: var(--spacing-lg);
-  background: var(--background);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  background: var(--surface);
+  border: none;
+  border-radius: var(--card-radius);
+  box-shadow: var(--control-shadow);
 }
 
 .panel[data-tone="success"] {
@@ -13,7 +14,7 @@
 }
 
 .panel[data-tone="local"] {
-  background: var(--info);
+  background: var(--sky-soft);
 }
 
 .icon {
@@ -38,7 +39,7 @@
   flex-direction: column;
   gap: var(--spacing-sm);
   padding-top: var(--spacing-sm);
-  border-top: var(--border);
+  border-top: 1px solid var(--divider);
 }
 
 .detail {

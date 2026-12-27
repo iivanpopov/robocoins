@@ -46,10 +46,15 @@ const formatZonedParts = (epoch: number, timeZone: string): ZonedParts => {
   }
 }
 
-const toEpoch = (value: string | number) => (typeof value === "number" ? value : Date.parse(value))
+const NAIVE_ISO_DATE_TIME_REGEX = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/
+
+export const parseDateEpoch = (value: string | number) => {
+  if (typeof value === "number") return value
+  return Date.parse(NAIVE_ISO_DATE_TIME_REGEX.test(value) ? `${value}Z` : value)
+}
 
 export const getKyivDate = (value: string | number) => {
-  const parts = formatZonedParts(toEpoch(value), KYIV_TIME_ZONE)
+  const parts = formatZonedParts(parseDateEpoch(value), KYIV_TIME_ZONE)
 
   return `${parts.year}-${parts.month}-${parts.day}`
 }

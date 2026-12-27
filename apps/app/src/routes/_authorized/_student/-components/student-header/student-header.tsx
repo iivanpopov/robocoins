@@ -3,14 +3,16 @@ import { useTranslate } from "@kanjou/react"
 import type { Avatar as AvatarName } from "#/routes/-constants"
 import { UserAvatar } from "#/routes/-components/user-avatar"
 
+import type { GREETING_PAIRS } from "../../-constants"
+
 import styles from "./student-header.module.css"
 
 export interface StudentHeaderProps {
   name: string
   avatar: AvatarName | null
   avatarRing: string | null
-  greetingVariant: string
-  captionVariant: string
+  greetingVariant: (typeof GREETING_PAIRS)[number]["greeting"]
+  captionVariant: (typeof GREETING_PAIRS)[number]["caption"]
   onOpenProfile: () => void
 }
 
@@ -20,8 +22,8 @@ export const StudentHeader = (props: StudentHeaderProps) => {
   return (
     <header className={styles.header}>
       <div className={styles.greeting}>
-        <span className={styles.greetingTitle}>{t.unsafe(props.greetingVariant)}</span>
-        <span className={styles.greetingCaption}>{t.unsafe(props.captionVariant)}</span>
+        <h1 className={styles.greetingTitle}>{t(props.greetingVariant, { name: props.name })}</h1>
+        <span className={styles.greetingCaption}>{t(props.captionVariant)}</span>
       </div>
       <button
         type="button"

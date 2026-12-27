@@ -1,8 +1,8 @@
 import type { ChipProps } from "@robocoins/ui"
 import { Chip } from "@robocoins/ui"
 
-import CubeBoldIcon from "~icons/ph/cube-bold"
-import StarFourBoldIcon from "~icons/ph/star-four-bold"
+import CubeBoldIcon from "~icons/solar/box-bold"
+import StarFourBoldIcon from "~icons/solar/stars-bold"
 
 import type { CourseCategoryKey } from "#/api/types"
 

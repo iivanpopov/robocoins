@@ -2,7 +2,7 @@ import { useTranslate } from "@kanjou/react"
 import { Button, Typography } from "@robocoins/ui"
 import { createFileRoute, Link } from "@tanstack/react-router"
 
-import SmileyWinkBoldIcon from "~icons/ph/smiley-wink-bold"
+import SmileyWinkBoldIcon from "~icons/solar/sticker-smile-circle-bold"
 
 import { AuthLayout } from "../-components/auth-layout"
 

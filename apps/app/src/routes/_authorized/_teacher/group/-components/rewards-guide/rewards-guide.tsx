@@ -2,10 +2,10 @@ import { useTranslate } from "@kanjou/react"
 import { Button, Drawer, IconButton } from "@robocoins/ui"
 import { cn } from "@robocoins/ui/cn"
 
-import BookOpenBoldIcon from "~icons/ph/book-open-bold"
-import LightningBoldIcon from "~icons/ph/lightning-bold"
-import QuestionMarkBoldIcon from "~icons/ph/question-mark-bold"
-import WrenchBoldIcon from "~icons/ph/wrench-bold"
+import LightningBoldIcon from "~icons/solar/bolt-bold"
+import BookOpenBoldIcon from "~icons/solar/book-2-bold"
+import QuestionMarkBoldIcon from "~icons/solar/question-mark-bold"
+import WrenchBoldIcon from "~icons/solar/wrench-bold"
 
 import { UserCard } from "#/routes/-components/user-card"
 

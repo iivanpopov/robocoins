@@ -1,7 +1,7 @@
 import { useTranslate } from "@kanjou/react"
 import { Button, Field, InputGroup, Loader } from "@robocoins/ui"
 
-import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
+import WarningCircleBoldIcon from "~icons/solar/danger-circle-bold"
 
 import { AuthLayout } from "#/routes/_auth/-components/auth-layout"
 

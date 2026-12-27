@@ -2,7 +2,7 @@ import { useTranslate } from "@kanjou/react"
 import { Loader } from "@robocoins/ui"
 import { createFileRoute, Link } from "@tanstack/react-router"
 
-import CaretRightBoldIcon from "~icons/ph/caret-right-bold"
+import CaretRightBoldIcon from "~icons/solar/alt-arrow-right-linear"
 
 import { LearningCard } from "#/routes/-components/learning-card"
 import { Page } from "#/routes/-components/page"

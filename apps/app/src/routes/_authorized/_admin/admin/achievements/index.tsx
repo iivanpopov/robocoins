@@ -2,8 +2,8 @@ import { useTranslate } from "@kanjou/react"
 import { Button, Loader } from "@robocoins/ui"
 import { createFileRoute, Link } from "@tanstack/react-router"
 
-import MedalBoldIcon from "~icons/ph/medal-bold"
-import PlusBoldIcon from "~icons/ph/plus-bold"
+import PlusBoldIcon from "~icons/solar/add-bold"
+import MedalBoldIcon from "~icons/solar/medal-ribbons-star-bold"
 
 import { Page } from "#/routes/-components/page"
 import { RequestError } from "#/routes/-components/request-error"

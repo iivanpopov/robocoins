@@ -1,5 +1,5 @@
-.checkbox {
-  --checkbox-indicator-size: 1.125rem;
+.root {
+  --checkbox-indicator-size: 1.0625rem;
 
   display: flex;
   flex-shrink: 0;
@@ -8,39 +8,19 @@
   padding: 0;
   color: var(--brand-foreground);
   cursor: pointer;
-  background: var(--background);
-  border: var(--border);
-  border-radius: calc(var(--control-radius) - 1px);
-  box-shadow: 2px 2px 0 var(--foreground);
+  background: var(--surface);
+  border: none;
+  border-radius: var(--rounded-sm);
+  box-shadow: var(--elevation-sm) var(--divider);
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
+    background-color var(--duration-base) ease,
+    box-shadow var(--duration-fast) ease,
+    transform 100ms ease,
+    color var(--duration-base) ease;
 
   &:focus-visible {
     outline: var(--focus-outline);
     outline-offset: var(--focus-offset);
-  }
-
-  &[data-checked],
-  &[data-indeterminate] {
-    color: var(--brand-foreground);
-    background: var(--brand);
-  }
-
-  &[data-variant="error"] {
-    color: var(--error-foreground);
-    background: color-mix(in srgb, var(--error) 12%, var(--muted));
-  }
-
-  &[data-variant="error"][data-checked],
-  &[data-variant="error"][data-indeterminate] {
-    color: var(--error-foreground);
-    background: var(--error);
-  }
-
-  &[data-disabled] {
-    cursor: not-allowed;
-    opacity: 0.5;
   }
 
   &[data-size="md"] {
@@ -53,6 +33,54 @@
 
     width: 1.75rem;
     height: 1.75rem;
+  }
+
+  &[data-checked],
+  &[data-indeterminate] {
+    color: var(--brand-foreground);
+    background: var(--brand);
+    box-shadow: var(--elevation-sm) var(--brand-edge);
+  }
+
+  &[data-variant="error"] {
+    color: var(--error-foreground);
+    background: var(--error-surface);
+  }
+
+  &[data-variant="error"][data-checked],
+  &[data-variant="error"][data-indeterminate] {
+    color: var(--error-foreground);
+    background: var(--error-hover);
+    box-shadow: var(--elevation-sm) var(--error-edge);
+  }
+
+  &[data-disabled],
+  &:disabled,
+  &[aria-disabled="true"] {
+    color: var(--disabled-foreground);
+    cursor: not-allowed;
+    background: var(--disabled);
+    box-shadow: inset 0 0 0 1.5px var(--disabled-edge);
+  }
+
+  &:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    box-shadow: none;
+    transform: translateY(2px);
+  }
+
+  &:hover:not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"],
+      [data-checked],
+      [data-indeterminate]
+    ) {
+    background: var(--muted);
+  }
+
+  &[data-checked]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]),
+  &[data-indeterminate]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    background: var(--brand-hover);
   }
 }
 

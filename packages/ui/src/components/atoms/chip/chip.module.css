@@ -1,49 +1,88 @@
-.chip {
+.root {
   display: flex;
   flex-shrink: 0;
   gap: var(--spacing-xs);
   align-items: center;
   justify-content: center;
   font-family: inherit;
-  font-weight: 550;
+  font-weight: 800;
   color: var(--chip-color, var(--foreground));
   white-space: nowrap;
   cursor: pointer;
-  outline: none;
-  background: var(--chip-background, var(--background));
-  border: var(--border);
+  background: var(--chip-background, var(--surface));
+  border: none;
   border-radius: var(--control-radius);
-  transition: background-color 0.15s ease;
+  box-shadow: var(--elevation-sm) var(--divider);
+  transition:
+    background-color var(--duration-base) ease,
+    box-shadow var(--duration-fast) ease,
+    transform 100ms ease,
+    color var(--duration-base) ease;
 
   &:focus-visible {
     outline: var(--focus-outline);
     outline-offset: var(--focus-offset);
   }
 
-  &[data-disabled] {
-    cursor: not-allowed;
-    opacity: 0.5;
-  }
-
   &[data-size="md"] {
     height: var(--control-md);
-    padding: 0 var(--spacing-md);
+    padding: 0 var(--spacing-lg);
     font-size: 0.9375rem;
   }
 
   &[data-size="lg"] {
     height: var(--control-lg);
-    padding: 0 1.25rem;
-    font-size: 1rem;
+    padding: 0 var(--spacing-xl);
+    font-size: 1.0625rem;
   }
 
   &[data-tone="brand"][aria-pressed="true"] {
     color: var(--brand-foreground);
     background: var(--brand);
+    box-shadow: var(--elevation-sm) var(--brand-edge);
   }
 
   &[data-tone="error"][aria-pressed="true"] {
     color: var(--error-foreground);
-    background: var(--error);
+    background: var(--error-surface);
+    box-shadow: var(--elevation-sm) var(--error-edge);
+  }
+
+  &[data-disabled],
+  &:disabled,
+  &[aria-disabled="true"] {
+    color: var(--disabled-foreground);
+    cursor: not-allowed;
+    background: var(--disabled);
+    box-shadow: inset 0 0 0 1.5px var(--disabled-edge);
+
+    &[aria-haspopup="dialog"] {
+      cursor: help;
+    }
+  }
+
+  &:hover:not(:disabled, [data-disabled], [aria-disabled="true"], [aria-pressed="true"]) {
+    background: var(--muted);
+  }
+
+  &[data-tone="brand"][aria-pressed="true"]:hover:not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"]
+    ) {
+    background: var(--brand-hover);
+  }
+
+  &[data-tone="error"][aria-pressed="true"]:hover:not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"]
+    ) {
+    background: var(--error-hover);
+  }
+
+  &:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    box-shadow: none;
+    transform: translateY(2px);
   }
 }

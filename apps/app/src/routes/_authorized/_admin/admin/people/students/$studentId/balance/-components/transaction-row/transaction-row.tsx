@@ -1,7 +1,7 @@
 import { useTranslate } from "@kanjou/react"
 import { Button } from "@robocoins/ui"
 
-import ArrowCounterClockwiseBoldIcon from "~icons/ph/arrow-counter-clockwise-bold"
+import ArrowCounterClockwiseBoldIcon from "~icons/solar/undo-left-round-linear"
 
 import type { BalanceTransactionResponse } from "#/api/types"
 import { formatSignedAmount } from "#/routes/-lib/format-signed-amount"

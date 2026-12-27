@@ -1,16 +1,17 @@
 import { useTranslate } from "@kanjou/react"
-import { AlertDialog, Button, Field, IconButton, Input, Loader } from "@robocoins/ui"
+import { AlertDialog, Button, Field, IconButton, Input, Loader, Popover } from "@robocoins/ui"
 import { createFileRoute, Link, notFound } from "@tanstack/react-router"
 import * as v from "valibot"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import FlameBoldIcon from "~icons/ph/flame-bold"
-import PlayBoldIcon from "~icons/ph/play-bold"
-import StopBoldIcon from "~icons/ph/stop-bold"
-import TrophyBoldIcon from "~icons/ph/trophy-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import TrophyBoldIcon from "~icons/solar/cup-star-bold"
+import FlameBoldIcon from "~icons/solar/fire-bold"
+import PlayBoldIcon from "~icons/solar/play-bold"
+import StopBoldIcon from "~icons/solar/stop-bold"
 
 import { getStudentLongestStreakStudentStudentIdLongestStreakGetQueryOptions } from "#/api/hooks/useGetStudentLongestStreakStudentStudentIdLongestStreakGet"
 import { getStudentStreakStudentStudentIdStreakGetQueryOptions } from "#/api/hooks/useGetStudentStreakStudentStudentIdStreakGet"
+import { parseDateEpoch } from "#/lib/date"
 import { Page } from "#/routes/-components/page"
 import { RequestError } from "#/routes/-components/request-error"
 import { queryClient } from "#/routes/-lib/query"
@@ -45,6 +46,7 @@ export const Route = createFileRoute(
             path: { student_id: props.params.studentId },
           }),
           retry: false,
+          meta: { expectedErrorStatuses: [404] },
         })
         .catch((error: unknown) => {
           if (!isNotFoundError(error)) throw error
@@ -106,7 +108,7 @@ const StudentStreakPage = () => {
                   {state.isCurrentMissing && t("admin.streak.current.none-value")}
                   {!state.isCurrentMissing &&
                     !!state.currentStreak &&
-                    t("admin.streak.days", { count: state.currentStreak.days })}
+                    t("admin.streak.days", { count: state.currentStreak.days ?? 0 })}
                 </span>
                 <span className={styles.metricMeta}>
                   {state.isActive && t("admin.streak.current.active")}
@@ -134,7 +136,7 @@ const StudentStreakPage = () => {
                     <dt>{t("admin.streak.started-label")}</dt>
                     <dd>
                       {t("admin.streak.date", {
-                        date: new Date(state.currentStreak.start_date),
+                        date: new Date(parseDateEpoch(state.currentStreak.start_date)),
                       })}
                     </dd>
                   </div>
@@ -144,7 +146,7 @@ const StudentStreakPage = () => {
                     <dt>{t("admin.streak.finished-label")}</dt>
                     <dd>
                       {t("admin.streak.date", {
-                        date: new Date(state.currentStreak.end_date),
+                        date: new Date(parseDateEpoch(state.currentStreak.end_date)),
                       })}
                     </dd>
                   </div>
@@ -160,28 +162,75 @@ const StudentStreakPage = () => {
             </div>
 
             <div className={styles.actions}>
-              <Button
-                type="button"
-                onClick={functions.handleStart}
-                disabled={state.isActive || state.isBusy}
-                aria-busy={mutations.start.isPending}
-              >
-                {mutations.start.isPending && <Loader />}
-                {!mutations.start.isPending && <PlayBoldIcon />}
-                {t("admin.streak.actions.start")}
-              </Button>
+              {!state.isBusy && state.isActive && (
+                <Popover.Root>
+                  <Popover.Trigger
+                    openOnHover
+                    delay={150}
+                    closeDelay={100}
+                    render={<Button type="button" data-disabled="" aria-disabled="true" />}
+                  >
+                    <PlayBoldIcon />
+                    {t("admin.streak.actions.start")}
+                  </Popover.Trigger>
+                  <Popover.Content variant="hint" side="top">
+                    <Popover.Description>
+                      {t("admin.streak.actions.active-note")}
+                    </Popover.Description>
+                  </Popover.Content>
+                </Popover.Root>
+              )}
+              {(state.isBusy || !state.isActive) && (
+                <Button
+                  type="button"
+                  onClick={functions.handleStart}
+                  disabled={state.isBusy}
+                  aria-busy={mutations.start.isPending}
+                >
+                  {mutations.start.isPending && <Loader />}
+                  {!mutations.start.isPending && <PlayBoldIcon />}
+                  {t("admin.streak.actions.start")}
+                </Button>
+              )}
 
-              <Button
-                type="button"
-                data-variant="danger"
-                onClick={functions.handleOpenEnd}
-                disabled={!state.isActive || state.isBusy}
-                aria-busy={mutations.end.isPending}
-              >
-                {mutations.end.isPending && <Loader />}
-                {!mutations.end.isPending && <StopBoldIcon />}
-                {t("admin.streak.actions.end")}
-              </Button>
+              {!state.isBusy && !state.isActive && (
+                <Popover.Root>
+                  <Popover.Trigger
+                    openOnHover
+                    delay={150}
+                    closeDelay={100}
+                    render={
+                      <Button
+                        type="button"
+                        data-variant="danger"
+                        data-disabled=""
+                        aria-disabled="true"
+                      />
+                    }
+                  >
+                    <StopBoldIcon />
+                    {t("admin.streak.actions.end")}
+                  </Popover.Trigger>
+                  <Popover.Content variant="hint" side="top">
+                    <Popover.Description>
+                      {t("admin.streak.actions.inactive-note")}
+                    </Popover.Description>
+                  </Popover.Content>
+                </Popover.Root>
+              )}
+              {(state.isBusy || state.isActive) && (
+                <Button
+                  type="button"
+                  data-variant="danger"
+                  onClick={functions.handleOpenEnd}
+                  disabled={state.isBusy}
+                  aria-busy={mutations.end.isPending}
+                >
+                  {mutations.end.isPending && <Loader />}
+                  {!mutations.end.isPending && <StopBoldIcon />}
+                  {t("admin.streak.actions.end")}
+                </Button>
+              )}
             </div>
 
             {state.isActive && (
@@ -241,14 +290,33 @@ const StudentStreakPage = () => {
                 )}
               </Field.Root>
 
-              <Button
-                type="submit"
-                disabled={!state.isActive || state.isBusy || state.isFormSubmitting}
-                aria-busy={mutations.update.isPending}
-              >
-                {mutations.update.isPending && <Loader />}
-                {t("admin.streak.update.submit")}
-              </Button>
+              {!state.isBusy && !state.isFormSubmitting && !state.isActive && (
+                <Popover.Root>
+                  <Popover.Trigger
+                    openOnHover
+                    delay={150}
+                    closeDelay={100}
+                    render={<Button type="button" data-disabled="" aria-disabled="true" />}
+                  >
+                    {t("admin.streak.update.submit")}
+                  </Popover.Trigger>
+                  <Popover.Content variant="hint" side="top">
+                    <Popover.Description>
+                      {t("admin.streak.update.unavailable")}
+                    </Popover.Description>
+                  </Popover.Content>
+                </Popover.Root>
+              )}
+              {(state.isBusy || state.isFormSubmitting || state.isActive) && (
+                <Button
+                  type="submit"
+                  disabled={state.isBusy || state.isFormSubmitting}
+                  aria-busy={mutations.update.isPending}
+                >
+                  {mutations.update.isPending && <Loader />}
+                  {t("admin.streak.update.submit")}
+                </Button>
+              )}
             </form>
           </section>
         </>

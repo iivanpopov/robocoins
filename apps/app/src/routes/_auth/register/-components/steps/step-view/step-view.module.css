@@ -3,10 +3,10 @@
   flex-direction: column;
   gap: 18px;
   padding: 20px;
-  background: #fff;
-  border: var(--border);
-  border-radius: var(--control-radius);
-  box-shadow: 4px 4px 0 var(--foreground);
+  background: var(--surface);
+  border: none;
+  border-radius: var(--card-radius);
+  box-shadow: var(--control-shadow);
 }
 
 .profile {

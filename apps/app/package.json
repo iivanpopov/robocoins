@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@iconify-json/logos": "^1.2.21",
-    "@iconify-json/ph": "^1.2.2",
+    "@iconify-json/solar": "^1.2.18",
     "@kanjou/cli": "^0.6.1",
     "@kanjou/generator": "^0.6.1",
     "@kanjou/plugin": "^0.6.1",

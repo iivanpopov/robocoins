@@ -1,8 +1,8 @@
 import { Field, InputGroup } from "@robocoins/ui"
 
-import EyeBoldIcon from "~icons/ph/eye-bold"
-import EyeSlashBoldIcon from "~icons/ph/eye-slash-bold"
-import LockSimpleBoldIcon from "~icons/ph/lock-simple-bold"
+import EyeBoldIcon from "~icons/solar/eye-bold"
+import EyeSlashBoldIcon from "~icons/solar/eye-closed-bold"
+import LockSimpleBoldIcon from "~icons/solar/lock-keyhole-bold"
 
 import { useDisclosure } from "#/hooks/use-disclosure"
 

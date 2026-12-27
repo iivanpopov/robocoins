@@ -2,7 +2,7 @@ import { useTranslate } from "@kanjou/react"
 import { Button } from "@robocoins/ui"
 import { Link } from "@tanstack/react-router"
 
-import UserMinusBoldIcon from "~icons/ph/user-minus-bold"
+import UserMinusBoldIcon from "~icons/solar/user-minus-bold"
 
 import { InlineError } from "#/routes/-components/inline-error"
 

@@ -1,6 +1,6 @@
 import { cn } from "@robocoins/ui/cn"
 
-import HammerBoldIcon from "~icons/ph/hammer-bold"
+import HammerBoldIcon from "~icons/solar/sledgehammer-bold"
 
 import styles from "./section-placeholder.module.css"
 

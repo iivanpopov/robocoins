@@ -2,8 +2,8 @@ import { useTranslate } from "@kanjou/react"
 import { Card, IconButton } from "@robocoins/ui"
 import { Link } from "@tanstack/react-router"
 
-import CoinBoldIcon from "~icons/ph/coin-bold"
-import TrashBoldIcon from "~icons/ph/trash-bold"
+import CoinBoldIcon from "~icons/solar/star-circle-bold"
+import TrashBoldIcon from "~icons/solar/trash-bin-trash-bold"
 
 import type { AchievementResponse } from "#/api/types"
 import { AchievementArtwork } from "#/routes/_authorized/-components/achievements"

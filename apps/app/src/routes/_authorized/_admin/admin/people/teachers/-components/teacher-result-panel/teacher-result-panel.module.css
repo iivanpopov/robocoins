@@ -3,9 +3,9 @@
   flex-direction: column;
   gap: var(--spacing-sm);
   padding: var(--spacing-lg);
-  background: var(--info);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  background: var(--sky-soft);
+  border: none;
+  border-radius: var(--card-radius);
 }
 
 .summary {
@@ -36,7 +36,7 @@
   flex-direction: column;
   gap: var(--spacing-sm);
   padding-top: var(--spacing-sm);
-  border-top: var(--border);
+  border-top: 1px solid var(--divider);
 }
 
 .detail {

@@ -2,9 +2,9 @@ import { useTranslate } from "@kanjou/react"
 import { AlertDialog, Button, IconButton, Loader } from "@robocoins/ui"
 import { createFileRoute, Link, useParams } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import CheckCircleBoldIcon from "~icons/ph/check-circle-bold"
-import TrashBoldIcon from "~icons/ph/trash-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import CheckCircleBoldIcon from "~icons/solar/check-circle-bold"
+import TrashBoldIcon from "~icons/solar/trash-bin-trash-bold"
 
 import { Page } from "#/routes/-components/page"
 import { RequestError } from "#/routes/-components/request-error"

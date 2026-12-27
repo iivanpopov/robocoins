@@ -1,314 +1,278 @@
 .mission {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-  align-items: center;
-  min-height: 340px;
-  padding-block: var(--spacing-xl) var(--spacing-md);
-  color: var(--foreground);
-  isolation: isolate;
-}
-
-.content {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
-  align-items: flex-start;
-  min-width: 0;
-}
-
-.heading {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  align-items: baseline;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.title {
-  font-size: 1.25rem;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  gap: var(--spacing-xs);
+  color: var(--foreground);
 }
 
 .streak {
-  display: flex;
+  display: inline-flex;
   gap: 0.375rem;
   align-items: center;
-  margin-left: auto;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.25;
-  color: var(--foreground);
-}
-
-.streak > [aria-hidden] {
-  font-size: 1.5rem;
-  color: var(--brand);
-}
-
-.streak[data-inactive="true"] > [aria-hidden] {
-  color: color-mix(in srgb, var(--background), var(--foreground) 35%);
-}
-
-.streak strong {
-  color: var(--foreground);
-}
-
-.details {
+  padding: 0.3125rem var(--spacing-md);
   font-size: 0.8125rem;
-  font-weight: 400;
-  line-height: 1.35;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--orange-text);
+  background: var(--orange-soft);
+  border-radius: var(--rounded-full);
+
+  &[data-inactive] {
+    color: var(--muted-foreground);
+    background: var(--muted);
+  }
+}
+
+.flame {
+  --icon-primary: var(--orange-dark);
+  --icon-secondary: var(--orange-light);
+
+  display: inline-flex;
+  font-size: 1.125rem;
+
+  .streak[data-inactive] & {
+    --icon-primary: var(--muted-foreground);
+    --icon-secondary: var(--divider);
+  }
+}
+
+.week {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.track {
+  position: relative;
+  padding: var(--spacing-xl) 0 var(--spacing-sm);
+}
+
+.path {
+  position: absolute;
+  top: 1.125rem;
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: 3rem;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pathBase {
+  fill: none;
+  stroke: var(--divider);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 3.2;
+}
+
+.pathFill {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nodes {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  list-style: none;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  align-items: center;
+  transform: translateY(-0.375rem);
+
+  &[data-even] {
+    transform: translateY(0.6875rem);
+  }
+}
+
+.circle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 0.8125rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
   color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--divider) 55%, var(--muted));
+  border-radius: var(--rounded-full);
+  box-shadow: inset 0 2px 0 rgb(20 20 25 / 5%);
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &[data-state="done"] {
+    color: var(--foreground);
+    background: var(--brand);
+    box-shadow: var(--button-shadow);
+  }
+
+  &[data-state="today"] {
+    width: 2.625rem;
+    height: 2.625rem;
+    color: var(--surface);
+    background: var(--violet);
+    box-shadow: var(--elevation-md) var(--violet-dark);
+    animation: quest-pulse 1.9s ease-in-out infinite;
+  }
+
+  &[data-state="chest"] {
+    width: 2.625rem;
+    height: 2.625rem;
+    background: var(--pink-soft);
+    box-shadow: var(--elevation-md) var(--pink-edge);
+    animation: chest-wiggle 2.8s ease-in-out infinite;
+  }
+
+  &[data-state="chest-done"] {
+    width: 2.625rem;
+    height: 2.625rem;
+    background: var(--success-surface);
+    box-shadow: var(--elevation-md) var(--success-edge);
+  }
+}
+
+.runner {
+  position: absolute;
+  top: -1.75rem;
+  left: 50%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgb(20 20 25 / 16%));
+  transform: translateX(-50%);
+}
+
+.gift {
+  --icon-primary: var(--pink);
+  --icon-secondary: var(--pink-edge);
+
+  display: inline-flex;
+  font-size: 1.375rem;
+
+  .circle[data-state="chest-done"] & {
+    --icon-primary: var(--success-dark);
+    --icon-secondary: var(--success-edge);
+  }
+}
+
+.check {
+  font-size: 1rem;
+}
+
+.rewardBadge {
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.dayText {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  color: var(--muted-foreground);
+
+  &[data-today] {
+    font-weight: 900;
+    color: var(--violet-dark);
+  }
+}
+
+.trackLink {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+  border-radius: var(--card-radius);
+
+  &:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--spacing-xs);
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.cta {
+  flex-shrink: 0;
 }
 
 .reward {
-  display: flex;
-  gap: 0.375rem;
-  align-items: center;
-  min-height: 1.75rem;
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: baseline;
   white-space: nowrap;
 }
 
 .rewardAmount {
-  font-size: 1.375rem;
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
-  line-height: 1.25;
   color: var(--foreground);
 }
 
 .rewardUnit {
   font-size: 0.8125rem;
-  font-weight: 400;
+  font-weight: 700;
+  color: var(--muted-foreground);
+}
+
+.details,
+.hint {
+  font-size: 0.8125rem;
+  font-weight: 700;
   line-height: 1.35;
   color: var(--muted-foreground);
 }
 
-.week {
-  min-width: 0;
-  margin-inline: calc(-1 * var(--spacing-xl));
-  margin-top: -1rem;
+.error {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--error-text);
+}
+
+.errorIcon {
+  --icon-primary: var(--error-text);
+  --icon-secondary: var(--error-edge);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 1rem;
 }
 
 .hint {
-  padding-inline: var(--spacing-xl);
-  margin-top: var(--spacing-sm);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  line-height: 1.35;
-  color: var(--muted-foreground);
+  margin-top: var(--spacing-xs);
   text-align: center;
-}
-
-.portal {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 5 / 4;
-  overflow: hidden;
-  pointer-events: none;
-  background: #050608;
-  isolation: isolate;
-}
-
-.portalSpace {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.portalDepth {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.portalLink {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-.portalLink:focus-visible {
-  outline: var(--focus-outline);
-  outline-offset: -1.25rem;
-}
-
-.stars {
-  position: absolute;
-  inset: 0;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.todayLabel {
-  position: absolute;
-  z-index: 1;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--background);
-  white-space: nowrap;
-  pointer-events: none;
-  transform: translate(-50%, 0);
-
-  &[data-placement="top"] {
-    transform: translate(-50%, -100%);
-  }
-
-  &[data-placement="right"] {
-    transform: translate(0, -50%);
-  }
-
-  &[data-placement="left"] {
-    transform: translate(-100%, -50%);
-  }
-
-  &[data-placement="bottom-right"] {
-    transform: translate(0, 0);
-  }
-
-  &[data-placement="bottom-left"] {
-    transform: translate(-100%, 0);
-  }
-
-  &[data-placement="top-right"] {
-    transform: translate(0, -100%);
-  }
-
-  &[data-placement="top-left"] {
-    transform: translate(-100%, -100%);
-  }
-}
-
-.constellationNode {
-  --star-side: var(--foreground);
-  --star-bevel: var(--foreground);
-
-  position: absolute;
-  inset: 0;
-  color: var(--background);
-  transition: color 400ms ease;
-}
-
-.constellationNode:nth-child(1) {
-  --star-rx: 26deg;
-  --star-ry: -18deg;
-  --star-rz: -12deg;
-}
-
-.constellationNode:nth-child(2) {
-  --star-rx: -22deg;
-  --star-ry: 16deg;
-  --star-rz: 14deg;
-}
-
-.constellationNode:nth-child(3) {
-  --star-rx: 18deg;
-  --star-ry: 22deg;
-  --star-rz: -6deg;
-}
-
-.constellationNode:nth-child(4) {
-  --star-rx: -16deg;
-  --star-ry: -20deg;
-  --star-rz: 18deg;
-}
-
-.constellationNode:nth-child(5) {
-  --star-rx: 28deg;
-  --star-ry: -10deg;
-  --star-rz: 9deg;
-}
-
-.constellationNode:nth-child(6) {
-  --star-rx: -24deg;
-  --star-ry: 14deg;
-  --star-rz: -16deg;
-}
-
-.constellationNode:nth-child(7) {
-  --star-rx: 14deg;
-  --star-ry: 20deg;
-  --star-rz: 11deg;
-}
-
-.constellationStar {
-  position: absolute;
-  min-width: 24px;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%) perspective(320px) rotateX(var(--star-rx, 24deg))
-    rotateY(var(--star-ry, -14deg)) rotateZ(var(--star-rz, -8deg));
-}
-
-.constellationNode .subStar {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  color: var(--background);
-  opacity: 0.45;
-  transform: translate(-50%, -50%);
-  transition:
-    color 400ms ease,
-    opacity 400ms ease;
-}
-
-.constellationStar .starSymbol {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.constellationStar .starDepth,
-.constellationStar .starBevel {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.constellationStar .starDepth {
-  color: var(--star-side);
-  transform: translate(2px, 4px);
-}
-
-.constellationStar .starBevel {
-  color: var(--star-bevel);
-  transform: translate(1px, 2px);
-}
-
-.constellationNode[data-past-unknown] {
-  color: color-mix(in srgb, var(--background) 45%, transparent);
-}
-
-.constellationNode[data-today] {
-  color: var(--background);
-}
-
-.constellationNode[data-completed] {
-  color: var(--brand);
-}
-
-.constellationNode[data-completed] .subStar {
-  color: var(--background);
-  opacity: 0.85;
 }
 
 .dayLabel {
@@ -322,9 +286,45 @@
   clip-path: inset(50%);
 }
 
+@keyframes quest-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 color-mix(in srgb, var(--violet) 35%, transparent),
+      var(--elevation-md) var(--violet-dark);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 7px color-mix(in srgb, var(--violet) 0%, transparent),
+      var(--elevation-md) var(--violet-dark);
+  }
+}
+
+@keyframes chest-wiggle {
+  0%,
+  75%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  80% {
+    transform: rotate(-8deg) scale(1.08);
+  }
+
+  86% {
+    transform: rotate(8deg) scale(1.1);
+  }
+
+  92% {
+    transform: rotate(-4deg) scale(1.04);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .constellationNode,
-  .constellationNode .subStar {
+  .pathFill,
+  .circle {
     transition: none;
+    animation: none;
   }
 }

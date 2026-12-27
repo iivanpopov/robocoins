@@ -2,8 +2,8 @@ import type { AnimationEvent } from "react"
 import { useTranslate } from "@kanjou/react"
 import { useEffect, useRef, useState } from "react"
 
-import ArrowCounterClockwiseBoldIcon from "~icons/ph/arrow-counter-clockwise-bold"
-import LockBoldIcon from "~icons/ph/lock-bold"
+import LockBoldIcon from "~icons/solar/lock-bold"
+import ArrowCounterClockwiseBoldIcon from "~icons/solar/undo-left-round-linear"
 
 import type { BalanceTransactionResponse } from "#/api/types"
 import { isTransactionCancellable } from "#/routes/-features/transactions"

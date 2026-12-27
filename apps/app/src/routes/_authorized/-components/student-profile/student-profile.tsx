@@ -2,7 +2,7 @@ import { useTranslate } from "@kanjou/react"
 import { Typography } from "@robocoins/ui"
 import { cn } from "@robocoins/ui/cn"
 
-import CoinBoldIcon from "~icons/ph/coin-bold"
+import CoinBoldIcon from "~icons/solar/star-circle-bold"
 
 import type { PageRootProps } from "#/routes/-components/page"
 import type { Avatar } from "#/routes/-constants"

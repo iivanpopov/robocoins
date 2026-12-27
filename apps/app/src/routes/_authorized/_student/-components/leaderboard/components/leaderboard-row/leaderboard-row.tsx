@@ -1,6 +1,6 @@
 import { useTranslate } from "@kanjou/react"
 
-import CoinBoldIcon from "~icons/ph/coin-bold"
+import CoinBoldIcon from "~icons/solar/star-circle-bold"
 
 import type { BalanceLeaderboardEntry } from "#/api/types"
 import { UserAvatar } from "#/routes/-components/user-avatar"

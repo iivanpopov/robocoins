@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 
-import InfoBoldIcon from "~icons/ph/info-bold"
+import InfoBoldIcon from "~icons/solar/info-circle-bold"
 
 import styles from "./local-draft-notice.module.css"
 

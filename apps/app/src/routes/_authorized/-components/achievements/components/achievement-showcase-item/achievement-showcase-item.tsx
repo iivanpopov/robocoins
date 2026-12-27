@@ -1,7 +1,7 @@
 import { useTranslate } from "@kanjou/react"
 import { cn } from "@robocoins/ui/cn"
 
-import CheckCircleBoldIcon from "~icons/ph/check-circle-bold"
+import CheckCircleBoldIcon from "~icons/solar/check-circle-bold"
 
 import type { CoinAchievementProgressItem } from "#/api/types"
 import { clampAchievementProgress } from "#/routes/_authorized/-lib/clamp-achievement-progress"

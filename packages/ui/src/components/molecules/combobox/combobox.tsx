@@ -1,8 +1,8 @@
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 
-import CaretDownBoldIcon from "~icons/ph/caret-down-bold"
-import CheckBoldIcon from "~icons/ph/check-bold"
-import XBoldIcon from "~icons/ph/x-bold"
+import CaretDownBoldIcon from "~icons/solar/alt-arrow-down-linear"
+import CheckBoldIcon from "~icons/solar/check-bold"
+import XBoldIcon from "~icons/solar/close-bold"
 
 import { cn } from "../../../lib/cn"
 import { Button } from "../../atoms/button"
@@ -86,7 +86,7 @@ const ComboboxContent = ({
     >
       <ComboboxPrimitive.Popup
         {...props}
-        data-chips={!!anchor}
+        data-chips={!!anchor || undefined}
         className={cn(styles.content, props.className)}
       />
     </ComboboxPrimitive.Positioner>

@@ -7,7 +7,7 @@ import { toast } from "./lib/toast-manager"
 import styles from "./toast.module.css"
 
 const Toast = ({ ...props }: ToastPrimitive.Root.Props) => (
-  <ToastPrimitive.Root className={styles.toast} {...props} />
+  <ToastPrimitive.Root className={styles.root} {...props} />
 )
 
 const ToastContent = ({ ...props }: ToastPrimitive.Content.Props) => (

@@ -2,8 +2,8 @@ import type { ChangeEvent } from "react"
 import { useTranslate } from "@kanjou/react"
 import { InputGroup } from "@robocoins/ui"
 
-import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
-import XBoldIcon from "~icons/ph/x-bold"
+import XBoldIcon from "~icons/solar/close-bold"
+import MagnifyingGlassBoldIcon from "~icons/solar/rounded-magnifer-bold"
 
 import styles from "./teacher-search.module.css"
 

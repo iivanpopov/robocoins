@@ -1,11 +1,19 @@
 import { useTranslate } from "@kanjou/react"
-import { AlertDialog, Button, Combobox, IconButton, InputGroup, Loader } from "@robocoins/ui"
+import {
+  AlertDialog,
+  Button,
+  Combobox,
+  IconButton,
+  InputGroup,
+  Loader,
+  Popover,
+} from "@robocoins/ui"
 import { createFileRoute, Link, useSearch } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
-import UsersThreeBoldIcon from "~icons/ph/users-three-bold"
-import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import WarningCircleBoldIcon from "~icons/solar/danger-circle-bold"
+import MagnifyingGlassBoldIcon from "~icons/solar/rounded-magnifer-bold"
+import UsersThreeBoldIcon from "~icons/solar/users-group-rounded-bold"
 
 import { Page } from "#/routes/-components/page"
 import { RequestError } from "#/routes/-components/request-error"
@@ -39,6 +47,18 @@ const PracticeContent = () => {
 
   const awardError = mutations.award.isError ? getOperationError(mutations.award.error, "") : ""
   const awardErrorMessage = awardError ? t.unsafe(awardError) : undefined
+
+  let awardDisabledReason: string | undefined
+  if (!state.isAwarding && state.unknownResult) {
+    awardDisabledReason = t("admin.operations.result.unknown-blocked")
+  } else if (
+    !state.isAwarding &&
+    !state.groupIsPending &&
+    !state.groupIsError &&
+    !state.groupStudentsCount
+  ) {
+    awardDisabledReason = t("student.group-empty")
+  }
 
   return (
     <Page.Root className={styles.page}>
@@ -190,15 +210,39 @@ const PracticeContent = () => {
                 {t("group.students-count", { count: state.groupStudentsCount })}
               </p>
             )}
-            <Button
-              className={styles.submit}
-              disabled={!state.canAward}
-              aria-busy={state.isAwarding}
-              onClick={functions.handleRequestAward}
-            >
-              {state.isAwarding && <Loader />}
-              {t("admin.operations.practice.submit")}
-            </Button>
+            {!!awardDisabledReason && (
+              <Popover.Root>
+                <Popover.Trigger
+                  openOnHover
+                  delay={150}
+                  closeDelay={100}
+                  render={
+                    <Button
+                      type="button"
+                      className={styles.submit}
+                      data-disabled=""
+                      aria-disabled="true"
+                    />
+                  }
+                >
+                  {t("admin.operations.practice.submit")}
+                </Popover.Trigger>
+                <Popover.Content variant="hint" side="top">
+                  <Popover.Description>{awardDisabledReason}</Popover.Description>
+                </Popover.Content>
+              </Popover.Root>
+            )}
+            {!awardDisabledReason && (
+              <Button
+                className={styles.submit}
+                disabled={!state.canAward}
+                aria-busy={state.isAwarding}
+                onClick={functions.handleRequestAward}
+              >
+                {state.isAwarding && <Loader />}
+                {t("admin.operations.practice.submit")}
+              </Button>
+            )}
             <p className={styles.note}>{t("admin.operations.practice.note")}</p>
           </section>
         )}

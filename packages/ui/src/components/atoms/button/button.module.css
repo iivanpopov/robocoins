@@ -1,4 +1,4 @@
-.button {
+.root {
   --control-size: var(--control-md);
 
   display: inline-flex;
@@ -8,13 +8,20 @@
   min-height: var(--control-size);
   padding: 0 var(--spacing-lg);
   font-family: inherit;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 800;
   line-height: 1.15;
   color: var(--foreground);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 160ms ease;
+  border: none;
+  border-radius: var(--control-radius);
+  transition:
+    background-color var(--duration-base) ease,
+    box-shadow var(--duration-fast) ease,
+    transform 100ms ease,
+    color var(--duration-base) ease,
+    opacity var(--duration-base) ease;
 
   &:where([data-variant="link"], [data-variant="ghost"]:is(a)) {
     text-decoration: underline;
@@ -26,57 +33,80 @@
     outline-offset: var(--focus-offset);
   }
 
-  &[data-disabled],
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-  }
-
-  &[data-ui-size="sm"] {
+  &[data-size="sm"] {
     --control-size: var(--control-sm);
+
+    padding: 0 var(--spacing-md);
+    font-size: 0.875rem;
   }
 
-  &[data-ui-size="lg"] {
+  &[data-size="lg"] {
     --control-size: var(--control-lg);
+
+    padding: 0 var(--spacing-xl);
+    font-size: 1.0625rem;
   }
 
-  &[data-variant="contain"],
-  &[data-variant="light"],
-  &[data-variant="info"],
-  &[data-variant="danger"] {
+  &[data-variant="contain"] {
+    color: var(--brand-foreground);
     background: var(--brand);
-    border: var(--border);
-    border-radius: var(--control-radius);
-    box-shadow: var(--control-shadow);
+    box-shadow: var(--button-shadow);
 
-    &:hover:not(:disabled, [data-disabled]) {
+    &:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
       background: var(--brand-hover);
     }
 
-    &[aria-pressed="false"],
-    &[aria-selected="false"],
-    &[data-variant="light"] {
-      background: var(--background);
+    &:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+      box-shadow: none;
+      transform: translateY(3px);
+    }
+  }
 
-      &:hover:not(:disabled, [data-disabled]) {
-        background: var(--muted);
-      }
+  &[data-variant="light"],
+  &[data-variant="contain"][aria-pressed="false"],
+  &[data-variant="contain"][aria-selected="false"] {
+    color: var(--foreground);
+    background: var(--surface);
+    box-shadow: var(--control-shadow);
+
+    &:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+      background: var(--muted);
+      box-shadow: -2px 2px 0 var(--violet);
     }
 
-    &[data-variant="info"] {
-      background: var(--info);
+    &:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+      box-shadow: none;
+      transform: translateY(3px);
+    }
+  }
 
-      &:hover:not(:disabled, [data-disabled]) {
-        background: color-mix(in srgb, var(--info), var(--foreground) 8%);
-      }
+  &[data-variant="secondary"] {
+    color: var(--surface);
+    background: var(--violet);
+    box-shadow: var(--elevation-md) var(--violet-dark);
+
+    &:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+      background: var(--violet-hover);
     }
 
-    &[data-variant="danger"] {
-      background: var(--error);
+    &:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+      box-shadow: none;
+      transform: translateY(3px);
+    }
+  }
 
-      &:hover:not(:disabled, [data-disabled]) {
-        background: var(--error-hover);
-      }
+  &[data-variant="danger"] {
+    color: var(--error-foreground);
+    background: var(--error-surface);
+    box-shadow: var(--elevation-md) var(--error-edge);
+
+    &:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+      background: var(--error-hover);
+    }
+
+    &:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+      box-shadow: none;
+      transform: translateY(3px);
     }
   }
 
@@ -85,5 +115,29 @@
     padding-inline: 0;
     background: none;
     border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    &:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+      opacity: 0.72;
+    }
+  }
+
+  &[data-disabled],
+  &:disabled,
+  &[aria-disabled="true"] {
+    color: var(--disabled-foreground);
+    cursor: not-allowed;
+    background: var(--disabled);
+    box-shadow: inset 0 0 0 1.5px var(--disabled-edge);
+
+    &:where([data-variant="ghost"], [data-variant="link"]) {
+      background: none;
+      box-shadow: none;
+    }
+
+    &[aria-haspopup="dialog"] {
+      cursor: help;
+    }
   }
 }

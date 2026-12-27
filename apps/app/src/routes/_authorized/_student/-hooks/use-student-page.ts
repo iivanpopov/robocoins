@@ -29,6 +29,8 @@ export const useStudentPage = () => {
 
   // oxlint-disable-next-line react/hook-use-state
   const [now] = useState(Date.now)
+  // oxlint-disable-next-line react/hook-use-state
+  const [greetingIndex] = useState(() => Math.floor(Math.random() * GREETING_PAIRS.length))
 
   const queryClient = useQueryClient()
   const sessionUser = context.user as StudentProfileResponse
@@ -120,8 +122,7 @@ export const useStudentPage = () => {
   const goalCompleted = !!(goal && (goalQuery.data?.coins_remaining ?? 0) <= 0)
   const avatar = (profile.avatar as AvatarName | null) ?? null
   const avatarRing = profile.avatar_ring ?? null
-  const localDayIndex = Math.floor(today / DAY_DURATION_IN_MS)
-  const greetingPair = GREETING_PAIRS[localDayIndex % GREETING_PAIRS.length] ?? GREETING_PAIRS[0]
+  const greetingPair = GREETING_PAIRS[greetingIndex] ?? GREETING_PAIRS[0]
 
   return {
     state: {

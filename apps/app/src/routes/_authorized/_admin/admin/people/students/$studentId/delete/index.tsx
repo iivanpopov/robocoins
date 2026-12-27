@@ -2,8 +2,8 @@ import { useTranslate } from "@kanjou/react"
 import { AlertDialog, Button, Field, IconButton, Input, Loader } from "@robocoins/ui"
 import { createFileRoute, Link, useParams } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import WarningCircleBoldIcon from "~icons/solar/danger-circle-bold"
 
 import { Page } from "#/routes/-components/page"
 import { RequestError } from "#/routes/-components/request-error"
@@ -120,9 +120,7 @@ const StudentDeletePage = () => {
               </Field.Root>
 
               <div className={styles.actions}>
-                <Button type="submit" disabled={!state.canConfirm}>
-                  {t("students.delete.submit")}
-                </Button>
+                <Button type="submit">{t("students.delete.submit")}</Button>
               </div>
             </form>
           </section>

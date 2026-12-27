@@ -33,3 +33,59 @@
     box-shadow 240ms ease;
   view-transition-name: navbar;
 }
+
+.item {
+  --icon-primary: var(--muted-foreground);
+  --icon-secondary: color-mix(in srgb, var(--muted-foreground) 32%, var(--surface));
+  --nav-active-bg: var(--brand-soft);
+
+  &[data-active] {
+    --icon-primary: color-mix(in srgb, var(--brand-deep) 74%, var(--foreground));
+    --icon-secondary: var(--brand-deep);
+  }
+
+  &[data-tone="violet"] {
+    --nav-active-bg: var(--violet-soft);
+
+    &[data-active] {
+      --icon-primary: var(--violet-dark);
+      --icon-secondary: var(--violet-light);
+    }
+  }
+
+  &[data-tone="orange"] {
+    --nav-active-bg: var(--orange-soft);
+
+    &[data-active] {
+      --icon-primary: var(--orange-dark);
+      --icon-secondary: var(--orange-light);
+    }
+  }
+
+  &[data-tone="sky"] {
+    --nav-active-bg: var(--sky-soft);
+
+    &[data-active] {
+      --icon-primary: var(--sky-dark);
+      --icon-secondary: var(--sky-light);
+    }
+  }
+
+  &[data-tone="green"] {
+    --nav-active-bg: var(--success-surface);
+
+    &[data-active] {
+      --icon-primary: var(--success-dark);
+      --icon-secondary: var(--success-edge);
+    }
+  }
+
+  &[data-tone="pink"] {
+    --nav-active-bg: var(--pink-soft);
+
+    &[data-active] {
+      --icon-primary: var(--pink-dark);
+      --icon-secondary: var(--pink-edge);
+    }
+  }
+}

@@ -20,10 +20,13 @@ const Close = (props: PopoverCloseProps) => <PopoverPrimitive.Close {...props} /
 export interface PopoverContentProps
   extends
     PopoverPrimitive.Popup.Props,
-    Pick<PopoverPrimitive.Positioner.Props, "side" | "sideOffset" | "align" | "alignOffset"> {}
+    Pick<PopoverPrimitive.Positioner.Props, "side" | "sideOffset" | "align" | "alignOffset"> {
+  variant?: "default" | "hint"
+}
 
 const Content = ({
   className,
+  variant = "default",
   side = "bottom",
   sideOffset = 6,
   align = "center",
@@ -38,7 +41,11 @@ const Content = ({
       alignOffset={alignOffset}
       className={styles.positioner}
     >
-      <PopoverPrimitive.Popup {...props} className={cn(styles.content, className)} />
+      <PopoverPrimitive.Popup
+        {...props}
+        data-variant={variant}
+        className={cn(styles.content, className)}
+      />
     </PopoverPrimitive.Positioner>
   </PopoverPrimitive.Portal>
 )

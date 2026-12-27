@@ -17,10 +17,10 @@
   height: 40px;
   font-size: 1.25rem;
   color: var(--foreground);
-  background: #fff;
-  border: var(--border);
+  background: var(--surface);
+  border: none;
   border-radius: var(--control-radius);
-  box-shadow: 2px 3px 0 var(--foreground);
+  box-shadow: var(--control-shadow);
 
   &:hover {
     background: var(--muted);

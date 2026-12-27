@@ -2,8 +2,8 @@ import { useTranslate } from "@kanjou/react"
 import { AlertDialog, IconButton, Loader } from "@robocoins/ui"
 import { createFileRoute } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import PencilSimpleBoldIcon from "~icons/ph/pencil-simple-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import PencilSimpleBoldIcon from "~icons/solar/pen-bold"
 
 import type { StudentProfileResponse } from "#/api/types"
 import { getStudentByIdStudentStudentIdGetQueryOptions } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"

@@ -1,11 +1,11 @@
 import { useTranslate } from "@kanjou/react"
-import { Button, ChipGroup, Field, IconButton, Input, Loader } from "@robocoins/ui"
+import { Button, ChipGroup, Field, IconButton, Input, Loader, Popover } from "@robocoins/ui"
 import { createFileRoute, Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import CheckBoldIcon from "~icons/ph/check-bold"
-import CheckCircleBoldIcon from "~icons/ph/check-circle-bold"
-import CopyBoldIcon from "~icons/ph/copy-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import CheckBoldIcon from "~icons/solar/check-bold"
+import CheckCircleBoldIcon from "~icons/solar/check-circle-bold"
+import CopyBoldIcon from "~icons/solar/copy-bold"
 
 import { getCoursesCourseGetQueryOptions } from "#/api/hooks/useGetCoursesCourseGet"
 import { AvatarPicker } from "#/routes/-components/avatar-picker"
@@ -217,21 +217,41 @@ const RegisterStudentPage = () => {
             />
           )}
 
-          <Button
-            type="submit"
-            variant="contain"
-            className={styles.submit}
-            disabled={
-              state.isGroupsPending ||
-              state.isGroupsError ||
-              !state.groups.length ||
-              mutations.create.isPending
-            }
-            aria-busy={mutations.create.isPending}
-          >
-            {mutations.create.isPending && <Loader />}
-            {t("action.register")}
-          </Button>
+          {!mutations.create.isPending && !state.isGroupsPending && !state.groups.length && (
+            <Popover.Root>
+              <Popover.Trigger
+                openOnHover
+                delay={150}
+                closeDelay={100}
+                render={
+                  <Button
+                    type="button"
+                    variant="contain"
+                    className={styles.submit}
+                    data-disabled=""
+                    aria-disabled="true"
+                  />
+                }
+              >
+                {t("action.register")}
+              </Popover.Trigger>
+              <Popover.Content variant="hint" side="top">
+                <Popover.Description>{t("groups.empty")}</Popover.Description>
+              </Popover.Content>
+            </Popover.Root>
+          )}
+          {(mutations.create.isPending || state.isGroupsPending || !!state.groups.length) && (
+            <Button
+              type="submit"
+              variant="contain"
+              className={styles.submit}
+              disabled={state.isGroupsPending || state.isGroupsError || mutations.create.isPending}
+              aria-busy={mutations.create.isPending}
+            >
+              {mutations.create.isPending && <Loader />}
+              {t("action.register")}
+            </Button>
+          )}
         </form>
       )}
     </Page.Root>

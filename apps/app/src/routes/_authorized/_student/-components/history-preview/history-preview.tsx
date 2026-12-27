@@ -1,8 +1,8 @@
 import { useTranslate } from "@kanjou/react"
-import { Button, Loader } from "@robocoins/ui"
+import { Loader, SectionHeader } from "@robocoins/ui"
 import { useState } from "react"
 
-import CaretRightBoldIcon from "~icons/ph/caret-right-bold"
+import AltArrowRightBoldIcon from "~icons/solar/alt-arrow-right-linear"
 
 import { getKyivDate } from "#/lib/date"
 import { InlineError } from "#/routes/-components/inline-error"
@@ -40,17 +40,19 @@ export const HistoryPreview = (props: HistoryPreviewProps) => {
 
   return (
     <section className={styles.root} aria-labelledby="history-preview-title">
-      <div className={styles.heading}>
-        <h2 id="history-preview-title" className={styles.title}>
-          {t("profile.history.title")}
-        </h2>
+      <SectionHeader.Root render={<div />}>
+        <SectionHeader.Title id="history-preview-title" pixelify>
+          {t.rich("profile.history.heading")}
+        </SectionHeader.Title>
         {!!items.length && (
-          <Button variant="link" className={styles.all} onClick={props.onViewAll}>
-            {t("profile.history.all")}
-            <CaretRightBoldIcon />
-          </Button>
+          <SectionHeader.Action>
+            <SectionHeader.Link onClick={props.onViewAll}>
+              {t("profile.history.all")}
+              <AltArrowRightBoldIcon />
+            </SectionHeader.Link>
+          </SectionHeader.Action>
         )}
-      </div>
+      </SectionHeader.Root>
       {props.isPending && (
         <div className={styles.loading} role="status" aria-label={t("history.loading")}>
           <Loader grow />

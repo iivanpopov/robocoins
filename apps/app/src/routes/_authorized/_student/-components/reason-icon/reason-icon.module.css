@@ -1,11 +1,29 @@
-.theory {
-  color: var(--info);
+.sky {
+  --icon-primary: var(--sky-dark);
+  --icon-secondary: var(--sky-light);
 }
 
-.practice {
-  color: var(--violet);
+.violet {
+  --icon-primary: var(--violet-dark);
+  --icon-secondary: var(--violet-light);
 }
 
-.additional {
-  color: var(--brand);
+.brand {
+  --icon-primary: var(--brand-deep);
+  --icon-secondary: var(--brand);
+}
+
+.orange {
+  --icon-primary: var(--orange-dark);
+  --icon-secondary: var(--orange-light);
+}
+
+.success {
+  --icon-primary: var(--success-dark);
+  --icon-secondary: var(--success-edge);
+}
+
+.error {
+  --icon-primary: var(--error-text);
+  --icon-secondary: var(--error-edge);
 }

@@ -3,8 +3,8 @@ import { Button, Field, IconButton, Loader } from "@robocoins/ui"
 import { createFileRoute, Link, useParams, useSearch } from "@tanstack/react-router"
 import * as v from "valibot"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import BooksBoldIcon from "~icons/ph/books-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import BooksBoldIcon from "~icons/solar/library-bold"
 
 import { Page } from "#/routes/-components/page"
 import { RequestError } from "#/routes/-components/request-error"

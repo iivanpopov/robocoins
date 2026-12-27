@@ -1,4 +1,5 @@
 import type { ChangeEvent, SyntheticEvent } from "react"
+import { fireConfetti } from "@robocoins/ui"
 import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useRouteContext, useRouter } from "@tanstack/react-router"
 import { useRef, useState } from "react"
@@ -74,6 +75,7 @@ export const useDailyMissionPage = () => {
         await taskQuery.refetch()
         return
       }
+      fireConfetti({ count: 64 })
       queryClient.setQueryData<DailyTaskResponse>(
         getDailyTaskDailyStudentIdDailyTaskGetQueryKey({ path }),
         (task) => task && { ...task, completed_at: result.completed_at, reward: result.reward },

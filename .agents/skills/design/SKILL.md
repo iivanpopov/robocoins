@@ -15,9 +15,11 @@ Unwritten UI conventions for this app. For CSS Modules class naming, tokens, and
 ## Primitives & Controls
 
 - **Compose from the UI kit**: Build cards with `Card.*`, selectable options with `ChipGroup.Root` + `ChipGroup.Item`, section headings with `SectionHeader.*`, and actions with `Button` or `IconButton`. Keep every sibling group of options (such as standard and custom reasons) on the same primitive so alignment and visual weight match.
-- **`Button` `data-variant` gotcha**: `Button` spreads `{...props}` after `data-variant={variant}`, so passing `data-variant={undefined}` strips `"contain"` styling and renders an unstyled gray button. Always pass an explicit variant (`data-variant={isDanger ? 'danger' : 'contain'}`).
-- **Danger contrast**: Danger buttons use `data-variant="danger"` with dark foreground ink (`--error-foreground`), matching the neobrutalist palette and WCAG AA contrast.
-- **Control transitions**: Interactive controls (`Button`, `IconButton`) transition hover/active background changes smoothly (`transition: background-color 160ms ease`) so they respond to the app's motion settings.
+- **`Button` variants**: `Button` supports `variant="contain" | "secondary" | "light" | "danger" | "ghost" | "link"`. `contain` is the primary yellow 3D pill (`--brand` + `--button-shadow`), `secondary` is the violet 3D pill (`--violet` + `--violet-dark` ledge), `light` is white with soft `--control-shadow` and violet hover offset, and `danger` uses soft rose surface (`--error-surface`) with high-contrast `--error-foreground`.
+- **Tokens & elevation**: Use canonical tokens from `packages/ui/src/assets/styles/global.css` (`--surface`, `--background`, `--card-radius`, `--overlay-radius`, `--elevation-sm`, `--elevation-md`, `--control-shadow`, `--button-shadow`, `--floating-shadow`, `--overlay-shadow`). Avoid raw hex colors, heavy `3px solid` borders, or middot (`·`) separators.
+- **Icons**: Use colored `Solar Bold Duotone` (`~icons/solar/*-bold-duotone`) with `data-duotone` and semantic `--icon-primary`/`--icon-secondary` tokens; for **all arrows, chevrons, and directional controls** (back, forward, down, sort, undo, refresh, transfer), always use `Solar Linear` (`~icons/solar/*-linear`), never fill or duotone.
+- **Pixel accents**: Use `[data-pixelify]` on `Typography`/`SectionHeader.Title` together with `t.rich(...)` and `{#span}...{/span}` markup in locale strings (1–2 accented letters per title, never full words or digits, and never split strings in JS).
+- **Control transitions**: Interactive controls (`Button`, `IconButton`) transition hover/active background, shadow, and press transform smoothly so they respond to the app's motion settings.
 
 ## Headers, Typography & Microcopy
 

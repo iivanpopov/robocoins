@@ -1,7 +1,7 @@
 import { useTranslate } from "@kanjou/react"
-import { Button, Loader, Typography } from "@robocoins/ui"
+import { Button, Loader, Popover, Typography } from "@robocoins/ui"
 
-import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
+import WarningCircleBoldIcon from "~icons/solar/danger-circle-bold"
 
 import { LearningCard } from "#/routes/-components/learning-card"
 import { AuthLayout } from "#/routes/_auth/-components/auth-layout"
@@ -72,9 +72,26 @@ export const StepCategory = () => {
         </AuthLayout.Top>
 
         <AuthLayout.Bottom>
-          <Button size="lg" type="submit" disabled={!queries.courses.isSuccess}>
-            {t("action.next.title")}
-          </Button>
+          {queries.courses.isError && (
+            <Popover.Root>
+              <Popover.Trigger
+                openOnHover
+                delay={150}
+                closeDelay={100}
+                render={<Button size="lg" type="button" data-disabled="" aria-disabled="true" />}
+              >
+                {t("action.next.title")}
+              </Popover.Trigger>
+              <Popover.Content variant="hint" side="top">
+                <Popover.Description>{t("error.description")}</Popover.Description>
+              </Popover.Content>
+            </Popover.Root>
+          )}
+          {!queries.courses.isError && (
+            <Button size="lg" type="submit" disabled={!queries.courses.isSuccess}>
+              {t("action.next.title")}
+            </Button>
+          )}
         </AuthLayout.Bottom>
       </AuthLayout.Root>
     </AuthLayout.Form>

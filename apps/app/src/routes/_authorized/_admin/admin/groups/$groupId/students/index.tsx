@@ -3,6 +3,7 @@ import {
   AlertDialog,
   Button,
   IconButton,
+  Popover,
   InputGroup,
   Loader,
   SectionHeader,
@@ -10,9 +11,9 @@ import {
 } from "@robocoins/ui"
 import { createFileRoute, Link, useParams } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
-import UsersThreeBoldIcon from "~icons/ph/users-three-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import MagnifyingGlassBoldIcon from "~icons/solar/rounded-magnifer-bold"
+import UsersThreeBoldIcon from "~icons/solar/users-group-rounded-bold"
 
 import { Page } from "#/routes/-components/page"
 import { RequestError } from "#/routes/-components/request-error"
@@ -60,6 +61,13 @@ const GroupStudentsPage = () => {
   const targetGroupLabel = state.targetGroupName
     ? formatGroupSchedule(state.targetGroupName, t)
     : ""
+
+  let transferDisabledReason: string | undefined
+  if (!state.membership.isOperating && !state.selectedMemberCount) {
+    transferDisabledReason = t("admin.operations.students.none-selected")
+  } else if (!state.membership.isOperating && !state.targetGroupName) {
+    transferDisabledReason = t("groups.select.placeholder")
+  }
 
   return (
     <Page.Root>
@@ -188,16 +196,39 @@ const GroupStudentsPage = () => {
                 )}
 
                 <div className={styles.actions}>
-                  <Button
-                    onClick={functions.handleAddSelected}
-                    disabled={!state.selectedCandidateCount || state.membership.isOperating}
-                    aria-busy={state.membership.isOperating}
-                  >
-                    {state.membership.isOperating && state.membership.mode === "add" && <Loader />}
-                    {t("admin.groups.membership.add.submit", {
-                      count: state.selectedCandidateCount,
-                    })}
-                  </Button>
+                  {!state.membership.isOperating && !state.selectedCandidateCount && (
+                    <Popover.Root>
+                      <Popover.Trigger
+                        openOnHover
+                        delay={150}
+                        closeDelay={100}
+                        render={<Button type="button" data-disabled="" aria-disabled="true" />}
+                      >
+                        {t("admin.groups.membership.add.submit", {
+                          count: state.selectedCandidateCount,
+                        })}
+                      </Popover.Trigger>
+                      <Popover.Content variant="hint" side="top">
+                        <Popover.Description>
+                          {t("admin.operations.students.none-selected")}
+                        </Popover.Description>
+                      </Popover.Content>
+                    </Popover.Root>
+                  )}
+                  {(state.membership.isOperating || !!state.selectedCandidateCount) && (
+                    <Button
+                      onClick={functions.handleAddSelected}
+                      disabled={state.membership.isOperating}
+                      aria-busy={state.membership.isOperating}
+                    >
+                      {state.membership.isOperating && state.membership.mode === "add" && (
+                        <Loader />
+                      )}
+                      {t("admin.groups.membership.add.submit", {
+                        count: state.selectedCandidateCount,
+                      })}
+                    </Button>
+                  )}
                 </div>
               </>
             )}
@@ -239,15 +270,43 @@ const GroupStudentsPage = () => {
 
             {!!state.students.length && (
               <div className={styles.actions}>
-                <Button
-                  variant="ghost"
-                  onClick={functions.handleOpenRemoveDialog}
-                  disabled={!state.selectedMemberCount || state.membership.isOperating}
-                >
-                  {t("admin.groups.membership.remove.submit", {
-                    count: state.selectedMemberCount,
-                  })}
-                </Button>
+                {!state.membership.isOperating && !state.selectedMemberCount && (
+                  <Popover.Root>
+                    <Popover.Trigger
+                      openOnHover
+                      delay={150}
+                      closeDelay={100}
+                      render={
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          data-disabled=""
+                          aria-disabled="true"
+                        />
+                      }
+                    >
+                      {t("admin.groups.membership.remove.submit", {
+                        count: state.selectedMemberCount,
+                      })}
+                    </Popover.Trigger>
+                    <Popover.Content variant="hint" side="top">
+                      <Popover.Description>
+                        {t("admin.operations.students.none-selected")}
+                      </Popover.Description>
+                    </Popover.Content>
+                  </Popover.Root>
+                )}
+                {(state.membership.isOperating || !!state.selectedMemberCount) && (
+                  <Button
+                    variant="ghost"
+                    onClick={functions.handleOpenRemoveDialog}
+                    disabled={state.membership.isOperating}
+                  >
+                    {t("admin.groups.membership.remove.submit", {
+                      count: state.selectedMemberCount,
+                    })}
+                  </Button>
+                )}
               </div>
             )}
 
@@ -288,22 +347,38 @@ const GroupStudentsPage = () => {
                         </Select.Content>
                       </Select.Root>
                       <div className={styles.actions}>
-                        <Button
-                          onClick={functions.handleOpenTransferDialog}
-                          disabled={
-                            !state.targetGroupName ||
-                            !state.selectedMemberCount ||
-                            state.membership.isOperating
-                          }
-                          aria-busy={state.membership.isOperating}
-                        >
-                          {state.membership.isOperating && state.membership.mode === "transfer" && (
-                            <Loader />
-                          )}
-                          {t("admin.groups.membership.transfer.submit", {
-                            count: state.selectedMemberCount,
-                          })}
-                        </Button>
+                        {!!transferDisabledReason && (
+                          <Popover.Root>
+                            <Popover.Trigger
+                              openOnHover
+                              delay={150}
+                              closeDelay={100}
+                              render={
+                                <Button type="button" data-disabled="" aria-disabled="true" />
+                              }
+                            >
+                              {t("admin.groups.membership.transfer.submit", {
+                                count: state.selectedMemberCount,
+                              })}
+                            </Popover.Trigger>
+                            <Popover.Content variant="hint" side="top">
+                              <Popover.Description>{transferDisabledReason}</Popover.Description>
+                            </Popover.Content>
+                          </Popover.Root>
+                        )}
+                        {!transferDisabledReason && (
+                          <Button
+                            onClick={functions.handleOpenTransferDialog}
+                            disabled={state.membership.isOperating}
+                            aria-busy={state.membership.isOperating}
+                          >
+                            {state.membership.isOperating &&
+                              state.membership.mode === "transfer" && <Loader />}
+                            {t("admin.groups.membership.transfer.submit", {
+                              count: state.selectedMemberCount,
+                            })}
+                          </Button>
+                        )}
                       </div>
                     </>
                   )}

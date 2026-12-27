@@ -5,6 +5,10 @@ body {
   overscroll-behavior-y: none;
 }
 
+#root {
+  isolation: isolate;
+}
+
 html:has([data-navigation-scroll]),
 html:has([data-navigation-scroll]) body {
   height: 100%;

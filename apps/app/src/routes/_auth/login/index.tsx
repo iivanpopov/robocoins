@@ -4,10 +4,10 @@ import { Button, Field, InputGroup, Loader, Logo } from "@robocoins/ui"
 import { createFileRoute } from "@tanstack/react-router"
 
 import GoogleIcon from "~icons/logos/google-icon"
-import EyeBoldIcon from "~icons/ph/eye-bold"
-import EyeSlashBoldIcon from "~icons/ph/eye-slash-bold"
-import LockSimpleBoldIcon from "~icons/ph/lock-simple-bold"
-import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
+import WarningCircleBoldIcon from "~icons/solar/danger-circle-bold"
+import EyeBoldIcon from "~icons/solar/eye-bold"
+import EyeSlashBoldIcon from "~icons/solar/eye-closed-bold"
+import LockSimpleBoldIcon from "~icons/solar/lock-keyhole-bold"
 
 import { validateGoogleLoginSearch } from "#/routes/-features/google-oauth"
 

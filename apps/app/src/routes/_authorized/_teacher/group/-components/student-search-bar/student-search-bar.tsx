@@ -2,10 +2,10 @@ import type { ChangeEvent } from "react"
 import { useTranslate } from "@kanjou/react"
 import { IconButton, InputGroup, Popover } from "@robocoins/ui"
 
-import ArrowsDownUpBoldIcon from "~icons/ph/arrows-down-up-bold"
-import CheckBoldIcon from "~icons/ph/check-bold"
-import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
-import XBoldIcon from "~icons/ph/x-bold"
+import CheckBoldIcon from "~icons/solar/check-bold"
+import XBoldIcon from "~icons/solar/close-bold"
+import MagnifyingGlassBoldIcon from "~icons/solar/rounded-magnifer-bold"
+import ArrowsDownUpBoldIcon from "~icons/solar/sort-vertical-linear"
 
 import { StudentSortOrder } from "../../-constants"
 

@@ -13,9 +13,9 @@
   font-weight: 450;
   line-height: 1.45;
   color: var(--foreground);
-  background: var(--info);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  background: var(--sky-soft);
+  border: none;
+  border-radius: var(--card-radius);
 }
 
 .note > [aria-hidden="true"] {

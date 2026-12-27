@@ -1,5 +1,6 @@
 .root {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--spacing-sm);
   align-items: center;
   justify-content: space-between;
@@ -19,9 +20,12 @@
 }
 
 .title {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
+  font-weight: var(--heading-weight);
+  line-height: 1.2;
   color: var(--foreground);
-  overflow-wrap: anywhere;
+  letter-spacing: var(--heading-letter-spacing);
+  overflow-wrap: break-word;
 
   &[data-size="sm"] {
     font-size: 0.75rem;
@@ -45,4 +49,40 @@
   flex-shrink: 0;
   gap: var(--spacing-xs);
   align-items: center;
+}
+
+.link {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--spacing-xs);
+  align-items: center;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--meta-foreground);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: opacity var(--duration-base) ease;
+
+  &:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+    border-radius: var(--rounded-sm);
+  }
+
+  &:disabled,
+  &[data-disabled],
+  &[aria-disabled="true"] {
+    color: var(--disabled-foreground);
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    opacity: 0.8;
+  }
 }

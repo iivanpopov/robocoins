@@ -98,7 +98,7 @@ const CarouselRoot = ({
       <div
         {...props}
         onKeyDownCapture={handleKeyDown}
-        className={cn(styles.carousel, className)}
+        className={cn(styles.root, className)}
         role="region"
         aria-roledescription="carousel"
       >

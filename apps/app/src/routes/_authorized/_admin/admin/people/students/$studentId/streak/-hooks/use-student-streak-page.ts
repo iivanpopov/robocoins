@@ -17,6 +17,7 @@ import { useUpdateStudentStreakStudentStudentIdStreakPatch } from "#/api/hooks/u
 import { useDisclosure } from "#/hooks/use-disclosure"
 import { useForm } from "#/hooks/use-form"
 import { isNotFoundError } from "#/routes/-lib/request-error"
+import { hasStreakData, isStreakActive } from "#/routes/_authorized/-lib/get-streak-days"
 
 import type { StreakActionResult } from "../-lib/parse-streak-days"
 import { StreakDaysFormSchema } from "../-schemas"
@@ -44,6 +45,7 @@ export const useStudentStreakPage = () => {
       query: {
         throwOnError: (error) => !isNotFoundError(error),
         retry: false,
+        meta: { expectedErrorStatuses: [404] },
       },
     },
   )
@@ -83,7 +85,7 @@ export const useStudentStreakPage = () => {
 
   useEffect(() => {
     const streak = currentQuery.data
-    if (!streak || isNotFoundError(currentQuery.error)) {
+    if (!hasStreakData(streak) || isNotFoundError(currentQuery.error)) {
       syncedStreakKeyRef.current = null
       handleResetDays("")
       return
@@ -152,6 +154,7 @@ export const useStudentStreakPage = () => {
         body: { days: values.days },
       })
       queryClient.setQueryData<StreakResponse>(currentQueryKey, streak)
+      form.reset({ days: String(streak.days ?? 0) })
       setResult("updated")
       await queryClient.invalidateQueries({ queryKey: longestQueryKey }).catch(() => {})
     } catch {}
@@ -159,9 +162,10 @@ export const useStudentStreakPage = () => {
 
   const isFormSubmitting = updateMutation.isPending
   const isCurrentMissing =
-    isNotFoundError(currentQuery.error) || (currentQuery.isSuccess && !currentQuery.data)
+    isNotFoundError(currentQuery.error) ||
+    (currentQuery.isSuccess && !hasStreakData(currentQuery.data))
   const currentStreak = isCurrentMissing ? null : (currentQuery.data ?? null)
-  const isActive = !!currentStreak && !currentStreak.end_date
+  const isActive = isStreakActive(currentStreak)
   const isBusy = startMutation.isPending || endMutation.isPending || updateMutation.isPending
   const actionError = startMutation.error ?? endMutation.error ?? updateMutation.error ?? null
 

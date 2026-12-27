@@ -2,8 +2,8 @@ import { useTranslate } from "@kanjou/react"
 import { Button, Field, IconButton, Input, Loader } from "@robocoins/ui"
 import { createFileRoute, Link, useParams } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import UsersThreeBoldIcon from "~icons/ph/users-three-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import UsersThreeBoldIcon from "~icons/solar/users-group-rounded-bold"
 
 import { Page } from "#/routes/-components/page"
 import { RequestError } from "#/routes/-components/request-error"

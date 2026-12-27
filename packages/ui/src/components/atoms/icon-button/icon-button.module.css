@@ -1,4 +1,4 @@
-.button {
+.root {
   --control-size: var(--control-md);
 
   display: grid;
@@ -7,51 +7,72 @@
   width: var(--control-size);
   height: var(--control-size);
   padding: 0;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   color: var(--foreground);
   cursor: pointer;
-  transition: background-color 160ms ease;
+  border: none;
+  border-radius: var(--control-radius);
+  transition:
+    background-color var(--duration-base) ease,
+    box-shadow var(--duration-fast) ease,
+    transform 100ms ease,
+    color var(--duration-base) ease;
 
   &:focus-visible {
     outline: var(--focus-outline);
     outline-offset: var(--focus-offset);
   }
 
-  &[data-disabled],
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-  }
-
-  &[data-ui-size="sm"] {
+  &[data-size="sm"] {
     --control-size: var(--control-sm);
+
+    font-size: 1.0625rem;
   }
 
-  &[data-ui-size="lg"] {
+  &[data-size="lg"] {
     --control-size: var(--control-lg);
 
-    font-size: 1.25rem;
+    font-size: 1.375rem;
   }
 
   &[data-variant="contain"] {
-    background: var(--background);
-    border: var(--border);
-    border-radius: var(--control-radius);
+    background: var(--surface);
     box-shadow: var(--control-shadow);
+
+    &:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+      box-shadow: none;
+      transform: translateY(3px);
+    }
   }
 
   &[data-variant="ghost"] {
     background: transparent;
-    border: none;
-    border-radius: var(--control-radius);
   }
 
   &[data-variant="contain"],
   &[data-variant="ghost"] {
-    &:hover:not(:disabled, [data-disabled]),
+    &:hover:not(:disabled, [data-disabled], [aria-disabled="true"]),
     &[aria-pressed="true"],
     &[data-popup-open] {
-      background: var(--brand);
+      background: var(--brand-soft);
+    }
+  }
+
+  &[data-disabled],
+  &:disabled,
+  &[aria-disabled="true"] {
+    color: var(--disabled-foreground);
+    cursor: not-allowed;
+    background: var(--disabled);
+    box-shadow: inset 0 0 0 1.5px var(--disabled-edge);
+
+    &[data-variant="ghost"] {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    &[aria-haspopup="dialog"] {
+      cursor: help;
     }
   }
 }

@@ -4,8 +4,8 @@
   font-size: 1.5rem;
   color: var(--foreground);
   background: var(--muted);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  border: none;
+  border-radius: var(--rounded-lg);
 
   &[data-category="web"] {
     background: var(--category-web);

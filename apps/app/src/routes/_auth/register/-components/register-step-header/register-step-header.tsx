@@ -4,7 +4,7 @@ import { Logo } from "@robocoins/ui/logo"
 import { Typography } from "@robocoins/ui/typography"
 import { Link } from "@tanstack/react-router"
 
-import CaretLeftBoldIcon from "~icons/ph/caret-left-bold"
+import CaretLeftBoldIcon from "~icons/solar/alt-arrow-left-linear"
 
 import type { RegisterStepSearch } from "../../-hooks/use-register-category-step"
 import { TOTAL_REGISTER_STEPS } from "../../-constants"

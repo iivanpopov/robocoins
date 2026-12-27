@@ -2,9 +2,9 @@ import { TranslateProvider } from "@kanjou/react"
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router"
 import messages from "virtual:kanjou/uk/student"
 
-import GearBoldIcon from "~icons/ph/gear-bold"
-import HouseBoldIcon from "~icons/ph/house-bold"
-import PlanetBoldIcon from "~icons/ph/planet-bold"
+import Bag4BoldDuotoneIcon from "~icons/solar/bag-4-bold-duotone"
+import Home2BoldDuotoneIcon from "~icons/solar/home-2-bold-duotone"
+import SettingsBoldDuotoneIcon from "~icons/solar/settings-bold-duotone"
 
 import { getHomePathByRole } from "#/routes/-lib/get-home-path"
 
@@ -12,9 +12,9 @@ import type { NavigationItem } from "./-components/navigation-shell"
 import { NavigationShell } from "./-components/navigation-shell"
 
 const STUDENT_NAVIGATION_ITEMS = [
-  { to: "/settings", Icon: GearBoldIcon, label: "navbar.settings" },
-  { to: "/", Icon: HouseBoldIcon, label: "navbar.home" },
-  { to: "/shop", Icon: PlanetBoldIcon, label: "navbar.shop" },
+  { to: "/settings", Icon: SettingsBoldDuotoneIcon, label: "navbar.settings", tone: "sky" },
+  { to: "/", Icon: Home2BoldDuotoneIcon, label: "navbar.home", tone: "brand" },
+  { to: "/shop", Icon: Bag4BoldDuotoneIcon, label: "navbar.shop", tone: "violet" },
 ] as const satisfies readonly NavigationItem[]
 
 const StudentLayout = () => (

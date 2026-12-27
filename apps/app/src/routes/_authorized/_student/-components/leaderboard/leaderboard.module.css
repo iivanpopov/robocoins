@@ -2,33 +2,6 @@
   margin-top: 0;
 }
 
-.title {
-  font-size: 1.25rem;
-}
-
-.heading .title {
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-.allButton {
-  gap: 0.125rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--meta-foreground);
-  text-decoration: none;
-}
-
-.heading {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-sm);
-  align-items: center;
-  justify-content: space-between;
-}
-
 .description {
   margin: 0.25rem 0 0.875rem;
   font-size: 0.8125rem;

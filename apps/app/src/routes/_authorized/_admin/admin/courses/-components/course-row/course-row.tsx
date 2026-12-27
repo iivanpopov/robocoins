@@ -16,7 +16,7 @@ export const CourseRow = ({ course, className }: CourseRowProps) => {
   const groupsCount = course.groups_count ?? course.groups?.length ?? 0
   const groupNames = (course.groups ?? [])
     .map((group) => formatGroupSchedule(group.name, t))
-    .join(" · ")
+    .join(", ")
 
   return (
     <LearningCard.Root className={className}>

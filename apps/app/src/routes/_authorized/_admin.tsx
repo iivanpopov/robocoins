@@ -2,11 +2,11 @@ import { TranslateProvider } from "@kanjou/react"
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router"
 import messages from "virtual:kanjou/uk/admin"
 
-import GearBoldIcon from "~icons/ph/gear-bold"
-import GraduationCapBoldIcon from "~icons/ph/graduation-cap-bold"
-import MedalBoldIcon from "~icons/ph/medal-bold"
-import StorefrontBoldIcon from "~icons/ph/storefront-bold"
-import UsersThreeBoldIcon from "~icons/ph/users-three-bold"
+import MedalRibbonsStarBoldDuotoneIcon from "~icons/solar/medal-ribbons-star-bold-duotone"
+import SettingsBoldDuotoneIcon from "~icons/solar/settings-bold-duotone"
+import ShopBoldDuotoneIcon from "~icons/solar/shop-bold-duotone"
+import SquareAcademicCapBoldDuotoneIcon from "~icons/solar/square-academic-cap-bold-duotone"
+import UsersGroupRoundedBoldDuotoneIcon from "~icons/solar/users-group-rounded-bold-duotone"
 
 import { getHomePathByRole } from "#/routes/-lib/get-home-path"
 
@@ -14,19 +14,21 @@ import type { NavigationItem } from "./-components/navigation-shell"
 import { NavigationShell } from "./-components/navigation-shell"
 
 const ADMIN_NAVIGATION_ITEMS = [
-  { to: "/admin/settings", Icon: GearBoldIcon, label: "navbar.settings" },
-  { to: "/admin", Icon: GraduationCapBoldIcon, label: "navbar.learning" },
+  { to: "/admin/settings", Icon: SettingsBoldDuotoneIcon, label: "navbar.settings", tone: "sky" },
+  { to: "/admin", Icon: SquareAcademicCapBoldDuotoneIcon, label: "navbar.learning", tone: "brand" },
   {
     to: "/admin/people",
     path: "/admin/people/students",
-    Icon: UsersThreeBoldIcon,
+    Icon: UsersGroupRoundedBoldDuotoneIcon,
     label: "people.title",
+    tone: "violet",
   },
-  { to: "/admin/catalog", Icon: StorefrontBoldIcon, label: "navbar.catalog" },
+  { to: "/admin/catalog", Icon: ShopBoldDuotoneIcon, label: "navbar.catalog", tone: "orange" },
   {
     to: "/admin/achievements",
-    Icon: MedalBoldIcon,
+    Icon: MedalRibbonsStarBoldDuotoneIcon,
     label: "navbar.achievements",
+    tone: "green",
   },
 ] as const satisfies readonly NavigationItem[]
 

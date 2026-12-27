@@ -1,9 +1,10 @@
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: 110;
-  background: color-mix(in srgb, var(--foreground) 45%, transparent);
-  transition: opacity 150ms ease;
+  z-index: var(--z-dialog);
+  background: var(--overlay-backdrop);
+  backdrop-filter: blur(4px);
+  transition: opacity var(--duration-base) ease;
 
   &[data-starting-style],
   &[data-ending-style] {
@@ -15,7 +16,7 @@
   position: fixed;
   top: 50%;
   left: 50%;
-  z-index: 111;
+  z-index: calc(var(--z-dialog) + 1);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xl);
@@ -25,14 +26,14 @@
   overflow-y: auto;
   color: var(--foreground);
   outline: none;
-  background: var(--background);
-  border: var(--border);
-  border-radius: var(--control-radius);
-  box-shadow: var(--control-shadow);
+  background: var(--surface);
+  border: none;
+  border-radius: var(--overlay-radius);
+  box-shadow: var(--overlay-shadow);
   transform: translate(-50%, -50%);
   transition:
-    opacity 150ms ease,
-    scale 150ms ease;
+    opacity var(--duration-base) ease,
+    scale var(--duration-base) ease;
 
   &[data-starting-style],
   &[data-ending-style] {
@@ -52,7 +53,8 @@
 }
 
 .description {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
   line-height: 1.5;
   color: var(--muted-foreground);
 }
@@ -60,7 +62,7 @@
 .footer {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-md);
   align-items: center;
   justify-content: flex-end;
 }
@@ -69,13 +71,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  font-size: 1.5rem;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.625rem;
   color: var(--foreground);
-  background: var(--brand);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  background: var(--brand-soft);
+  border: none;
+  border-radius: var(--rounded-lg);
 }
 
 @media (prefers-reduced-motion: reduce) {

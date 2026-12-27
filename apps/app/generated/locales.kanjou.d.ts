@@ -35,6 +35,7 @@ declare module '@kanjou/react' {
       'achievements.loading': {}
       'achievements.preview.all': {}
       'achievements.preview.earned': {}
+      'achievements.preview.heading': {}
       'achievements.preview.title': {}
       'achievements.progress': { percent: { __fn: 'number' } }
       'achievements.progress.label': { percent: { __fn: 'number' } }
@@ -303,7 +304,7 @@ declare module '@kanjou/react' {
       'daily-mission.constellation.code': {}
       'daily-mission.constellation.gamepad': {}
       'daily-mission.constellation.idea': {}
-      'daily-mission.constellation.label': { name: DefaultMessageValue }
+      'daily-mission.constellation.label': {}
       'daily-mission.constellation.orbit': {}
       'daily-mission.constellation.plane': {}
       'daily-mission.constellation.robot': {}
@@ -323,6 +324,7 @@ declare module '@kanjou/react' {
       'daily-mission.task.image-alt': {}
       'daily-mission.task.unsupported': {}
       'daily-mission.today': {}
+      'daily-mission.heading': {}
       'daily-mission.title': {}
       'daily-mission.week.error': {}
       'daily-mission.week.loading': {}
@@ -351,6 +353,7 @@ declare module '@kanjou/react' {
       'leaderboard.podium': {}
       'leaderboard.points.label': { count: { __fn: 'number' } }
       'leaderboard.rank.error': {}
+      'leaderboard.heading': {}
       'leaderboard.title': {}
       'leaderboard.unranked': {}
       'leaderboard.you': {}
@@ -401,18 +404,19 @@ declare module '@kanjou/react' {
       'profile.goal.remaining': { count: { __fn: 'number' } }
       'profile.goal.shop': {}
       'profile.greeting.pair.1.caption': {}
-      'profile.greeting.pair.1.greeting': {}
+      'profile.greeting.pair.1.greeting': { name: DefaultMessageValue }
       'profile.greeting.pair.2.caption': {}
-      'profile.greeting.pair.2.greeting': {}
+      'profile.greeting.pair.2.greeting': { name: DefaultMessageValue }
       'profile.greeting.pair.3.caption': {}
-      'profile.greeting.pair.3.greeting': {}
+      'profile.greeting.pair.3.greeting': { name: DefaultMessageValue }
       'profile.greeting.pair.4.caption': {}
-      'profile.greeting.pair.4.greeting': {}
+      'profile.greeting.pair.4.greeting': { name: DefaultMessageValue }
       'profile.greeting.pair.5.caption': {}
-      'profile.greeting.pair.5.greeting': {}
+      'profile.greeting.pair.5.greeting': { name: DefaultMessageValue }
       'profile.history.all': {}
       'profile.history.day': { date: { __fn: 'date' } }
       'profile.history.empty.caption': {}
+      'profile.history.heading': {}
       'profile.history.title': {}
       'profile.history.today': {}
       'profile.history.yesterday': {}
@@ -460,6 +464,7 @@ declare module '@kanjou/react' {
       'award.history.time.today': {}
       'award.history.time.yesterday': {}
       'award.history.title': {}
+      'award.max-total.hint': { max: { __fn: 'number' } }
       'award.punish': {}
       'award.reason.label': {}
       'award.reward': {}
@@ -912,6 +917,7 @@ declare module '@kanjou/react' {
       'students.delete.submit': {}
       'students.delete.title': {}
       'students.edit.avatar.description': {}
+      'students.edit.avatar.same': {}
       'students.edit.avatar.save-error': {}
       'students.edit.avatar.saved': {}
       'students.edit.description': {}
@@ -1054,6 +1060,7 @@ declare module '@kanjou/react' {
       }
       'admin.operations.settings.tariffs.description': {}
       'admin.operations.settings.tariffs.empty': {}
+      'admin.operations.settings.tariffs.empty-hint': {}
       'admin.operations.settings.tariffs.input-label': {
         reason: DefaultMessageValue
       }
@@ -1070,6 +1077,7 @@ declare module '@kanjou/react' {
       'admin.operations.student-fallback': { id: { __fn: 'number' } }
       'admin.operations.students.clear': {}
       'admin.operations.students.found': { count: { __fn: 'number' } }
+      'admin.operations.students.none-selected': {}
       'admin.operations.students.search-label': {}
       'admin.operations.students.search-placeholder': {}
       'admin.operations.students.select-found': {}
@@ -1117,6 +1125,7 @@ declare module '@kanjou/react' {
       'admin.catalog.edit.reset': {}
       'admin.catalog.edit.submit': {}
       'admin.catalog.edit.title': {}
+      'admin.catalog.edit.unchanged': {}
       'admin.catalog.empty': {}
       'admin.catalog.empty.filtered': {}
       'admin.catalog.error.forbidden': {}
@@ -1132,6 +1141,7 @@ declare module '@kanjou/react' {
       'admin.catalog.form.submit': {}
       'admin.catalog.image.error.file-size': {}
       'admin.catalog.image.error.file-type': {}
+      'admin.catalog.image.link.empty': {}
       'admin.catalog.image.error.link': {}
       'admin.catalog.image.error.preview': {}
       'admin.catalog.image.file.choose': {}

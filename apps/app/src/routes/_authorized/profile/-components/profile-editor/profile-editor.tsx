@@ -1,8 +1,8 @@
 import { useTranslate } from "@kanjou/react"
 import { Button, Field, IconButton, Input, Loader, Popover } from "@robocoins/ui"
 
-import CheckBoldIcon from "~icons/ph/check-bold"
-import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
+import CheckBoldIcon from "~icons/solar/check-bold"
+import WarningCircleBoldIcon from "~icons/solar/danger-circle-bold"
 
 import type { AvailableAvatarRing, Avatar, AvatarRing } from "#/routes/-constants"
 import { AvatarPicker } from "#/routes/-components/avatar-picker"
@@ -42,6 +42,9 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
   const hasAvatarError = props.fieldSaveStates.avatar === "error"
   const hasRingError = props.fieldSaveStates.ring === "error"
   const canSaveNickname = props.hasNicknameChanges && !props.isNicknameEmpty
+  const nicknameDisabledReason = props.isNicknameEmpty
+    ? t("profile.edit.nickname.required")
+    : t("profile.edit.nickname.disabled-hint")
 
   return (
     <div className={styles.root}>
@@ -106,11 +109,8 @@ export const ProfileEditor = (props: ProfileEditorProps) => {
                   >
                     <CheckBoldIcon />
                   </Popover.Trigger>
-                  <Popover.Content side="top" align="end" className={styles.hintPopover}>
-                    <Popover.Description className={styles.hintDescription}>
-                      {props.isNicknameEmpty && t("profile.edit.nickname.required")}
-                      {!props.isNicknameEmpty && t("profile.edit.nickname.disabled-hint")}
-                    </Popover.Description>
+                  <Popover.Content variant="hint" side="top" align="end">
+                    <Popover.Description>{nicknameDisabledReason}</Popover.Description>
                   </Popover.Content>
                 </Popover.Root>
               )}

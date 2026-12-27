@@ -2,9 +2,9 @@ import { useTranslate } from "@kanjou/react"
 import { Button, InputGroup, Loader } from "@robocoins/ui"
 import { createFileRoute, Link } from "@tanstack/react-router"
 
-import BooksBoldIcon from "~icons/ph/books-bold"
-import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
-import PlusBoldIcon from "~icons/ph/plus-bold"
+import PlusBoldIcon from "~icons/solar/add-bold"
+import BooksBoldIcon from "~icons/solar/library-bold"
+import MagnifyingGlassBoldIcon from "~icons/solar/rounded-magnifer-bold"
 
 import { Page } from "#/routes/-components/page"
 import { RequestError } from "#/routes/-components/request-error"

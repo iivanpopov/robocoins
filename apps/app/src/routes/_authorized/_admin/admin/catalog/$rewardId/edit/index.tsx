@@ -1,9 +1,9 @@
 import { useTranslate } from "@kanjou/react"
-import { Button, IconButton, Loader } from "@robocoins/ui"
+import { Button, IconButton, Loader, Popover } from "@robocoins/ui"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import * as v from "valibot"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
 
 import { Page } from "#/routes/-components/page"
 import { RequestError } from "#/routes/-components/request-error"
@@ -41,6 +41,7 @@ const RewardEditContent = () => {
 
   const error = getRewardError(queries.reward.error)
   const errorMessage = error ? t(error) : undefined
+  const unchangedReason = state.canSubmit ? undefined : t("admin.catalog.edit.unchanged")
 
   return (
     <Page.Root>
@@ -87,17 +88,51 @@ const RewardEditContent = () => {
           )}
 
           <div className={styles.actions}>
-            <Button type="submit" disabled={!state.canSubmit}>
-              {t("admin.catalog.edit.submit")}
-            </Button>
-            <Button
-              type="button"
-              data-variant="light"
-              disabled={!state.canSubmit}
-              onClick={functions.handleReset}
-            >
-              {t("admin.catalog.edit.reset")}
-            </Button>
+            {!state.canSubmit && (
+              <>
+                <Popover.Root>
+                  <Popover.Trigger
+                    openOnHover
+                    delay={150}
+                    closeDelay={100}
+                    render={<Button type="button" data-disabled="" aria-disabled="true" />}
+                  >
+                    {t("admin.catalog.edit.submit")}
+                  </Popover.Trigger>
+                  <Popover.Content variant="hint" side="top">
+                    <Popover.Description>{unchangedReason}</Popover.Description>
+                  </Popover.Content>
+                </Popover.Root>
+                <Popover.Root>
+                  <Popover.Trigger
+                    openOnHover
+                    delay={150}
+                    closeDelay={100}
+                    render={
+                      <Button
+                        type="button"
+                        data-variant="light"
+                        data-disabled=""
+                        aria-disabled="true"
+                      />
+                    }
+                  >
+                    {t("admin.catalog.edit.reset")}
+                  </Popover.Trigger>
+                  <Popover.Content variant="hint" side="top">
+                    <Popover.Description>{unchangedReason}</Popover.Description>
+                  </Popover.Content>
+                </Popover.Root>
+              </>
+            )}
+            {state.canSubmit && (
+              <>
+                <Button type="submit">{t("admin.catalog.edit.submit")}</Button>
+                <Button type="button" data-variant="light" onClick={functions.handleReset}>
+                  {t("admin.catalog.edit.reset")}
+                </Button>
+              </>
+            )}
           </div>
         </form>
       )}

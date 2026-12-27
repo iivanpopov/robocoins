@@ -1,7 +1,7 @@
 import { useTranslate } from "@kanjou/react"
-import { Avatar, Button, Loader } from "@robocoins/ui"
+import { Avatar, Button, Loader, Popover } from "@robocoins/ui"
 
-import WarningCircleBoldIcon from "~icons/ph/warning-circle-bold"
+import WarningCircleBoldIcon from "~icons/solar/danger-circle-bold"
 
 import { LearningCard } from "#/routes/-components/learning-card"
 import { getAvatarUrl } from "#/routes/-lib/get-image-url"
@@ -87,17 +87,42 @@ export const StepView = () => {
         )}
       </AuthLayout.Top>
       <AuthLayout.Bottom>
-        <Button
-          size="lg"
-          type="button"
-          onClick={functions.handleFinish}
-          disabled={!queries.courses.isSuccess || state.isFinishing}
-          aria-busy={state.isFinishing}
-          aria-label={t("action.finish.title")}
-        >
-          {state.isFinishing && <Loader />}
-          {!state.isFinishing && t("action.finish.title")}
-        </Button>
+        {!state.isFinishing && queries.courses.isError && (
+          <Popover.Root>
+            <Popover.Trigger
+              openOnHover
+              delay={150}
+              closeDelay={100}
+              render={
+                <Button
+                  size="lg"
+                  type="button"
+                  data-disabled=""
+                  aria-disabled="true"
+                  aria-label={t("action.finish.title")}
+                />
+              }
+            >
+              {t("action.finish.title")}
+            </Popover.Trigger>
+            <Popover.Content variant="hint" side="top">
+              <Popover.Description>{t("error.description")}</Popover.Description>
+            </Popover.Content>
+          </Popover.Root>
+        )}
+        {(state.isFinishing || !queries.courses.isError) && (
+          <Button
+            size="lg"
+            type="button"
+            onClick={functions.handleFinish}
+            disabled={!queries.courses.isSuccess || state.isFinishing}
+            aria-busy={state.isFinishing}
+            aria-label={t("action.finish.title")}
+          >
+            {state.isFinishing && <Loader />}
+            {!state.isFinishing && t("action.finish.title")}
+          </Button>
+        )}
       </AuthLayout.Bottom>
     </AuthLayout.Root>
   )

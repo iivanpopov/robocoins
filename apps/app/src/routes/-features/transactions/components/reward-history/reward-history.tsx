@@ -3,7 +3,7 @@ import { useTranslate } from "@kanjou/react"
 import { Button, Loader } from "@robocoins/ui"
 import { useState } from "react"
 
-import ArrowCounterClockwiseBoldIcon from "~icons/ph/arrow-counter-clockwise-bold"
+import ArrowCounterClockwiseBoldIcon from "~icons/solar/undo-left-round-linear"
 
 import { InlineError } from "#/routes/-components/inline-error"
 import { Page } from "#/routes/-components/page"

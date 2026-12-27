@@ -2,7 +2,7 @@ import type { FormEvent, ReactNode } from "react"
 import { Button, Loader } from "@robocoins/ui"
 import { cn } from "@robocoins/ui/cn"
 
-import InfoBoldIcon from "~icons/ph/info-bold"
+import InfoBoldIcon from "~icons/solar/info-circle-bold"
 
 import styles from "./teacher-form.module.css"
 

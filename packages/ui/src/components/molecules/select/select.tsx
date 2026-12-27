@@ -1,8 +1,8 @@
 import type { ReactNode } from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 
-import CaretDownBoldIcon from "~icons/ph/caret-down-bold"
-import CheckBoldIcon from "~icons/ph/check-bold"
+import CaretDownBoldIcon from "~icons/solar/alt-arrow-down-linear"
+import CheckBoldIcon from "~icons/solar/check-bold"
 
 import { cn } from "../../../lib/cn"
 
@@ -21,7 +21,7 @@ interface SelectTriggerProps extends SelectPrimitive.Trigger.Props {
 }
 
 const SelectTrigger = ({ size = "md", className, children, ...props }: SelectTriggerProps) => (
-  <SelectPrimitive.Trigger {...props} data-ui-size={size} className={cn(styles.trigger, className)}>
+  <SelectPrimitive.Trigger {...props} data-size={size} className={cn(styles.trigger, className)}>
     {children}
     <SelectPrimitive.Icon className={styles.icon} render={<CaretDownBoldIcon />} />
   </SelectPrimitive.Trigger>

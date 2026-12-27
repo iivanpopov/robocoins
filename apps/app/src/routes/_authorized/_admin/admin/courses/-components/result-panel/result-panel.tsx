@@ -1,8 +1,8 @@
 import type { ReactNode } from "react"
 import { cn } from "@robocoins/ui/cn"
 
-import CheckCircleBoldIcon from "~icons/ph/check-circle-bold"
-import InfoBoldIcon from "~icons/ph/info-bold"
+import CheckCircleBoldIcon from "~icons/solar/check-circle-bold"
+import InfoBoldIcon from "~icons/solar/info-circle-bold"
 
 import styles from "./result-panel.module.css"
 

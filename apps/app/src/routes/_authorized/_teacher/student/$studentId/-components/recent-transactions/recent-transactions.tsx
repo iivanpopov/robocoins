@@ -1,7 +1,7 @@
 import { useTranslate } from "@kanjou/react"
 import { Loader, SectionHeader } from "@robocoins/ui"
 
-import CaretRightBoldIcon from "~icons/ph/caret-right-bold"
+import CaretRightBoldIcon from "~icons/solar/alt-arrow-right-linear"
 
 import { InlineError } from "#/routes/-components/inline-error"
 

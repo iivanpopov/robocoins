@@ -28,15 +28,17 @@ const Heading = ({ className, ...props }: SectionHeaderHeadingProps) => (
 
 export interface SectionHeaderTitleProps extends useRender.ComponentProps<"h2"> {
   size?: "sm" | "md"
+  pixelify?: boolean
 }
 
-const Title = ({ size = "md", className, render, ...props }: SectionHeaderTitleProps) =>
+const Title = ({ size = "md", pixelify, className, render, ...props }: SectionHeaderTitleProps) =>
   useRender({
     defaultTagName: "h2",
     render,
     props: {
       ...props,
       "data-size": size,
+      "data-pixelify": pixelify ? "" : undefined,
       className: cn(styles.title, className),
     },
   })
@@ -59,10 +61,24 @@ const Action = ({ className, render, ...props }: SectionHeaderActionProps) =>
     },
   })
 
+export interface SectionHeaderLinkProps extends useRender.ComponentProps<"button"> {}
+
+const Link = ({ className, render, type = "button", ...props }: SectionHeaderLinkProps) =>
+  useRender({
+    defaultTagName: "button",
+    render,
+    props: {
+      type: render ? undefined : type,
+      ...props,
+      className: cn(styles.link, className),
+    },
+  })
+
 export const SectionHeader = {
   Root,
   Heading,
   Title,
   Description,
   Action,
+  Link,
 }

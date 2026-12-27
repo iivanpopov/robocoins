@@ -1,7 +1,7 @@
 import { useTranslate } from "@kanjou/react"
 import { Button, Loader } from "@robocoins/ui"
 
-import CheckCircleBoldIcon from "~icons/ph/check-circle-bold"
+import CheckCircleBoldIcon from "~icons/solar/check-circle-bold"
 
 import type { GroupPracticeAwardResponse } from "#/api/types"
 import { formatSignedAmount } from "#/routes/-lib/format-signed-amount"

@@ -1,20 +1,21 @@
-.navbar {
+.root {
   position: fixed;
   bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom, 0px));
   left: 50%;
-  z-index: 10;
+  z-index: var(--z-navbar);
   display: flex;
   gap: var(--spacing-xs);
   align-items: center;
-  justify-content: center;
-  width: calc(100% - 40px);
+  justify-content: space-around;
+  width: calc(100% - 36px);
+  max-width: 28rem;
   height: 64px;
-  padding: var(--spacing-sm);
+  padding: 6px;
   touch-action: none;
   user-select: none;
-  background: var(--background);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  background: var(--surface);
+  border: var(--border-soft);
+  border-radius: var(--rounded-full);
   box-shadow: var(--control-shadow);
   transform: translateX(-50%);
 }
@@ -22,28 +23,26 @@
 .item {
   position: relative;
   display: flex;
-  flex: 0 1 var(--control-md);
-  gap: 0;
+  flex: 0 1 auto;
   align-items: center;
   justify-content: center;
-  min-width: var(--control-md);
-  min-height: var(--control-md);
-  padding: var(--spacing-sm);
+  min-width: 48px;
+  min-height: 48px;
+  padding: var(--spacing-sm) 0.75rem;
   overflow: hidden;
-  font-size: 1rem;
-  font-weight: 550;
-  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--muted-foreground);
   cursor: pointer;
   background: transparent;
   border: none;
-  border-radius: var(--control-radius);
+  border-radius: var(--rounded-full);
   transition:
-    flex-grow 300ms cubic-bezier(0.4, 0, 0.2, 1),
-    background-color 300ms ease;
+    padding 260ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 240ms ease,
+    color 240ms ease;
 
   > [aria-hidden="true"] {
-    position: absolute;
-    left: 10px;
     display: block;
     flex-shrink: 0;
     width: 24px;
@@ -52,31 +51,39 @@
   }
 
   > :not([aria-hidden="true"]) {
-    position: absolute;
-    right: var(--spacing-sm);
-    left: 38px;
     display: block;
+    max-width: 0;
+    margin-left: 0;
     overflow: hidden;
     white-space: nowrap;
-    clip-path: inset(0 100% 0 0);
-    transform: translateX(-16px);
+    opacity: 0;
     transition:
-      clip-path 300ms cubic-bezier(0.4, 0, 0.2, 1),
-      transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      max-width 260ms cubic-bezier(0.4, 0, 0.2, 1),
+      margin-left 260ms cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 180ms ease;
   }
 
-  &[data-active="true"] {
-    flex-grow: 1;
-    background: var(--brand);
+  &[data-active] {
+    padding-inline: 1.125rem;
+    color: var(--foreground);
+    background: var(--nav-active-bg, var(--brand-soft));
 
     > :not([aria-hidden="true"]) {
-      clip-path: inset(0);
-      transform: translateX(0);
+      max-width: 10rem;
+      margin-left: 0.4375rem;
+      opacity: 1;
     }
   }
 
   &:focus-visible {
     outline: var(--focus-outline);
     outline-offset: var(--focus-offset);
+  }
+
+  &:disabled,
+  &[data-disabled],
+  &[aria-disabled="true"] {
+    color: var(--disabled-foreground);
+    cursor: not-allowed;
   }
 }

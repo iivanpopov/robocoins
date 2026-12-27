@@ -15,7 +15,7 @@ const Root = ({ wrap = false, className, ...props }: ChipGroupRootProps) => (
     role="group"
     data-wrap={wrap || undefined}
     {...props}
-    className={cn(styles.group, className)}
+    className={cn(styles.root, className)}
   />
 )
 

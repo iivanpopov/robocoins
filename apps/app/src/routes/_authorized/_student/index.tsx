@@ -3,7 +3,6 @@ import { Loader } from "@robocoins/ui"
 import { createFileRoute } from "@tanstack/react-router"
 
 import type { StudentProfileResponse } from "#/api/types"
-import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
 import { getDailyTaskDailyStudentIdDailyTaskGetQueryOptions } from "#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet"
 import { getStudentAchievementProgressStudentStudentIdAchievementsGetQueryOptions } from "#/api/hooks/useGetStudentAchievementProgressStudentStudentIdAchievementsGet"
 import { getStudentByIdStudentStudentIdGetQueryOptions } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
@@ -18,7 +17,6 @@ import { queryClient } from "#/routes/-lib/query"
 import { AchievementsPreview } from "#/routes/_authorized/-components/achievements-preview"
 
 import { DailyMission } from "./-components/daily-mission"
-import { EarnWays } from "./-components/earn-ways"
 import { GoalCard } from "./-components/goal-card"
 import { HistoryPreview } from "./-components/history-preview"
 import {
@@ -26,10 +24,8 @@ import {
   getWeeklyLeaderboardRankQueryOptions,
   LeaderboardPreview,
 } from "./-components/leaderboard"
-import { Snowfall } from "./-components/snowfall"
 import { StudentHeader } from "./-components/student-header"
-import { WinterScene } from "./-components/winter-scene"
-import { HISTORY_TRANSACTION_FETCH_LIMIT, STUDENT_WINTER } from "./-constants"
+import { HISTORY_TRANSACTION_FETCH_LIMIT } from "./-constants"
 import { useStudentPage } from "./-hooks/use-student-page"
 import { getSavedLastLogOn } from "./-lib/get-saved-last-log-on"
 import { getSavedGoalProgressSnapshot } from "./-lib/goal-progress"
@@ -68,18 +64,18 @@ const StudentPage = () => {
             isCompleted={state.goalCompleted}
             onOpenShop={functions.handleChangeGoal}
           />
-          {STUDENT_WINTER && <GoalCard.Snow />}
         </GoalCard.Root>
       )}
       <DailyMission studentId={state.profile.id} />
       <AchievementsPreview.Root>
         <AchievementsPreview.Header>
-          <AchievementsPreview.Title>{t("achievements.preview.title")}</AchievementsPreview.Title>
+          <AchievementsPreview.Title>
+            {t.rich("achievements.preview.heading")}
+          </AchievementsPreview.Title>
           <AchievementsPreview.AllLink />
         </AchievementsPreview.Header>
         <AchievementsPreview.Preview studentId={state.profile.id} limit={3} />
       </AchievementsPreview.Root>
-      <EarnWays />
       <LeaderboardPreview />
       <HistoryPreview
         groups={state.groups}
@@ -89,8 +85,6 @@ const StudentPage = () => {
         onRetry={functions.handleRetryHistory}
         onViewAll={functions.handleViewHistory}
       />
-      {STUDENT_WINTER && <WinterScene />}
-      {STUDENT_WINTER && <Snowfall />}
     </Page.Root>
   )
 }
@@ -122,6 +116,7 @@ export const Route = createFileRoute("/_authorized/_student/")({
         }),
         retry: false,
         staleTime: 0,
+        meta: { expectedErrorStatuses: [404] },
       }),
       queryClient.query(
         getStudentTransactionHistoryStudentStudentIdTransactionsGetQueryOptions({
@@ -129,7 +124,6 @@ export const Route = createFileRoute("/_authorized/_student/")({
           query: { limit: HISTORY_TRANSACTION_FETCH_LIMIT },
         }),
       ),
-      queryClient.query(getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions()),
       queryClient.query(
         getStudentRewardProgressStudentStudentIdRewardProgressGetQueryOptions({
           path: { student_id: profile.id },

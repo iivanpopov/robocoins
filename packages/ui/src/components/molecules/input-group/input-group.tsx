@@ -22,8 +22,8 @@ const InputGroupRoot = ({ size = "md", className, onClick, ...props }: InputGrou
       {...props}
       role="group"
       data-slot="input-group"
-      data-ui-size={size}
-      className={cn(styles.group, className)}
+      data-size={size}
+      className={cn(styles.root, className)}
       onClick={handleClick}
     />
   )
@@ -33,20 +33,13 @@ export interface InputGroupAddonProps extends ComponentProps<"div"> {
   align?: "inline-start" | "inline-end" | "block-start" | "block-end"
 }
 
-const ALIGN_CLASSES = {
-  "inline-start": styles.inlineStart,
-  "inline-end": styles.inlineEnd,
-  "block-start": styles.blockStart,
-  "block-end": styles.blockEnd,
-} as const
-
 const InputGroupAddon = ({ align = "inline-start", className, ...props }: InputGroupAddonProps) => (
   <div
     {...props}
     role="group"
     data-slot="input-group-addon"
     data-align={align}
-    className={cn(styles.addon, ALIGN_CLASSES[align], className)}
+    className={cn(styles.addon, className)}
   />
 )
 

@@ -1,11 +1,14 @@
 import { useTranslate } from "@kanjou/react"
-import { Button, ChipGroup, Drawer, Loader, SectionHeader } from "@robocoins/ui"
+import { Button, ChipGroup, Drawer, Loader, Popover, SectionHeader } from "@robocoins/ui"
 
-import GavelBoldIcon from "~icons/ph/gavel-bold"
-import StarBoldIcon from "~icons/ph/star-bold"
+import GavelBoldIcon from "~icons/solar/justice-scale-bold"
+import StarBoldIcon from "~icons/solar/star-bold"
 
 import { InlineError } from "#/routes/-components/inline-error"
-import { AwardDirection } from "#/routes/_authorized/_teacher/-constants"
+import {
+  AwardDirection,
+  BALANCE_CHANGE_MAX_REWARD_TOTAL,
+} from "#/routes/_authorized/_teacher/-constants"
 
 import { useBalanceChangeDrawer } from "./hooks/use-balance-change-drawer"
 
@@ -33,6 +36,8 @@ export const BalanceChangeDrawer = ({
   })
 
   const t = useTranslate()
+  const isSubmitting = mutations.createAwardMutation.isPending
+  const maxTotalReason = t("award.max-total.hint", { max: BALANCE_CHANGE_MAX_REWARD_TOTAL })
 
   return (
     <Drawer.Root
@@ -84,17 +89,48 @@ export const BalanceChangeDrawer = ({
               </InlineError>
             )}
             <ChipGroup.Root wrap className={styles.list}>
-              {state.standardReasons.map((reason) => (
-                <ChipGroup.Item
-                  key={reason}
-                  tone={state.reasonTone}
-                  disabled={functions.isStandardReasonDisabled(reason)}
-                  selected={state.selectedStandardReasons.includes(reason)}
-                  onClick={() => functions.handleStandardReasonClick(reason)}
-                >
-                  {t.unsafe(`reason.${reason}`)}
-                </ChipGroup.Item>
-              ))}
+              {state.standardReasons.map((reason) => {
+                const isDisabled = functions.isStandardReasonDisabled(reason)
+                const isSelected = state.selectedStandardReasons.includes(reason)
+
+                if (isDisabled && !isSubmitting) {
+                  return (
+                    <Popover.Root key={reason}>
+                      <Popover.Trigger
+                        openOnHover
+                        delay={150}
+                        closeDelay={100}
+                        render={
+                          <ChipGroup.Item
+                            type="button"
+                            tone={state.reasonTone}
+                            data-disabled=""
+                            aria-disabled="true"
+                            selected={isSelected}
+                          />
+                        }
+                      >
+                        {t.unsafe(`reason.${reason}`)}
+                      </Popover.Trigger>
+                      <Popover.Content variant="hint" side="top">
+                        <Popover.Description>{maxTotalReason}</Popover.Description>
+                      </Popover.Content>
+                    </Popover.Root>
+                  )
+                }
+
+                return (
+                  <ChipGroup.Item
+                    key={reason}
+                    tone={state.reasonTone}
+                    disabled={isDisabled}
+                    selected={isSelected}
+                    onClick={() => functions.handleStandardReasonClick(reason)}
+                  >
+                    {t.unsafe(`reason.${reason}`)}
+                  </ChipGroup.Item>
+                )
+              })}
             </ChipGroup.Root>
           </section>
 
@@ -110,6 +146,32 @@ export const BalanceChangeDrawer = ({
                 {state.customReasons.map((reason) => {
                   const isSelected = state.selectedCustomReasonId === reason.id
                   const isDisabled = functions.isCustomReasonDisabled(reason.id, reason.amount)
+
+                  if (isDisabled && !isSubmitting) {
+                    return (
+                      <Popover.Root key={reason.id}>
+                        <Popover.Trigger
+                          openOnHover
+                          delay={150}
+                          closeDelay={100}
+                          render={
+                            <ChipGroup.Item
+                              type="button"
+                              tone={state.reasonTone}
+                              data-disabled=""
+                              aria-disabled="true"
+                              selected={isSelected}
+                            />
+                          }
+                        >
+                          {reason.title}
+                        </Popover.Trigger>
+                        <Popover.Content variant="hint" side="top">
+                          <Popover.Description>{maxTotalReason}</Popover.Description>
+                        </Popover.Content>
+                      </Popover.Root>
+                    )
+                  }
 
                   return (
                     <ChipGroup.Item
@@ -129,22 +191,46 @@ export const BalanceChangeDrawer = ({
         </Drawer.Body>
 
         <Drawer.Footer>
-          <Button
-            type="button"
-            className={styles.submit}
-            disabled={!state.canSubmit}
-            aria-busy={mutations.createAwardMutation.isPending}
-            onClick={functions.handleSubmit}
-          >
-            {mutations.createAwardMutation.isPending && <Loader />}
-            {!state.hasSelection && t("award.submit.empty")}
-            {state.hasSelection &&
-              state.isPlus &&
-              t("award.submit.award", { amount: state.totalAmount })}
-            {state.hasSelection &&
-              state.isMinus &&
-              t("award.submit.deduct", { amount: Math.abs(state.totalAmount) })}
-          </Button>
+          {!isSubmitting && !state.hasSelection && (
+            <Popover.Root>
+              <Popover.Trigger
+                openOnHover
+                delay={150}
+                closeDelay={100}
+                render={
+                  <Button
+                    type="button"
+                    className={styles.submit}
+                    data-disabled=""
+                    aria-disabled="true"
+                  />
+                }
+              >
+                {t("award.submit.empty")}
+              </Popover.Trigger>
+              <Popover.Content variant="hint" side="top">
+                <Popover.Description>{t("award.submit.empty")}</Popover.Description>
+              </Popover.Content>
+            </Popover.Root>
+          )}
+          {(isSubmitting || state.hasSelection) && (
+            <Button
+              type="button"
+              className={styles.submit}
+              disabled={!state.canSubmit}
+              aria-busy={isSubmitting}
+              onClick={functions.handleSubmit}
+            >
+              {isSubmitting && <Loader />}
+              {!state.hasSelection && t("award.submit.empty")}
+              {state.hasSelection &&
+                state.isPlus &&
+                t("award.submit.award", { amount: state.totalAmount })}
+              {state.hasSelection &&
+                state.isMinus &&
+                t("award.submit.deduct", { amount: Math.abs(state.totalAmount) })}
+            </Button>
+          )}
         </Drawer.Footer>
       </Drawer.Content>
     </Drawer.Root>

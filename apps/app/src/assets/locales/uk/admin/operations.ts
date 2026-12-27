@@ -120,6 +120,7 @@ export default {
   "admin.operations.settings.tariffs.description":
     "Причини читаються із сервера. Тарифи можна заповнити лише як локальну чернетку: серверні тарифи не змінюються.",
   "admin.operations.settings.tariffs.empty": "Сервер не повернув причин.",
+  "admin.operations.settings.tariffs.empty-hint": "Заповніть хоча б один тариф.",
   "admin.operations.settings.tariffs.input-label": "Тариф для причини {$reason}",
   "admin.operations.settings.tariffs.note":
     "Реальні масові операції використовують лише причини із сервера. Локальні тарифи не впливають на сервер і не підміняють причини.",
@@ -135,6 +136,7 @@ export default {
   "admin.operations.student-fallback": "Учень #{$id :number}",
   "admin.operations.students.clear": "Очистити вибір",
   "admin.operations.students.found": "Знайдено: {$count :number}",
+  "admin.operations.students.none-selected": "Спочатку оберіть учнів.",
   "admin.operations.students.search-label": "Пошук учнів",
   "admin.operations.students.search-placeholder": "Пошук учня за іменем",
   "admin.operations.students.select-found": "Вибрати знайдених",

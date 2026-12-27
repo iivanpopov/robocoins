@@ -1,8 +1,8 @@
 import { useTranslate } from "@kanjou/react"
-import { Button, Field, IconButton, Input, Loader, Select } from "@robocoins/ui"
+import { Button, Field, IconButton, Input, Loader, Popover, Select } from "@robocoins/ui"
 import { createFileRoute, Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
 
 import { getAllStudentsStudentGetQueryOptions } from "#/api/hooks/useGetAllStudentsStudentGet"
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
@@ -24,6 +24,13 @@ const LocalSettingsPage = () => {
   const { state, queries, functions, features } = useLocalSettingsPage()
 
   const t = useTranslate()
+
+  const correctionDisabledReason = state.students.length
+    ? undefined
+    : t("admin.operations.settings.correction.empty")
+  const tariffsDisabledReason = state.configuredTariffCount
+    ? undefined
+    : t("admin.operations.settings.tariffs.empty-hint")
 
   return (
     <Page.Root className={styles.page}>
@@ -149,9 +156,24 @@ const LocalSettingsPage = () => {
               )}
             </Field.Root>
             <div className={styles.actions}>
-              <Button type="submit" disabled={!state.students.length}>
-                {t("admin.operations.settings.correction.submit")}
-              </Button>
+              {!!correctionDisabledReason && (
+                <Popover.Root>
+                  <Popover.Trigger
+                    openOnHover
+                    delay={150}
+                    closeDelay={100}
+                    render={<Button type="button" data-disabled="" aria-disabled="true" />}
+                  >
+                    {t("admin.operations.settings.correction.submit")}
+                  </Popover.Trigger>
+                  <Popover.Content variant="hint" side="top">
+                    <Popover.Description>{correctionDisabledReason}</Popover.Description>
+                  </Popover.Content>
+                </Popover.Root>
+              )}
+              {!correctionDisabledReason && (
+                <Button type="submit">{t("admin.operations.settings.correction.submit")}</Button>
+              )}
               <Button type="button" variant="ghost" onClick={functions.handleCorrectionReset}>
                 {t("admin.operations.settings.reset")}
               </Button>
@@ -262,9 +284,24 @@ const LocalSettingsPage = () => {
                 )}
 
                 <div className={styles.actions}>
-                  <Button type="submit" disabled={!state.configuredTariffCount}>
-                    {t("admin.operations.settings.tariffs.submit")}
-                  </Button>
+                  {!!tariffsDisabledReason && (
+                    <Popover.Root>
+                      <Popover.Trigger
+                        openOnHover
+                        delay={150}
+                        closeDelay={100}
+                        render={<Button type="button" data-disabled="" aria-disabled="true" />}
+                      >
+                        {t("admin.operations.settings.tariffs.submit")}
+                      </Popover.Trigger>
+                      <Popover.Content variant="hint" side="top">
+                        <Popover.Description>{tariffsDisabledReason}</Popover.Description>
+                      </Popover.Content>
+                    </Popover.Root>
+                  )}
+                  {!tariffsDisabledReason && (
+                    <Button type="submit">{t("admin.operations.settings.tariffs.submit")}</Button>
+                  )}
                   <Button type="button" variant="ghost" onClick={functions.handleTariffReset}>
                     {t("admin.operations.settings.reset")}
                   </Button>

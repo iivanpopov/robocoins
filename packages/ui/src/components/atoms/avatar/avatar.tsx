@@ -14,7 +14,7 @@ const Root = ({ className, size = "md", ...props }: AvatarProps) => (
     {...props}
     data-slot="avatar"
     data-size={size}
-    className={cn(styles.avatar, className)}
+    className={cn(styles.root, className)}
   />
 )
 

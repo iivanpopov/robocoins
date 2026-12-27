@@ -1,7 +1,7 @@
 import { useTranslate } from "@kanjou/react"
-import { Progress } from "@robocoins/ui"
+import { Card, Progress } from "@robocoins/ui"
 
-import CoinBoldIcon from "~icons/ph/coin-bold"
+import StarCircleBoldDuotoneIcon from "~icons/solar/star-circle-bold-duotone"
 
 import { getPersonalRank } from "../../lib/personal-rank"
 
@@ -15,7 +15,11 @@ export interface OwnPlaceProps {
   neededCoins: number | null
 }
 
-const CoinIcon = () => <CoinBoldIcon className={styles.coin} />
+const CoinIcon = () => (
+  <span data-duotone className={styles.coin} aria-hidden="true">
+    <StarCircleBoldDuotoneIcon />
+  </span>
+)
 
 export const OwnPlace = ({ rank, balance }: OwnPlaceProps) => {
   const t = useTranslate()
@@ -25,7 +29,7 @@ export const OwnPlace = ({ rank, balance }: OwnPlaceProps) => {
   const nextRankLabel = personalRank.next ? t(personalRank.next) : null
 
   return (
-    <article className={styles.own} aria-label={t("leaderboard.place")}>
+    <Card.Root render={<article />} className={styles.own} aria-label={t("leaderboard.place")}>
       <div className={styles.top}>
         <strong className={styles.rankTitle}>{currentRankLabel}</strong>
         {isTopTen && (
@@ -45,6 +49,6 @@ export const OwnPlace = ({ rank, balance }: OwnPlaceProps) => {
       )}
       {!nextRankLabel && <p className={styles.gap}>{t("leaderboard.own.rank.max")}</p>}
       <Progress max={100} value={personalRank.progressPercent} aria-label={currentRankLabel} />
-    </article>
+    </Card.Root>
   )
 }

@@ -2,9 +2,9 @@ import { useTranslate } from "@kanjou/react"
 import { Card } from "@robocoins/ui"
 import { Link } from "@tanstack/react-router"
 
-import CoinBoldIcon from "~icons/ph/coin-bold"
-import CubeBoldIcon from "~icons/ph/cube-bold"
-import StarFourBoldIcon from "~icons/ph/star-four-bold"
+import CubeBoldIcon from "~icons/solar/box-bold"
+import CoinBoldIcon from "~icons/solar/star-circle-bold"
+import StarFourBoldIcon from "~icons/solar/stars-bold"
 
 import type { RewardResponse } from "#/api/types"
 

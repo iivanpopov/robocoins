@@ -57,8 +57,8 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--foreground);
-  background: var(--background);
-  border: var(--border);
+  background: var(--surface);
+  border: none;
   border-radius: var(--control-radius);
   box-shadow: var(--control-shadow);
 }
@@ -109,9 +109,9 @@
   color: var(--foreground);
   text-align: left;
   cursor: pointer;
-  background: var(--background);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  background: var(--surface);
+  border: none;
+  border-radius: var(--card-radius);
   box-shadow: var(--control-shadow);
 }
 
@@ -210,10 +210,10 @@
   height: calc(var(--star-size, 26px) * 1.45);
   font-size: calc(var(--star-size, 26px) * 0.8);
   color: var(--foreground);
-  background: var(--background);
-  border: 2px solid var(--foreground);
+  background: var(--surface);
+  border: none;
   border-radius: var(--rounded-full);
-  box-shadow: 3px 3px 0 var(--brand);
+  box-shadow: var(--button-shadow);
   opacity: var(--marker-opacity, 1);
   transition:
     background-color 160ms ease,
@@ -236,7 +236,7 @@
 .star:hover .starVisual,
 .star:focus-visible .starVisual {
   background: var(--brand);
-  box-shadow: 3px 3px 0 var(--background);
+  box-shadow: var(--button-shadow);
 }
 
 .star[data-near="true"] .starPoint {
@@ -298,9 +298,9 @@
   line-height: 1.2;
   color: var(--foreground);
   background: var(--brand);
-  border: 2px solid var(--foreground);
+  border: none;
   border-radius: var(--rounded-full);
-  box-shadow: 2px 2px 0 var(--foreground);
+  box-shadow: var(--elevation-sm) var(--brand-edge);
 }
 
 .starLabel[aria-hidden="false"] {

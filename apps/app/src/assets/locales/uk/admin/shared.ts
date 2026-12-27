@@ -66,7 +66,7 @@ export default {
   "admin.membership.addition.failed": "не додано",
   "admin.membership.addition.pending": "додаємо…",
   "admin.membership.addition.skipped": "уже в групі",
-  "admin.membership.group-option": "{$course} · {$group}",
+  "admin.membership.group-option": "{$course} ({$group})",
   "admin.membership.removal.failed": "не прибрано",
   "admin.membership.removal.pending": "прибираємо…",
   "admin.membership.removal.removed": "прибрано",

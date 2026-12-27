@@ -3,11 +3,14 @@ import type { NavigateOptions } from "@tanstack/react-router"
 
 import type { IconComponent } from "#/types/icon-component"
 
+export type NavigationTone = "brand" | "violet" | "orange" | "sky" | "green" | "pink"
+
 export interface NavigationItem {
   to: NonNullable<NavigateOptions["to"]>
   path?: NonNullable<NavigateOptions["to"]>
   Icon: IconComponent
   label: Parameters<ReactTranslate>[0]
+  tone?: NavigationTone
 }
 
 export const getActivePath = (items: readonly NavigationItem[], currentPath: string) => {

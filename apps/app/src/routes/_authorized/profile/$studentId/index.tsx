@@ -3,7 +3,7 @@ import { IconButton, Loader } from "@robocoins/ui"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import * as v from "valibot"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
 
 import { getStudentByIdStudentStudentIdGetQueryOptions } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
 import { InlineError } from "#/routes/-components/inline-error"

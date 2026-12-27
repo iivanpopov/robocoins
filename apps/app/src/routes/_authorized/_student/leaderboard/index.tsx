@@ -2,7 +2,7 @@ import { useTranslate } from "@kanjou/react"
 import { IconButton, Loader } from "@robocoins/ui"
 import { createFileRoute, Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
 
 import { InlineError } from "#/routes/-components/inline-error"
 import { Page } from "#/routes/-components/page"

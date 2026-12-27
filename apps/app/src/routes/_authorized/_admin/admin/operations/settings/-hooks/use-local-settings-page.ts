@@ -90,7 +90,7 @@ export const useLocalSettingsPage = () => {
   )
   const studentItems = students.map((student) => ({
     value: String(student.id),
-    label: `${student.name} · ${t("coins.amount", { count: student.balance })} ${t("coins.unit", { count: student.balance })}`,
+    label: `${student.name} (${t("coins.amount", { count: student.balance })} ${t("coins.unit", { count: student.balance })})`,
   }))
   const selectedStudent = students.find((student) => String(student.id) === studentId) ?? null
   const reasons = reasonsQuery.data?.reasons ?? []

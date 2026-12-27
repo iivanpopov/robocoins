@@ -1,8 +1,8 @@
 import { useTranslate } from "@kanjou/react"
-import { Button, Field, IconButton, Input, Loader } from "@robocoins/ui"
+import { Button, Field, IconButton, Input, Loader, Popover } from "@robocoins/ui"
 import { createFileRoute, Link, useParams } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
 
 import { AvatarPicker } from "#/routes/-components/avatar-picker"
 import { Page } from "#/routes/-components/page"
@@ -146,14 +146,31 @@ const StudentEditPage = () => {
               )}
 
               <div className={styles.actions}>
-                <Button
-                  type="submit"
-                  disabled={mutations.nickname.isPending || !state.canSaveNickname}
-                  aria-busy={mutations.nickname.isPending}
-                >
-                  {mutations.nickname.isPending && <Loader />}
-                  {t("action.save-nickname")}
-                </Button>
+                {!mutations.nickname.isPending && !state.canSaveNickname && (
+                  <Popover.Root>
+                    <Popover.Trigger
+                      openOnHover
+                      delay={150}
+                      closeDelay={100}
+                      render={<Button type="button" data-disabled="" aria-disabled="true" />}
+                    >
+                      {t("action.save-nickname")}
+                    </Popover.Trigger>
+                    <Popover.Content variant="hint" side="top">
+                      <Popover.Description>{t("students.edit.nickname.same")}</Popover.Description>
+                    </Popover.Content>
+                  </Popover.Root>
+                )}
+                {(mutations.nickname.isPending || state.canSaveNickname) && (
+                  <Button
+                    type="submit"
+                    disabled={mutations.nickname.isPending}
+                    aria-busy={mutations.nickname.isPending}
+                  >
+                    {mutations.nickname.isPending && <Loader />}
+                    {t("action.save-nickname")}
+                  </Button>
+                )}
               </div>
             </form>
           </section>
@@ -185,14 +202,31 @@ const StudentEditPage = () => {
               )}
 
               <div className={styles.actions}>
-                <Button
-                  type="submit"
-                  disabled={mutations.avatar.isPending || state.isAvatarUnchanged}
-                  aria-busy={mutations.avatar.isPending}
-                >
-                  {mutations.avatar.isPending && <Loader />}
-                  {t("action.save-avatar")}
-                </Button>
+                {!mutations.avatar.isPending && state.isAvatarUnchanged && (
+                  <Popover.Root>
+                    <Popover.Trigger
+                      openOnHover
+                      delay={150}
+                      closeDelay={100}
+                      render={<Button type="button" data-disabled="" aria-disabled="true" />}
+                    >
+                      {t("action.save-avatar")}
+                    </Popover.Trigger>
+                    <Popover.Content variant="hint" side="top">
+                      <Popover.Description>{t("students.edit.avatar.same")}</Popover.Description>
+                    </Popover.Content>
+                  </Popover.Root>
+                )}
+                {(mutations.avatar.isPending || !state.isAvatarUnchanged) && (
+                  <Button
+                    type="submit"
+                    disabled={mutations.avatar.isPending}
+                    aria-busy={mutations.avatar.isPending}
+                  >
+                    {mutations.avatar.isPending && <Loader />}
+                    {t("action.save-avatar")}
+                  </Button>
+                )}
               </div>
             </form>
           </section>

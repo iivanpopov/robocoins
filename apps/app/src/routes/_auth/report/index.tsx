@@ -2,7 +2,7 @@ import { useTranslate } from "@kanjou/react"
 import { Button, Loader, Typography } from "@robocoins/ui"
 import { createFileRoute } from "@tanstack/react-router"
 
-import CheckBoldIcon from "~icons/ph/check-bold"
+import CheckBoldIcon from "~icons/solar/check-bold"
 
 import { AuthLayout } from "../-components/auth-layout"
 import { useReportPage } from "./-hooks/use-report-page"

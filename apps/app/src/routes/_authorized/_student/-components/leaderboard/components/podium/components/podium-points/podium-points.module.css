@@ -3,13 +3,16 @@
   gap: 0.25rem;
   align-items: center;
   font-size: 1.125rem;
-  font-weight: 800;
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
-  color: var(--foreground);
+  color: inherit;
 }
 
 .coin {
-  font-size: 0.85em;
-  color: var(--foreground);
+  --icon-primary: var(--coin-primary, var(--brand-deep));
+  --icon-secondary: var(--coin-secondary, var(--brand));
+
+  display: inline-flex;
+  font-size: 1rem;
 }

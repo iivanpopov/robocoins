@@ -1,10 +1,10 @@
 import { useTranslate } from "@kanjou/react"
-import { Button, Field, Input } from "@robocoins/ui"
+import { Button, Field, Input, Popover } from "@robocoins/ui"
 import { useId } from "react"
 
-import ImageBrokenBoldIcon from "~icons/ph/image-broken-bold"
-import LinkBoldIcon from "~icons/ph/link-bold"
-import UploadSimpleBoldIcon from "~icons/ph/upload-simple-bold"
+import ImageBrokenBoldIcon from "~icons/solar/gallery-x-bold"
+import LinkBoldIcon from "~icons/solar/link-bold"
+import UploadSimpleBoldIcon from "~icons/solar/upload-bold"
 
 import type { RewardImagePickerModel } from "../../-hooks/use-reward-image-picker"
 
@@ -82,13 +82,26 @@ export const RewardImagePicker = ({ picker, isDisabled }: RewardImagePickerProps
               onKeyDown={picker.functions.handleLinkKeyDown}
               onChange={(event) => picker.functions.handleLinkValueChange(event.target.value)}
             />
-            <Button
-              type="button"
-              disabled={disabled || !picker.state.canApplyLink}
-              onClick={picker.functions.handleApplyLink}
-            >
-              {t("action.show")}
-            </Button>
+            {!disabled && !picker.state.canApplyLink && (
+              <Popover.Root>
+                <Popover.Trigger
+                  openOnHover
+                  delay={150}
+                  closeDelay={100}
+                  render={<Button type="button" data-disabled="" aria-disabled="true" />}
+                >
+                  {t("action.show")}
+                </Popover.Trigger>
+                <Popover.Content variant="hint" side="top">
+                  <Popover.Description>{t("admin.catalog.image.link.empty")}</Popover.Description>
+                </Popover.Content>
+              </Popover.Root>
+            )}
+            {(disabled || picker.state.canApplyLink) && (
+              <Button type="button" disabled={disabled} onClick={picker.functions.handleApplyLink}>
+                {t("action.show")}
+              </Button>
+            )}
           </div>
           <div role="alert" className={styles.notice}>
             {!!picker.state.linkError && (

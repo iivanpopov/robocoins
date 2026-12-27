@@ -1,6 +1,6 @@
 import { useTranslate } from "@kanjou/react"
 
-import CoinBoldIcon from "~icons/ph/coin-bold"
+import StarCircleBoldDuotoneIcon from "~icons/solar/star-circle-bold-duotone"
 
 import styles from "./podium-points.module.css"
 
@@ -17,7 +17,9 @@ export const PodiumPoints = ({ balance }: PodiumPointsProps) => {
       aria-label={t("leaderboard.points.label", { count: balance })}
     >
       {t("coins.amount", { count: balance })}
-      <CoinBoldIcon className={styles.coin} />
+      <span data-duotone className={styles.coin} aria-hidden="true">
+        <StarCircleBoldDuotoneIcon />
+      </span>
     </strong>
   )
 }

@@ -2,14 +2,14 @@
   position: fixed;
   top: var(--spacing-lg);
   right: var(--spacing-lg);
-  z-index: 1000;
+  z-index: var(--z-toast);
   width: min(24rem, calc(100vw - 2 * var(--spacing-lg)));
   height: auto;
   pointer-events: none;
   outline: none;
 }
 
-.toast {
+.root {
   --gap: 0.75rem;
   --height: var(--toast-frontmost-height, var(--toast-height));
   --offset-y: calc(
@@ -22,15 +22,15 @@
   position: absolute;
   top: 0;
   right: 0;
-  z-index: calc(1000 - var(--toast-index));
+  z-index: calc(var(--z-toast) - var(--toast-index));
   width: 100%;
   height: var(--height);
   color: var(--foreground);
   pointer-events: auto;
-  background: var(--background);
-  border: var(--border);
-  border-radius: var(--control-radius);
-  box-shadow: var(--control-shadow);
+  background: var(--surface);
+  border: none;
+  border-radius: var(--card-radius);
+  box-shadow: var(--floating-shadow);
   transform: translateX(var(--toast-swipe-movement-x))
     translateY(
       calc(
@@ -89,7 +89,8 @@
   }
 
   &[data-type="error"] {
-    background: var(--error);
+    color: var(--error-foreground);
+    background: var(--error-surface);
   }
 }
 
@@ -121,18 +122,19 @@
 
 .title {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .description {
   font-size: 0.875rem;
+  font-weight: 600;
   color: var(--muted-foreground);
   overflow-wrap: anywhere;
 }
 
-.toast[data-type="error"] .description {
+.root[data-type="error"] .description {
   font-size: 0.9375rem;
-  color: var(--foreground);
+  color: var(--error-foreground);
 }
 
 .close {
@@ -141,6 +143,6 @@
   color: var(--muted-foreground);
 }
 
-.toast[data-type="error"] .close {
-  color: var(--foreground);
+.root[data-type="error"] .close {
+  color: var(--error-foreground);
 }

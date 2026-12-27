@@ -2,8 +2,8 @@ import { useTranslate } from "@kanjou/react"
 import { Drawer, InputGroup, Loader } from "@robocoins/ui"
 import { useState } from "react"
 
-import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
-import XBoldIcon from "~icons/ph/x-bold"
+import XBoldIcon from "~icons/solar/close-bold"
+import MagnifyingGlassBoldIcon from "~icons/solar/rounded-magnifer-bold"
 
 import type { GroupCardData } from "#/routes/_authorized/-components/group-card"
 import { InlineError } from "#/routes/-components/inline-error"

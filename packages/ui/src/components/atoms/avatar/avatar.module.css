@@ -1,4 +1,4 @@
-.avatar {
+.root {
   --avatar-size: 2rem;
   --avatar-fallback-font-size: 0.875rem;
   --avatar-badge-size: 0.625rem;
@@ -13,13 +13,13 @@
   border-radius: var(--rounded-full);
 }
 
-.avatar[data-size="sm"] {
+.root[data-size="sm"] {
   --avatar-size: 1.5rem;
   --avatar-fallback-font-size: 0.75rem;
   --avatar-badge-size: 0.5rem;
 }
 
-.avatar[data-size="lg"] {
+.root[data-size="lg"] {
   --avatar-size: 2.5rem;
   --avatar-badge-size: 0.75rem;
 }
@@ -114,6 +114,6 @@
   height: var(--avatar-count-icon-size, 1rem);
 }
 
-.avatar[data-size="sm"] .badge > svg {
+.root[data-size="sm"] .badge > svg {
   display: none;
 }

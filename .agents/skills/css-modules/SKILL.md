@@ -9,7 +9,7 @@ description: CSS Modules styling, class naming, and data-attribute state standar
 
 - **CSS Modules only**: Write all component and page styles in `*.module.css` using `var(--*)` tokens from `src/assets/styles/global.css`. Reuse existing tokens for colors, spacing, radii, and sizing instead of raw values.
 - **Global files**: Keep `src/assets/styles/` (`global.css`, `transitions.css`, `motion.css`, `normalize.css`, `fonts.css`) strictly for tokens, resets, global transition settings, and reusable animations.
-- **Icons**: Import SVG components from `~icons/ph/...` or `~icons/logos/...` and size or color them through a local module class: `<CoinBoldIcon className={styles.icon} />`.
+- **Icons**: Import SVG components from `~icons/solar/...` or `~icons/logos/...` and size or color them through a local module class: `<StarCircleBoldDuotoneIcon className={styles.icon} />`.
 - **Accessibility utilities**: Use `<VisuallyHidden>` from `src/components/ui/visually-hidden` for screen-reader-only content.
 - **Scoping**: Keep all selectors local to the module; use `:global()` only when integrating a third-party library that exposes neither slots nor `className`.
 

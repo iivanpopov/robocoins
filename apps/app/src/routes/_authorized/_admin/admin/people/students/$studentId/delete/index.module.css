@@ -3,15 +3,16 @@
   gap: var(--spacing-md);
   align-items: flex-start;
   padding: var(--spacing-lg);
-  background: var(--error);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  color: var(--error-foreground);
+  background: var(--error-surface);
+  border: none;
+  border-radius: var(--card-radius);
 }
 
 .noteIcon {
   flex-shrink: 0;
   font-size: 1.75rem;
-  color: var(--foreground);
+  color: inherit;
 }
 
 .noteCopy {
@@ -56,9 +57,9 @@
   flex-direction: column;
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
-  background: var(--background);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  background: var(--surface);
+  border: none;
+  border-radius: var(--card-radius);
   box-shadow: var(--control-shadow);
 }
 

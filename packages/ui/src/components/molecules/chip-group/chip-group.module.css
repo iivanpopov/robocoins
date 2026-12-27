@@ -1,4 +1,4 @@
-.group {
+.root {
   --bleed: var(--chip-group-bleed, var(--page-padding-inline, 0px));
 
   display: flex;

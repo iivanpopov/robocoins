@@ -1,8 +1,8 @@
 import { useTranslate } from "@kanjou/react"
-import { Button, Loader, SectionHeader, Typography } from "@robocoins/ui"
+import { Loader, SectionHeader } from "@robocoins/ui"
 import { Link } from "@tanstack/react-router"
 
-import CaretRightBoldIcon from "~icons/ph/caret-right-bold"
+import AltArrowRightBoldIcon from "~icons/solar/alt-arrow-right-linear"
 
 import { InlineError } from "#/routes/-components/inline-error"
 
@@ -18,20 +18,15 @@ export const LeaderboardPreview = () => {
 
   return (
     <section className={styles.preview} aria-labelledby="leaderboard-preview-title">
-      <SectionHeader.Root render={<div />} className={styles.heading}>
-        <Typography id="leaderboard-preview-title" className={styles.title} variant="subtitle">
-          {t("leaderboard.title")}
-        </Typography>
+      <SectionHeader.Root render={<div />}>
+        <SectionHeader.Title id="leaderboard-preview-title" pixelify>
+          {t.rich("leaderboard.heading")}
+        </SectionHeader.Title>
         <SectionHeader.Action>
-          <Button
-            className={styles.allButton}
-            variant="link"
-            nativeButton={false}
-            render={<Link to="/leaderboard" />}
-          >
+          <SectionHeader.Link render={<Link to="/leaderboard" />}>
             {t("leaderboard.all")}
-            <CaretRightBoldIcon />
-          </Button>
+            <AltArrowRightBoldIcon />
+          </SectionHeader.Link>
         </SectionHeader.Action>
       </SectionHeader.Root>
       <p className={styles.description}>{t("leaderboard.description")}</p>

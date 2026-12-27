@@ -29,8 +29,10 @@ export const NavigationShell = ({ items, children }: NavigationShellProps) => {
             active={navigation.activePath === item.to}
             onClick={() => navigation.handleNavigate(item.to)}
             aria-label={t(item.label)}
+            data-tone={item.tone}
+            className={styles.item}
           >
-            <item.Icon />
+            <item.Icon data-duotone aria-hidden="true" />
             <span>{t(item.label)}</span>
           </Navbar.Item>
         ))}

@@ -1,8 +1,16 @@
 import { useTranslate } from "@kanjou/react"
-import { AlertDialog, Button, IconButton, Loader, SectionHeader, Select } from "@robocoins/ui"
+import {
+  AlertDialog,
+  Button,
+  IconButton,
+  Loader,
+  Popover,
+  SectionHeader,
+  Select,
+} from "@robocoins/ui"
 import { createFileRoute, Link, useParams } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
 
 import { LearningCard } from "#/routes/-components/learning-card"
 import { Page } from "#/routes/-components/page"
@@ -149,14 +157,31 @@ const StudentGroupsPage = () => {
                     ))}
                   </Select.Content>
                 </Select.Root>
-                <Button
-                  onClick={functions.handleAdd}
-                  disabled={!state.canAdd}
-                  aria-busy={state.membership.isOperating}
-                >
-                  {state.membership.isOperating && state.membership.mode === "add" && <Loader />}
-                  {t("groups.add.action")}
-                </Button>
+                {!state.membership.isOperating && !state.canAdd && (
+                  <Popover.Root>
+                    <Popover.Trigger
+                      openOnHover
+                      delay={150}
+                      closeDelay={100}
+                      render={<Button type="button" data-disabled="" aria-disabled="true" />}
+                    >
+                      {t("groups.add.action")}
+                    </Popover.Trigger>
+                    <Popover.Content variant="hint" side="top">
+                      <Popover.Description>{t("groups.select.placeholder")}</Popover.Description>
+                    </Popover.Content>
+                  </Popover.Root>
+                )}
+                {(state.membership.isOperating || state.canAdd) && (
+                  <Button
+                    onClick={functions.handleAdd}
+                    disabled={state.membership.isOperating}
+                    aria-busy={state.membership.isOperating}
+                  >
+                    {state.membership.isOperating && state.membership.mode === "add" && <Loader />}
+                    {t("groups.add.action")}
+                  </Button>
+                )}
               </div>
             )}
             {!state.targetGroups.length && (
@@ -218,16 +243,33 @@ const StudentGroupsPage = () => {
                     ))}
                   </Select.Content>
                 </Select.Root>
-                <Button
-                  onClick={functions.handleOpenTransferDialog}
-                  disabled={!state.canTransfer}
-                  aria-busy={state.membership.isOperating}
-                >
-                  {state.membership.isOperating && state.membership.mode === "transfer" && (
-                    <Loader />
-                  )}
-                  {t("groups.transfer.action")}
-                </Button>
+                {!state.membership.isOperating && !state.canTransfer && (
+                  <Popover.Root>
+                    <Popover.Trigger
+                      openOnHover
+                      delay={150}
+                      closeDelay={100}
+                      render={<Button type="button" data-disabled="" aria-disabled="true" />}
+                    >
+                      {t("groups.transfer.action")}
+                    </Popover.Trigger>
+                    <Popover.Content variant="hint" side="top">
+                      <Popover.Description>{t("groups.select.placeholder")}</Popover.Description>
+                    </Popover.Content>
+                  </Popover.Root>
+                )}
+                {(state.membership.isOperating || state.canTransfer) && (
+                  <Button
+                    onClick={functions.handleOpenTransferDialog}
+                    disabled={state.membership.isOperating}
+                    aria-busy={state.membership.isOperating}
+                  >
+                    {state.membership.isOperating && state.membership.mode === "transfer" && (
+                      <Loader />
+                    )}
+                    {t("groups.transfer.action")}
+                  </Button>
+                )}
               </div>
             )}
           </section>

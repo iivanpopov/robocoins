@@ -1,8 +1,8 @@
 import { useTranslate } from "@kanjou/react"
 import { Button } from "@robocoins/ui"
 
-import ArrowsLeftRightBoldIcon from "~icons/ph/arrows-left-right-bold"
-import SignOutBoldIcon from "~icons/ph/sign-out-bold"
+import SignOutBoldIcon from "~icons/solar/logout-2-bold"
+import ArrowsLeftRightBoldIcon from "~icons/solar/sort-horizontal-linear"
 
 import type { GroupCardData } from "#/routes/_authorized/-components/group-card"
 import { GroupCard } from "#/routes/_authorized/-components/group-card"

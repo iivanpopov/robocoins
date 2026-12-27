@@ -5,12 +5,12 @@ import { cn } from "@robocoins/ui/cn"
 import { createFileRoute } from "@tanstack/react-router"
 import * as v from "valibot"
 
-import CaretLeftBoldIcon from "~icons/ph/caret-left-bold"
-import CoinBoldIcon from "~icons/ph/coin-bold"
-import CubeBoldIcon from "~icons/ph/cube-bold"
-import ListDashesBoldIcon from "~icons/ph/list-dashes-bold"
-import PlanetBoldIcon from "~icons/ph/planet-bold"
-import StarFourBoldIcon from "~icons/ph/star-four-bold"
+import CaretLeftBoldIcon from "~icons/solar/alt-arrow-left-linear"
+import CubeBoldIcon from "~icons/solar/box-bold"
+import ListDashesBoldIcon from "~icons/solar/list-bold"
+import PlanetBoldIcon from "~icons/solar/planet-bold"
+import CoinBoldIcon from "~icons/solar/star-circle-bold"
+import StarFourBoldIcon from "~icons/solar/stars-bold"
 
 import type { StudentProfileResponse } from "#/api/types"
 import { getShopRewardsShopGetQueryOptions } from "#/api/hooks/useGetShopRewardsShopGet"
@@ -118,7 +118,7 @@ const ShopPage = () => {
             onFocus={(event) => functions.handleFocusStar(star, event)}
             style={{ "--glow": star.glow } as CSSProperties}
             aria-label={star.reward.name}
-            aria-description={`${t(`shop.reward.type.${star.reward.type}`)} · ${t("shop.reward.cost")}: ${t("coins.amount", { count: star.reward.price })}`}
+            aria-description={`${t(`shop.reward.type.${star.reward.type}`)}, ${t("shop.reward.cost")}: ${t("coins.amount", { count: star.reward.price })}`}
           >
             <span className={styles.starVisual} aria-hidden="true">
               {star.reward.type === "privilege" && (

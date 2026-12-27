@@ -1,8 +1,8 @@
 import { useTranslate } from "@kanjou/react"
 import { Link } from "@tanstack/react-router"
 
-import CaretRightBoldIcon from "~icons/ph/caret-right-bold"
-import CheckCircleBoldIcon from "~icons/ph/check-circle-bold"
+import CaretRightBoldIcon from "~icons/solar/alt-arrow-right-linear"
+import CheckCircleBoldIcon from "~icons/solar/check-circle-bold"
 
 import styles from "./operations-links.module.css"
 

@@ -1,6 +1,6 @@
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 
-import CheckBoldIcon from "~icons/ph/check-bold"
+import CheckBoldIcon from "~icons/solar/check-bold"
 
 import { cn } from "../../../lib/cn"
 
@@ -17,7 +17,7 @@ export const Checkbox = ({ size = "md", variant, className, ...props }: Checkbox
     data-slot="checkbox"
     data-size={size}
     data-variant={variant}
-    className={cn(styles.checkbox, className)}
+    className={cn(styles.root, className)}
   >
     <CheckboxPrimitive.Indicator data-slot="checkbox-indicator" className={styles.indicator}>
       <CheckBoldIcon />

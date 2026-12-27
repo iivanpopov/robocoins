@@ -10,9 +10,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
-  background: var(--background);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  background: var(--surface);
+  border: none;
+  border-radius: var(--card-radius);
   box-shadow: var(--control-shadow);
 }
 
@@ -31,7 +31,7 @@
   transition: background-color 0.15s ease;
 
   &:first-child {
-    border-right: var(--border);
+    border-right: 1px solid var(--divider);
   }
 
   &:focus-visible {
@@ -72,9 +72,9 @@
   padding: var(--spacing-md) var(--spacing-lg);
   font-family: inherit;
   text-align: left;
-  background: var(--background);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  background: var(--surface);
+  border: none;
+  border-radius: var(--rounded-lg);
   box-shadow: var(--control-shadow);
 }
 
@@ -90,7 +90,7 @@
   cursor: pointer;
   background: transparent;
   border: none;
-  border-radius: var(--control-radius);
+  border-radius: var(--rounded-lg);
   transition: background-color 0.15s ease;
 
   &:focus-visible {

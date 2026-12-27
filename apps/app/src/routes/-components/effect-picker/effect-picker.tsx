@@ -1,4 +1,4 @@
-import LockSimpleBoldIcon from "~icons/ph/lock-simple-bold"
+import LockSimpleBoldIcon from "~icons/solar/lock-keyhole-bold"
 
 import type { AvailableAvatarRing, Avatar, AvatarRing } from "#/routes/-constants"
 

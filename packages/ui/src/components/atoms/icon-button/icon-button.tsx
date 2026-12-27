@@ -16,9 +16,9 @@ export const IconButton = ({
   ...props
 }: IconButtonProps) => (
   <ButtonPrimitive
-    data-ui-size={size}
+    data-size={size}
     data-variant={variant}
     {...props}
-    className={cn(styles.button, className)}
+    className={cn(styles.root, className)}
   />
 )

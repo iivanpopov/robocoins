@@ -2,9 +2,9 @@ import { useTranslate } from "@kanjou/react"
 import { Button, Field, InputGroup, Loader, Typography } from "@robocoins/ui"
 import { Navigate } from "@tanstack/react-router"
 
-import EyeBoldIcon from "~icons/ph/eye-bold"
-import EyeSlashBoldIcon from "~icons/ph/eye-slash-bold"
-import LockSimpleBoldIcon from "~icons/ph/lock-simple-bold"
+import EyeBoldIcon from "~icons/solar/eye-bold"
+import EyeSlashBoldIcon from "~icons/solar/eye-closed-bold"
+import LockSimpleBoldIcon from "~icons/solar/lock-keyhole-bold"
 
 import { useDisclosure } from "#/hooks/use-disclosure"
 import { AuthLayout } from "#/routes/_auth/-components/auth-layout"

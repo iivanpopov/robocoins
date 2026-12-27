@@ -1,8 +1,8 @@
 import { useTranslate } from "@kanjou/react"
-import { AlertDialog, Button, Loader, SectionHeader } from "@robocoins/ui"
+import { AlertDialog, Button, Loader, Popover, SectionHeader } from "@robocoins/ui"
 import { useState } from "react"
 
-import PlusBoldIcon from "~icons/ph/plus-bold"
+import PlusBoldIcon from "~icons/solar/add-bold"
 
 import type { Avatar as AvatarName } from "#/routes/-constants"
 import { InlineError } from "#/routes/-components/inline-error"
@@ -46,14 +46,30 @@ export const StudentGroupAssignment = (props: StudentGroupAssignmentProps) => {
           {t("groups.count", { count: assignment.state.memberships.length })}
         </SectionHeader.Title>
         <SectionHeader.Action>
-          <Button
-            variant="ghost"
-            onClick={assignment.functions.handleOpenAdd}
-            disabled={!options.groups.length || isBusy}
-          >
-            <PlusBoldIcon />
-            {t("student.edit.groups.add-action")}
-          </Button>
+          {!isBusy && !options.groups.length && (
+            <Popover.Root>
+              <Popover.Trigger
+                openOnHover
+                delay={150}
+                closeDelay={100}
+                render={
+                  <Button type="button" variant="ghost" data-disabled="" aria-disabled="true" />
+                }
+              >
+                <PlusBoldIcon />
+                {t("student.edit.groups.add-action")}
+              </Popover.Trigger>
+              <Popover.Content variant="hint" side="top">
+                <Popover.Description>{t("student.edit.groups.target-empty")}</Popover.Description>
+              </Popover.Content>
+            </Popover.Root>
+          )}
+          {(isBusy || !!options.groups.length) && (
+            <Button variant="ghost" onClick={assignment.functions.handleOpenAdd} disabled={isBusy}>
+              <PlusBoldIcon />
+              {t("student.edit.groups.add-action")}
+            </Button>
+          )}
         </SectionHeader.Action>
       </SectionHeader.Root>
 

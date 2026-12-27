@@ -1,10 +1,8 @@
 import { TranslateProvider } from "@kanjou/react"
-import onestCyrillic from "@robocoins/ui/fonts/onest-cyrillic-wght-normal.woff2?url"
-import onestLatin from "@robocoins/ui/fonts/onest-latin-wght-normal.woff2?url"
+import nunitoCyrillic from "@robocoins/ui/fonts/nunito-cyrillic-wght-normal.woff2?url"
+import nunitoLatin from "@robocoins/ui/fonts/nunito-latin-wght-normal.woff2?url"
 import pixelifyCyrillic from "@robocoins/ui/fonts/pixelify-sans-cyrillic-wght-normal.woff2?url"
 import pixelifyLatin from "@robocoins/ui/fonts/pixelify-sans-latin-wght-normal.woff2?url"
-import unboundedCyrillic from "@robocoins/ui/fonts/unbounded-cyrillic-wght-normal.woff2?url"
-import unboundedLatin from "@robocoins/ui/fonts/unbounded-latin-wght-normal.woff2?url"
 import { ErrorBoundary as SentryErrorBoundary, init as initSentry } from "@sentry/react"
 import { QueryClientProvider } from "@tanstack/react-query"
 import { createRouter, RouterProvider } from "@tanstack/react-router"
@@ -25,12 +23,10 @@ import { clearSession, queryClient, reportRequestError } from "#/routes/-lib/que
 
 import { routeTree } from "../generated/routeTree.gen"
 
-preload(onestCyrillic, { as: "font", type: "font/woff2" })
-preload(onestLatin, { as: "font", type: "font/woff2" })
+preload(nunitoCyrillic, { as: "font", type: "font/woff2" })
+preload(nunitoLatin, { as: "font", type: "font/woff2" })
 preload(pixelifyCyrillic, { as: "font", type: "font/woff2", crossOrigin: "anonymous" })
 preload(pixelifyLatin, { as: "font", type: "font/woff2", crossOrigin: "anonymous" })
-preload(unboundedCyrillic, { as: "font", type: "font/woff2", crossOrigin: "anonymous" })
-preload(unboundedLatin, { as: "font", type: "font/woff2", crossOrigin: "anonymous" })
 
 initApi(clearSession)
 initPreloadRecovery()

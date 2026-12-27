@@ -1,6 +1,6 @@
 import { useTranslate } from "@kanjou/react"
 
-import CoinBoldIcon from "~icons/ph/coin-bold"
+import StarCircleBoldDuotoneIcon from "~icons/solar/star-circle-bold-duotone"
 
 import { formatSignedAmount } from "#/routes/-lib/format-signed-amount"
 
@@ -33,8 +33,8 @@ export const HistoryPreviewRow = ({ transaction, date, today }: HistoryPreviewRo
       className={styles.root}
       data-reward={(transaction.isNew && transaction.isDeposit) || undefined}
     >
-      <span aria-hidden="true" className={styles.icon} data-tone={tone}>
-        <ReasonIcon reason={transaction.reason?.[0]} />
+      <span aria-hidden="true" className={styles.icon}>
+        <ReasonIcon reason={transaction.reason?.[0]} tone={tone} />
       </span>
       <span className={styles.body}>
         <span className={styles.reason}>
@@ -50,7 +50,9 @@ export const HistoryPreviewRow = ({ transaction, date, today }: HistoryPreviewRo
       </span>
       <span className={styles.amount} data-deposit={transaction.isDeposit || undefined}>
         {formatSignedAmount(transaction.signedAmount)}
-        <CoinBoldIcon className={styles.coin} />
+        <span data-duotone className={styles.coin} aria-hidden="true">
+          <StarCircleBoldDuotoneIcon />
+        </span>
       </span>
     </li>
   )

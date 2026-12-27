@@ -1,9 +1,9 @@
 import type { ComponentProps } from "react"
 import { useRender } from "@base-ui/react/use-render"
 
-import CaretDownBoldIcon from "~icons/ph/caret-down-bold"
-import CaretRightBoldIcon from "~icons/ph/caret-right-bold"
-import CheckBoldIcon from "~icons/ph/check-bold"
+import CaretDownBoldIcon from "~icons/solar/alt-arrow-down-linear"
+import CaretRightBoldIcon from "~icons/solar/alt-arrow-right-linear"
+import CheckBoldIcon from "~icons/solar/check-bold"
 
 import { cn } from "../../../lib/cn"
 

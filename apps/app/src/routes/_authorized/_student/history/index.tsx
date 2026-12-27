@@ -2,7 +2,7 @@ import { useTranslate } from "@kanjou/react"
 import { IconButton } from "@robocoins/ui"
 import { createFileRoute, Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
 
 import { getRewardHistoryQueryOptions, RewardHistory } from "#/routes/-features/transactions"
 import { queryClient } from "#/routes/-lib/query"

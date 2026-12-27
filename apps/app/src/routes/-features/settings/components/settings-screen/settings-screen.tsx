@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import { useTranslate } from "@kanjou/react"
 import { AlertDialog, Button, Checkbox, Field, Loader } from "@robocoins/ui"
 
-import SignOutBoldIcon from "~icons/ph/sign-out-bold"
+import SignOutBoldIcon from "~icons/solar/logout-2-bold"
 
 import type { GoogleSettingsNotice } from "#/routes/-features/google-oauth"
 import { InlineError } from "#/routes/-components/inline-error"

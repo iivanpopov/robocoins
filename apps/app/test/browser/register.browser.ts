@@ -96,7 +96,6 @@ const createStudentSessionProfile = () => ({
   last_name: "Петренко",
   name: "Іван Петренко",
   balance: 0,
-  streak: 0,
   avatar_id: 1,
   group_ids: [101],
 })

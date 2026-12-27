@@ -64,9 +64,9 @@
   font-weight: 600;
   overflow-wrap: anywhere;
   cursor: pointer;
-  background: var(--background);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  background: var(--surface);
+  border: none;
+  border-radius: var(--rounded-lg);
   box-shadow: var(--control-shadow);
   isolation: isolate;
   transition: background-color 180ms;

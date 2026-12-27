@@ -1,21 +1,28 @@
-.input {
+.root {
   --control-size: var(--control-md);
 
   width: 100%;
   min-width: 0;
   height: var(--control-size);
-  padding: 0 var(--spacing-md);
+  padding: 0 var(--spacing-lg);
   font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 700;
   color: var(--foreground);
-  background: var(--background);
-  border: var(--border);
+  background: var(--surface);
+  border: var(--border-soft);
   border-radius: var(--control-radius);
-  box-shadow: var(--control-shadow);
+  box-shadow: none;
+  transition:
+    border-color var(--duration-base) ease,
+    box-shadow var(--duration-base) ease,
+    background-color var(--duration-base) ease,
+    color var(--duration-base) ease;
 
   &:focus-visible {
     outline: none;
+    border-color: var(--violet);
+    box-shadow: var(--focus-ring-field);
   }
 
   &::placeholder {
@@ -25,21 +32,29 @@
   &[aria-invalid="true"],
   &[data-invalid] {
     background: var(--error-surface);
+    border-color: var(--error);
   }
 
   &[data-disabled],
-  &:disabled {
+  &:disabled,
+  &[aria-disabled="true"] {
+    color: var(--disabled-foreground);
     cursor: not-allowed;
-    opacity: 0.5;
+    background: var(--disabled);
+    border-color: var(--disabled-edge);
   }
 
-  &[data-ui-size="sm"] {
+  &[data-size="sm"] {
     --control-size: var(--control-sm);
+
+    padding: 0 var(--spacing-md);
+    font-size: 0.875rem;
   }
 
-  &[data-ui-size="lg"] {
+  &[data-size="lg"] {
     --control-size: var(--control-lg);
 
-    font-size: 1.25rem;
+    padding: 0 var(--spacing-xl);
+    font-size: 1.0625rem;
   }
 }

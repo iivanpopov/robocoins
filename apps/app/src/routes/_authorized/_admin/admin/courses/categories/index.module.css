@@ -63,7 +63,7 @@
   font-weight: 600;
   color: var(--foreground);
   text-decoration: none;
-  border-radius: var(--control-radius);
+  border-radius: var(--rounded-lg);
   transition: background-color 0.15s ease;
 
   &:hover,

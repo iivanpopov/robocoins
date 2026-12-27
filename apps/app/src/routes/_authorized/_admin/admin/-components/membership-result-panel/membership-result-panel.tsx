@@ -1,7 +1,7 @@
 import { useTranslate } from "@kanjou/react"
 import { Button, Loader } from "@robocoins/ui"
 
-import ListChecksBoldIcon from "~icons/ph/list-checks-bold"
+import ListChecksBoldIcon from "~icons/solar/checklist-bold"
 
 import type {
   MembershipAdditionStatus,

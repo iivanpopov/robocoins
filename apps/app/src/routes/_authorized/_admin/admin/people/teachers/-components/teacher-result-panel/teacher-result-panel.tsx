@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { cn } from "@robocoins/ui/cn"
 
-import InfoBoldIcon from "~icons/ph/info-bold"
+import InfoBoldIcon from "~icons/solar/info-circle-bold"
 
 import styles from "./teacher-result-panel.module.css"
 

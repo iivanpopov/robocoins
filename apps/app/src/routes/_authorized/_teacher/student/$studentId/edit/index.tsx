@@ -12,12 +12,12 @@ import {
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import * as v from "valibot"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import ArrowsClockwiseBoldIcon from "~icons/ph/arrows-clockwise-bold"
-import CheckBoldIcon from "~icons/ph/check-bold"
-import EyeBoldIcon from "~icons/ph/eye-bold"
-import EyeSlashBoldIcon from "~icons/ph/eye-slash-bold"
-import LockSimpleBoldIcon from "~icons/ph/lock-simple-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import CheckBoldIcon from "~icons/solar/check-bold"
+import EyeBoldIcon from "~icons/solar/eye-bold"
+import EyeSlashBoldIcon from "~icons/solar/eye-closed-bold"
+import LockSimpleBoldIcon from "~icons/solar/lock-keyhole-bold"
+import ArrowsClockwiseBoldIcon from "~icons/solar/refresh-linear"
 
 import { getCoursesCourseGetQueryOptions } from "#/api/hooks/useGetCoursesCourseGet"
 import { getStudentByIdStudentStudentIdGetQueryOptions } from "#/api/hooks/useGetStudentByIdStudentStudentIdGet"
@@ -117,6 +117,7 @@ const StudentEditPage = () => {
                         closeDelay={100}
                         render={
                           <IconButton
+                            type="button"
                             className={styles.nicknameSave}
                             data-disabled=""
                             aria-disabled="true"
@@ -126,8 +127,8 @@ const StudentEditPage = () => {
                       >
                         <CheckBoldIcon />
                       </Popover.Trigger>
-                      <Popover.Content side="top" align="end" className={styles.hintPopover}>
-                        <Popover.Description className={styles.hintDescription}>
+                      <Popover.Content variant="hint" side="top" align="end">
+                        <Popover.Description>
                           {t("student.edit.nickname.disabled-hint")}
                         </Popover.Description>
                       </Popover.Content>

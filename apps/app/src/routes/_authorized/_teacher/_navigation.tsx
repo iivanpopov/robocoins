@@ -1,16 +1,16 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router"
 
-import GearBoldIcon from "~icons/ph/gear-bold"
-import StarBoldIcon from "~icons/ph/star-bold"
-import UsersThreeBoldIcon from "~icons/ph/users-three-bold"
+import SettingsBoldDuotoneIcon from "~icons/solar/settings-bold-duotone"
+import StarBoldDuotoneIcon from "~icons/solar/star-bold-duotone"
+import UsersGroupRoundedBoldDuotoneIcon from "~icons/solar/users-group-rounded-bold-duotone"
 
 import type { NavigationItem } from "../-components/navigation-shell"
 import { NavigationShell } from "../-components/navigation-shell"
 
 const TEACHER_NAVIGATION_ITEMS = [
-  { to: "/teacher/settings", Icon: GearBoldIcon, label: "navbar.settings" },
-  { to: "/group", Icon: UsersThreeBoldIcon, label: "groups.title" },
-  { to: "/reasons", Icon: StarBoldIcon, label: "navbar.reasons" },
+  { to: "/teacher/settings", Icon: SettingsBoldDuotoneIcon, label: "navbar.settings", tone: "sky" },
+  { to: "/group", Icon: UsersGroupRoundedBoldDuotoneIcon, label: "groups.title", tone: "violet" },
+  { to: "/reasons", Icon: StarBoldDuotoneIcon, label: "navbar.reasons", tone: "brand" },
 ] as const satisfies readonly NavigationItem[]
 
 const TeacherNavigationLayout = () => (

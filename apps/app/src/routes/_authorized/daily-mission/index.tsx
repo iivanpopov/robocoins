@@ -1,9 +1,9 @@
 import { useTranslate } from "@kanjou/react"
-import { Button, IconButton, Input, Loader } from "@robocoins/ui"
+import { Button, IconButton, Input, Loader, Popover } from "@robocoins/ui"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import StarFourBoldIcon from "~icons/ph/star-four-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import StarFourBoldIcon from "~icons/solar/stars-bold"
 
 import type { StudentProfileResponse } from "#/api/types"
 import { getDailyTaskDailyStudentIdDailyTaskGetQueryOptions } from "#/api/hooks/useGetDailyTaskDailyStudentIdDailyTaskGet"
@@ -125,10 +125,34 @@ const DailyMissionPage = () => {
                   {t("daily-mission.answer.retry")}
                 </Button>
               )}
-              <Button type="submit" className={styles.check} disabled={state.isSubmitDisabled}>
-                {!mutations.answer.isPending && t("daily-mission.answer.submit")}
-                {mutations.answer.isPending && t("daily-mission.answer.submitting")}
-              </Button>
+              {!mutations.answer.isPending && !queries.task.isFetching && !state.isSupported && (
+                <Popover.Root>
+                  <Popover.Trigger
+                    openOnHover
+                    delay={150}
+                    closeDelay={100}
+                    render={
+                      <Button
+                        type="button"
+                        className={styles.check}
+                        data-disabled=""
+                        aria-disabled="true"
+                      />
+                    }
+                  >
+                    {t("daily-mission.answer.submit")}
+                  </Popover.Trigger>
+                  <Popover.Content variant="hint" side="top">
+                    <Popover.Description>{t("daily-mission.task.unsupported")}</Popover.Description>
+                  </Popover.Content>
+                </Popover.Root>
+              )}
+              {(mutations.answer.isPending || queries.task.isFetching || state.isSupported) && (
+                <Button type="submit" className={styles.check} disabled={state.isSubmitDisabled}>
+                  {!mutations.answer.isPending && t("daily-mission.answer.submit")}
+                  {mutations.answer.isPending && t("daily-mission.answer.submitting")}
+                </Button>
+              )}
             </form>
           )}
         </div>

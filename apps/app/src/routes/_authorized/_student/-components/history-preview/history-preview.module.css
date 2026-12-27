@@ -1,29 +1,7 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
-}
-
-.heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.title {
-  font-size: 1.25rem;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-.all {
-  gap: 0.125rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--meta-foreground);
-  text-decoration: none;
+  gap: var(--spacing-md);
 }
 
 .loading {
@@ -34,6 +12,7 @@
 .list {
   display: flex;
   flex-direction: column;
+  gap: var(--spacing-sm);
   padding: 0;
   margin: 0;
   list-style: none;
@@ -51,5 +30,6 @@
 .emptyText {
   max-width: 16rem;
   font-size: 0.875rem;
+  font-weight: 600;
   color: var(--muted-foreground);
 }

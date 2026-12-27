@@ -1,10 +1,10 @@
 import { useTranslate } from "@kanjou/react"
-import { AlertDialog, Button, Card, IconButton, Loader } from "@robocoins/ui"
+import { AlertDialog, Button, Card, IconButton, Loader, Popover } from "@robocoins/ui"
 import { createFileRoute, Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import CoinBoldIcon from "~icons/ph/coin-bold"
-import SlidersHorizontalBoldIcon from "~icons/ph/sliders-horizontal-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import CoinBoldIcon from "~icons/solar/star-circle-bold"
+import SlidersHorizontalBoldIcon from "~icons/solar/tuning-2-bold"
 
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
 import { getCoursesCourseGetQueryOptions } from "#/api/hooks/useGetCoursesCourseGet"
@@ -121,42 +121,67 @@ const GroupStudentsPage = () => {
       />
 
       <div className={styles.practiceAward}>
-        <AlertDialog.Root
-          open={state.isPracticeDialogOpen}
-          onOpenChange={functions.handlePracticeDialogOpenChange}
-        >
-          <AlertDialog.Trigger
-            render={<Button className={styles.practiceAwardBtn} />}
-            disabled={!state.canAwardPractice || mutations.awardPractice.isPending}
+        {!state.canAwardPractice && !mutations.awardPractice.isPending && (
+          <Popover.Root>
+            <Popover.Trigger
+              openOnHover
+              delay={150}
+              closeDelay={100}
+              render={
+                <Button
+                  type="button"
+                  className={styles.practiceAwardBtn}
+                  data-disabled=""
+                  aria-disabled="true"
+                />
+              }
+            >
+              <CoinBoldIcon />
+              {t("group.practice.award")}
+            </Popover.Trigger>
+            <Popover.Content variant="hint" side="top">
+              <Popover.Description>{t("student.group-empty")}</Popover.Description>
+            </Popover.Content>
+          </Popover.Root>
+        )}
+        {(state.canAwardPractice || mutations.awardPractice.isPending) && (
+          <AlertDialog.Root
+            open={state.isPracticeDialogOpen}
+            onOpenChange={functions.handlePracticeDialogOpenChange}
           >
-            <CoinBoldIcon />
-            {t("group.practice.award")}
-          </AlertDialog.Trigger>
-          <AlertDialog.Content>
-            <AlertDialog.Header>
-              <AlertDialog.Title>{t("group.practice.confirm.title")}</AlertDialog.Title>
-              <AlertDialog.Description>
-                {t("group.practice.confirm.description", { count: state.studentsCount })}
-              </AlertDialog.Description>
-            </AlertDialog.Header>
-            {mutations.awardPractice.isError && (
-              <InlineError>{t("group.practice.error")}</InlineError>
-            )}
-            <AlertDialog.Footer>
-              <AlertDialog.Cancel disabled={mutations.awardPractice.isPending}>
-                {t("action.cancel")}
-              </AlertDialog.Cancel>
-              <AlertDialog.Action
-                onClick={functions.handleAwardPractice}
-                disabled={!state.canAwardPractice || mutations.awardPractice.isPending}
-                aria-busy={mutations.awardPractice.isPending}
-              >
-                {mutations.awardPractice.isPending && <Loader />}
-                {t("action.award")}
-              </AlertDialog.Action>
-            </AlertDialog.Footer>
-          </AlertDialog.Content>
-        </AlertDialog.Root>
+            <AlertDialog.Trigger
+              render={<Button className={styles.practiceAwardBtn} />}
+              disabled={mutations.awardPractice.isPending}
+            >
+              <CoinBoldIcon />
+              {t("group.practice.award")}
+            </AlertDialog.Trigger>
+            <AlertDialog.Content>
+              <AlertDialog.Header>
+                <AlertDialog.Title>{t("group.practice.confirm.title")}</AlertDialog.Title>
+                <AlertDialog.Description>
+                  {t("group.practice.confirm.description", { count: state.studentsCount })}
+                </AlertDialog.Description>
+              </AlertDialog.Header>
+              {mutations.awardPractice.isError && (
+                <InlineError>{t("group.practice.error")}</InlineError>
+              )}
+              <AlertDialog.Footer>
+                <AlertDialog.Cancel disabled={mutations.awardPractice.isPending}>
+                  {t("action.cancel")}
+                </AlertDialog.Cancel>
+                <AlertDialog.Action
+                  onClick={functions.handleAwardPractice}
+                  disabled={!state.canAwardPractice || mutations.awardPractice.isPending}
+                  aria-busy={mutations.awardPractice.isPending}
+                >
+                  {mutations.awardPractice.isPending && <Loader />}
+                  {t("action.award")}
+                </AlertDialog.Action>
+              </AlertDialog.Footer>
+            </AlertDialog.Content>
+          </AlertDialog.Root>
+        )}
       </div>
     </Page.Root>
   )

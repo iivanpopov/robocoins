@@ -34,7 +34,6 @@ const createSessionProfile = (role: "student" | "teacher" | "admin") => {
       last_name: "Student",
       name: "Test Student",
       balance: 0,
-      streak: 0,
       avatar_id: 1,
       group_ids: [],
     }

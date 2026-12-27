@@ -3,7 +3,7 @@ import { AlertDialog, IconButton, Loader } from "@robocoins/ui"
 import { createFileRoute, Link, notFound } from "@tanstack/react-router"
 import * as v from "valibot"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
 
 import { getGroupByIdGroupIdGroupIdGetQueryOptions } from "#/api/hooks/useGetGroupByIdGroupIdGroupIdGet"
 import { getTeacherGroupsTeacherGroupsGetQueryOptions } from "#/api/hooks/useGetTeacherGroupsTeacherGroupsGet"

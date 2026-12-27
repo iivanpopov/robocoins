@@ -8,7 +8,7 @@
   }
 
   &[data-variant="title"] {
-    font-size: 2.5rem;
+    font-size: 2.25rem;
   }
 
   &[data-variant="subtitle"] {
@@ -16,30 +16,22 @@
   }
 
   &[data-variant="accent"] {
-    font-size: 2.5rem;
+    font-size: 2.25rem;
+    font-variant-numeric: tabular-nums;
     color: var(--foreground);
   }
 
   &[data-variant="caption"] {
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 0.9375rem;
+    font-weight: 700;
     line-height: 1.4;
-    color: #404040;
+    color: var(--meta-foreground);
   }
 }
 
 .root[data-variant="display"] {
-  font-family: "Unbounded Variable", sans-serif;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.root[data-pixelify] > span {
-  margin-inline: -0.016em;
-  -webkit-text-stroke: 0.014em;
-  font-family: "Pixelify Sans Variable", monospace;
-  font-size: 1.21em;
-  font-weight: 700;
-  line-height: 0;
+  font-family: "Nunito Variable", ui-rounded, sans-serif;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }

@@ -3,15 +3,17 @@
   width: 100%;
   min-width: 0;
   color: var(--foreground);
-  background: var(--background);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  background: var(--surface);
+  border: none;
+  border-radius: var(--card-radius);
   box-shadow: var(--control-shadow);
-  transition: background-color 0.15s ease;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
 
   &[data-selected] {
-    background: color-mix(in srgb, var(--brand) 8%, var(--background));
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 32%, transparent);
+    background: var(--brand-soft);
+    box-shadow: var(--button-shadow);
   }
 }
 
@@ -31,7 +33,9 @@
   background: transparent;
   border: none;
   border-radius: inherit;
-  transition: background-color 0.15s ease;
+  transition:
+    background-color var(--duration-base) ease,
+    color var(--duration-base) ease;
 
   &[data-align="start"] {
     align-items: flex-start;
@@ -50,9 +54,12 @@
     outline-offset: var(--focus-offset);
   }
 
-  &:disabled {
+  &:disabled,
+  &[data-disabled],
+  &[aria-disabled="true"] {
+    color: var(--disabled-foreground);
     cursor: not-allowed;
-    opacity: 0.6;
+    background: var(--disabled);
   }
 }
 
@@ -62,12 +69,18 @@
   padding: var(--spacing-lg);
 }
 
-.row:is(a, button, summary):active:not(:disabled) {
+.row:is(a, button, summary):hover:not(
+    :disabled,
+    [data-disabled],
+    [aria-disabled="true"],
+    [aria-pressed="true"]
+  ),
+.row:is(a, button, summary):active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
   background: var(--muted);
 }
 
 .row[aria-pressed="true"] {
-  background: var(--brand);
+  background: var(--brand-soft);
 }
 
 .media {
@@ -91,14 +104,14 @@
 
 .title {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
 .description {
   font-size: 0.8125rem;
-  font-weight: 450;
+  font-weight: 600;
   line-height: 1.3;
   color: var(--muted-foreground);
   overflow-wrap: anywhere;
@@ -110,7 +123,7 @@
   gap: var(--spacing-sm);
   align-items: center;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted-foreground);
   white-space: nowrap;
 }
@@ -121,7 +134,7 @@
   color: var(--muted-foreground);
 
   &[data-kind="expand"] {
-    transition: transform 0.15s ease;
+    transition: transform 150ms ease;
   }
 
   &[data-kind="select"] {

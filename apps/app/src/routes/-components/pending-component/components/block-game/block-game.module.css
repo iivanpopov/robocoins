@@ -1,6 +1,6 @@
 .game {
   --block-outline-width: 3px;
-  --board-frame: 6px;
+  --board-frame: 16px;
   --cell-size: max(
     0px,
     min(
@@ -17,10 +17,11 @@
 }
 
 .board {
-  overflow: hidden;
-  background: var(--background);
-  border: var(--border);
-  border-radius: var(--control-radius);
+  padding: var(--spacing-sm);
+  background: var(--surface);
+  border: none;
+  border-radius: var(--card-radius);
+  box-shadow: var(--control-shadow);
 }
 
 .grid {
@@ -91,9 +92,10 @@
   block-size: 100%;
   pointer-events: none;
   fill: none;
-  stroke: var(--foreground);
+  stroke: var(--sky-dark);
   stroke-width: var(--block-outline-width);
-  stroke-linecap: square;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 
   & > path {
     vector-effect: non-scaling-stroke;
@@ -103,9 +105,9 @@
 .piece {
   touch-action: none;
   user-select: none;
-  filter: drop-shadow(2px 2px var(--foreground));
+  filter: drop-shadow(0 3px 0 var(--brand-edge));
   fill: var(--brand);
-  stroke: var(--foreground);
+  stroke: var(--brand-deep);
   stroke-width: var(--block-outline-width);
   stroke-linejoin: round;
 

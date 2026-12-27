@@ -1,10 +1,18 @@
 import { useTranslate } from "@kanjou/react"
-import { AlertDialog, Button, ChipGroup, IconButton, InputGroup, Loader } from "@robocoins/ui"
+import {
+  AlertDialog,
+  Button,
+  ChipGroup,
+  IconButton,
+  InputGroup,
+  Loader,
+  Popover,
+} from "@robocoins/ui"
 import { VisuallyHidden } from "@robocoins/ui/visually-hidden"
 import { createFileRoute, Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import MagnifyingGlassBoldIcon from "~icons/solar/rounded-magnifer-bold"
 
 import { getAllStudentsStudentGetQueryOptions } from "#/api/hooks/useGetAllStudentsStudentGet"
 import { getBalanceChangeReasonsExtBalanceBalanceChangeReasonsGetQueryOptions } from "#/api/hooks/useGetBalanceChangeReasonsExtBalanceBalanceChangeReasonsGet"
@@ -26,6 +34,25 @@ const OperationsPage = () => {
   const { state, queries, functions } = useOperationsPage()
 
   const t = useTranslate()
+
+  let submitDisabledReason: string | undefined
+  if (!state.isRunning && state.hasUnresolvedUnknown) {
+    submitDisabledReason = t("admin.operations.result.unknown-blocked")
+  } else if (
+    !state.isRunning &&
+    !state.studentsIsPending &&
+    !state.studentsIsError &&
+    !state.selectedCount
+  ) {
+    submitDisabledReason = t("admin.operations.students.none-selected")
+  } else if (
+    !state.isRunning &&
+    !state.reasonsIsPending &&
+    !state.reasonsIsError &&
+    !state.selectedReasons.length
+  ) {
+    submitDisabledReason = t("award.submit.empty")
+  }
 
   return (
     <Page.Root className={styles.page}>
@@ -96,22 +123,72 @@ const OperationsPage = () => {
                 </div>
 
                 <div className={styles.selectionActions}>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    onClick={functions.handleSelectFiltered}
-                    disabled={state.isRunning || !state.foundCount}
-                  >
-                    {t("admin.operations.students.select-found")}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    onClick={functions.handleClearSelection}
-                    disabled={state.isRunning || !state.selectedCount}
-                  >
-                    {t("admin.operations.students.clear")}
-                  </Button>
+                  {!state.isRunning && !state.foundCount && (
+                    <Popover.Root>
+                      <Popover.Trigger
+                        openOnHover
+                        delay={150}
+                        closeDelay={100}
+                        render={
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            data-disabled=""
+                            aria-disabled="true"
+                          />
+                        }
+                      >
+                        {t("admin.operations.students.select-found")}
+                      </Popover.Trigger>
+                      <Popover.Content variant="hint" side="top">
+                        <Popover.Description>{t("students.empty-filtered")}</Popover.Description>
+                      </Popover.Content>
+                    </Popover.Root>
+                  )}
+                  {(state.isRunning || !!state.foundCount) && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      onClick={functions.handleSelectFiltered}
+                      disabled={state.isRunning}
+                    >
+                      {t("admin.operations.students.select-found")}
+                    </Button>
+                  )}
+                  {!state.isRunning && !state.selectedCount && (
+                    <Popover.Root>
+                      <Popover.Trigger
+                        openOnHover
+                        delay={150}
+                        closeDelay={100}
+                        render={
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            data-disabled=""
+                            aria-disabled="true"
+                          />
+                        }
+                      >
+                        {t("admin.operations.students.clear")}
+                      </Popover.Trigger>
+                      <Popover.Content variant="hint" side="top">
+                        <Popover.Description>
+                          {t("admin.operations.students.none-selected")}
+                        </Popover.Description>
+                      </Popover.Content>
+                    </Popover.Root>
+                  )}
+                  {(state.isRunning || !!state.selectedCount) && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      onClick={functions.handleClearSelection}
+                      disabled={state.isRunning}
+                    >
+                      {t("admin.operations.students.clear")}
+                    </Button>
+                  )}
                 </div>
 
                 {!state.foundCount && (
@@ -188,24 +265,48 @@ const OperationsPage = () => {
           <p className={styles.warning}>{t("admin.operations.result.unknown-blocked")}</p>
         )}
 
-        <Button
-          className={styles.submit}
-          disabled={
-            !state.selectedCount ||
-            !state.selectedReasons.length ||
-            state.isRunning ||
-            state.hasUnresolvedUnknown ||
-            state.studentsIsPending ||
-            state.studentsIsError ||
-            state.reasonsIsPending ||
-            state.reasonsIsError
-          }
-          aria-busy={state.isRunning}
-          onClick={functions.handleRequestSubmit}
-        >
-          {state.isRunning && <Loader />}
-          {t("admin.operations.bulk.submit")}
-        </Button>
+        {!!submitDisabledReason && (
+          <Popover.Root>
+            <Popover.Trigger
+              openOnHover
+              delay={150}
+              closeDelay={100}
+              render={
+                <Button
+                  type="button"
+                  className={styles.submit}
+                  data-disabled=""
+                  aria-disabled="true"
+                />
+              }
+            >
+              {t("admin.operations.bulk.submit")}
+            </Popover.Trigger>
+            <Popover.Content variant="hint" side="top">
+              <Popover.Description>{submitDisabledReason}</Popover.Description>
+            </Popover.Content>
+          </Popover.Root>
+        )}
+        {!submitDisabledReason && (
+          <Button
+            className={styles.submit}
+            disabled={
+              !state.selectedCount ||
+              !state.selectedReasons.length ||
+              state.isRunning ||
+              state.hasUnresolvedUnknown ||
+              state.studentsIsPending ||
+              state.studentsIsError ||
+              state.reasonsIsPending ||
+              state.reasonsIsError
+            }
+            aria-busy={state.isRunning}
+            onClick={functions.handleRequestSubmit}
+          >
+            {state.isRunning && <Loader />}
+            {t("admin.operations.bulk.submit")}
+          </Button>
+        )}
       </article>
 
       {!!state.results.length && (

@@ -1,7 +1,7 @@
 import { useTranslate } from "@kanjou/react"
 
-import InfoBoldIcon from "~icons/ph/info-bold"
-import XBoldIcon from "~icons/ph/x-bold"
+import XBoldIcon from "~icons/solar/close-bold"
+import InfoBoldIcon from "~icons/solar/info-circle-bold"
 
 import styles from "./reward-action-notice.module.css"
 

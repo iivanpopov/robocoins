@@ -1,4 +1,4 @@
-import StarFourBoldIcon from "~icons/ph/star-four-bold"
+import StarFourBoldIcon from "~icons/solar/stars-bold"
 
 import type { RewardResponse } from "#/api/types/RewardResponse"
 

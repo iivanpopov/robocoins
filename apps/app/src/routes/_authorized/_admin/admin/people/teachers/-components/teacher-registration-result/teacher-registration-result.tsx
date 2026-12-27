@@ -2,9 +2,9 @@ import { useTranslate } from "@kanjou/react"
 import { Button, IconButton } from "@robocoins/ui"
 import { Link } from "@tanstack/react-router"
 
-import ArrowLeftBoldIcon from "~icons/ph/arrow-left-bold"
-import CheckBoldIcon from "~icons/ph/check-bold"
-import CopyBoldIcon from "~icons/ph/copy-bold"
+import ArrowLeftBoldIcon from "~icons/solar/arrow-left-linear"
+import CheckBoldIcon from "~icons/solar/check-bold"
+import CopyBoldIcon from "~icons/solar/copy-bold"
 
 import type { TeacherRegistrationResponse } from "#/api/types"
 import { Page } from "#/routes/-components/page"

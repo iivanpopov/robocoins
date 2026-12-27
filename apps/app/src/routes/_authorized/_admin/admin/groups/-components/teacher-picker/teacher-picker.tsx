@@ -3,7 +3,7 @@ import { Checkbox, Field, InputGroup, Loader } from "@robocoins/ui"
 import { cn } from "@robocoins/ui/cn"
 import { useId, useState } from "react"
 
-import MagnifyingGlassBoldIcon from "~icons/ph/magnifying-glass-bold"
+import MagnifyingGlassBoldIcon from "~icons/solar/rounded-magnifer-bold"
 
 import { InlineError } from "#/routes/-components/inline-error"
 import { UserCard } from "#/routes/-components/user-card"

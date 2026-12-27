@@ -8,7 +8,7 @@ import styles from "./navbar.module.css"
 export interface NavbarProps extends ComponentProps<"nav"> {}
 
 const Root = ({ className, ...props }: NavbarProps) => (
-  <nav {...props} className={cn(styles.navbar, className)} />
+  <nav {...props} className={cn(styles.root, className)} />
 )
 
 export interface NavbarItemProps extends ButtonPrimitive.Props {
@@ -19,7 +19,7 @@ const Item = ({ active = false, className, ...props }: NavbarItemProps) => (
   <ButtonPrimitive
     aria-current={active && "page"}
     {...props}
-    data-active={active}
+    data-active={active || undefined}
     className={cn(styles.item, className)}
   />
 )

@@ -6,8 +6,8 @@
   padding: var(--spacing-sm) var(--spacing-md);
 
   &[data-current] {
-    background: color-mix(in srgb, var(--background), var(--brand) 18%);
-    border-radius: var(--control-radius);
+    background: var(--brand-soft);
+    border-radius: var(--rounded-lg);
   }
 }
 

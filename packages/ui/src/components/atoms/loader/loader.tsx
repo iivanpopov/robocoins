@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react"
 
-import CircleNotchBoldIcon from "~icons/ph/circle-notch-bold"
+import CircleNotchBoldIcon from "~icons/solar/loader-bold"
 
 import { cn } from "../../../lib/cn"
 
