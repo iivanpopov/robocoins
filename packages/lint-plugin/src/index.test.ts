@@ -6,6 +6,7 @@ import path from "node:path"
 
 import { afterAll, beforeAll, expect, it } from "vite-plus/test"
 
+import projectConfig from "../../../vite.config"
 import plugin, { robocoinsArchitectureConfig, robocoinsConfig, robocoinsStyleConfig } from "./index"
 
 interface OxlintDiagnostic {
@@ -57,6 +58,7 @@ beforeAll(() => {
       nursery: "off",
     },
     rules: robocoinsConfig.rules,
+    overrides: robocoinsConfig.overrides,
   }
   fs.writeFileSync(path.join(tempRoot, "lint.json"), JSON.stringify(config, null, 2), "utf8")
 
@@ -197,6 +199,16 @@ export const goodEslint = 2
   return 'star'
 }
 `,
+  )
+  writeFixture(
+    "src/lib/comments.test.ts",
+    `/** Test helper. */
+export const testHelper = () => 'star'`,
+  )
+  writeFixture(
+    "test/browser/comments.browser.ts",
+    `/** Browser helper. */
+export const browserHelper = () => 'star'`,
   )
   writeFixture(
     "src/lib/comments-jsdoc.ts",
@@ -657,6 +669,21 @@ it("Should reject JSDoc on exports and allow WHY comments and lint directives", 
   expect(getRuleCodes("src/lib/legacy-directive.ts")).toContain(rule)
   const badCodes = getRuleCodes("src/components/comments-invalid/comments-invalid.tsx")
   expect(badCodes.filter((code) => code === rule)).toHaveLength(3)
+})
+
+it("Should reject JSDoc in unit and browser tests with the plugin overrides applied", () => {
+  const rule = "robocoins(no-comments)"
+  expect(getRuleCodes("src/lib/comments.test.ts")).toContain(rule)
+  expect(getRuleCodes("test/browser/comments.browser.ts")).toContain(rule)
+})
+
+it("Should keep the comment restriction enabled across project overrides", () => {
+  const rule = "robocoins/no-comments"
+  const defaultRule = projectConfig.lint?.rules?.[rule]
+  expect(defaultRule).toBe("error")
+  for (const override of projectConfig.lint?.overrides ?? []) {
+    expect(override.rules?.[rule] ?? defaultRule).toBe("error")
+  }
 })
 
 it("enforces no-file-disable allowing only disable-next-line directives", () => {

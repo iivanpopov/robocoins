@@ -98,9 +98,11 @@ test("Should navigate from group split card to student profile with custom reaso
 
   await page.getByRole("button", { name: "Редагувати учня" }).click()
   await expect(page).toHaveURL("/student/8/edit?fromGroupId=2")
+  await expect(page.getByRole("button", { name: "Аватар", exact: true })).toBeVisible()
 
   await page.getByRole("button", { name: "Назад" }).click()
   await expect(page).toHaveURL("/student/8?fromGroupId=2")
+  await expect(page.getByRole("button", { name: "Редагувати учня" })).toBeVisible()
 
   await page.getByRole("button", { name: "Назад" }).click()
   await expect(page).toHaveURL("/group/2")
