@@ -26,7 +26,7 @@ export const Welcome = ({ appUrl }: WelcomeProps) => (
       </Button>
       <Button
         size="lg"
-        data-variant="light"
+        variant="light"
         nativeButton={false}
         role="link"
         render={<a href={new URL("/login", appUrl).href} />}
