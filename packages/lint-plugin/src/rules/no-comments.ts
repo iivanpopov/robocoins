@@ -4,8 +4,7 @@ export const noCommentsRule = defineRule({
   meta: {
     type: "suggestion",
     docs: {
-      description:
-        "Disallow noise and JSX comments; allow // WHY: explanations, JSDoc blocks, and lint directives",
+      description: "Allow only // WHY: explanations and lint directives outside JSX",
     },
     schema: [],
   },
@@ -26,18 +25,12 @@ export const noCommentsRule = defineRule({
           !isInsideJsxContainer && /^(?:eslint|oxlint)-disable(?:-next-line|-line)?\b/.test(trimmed)
         const isAllowedWhy =
           !isInsideJsxContainer && comment.type === "Line" && /^WHY:\s+\S/.test(trimmed)
-        const isAllowedJsdoc =
-          !isInsideJsxContainer &&
-          comment.type === "Block" &&
-          comment.value.startsWith("*") &&
-          !comment.value.startsWith("**") &&
-          !!comment.value.slice(1).trim().length
 
-        if (!isAllowedLintIgnore && !isAllowedWhy && !isAllowedJsdoc) {
+        if (!isAllowedLintIgnore && !isAllowedWhy) {
           context.report({
             loc: comment.loc,
             message:
-              "Comments are restricted. Use // WHY: <reason> for non-obvious workarounds or JSDoc (/** ... */) for public APIs.",
+              "JSDoc and JSX comments are forbidden. Reserve // WHY: <reason> for non-obvious browser or backend workarounds.",
           })
         }
       }

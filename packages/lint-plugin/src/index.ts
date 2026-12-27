@@ -168,7 +168,6 @@ export const robocoinsStyleConfig: LintConfig = {
         "robocoins/component-props-interface": "off",
         "robocoins/naming-conventions": "off",
         "robocoins/no-class-modifiers": "off",
-        "robocoins/no-comments": "off",
         "robocoins/no-jsx-ternary": "off",
         "robocoins/no-object-destructuring": "off",
         "robocoins/no-string-class-concat": "off",

@@ -7,7 +7,7 @@
 - Prefer domain names over representation suffixes (e.g. name a calendar date `date` regardless of type or grouping use; omit the `Key` suffix on translation-key helpers, types, fields, and variables like `getRewardError`, `label`, `error`).
 - Name event handlers `handleX`, callback props and callback options `onX`, and booleans (variables, state, fields, predicates, and domain props) with positive `is`/`has`/`can`/`should` prefixes; module-level boolean constants use `SCREAMING_SNAKE_CASE`. UI primitives in `src/components/ui/` may match HTML/Base UI prop names (e.g. `disabled`, `open`, `selected`).
 - Keep object-valued hook results intact and access their properties directly (e.g. `query.data`, `mutation.isPending`, `state.isOpen`) instead of destructuring them. Destructure only the used top-level groups of `use<Feature>Page` model hooks (`refs`, `state`, `queries`, `mutations`, `functions`, `features`). Return objects rather than tuples from custom functions and hooks; use array destructuring only for external or built-in tuple APIs (e.g. `useState`, `Object.entries`).
-- Write code without noise or JSX comments. Use `// WHY: <reason>` for non-obvious browser/backend workarounds and JSDoc (`/** ... */`) on public APIs.
+- Never write JSDoc (`/** ... */`) anywhere in the project, including public APIs, exports, and tests. Do not add JSX comments or comments that restate the code. Reserve `// WHY: <reason>` for non-obvious browser or backend workarounds.
 
 ## JSX and UI
 

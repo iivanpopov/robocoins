@@ -156,7 +156,6 @@ export default defineConfig({
             "robocoins/fractal-structure": "off",
             "robocoins/naming-conventions": "off",
             "robocoins/no-class-modifiers": "off",
-            "robocoins/no-comments": "off",
             "robocoins/no-dynamic-valibot-schema": "off",
             "robocoins/no-jsx-ternary": "off",
             "robocoins/no-object-destructuring": "off",

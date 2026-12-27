@@ -192,11 +192,20 @@ export const goodEslint = 2
   )
   writeFixture(
     "src/lib/comments-valid.ts",
-    `/** Public helper contract. */
-export const validCommented = () => {
+    `export const validCommented = () => {
   // WHY: Safari skips resize observer on zero-sized nodes.
   return 'star'
 }
+`,
+  )
+  writeFixture(
+    "src/lib/comments-jsdoc.ts",
+    `/** Public helper contract. */
+export const publicHelper = () => 'star'
+/**
+ * @returns A label.
+ */
+export const getLabel = () => 'label'
 `,
   )
   writeFixture(
@@ -640,11 +649,14 @@ it("Should require named React imports for values, JSX and types", () => {
   expect(getRuleCodes("src/hooks/use-refs.ts")).not.toContain(rule)
 })
 
-it("enforces no-comments while allowing WHY comments and JSDoc", () => {
+it("Should reject JSDoc on exports and allow WHY comments and lint directives", () => {
+  const rule = "robocoins(no-comments)"
+  expect(getRuleCodes("src/lib/comments-jsdoc.ts")).toEqual([rule, rule])
   expect(getRuleCodes("src/lib/comments-valid.ts")).toEqual([])
-  expect(getRuleCodes("src/lib/legacy-directive.ts")).toContain("robocoins(no-comments)")
+  expect(getRuleCodes("src/lib/file-disable-good.ts")).not.toContain(rule)
+  expect(getRuleCodes("src/lib/legacy-directive.ts")).toContain(rule)
   const badCodes = getRuleCodes("src/components/comments-invalid/comments-invalid.tsx")
-  expect(badCodes.filter((code) => code === "robocoins(no-comments)")).toHaveLength(3)
+  expect(badCodes.filter((code) => code === rule)).toHaveLength(3)
 })
 
 it("enforces no-file-disable allowing only disable-next-line directives", () => {
