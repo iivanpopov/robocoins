@@ -13,7 +13,7 @@ export const Logo = ({ className }: LogoProps) => (
     role="img"
     aria-label="Robocoins"
   >
-    R<span>o</span>b<span>o</span>c<span>o</span>in
+    Ro<span>bo</span>c<span>o</span>in
     <span>s</span>
   </Typography>
 )
